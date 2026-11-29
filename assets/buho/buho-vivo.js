@@ -25,7 +25,7 @@
   var N1 = '<svg viewBox="0 0 24 32"><ellipse cx="8" cy="25" rx="7" ry="5.5" transform="rotate(-20 8 25)"/><rect x="13" y="3" width="3" height="22"/><path d="M16 3c5 2 8 6 6 12-1-4-3-6-6-6z"/></svg>';
   var N2 = '<svg viewBox="0 0 32 32"><ellipse cx="7" cy="26" rx="6.5" ry="5" transform="rotate(-20 7 26)"/><ellipse cx="24" cy="22" rx="6.5" ry="5" transform="rotate(-20 24 22)"/><rect x="11.5" y="5" width="3" height="21"/><rect x="28.5" y="1" width="3" height="21"/><path d="M11.5 5L31.5 1v6L11.5 11z"/></svg>';
 
-  // pj: personaje amigo (MCBuhoAmigos[pj], por ejemplo assets/buho/rosa-datos.js). Sin pj, el Búho de siempre.
+  // pj: personaje amigo (MCBuhoAmigos[pj], por ejemplo assets/buho/astra-datos.js). Sin pj, el Búho de siempre.
   function crear(pose, pj) {
     var key = pose === 'vivo' ? 'oficial' : pose, am = pj && window.MCBuhoAmigos && window.MCBuhoAmigos[pj];
     var DS = am ? am.datos : window.MCBuhoDatos;
