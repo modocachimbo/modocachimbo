@@ -251,7 +251,8 @@
   function crearBuho(p) {
     var pj = compa(); if (pj) return MCBuhoVivo.crear(p, pj);
     var ar = disfraz();
-    if (!ar) return MCBuhoVivo.crear(p);
+    // Sin disfraz: el nuevo Búho (marrón y lima, assets/buho/buho-nuevo-datos.js)
+    if (!ar) return MCBuhoVivo.crear(p, window.MCBuhoAmigos && MCBuhoAmigos['buho-nuevo'] ? 'buho-nuevo' : '');
     // El antiguo: el búho del logo (assets/buho.js), con su cara según el momento
     if (ar === 'antiguo') {
       var s = document.createElement('span');

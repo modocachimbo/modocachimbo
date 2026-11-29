@@ -158,3 +158,8 @@
 .mcb{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mcb.mcb-toque{animation:mcb-toque .28s ease-out}
 @keyframes mcb-toque{0%{scale:1 1}35%{scale:1.06 .92}70%{scale:.97 1.04}100%{scale:1 1}}
+
+/* Nuevo Búho (buho-nuevo-datos.js): parpadea mostrando sus ojos cerrados dibujados */
+.mcb .mcb-l-cerrados{opacity:0;animation:mcb-cerrar 4.2s steps(1,end) infinite}
+@keyframes mcb-cerrar{0%,92.5%{opacity:0}92.6%,96%{opacity:1}96.1%,100%{opacity:0}}
+.mcb-dormido .mcb-l-cerrados{animation:none;opacity:1}
