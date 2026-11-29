@@ -84,10 +84,10 @@ const TE_PLANTILLAS = {
 const TE_AYUDA = `Cada marca va al inicio de una línea; lo que sigue hasta la próxima marca es su contenido.
 
 [PARTE] Título            → empieza una parte (4 a 6 partes por tema va bien)
-[ENGANCHE] Pregunta       → la primera de cada parte: el alumno adivina ANTES de leer
+[ENGANCHE] Pregunta       → pregunta curiosa de la parte; sale DESPUÉS de la lección
 A) …  B) …  C) …          → una opción por línea
 CLAVE: B                  → la correcta
-POR QUÉ: …                → se muestra al final de la parte («¿Acertaste?»)
+POR QUÉ: …                → se muestra cuando el alumno responde
 [CONCEPTO] Título         → párrafos (una línea en blanco separa párrafos)
 [FÓRMULA] $…$             → la línea de abajo explica cada letra
 [TARJETAS] Título         → «Nombre | detalle», una por línea (salen de colores)
@@ -230,7 +230,7 @@ function tePrevia() {
   const err = $('teErr');
   if (err) err.innerHTML = !E.texto.trim() ? '' : r.errores.length
     ? `<div class="te-err mal"><b>Revisa:</b><br>${r.errores.slice(0, 8).map(esc).join('<br>')}${r.errores.length > 8 ? '<br>…y ' + (r.errores.length - 8) + ' más' : ''}</div>`
-    : `<div class="te-err bien">Todo bien: ${r.partes.length} ${r.partes.length === 1 ? 'parte' : 'partes'}, ${r.partes.filter(p => p.enganche).length} con enganche.</div>`;
+    : `<div class="te-err bien">Todo bien: ${r.partes.length} ${r.partes.length === 1 ? 'parte' : 'partes'}, ${r.partes.reduce((n, p) => n + (p.enganche ? 1 : 0) + p.bloques.filter(b => b.tipo === 'check').length, 0)} preguntas.</div>`;
   try { localStorage.setItem('mc_teoria_borrador', JSON.stringify({ curso: TE.curso, codigo: E.codigo || 'borrador', titulo: E.titulo || 'Sin título', texto: E.texto })); } catch (e) {}
   const f = $('teFrame'); if (f && f.contentWindow) f.contentWindow.postMessage('mc-teoria-recargar', location.origin);
 }
@@ -302,7 +302,7 @@ ${typeof IA_SALIDA !== 'undefined' ? IA_SALIDA.replace(/\n- No cambies el conten
 
 CÓMO ES LA TEORÍA
 - Divide el tema en 4 a 6 PARTES cortas (cada una se lee en 1–2 minutos).
-- Cada parte empieza con un ENGANCHE: una pregunta curiosa de la vida diaria que el alumno intenta adivinar ANTES de leer (ej. "¿Por qué el pan se vuelve dulce si lo masticas un buen rato?"). Debe dar ganas de leer y la respuesta debe estar en esa parte. 3 opciones, una sola correcta, las otras creíbles.
+- Cada parte lleva un ENGANCHE: una pregunta curiosa de la vida diaria (ej. "¿Por qué el pan se vuelve dulce si lo masticas un buen rato?") que el alumno responde DESPUÉS de leer la lección; la respuesta debe estar en esa parte. 3 opciones, una sola correcta, las otras creíbles.
 - Escribe corto, claro y en español peruano neutro. Frases de máximo 2 líneas. Nada de relleno.
 - Usa **negrita** para los términos clave y ==resaltado== para lo que deben memorizar (fórmulas, números, nombres).
 - Pon al menos un bloque visual por parte: TARJETAS, ÁRBOL, PASOS, FÓRMULA o GRÁFICO.
@@ -318,7 +318,7 @@ A) opción
 B) opción
 C) opción
 CLAVE: B
-POR QUÉ: Explicación corta de la respuesta (se muestra al final de la parte).
+POR QUÉ: Explicación corta de la respuesta (se muestra al responder).
 
 [CONCEPTO] Título
 Párrafo con **negrita** y ==resaltado==.
