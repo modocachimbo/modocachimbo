@@ -31,7 +31,7 @@
     var DS = am ? am.datos : window.MCBuhoDatos;
     var d = DS[key] || DS.oficial, el = document.createElement('div');
     el.className = 'mcb mcb-' + pose + (am ? ' mcb-pj-' + pj : '');
-    el.setAttribute('role', 'img'); el.setAttribute('aria-label', am ? am.nombre : 'Búho de Modo Cachimbo');
+    el.setAttribute('role', 'img'); el.setAttribute('aria-label', am ? am.nombre : 'Nova, el búho de Modo Cachimbo');
     if (d.lb) el.style.setProperty('--lb', d.lb);
     el.style.setProperty('--ar', d.W + '/' + d.H);
     el.style.setProperty('--base', pct(d.base, d.H));
@@ -57,7 +57,7 @@
     });
     by('brow').forEach(function (l) { rig.append(mk(l)); });
     if (pose === 'vivo') {
-      if (!am || am.gafas !== false) { var g = document.createElement('div'); g.className = 'mcb-gafas'; g.innerHTML = GAFAS; rig.append(g); }
+      if ((am || DS).gafas !== false) { var g = document.createElement('div'); g.className = 'mcb-gafas'; g.innerHTML = GAFAS; rig.append(g); }
       var b = document.createElement('div'); b.className = 'mcb-brillo'; b.textContent = '✦'; rig.append(b);
       [N1, N2, N1, N2].forEach(function (s, i) {
         var n = document.createElement('div'); n.className = 'mcb-nota mcb-n' + i; n.innerHTML = s; n.setAttribute('aria-hidden', 'true'); rig.append(n);
