@@ -372,6 +372,7 @@
 <script src="assets/tarjeta-perfil.js?v=210"></script>
 <script src="assets/buho/buho-datos.js"></script>
 <script src="assets/buho/rosa-datos.js"></script>
+<script src="assets/buho/luna-datos.js"></script>
 <script src="assets/buho/buho-vivo.js"></script>
 </head>
 <body>
@@ -662,7 +663,8 @@
     { id: 'rosa', pj: 'rosa', nom: 'Búha Rosa', tag: 'Nueva · Navidad', c: 'rgba(255,120,170,.32)', tc: '#FF8FB6', desc: 'La mejor amiga de Nova. Lleva una flor y siempre saluda con alegría.', dice: ['¡Hola, cachimbo!', '¡Feliz Navidad!', '¡Vamos juntos!'],
       // Sus aspectos son ítems de la colección que se regalan desde el panel (buho-rosa, buho-rosa-navidad)
       aspectos: function () { return [['buho-rosa', 'Clásica'], ['buho-rosa-navidad', 'Navidad']].map(function (k) { var x = C.item(k[0]); return x && { id: x.id, nom: k[1], rareza: x.rareza, item: x, pj: x.pj, desc: x.desc }; }).filter(Boolean); } },
-    { id: '?', nom: 'Muy pronto', tag: 'Sorpresa', c: 'rgba(120,110,170,.2)', tc: '#A99FC8', desc: 'Un nuevo amigo llega esta Navidad. ¿Quién será?' }
+    { id: 'luna', pj: 'luna', nom: 'Luna', tag: 'Nueva', c: 'rgba(230,40,200,.30)', tc: '#FF4FD8', desc: 'Amiga de Nova. Mirada brillante, plumas magenta y siempre lista para celebrar.', dice: ['¡Vamos, tú puedes!', '¡Hoy toca brillar!', '¿Estudiamos juntas?'],
+      aspectos: function () { var x = C.item('buho-luna'); return x ? [{ id: x.id, nom: 'Clásica', rareza: x.rareza, item: x, pj: x.pj, desc: x.desc }] : []; } }
   ];
   var amListo = false, amVer = null, amAsp = {};
   // Un personaje: el animado por capas (pj) o la imagen del disfraz del catálogo

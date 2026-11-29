@@ -57,6 +57,7 @@
     { id: 'buho-inca', espacio: 'buho', nom: 'Inca', rareza: 'epico', regla: { tipo: 'gratis' }, img: 'ciencias-sociales', area: 'Ciencias Sociales', desc: 'Con mascaipacha y unku. Te acompaña en Ciencias Sociales.' },
     // Amigos del Búho (pj = personaje animado por capas, assets/buho/rosa-datos.js). Solo de regalo (panel → Regalos)
     { id: 'buho-rosa', espacio: 'buho', nom: 'Búha Rosa', rareza: 'epico', regla: { tipo: 'regalo' }, pj: 'rosa', foto: 'rosa', desc: 'La mejor amiga de Nova. Lleva una flor y siempre saluda con alegría.' },
+    { id: 'buho-luna', espacio: 'buho', nom: 'Luna', rareza: 'epico', regla: { tipo: 'regalo' }, pj: 'luna', foto: 'luna', desc: 'Amiga de Nova. Mirada brillante, plumas magenta y siempre lista para celebrar.' },
     { id: 'buho-rosa-navidad', espacio: 'buho', nom: 'Búha Rosa · Navidad', rareza: 'evento', regla: { tipo: 'regalo' }, pj: 'rosa-navidad', foto: 'rosa-navidad', desc: 'Gorro de Papá Noel, bufanda y capa roja.' },
     { id: 'buho-birrete', espacio: 'buho', nom: 'Birrete de ingresante', rareza: 'legendario', regla: { tipo: 'regalo' }, desc: 'Para quien ya ingresó a la universidad. Te lo entregamos cuando nos cuentes que ingresaste.' },
 
@@ -221,7 +222,7 @@
   };
   // Por ahora salen solo estos (los pines, todos). Los demás quedan guardados para más adelante:
   // si alguien llevaba uno de ellos, vuelve a lo de siempre.
-  var VISIBLES = ['buho-clasico', 'buho-antiguo', 'buho-rosa', 'buho-rosa-navidad', 'avatar-buho', 'avatar-foto', 'escena-galaxia', 'escena-nube',
+  var VISIBLES = ['buho-clasico', 'buho-antiguo', 'buho-rosa', 'buho-rosa-navidad', 'buho-luna', 'avatar-buho', 'avatar-foto', 'escena-galaxia', 'escena-nube',
     'racha-galaxia', 'racha-cielo', 'cuadro-galaxia', 'cuadro-cielo', 'marco-ninguno', 'marco-lima', 'titulo-cachimbo', 'titulo-constante'];
   // Guerra de clanes: emblemas de cada temporada (supabase/134-guerra-clanes.sql). Solo hasta la temporada en curso.
   (function () {
