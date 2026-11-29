@@ -49,7 +49,7 @@
 
   var CATALOGO = [
     // Búho: los disfraces de cada área ya acompañan en sus páginas, así que vienen con tu cuenta
-    { id: 'buho-clasico', espacio: 'buho', nom: 'Clásico', rareza: 'comun', regla: { tipo: 'gratis' }, desc: 'El búho de siempre, con sus lentes de sol.' },
+    { id: 'buho-clasico', espacio: 'buho', nom: 'Nova', rareza: 'comun', regla: { tipo: 'gratis' }, desc: 'Nova, la mascota de Modo Cachimbo.' },
     { id: 'buho-antiguo', espacio: 'buho', nom: 'Antiguo', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, desc: 'El primer búho de Modo Cachimbo, el del logo. Solo lo tienen los veteranos.' },   // supabase/115: ya no viene con las cuentas nuevas
     { id: 'buho-al-juarismi', espacio: 'buho', nom: 'Al-Juarismi', rareza: 'raro', regla: { tipo: 'gratis' }, img: 'matematica', area: 'Matemática', desc: 'El padre del álgebra. Te acompaña en Matemática.' },
     { id: 'buho-cervantes', espacio: 'buho', nom: 'Cervantes', rareza: 'raro', regla: { tipo: 'gratis' }, img: 'comunicacion', area: 'Comunicación', desc: 'El autor del Quijote. Te acompaña en Comunicación.' },

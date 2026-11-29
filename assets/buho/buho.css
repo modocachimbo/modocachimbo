@@ -158,3 +158,13 @@
 .mcb{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mcb.mcb-toque{animation:mcb-toque .28s ease-out}
 @keyframes mcb-toque{0%{scale:1 1}35%{scale:1.06 .92}70%{scale:.97 1.04}100%{scale:1 1}}
+
+/* Nova (buho-datos.js): parpadea mostrando sus ojos cerrados dibujados */
+.mcb .mcb-l-cerrados{opacity:0;animation:mcb-cerrar 4.2s steps(1,end) infinite}
+@keyframes mcb-cerrar{0%,92.5%{opacity:0}92.6%,96%{opacity:1}96.1%,100%{opacity:0}}
+.mcb-dormido .mcb-l-cerrados{animation:none;opacity:1}
+/* Nova celebrando (cosquillas): alterna sus dibujos de alas arriba y alas abiertas */
+.mcb-logro .mcb-l-abiertas{opacity:0;animation:mcb-aleteoImg .36s steps(1,end) infinite}
+@keyframes mcb-aleteoImg{0%{opacity:0}50%{opacity:1}}
+.mcb-logro .mcb-l-arriba{animation:mcb-aleteoImg2 .36s steps(1,end) infinite}
+@keyframes mcb-aleteoImg2{0%{opacity:1}50%{opacity:0}}
