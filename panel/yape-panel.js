@@ -78,6 +78,7 @@ const YP_LLAVE = 'sb_publishable_clm6obUTs_391NA7FGG1YA_-eNuj7dU';
   .yp-reg-cap { display: flex; align-items: center; gap: 10px; }
   .yp-reg-cap img { width: 52px; height: 88px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line, rgba(255,255,255,.1)); }
   .yp-reg-pie { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  .yp-borrar-todo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; padding: 12px 14px; margin-bottom: 10px; border-radius: 14px; border: 1px dashed rgba(255,107,154,.45); background: rgba(255,107,154,.06); font-size: 13px; color: var(--text-faint); }
   .yp-dia { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; padding: 10px 4px 2px; margin-top: 6px; border-bottom: 1px solid var(--line, rgba(255,255,255,.08)); }
   .yp-dia:first-child { margin-top: 0; }
   .yp-dia-t { display: flex; align-items: baseline; gap: 8px; }
@@ -234,7 +235,7 @@ function pintarYape() {
     </div>`;
   const chip = (v, nom, n) => `<button class="chip${YP.ver === v ? ' on' : ''}" data-v="${v}" type="button">${nom} <span class="c">${n}</span></button>`;
   const L = D.recargas || [];
-  $('ypChips').innerHTML = chip('revision', 'En revisión', C.revision || 0) + chip('solas', 'Aprobadas solas', C.solas || 0) + chip('todas', 'Todas', L.length) + chip('avisos', 'Avisos de Yape', (D.avisos || []).length) + chip('codigos', 'Códigos de diamantes', YP.cods ? YP.cods.filter(x => !x.usado).length : '·');
+  $('ypChips').innerHTML = chip('revision', 'En revisión', C.revision || 0) + chip('solas', 'Aprobadas solas', C.solas || 0) + chip('todas', 'Todas', L.length) + chip('rechazadas', 'Rechazadas', C.rechazadas != null ? C.rechazadas : L.filter(x => x.estado === 'rechazada').length) + chip('avisos', 'Avisos de Yape', (D.avisos || []).length) + chip('codigos', 'Códigos de diamantes', YP.cods ? YP.cods.filter(x => !x.usado).length : '·');
   $('ypStats').textContent = `${C.revision || 0} en revisión · ${C.esperando || 0} verificándose ahora.`;
   const caja = $('ypList');
   if (YP.ver === 'codigos') { ypCodigos(); return; }
@@ -245,10 +246,10 @@ function pintarYape() {
       : '<div class="state-msg">Aún no llegó ningún aviso de Yape. Revisa que MacroDroid esté configurado.</div>';
     return;
   }
-  let F = YP.ver === 'revision' ? L.filter(x => x.estado === 'revision') : YP.ver === 'solas' ? L.filter(x => (x.como === 'confianza' || x.como === 'ia') && x.estado === 'aprobada') : L;
+  let F = YP.ver === 'revision' ? L.filter(x => x.estado === 'revision') : YP.ver === 'solas' ? L.filter(x => (x.como === 'confianza' || x.como === 'ia') && x.estado === 'aprobada') : YP.ver === 'rechazadas' ? L.filter(x => x.estado === 'rechazada') : L;
   const q = String(YP.q || '').trim().toLowerCase().replace(/^#/, '');
   if (q) F = L.filter(x => [x.apodo, x.email, x.jid, x.id, x.codigo, x.detalle].some(v => String(v == null ? '' : v).toLowerCase().includes(q)));
-  if (!F.length) { caja.innerHTML = `<div class="state-msg">${q ? 'Ninguna de las últimas 80 compras coincide con «' + esc(q) + '». Búscalo en Alumnos y fichas.' : YP.ver === 'revision' ? 'No hay recargas por revisar.' : YP.ver === 'solas' ? 'No hay recargas aprobadas solas esta semana.' : 'Aún no hay recargas.'}</div>`; return; }
+  if (!F.length) { caja.innerHTML = `<div class="state-msg">${q ? 'Ninguna de las últimas 80 compras coincide con «' + esc(q) + '». Búscalo en Alumnos y fichas.' : YP.ver === 'revision' ? 'No hay recargas por revisar.' : YP.ver === 'solas' ? 'No hay recargas aprobadas solas esta semana.' : YP.ver === 'rechazadas' ? 'No hay compras rechazadas.' : 'Aún no hay recargas.'}</div>`; return; }
   const tarjeta = x => `<div class="rcard yp-card" data-id="${x.id}">
       <div class="yp-cap" data-cap="${esc(x.captura || '')}">${x.captura ? 'Cargando…' : 'Sin captura'}</div>
       <div class="yp-info">
@@ -267,6 +268,7 @@ function pintarYape() {
         ${x.estado !== 'aprobada' ? `<div class="yp-acc">
           <button class="btn-main" type="button" data-yp="aprobar">Sí me llegó · Aprobar</button>
           ${x.estado !== 'rechazada' ? '<button class="btn-ghost rech" type="button" data-yp="rechazar">No me llegó · Rechazar</button>' : ''}
+          ${x.estado === 'rechazada' ? '<button class="btn-ghost rech" type="button" data-borrar>Borrar</button>' : ''}
           ${x.captura ? '<button class="btn-ghost" type="button" data-leer>' + (x.lectura ? 'Leer otra vez' : 'Leer con IA') + '</button>' : ''}
         </div>` : ''}
       </div>
@@ -279,7 +281,8 @@ function pintarYape() {
     const d = dia(x.creado), g = grupos[grupos.length - 1];
     if (g && g.d === d) g.l.push(x); else grupos.push({ d, l: [x] });
   });
-  caja.innerHTML = grupos.map(g => {
+  const masivo = YP.ver === 'rechazadas' && !q ? `<div class="yp-borrar-todo"><span>Borra la captura y la compra deja de salir aquí. El alumno sigue contando como «tiene una rechazada» 30 días.</span><button class="btn-ghost rech" type="button" id="ypBorrarTodo">Borrar las ${F.length} rechazadas</button></div>` : '';
+  caja.innerHTML = masivo + grupos.map(g => {
     const ok = g.l.filter(x => x.estado === 'aprobada' && !x.quitado), rev = g.l.filter(x => x.estado === 'revision').length;
     const suma = ok.reduce((t, x) => t + (+x.monto || 0), 0);
     const nom = g.d === hoy ? 'Hoy' : g.d === ayer ? 'Ayer' : new Date(g.d + 'T12:00:00').toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'short' });
@@ -433,6 +436,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('#ypPausaGuardar')) { ypPausa(true); return; }
   const cp2 = e.target.closest('#ypCompensar'); if (cp2) { ypCompensar(cp2); return; }
   if (e.target.closest('#ypRegistrar')) { ypRegistrar(); return; }
+  const br = e.target.closest('[data-borrar]'); if (br) { ypBorrar([+br.closest('[data-id]').dataset.id], br); return; }
+  const bt = e.target.closest('#ypBorrarTodo'); if (bt) { ypBorrar((YP.d.recargas || []).filter(x => x.estado === 'rechazada').map(x => x.id), bt); return; }
   const lr = e.target.closest('[data-leer]'); if (lr) { ypLeer(lr); return; }
   if (e.target.closest('#ypIa')) { ypConfig({ ia: !(YP.d.ajustes || {}).ia }).catch(() => {}); return; }
   const b = e.target.closest('[data-yp]');
@@ -590,4 +595,24 @@ function ypAchicar(file) {
     img.onerror = () => { URL.revokeObjectURL(url); mal(new Error('No se pudo abrir la imagen')); };
     img.src = url;
   });
+}
+
+// ---------- Borrar compras rechazadas (y su captura) · supabase/159 ----------
+async function ypBorrar(ids, b) {
+  if (!ids.length) return;
+  const n = ids.length;
+  if (!confirm(n === 1 ? '¿Borrar esta compra rechazada y su captura? No se puede deshacer.' : '¿Borrar las ' + n + ' compras rechazadas y sus capturas? No se puede deshacer.')) return;
+  const t = b.textContent; b.disabled = true; b.textContent = 'Borrando…';
+  try {
+    const c = await MCAuth.listo;
+    const { data, error } = await c.rpc('yape_borrar', { p_ids: ids });
+    if (error) throw error;
+    const caps = (data && data.capturas) || [];
+    if (caps.length) { const r = await c.storage.from('yape').remove(caps); if (r.error) console.warn('Capturas', r.error); caps.forEach(p => delete YP.urls[p]); }
+    toast((data.borradas === 1 ? '1 compra borrada' : data.borradas + ' compras borradas') + (caps.length ? ' · ' + caps.length + (caps.length === 1 ? ' captura' : ' capturas') + ' liberada' + (caps.length === 1 ? '' : 's') : ''));
+    cargarYape();
+  } catch (e) {
+    toast(/yape_borrar|function/i.test(e.message || '') ? 'Falta correr el SQL 159 en Supabase.' : 'No se pudo borrar: ' + (e.message || ''), true);
+    b.disabled = false; b.textContent = t;
+  }
 }
