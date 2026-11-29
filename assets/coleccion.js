@@ -152,7 +152,9 @@
     { t: 't3', nom: 'T3 Caral', sem: '2026-11-30', piezas: ['foto', 'banner'], bn: 'Valle de Supe',
       fig: [['la', 'Anchoveta'], ['la', 'Shicra'], ['el', 'Algodón'], ['la', 'Flauta de hueso'], ['el', 'Fuego sagrado'], ['la', 'Plaza circular'], ['la', 'Pirámide Mayor']] },
     { t: 't4', nom: 'T4 Chavín', sem: '2026-12-07', piezas: ['foto', 'banner'], bn: 'Templo de Chavín',
-      fig: [['el', 'Pututo'], ['la', 'Serpiente'], ['el', 'San Pedro'], ['el', 'Halcón'], ['la', 'Cabeza clava'], ['el', 'Felino'], ['el', 'Lanzón']] }
+      fig: [['el', 'Pututo'], ['la', 'Serpiente'], ['el', 'San Pedro'], ['el', 'Halcón'], ['la', 'Cabeza clava'], ['el', 'Felino'], ['el', 'Lanzón']] },
+    { t: 't5', nom: 'T5 Paracas', sem: '2026-12-14', piezas: ['foto', 'banner'], bn: 'Bahía de Paracas',
+      fig: [['el', 'Lobo marino'], ['el', 'Pelícano'], ['la', 'Concha'], ['el', 'Fardo funerario'], ['el', 'Manto bordado'], ['el', 'Ser Oculado'], ['el', 'Candelabro']] }
   ];
   // rango, nombre, n de RANGO_XP, XP de la semana para llegar (tabla desde el 16-11-2026, assets/rango.js), rareza, colores (texto, fondo, borde, brillo)
   var TRANGOS = [
