@@ -192,7 +192,7 @@
   @media (max-width: 560px) { .modos { gap: 6px; } .modo { height: 52px; gap: 6px; font-size: 14px; } .modo svg { width: 20px; height: 20px; } .modo .m-em { width: 26px; height: 26px; } }
   .modo .m-cl { display: none; }
   @media (max-width: 560px) { .modo .m-lg { display: none; } .modo .m-cl { display: inline; } }
-  .am-c .mcb-pj-rosa { width: 112%; margin-left: -6%; }
+  .am-c .mcb-pj-astra { width: 112%; margin-left: -6%; }
   .modo.on[data-modo="amigos"] { background: linear-gradient(180deg, #ff8fb6, #E0457A); border-color: #a3245a; color: #fff; box-shadow: 0 0 22px rgba(255,105,160,.45); }
   /* Amigos del Búho (temporada de Navidad) */
   .am-hero { position: relative; overflow: hidden; text-align: center; padding: 26px 18px 22px; border-radius: 22px; margin-bottom: 14px;
@@ -371,8 +371,7 @@
 <script src="assets/coleccion.js?v=213"></script>
 <script src="assets/tarjeta-perfil.js?v=210"></script>
 <script src="assets/buho/buho-datos.js"></script>
-<script src="assets/buho/rosa-datos.js"></script>
-<script src="assets/buho/luna-datos.js"></script>
+<script src="assets/buho/astra-datos.js"></script>
 <script src="assets/buho/buho-vivo.js"></script>
 </head>
 <body>
@@ -660,11 +659,10 @@
     { id: 'buho', pj: '', nom: 'Nova', tag: 'La mascota', c: 'rgba(151,205,71,.28)', tc: '#C6E000', desc: 'Te acompaña en cada estudio. Le encanta cantar y bailar, y si le haces cosquillas se ríe.', dice: ['¡A estudiar!', '¿Otra práctica?', '¡Tú puedes!'],
       // Sus aspectos son los del catálogo de Mi colección (espacio «buho»)
       aspectos: function () { return C.items('buho').filter(function (x) { return !x.pj; }).map(function (x) { return { id: x.id, nom: x.nom, rareza: x.rareza, item: x, pj: x.id === 'buho-clasico' ? '' : null }; }); } },
-    { id: 'rosa', pj: 'rosa', nom: 'Búha Rosa', tag: 'Nueva · Navidad', c: 'rgba(255,120,170,.32)', tc: '#FF8FB6', desc: 'La mejor amiga de Nova. Lleva una flor y siempre saluda con alegría.', dice: ['¡Hola, cachimbo!', '¡Feliz Navidad!', '¡Vamos juntos!'],
-      // Sus aspectos son ítems de la colección que se regalan desde el panel (buho-rosa, buho-rosa-navidad)
-      aspectos: function () { return [['buho-rosa', 'Clásica'], ['buho-rosa-navidad', 'Navidad']].map(function (k) { var x = C.item(k[0]); return x && { id: x.id, nom: k[1], rareza: x.rareza, item: x, pj: x.pj, desc: x.desc }; }).filter(Boolean); } },
-    { id: 'luna', pj: 'luna', nom: 'Luna', tag: 'Nueva', c: 'rgba(230,40,200,.30)', tc: '#FF4FD8', desc: 'Amiga de Nova. Mirada brillante, plumas magenta y siempre lista para celebrar.', dice: ['¡Vamos, tú puedes!', '¡Hoy toca brillar!', '¿Estudiamos juntas?'],
-      aspectos: function () { var x = C.item('buho-luna'); return x ? [{ id: x.id, nom: 'Clásica', rareza: x.rareza, item: x, pj: x.pj, desc: x.desc }] : []; } }
+    { id: 'astra', pj: 'astra', nom: 'Astra', tag: 'Nueva', c: 'rgba(230,40,200,.30)', tc: '#FF4FD8', desc: 'La mejor amiga de Nova. Mirada brillante, plumas magenta y siempre lista para celebrar.', dice: ['¡Vamos, tú puedes!', '¡Hoy toca brillar!', '¿Estudiamos juntas?'],
+      // Su aspecto es un ítem de la colección que se regala desde el panel (buho-rosa: el id quedó de la Búha Rosa, a quien reemplazó)
+      aspectos: function () { var x = C.item('buho-rosa'); return x ? [{ id: x.id, nom: 'Clásica', rareza: x.rareza, item: x, pj: x.pj, desc: x.desc }] : []; } },
+    { id: '?', nom: 'Muy pronto', tag: 'Sorpresa', c: 'rgba(120,110,170,.2)', tc: '#A99FC8', desc: 'Un nuevo amigo llega esta Navidad. ¿Quién será?' }
   ];
   var amListo = false, amVer = null, amAsp = {};
   // Un personaje: el animado por capas (pj) o la imagen del disfraz del catálogo
