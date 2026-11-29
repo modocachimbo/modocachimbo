@@ -56,7 +56,7 @@
     { id: 'buho-einstein', espacio: 'buho', nom: 'Einstein', rareza: 'raro', regla: { tipo: 'gratis' }, img: 'ciencia-tecnologia', area: 'Ciencia y Tecnología', desc: 'El genio de la relatividad. Te acompaña en Ciencia y Tecnología.' },
     { id: 'buho-inca', espacio: 'buho', nom: 'Inca', rareza: 'epico', regla: { tipo: 'gratis' }, img: 'ciencias-sociales', area: 'Ciencias Sociales', desc: 'Con mascaipacha y unku. Te acompaña en Ciencias Sociales.' },
     // Amigos del Búho (pj = personaje animado por capas, assets/buho/rosa-datos.js). Solo de regalo (panel → Regalos)
-    { id: 'buho-rosa', espacio: 'buho', nom: 'Búha Rosa', rareza: 'epico', regla: { tipo: 'regalo' }, pj: 'rosa', foto: 'rosa', desc: 'La mejor amiga del Búho. Lleva una flor y siempre saluda con alegría.' },
+    { id: 'buho-rosa', espacio: 'buho', nom: 'Búha Rosa', rareza: 'epico', regla: { tipo: 'regalo' }, pj: 'rosa', foto: 'rosa', desc: 'La mejor amiga de Nova. Lleva una flor y siempre saluda con alegría.' },
     { id: 'buho-rosa-navidad', espacio: 'buho', nom: 'Búha Rosa · Navidad', rareza: 'evento', regla: { tipo: 'regalo' }, pj: 'rosa-navidad', foto: 'rosa-navidad', desc: 'Gorro de Papá Noel, bufanda y capa roja.' },
     { id: 'buho-birrete', espacio: 'buho', nom: 'Birrete de ingresante', rareza: 'legendario', regla: { tipo: 'regalo' }, desc: 'Para quien ya ingresó a la universidad. Te lo entregamos cuando nos cuentes que ingresaste.' },
 

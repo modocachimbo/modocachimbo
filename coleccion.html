@@ -394,7 +394,7 @@
       <nav class="modos" role="tablist">
         <button type="button" class="modo" data-modo="estilo" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg><span>Mi estilo</span></button>
         <button type="button" class="modo" data-modo="rangos" role="tab"><span class="m-em" id="mEm" aria-hidden="true"></span><span>Rangos</span></button>
-        <button type="button" class="modo" data-modo="amigos" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4c1 1 2 1.5 3 1.5S12 5 13 4c1 1 2 1.5 3 1.5S18 5 19 4v6a6 6 0 0 1-12 0z" transform="translate(-3 3)"/><path d="M15 9c.6.6 1.3 1 2 1s1.4-.4 2-1v4a4 4 0 0 1-6 3.4"/></svg><span><span class="m-lg">El </span>Búho<span class="m-lg"> y sus amigos</span><span class="m-cl"> y amigos</span></span></button>
+        <button type="button" class="modo" data-modo="amigos" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4c1 1 2 1.5 3 1.5S12 5 13 4c1 1 2 1.5 3 1.5S18 5 19 4v6a6 6 0 0 1-12 0z" transform="translate(-3 3)"/><path d="M15 9c.6.6 1.3 1 2 1s1.4-.4 2-1v4a4 4 0 0 1-6 3.4"/></svg><span>Nova<span class="m-lg"> y sus amigos</span><span class="m-cl"> y amigos</span></span></button>
       </nav>
 
       <div id="vEstilo">
@@ -433,7 +433,7 @@
         <section class="am-hero">
           <div class="am-nieve" aria-hidden="true"></div>
           <small>Navidad en Modo Cachimbo</small>
-          <h2>El Búho y sus amigos</h2>
+          <h2>Nova y sus amigos</h2>
           <p>Elige con quién estudias en el inicio y con qué aspecto. Toca a cada uno.</p>
         </section>
         <div class="am-grid" id="amGrid"></div>
@@ -656,10 +656,10 @@
      Cada amigo se arma y se mueve igual que el Búho (assets/buho/buho-vivo.js).
      Para sumar uno: sus capas en assets/buho/<id>-datos.js (MCBuhoAmigos.<id>) y una fila aquí. */
   var AMIGOS = [
-    { id: 'buho', pj: '', nom: 'Búho', tag: 'El de siempre', c: 'rgba(151,205,71,.28)', tc: '#C6E000', desc: 'Te acompaña desde el primer día. Le encanta cantar con sus lentes de sol.', dice: ['¡A estudiar!', '¿Otra práctica?', '¡Tú puedes!'],
+    { id: 'buho', pj: '', nom: 'Nova', tag: 'La mascota', c: 'rgba(151,205,71,.28)', tc: '#C6E000', desc: 'Te acompaña en cada estudio. Le encanta cantar y bailar, y si le haces cosquillas se ríe.', dice: ['¡A estudiar!', '¿Otra práctica?', '¡Tú puedes!'],
       // Sus aspectos son los del catálogo de Mi colección (espacio «buho»)
       aspectos: function () { return C.items('buho').filter(function (x) { return !x.pj; }).map(function (x) { return { id: x.id, nom: x.nom, rareza: x.rareza, item: x, pj: x.id === 'buho-clasico' ? '' : null }; }); } },
-    { id: 'rosa', pj: 'rosa', nom: 'Búha Rosa', tag: 'Nueva · Navidad', c: 'rgba(255,120,170,.32)', tc: '#FF8FB6', desc: 'La mejor amiga del Búho. Lleva una flor y siempre saluda con alegría.', dice: ['¡Hola, cachimbo!', '¡Feliz Navidad!', '¡Vamos juntos!'],
+    { id: 'rosa', pj: 'rosa', nom: 'Búha Rosa', tag: 'Nueva · Navidad', c: 'rgba(255,120,170,.32)', tc: '#FF8FB6', desc: 'La mejor amiga de Nova. Lleva una flor y siempre saluda con alegría.', dice: ['¡Hola, cachimbo!', '¡Feliz Navidad!', '¡Vamos juntos!'],
       // Sus aspectos son ítems de la colección que se regalan desde el panel (buho-rosa, buho-rosa-navidad)
       aspectos: function () { return [['buho-rosa', 'Clásica'], ['buho-rosa-navidad', 'Navidad']].map(function (k) { var x = C.item(k[0]); return x && { id: x.id, nom: k[1], rareza: x.rareza, item: x, pj: x.pj, desc: x.desc }; }).filter(Boolean); } },
     { id: '?', nom: 'Muy pronto', tag: 'Sorpresa', c: 'rgba(120,110,170,.2)', tc: '#A99FC8', desc: 'Un nuevo amigo llega esta Navidad. ¿Quién será?' }
