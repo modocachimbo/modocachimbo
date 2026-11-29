@@ -148,7 +148,9 @@
     { t: 't1', nom: 'T1 Nazca', sem: '2026-11-16', fig: [['la', 'Lagartija'], ['la', 'Araña'], ['el', 'Árbol'], ['la', 'Ballena'], ['el', 'Mono'], ['el', 'Cóndor'], ['el', 'Colibrí']] },
     // piezas: qué da la temporada (sin piezas: foto, banner y marco). bn: nombre del banner (sin bn: «Líneas de …»)
     { t: 't2', nom: 'T2 Machu Picchu', sem: '2026-11-23', piezas: ['foto', 'banner'], bn: 'Cielo inca',
-      fig: [['la', 'Llama'], ['el', 'Quipu'], ['los', 'Andenes'], ['la', 'Chakana'], ['el', 'Tumi de oro'], ['el', 'Intihuatana'], ['', 'Machu Picchu']] }
+      fig: [['la', 'Llama'], ['el', 'Quipu'], ['los', 'Andenes'], ['la', 'Chakana'], ['el', 'Tumi de oro'], ['el', 'Intihuatana'], ['', 'Machu Picchu']] },
+    { t: 't3', nom: 'T3 Caral', sem: '2026-11-30', piezas: ['foto', 'banner'], bn: 'Valle de Supe',
+      fig: [['la', 'Anchoveta'], ['la', 'Shicra'], ['el', 'Algodón'], ['la', 'Flauta de hueso'], ['el', 'Fuego sagrado'], ['la', 'Plaza circular'], ['la', 'Pirámide Mayor']] }
   ];
   // rango, nombre, n de RANGO_XP, XP de la semana para llegar (tabla desde el 16-11-2026, assets/rango.js), rareza, colores (texto, fondo, borde, brillo)
   var TRANGOS = [
