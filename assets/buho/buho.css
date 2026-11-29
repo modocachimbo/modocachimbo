@@ -166,3 +166,5 @@
 /* Nuevo Búho celebrando (cosquillas): alterna sus dibujos de alas arriba y alas abiertas */
 .mcb-logro .mcb-l-abiertas{opacity:0;animation:mcb-aleteoImg .36s steps(1,end) infinite}
 @keyframes mcb-aleteoImg{0%{opacity:0}50%{opacity:1}}
+.mcb-logro .mcb-l-arriba{animation:mcb-aleteoImg2 .36s steps(1,end) infinite}
+@keyframes mcb-aleteoImg2{0%{opacity:1}50%{opacity:0}}
