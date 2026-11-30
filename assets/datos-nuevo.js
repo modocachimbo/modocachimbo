@@ -64,7 +64,8 @@
     abierto = true;
     if (!document.getElementById('dnCss')) { var st = document.createElement('style'); st.id = 'dnCss'; st.textContent = CSS; document.head.appendChild(st); }
     var u = MCAuth.usuario() || {}, m = u.user_metadata || {};
-    var nuevo = !p.apodo && !p.carrera && !p.modalidad;
+    var nuevo = !p.apodo && !p.carrera && !p.modalidad, completo = !falta(p);
+    var BOTON = completo ? 'Continuar estudiando' : 'Empezar a estudiar';
 
     var fondo = el('div', 'dn-fondo'); fondo.id = 'dnFondo';
     fondo.setAttribute('role', 'dialog'); fondo.setAttribute('aria-modal', 'true'); fondo.setAttribute('aria-labelledby', 'dnTit');
@@ -72,8 +73,9 @@
     var top = el('div', 'dn-top');
     var img = el('img'); img.src = BASE + 'assets/buho/avatar/clasico.webp'; img.alt = ''; top.appendChild(img);
     var tx = el('div');
-    var h = el('h2', null, nuevo ? '¡Bienvenido, cachimbo!' : 'Completa tus datos'); h.id = 'dnTit'; tx.appendChild(h);
-    tx.appendChild(el('p', null, nuevo ? 'Antes de empezar, cuéntanos quién eres y a qué postulas. Toma menos de un minuto.' : 'Te faltan unos datos para seguir. Toma menos de un minuto.'));
+    var h = el('h2', null, completo ? 'Revisa tus datos' : nuevo ? '¡Bienvenido, cachimbo!' : 'Completa tus datos'); h.id = 'dnTit'; tx.appendChild(h);
+    tx.appendChild(el('p', null, completo ? 'Confirma que estén bien. Si algo cambió, corrígelo aquí.'
+      : nuevo ? 'Antes de empezar, cuéntanos quién eres y a qué postulas. Toma menos de un minuto.' : 'Te faltan unos datos para seguir. Toma menos de un minuto.'));
     top.appendChild(tx); caja.appendChild(top);
 
     function campo(id, etiqueta, nota) {
@@ -115,7 +117,7 @@
     });
     cM.appendChild(mod);
 
-    var ir = el('button', 'dn-ir', 'Empezar a estudiar'); ir.type = 'submit'; caja.appendChild(ir);
+    var ir = el('button', 'dn-ir', BOTON); ir.type = 'submit'; caja.appendChild(ir);
     var msg = el('p', 'dn-msg'); msg.setAttribute('role', 'status'); caja.appendChild(msg);
     caja.appendChild(el('p', 'dn-pie', 'Podrás cambiarlos cuando quieras en tu Perfil.'));
 
@@ -138,6 +140,8 @@
         var f = primero.querySelector('input,select,button'); if (f) f.focus();
         return;
       }
+      // Ya estaba completo y no cambió nada: solo se cierra
+      if (completo && d.nombre === String(p.nombre || '').trim() && d.apodo === String(p.apodo || '').trim() && d.carrera === p.carrera && d.modalidad === p.modalidad) { cerrar(); return; }
       ir.disabled = true; ir.textContent = 'Guardando…';
       MCAuth.guardarPerfil(d).then(function () {
         if (window.MCSonido && MCSonido.toque) try { MCSonido.toque(); } catch (x) {}
@@ -152,11 +156,12 @@
         msg.textContent = c === 'sesion-vencida' ? 'Tu sesión venció. Cierra sesión y vuelve a ingresar.'
           : c === '23514' ? 'Algún dato no es válido. Revísalo e inténtalo otra vez.'
           : 'No se pudo guardar. Revisa tu conexión e inténtalo otra vez.';
-        ir.disabled = false; ir.textContent = 'Empezar a estudiar';
+        ir.disabled = false; ir.textContent = BOTON;
       });
     });
 
     function cerrar() {
+      marcarVisto();
       fondo.remove(); document.documentElement.style.overflow = ''; abierto = false;
       document.dispatchEvent(new CustomEvent('mc:datos-completos'));
     }
@@ -186,10 +191,14 @@
     }, 60);
   }
 
+  // A todos les sale una vez para revisar sus datos (en este dispositivo); al que le falta algo, siempre
+  function claveVisto() { var u = MCAuth.usuario(); return u ? 'mc_datos_ok:' + u.id : ''; }
+  function visto() { try { return !!localStorage.getItem(claveVisto()); } catch (e) { return true; } }
+  function marcarVisto() { try { localStorage.setItem(claveVisto(), String(Date.now())); } catch (e) {} }
   function revisarAlumno(u) {
     if (!u || abierto) return;
     MCAuth.perfil().then(function (p) {
-      if (!p || !falta(p)) return;
+      if (!p || (!falta(p) && visto())) return;
       return cargarCarreras().then(function (C) { abrir(p, C); });
     }).catch(function () {});
   }
