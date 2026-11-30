@@ -66,17 +66,65 @@
   .prog .bar { flex: 1; height: 12px; border-radius: 99px; background: var(--b); overflow: hidden; }
   .prog .bar i { display: block; height: 100%; width: 0; background: var(--voc); border-radius: 99px; transition: width .25s; }
   .prog small { color: var(--d); font-weight: 700; min-width: 44px; text-align: right; }
-  .ilus { height: 140px; border-radius: 20px; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c) 28%, transparent), transparent 65%), var(--s); border: 1px solid var(--b); display: grid; place-items: center; margin-bottom: 18px; }
-  .ilus svg { width: 78px; height: 78px; stroke: var(--c); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .preg-lbl { color: var(--d); font-size: 14px; margin-bottom: 4px; }
-  .preg { font-size: 25px; line-height: 1.2; margin-bottom: 18px; min-height: 2.4em; }
+  .pq.entra > * { animation: pqIn .38s cubic-bezier(.2, .8, .3, 1) both; }
+  .pq.entra > :last-child { animation-delay: .05s; }
+  @keyframes pqIn { from { opacity: 0; transform: translateY(12px); } }
+  .ilus { --c: var(--voc); position: relative; overflow: hidden; height: 168px; border-radius: 24px; margin-bottom: 20px; display: grid; place-items: center;
+    background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--c) 22%, transparent), transparent 60%), linear-gradient(160deg, var(--s2), var(--s));
+    border: 1px solid color-mix(in srgb, var(--c) 30%, var(--b)); box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 20px 50px -30px var(--c); }
+  .ilus::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--c) 40%, transparent) 1px, transparent 1.4px); background-size: 18px 18px;
+    -webkit-mask: radial-gradient(circle at 50% 50%, #000, transparent 70%); mask: radial-gradient(circle at 50% 50%, #000, transparent 70%); opacity: .45; }
+  .orbe { position: relative; width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center; animation: flota 4s ease-in-out infinite;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 30%, transparent), color-mix(in srgb, var(--c) 8%, var(--s)) 70%);
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); box-shadow: 0 0 40px -6px color-mix(in srgb, var(--c) 55%, transparent); }
+  .orbe::before, .orbe::after { content: ''; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--c) 35%, transparent); animation: gira 24s linear infinite; }
+  .orbe::after { inset: -30px; border-style: solid; border-color: color-mix(in srgb, var(--c) 14%, transparent); animation: none; }
+  @keyframes flota { 50% { transform: translateY(-6px); } }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .ilus svg { width: 54px; height: 54px; stroke: var(--c); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c) 60%, transparent)); }
+  /* Ilustración de la pregunta (assets/vocacional-ilus.js) */
+  .esc-w { position: relative; display: grid; place-items: center; animation: flota 4s ease-in-out infinite; }
+  .esc-w::before { content: ''; position: absolute; width: 120%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 22%, transparent), transparent 65%); }
+  .ilus svg.esc { position: relative; width: 136px; height: 136px; stroke: var(--c); fill: none; stroke-width: 3; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 45%, transparent)); }
+  .esc .f { fill: var(--c); fill-opacity: .18; stroke: none; } .esc .s { fill: var(--c); stroke: none; }
+  .esc .t { stroke: var(--t); stroke-opacity: .75; } .esc .g { stroke-opacity: .35; }
+  .esc path, .esc circle, .esc rect, .esc ellipse { stroke-dasharray: 100; animation: traza 1.1s cubic-bezier(.4, 0, .2, 1) both; }
+  .esc .f, .esc .s { animation: aparece .6s ease .5s both; }
+  @keyframes traza { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @keyframes aparece { from { opacity: 0; transform: scale(.9); } }
+  .esc .f, .esc .s { transform-box: fill-box; transform-origin: center; }
+  .preg-lbl { display: inline-block; color: var(--voc); font: 800 12px 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+  .preg { font-size: 26px; line-height: 1.15; margin-bottom: 20px; min-height: 2.3em; letter-spacing: -.01em; text-wrap: balance; }
   .opc { display: grid; gap: 9px; }
-  .opc button { display: flex; align-items: center; gap: 12px; width: 100%; background: var(--s); border: 2px solid var(--b); border-radius: 16px; padding: 10px 14px; font: 800 16px Nunito, sans-serif; text-align: left; transition: border-color .15s, background .15s; }
-  .opc button svg { width: 32px; height: 32px; flex: none; }
-  .opc button.sel { border-color: var(--voc); background: rgba(46,230,214,.09); box-shadow: 0 3px 0 #0d8f86; }
-  .pie { display: flex; justify-content: space-between; align-items: center; color: var(--f); font-size: 13px; margin-top: 14px; }
-  .pie button { background: none; border: 0; color: var(--d); font-weight: 700; padding: 6px 0; }
-  .pie button:disabled { opacity: .35; }
+  .opc button { --oc: var(--voc); position: relative; display: flex; align-items: center; gap: 13px; width: 100%; text-align: left; padding: 11px 14px; border-radius: 16px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--s2) 70%, transparent), var(--s)); border: 1px solid var(--b);
+    font: 800 16px Nunito, sans-serif; transition: border-color .18s, background .18s, transform .18s, box-shadow .18s; }
+  .opc button svg { width: 30px; height: 30px; flex: none; transition: transform .2s; }
+  .opc button kbd { margin-left: auto; min-width: 24px; height: 24px; display: none; place-items: center; border-radius: 7px; border: 1px solid var(--b); color: var(--f); font: 700 12px Inter, sans-serif; transition: .18s; }
+  @media (hover: hover) {
+    .opc button:hover { border-color: color-mix(in srgb, var(--oc) 55%, var(--b)); transform: translateX(3px); }
+    .opc button:hover svg { transform: scale(1.1) rotate(-4deg); }
+    .opc button kbd { display: grid; }
+  }
+  .opc button.sel { border-color: var(--oc); background: color-mix(in srgb, var(--oc) 13%, var(--s)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--oc) 16%, transparent), 0 10px 24px -14px var(--oc); }
+  .opc button.sel svg { transform: scale(1.15); }
+  .opc button.sel kbd { background: var(--oc); border-color: var(--oc); color: #0B0818; }
+  .opc button.pop { animation: pop .3s ease; }
+  @keyframes pop { 40% { transform: scale(.97); } }
+  .nav { display: grid; grid-template-columns: auto 1fr; gap: 10px; margin-top: 18px; }
+  .nav button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; padding: 13px 18px; font: 900 16px Nunito, sans-serif; transition: transform .12s, box-shadow .12s, opacity .2s, filter .2s; }
+  .nav button svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  .nav .ant { background: var(--s2); color: var(--l); border: 2px solid color-mix(in srgb, var(--l) 40%, var(--b)); box-shadow: 0 4px 0 color-mix(in srgb, var(--l) 22%, var(--bg)); }
+  .nav .sig { position: relative; overflow: hidden; border: 0; color: var(--lt); background: linear-gradient(180deg, color-mix(in srgb, var(--l) 82%, #fff), var(--l)); box-shadow: 0 4px 0 var(--l-d), 0 12px 26px -12px var(--l); }
+  .nav .sig::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-18deg); }
+  .nav .sig.listo::after { animation: brillo 2.4s ease-in-out .3s infinite; }
+  @keyframes brillo { 0% { left: -60%; } 45%, 100% { left: 130%; } }
+  @media (hover: hover) { .nav .sig:hover:not(:disabled) svg { transform: translateX(3px); } .nav .ant:hover:not(:disabled) svg { transform: translateX(-3px); } }
+  .nav button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--l-d); }
+  .nav button:disabled { opacity: .35; filter: saturate(.4); cursor: default; box-shadow: none; }
+  .pie { display: flex; justify-content: center; align-items: center; gap: 5px; color: var(--f); font-size: 12.5px; margin-top: 12px; }
+  .pie svg { width: 14px; height: 14px; stroke: var(--voc); fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: reduce) { .esc *, .esc-w, .orbe, .orbe::before, .pq.entra > * { animation: none; } }
 
   /* Resultado */
   .res-cab { text-align: center; margin-bottom: 16px; }
@@ -117,10 +165,19 @@
     .intro .acc { grid-template-columns: 1fr 1fr; }
     .intro .acc .btn2:only-child, .intro .acc .btn:only-child { grid-column: 1 / -1; }
     .pq { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 980px; margin: 10px auto; align-items: center; }
-    .prog { max-width: 980px; margin: 0 auto 22px; }
-    .ilus { height: 340px; margin: 0; }
-    .ilus svg { width: 150px; height: 150px; }
-    .preg { font-size: 32px; }
+    .prog { max-width: 980px; margin: 0 auto 18px; }
+    .ilus { height: clamp(260px, calc(100vh - 230px), 400px); margin: 0; }
+    .wrap:has(> #vPreg:not([hidden])) { padding-top: 18px; padding-bottom: 16px; }
+    .preg-lbl { margin-bottom: 4px; }
+    .opc { gap: 8px; }
+    .opc button { padding: 9px 14px; }
+    .nav { margin-top: 14px; }
+    .pie { margin-top: 8px; }
+    .orbe { width: 190px; height: 190px; }
+    .orbe::before { inset: -24px; } .orbe::after { inset: -52px; }
+    .ilus svg { width: 92px; height: 92px; }
+    .ilus svg.esc { width: min(270px, calc(100vh - 330px)); height: auto; aspect-ratio: 1; stroke-width: 2.6; }
+    .preg { font-size: 34px; min-height: 0; margin-bottom: 16px; }
     .grid2 { grid-template-columns: 1fr 1.15fr; align-items: start; }
     .acc2 { grid-template-columns: 1fr 1fr; }
   }
@@ -172,7 +229,11 @@
         <p class="preg-lbl">¿Qué tanto te gustaría…</p>
         <h2 class="preg tit" id="pregTx"></h2>
         <div class="opc" id="opc"></div>
-        <div class="pie"><button type="button" id="atras">‹ Anterior</button><span>Se guarda solo, puedes seguir luego</span></div>
+        <div class="nav">
+          <button type="button" class="ant" id="atras"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Atrás</button>
+          <button type="button" class="sig" id="sigue"><span id="sigTx">Siguiente</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <p class="pie"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Se guarda solo, puedes seguir luego</p>
       </div>
     </div>
   </section>
@@ -209,6 +270,7 @@
 <script src="assets/carreras.js"></script>
 <script src="assets/auth.js"></script>
 <script src="assets/vocacional.js"></script>
+<script src="assets/vocacional-ilus.js"></script>
 <script>
 (function () {
   var V = window.MCVocacional, $ = function (id) { return document.getElementById(id); };
@@ -262,25 +324,32 @@
 
   // Preguntas
   CARAS.forEach(function (x, k) {
-    var b = el('button'); b.type = 'button'; b.innerHTML = cara(k); b.appendChild(document.createTextNode(x.tx));
+    var b = el('button'); b.type = 'button'; b.style.setProperty('--oc', x.c); b.innerHTML = cara(k); b.appendChild(document.createTextNode(x.tx));
     b.onclick = function () { responder(k + 1); };
     $('opc').appendChild(b);
   });
-  var avanzando = null;
+  var avanzando = null, ultimaI = -1;
   function pintarPregunta() {
     var i = Math.min(estado.i, N - 1), p = V.PREGUNTAS[i];
     $('pregTx').textContent = p.texto + '?';
     $('cuenta').textContent = (i + 1) + '/' + N;
     $('barra').style.width = (i / N * 100) + '%';
     $('ilus').style.setProperty('--c', V.TIPOS[p.tipo].color);
-    $('ilus').innerHTML = '<svg viewBox="0 0 24 24">' + ICONOS[p.tipo] + '</svg>';
+    var dib = window.MCVocIlus && MCVocIlus(i);
+    $('ilus').innerHTML = (dib ? '<div class="esc-w">' + dib + '</div>' : '<div class="orbe"><svg viewBox="0 0 24 24">' + ICONOS[p.tipo] + '</svg></div>');
+    // El dibujo se va trazando al aparecer
+    Array.prototype.forEach.call($('ilus').querySelectorAll('.esc path, .esc circle, .esc rect, .esc ellipse'), function (e) { e.setAttribute('pathLength', '100'); });
+    if (i !== ultimaI) { var pq = $('ilus').parentNode; pq.classList.remove('entra'); void pq.offsetWidth; pq.classList.add('entra'); ultimaI = i; }
     Array.prototype.forEach.call($('opc').children, function (b, k) { b.classList.toggle('sel', estado.resp[i] === k + 1); });
     $('atras').disabled = i === 0;
+    var resp = !!estado.resp[i];
+    $('sigue').disabled = !resp; $('sigue').classList.toggle('listo', resp);
+    $('sigTx').textContent = estado.resp.filter(function (v) { return v; }).length >= N && i === N - 1 ? 'Ver mi resultado' : 'Siguiente';
   }
   function responder(v) {
     if (avanzando) return;
     var i = estado.i; estado.resp[i] = v;
-    Array.prototype.forEach.call($('opc').children, function (b, k) { b.classList.toggle('sel', k + 1 === v); });
+    Array.prototype.forEach.call($('opc').children, function (b, k) { b.classList.toggle('sel', k + 1 === v); b.classList.toggle('pop', k + 1 === v); });
     avanzando = setTimeout(function () {
       avanzando = null;
       // Siguiente sin responder (por si volvió atrás)
@@ -288,8 +357,20 @@
       if (sig >= N) { for (sig = 0; sig < N && estado.resp[sig]; sig++); }
       if (sig >= N) { estado.i = N - 1; guardar(GUARDA, estado); terminar(); return; }
       estado.i = sig; guardar(GUARDA, estado); pintarPregunta();
-    }, 260);
+    }, 320);
   }
+  // En PC: teclas 1–5 para responder, ← para volver
+  document.addEventListener('keydown', function (e) {
+    if ($('vPreg').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key >= '1' && e.key <= '5') { e.preventDefault(); responder(+e.key); }
+    else if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); $('atras').click(); }
+    else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); $('sigue').click(); }
+  });
+  $('sigue').onclick = function () {
+    var i = estado.i; if (!estado.resp[i] || avanzando) return;
+    if (estado.resp.filter(function (v) { return v; }).length >= N && (i === N - 1 || $('sigTx').textContent !== 'Siguiente')) { terminar(); return; }
+    if (i < N - 1) { estado.i = i + 1; guardar(GUARDA, estado); pintarPregunta(); }
+  };
   $('atras').onclick = function () { if (estado.i > 0) { estado.i--; guardar(GUARDA, estado); pintarPregunta(); } };
 
   function terminar() {
