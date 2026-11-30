@@ -1,12 +1,12 @@
 -- =========================================================
--- Modo Cachimbo · Aspectos: Búho Verde (Nova), Rosa Antigua y Astra Navidad (Astra)
+-- Modo Cachimbo · Aspectos: Búho Verde (Nova), Rosa Antigua y Rosa Navidad (Astra)
 -- Cómo usarlo: Supabase → SQL Editor → New query → pega todo
 -- este archivo → Run. Se puede volver a correr sin problema.
 --
 --   · Búho Verde y Rosa Antigua (los de antes) son de VETERANOS: se dan a todas las
 --     cuentas que ya existen. Las cuentas nuevas ya no los reciben.
 --   · Astra pasa a ser gratis para todos (cuentas de ahora y nuevas), como Nova.
---   · Astra Navidad vuelve como aspecto de regalo (Panel → Regalos).
+--   · Rosa Navidad vuelve como aspecto de regalo (Panel → Regalos).
 -- =========================================================
 
 insert into public.coleccion_item (id, espacio, regla, visible, recurso, nom, rareza, img, descr) values
@@ -16,7 +16,7 @@ insert into public.coleccion_item (id, espacio, regla, visible, recurso, nom, ra
   ('buho-rosa-antigua', 'buho', '{"tipo":"evento","evento":"los primeros días de Modo Cachimbo","cinta":"Veterano"}', true, false,
    'Rosa Antigua', 'evento', 'assets/buho/rosa.webp',
    'La Búha Rosa de antes, con su flor. Siempre saluda con alegría.'),
-  ('buho-rosa-navidad', 'buho', '{"tipo":"regalo"}', true, false, 'Astra Navidad', 'evento', 'assets/buho/rosa-navidad.webp',
+  ('buho-rosa-navidad', 'buho', '{"tipo":"regalo"}', true, false, 'Rosa Navidad', 'evento', 'assets/buho/rosa-navidad.webp',
    'Gorro de Papá Noel, bufanda y capa roja.')
 on conflict (id) do update set
   espacio = excluded.espacio, regla = excluded.regla, visible = true, recurso = false,

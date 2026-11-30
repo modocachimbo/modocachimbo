@@ -62,7 +62,7 @@
     { id: 'buho-nova-verde', espacio: 'buho', nom: 'Búho Verde', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, pj: 'nova-verde', foto: 'nova-verde', desc: 'El búho verde de siempre, el que acompañó a Modo Cachimbo desde el inicio.' },
     // Aspectos de Astra (assets/buho/astra-navidad-datos.js). De regalo (panel → Regalos)
     { id: 'buho-rosa-antigua', espacio: 'buho', nom: 'Rosa Antigua', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, pj: 'rosa', foto: 'rosa', desc: 'La Búha Rosa de antes, con su flor. Siempre saluda con alegría.' },
-    { id: 'buho-rosa-navidad', espacio: 'buho', nom: 'Astra Navidad', rareza: 'evento', regla: { tipo: 'regalo' }, pj: 'rosa-navidad', foto: 'rosa-navidad', desc: 'Gorro de Papá Noel, bufanda y capa roja.' },
+    { id: 'buho-rosa-navidad', espacio: 'buho', nom: 'Rosa Navidad', rareza: 'evento', regla: { tipo: 'regalo' }, pj: 'rosa-navidad', foto: 'rosa-navidad', desc: 'Gorro de Papá Noel, bufanda y capa roja.' },
     { id: 'buho-birrete', espacio: 'buho', nom: 'Birrete de ingresante', rareza: 'legendario', regla: { tipo: 'regalo' }, desc: 'Para quien ya ingresó a la universidad. Te lo entregamos cuando nos cuentes que ingresaste.' },
 
     // Foto de perfil: la de tu tarjeta, tu perfil y los tops (el búho es la de siempre)
