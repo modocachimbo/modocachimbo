@@ -124,6 +124,19 @@
     .grid2 { grid-template-columns: 1fr 1.15fr; align-items: start; }
     .acc2 { grid-template-columns: 1fr 1fr; }
   }
+  /* PC y tablet echada: la presentación entra entera en la pantalla, sin bajar
+     (el alto que queda debajo de la barra de arriba, centrada) */
+  @media (min-width: 900px) and (min-aspect-ratio: 4/3) {
+    .wrap:has(> #vIntro:not([hidden])) { padding-top: 0; padding-bottom: 0; }
+    .intro { min-height: calc(100vh - 61px); min-height: calc(100dvh - 61px); margin: 0 auto; padding: 16px 0; box-sizing: border-box; }
+    .intro img { width: min(260px, 38vh); }
+    .intro h1 { font-size: clamp(32px, 6vh, 42px); margin: 6px 0; }
+    .intro p { font-size: 14.5px; }
+    .tipos { margin: 12px 0 2px; }
+    .datos { margin: 14px 0; }
+    .datos div { padding: 9px 6px; }
+    .intro .nota { margin-top: 10px; }
+  }
 </style>
 </head>
 <body>
