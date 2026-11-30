@@ -48,7 +48,14 @@
     '.dn-ir:active{transform:translateY(4px);box-shadow:0 1px 0 #8fa300}' +
     '.dn-ir:disabled{opacity:.6;cursor:default}' +
     '.dn-msg{min-height:18px;margin:10px 0 0;text-align:center;font-size:13px;font-weight:800;color:#FF8A94}' +
-    '.dn-pie{margin:6px 0 0;text-align:center;font-size:12px;font-weight:700;color:#6F6690}';
+    '.dn-pie{margin:6px 0 0;text-align:center;font-size:12px;font-weight:700;color:#6F6690}' +
+    '.dn-regalo{text-align:center}.dn-regalo>img{width:110px;height:110px;filter:drop-shadow(0 8px 22px rgba(198,224,0,.35));animation:dnSal .6s cubic-bezier(.2,1.4,.4,1)}' +
+    '.dn-regalo h2{margin:8px 0 4px;font:italic 900 34px/1 "Barlow Condensed",Nunito,sans-serif;text-transform:uppercase;color:#C6E000}' +
+    '.dn-regalo>p{margin:0 0 16px;font-size:15px;font-weight:700;color:#A99FC8}' +
+    '.dn-premios{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
+    '.dn-premio{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 8px;border-radius:18px;background:#211B3A;border:2px solid #3A3360;border-bottom-width:5px}' +
+    '.dn-premio .dn-ico{font-size:34px;line-height:1.1}.dn-premio b{font-size:17px;font-weight:900}.dn-premio small{font-size:12.5px;font-weight:700;color:#A99FC8}' +
+    '@keyframes dnSal{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}';
 
   function el(t, cls, txt) { var e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
@@ -134,9 +141,13 @@
       ir.disabled = true; ir.textContent = 'Guardando…';
       MCAuth.guardarPerfil(d).then(function () {
         if (window.MCSonido && MCSonido.toque) try { MCSonido.toque(); } catch (x) {}
-        fondo.remove(); document.documentElement.style.overflow = ''; abierto = false;
-        document.dispatchEvent(new CustomEvent('mc:datos-completos'));
-      }).catch(function (err) {
+        // Alumno nuevo: regalo de bienvenida (supabase/166: 1 día de Doble XP + 100 diamantes, una vez)
+        return MCAuth.listo.then(function (c) { return c.rpc('regalo_bienvenida'); })
+          .then(function (rr) { return rr && !rr.error && rr.data && rr.data.ok ? rr.data : null; }, function () { return null; });
+      }).then(function (regalo) {
+        if (regalo) { mostrarRegalo(regalo); return; }
+        cerrar();
+      }, function (err) { throw err; }).catch(function (err) {
         var c = err && err.code;
         msg.textContent = c === 'sesion-vencida' ? 'Tu sesión venció. Cierra sesión y vuelve a ingresar.'
           : c === '23514' ? 'Algún dato no es válido. Revísalo e inténtalo otra vez.'
@@ -144,6 +155,26 @@
         ir.disabled = false; ir.textContent = 'Empezar a estudiar';
       });
     });
+
+    function cerrar() {
+      fondo.remove(); document.documentElement.style.overflow = ''; abierto = false;
+      document.dispatchEvent(new CustomEvent('mc:datos-completos'));
+    }
+    function mostrarRegalo(g) {
+      caja.textContent = '';
+      caja.className = 'dn dn-regalo';
+      var im = el('img'); im.src = BASE + 'assets/buho/avatar/clasico.webp'; im.alt = ''; caja.appendChild(im);
+      caja.appendChild(el('h2', null, '¡Regalo de bienvenida!'));
+      caja.appendChild(el('p', null, 'Por completar tus datos te regalamos:'));
+      var l = el('div', 'dn-premios');
+      [['⚡', 'Doble XP', (g.horas || 24) + ' horas'], ['💎', (g.diamantes || 100) + ' diamantes', 'para la tienda']].forEach(function (x) {
+        var c = el('div', 'dn-premio'); c.appendChild(el('span', 'dn-ico', x[0])); c.appendChild(el('b', null, x[1])); c.appendChild(el('small', null, x[2])); l.appendChild(c);
+      });
+      caja.appendChild(l);
+      var b = el('button', 'dn-ir', '¡A estudiar!'); b.type = 'button'; b.addEventListener('click', function () { cerrar(); location.reload(); });
+      caja.appendChild(b);
+      if (window.MCSonido && MCSonido.logro) try { MCSonido.logro(); } catch (x) {}
+    }
 
     fondo.appendChild(caja);
     document.body.appendChild(fondo);
