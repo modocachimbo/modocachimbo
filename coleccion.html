@@ -234,7 +234,7 @@
     background: linear-gradient(180deg, rgba(var(--rc),.16), rgba(var(--rc),.04)); border: 2px solid rgba(var(--rc),.35); border-bottom-width: 4px; color: var(--text); }
   .am-a.on { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(198,224,0,.18); }
   .am-a .am-mini { width: 70px; height: 70px; display: grid; place-items: end center; }
-  .am-a .am-mini .mcb { position: relative; width: 100%; }
+  .am-a .am-mini .mcb { position: relative; height: 100%; width: auto; }
   .am-a em { font: italic 900 14px/1 var(--display); text-transform: uppercase; font-style: italic; }
   .am-nota { font-size: 12px !important; }
   .am-usar { margin-top: 14px; height: 46px; padding: 0 20px; border-radius: 12px; border: 0; border-bottom: 4px solid rgba(0,0,0,.35); background: linear-gradient(180deg, #e2f75a, #C6E000); color: #14101f; font: italic 900 19px/1 var(--display); text-transform: uppercase; cursor: pointer; }
@@ -368,10 +368,11 @@
 <script src="assets/auth.js"></script>
 <script src="assets/buho.js"></script>
 <script src="assets/rango.js?v=185"></script>
-<script src="assets/coleccion.js?v=213"></script>
+<script src="assets/coleccion.js?v=214"></script>
 <script src="assets/tarjeta-perfil.js?v=210"></script>
 <script src="assets/buho/buho-datos.js"></script>
 <script src="assets/buho/astra-datos.js"></script>
+<script src="assets/buho/nova-urbano-datos.js"></script>
 <script src="assets/buho/buho-vivo.js"></script>
 </head>
 <body>
@@ -658,7 +659,8 @@
   var AMIGOS = [
     { id: 'buho', pj: '', nom: 'Nova', tag: 'La mascota', c: 'rgba(151,205,71,.28)', tc: '#C6E000', desc: 'Te acompaña en cada estudio. Le encanta cantar y bailar, y si le haces cosquillas se ríe.', dice: ['¡A estudiar!', '¿Otra práctica?', '¡Tú puedes!'],
       // Sus aspectos son los del catálogo de Mi colección (espacio «buho»)
-      aspectos: function () { return C.items('buho').filter(function (x) { return !x.pj; }).map(function (x) { return { id: x.id, nom: x.nom, rareza: x.rareza, item: x, pj: x.id === 'buho-clasico' ? '' : null }; }); } },
+      // (más los aspectos de Nova animados por capas: pj que empieza con «nova-», ej. Nova Urbano)
+      aspectos: function () { return C.items('buho').filter(function (x) { return !x.pj || /^nova-/.test(x.pj); }).map(function (x) { return { id: x.id, nom: x.nom, rareza: x.rareza, item: x, pj: x.id === 'buho-clasico' ? '' : x.pj || null }; }); } },
     { id: 'astra', pj: 'astra', nom: 'Astra', tag: 'Nueva', c: 'rgba(230,40,200,.30)', tc: '#FF4FD8', desc: 'La mejor amiga de Nova. Mirada brillante, plumas magenta y siempre lista para celebrar.', dice: ['¡Vamos, tú puedes!', '¡Hoy toca brillar!', '¿Estudiamos juntas?'],
       // Su aspecto es un ítem de la colección que se regala desde el panel (buho-rosa: el id quedó de la Búha Rosa, a quien reemplazó)
       aspectos: function () { var x = C.item('buho-rosa'); return x ? [{ id: x.id, nom: 'Clásica', rareza: x.rareza, item: x, pj: x.pj, desc: x.desc }] : []; } },
