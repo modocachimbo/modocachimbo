@@ -14,7 +14,7 @@
 
   function falta(p) {
     p = p || {};
-    return !String(p.apodo || '').trim() || !String(p.nombre || '').trim() || !String(p.carrera || '').trim() || !String(p.modalidad || '').trim();
+    return !String(p.apodo || '').trim() || !String(p.nombre || '').trim() || !String(p.carrera || '').trim() || !String(p.modalidad || '').trim() || ('sexo' in p && p.sexo !== 'varon' && p.sexo !== 'mujer');   // solo si ya existe la columna (SQL 167)
   }
   function cargarCarreras() {
     if (window.MCCarreras) return Promise.resolve(window.MCCarreras);
@@ -117,11 +117,21 @@
     });
     cM.appendChild(mod);
 
+    var cS = campo('sexo', 'Sexo');
+    var sexo = p.sexo === 'varon' || p.sexo === 'mujer' ? p.sexo : '';
+    var sx = el('div', 'dn-mod');
+    [['varon', 'Varón'], ['mujer', 'Mujer']].forEach(function (v) {
+      var b = el('button', sexo === v[0] ? 'on' : '', v[1]); b.type = 'button';
+      b.addEventListener('click', function () { sexo = v[0]; [].forEach.call(sx.children, function (x) { x.className = x === b ? 'on' : ''; }); cS.classList.remove('mal'); revisar(); });
+      sx.appendChild(b);
+    });
+    cS.appendChild(sx);
+
     var ir = el('button', 'dn-ir', BOTON); ir.type = 'submit'; caja.appendChild(ir);
     var msg = el('p', 'dn-msg'); msg.setAttribute('role', 'status'); caja.appendChild(msg);
     caja.appendChild(el('p', 'dn-pie', 'Podrás cambiarlos cuando quieras en tu Perfil.'));
 
-    function datos() { return { nombre: iN.value.trim(), apodo: iA.value.trim(), carrera: sC.value, modalidad: modalidad }; }
+    function datos() { return { nombre: iN.value.trim(), apodo: iA.value.trim(), carrera: sC.value, modalidad: modalidad, sexo: sexo }; }
     function revisar() {
       [cN, cA, cC].forEach(function (c) { if (c.classList.contains('mal')) { var i = c.querySelector('input,select'); if (i && i.value.trim()) c.classList.remove('mal'); } });
       if (sB.value) cB.classList.remove('mal');
@@ -132,7 +142,7 @@
     caja.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = datos(), primero = null;
-      [[cN, d.nombre], [cA, d.apodo], [cB, sB.value], [cC, d.carrera], [cM, d.modalidad]].forEach(function (x) {
+      [[cN, d.nombre], [cA, d.apodo], [cB, sB.value], [cC, d.carrera], [cM, d.modalidad], [cS, d.sexo]].forEach(function (x) {
         var malo = !x[1]; x[0].classList.toggle('mal', malo); if (malo && !primero) primero = x[0];
       });
       if (primero) {
@@ -141,9 +151,14 @@
         return;
       }
       // Ya estaba completo y no cambió nada: solo se cierra
-      if (completo && d.nombre === String(p.nombre || '').trim() && d.apodo === String(p.apodo || '').trim() && d.carrera === p.carrera && d.modalidad === p.modalidad) { cerrar(); return; }
+      if (completo && d.nombre === String(p.nombre || '').trim() && d.apodo === String(p.apodo || '').trim() && d.carrera === p.carrera && d.modalidad === p.modalidad && d.sexo === p.sexo) { cerrar(); return; }
       ir.disabled = true; ir.textContent = 'Guardando…';
-      MCAuth.guardarPerfil(d).then(function () {
+      // Seguro: si aún no se corrió supabase/167 (no existe la columna sexo), se guarda lo demás
+      // para que nadie quede trabado en esta pantalla
+      MCAuth.guardarPerfil(d).catch(function (err) {
+        if (err && /sexo/i.test(String(err.message || '')) ) { var d2 = Object.assign({}, d); delete d2.sexo; return MCAuth.guardarPerfil(d2); }
+        throw err;
+      }).then(function () {
         if (window.MCSonido && MCSonido.toque) try { MCSonido.toque(); } catch (x) {}
         // Alumno nuevo: regalo de bienvenida (supabase/166: 1 día de Doble XP + 100 diamantes, una vez)
         return MCAuth.listo.then(function (c) { return c.rpc('regalo_bienvenida'); })
@@ -186,7 +201,7 @@
     document.documentElement.style.overflow = 'hidden';
     // Cursor en el primer dato que falta
     setTimeout(function () {
-      var f = !iN.value.trim() ? iN : !iA.value.trim() ? iA : !sB.value ? sB : !sC.value ? sC : !modalidad ? mod.firstChild : null;
+      var f = !iN.value.trim() ? iN : !iA.value.trim() ? iA : !sB.value ? sB : !sC.value ? sC : !modalidad ? mod.firstChild : !sexo ? sx.firstChild : null;
       if (f) f.focus({ preventScroll: true });
     }, 60);
   }

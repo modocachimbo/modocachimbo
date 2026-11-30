@@ -752,6 +752,7 @@ html[data-modo="claro"] select option { background: #F1EFF6 !important; }
             <span class="d ancho"><small>Nombre</small><b id="dNombre">–</b></span>
             <span class="d"><small>Apodo</small><b id="dApodo">–</b></span>
             <span class="d"><small>Modalidad</small><b id="dModalidad">–</b></span>
+            <span class="d"><small>Sexo</small><b id="dSexo">–</b></span>
             <span class="d ancho"><small>Carrera</small><b id="dCarrera">–</b></span>
             <span class="d"><small>Bloque</small><b id="dBloque">–</b></span>
             <span class="d"><small>Meta simulacro</small><b id="dMeta">–</b></span>
@@ -789,6 +790,14 @@ html[data-modo="claro"] select option { background: #F1EFF6 !important; }
               <option value="">Elegir…</option>
               <option>Ordinario</option>
               <option>CPU</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="sexo">Sexo</label>
+            <select id="sexo" name="sexo">
+              <option value="">Elegir…</option>
+              <option value="varon">Varón</option>
+              <option value="mujer">Mujer</option>
             </select>
           </div>
           <div class="campo" id="campoMeta" hidden>
@@ -943,7 +952,7 @@ html[data-modo="claro"] select option { background: #F1EFF6 !important; }
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var CAMPOS = ['nombre', 'apodo', 'carrera', 'modalidad', 'celular'];
+  var CAMPOS = ['nombre', 'apodo', 'carrera', 'modalidad', 'sexo', 'celular'];
 
   // Bloque y carrera (lista en assets/carreras.js)
   // (se pueden cambiar desde el panel: MCCarreras.cargar() trae la versión guardada)
@@ -1072,7 +1081,7 @@ html[data-modo="claro"] select option { background: #F1EFF6 !important; }
   // Datos del estudiante: lo que guardaste en el formulario, a la vista
   function pintarDatos(p, nombre) {
     var bl = p.carrera && MCCarreras.bloqueDe(p.carrera);
-    var v = { dNombre: p.nombre || nombre, dApodo: p.apodo, dModalidad: p.modalidad, dCarrera: p.carrera && (MCCarreras.oficial(p.carrera) || p.carrera),
+    var v = { dNombre: p.nombre || nombre, dApodo: p.apodo, dModalidad: p.modalidad, dSexo: { varon: 'Varón', mujer: 'Mujer' }[p.sexo] || '', dCarrera: p.carrera && (MCCarreras.oficial(p.carrera) || p.carrera),
       dBloque: bl && ('Bloque ' + bl.id), dMeta: p.meta_simulacro ? p.meta_simulacro + ' pts' : '' };
     Object.keys(v).forEach(function (k) { var e = $(k); e.textContent = v[k] || 'Sin completar'; e.classList.toggle('vacio-d', !v[k]); });
   }
