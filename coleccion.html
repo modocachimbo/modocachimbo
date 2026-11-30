@@ -368,11 +368,14 @@
 <script src="assets/auth.js"></script>
 <script src="assets/buho.js"></script>
 <script src="assets/rango.js?v=185"></script>
-<script src="assets/coleccion.js?v=214"></script>
+<script src="assets/coleccion.js?v=218"></script>
 <script src="assets/tarjeta-perfil.js?v=210"></script>
 <script src="assets/buho/buho-datos.js"></script>
 <script src="assets/buho/astra-datos.js"></script>
 <script src="assets/buho/nova-urbano-datos.js"></script>
+<script src="assets/buho/nova-verde-datos.js"></script>
+<script src="assets/buho/astra-navidad-datos.js"></script>
+<script src="assets/buho/rosa-antigua-datos.js"></script>
 <script src="assets/buho/buho-vivo.js"></script>
 </head>
 <body>
@@ -662,8 +665,8 @@
       // (más los aspectos de Nova animados por capas: pj que empieza con «nova-», ej. Nova Urbano)
       aspectos: function () { return C.items('buho').filter(function (x) { return !x.pj || /^nova-/.test(x.pj); }).map(function (x) { return { id: x.id, nom: x.nom, rareza: x.rareza, item: x, pj: x.id === 'buho-clasico' ? '' : x.pj || null }; }); } },
     { id: 'astra', pj: 'astra', nom: 'Astra', tag: 'Nueva', c: 'rgba(230,40,200,.30)', tc: '#FF4FD8', desc: 'La mejor amiga de Nova. Mirada brillante, plumas magenta y siempre lista para celebrar.', dice: ['¡Vamos, tú puedes!', '¡Hoy toca brillar!', '¿Estudiamos juntas?'],
-      // Su aspecto es un ítem de la colección que se regala desde el panel (buho-rosa: el id quedó de la Búha Rosa, a quien reemplazó)
-      aspectos: function () { var x = C.item('buho-rosa'); return x ? [{ id: x.id, nom: 'Clásica', rareza: x.rareza, item: x, pj: x.pj, desc: x.desc }] : []; } },
+      // Sus aspectos son ítems de la colección que se regalan desde el panel (buho-rosa = Astra base, buho-rosa-antigua = la Búha Rosa de antes, buho-rosa-navidad = Rosa Navidad)
+      aspectos: function () { return ['buho-rosa', 'buho-rosa-antigua', 'buho-rosa-navidad'].map(function (id) { return C.item(id); }).filter(Boolean).map(function (x) { return { id: x.id, nom: x.id === 'buho-rosa' ? 'Clásica' : x.nom, rareza: x.rareza, item: x, pj: x.pj, desc: x.desc }; }); } },
     { id: '?', nom: 'Muy pronto', tag: 'Sorpresa', c: 'rgba(120,110,170,.2)', tc: '#A99FC8', desc: 'Un nuevo amigo llega esta Navidad. ¿Quién será?' }
   ];
   var amListo = false, amVer = null, amAsp = {};
@@ -699,7 +702,7 @@
   function enUso(x) { return C.puesto('buho') === (x.item ? x.item.id : 'buho-clasico'); }
   function usarHtml(x) {
     if (enUso(x)) return '<button type="button" class="am-usar on" disabled>✓ Lo tienes en el inicio</button>';
-    if (x.item && !C.tiene(x.item.id)) return '<button type="button" class="am-usar" disabled>' + ((x.item.regla || {}).tipo === 'regalo' ? '🎁 Solo de regalo' : 'Aún no lo tienes') + '</button>';
+    if (x.item && !C.tiene(x.item.id)) return '<button type="button" class="am-usar" disabled>' + ((x.item.regla || {}).tipo === 'regalo' ? '<svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><rect x="3" y="9" width="18" height="5" rx="1.2" fill="#FF4FD8"/><rect x="4.5" y="14" width="15" height="7" rx="1.2" fill="#E62EC4"/><rect x="10.8" y="9" width="2.4" height="12" fill="#C6E000"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z" fill="none" stroke="#C6E000" stroke-width="1.8"/></svg>Solo de regalo' : 'Aún no lo tienes') + '</button>';
     return '<button type="button" class="am-usar" data-usar="' + esc(x.id) + '">Usar en el inicio</button>';
   }
   function usarAmigo(x) {

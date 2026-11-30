@@ -56,9 +56,13 @@
     { id: 'buho-einstein', espacio: 'buho', nom: 'Einstein', rareza: 'raro', regla: { tipo: 'gratis' }, img: 'ciencia-tecnologia', area: 'Ciencia y Tecnología', desc: 'El genio de la relatividad. Te acompaña en Ciencia y Tecnología.' },
     { id: 'buho-inca', espacio: 'buho', nom: 'Inca', rareza: 'epico', regla: { tipo: 'gratis' }, img: 'ciencias-sociales', area: 'Ciencias Sociales', desc: 'Con mascaipacha y unku. Te acompaña en Ciencias Sociales.' },
     // Amigos del Búho (pj = personaje animado por capas, assets/buho/astra-datos.js). Solo de regalo (panel → Regalos)
-    { id: 'buho-rosa', espacio: 'buho', nom: 'Astra', rareza: 'epico', regla: { tipo: 'regalo' }, pj: 'astra', foto: 'astra', desc: 'La mejor amiga de Nova. Mirada brillante, plumas magenta y siempre lista para celebrar.' },
+    { id: 'buho-rosa', espacio: 'buho', nom: 'Astra', rareza: 'epico', regla: { tipo: 'gratis' }, pj: 'astra', foto: 'astra', desc: 'La mejor amiga de Nova. Mirada brillante, plumas magenta y siempre lista para celebrar.' },
     // Aspectos de Nova animados por capas (assets/buho/nova-urbano-datos.js). De regalo (panel → Regalos)
     { id: 'buho-nova-urbano', espacio: 'buho', nom: 'Nova Urbano', rareza: 'epico', regla: { tipo: 'regalo' }, pj: 'nova-urbano', foto: 'nova-urbano', desc: 'Nova con su sudadera negra y lima, guantes y zapatillas. Listo para la calle y para el examen.' },
+    { id: 'buho-nova-verde', espacio: 'buho', nom: 'Búho Verde', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, pj: 'nova-verde', foto: 'nova-verde', desc: 'El búho verde de siempre, el que acompañó a Modo Cachimbo desde el inicio.' },
+    // Aspectos de Astra (assets/buho/astra-navidad-datos.js). De regalo (panel → Regalos)
+    { id: 'buho-rosa-antigua', espacio: 'buho', nom: 'Rosa Antigua', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, pj: 'rosa', foto: 'rosa', desc: 'La Búha Rosa de antes, con su flor. Siempre saluda con alegría.' },
+    { id: 'buho-rosa-navidad', espacio: 'buho', nom: 'Rosa Navidad', rareza: 'evento', regla: { tipo: 'regalo' }, pj: 'rosa-navidad', foto: 'rosa-navidad', desc: 'Gorro de Papá Noel, bufanda y capa roja.' },
     { id: 'buho-birrete', espacio: 'buho', nom: 'Birrete de ingresante', rareza: 'legendario', regla: { tipo: 'regalo' }, desc: 'Para quien ya ingresó a la universidad. Te lo entregamos cuando nos cuentes que ingresaste.' },
 
     // Foto de perfil: la de tu tarjeta, tu perfil y los tops (el búho es la de siempre)
@@ -222,7 +226,7 @@
   };
   // Por ahora salen solo estos (los pines, todos). Los demás quedan guardados para más adelante:
   // si alguien llevaba uno de ellos, vuelve a lo de siempre.
-  var VISIBLES = ['buho-clasico', 'buho-antiguo', 'buho-rosa', 'buho-nova-urbano', 'avatar-buho', 'avatar-foto', 'escena-galaxia', 'escena-nube',
+  var VISIBLES = ['buho-clasico', 'buho-antiguo', 'buho-rosa', 'buho-nova-urbano', 'buho-nova-verde', 'buho-rosa-antigua', 'buho-rosa-navidad', 'avatar-buho', 'avatar-foto', 'escena-galaxia', 'escena-nube',
     'racha-galaxia', 'racha-cielo', 'cuadro-galaxia', 'cuadro-cielo', 'marco-ninguno', 'marco-lima', 'titulo-cachimbo', 'titulo-constante'];
   // Guerra de clanes: emblemas de cada temporada (supabase/134-guerra-clanes.sql). Solo hasta la temporada en curso.
   (function () {
