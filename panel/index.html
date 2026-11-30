@@ -1779,6 +1779,14 @@ E) Alternativa"></textarea>
   }
   async function exigirCuenta() {
     GATE = await revisarCuenta();
+    // Con la cuenta de Google puesta pero Supabase tardó (sesión renovándose, señal lenta): se reintenta
+    // antes de caer en «entra con la contraseña» (a los ayudantes les salía la contraseña por esto)
+    for (let k = 0; GATE === 'error' && window.MCAuth && MCAuth.usuario() && k < 3; k++) {
+      $('gateCuenta').innerHTML = '<div class="gate-msg">Revisando tu cuenta de Google…</div>';
+      $('passZona').hidden = true;
+      await new Promise(r => setTimeout(r, 2000));
+      GATE = await revisarCuenta();
+    }
     pintarCuenta();
     if (GATE !== 'ok' && GATE !== 'error' && GATE !== 'ayudante') { salir(); return false; }
     return true;

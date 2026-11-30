@@ -94,7 +94,11 @@
       // segundos). Si en 3 s no hay respuesta (o no hay señal), se sigue con la guardada.
       var pedido = cliente.auth.getSession(), g = sesionGuardada();
       if (!g || !g.expires_at || g.expires_at * 1000 > Date.now() + 10000) return pedido;
-      pedido.then(function (r) { if (r && r.data && r.data.session) { sesion = r.data.session; sinRedConCuenta = false; } }, function () {});
+      // Si la renovación llega después de los 3 s, se avisa otra vez (el panel revisa de nuevo
+      // la cuenta con la sesión ya renovada, en vez de quedarse pidiendo la contraseña)
+      pedido.then(function (r) {
+        if (r && r.data && r.data.session) { var tarde = iniciado; sesion = r.data.session; sinRedConCuenta = false; if (tarde) avisar(); }
+      }, function () {});
       return Promise.race([pedido, new Promise(function (ok) {
         setTimeout(function () { ok({ data: { session: null }, error: { name: 'AuthRetryableFetchError', message: 'sin respuesta' } }); }, navigator.onLine === false ? 300 : 3000);
       })]);
