@@ -29,7 +29,11 @@
     '.dn-fondo{position:fixed;inset:0;z-index:100000;background:rgba(8,5,20,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px;font-family:Nunito,Inter,sans-serif}' +
     '.dn{width:100%;max-width:460px;margin:auto 0;background:#18132B;border:2px solid #322B52;border-bottom-width:6px;border-radius:24px;padding:22px 22px 20px;color:#EEEAF7;box-shadow:0 24px 60px rgba(0,0,0,.55)}' +
     '.dn-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}' +
-    '.dn-top img{width:68px;height:68px;flex:none;filter:drop-shadow(0 6px 14px rgba(198,224,0,.25))}' +
+    '.dn-top img{width:68px;height:68px;flex:none;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(198,224,0,.25))}' +
+    '.dn-pj{width:72px;height:84px;flex:none;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 6px 14px rgba(198,224,0,.25))}' +
+    '.dn-pj>.mcb{position:relative;height:100%;width:auto}.dn-pj>img{width:100%;height:100%;object-fit:contain}' +
+    '.dn-pj.dn-cambia{animation:dnSal .45s cubic-bezier(.2,1.4,.4,1)}' +
+    '.dn-pj-g{width:120px;height:140px;margin:0 auto;animation:dnSal .6s cubic-bezier(.2,1.4,.4,1)}' +
     '.dn-top h2{margin:0;font:italic 900 30px/1 "Barlow Condensed",Nunito,sans-serif;text-transform:uppercase;letter-spacing:.3px;color:#C6E000}' +
     '.dn-top p{margin:4px 0 0;font-size:14px;font-weight:700;color:#A99FC8;line-height:1.35}' +
     '.dn-c{margin-top:12px}' +
@@ -49,7 +53,7 @@
     '.dn-ir:disabled{opacity:.6;cursor:default}' +
     '.dn-msg{min-height:18px;margin:10px 0 0;text-align:center;font-size:13px;font-weight:800;color:#FF8A94}' +
     '.dn-pie{margin:6px 0 0;text-align:center;font-size:12px;font-weight:700;color:#6F6690}' +
-    '.dn-regalo{text-align:center}.dn-regalo>img{width:110px;height:110px;filter:drop-shadow(0 8px 22px rgba(198,224,0,.35));animation:dnSal .6s cubic-bezier(.2,1.4,.4,1)}' +
+    '.dn-regalo{text-align:center}.dn-regalo>img{width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 8px 22px rgba(198,224,0,.35));animation:dnSal .6s cubic-bezier(.2,1.4,.4,1)}' +
     '.dn-regalo h2{margin:8px 0 4px;font:italic 900 34px/1 "Barlow Condensed",Nunito,sans-serif;text-transform:uppercase;color:#C6E000}' +
     '.dn-regalo>p{margin:0 0 16px;font-size:15px;font-weight:700;color:#A99FC8}' +
     '.dn-premios{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
@@ -71,7 +75,21 @@
     fondo.setAttribute('role', 'dialog'); fondo.setAttribute('aria-modal', 'true'); fondo.setAttribute('aria-labelledby', 'dnTit');
     var caja = el('form', 'dn'); caja.noValidate = true;
     var top = el('div', 'dn-top');
-    var img = el('img'); img.src = BASE + 'assets/buho/avatar/clasico.webp'; img.alt = ''; top.appendChild(img);
+    // El búho de arriba es el que le tocará: Astra (rosa) si es mujer, Nova si es varón
+    // 3 poses de cada uno (assets/buho/poses): 1 de pie, 2 alas arriba, 3 alas abiertas
+    function figura(sx, pose) {
+      var i = el('img'); i.src = BASE + 'assets/buho/poses/' + (sx === 'mujer' ? 'astra' : 'nova') + '-' + pose + '.webp'; i.alt = ''; return i;
+    }
+    var img = el('div', 'dn-pj'); top.appendChild(img);
+    var poseAct = '';
+    function buhoDe(sx, pose) {
+      var k = (sx || 'varon') + '|' + pose;
+      if (k === poseAct) return;
+      poseAct = k; img.textContent = ''; img.appendChild(figura(sx, pose));
+      img.classList.remove('dn-cambia'); void img.offsetWidth; img.classList.add('dn-cambia');
+    }
+    buhoDe(p.sexo, 1);
+    ['nova-2', 'astra-2', 'nova-3', 'astra-3'].forEach(function (n) { new Image().src = BASE + 'assets/buho/poses/' + n + '.webp'; });
     var tx = el('div');
     var h = el('h2', null, completo ? 'Revisa tus datos' : nuevo ? '¡Bienvenido, cachimbo!' : 'Completa tus datos'); h.id = 'dnTit'; tx.appendChild(h);
     tx.appendChild(el('p', null, completo ? 'Confirma que estén bien. Si algo cambió, corrígelo aquí.'
@@ -122,7 +140,7 @@
     var sx = el('div', 'dn-mod');
     [['varon', 'Varón'], ['mujer', 'Mujer']].forEach(function (v) {
       var b = el('button', sexo === v[0] ? 'on' : '', v[1]); b.type = 'button';
-      b.addEventListener('click', function () { sexo = v[0]; [].forEach.call(sx.children, function (x) { x.className = x === b ? 'on' : ''; }); cS.classList.remove('mal'); revisar(); });
+      b.addEventListener('click', function () { sexo = v[0]; [].forEach.call(sx.children, function (x) { x.className = x === b ? 'on' : ''; }); cS.classList.remove('mal'); buhoDe(sexo, 2); revisar(); });
       sx.appendChild(b);
     });
     cS.appendChild(sx);
@@ -147,7 +165,7 @@
       });
       if (primero) {
         msg.textContent = 'Completa los campos en rojo para empezar.';
-        var f = primero.querySelector('input,select,button'); if (f) f.focus();
+        var f = primero.querySelector('input,select'); if (f) f.focus(); else primero.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return;
       }
       // Ya estaba completo y no cambió nada: solo se cierra
@@ -160,6 +178,7 @@
         throw err;
       }).then(function () {
         if (window.MCSonido && MCSonido.toque) try { MCSonido.toque(); } catch (x) {}
+        ponerBuho(d.sexo);
         // Alumno nuevo: regalo de bienvenida (supabase/166: 1 día de Doble XP + 100 diamantes, una vez)
         return MCAuth.listo.then(function (c) { return c.rpc('regalo_bienvenida'); })
           .then(function (rr) { return rr && !rr.error && rr.data && rr.data.ok ? rr.data : null; }, function () { return null; });
@@ -175,6 +194,17 @@
       });
     });
 
+    // Mujer → se le pone Astra; varón → Nova. Solo si recién marca el sexo o si aún usa uno de
+    // esos dos (si ya eligió otro búho en Mi colección, no se le cambia).
+    function ponerBuho(sx) {
+      var C = window.MCColeccion, id = sx === 'mujer' ? 'buho-rosa' : sx === 'varon' ? 'buho-clasico' : '';
+      if (!id || !C || !C.poner || !C.puesto) return;
+      var ahora = C.puesto('buho');
+      if (p.sexo && p.sexo === sx) return;
+      if (p.sexo && ahora && ahora !== 'buho-clasico' && ahora !== 'buho-rosa') return;
+      if (ahora === id) return;
+      C.poner('buho', id).catch(function () {});
+    }
     function cerrar() {
       marcarVisto();
       fondo.remove(); document.documentElement.style.overflow = ''; abierto = false;
@@ -183,7 +213,7 @@
     function mostrarRegalo(g) {
       caja.textContent = '';
       caja.className = 'dn dn-regalo';
-      var im = el('img'); im.src = BASE + 'assets/buho/avatar/clasico.webp'; im.alt = ''; caja.appendChild(im);
+      var im = el('div', 'dn-pj dn-pj-g'); im.appendChild(figura(sexo, 3)); caja.appendChild(im);
       caja.appendChild(el('h2', null, '¡Regalo de bienvenida!'));
       caja.appendChild(el('p', null, 'Por completar tus datos te regalamos:'));
       var l = el('div', 'dn-premios');
@@ -201,7 +231,7 @@
     document.documentElement.style.overflow = 'hidden';
     // Cursor en el primer dato que falta
     setTimeout(function () {
-      var f = !iN.value.trim() ? iN : !iA.value.trim() ? iA : !sB.value ? sB : !sC.value ? sC : !modalidad ? mod.firstChild : !sexo ? sx.firstChild : null;
+      var f = !iN.value.trim() ? iN : !iA.value.trim() ? iA : !sB.value ? sB : !sC.value ? sC : null;   // a los botones (modalidad, sexo) no: el marco parecía «ya elegido»
       if (f) f.focus({ preventScroll: true });
     }, 60);
   }
