@@ -1,0 +1,167 @@
+/* =========================================================
+   Modo Cachimbo · «Completa tus datos» (solo en el inicio)
+   La primera vez que entra un alumno (o si a uno ya registrado le falta
+   algo) sale una pantalla corta antes del inicio: nombre (viene de su
+   cuenta de Google), apodo, bloque y carrera, y modalidad. No se puede
+   saltar; el celular y lo demás siguen opcionales en Perfil.
+   Guarda con MCAuth.guardarPerfil (tabla perfiles), igual que perfil.html.
+   ========================================================= */
+(function () {
+  if (!window.MCAuth || window.MCDatosNuevo) return;
+  window.MCDatosNuevo = true;
+  var BASE = MCAuth.base || '';
+  var abierto = false;
+
+  function falta(p) {
+    p = p || {};
+    return !String(p.apodo || '').trim() || !String(p.nombre || '').trim() || !String(p.carrera || '').trim() || !String(p.modalidad || '').trim();
+  }
+  function cargarCarreras() {
+    if (window.MCCarreras) return Promise.resolve(window.MCCarreras);
+    return new Promise(function (ok) {
+      var s = document.createElement('script'); s.src = BASE + 'assets/carreras.js';
+      s.onload = function () { ok(window.MCCarreras); }; s.onerror = function () { ok(null); };
+      document.head.appendChild(s);
+    }).then(function (C) { return C && C.cargar ? C.cargar().then(function () { return window.MCCarreras; }, function () { return C; }) : C; });
+  }
+
+  var CSS = '' +
+    '.dn-fondo{position:fixed;inset:0;z-index:100000;background:rgba(8,5,20,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px;font-family:Nunito,Inter,sans-serif}' +
+    '.dn{width:100%;max-width:460px;margin:auto 0;background:#18132B;border:2px solid #322B52;border-bottom-width:6px;border-radius:24px;padding:22px 22px 20px;color:#EEEAF7;box-shadow:0 24px 60px rgba(0,0,0,.55)}' +
+    '.dn-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}' +
+    '.dn-top img{width:68px;height:68px;flex:none;filter:drop-shadow(0 6px 14px rgba(198,224,0,.25))}' +
+    '.dn-top h2{margin:0;font:italic 900 30px/1 "Barlow Condensed",Nunito,sans-serif;text-transform:uppercase;letter-spacing:.3px;color:#C6E000}' +
+    '.dn-top p{margin:4px 0 0;font-size:14px;font-weight:700;color:#A99FC8;line-height:1.35}' +
+    '.dn-c{margin-top:12px}' +
+    '.dn-c label{display:block;font-size:12px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:#A99FC8;margin:0 0 6px}' +
+    '.dn-c label small{text-transform:none;letter-spacing:0;font-weight:700;color:#6F6690}' +
+    '.dn-c input,.dn-c select{width:100%;box-sizing:border-box;background:#0F0B1F;border:2px solid #322B52;border-radius:14px;color:#EEEAF7;font:800 15px Nunito,Inter,sans-serif;padding:12px 14px;outline:none;-webkit-appearance:none;appearance:none}' +
+    '.dn-c select{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23A99FC8%27 stroke-width=%273%27 stroke-linecap=%27round%27%3E%3Cpolyline points=%276 9 12 15 18 9%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}' +
+    '.dn-c input:focus,.dn-c select:focus{border-color:#C6E000}' +
+    '.dn-c select:disabled{opacity:.5}' +
+    '.dn-c.mal input,.dn-c.mal select{border-color:#FF5F6D}' +
+    '.dn-mod{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
+    '.dn-mod button{border:2px solid #322B52;border-bottom-width:5px;border-radius:14px;background:#211B3A;color:#EEEAF7;font:900 15px Nunito,Inter,sans-serif;padding:12px 8px;cursor:pointer}' +
+    '.dn-mod button.on{background:rgba(198,224,0,.12);border-color:#C6E000;color:#C6E000}' +
+    '.dn-c.mal .dn-mod button{border-color:#FF5F6D}' +
+    '.dn-ir{display:block;width:100%;margin-top:20px;border:0;border-radius:16px;background:#C6E000;color:#1b2000;font:900 17px Nunito,Inter,sans-serif;padding:15px;cursor:pointer;box-shadow:0 5px 0 #8fa300}' +
+    '.dn-ir:active{transform:translateY(4px);box-shadow:0 1px 0 #8fa300}' +
+    '.dn-ir:disabled{opacity:.6;cursor:default}' +
+    '.dn-msg{min-height:18px;margin:10px 0 0;text-align:center;font-size:13px;font-weight:800;color:#FF8A94}' +
+    '.dn-pie{margin:6px 0 0;text-align:center;font-size:12px;font-weight:700;color:#6F6690}';
+
+  function el(t, cls, txt) { var e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function abrir(p, C) {
+    if (abierto || document.getElementById('dnFondo')) return;
+    abierto = true;
+    if (!document.getElementById('dnCss')) { var st = document.createElement('style'); st.id = 'dnCss'; st.textContent = CSS; document.head.appendChild(st); }
+    var u = MCAuth.usuario() || {}, m = u.user_metadata || {};
+    var nuevo = !p.apodo && !p.carrera && !p.modalidad;
+
+    var fondo = el('div', 'dn-fondo'); fondo.id = 'dnFondo';
+    fondo.setAttribute('role', 'dialog'); fondo.setAttribute('aria-modal', 'true'); fondo.setAttribute('aria-labelledby', 'dnTit');
+    var caja = el('form', 'dn'); caja.noValidate = true;
+    var top = el('div', 'dn-top');
+    var img = el('img'); img.src = BASE + 'assets/buho/avatar/clasico.webp'; img.alt = ''; top.appendChild(img);
+    var tx = el('div');
+    var h = el('h2', null, nuevo ? '¡Bienvenido, cachimbo!' : 'Completa tus datos'); h.id = 'dnTit'; tx.appendChild(h);
+    tx.appendChild(el('p', null, nuevo ? 'Antes de empezar, cuéntanos quién eres y a qué postulas. Toma menos de un minuto.' : 'Te faltan unos datos para seguir. Toma menos de un minuto.'));
+    top.appendChild(tx); caja.appendChild(top);
+
+    function campo(id, etiqueta, nota) {
+      var c = el('div', 'dn-c'); c.id = 'dnc_' + id;
+      var l = el('label', null, etiqueta); l.htmlFor = 'dn_' + id;
+      if (nota) { l.appendChild(document.createTextNode(' ')); l.appendChild(el('small', null, nota)); }
+      c.appendChild(l); caja.appendChild(c); return c;
+    }
+    var cN = campo('nombre', 'Nombre completo');
+    var iN = el('input'); iN.id = 'dn_nombre'; iN.maxLength = 80; iN.autocomplete = 'name'; iN.value = p.nombre || m.full_name || m.name || ''; cN.appendChild(iN);
+    var cA = campo('apodo', 'Apodo', '(así sales en el ranking)');
+    var iA = el('input'); iA.id = 'dn_apodo'; iA.maxLength = 30; iA.placeholder = 'Ej.: Rojitas'; iA.value = p.apodo || ''; cA.appendChild(iA);
+
+    var BLOQ = (C && C.bloques) || [];
+    var cB = campo('bloque', 'Bloque');
+    var sB = el('select'); sB.id = 'dn_bloque'; cB.appendChild(sB);
+    var o0 = el('option', null, 'Elegir bloque…'); o0.value = ''; sB.appendChild(o0);
+    BLOQ.forEach(function (b) { var o = el('option', null, 'Bloque ' + b.id + ' · ' + b.nombre); o.value = b.id; sB.appendChild(o); });
+    var cC = campo('carrera', 'Carrera a la que postulas');
+    var sC = el('select'); sC.id = 'dn_carrera'; cC.appendChild(sC);
+    function llenarCarreras(bid, actual) {
+      sC.textContent = '';
+      var b = BLOQ.filter(function (x) { return x.id === bid; })[0];
+      var z = el('option', null, b ? 'Elegir carrera…' : 'Primero elige tu bloque'); z.value = ''; sC.appendChild(z);
+      (b ? b.carreras : []).forEach(function (c) { var o = el('option', null, c); o.value = c; sC.appendChild(o); });
+      sC.disabled = !b; sC.value = actual || '';
+    }
+    var bAct = p.carrera && C && C.bloqueDe ? C.bloqueDe(p.carrera) : null;
+    sB.value = bAct ? bAct.id : '';
+    llenarCarreras(sB.value, bAct && C.oficial ? C.oficial(p.carrera) : '');
+    sB.addEventListener('change', function () { llenarCarreras(sB.value, ''); revisar(); });
+
+    var cM = campo('modalidad', 'Modalidad');
+    var mod = el('div', 'dn-mod'), modalidad = p.modalidad || '';
+    ['Ordinario', 'CPU'].forEach(function (v) {
+      var b = el('button', modalidad === v ? 'on' : '', v); b.type = 'button';
+      b.addEventListener('click', function () { modalidad = v; [].forEach.call(mod.children, function (x) { x.className = x === b ? 'on' : ''; }); cM.classList.remove('mal'); revisar(); });
+      mod.appendChild(b);
+    });
+    cM.appendChild(mod);
+
+    var ir = el('button', 'dn-ir', 'Empezar a estudiar'); ir.type = 'submit'; caja.appendChild(ir);
+    var msg = el('p', 'dn-msg'); msg.setAttribute('role', 'status'); caja.appendChild(msg);
+    caja.appendChild(el('p', 'dn-pie', 'Podrás cambiarlos cuando quieras en tu Perfil.'));
+
+    function datos() { return { nombre: iN.value.trim(), apodo: iA.value.trim(), carrera: sC.value, modalidad: modalidad }; }
+    function revisar() {
+      [cN, cA, cC].forEach(function (c) { if (c.classList.contains('mal')) { var i = c.querySelector('input,select'); if (i && i.value.trim()) c.classList.remove('mal'); } });
+      if (sB.value) cB.classList.remove('mal');
+      msg.textContent = '';
+    }
+    [iN, iA, sC].forEach(function (i) { i.addEventListener('input', revisar); i.addEventListener('change', revisar); });
+
+    caja.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = datos(), primero = null;
+      [[cN, d.nombre], [cA, d.apodo], [cB, sB.value], [cC, d.carrera], [cM, d.modalidad]].forEach(function (x) {
+        var malo = !x[1]; x[0].classList.toggle('mal', malo); if (malo && !primero) primero = x[0];
+      });
+      if (primero) {
+        msg.textContent = 'Completa los campos en rojo para empezar.';
+        var f = primero.querySelector('input,select,button'); if (f) f.focus();
+        return;
+      }
+      ir.disabled = true; ir.textContent = 'Guardando…';
+      MCAuth.guardarPerfil(d).then(function () {
+        if (window.MCSonido && MCSonido.toque) try { MCSonido.toque(); } catch (x) {}
+        fondo.remove(); document.documentElement.style.overflow = ''; abierto = false;
+        document.dispatchEvent(new CustomEvent('mc:datos-completos'));
+      }).catch(function (err) {
+        var c = err && err.code;
+        msg.textContent = c === 'sesion-vencida' ? 'Tu sesión venció. Cierra sesión y vuelve a ingresar.'
+          : c === '23514' ? 'Algún dato no es válido. Revísalo e inténtalo otra vez.'
+          : 'No se pudo guardar. Revisa tu conexión e inténtalo otra vez.';
+        ir.disabled = false; ir.textContent = 'Empezar a estudiar';
+      });
+    });
+
+    fondo.appendChild(caja);
+    document.body.appendChild(fondo);
+    document.documentElement.style.overflow = 'hidden';
+    // Cursor en el primer dato que falta
+    setTimeout(function () {
+      var f = !iN.value.trim() ? iN : !iA.value.trim() ? iA : !sB.value ? sB : !sC.value ? sC : !modalidad ? mod.firstChild : null;
+      if (f) f.focus({ preventScroll: true });
+    }, 60);
+  }
+
+  function revisarAlumno(u) {
+    if (!u || abierto) return;
+    MCAuth.perfil().then(function (p) {
+      if (!p || !falta(p)) return;
+      return cargarCarreras().then(function (C) { abrir(p, C); });
+    }).catch(function () {});
+  }
+  if (MCAuth.alCambiar) MCAuth.alCambiar(revisarAlumno);
+  if (MCAuth.usuario && MCAuth.usuario()) revisarAlumno(MCAuth.usuario());
+})();
