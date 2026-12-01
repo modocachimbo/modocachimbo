@@ -1,6 +1,7 @@
 /* =========================================================
    Modo Cachimbo · Comprar un plan con Yape (solo web)
-   MCYapePlan.abrir({ plan: 'area'|'total', periodo: 'mes'|'ciclo', area, nombre, precio, color })
+   MCYapePlan.abrir({ plan: 'area'|'total', periodo: 'mes'|'ciclo', area, nombre, precio, color, cupon })
+   cupon: código de descuento ya revisado en precios.html (supabase/169-cupones.sql)
    1. Yapea  2. Sube tu captura  3. Código de seguridad  → yape_pedir_plan
    · Monto bajo: el plan se activa solo por su ID.
    · Monto alto: acceso de prueba hasta mañana + aviso a Javier por Telegram.
@@ -28,6 +29,9 @@
     '.ypl-precio{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(198,224,0,.07);border:1px solid rgba(198,224,0,.35)}' +
     '.ypl-precio span{color:#A99FC8;font-size:13px;font-weight:600}' +
     '.ypl-precio b{font:900 28px/1 Nunito,sans-serif;color:#C6E000}' +
+    '.ypl-precio s{color:#6F6690;font:800 14px Nunito,sans-serif;margin-right:6px}' +
+    '.ypl-cu{display:flex;align-items:center;gap:6px;margin:0 0 4px;font:800 12.5px Nunito,sans-serif;color:#C6E000}' +
+    '.ypl-cu svg{width:15px;height:15px}' +
     '.ypl-paso{display:flex;gap:12px;margin-top:10px;padding:12px;border-radius:16px;background:#1A1530;border:1.5px solid #2A2346}' +
     '.ypl-paso.ok{border-color:rgba(198,224,0,.6)}' +
     '.ypl-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#2A2346;color:#EEEAF7;font:900 14px Nunito,sans-serif}' +
@@ -100,7 +104,8 @@
     escudo: '<svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>',
     llave: '<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg>',
     no: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>',
-    cal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'
+    cal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    cupon: '<svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 9.5l4 5"/></svg>'
   };
 
   function css() {
@@ -175,9 +180,9 @@
   function abrirYa(P) {
     P = P || {};
     var nombre = P.nombre || (P.plan === 'total' ? 'Plan Leyenda' : 'Plan'), per = P.periodo === 'mes' ? '30 días' : /^p\d+$/.test(P.periodo || '') ? P.periodo.slice(1) + ' PDF al día · 30 días' : '3 meses · 90 días';
-    var precio = +P.precio || 0, miId = null;
+    var precio = +P.precio || 0, miId = null, cupon = P.cupon || null;
     function msgWsp(extra) {
-      return 'Hola Modo Cachimbo, quiero el ' + nombre + ' (' + (P.periodo === 'mes' ? 'mensual' : /^p\d+$/.test(P.periodo || '') ? '30 días' : 'por 3 meses') + ') por ' + sol(precio) + '.\nMi ID: ' + (miId || '(sin ID)') + (extra || '');
+      return 'Hola Modo Cachimbo, quiero el ' + nombre + ' (' + (P.periodo === 'mes' ? 'mensual' : /^p\d+$/.test(P.periodo || '') ? '30 días' : 'por 3 meses') + ') por ' + sol(precio) + (cupon ? ' con el cupón ' + cupon : '') + '.\nMi ID: ' + (miId || '(sin ID)') + (extra || '');
     }
 
     // App de Play Store: no se cobra por fuera de Google Play
@@ -192,7 +197,8 @@
     var o = ventana(
       '<div class="ypl-dos"><div class="ypl-izq">' +
       '<div class="ypl-top"><span class="ic">' + (P.plan === 'total' ? IC.total : IC.area) + '</span><span><b>' + esc(nombre) + '</b><small>' + per + ' · se activa en tu cuenta</small></span></div>' +
-      '<div class="ypl-precio"><span>Total a pagar</span><b id="yplPrecio">' + sol(precio) + '</b></div>' +
+      '<div class="ypl-precio"><span>Total a pagar</span><span><s id="yplAntes"></s><b id="yplPrecio">' + sol(precio) + '</b></span></div>' +
+      (cupon ? '<div class="ypl-cu" id="yplCu">' + IC.cupon + '<span>Cupón <b>' + esc(cupon) + '</b> aplicado</span></div>' : '') +
       '<div class="ypl-paso" id="yplP1"><span class="ypl-n">1</span><div class="ypl-c"><h4 id="yplH1">Yapea <span data-monto>' + sol(precio) + '</span></h4><div class="ypl-num"><div><b>' + YAPE + '</b><small>A nombre de ' + YAPE_NOMBRE + '</small></div><button type="button" data-copiar>Copiar</button></div><div class="pm-nota" id="yplNota"></div></div></div>' +
       '<div class="ypl-nota">' + IC.escudo + '<span>Revisamos cada pago. Si la captura no corresponde a un Yape real, el acceso se quita.</span></div>' +
       '</div><div class="ypl-der">' +
@@ -215,13 +221,20 @@
     if (window.MCPagoMedio) medio = MCPagoMedio.poner(o.querySelector('#yplP1'), textosMedio);
 
     // El precio de verdad lo da el servidor
-    rpc('yape_plan_ver', { p_plan: P.plan, p_periodo: P.periodo, p_area: P.area || null }).then(function (d) {
+    var verArgs = { p_plan: P.plan, p_periodo: P.periodo, p_area: P.area || null };
+    if (cupon) verArgs.p_cupon = cupon;   // solo si hay cupón: así sirve aunque falte supabase/169
+    rpc('yape_plan_ver', verArgs).then(function (d) {
       if (!d) return;
       miId = d.id || null;
+      if (cupon && d.cupon_error) {
+        cupon = null; var c = o.querySelector('#yplCu'); if (c) c.remove();
+        toast({ cupon_usado: 'Ya usaste ese cupón: va sin cupón.', cupon_agotado: 'El cupón se agotó: va sin cupón.', cupon_vencido: 'El cupón venció: va sin cupón.', cupon_plan: 'El cupón no vale para este plan.' }[d.cupon_error] || 'El cupón ya no vale: va sin cupón.');
+      }
+      if (cupon && +d.sin_cupon > +d.monto) o.querySelector('#yplAntes').textContent = sol(d.sin_cupon);
       if (+d.monto > 0 && +d.monto !== precio) {
         precio = +d.monto;
         o.querySelector('#yplPrecio').textContent = sol(precio);
-        o.querySelector('[data-monto]').textContent = sol(precio);
+        [].forEach.call(o.querySelectorAll('[data-monto]'), function (x) { x.textContent = sol(precio); });
       }
     }, function () {});
 
@@ -268,7 +281,9 @@
         return MCAuth.listo.then(function (c) { return c.storage.from('yape').upload(ruta, blob, { contentType: blob.type || 'image/jpeg', upsert: false }); });
       }).then(function (r) {
         if (r && r.error) throw r.error;
-        return rpc('yape_pedir_plan', { p_plan: P.plan, p_periodo: P.periodo, p_area: P.area || null, p_codigo: codigo(), p_captura: ruta, p_medio: medio() });
+        var a = { p_plan: P.plan, p_periodo: P.periodo, p_area: P.area || null, p_codigo: codigo(), p_captura: ruta, p_medio: medio() };
+        if (cupon) a.p_cupon = cupon;
+        return rpc('yape_pedir_plan', a);
       }).then(function (d) { (d && d.leer ? leerCaptura(o, d) : Promise.resolve(d)).then(function (x) { resultado(o, x); }); }, function (e) {
         var m = String(e && (e.message || e) || '');
         env.disabled = false; env.textContent = 'Enviar y activar';
@@ -278,6 +293,7 @@
         if (/yape_dia/.test(m)) return toast('Llegaste al máximo de compras de hoy. Escríbenos por WhatsApp.');
         if (/yape_plan/.test(m)) return toast('Ese plan no está disponible ahora.');
         if (/yape_pausa/.test(m)) return toast('Las compras con Yape están en pausa. Escríbenos por WhatsApp.');
+        if (/cupon_/.test(m)) { cupon = null; var cc = o.querySelector('#yplCu'); if (cc) cc.remove(); o.querySelector('#yplAntes').textContent = ''; return toast('El cupón ya no vale (' + (/usado/.test(m) ? 'ya lo usaste' : /agotado/.test(m) ? 'se agotó' : /vencido/.test(m) ? 'venció' : 'no vale para este plan') + '). Cierra y vuelve a intentar sin cupón.'); }
         if (m === 'imagen') return toast('No se pudo abrir esa imagen. Toma la captura otra vez (PNG o JPG) y vuelve a intentar.');
         if (/bucket|does not exist|Could not find the function/i.test(m)) { toast('La compra automática se activa pronto. Te abrimos WhatsApp.'); return wsp(msgWsp('\nYa yapeé a ' + YAPE + ' (' + YAPE_NOMBRE + '). Te paso la captura.')); }
         console.warn('[yape]', m); toast('No se pudo enviar. Revisa tu internet e intenta otra vez.' + (m ? ' (' + m.slice(0, 60) + ')' : ''));

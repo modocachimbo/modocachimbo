@@ -243,7 +243,7 @@ begin
     || coalesce(', N. operacion ' || r.operacion, '');
   select coalesce(nullif(trim(p.apodo), ''), nullif(trim(p.nombre), ''), 'Un alumno') into quien from public.perfiles p where p.id = r.usuario;
   select j.codigo into jid from public.jugador_id j where j.usuario = r.usuario;
-  url := 'https://modocachimbo.github.io/modocachimbo/yape.html?t=' || r.token;
+  url := 'https://modocachimbo.com/yape.html?t=' || r.token;
   if r.plan is not null and r.prueba is not null then pr := E'Ya tiene ACCESO DE PRUEBA hasta mañana.\n'; end if;
   if r.estado = 'revision' then
     begin

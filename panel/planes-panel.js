@@ -36,6 +36,17 @@ const PL = { v: null, cambios: false, cargado: false };
   .pl-x { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: none; color: var(--text-dim); cursor: pointer; display: grid; place-items: center; }
   .pl-x svg { width: 14px; height: 14px; }
   .pl-x:hover { color: #ff9a9a; border-color: #5a2a2a; }
+  .cu-tabla { width: 100%; min-width: 560px; border-collapse: collapse; margin-top: 8px; font-size: 13.5px; }
+  .cu-tabla th { text-align: left; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-faint); padding: 6px 8px; }
+  .cu-tabla td { padding: 8px; border-top: 1px solid var(--border); vertical-align: middle; }
+  .cu-tabla td b { font-weight: 900; letter-spacing: .06em; }
+  .cu-tabla tr.off td { opacity: .5; }
+  .cu-tabla .cu-acc { display: flex; gap: 6px; justify-content: flex-end; }
+  .cu-tabla small { color: var(--text-faint); display: block; }
+  .cu-form { display: grid; grid-template-columns: 1.2fr .7fr 1fr .8fr; gap: 10px; margin-top: 12px; }
+  .cu-planes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .cu-vacio { color: var(--text-faint); padding: 10px 0; }
+  @media (max-width: 700px) { .cu-form { grid-template-columns: 1fr 1fr; } .cu-tabla .hide-m { display: none; } }
   @media (max-width: 1000px) { .pl-grid { grid-template-columns: 1fr; } .pl-cuatro { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .pl-fila6 { grid-template-columns: 1fr 1fr 1fr; } .pl-fila { grid-template-columns: 1fr 1fr 34px; } .pl-fila > :first-child { grid-column: 1 / -1; } .pl-fila.cab { display: none; } }`;
   document.head.appendChild(st);
@@ -176,6 +187,8 @@ function renderPlanes(errores) {
       </div>
     </div>
 
+    <div class="pcard pl-card pl-sec" id="cuCaja"></div>
+
     <div class="pcard pl-card pl-sec">
       <label class="pl-sw"><input type="checkbox" data-g="amigos" data-k="activa" ${A.activa ? 'checked' : ''}> Mostrar «Trae amigos»</label>
       <label class="fld">Título</label><input class="inp" maxlength="60" data-g="amigos" data-k="titulo" value="${esc(A.titulo)}">
@@ -267,6 +280,7 @@ function renderPlanes(errores) {
   body.querySelectorAll('#plCob input').forEach(x => x.addEventListener('change', () => { C2.cobrados = [...body.querySelectorAll('#plCob input:checked')].map(i => i.value); plCambio(); }));
   body.querySelectorAll('#plDes input').forEach(x => x.addEventListener('change', () => { C2.descarga.lista = [...body.querySelectorAll('#plDes input:checked')].map(i => i.value); plCambio(); }));
   if (!plCiclos) plCargarCiclos().then(() => { { $('plCob').innerHTML = plChips(C2.cobrados, C2.modo !== 'lista'); $('plDes').innerHTML = plChips(C2.descarga.lista, C2.descarga.modo !== 'lista'); renderPlanesCiclosEventos(); } });
+  renderCupones();
   $('plFila').addEventListener('click', () => {
     C.tabla.push(['', 'Sí', 'No']); plCambio(); renderPlanes();
     const t = body.querySelector(`[data-f="${C.tabla.length - 1}"][data-c="0"]`); if (t) t.focus();
@@ -323,6 +337,93 @@ async function guardarPlanes() {
   plEstado('Publicado. Ábrelo con «Ver la página».');
   renderPlanes();
   toast('Planes guardados');
+}
+
+// ---------- Cupones de descuento (supabase/169-cupones.sql) ----------
+// Se guardan aparte (tabla cupones), no con «Guardar» de arriba.
+const CU = { lista: null, edit: null, error: '' };
+const CU_NOM = { area: 'Amatista', total: 'Leyenda', descarga: 'Descargas PDF' };
+async function cargarCupones() {
+  try {
+    const r = await (await MCAuth.listo).rpc('cupones_admin');
+    if (r.error) throw r.error;
+    CU.lista = r.data || []; CU.error = '';
+  } catch (e) {
+    CU.lista = []; CU.error = /function|does not exist/i.test(String(e.message || e)) ? 'Falta correr supabase/169-cupones.sql en Supabase.' : 'No se pudieron leer los cupones.';
+  }
+  renderCupones();
+}
+function cuFecha(v) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; }
+function cuVencido(v) { if (!v) return false; const h = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10); return v < h; }
+function renderCupones() {
+  const caja = $('cuCaja'); if (!caja) return;
+  if (CU.lista === null) { caja.innerHTML = '<h3>Cupones de descuento</h3><div class="loader">Cargando…</div>'; cargarCupones(); return; }
+  const e = CU.edit || { codigo: '', pct: 20, vence: '', max_usos: '', uno_por_alumno: true, planes: [], activo: true, nota: '' };
+  const filas = CU.lista.map(c => `<tr class="${c.activo && !cuVencido(c.vence) ? '' : 'off'}">
+      <td><b>${esc(c.codigo)}</b>${c.nota ? `<small>${esc(c.nota)}</small>` : ''}</td>
+      <td>-${+c.pct}%</td>
+      <td class="hide-m">${c.vence ? cuFecha(c.vence) + (cuVencido(c.vence) ? ' <small>vencido</small>' : '') : 'Sin fecha'}</td>
+      <td>${c.usos}${c.max_usos ? ' / ' + c.max_usos : ''}<small>${c.aprobadas} aprob. · S/ ${(+c.soles).toFixed(2)}</small></td>
+      <td class="hide-m">${(c.planes || []).length ? c.planes.map(x => CU_NOM[x] || x).join(', ') : 'Todos'}${c.uno_por_alumno ? '<small>1 por alumno</small>' : ''}</td>
+      <td><label class="pl-sw"><input type="checkbox" data-cuon="${esc(c.codigo)}" ${c.activo ? 'checked' : ''}> ${c.activo ? 'Activo' : 'Apagado'}</label></td>
+      <td><div class="cu-acc">
+        <button class="btn-ghost" type="button" data-culink="${esc(c.codigo)}" title="Copiar link con el cupón">Link</button>
+        <button class="btn-ghost" type="button" data-cued="${esc(c.codigo)}">Editar</button>
+        <button class="pl-x" type="button" data-cuborrar="${esc(c.codigo)}" title="Borrar" aria-label="Borrar">${PL_X}</button></div></td></tr>`).join('');
+  caja.innerHTML = `<h3>Cupones de descuento <span class="hint">se guardan con su propio botón · se suman encima de la oferta</span></h3>
+    ${CU.error ? `<div class="perr">${esc(CU.error)}</div>` : ''}
+    ${CU.lista.length ? `<div style="overflow-x:auto"><table class="cu-tabla"><thead><tr><th>Código</th><th>Desc.</th><th class="hide-m">Vence</th><th>Usos</th><th class="hide-m">Planes</th><th></th><th></th></tr></thead><tbody>${filas}</tbody></table></div>` : '<div class="cu-vacio">Aún no hay cupones.</div>'}
+    <label class="fld" style="margin-top:14px">${CU.edit ? 'Editar cupón ' + esc(CU.edit.codigo) : 'Nuevo cupón'}</label>
+    <div class="cu-form">
+      <div><label class="fld">Código <span class="hint">letras y números</span></label><input class="inp" id="cuCod" maxlength="20" value="${esc(e.codigo)}" ${CU.edit ? 'readonly' : ''} placeholder="PROMO20" style="text-transform:uppercase"></div>
+      <div><label class="fld">Descuento (%)</label><input class="inp" id="cuPct" type="number" min="1" max="90" step="0.01" value="${+e.pct}"></div>
+      <div><label class="fld">Vence <span class="hint">vacío = nunca</span></label><input class="inp" id="cuVence" type="date" value="${esc(e.vence || '')}"></div>
+      <div><label class="fld">Máx. usos <span class="hint">vacío = sin tope</span></label><input class="inp" id="cuMax" type="number" min="1" step="1" value="${e.max_usos || ''}"></div>
+    </div>
+    <div class="cu-planes">
+      <label class="pl-chip"><input type="checkbox" id="cuUno" ${e.uno_por_alumno ? 'checked' : ''}> 1 uso por alumno</label>
+      ${['area', 'total', 'descarga'].map(x => `<label class="pl-chip"><input type="checkbox" data-cupl="${x}" ${(e.planes || []).includes(x) ? 'checked' : ''}> Solo ${CU_NOM[x]}</label>`).join('')}
+      <span class="hint" style="align-self:center">Sin marcar planes = vale para todos</span>
+    </div>
+    <label class="fld">Nota interna <span class="hint">opcional, ej. «Para el grupo de WhatsApp»</span></label><input class="inp" id="cuNota" maxlength="120" value="${esc(e.nota || '')}">
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn-main" type="button" id="cuGuardar">${CU.edit ? 'Guardar cambios' : 'Crear cupón'}</button>
+      ${CU.edit ? '<button class="btn-ghost" type="button" id="cuCancelar">Cancelar</button>' : ''}
+    </div>`;
+  caja.querySelectorAll('[data-cued]').forEach(b => b.addEventListener('click', () => { CU.edit = Object.assign({}, CU.lista.find(c => c.codigo === b.dataset.cued)); renderCupones(); $('cuPct').focus(); }));
+  caja.querySelectorAll('[data-culink]').forEach(b => b.addEventListener('click', () => {
+    const u = (window.MC_CONFIG && MC_CONFIG.SITE_URL || 'https://modocachimbo.com/') + 'precios.html?cupon=' + encodeURIComponent(b.dataset.culink);
+    navigator.clipboard.writeText(u).then(() => toast('Link copiado: ' + u), () => prompt('Copia el link:', u));
+  }));
+  caja.querySelectorAll('[data-cuon]').forEach(x => x.addEventListener('change', async () => {
+    const c = CU.lista.find(k => k.codigo === x.dataset.cuon);
+    const r = await (await MCAuth.listo).rpc('cupon_guardar', { p: Object.assign({}, c, { activo: x.checked }) });
+    if (r.error) { toast(r.error.message || 'No se pudo cambiar', true); x.checked = !x.checked; return; }
+    toast(x.checked ? 'Cupón activado' : 'Cupón apagado'); cargarCupones();
+  }));
+  caja.querySelectorAll('[data-cuborrar]').forEach(b => b.addEventListener('click', async () => {
+    const c = CU.lista.find(k => k.codigo === b.dataset.cuborrar);
+    if (!confirm(`¿Borrar el cupón ${c.codigo}?` + (c.usos ? ` Ya se usó ${c.usos} vez/veces (las compras no cambian). Si solo quieres que no se use más, mejor apágalo.` : ''))) return;
+    const r = await (await MCAuth.listo).rpc('cupon_borrar', { p_codigo: c.codigo });
+    if (r.error) { toast(r.error.message || 'No se pudo borrar', true); return; }
+    if (CU.edit && CU.edit.codigo === c.codigo) CU.edit = null;
+    toast('Cupón borrado'); cargarCupones();
+  }));
+  const can = $('cuCancelar'); if (can) can.addEventListener('click', () => { CU.edit = null; renderCupones(); });
+  $('cuGuardar').addEventListener('click', async () => {
+    const cod = $('cuCod').value.trim().toUpperCase().replace(/\s+/g, ''), pct = parseFloat(String($('cuPct').value).replace(',', '.'));
+    if (!/^[A-Z0-9_-]{3,20}$/.test(cod)) return toast('Código: de 3 a 20 letras o números (sin espacios)', true);
+    if (!(pct > 0 && pct <= 90)) return toast('Descuento: de 1 a 90 %', true);
+    if (!CU.edit && CU.lista.some(c => c.codigo === cod)) return toast('Ya existe un cupón ' + cod + '. Usa «Editar».', true);
+    const p = { codigo: cod, pct, vence: $('cuVence').value || null, max_usos: parseInt($('cuMax').value, 10) || null,
+      uno_por_alumno: $('cuUno').checked, planes: [...caja.querySelectorAll('[data-cupl]:checked')].map(x => x.dataset.cupl),
+      activo: CU.edit ? CU.edit.activo !== false : true, nota: $('cuNota').value.trim() };
+    const btn = $('cuGuardar'); btn.disabled = true;
+    const r = await (await MCAuth.listo).rpc('cupon_guardar', { p });
+    btn.disabled = false;
+    if (r.error) { toast(/no autorizado/i.test(r.error.message || '') ? 'Tu correo no es administrador' : /function|does not exist/i.test(r.error.message || '') ? 'Falta correr supabase/169-cupones.sql' : (r.error.message || 'No se pudo guardar'), true); return; }
+    toast(CU.edit ? 'Cupón guardado' : 'Cupón ' + cod + ' creado'); CU.edit = null; cargarCupones();
+  });
 }
 
 $('plGuardar').addEventListener('click', guardarPlanes);

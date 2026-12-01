@@ -201,6 +201,61 @@
     .t4 .fila > div:first-child { padding-left: 10px; }
     .t4 .fila .ok em, .t4 .fila .nn em { display: none; }
   }
+
+  /* ---------- Diseño 2026-12: más vistoso + cupón de descuento ---------- */
+  body { background: radial-gradient(ellipse 90% 50% at 50% -8%, rgba(198,224,0,.10), transparent 60%), radial-gradient(ellipse 60% 40% at 100% 30%, rgba(215,155,255,.07), transparent 70%), var(--bg); background-attachment: fixed; }
+  .hero { position: relative; margin: 2px 0 14px; padding-top: 12px; }
+  .hero .kick { display: inline-flex; align-items: center; gap: 10px; font: 800 13px 'Barlow Condensed', sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--l); }
+  .hero .kick:before, .hero .kick:after { content: ''; width: 26px; height: 2px; background: var(--l); }
+  .hero h1 { font: italic 800 44px/.95 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: -.5px; margin-top: 6px; }
+  .hero h1 em { display: inline-block; text-shadow: 0 0 28px rgba(198,224,0,.45); }
+  .hero p { font-size: 14px; margin-top: 6px; }
+  .hero .bh { position: absolute; bottom: -4px; width: 82px; pointer-events: none; filter: drop-shadow(0 0 22px rgba(198,224,0,.25)); }
+  .hero .bh.n { right: max(0px, calc(50% - 520px)); }
+  .hero .bh.a { left: max(0px, calc(50% - 520px)); transform: scaleX(-1); filter: drop-shadow(0 0 22px rgba(255,111,168,.25)); }
+  @media (max-width: 760px) { .hero .bh { display: none; } .hero h1 { font-size: 36px; } }
+  .pasos div { background: linear-gradient(135deg, rgba(255,255,255,.035), transparent 60%), var(--s); }
+  .pasos .n { box-shadow: 0 0 0 4px rgba(198,224,0,.12); }
+  .barra { gap: 10px 12px; }
+  .oferta { padding: 6px 14px 6px 6px; }
+  .oferta .pc { background: var(--rosa); color: #2a0414; font: italic 800 17px/1 'Barlow Condensed', sans-serif; padding: 5px 10px; border-radius: 99px; }
+  /* Cupón: un ticket */
+  .cupon { position: relative; display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 14px; border-radius: 14px; background: var(--s); border: 1.5px dashed #4a4170; max-width: 100%; }
+  .cupon:before, .cupon:after { content: ''; position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 1.5px dashed #4a4170; transform: translateY(-50%); }
+  .cupon:before { left: -7px; clip-path: inset(0 0 0 50%); } .cupon:after { right: -7px; clip-path: inset(0 50% 0 0); }
+  .cupon > svg { color: var(--l); width: 20px; height: 20px; }
+  .cupon input { width: 150px; min-width: 0; flex: 1; border: 0; background: none; outline: none; color: var(--t); font: 900 14.5px Nunito, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 6px 0; }
+  .cupon input::placeholder { color: var(--f); letter-spacing: 0; text-transform: none; font-weight: 800; }
+  .cupon button { border: 0; border-radius: 10px; padding: 8px 14px; background: var(--l); color: var(--lt); font: 900 13.5px Nunito, sans-serif; white-space: nowrap; }
+  .cupon button:disabled { opacity: .5; }
+  .cupon.ok { border-style: solid; border-color: rgba(198,224,0,.7); background: rgba(198,224,0,.08); padding-right: 6px; }
+  .cupon.ok b { font: 900 14.5px Nunito, sans-serif; letter-spacing: .06em; }
+  .cupon.ok small { color: var(--l); font: 900 13px Nunito, sans-serif; }
+  .cupon.ok button { background: none; color: var(--d); padding: 6px 8px; font-size: 12.5px; text-decoration: underline; }
+  .cupon-msg { flex-basis: 100%; text-align: center; font: 800 12.5px Nunito, sans-serif; color: #ff8fa3; margin-top: -4px; }
+  .cupon-msg:empty { display: none; }
+  .cupon-msg.ok { color: var(--l); }
+  /* Tarjetas */
+  .plan { overflow: hidden; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, transparent), transparent 140px), var(--s); border-color: color-mix(in srgb, var(--c) 30%, var(--b)); transition: transform .2s, box-shadow .2s; }
+  .plan:before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--c), transparent); opacity: .9; }
+  .plan.top-plan { overflow: visible; }
+  .plan.top-plan:before { left: 18px; right: 18px; }
+  @media (hover: hover) { .plan:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.35); } }
+  .plan .cab .ic { background: color-mix(in srgb, var(--c) 15%, var(--s2)); color: var(--c); }
+  .plan h2 { font: italic 800 30px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .2px; }
+  .plan .tag { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: .12em; padding: 4px 14px; box-shadow: 0 0 18px rgba(198,224,0,.45); }
+  .precio { align-items: flex-end; flex-wrap: wrap; gap: 4px 8px; margin-top: 2px; }
+  .precio b { font: 800 48px/.9 'Barlow Condensed', sans-serif; letter-spacing: -.5px; }
+  .precio s { align-self: center; font: 800 16px Nunito, sans-serif; }
+  .precio span { margin-bottom: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; min-height: 22px; }
+  .chips i { font-style: normal; font: 900 11.5px Nunito, sans-serif; padding: 3px 9px; border-radius: 99px; }
+  .chips .of { background: rgba(255,111,168,.16); color: #FFB3D1; }
+  .chips .cu { background: rgba(198,224,0,.16); color: var(--l); }
+  .plan .btn, .plan .btn2 { border-radius: 14px; }
+  .plan.p-area .btn2 { background: color-mix(in srgb, var(--c) 18%, transparent); border-color: color-mix(in srgb, var(--c) 60%, transparent); color: #fff; }
+  .plan.p-gratis .btn2 { color: var(--d); }
+  .extra .fila2 b { font: 800 30px/1 'Barlow Condensed', sans-serif; }
 </style>
 </head>
 <body>
@@ -211,13 +266,16 @@
 
 <main class="wrap">
   <section class="hero">
-    <h1>Planes <em>Modo Cachimbo</em></h1>
+    <img class="bh a" src="assets/buho/poses/astra-1.webp" alt="" aria-hidden="true">
+    <img class="bh n" src="assets/buho/poses/nova-1.webp" alt="" aria-hidden="true">
+    <span class="kick">Planes</span>
+    <h1>Elige tu plan <em>Modo Cachimbo</em></h1>
     <p>Lo del ciclo pasado es gratis para siempre. Paga solo por el material nuevo.</p>
   </section>
 
   <div class="pasos">
     <div><span class="n">1</span><span><b>Elige tu plan</b>Toca «Lo quiero».</span></div>
-    <div><span class="n">2</span><span><b>Yapea y sube tu captura</b>Al 928 030 708, con el código de seguridad.</span></div>
+    <div><span class="n">2</span><span><b>Paga y sube tu captura</b>Yape, Plin, Lemon o B. Nación al 928 030 708.</span></div>
     <div><span class="n">3</span><span><b>Listo</b>Se activa en tu cuenta al instante o con prueba.</span></div>
   </div>
 
@@ -232,6 +290,12 @@
       <span class="pr"><s id="pvAntes" hidden></s><strong id="pvPrecio">-20%</strong></span>
     </div>
     <div class="oferta" id="oferta" hidden><svg class="i" viewBox="0 0 24 24"><path d="M20.5 13.5l-7 7a2 2 0 0 1-2.8 0L3 12.8V3h9.8l7.7 7.7a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span id="ofTxt"></span></div>
+    <form class="cupon" id="cupon" autocomplete="off">
+      <svg class="i" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 9.5l4 5M10.2 14.3h.01M13.8 9.7h.01"/></svg>
+      <input id="cuIn" maxlength="20" placeholder="¿Tienes un cupón?" aria-label="Cupón de descuento" spellcheck="false">
+      <button type="submit" id="cuBt">Aplicar</button>
+    </form>
+    <div class="cupon-msg" id="cuMsg" role="status"></div>
   </div>
 
   <section class="planes" id="planes"></section>
@@ -266,7 +330,7 @@
 <script src="assets/auth.js"></script>
 <script src="assets/planes.js?v=10"></script>
 <script src="assets/pago-medio.js"></script>
-<script src="assets/yape-plan.js?v=8"></script>
+<script src="assets/yape-plan.js?v=9"></script>
 <script>
 (function () {
   // Precios y textos: Panel → Web → Planes y precios (assets/planes.js)
@@ -298,10 +362,19 @@
   function sol(n) { return 'S/ ' + (+n).toFixed(2); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // Precio que se cobra (preventa o descuento ya aplicados) · assets/planes.js
-  function pr(id) { return MCPlanes.precio(CFG, id, periodo) || { monto: 0, antes: null, preventa: false }; }
+  function pctOf() { var d = CFG.descuento || {}; return d.activa && +d.pct > 0 ? +d.pct : 0; }
+  function pr(id) { return cupo(id, MCPlanes.precio(CFG, id, periodo) || { monto: 0, antes: null, preventa: false }); }
+  // Cupón de descuento (supabase/169-cupones.sql · cupon_ver): se aplica encima de la oferta. El servidor cobra lo mismo.
+  var CUP = null;
+  function vale(id) { return !!(CUP && (!CUP.planes || !CUP.planes.length || CUP.planes.indexOf(id) >= 0)); }
+  function cupo(id, x) {
+    if (!x || !(x.monto > 0) || !vale(id)) return x;
+    var m = Math.max(0.5, Math.round(x.monto * (100 - CUP.pct)) / 100);
+    return { monto: m, antes: x.antes || x.monto, preventa: x.preventa, oferta: !!x.antes, cupon: CUP.codigo };
+  }
   function wa(p, n) {
     var t = (p.rango ? 'el plan ' + p.rango + ' - ' : '') + (p.id === 'area' ? 'Un área (' + AREAS.filter(function (a) { return a[0] === area; })[0][1] + ')' : p.nombre);
-    var x = n ? MCPlanes.precio(CFG, p.id, 'p' + n) : pr(p.id);
+    var x = n ? cupo(p.id, MCPlanes.precio(CFG, p.id, 'p' + n)) : pr(p.id);
     return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola! Quiero ' + t + ' de Modo Cachimbo, ' + (n ? n + ' PDF al día por 30 días' : periodo === 'mes' ? 'mensual' : 'por 3 meses') + (x.preventa ? ' en preventa' : '') + ': ' + sol(x.monto));
   }
 
@@ -309,13 +382,15 @@
     var x = pr(p.id), precio = p.id === 'gratis' ? 0 : x.monto;
     var ahorro = '';
     var PER = CFG.periodos || {};
-    if (p.mes && periodo === 'ciclo') ahorro = 'Equivale a ' + sol(precio / 3) + ' al mes' + (PER.mes !== false ? ' · <em>ahorras ' + sol(MCPlanes.precio(CFG, p.id, 'mes').monto * 3 - precio) + '</em>' : '');
-    else if (p.mes && PER.ciclo !== false) ahorro = 'O ' + sol(MCPlanes.precio(CFG, p.id, 'ciclo').monto) + ' por 3 meses';
+    if (p.mes && periodo === 'ciclo') ahorro = 'Equivale a ' + sol(precio / 3) + ' al mes' + (PER.mes !== false ? ' · <em>ahorras ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'mes')).monto * 3 - precio) + '</em>' : '');
+    else if (p.mes && PER.ciclo !== false) ahorro = 'O ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'ciclo')).monto) + ' por 3 meses';
     return '<article class="plan p-' + esc(p.id) + (p.top ? ' top-plan' : '') + '" style="--c:' + COLOR[p.id] + '">' +
       (p.top ? '<span class="tag">' + (x.preventa ? 'Preventa' : 'El más completo') + '</span>' : '') +
       '<div class="cab"><span class="ic"><svg class="i" viewBox="0 0 24 24">' + ICO[p.id] + '</svg></span><span class="nom"><h2>' + esc(p.rango || p.nombre) + '</h2>' + (p.rango ? '<small>' + esc(p.nombre) + '</small>' : '') + '</span></div>' +
       '<p class="sub">' + esc(p.sub) + '</p>' +
       '<div class="precio">' + (precio && x.antes ? '<s>' + sol(x.antes) + '</s>' : '') + '<b>' + (precio ? sol(precio) : 'S/ 0') + '</b><span>' + (precio ? (periodo === 'mes' ? '/ mes' : '/ 3 meses') : 'para siempre') + '</span></div>' +
+      (precio ? '<div class="chips">' + (x.preventa ? '<i class="of">Preventa -' + esc(+CFG.preventa.pct || 20) + '%</i>' : (x.oferta !== false && x.antes && pctOf() ? '<i class="of">Oferta -' + pctOf() + '%</i>' : '')) +
+        (x.cupon ? '<i class="cu">Cupón ' + esc(x.cupon) + ' -' + esc(+CUP.pct) + '%</i>' : '') + '</div>' : '') +
       '<div class="ahorro">' + ahorro + '</div>' +
       (p.id === 'area' ? '<div class="area-sel">' + AREAS.map(function (a) { return '<button type="button" data-a="' + a[0] + '"' + (a[0] === area ? ' class="on"' : '') + '>' + a[1] + '</button>'; }).join('') + '</div>' : '') +
       (precio && +p.vidas > 0 ? '<div class="regalo">' + CZ + '<span><b>De regalo:</b> vidas ilimitadas por ' + (+p.vidas === 1 ? '1 semana' : +p.vidas + ' semanas') + '</span></div>' : '') +
@@ -329,7 +404,7 @@
     // Descargas PDF: un paquete por tarjeta (N PDF al día por 30 días)
     var c = COLOR_X[p.id] || 'var(--l)';
     return (p.paquetes || []).filter(function (q) { return +q.n > 0 && +q.precio > 0; }).map(function (q) {
-      var x = MCPlanes.precio(CFG, p.id, 'p' + q.n);
+      var x = cupo(p.id, MCPlanes.precio(CFG, p.id, 'p' + q.n));
       return '<article class="extra' + (q.tag ? ' con-tag' : '') + '" style="--c:' + c + '">' + (q.tag ? '<span class="tag">' + esc(q.tag) + '</span>' : '') +
         '<div class="cab"><span class="ic"><svg class="i" viewBox="0 0 24 24">' + (ICO_X[p.id] || '') + '</svg></span><h2>' + q.n + ' PDF al día</h2></div>' +
         '<p>' + esc(p.sub || '') + '</p>' +
@@ -352,7 +427,8 @@
     document.getElementById('extras').innerHTML = ex.map(extra).join('');
     var d = CFG.descuento || {};
     document.getElementById('oferta').hidden = !(d.activa && +d.pct);
-    document.getElementById('ofTxt').textContent = (d.texto || 'Oferta') + ': -' + (+d.pct || 0) + '% en todo' + (CFG.preventa.activa ? ' (menos la preventa)' : '');
+    document.getElementById('ofTxt').innerHTML = '<span class="pc">-' + (+d.pct || 0) + '%</span> ' + esc(d.texto || 'Oferta') + ' en todo' + (CFG.preventa.activa ? ' (menos la preventa)' : '');
+    pintarCupon();
     document.querySelectorAll('.periodo button').forEach(function (b) { b.classList.toggle('on', b.dataset.p === periodo); });
     document.querySelectorAll('.area-sel button').forEach(function (b) {
       b.onclick = function () { area = b.dataset.a; pintar(); };
@@ -363,8 +439,9 @@
   function comprar(id, per) {
     var p = CFG.planes.concat(CFG.extras || []).filter(function (x) { return x.id === id; })[0]; if (!p || !window.MCYapePlan) return false;
     var an = AREAS.filter(function (x) { return x[0] === area; })[0];
-    if (per) return MCYapePlan.abrir({ plan: id, periodo: per, color: COLOR_X[id], nombre: p.nombre + ' · ' + per.slice(1) + ' al día', precio: MCPlanes.precio(CFG, id, per).monto }), true;
-    MCYapePlan.abrir({ plan: id, periodo: periodo, area: id === 'area' ? area : null, color: COLOR[id] || COLOR_X[id],
+    var cu = vale(id) ? CUP.codigo : null;
+    if (per) return MCYapePlan.abrir({ plan: id, periodo: per, color: COLOR_X[id], nombre: p.nombre + ' · ' + per.slice(1) + ' al día', precio: cupo(id, MCPlanes.precio(CFG, id, per)).monto, cupon: cu }), true;
+    MCYapePlan.abrir({ plan: id, periodo: periodo, area: id === 'area' ? area : null, color: COLOR[id] || COLOR_X[id], cupon: cu,
       nombre: id === 'area' ? 'Plan ' + (p.rango || '') + ' · ' + an[1] : id === 'total' ? 'Plan ' + (p.rango ? p.rango + ' · ' : '') + p.nombre : p.nombre, precio: pr(id).monto });
     return true;
   }
@@ -372,6 +449,45 @@
     var a = e.target.closest('[data-comprar]'); if (!a) return;
     if (comprar(a.dataset.comprar, a.dataset.per)) e.preventDefault();
   });
+  // ---------- Cupón ----------
+  var CU_KEY = 'mc_cupon', NOM_P = { area: 'Amatista', total: 'Leyenda', descarga: 'Descargas PDF' };
+  var CU_ERR = { cupon_no: 'Ese cupón no existe o ya no está activo.', cupon_vencido: 'Ese cupón ya venció.', cupon_agotado: 'Ese cupón ya se agotó.',
+    cupon_usado: 'Ya usaste este cupón.', cupon_plan: 'Ese cupón no vale para este plan.', sin_sesion: 'Entra con tu cuenta para usar un cupón.' };
+  function cuMsg(t, ok) { var m = document.getElementById('cuMsg'); m.textContent = t || ''; m.classList.toggle('ok', !!ok); }
+  function para() { return CUP && CUP.planes && CUP.planes.length ? 'Vale para ' + CUP.planes.map(function (x) { return NOM_P[x] || x; }).join(' y ') : 'Vale para todos los planes'; }
+  var CU_ICO = document.querySelector('#cupon > svg').outerHTML;
+  function pintarCupon() {
+    var f = document.getElementById('cupon');
+    if (!CUP && !f.classList.contains('ok') && document.getElementById('cuIn')) return;   // no borra lo que está escribiendo
+    f.classList.toggle('ok', !!CUP);
+    f.innerHTML = CUP ? CU_ICO + '<span><b>' + esc(CUP.codigo) + '</b> <small>-' + esc(+CUP.pct) + '% aplicado</small></span><button type="button" id="cuQuitar">Quitar</button>'
+      : CU_ICO + '<input id="cuIn" maxlength="20" placeholder="¿Tienes un cupón?" aria-label="Cupón de descuento" spellcheck="false"><button type="submit" id="cuBt">Aplicar</button>';
+    var q = document.getElementById('cuQuitar');
+    if (q) q.onclick = function () { CUP = null; try { sessionStorage.removeItem(CU_KEY); } catch (e) {} cuMsg(''); pintar(); };
+  }
+  function aplicarCupon(k, callado) {
+    k = String(k || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (!/^[A-Z0-9_-]{3,20}$/.test(k)) { if (!callado) cuMsg('Escribe el cupón tal como te lo dieron.'); return; }
+    if (!window.MCAuth || !MCAuth.usuario()) { if (!callado) cuMsg(CU_ERR.sin_sesion); try { sessionStorage.setItem(CU_KEY, k); } catch (e) {} return; }
+    var bt = document.getElementById('cuBt'); if (bt) { bt.disabled = true; bt.textContent = '…'; }
+    MCAuth.listo.then(function (c) { return c.rpc('cupon_ver', { p_codigo: k }); }).then(function (r) {
+      if (r.error) throw r.error;
+      var d = r.data || {};
+      if (!d.ok) { try { sessionStorage.removeItem(CU_KEY); } catch (e) {} if (!callado) cuMsg(CU_ERR[d.error] || CU_ERR.cupon_no); if (bt) { bt.disabled = false; bt.textContent = 'Aplicar'; } return; }
+      CUP = { codigo: d.codigo, pct: +d.pct, planes: d.planes || [] };
+      try { sessionStorage.setItem(CU_KEY, CUP.codigo); } catch (e) {}
+      cuMsg('¡Listo! -' + CUP.pct + '% con ' + CUP.codigo + '. ' + para() + '.', true);
+      pintar();
+    }).catch(function () { if (!callado) cuMsg('Los cupones se activan muy pronto.'); if (bt) { bt.disabled = false; bt.textContent = 'Aplicar'; } });
+  }
+  document.getElementById('cupon').addEventListener('submit', function (e) { e.preventDefault(); var i = document.getElementById('cuIn'); if (i) aplicarCupon(i.value); });
+  (function () {
+    var k = QS.get('cupon'); try { k = k || sessionStorage.getItem(CU_KEY); } catch (e) {}
+    if (!k) return;
+    var i = document.getElementById('cuIn'); if (i) i.value = k.toUpperCase();
+    (window.MCAuth ? MCAuth.listo : Promise.resolve()).then(function () { setTimeout(function () { aplicarCupon(k, !QS.get('cupon')); }, 300); });
+  })();
+
   function todo() {
     CFG.planes.forEach(function (p) { p.top = p.id === 'total'; p.mes = +p.mes || 0; p.ciclo = +p.ciclo || 0; p.si = p.si || []; p.no = p.no || []; });
     // Panel → Planes y precios: solo mensual, solo 3 meses o los dos
