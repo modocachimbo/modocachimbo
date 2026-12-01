@@ -84,11 +84,18 @@
   var fondo = $('codFondo'), input = $('codInput'), btn = $('codActivar'), msg = $('codMsg'), luego = $('codLuego');
   function cerrarCodigo() { fondo.classList.remove('show'); seguir(); }
   luego.addEventListener('click', cerrarCodigo);
+  $('codX').addEventListener('click', cerrarCodigo);
+  // Comprar con Yape solo en la web (en la app no)
+  if (!document.documentElement.classList.contains('mc-app') && !window.MCEnApp) $('codYape').hidden = false;
+  function textoBtn(t) { btn.lastChild.textContent = t; }
+  var codCaja = fondo.querySelector('.cod-caja');
+  // El candado tiembla con un código malo (la clase se quita para poder repetirlo)
+  function tiembla() { codCaja.classList.remove('error'); void codCaja.offsetWidth; codCaja.classList.add('error'); }
   fondo.addEventListener('click', function (e) { if (e.target === fondo && luego.textContent === 'Cerrar') cerrarCodigo(); });
   function abrirCodigo() {
-    $('codTitulo').textContent = 'Activa tu código';
+    $('codTitulo').innerHTML = 'Activa tu <span>código</span>';
     luego.textContent = 'Cerrar';
-    input.value = ''; msg.className = 'cod-msg';
+    input.value = ''; msg.className = 'cod-msg'; codCaja.classList.remove('abierto', 'error');
     fondo.classList.add('show');
     setTimeout(function () { input.focus(); }, 50);
   }
@@ -98,23 +105,24 @@
   async function activar() {
     var codigo = input.value.trim().toUpperCase();
     msg.className = 'cod-msg';
-    if (!codigo) { msg.textContent = 'Escribe tu código.'; msg.className = 'cod-msg show error'; sonar('error'); return; }
-    btn.disabled = true; btn.textContent = 'Verificando…';
+    if (!codigo) { msg.textContent = 'Escribe tu código.'; msg.className = 'cod-msg show error'; sonar('error'); tiembla(); return; }
+    btn.disabled = true; textoBtn('Verificando…');
     sonar('toque');
     try {
       var r = await MCAcceso.activar(codigo, '');
       if (r.ok) {
         msg.textContent = r.mensaje || '¡Código activado!'; msg.className = 'cod-msg show ok';
+        codCaja.classList.add('abierto'); // la llave gira y el candado se abre
         pintarAccesos();
         // El pase con lo que se abrió (assets/pase.js); sin él, el aviso de siempre
-        if (MCAcceso.celebrar) setTimeout(function () { fondo.classList.remove('show'); MCAcceso.celebrar([{ producto: r.producto, vence: r.vence }], { codigo: r.codigo || codigo, sinSobre: true }).then(seguir); }, 500);
+        if (MCAcceso.celebrar) setTimeout(function () { fondo.classList.remove('show'); MCAcceso.celebrar([{ producto: r.producto, vence: r.vence }], { codigo: r.codigo || codigo, sinSobre: true }).then(seguir); }, 1200);
         else { sonar('abrir'); setTimeout(cerrarCodigo, 1400); }
-      } else { msg.textContent = r.mensaje || 'Código inválido.'; msg.className = 'cod-msg show error'; sonar('error'); }
+      } else { msg.textContent = r.mensaje || 'Código inválido.'; msg.className = 'cod-msg show error'; sonar('error'); tiembla(); }
     } catch (e) {
-      msg.textContent = 'No se pudo verificar. Revisa tu conexión.'; msg.className = 'cod-msg show error';
+      msg.textContent = 'No se pudo verificar. Revisa tu conexión.'; msg.className = 'cod-msg show error'; tiembla();
       sonar('error');
     }
-    btn.disabled = false; btn.textContent = 'Activar código';
+    btn.disabled = false; textoBtn('Activar código');
   }
   btn.addEventListener('click', activar);
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') activar(); });
