@@ -36,6 +36,9 @@
   .top .x { width: 36px; height: 36px; border-radius: 10px; background: var(--s2); display: grid; place-items: center; color: var(--d); }
   .top .x svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
   .top b { font: 900 17px Nunito, sans-serif; }
+  .aTests { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 10px; border-radius: 99px; background: var(--s2); border: 1px solid var(--b); color: var(--t); font: 800 13.5px Nunito, sans-serif; transition: border-color .15s; }
+  .aTests:hover { border-color: var(--voc); }
+  .aTests svg { width: 16px; height: 16px; stroke: var(--voc); fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 18px 16px 32px; }
   [hidden] { display: none !important; }
   .btn { display: block; width: 100%; text-align: center; background: var(--l); color: var(--lt); border-radius: 16px; padding: 15px; font: 900 18px Nunito, sans-serif; box-shadow: 0 4px 0 var(--l-d); border: 0; }
@@ -280,6 +283,7 @@
 <header class="top">
   <a class="x" href="index.html" aria-label="Volver al inicio"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
   <b id="topTit">Test vocacional</b>
+  <button type="button" class="aTests" id="aTests" hidden><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Los 3 tests</button>
 </header>
 
 <main class="wrap">
@@ -382,7 +386,7 @@
   function leer(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function guardar(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function ver(id) { ['vIntro', 'vPreg', 'vRes', 'vCmp'].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  function ver(id) { ['vIntro', 'vPreg', 'vRes', 'vCmp'].forEach(function (s) { $(s).hidden = s !== id; }); $('aTests').hidden = id === 'vIntro'; window.scrollTo(0, 0); }
   // Dónde se guarda cada test (Holland conserva los nombres de antes)
   function kGuarda(t) { return t === 'riasec' ? 'mc_voc' : 'mc_voc_' + t; }
   function kRes(t) { return t === 'riasec' ? 'mc_voc_res' : 'mc_voc_res_' + t; }
@@ -474,6 +478,8 @@
   }
   function aInicio() { D = null; $('topTit').textContent = 'Test vocacional'; pintarTests(); ver('vIntro'); }
   $('otroTest').onclick = aInicio;
+  // Volver al inicio del test (lo respondido queda guardado)
+  $('aTests').onclick = function () { clearTimeout(avanzando); avanzando = null; aInicio(); };
   $('cmpVolver').onclick = aInicio;
   $('repetir').onclick = function () { estado = { resp: [], i: 0 }; guardar(kGuarda(D.id), estado); ultimaI = -1; ver('vPreg'); pintarPregunta(); };
   $('aComparar').onclick = comparar;
