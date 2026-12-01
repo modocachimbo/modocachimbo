@@ -366,6 +366,7 @@
     }
     if (r.tipo === 'grupo') return ok ? 'Es tuyo por ser influencer de Modo Cachimbo.' : 'Solo para los influencers de Modo Cachimbo.';
     if (r.tipo === 'evento') return ok ? 'Lo ganaste en ' + r.evento + '. Es tuyo para siempre.' : 'Se ganaba en ' + r.evento + '.';
+    if (E.mias[x.id] === 'tienda') return 'Lo compraste en la Tienda. Es tuyo para siempre.';
     return ok ? 'Un regalo de Modo Cachimbo.' : 'Es un regalo especial: no se puede conseguir solo.';
   }
   // La corona «Top global» que llevas esta semana (desde el martes, si vas en el top 3)

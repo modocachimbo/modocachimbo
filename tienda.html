@@ -155,6 +155,17 @@
   .tc .pr svg { width: 26px; height: 26px; }
   .tc.sinclan { filter: grayscale(.85) brightness(.7); cursor: not-allowed; }
   .tc.sinclan .nc { display: inline-block; margin-top: 8px; padding: 3px 9px; border-radius: 7px; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.2); font: 900 11px/1.2 Nunito, sans-serif; text-transform: uppercase; letter-spacing: .05em; color: #fff; }
+  .tc.sk .ic { display: grid; place-items: center; }
+  .tc.sk .ic img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .tc.sk.ob .ic img { border-radius: 16px; box-shadow: 0 0 0 3px var(--c); }
+  .tc.sk.pj .ic { width: 150px; height: 150px; margin-left: -75px; top: -70px; }
+  .tc.sk .pr.ya { background: rgba(255,255,255,.1); color: #fff; box-shadow: none; font-size: 18px; }
+  .tc.sk.ya .ic { filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
+  .sk-int { margin: 0 0 34px; font: 800 14px var(--cuerpo); color: #cfc6ee; }
+  .sk-int b { color: #fff; }
+  a.bt { text-decoration: none; }
+  .gi.sk-gi img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  @media (max-width: 560px) { .tc.sk.pj .ic { width: 116px; height: 116px; margin-left: -58px; top: -56px; } }
   .tc.falta .pr { background: #2a2152; color: #d9d1f5; box-shadow: 0 4px 0 #120e26; }
   @media (max-width: 560px) { .g { row-gap: 54px; padding-top: 42px; } .tc { padding: 66px 10px 10px; } .tc .ic { width: 104px; height: 104px; margin-left: -52px; top: -42px; } .tc b { font-size: 18px; } .tc small { display: none; } .tc .pr { font-size: 21px; margin-top: 10px; } .tc .du { font-size: 13px; } .tc .ofc { display: none; } }
   /* ---------- Mis compras ---------- */
@@ -389,9 +400,9 @@
     vida1: { t: 'Vidas ilimitadas', c: '1 día', d: 'Juega sin perder corazones por 24 horas.', col: '#FF4B6E', rz: 'raro', g: 'vid' },
     vida2: { t: 'Vidas ilimitadas', c: '2 días', d: 'Corazones infinitos por 48 horas.', col: '#FF4B6E', rz: 'epico', g: 'vid', of: '-8%' },
     vida3: { t: 'Vidas ilimitadas', c: '3 días', d: 'Corazones infinitos por 72 horas.', col: '#FFC93C', rz: 'leg', g: 'vid', of: '-17%' },
-    doblexp: { t: 'Doble XP', c: '1 día', d: 'Todo el XP que ganes vale el doble por 24 horas.', col: '#FFC800', rz: 'raro', g: 'pot' },
+    doblexp: { t: 'Doble XP', c: '1 día', d: 'Todo el XP que ganes vale el doble por 24 horas.', col: '#FFC800', rz: 'raro', g: 'vid' },
     corazones: { t: '+5 corazones', c: '+5', d: '5 corazones extra para seguir practicando.', col: '#FF4B6E', rz: 'comun', g: 'vid' },
-    energia: { t: 'Energía', c: '+20', d: 'Más energía para el Arcade y el Laboratorio.', col: '#1CB0F6', rz: 'comun', g: 'pot' },
+    energia: { t: 'Energía', c: '+20', d: 'Más energía para el Arcade y el Laboratorio.', col: '#1CB0F6', rz: 'comun', g: 'vid' },
     escudo: { t: 'Protección de racha', c: '1 día', d: 'Si un día no cumples tu meta, tu racha no se pierde.', col: '#1CB0F6', rz: 'raro', g: 'rac' },
     revivir: { t: 'Revivir racha', c: '1 vez', d: 'Recupera la racha que perdiste (hasta 7 días sin estudiar).', col: '#FF9600', rz: 'leg', g: 'rac' },
     fortuna: { t: 'Fortuna', c: '7 días', d: 'Tus cofres personales del clan sueltan diamantes.', col: '#58CC02', rz: 'epico', g: 'clan' },
@@ -400,8 +411,9 @@
     sorpresa: { t: 'Cofre sorpresa', c: 'Al azar', d: 'XP, Doble XP, energía, vidas o diamantes.', col: '#FFB800', rz: 'epico', g: 'sor' }
   };
   var GRUPOS = [
-    ['vid', 'Vidas', 'Corazones e infinitos', '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.2C1.6 7.3 3.7 4 7.1 4c2 0 3.6 1.1 4.9 2.9C13.3 5.1 14.9 4 16.9 4c3.4 0 5.5 3.3 4.3 6.8C19.5 15.4 12 20 12 20z"/></svg>'],
-    ['pot', 'Potenciadores', 'Doble XP y energía', '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'],
+    // Personajes y skins: objetos de Mi colección a la venta (supabase/170-tienda-skins.sql · precio en Panel → Recursos)
+    ['skin', 'Personajes', 'Skins para tu colección', '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9zM5 15l.7 1.6 1.6.7-1.6.7L5 19.6l-.7-1.6-1.6-.7 1.6-.7z"/></svg>'],
+    ['vid', 'Potenciadores', 'Vidas, Doble XP y energía', '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.2C1.6 7.3 3.7 4 7.1 4c2 0 3.6 1.1 4.9 2.9C13.3 5.1 14.9 4 16.9 4c3.4 0 5.5 3.3 4.3 6.8C19.5 15.4 12 20 12 20z"/></svg>'],
     ['rac', 'Racha', 'Protege y revive', '<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5 0 2.5 1 3.5 2 3.5-1-3.5 0-6.5 1-9z"/></svg>'],
     ['clan', 'Clan', 'Fortuna, salas y cupos', '<svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>'],
     ['sor', 'Sorpresas', 'Cofre al azar', '<svg viewBox="0 0 24 24"><path d="M3 10h18v10H3zM2 6h20v4H2zM12 6v14M12 6s-1-4-4-4-3 4 0 4h4zm0 0s1-4 4-4 3 4 0 4h-4z"/></svg>']];
@@ -416,6 +428,7 @@
   if (cat === 'acc') cat = 'vid';
   var ERR = {
     pocos_diamantes: 'No tienes diamantes suficientes.',
+    ya_lo_tienes: 'Ya lo tienes en tu colección.',
     escudo_tope: 'Ya tienes 3 protecciones guardadas. Úsalas primero.',
     sin_racha_revivir: 'No tienes una racha perdida en los últimos 7 días. No se cobró nada.',
     item_no_existe: 'Eso ya no está en la tienda.',
@@ -427,7 +440,7 @@
     nada_activo: 'No hay nada activo para pausar.',
     nada_pausado: 'No hay nada en pausa.'
   };
-  var T = null, saldo = 0, ocupado = false;
+  var T = null, saldo = 0, ocupado = false, SK = [];
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function nf(n) { return (+n || 0).toLocaleString('es-PE'); }
@@ -480,15 +493,15 @@
     if (!T) return;
     if (T.error) { app.innerHTML = '<p class="estado">' + esc(T.error) + '</p>' + (ACC_ON ? '<p class="estado"><a href="#" data-acc-abrir style="color:var(--accent)">Ver planes y accesos</a></p>' : ''); return; }
     var h = '';
-    var cnt = function (g) { return (T.items || []).filter(function (it) { return INFO[it.id] && INFO[it.id].g === g; }).length; };
-    if (cat !== 'mis' && !cnt(cat)) cat = GRUPOS[0][0];
+    var cnt = function (g) { return g === 'skin' ? SK.length : (T.items || []).filter(function (it) { return INFO[it.id] && INFO[it.id].g === g; }).length; };
+    if (cat !== 'mis' && !cnt(cat)) cat = 'vid';
     var G = GRUPOS.filter(function (g) { return g[0] === cat; })[0];
     var l = (T.items || []).filter(function (it) { return INFO[it.id] && INFO[it.id].g === cat; });
     var nInv = 0, inv = T.inv || {}; for (var k in inv) nInv += +inv[k] || 0;
     var nAct = (T.infinito_hasta ? 1 : 0) + (T.doble_xp_hasta ? 1 : 0) + (T.fortuna_hasta ? 1 : 0) + (+T.escudos ? 1 : 0);
     h += '<div class="lay"><nav class="rail" aria-label="Secciones de la tienda"><button type="button" class="r mis' + (cat === 'mis' ? ' on' : '') + '" data-cat="mis">' + SVM + '<span class="tx"><span>Mis compras</span><small>' + (nAct ? nAct + (nAct === 1 ? ' activa' : ' activas') : 'Actívalas cuando quieras') + '</small></span>' + (nInv ? '<i class="n">' + nInv + '</i>' : '') + '</button>' + (ACC_ON ? '<button type="button" class="r acc" data-acc-abrir>' + SV_ACC + '<span class="tx"><span>Accesos</span><small>Planes y extras con Yape</small></span></button>' : '') + GRUPOS.filter(function (g) { return cnt(g[0]); }).map(function (g) {
         return '<button type="button" class="r' + (g[0] === cat ? ' on' : '') + '" data-cat="' + g[0] + '">' + g[3] + '<span class="tx"><span>' + g[1] + '</span><small>' + g[2] + '</small></span><i class="n">' + cnt(g[0]) + '</i></button>';
-      }).join('') + '</nav><div>' + (cat === 'mis' ? misVista() : '<div class="g">' + l.map(function (it, i) { return tarjeta(it, i); }).join('') + '</div>') + '</div></div>';
+      }).join('') + '</nav><div>' + (cat === 'mis' ? misVista() : cat === 'skin' ? skinsVista() : '<div class="g">' + l.map(function (it, i) { return tarjeta(it, i); }).join('') + '</div>') + '</div></div>';
     app.innerHTML = h;
   }
   // ---------- Accesos: página Planes (precios.html · se paga con Yape ahí) ----------
@@ -527,8 +540,54 @@
       function (e) { ocupado = false; if (btn) btn.disabled = false; pintar(); toast(errTxt(e)); });
   }
   function cargar() {
-    return rpc('tienda_ver').then(function (d) { T = d || { items: [] }; ponerSaldo(T.diamantes); pintar(); },
+    // Personajes y skins: aparte (si aún no está supabase/170, la sección no sale)
+    var sk = rpc('tienda_skins').then(function (d) { SK = d || []; }, function () { SK = []; });
+    return Promise.all([rpc('tienda_ver'), sk]).then(function (r) { T = r[0] || { items: [] }; ponerSaldo(T.diamantes); pintar(); },
       function (e) { T = { error: errTxt(e) }; pintar(); });
+  }
+
+  // ---------- Personajes y skins ----------
+  var RZ_SK = { comun: 'comun', raro: 'raro', epico: 'epico', legendario: 'leg', evento: 'leg' };
+  var ESP_SK = { buho: 'Personaje', racha: 'Banner', avatar: 'Foto de perfil', marco: 'Marco', pines: 'Pin', cuadro: 'Cuadro de racha', titulo: 'Título', escena: 'Escenario' };
+  var COL_SK = { comun: '#7BD84A', raro: '#3FB4FF', epico: '#C07BFF', leg: '#FFC93C' };
+  function skImg(x) { return x.img ? '<img src="' + esc(String(x.img).replace(/^\//, '')) + '" alt="" loading="lazy">' : '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/></svg>'; }
+  function skinsVista() {
+    return '<p class="sk-int">Personajes y aspectos para <b>Mi colección</b>. Son tuyos para siempre.</p><div class="g sk-g">' + SK.map(function (x, i) {
+      var rz = RZ_SK[x.rareza] || 'comun', r = RZ[rz];
+      return '<button type="button" class="tc sk' + (x.tengo ? ' ya' : saldo < x.precio ? ' falta' : '') + (x.espacio === 'buho' ? ' pj' : ' ob') + '" data-skin="' + esc(x.id) + '" style="--c:' + COL_SK[rz] + ';--r:' + r[1] + ';--d:' + (i * .5 % 3).toFixed(1) + 's" aria-label="' + esc(x.nom + ', ' + x.precio + ' diamantes') + '">' +
+        '<span class="ic">' + skImg(x) + '</span><span class="du">' + esc(ESP_SK[x.espacio] || 'Skin') + '</span>' +
+        '<span class="rzc">' + r[0] + '</span><b>' + esc(x.nom || x.id) + '</b><small>' + esc(x.descr || 'Para tu colección.') + '</small>' +
+        (x.tengo ? '<span class="pr ya">Ya es tuyo</span>' : '<span class="pr">' + DIA + '<span>' + nf(x.precio) + '</span></span>') + '</button>';
+    }).join('') + '</div>';
+  }
+  function confirmarSkin(id) {
+    var x = SK.filter(function (k) { return k.id === id; })[0]; if (!x) return;
+    var col = COL_SK[RZ_SK[x.rareza] || 'comun'];
+    if (x.tengo) {
+      var v = ventana('<div class="gi sk-gi">' + skImg(x) + '</div><h3>' + esc(x.nom) + '</h3><p>Ya es tuyo. Póntelo en <b>Mi colección</b>.</p><a class="bt" href="coleccion.html">Ir a Mi colección</a>', '', col);
+      return;
+    }
+    var falta = x.precio - saldo;
+    var o = ventana('<div class="gi sk-gi">' + skImg(x) + '</div><h3>' + esc(x.nom) + ' <em>' + esc(ESP_SK[x.espacio] || 'Skin') + '</em></h3><p>' + esc(x.descr || 'Llega a tu colección para siempre.') + '</p>' +
+      (falta > 0 ? '<button type="button" class="bt gris" data-ganar>Te faltan ' + nf(falta) + ' ' + DIA + '</button><button type="button" class="lnk" data-ganar>¿Cómo consigo diamantes?</button>'
+        : '<button type="button" class="bt" data-si>Comprar ' + DIA + '<span>' + nf(x.precio) + '</span></button><p style="font-size:12.5px">Te quedan <b>' + nf(saldo - x.precio) + '</b> diamantes.</p>') +
+      '<div class="err" hidden></div>', '', col);
+    o.addEventListener('click', function (e) {
+      if (e.target.closest('[data-ganar]')) { o.remove(); ganar(); return; }
+      var b = e.target.closest('[data-si]'); if (!b || ocupado) return;
+      ocupado = true; b.disabled = true; b.innerHTML = 'Comprando…';
+      rpc('tienda_comprar_skin', { p_item: id }).then(function (d) {
+        ocupado = false; o.remove(); SK = d.skins || SK; ponerSaldo(d.diamantes, true); if (T) T.diamantes = d.diamantes; pintar();
+        // Mi colección vuelve a pedir lo que tienes
+        try { localStorage.removeItem('mc_coleccion'); localStorage.removeItem('mc_coleccion_t2'); } catch (er) {}
+        var ch = ''; for (var i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2, r = 110 + (i % 3) * 30; ch += '<i style="--x:' + Math.round(Math.cos(a) * r) + 'px;--y:' + Math.round(Math.sin(a) * r) + 'px;--t:' + (.15 + (i % 4) * .06) + 's"></i>'; }
+        ventana('<div class="ry"></div><div class="chs">' + ch + '</div><small class="tg">¡Es tuyo!</small><div class="gi sk-gi">' + skImg(x) + '</div><h3>' + esc(x.nom) + '</h3><p>Ya está en tu colección. ¿Te lo pones?</p>' +
+          '<a class="bt" href="coleccion.html">Ponérmelo</a>', 'ok-v', col);
+      }, function (e) {
+        ocupado = false; b.disabled = false; b.innerHTML = 'Comprar ' + DIA + '<span>' + nf(x.precio) + '</span>';
+        var er = o.querySelector('.err'); er.hidden = false; er.textContent = errTxt(e);
+      });
+    });
   }
 
   function ventana(html, cls, col) {
@@ -881,7 +940,7 @@
       return;
     }
     if (e.target.closest('[data-acc-abrir]')) { e.preventDefault(); abrirPlanes(''); return; }
-    var cb = e.target.closest('[data-cat]'); if (cb) { cat = cb.dataset.cat; try { localStorage.setItem('mc_tienda_cat', cat); } catch (er) {} pintar(); return; } var c = e.target.closest('[data-item]'); if (c && T && !T.error) { if (sinClan(c.dataset.item)) { toast('Únete a un clan para comprar esto.'); return; } confirmar(c.dataset.item); } });
+    var cb = e.target.closest('[data-cat]'); if (cb) { cat = cb.dataset.cat; try { localStorage.setItem('mc_tienda_cat', cat); } catch (er) {} pintar(); return; } var sk = e.target.closest('[data-skin]'); if (sk) { confirmarSkin(sk.dataset.skin); return; } var c = e.target.closest('[data-item]'); if (c && T && !T.error) { if (sinClan(c.dataset.item)) { toast('Únete a un clan para comprar esto.'); return; } confirmar(c.dataset.item); } });
   recB.addEventListener('click', function () { if (T && !T.error) ganar(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var o = document.querySelector('.ov'); if (o) o.remove(); } });
   cargar();

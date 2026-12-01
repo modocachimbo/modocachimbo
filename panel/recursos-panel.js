@@ -226,6 +226,12 @@ async function cargarRecursos(soloLista) {
     return;
   }
   REC.lista = (r.data || []).concat(await recFijos());
+  // Precios de la Tienda → Personajes y skins (supabase/170-tienda-skins.sql); sin la columna, queda vacío
+  REC.precios = {};
+  try {
+    const pr = await cliente.from('coleccion_item').select('id,precio').not('precio', 'is', null);
+    if (!pr.error) (pr.data || []).forEach(x => { REC.precios[x.id] = x.precio; });
+  } catch (e) {}
   if (soloLista === true && $('recListaC')) recPintarLista(); else pintarRecursos();
 }
 
@@ -418,6 +424,12 @@ function recMarcarRegla() {
 }
 
 /* ---------- Lista ---------- */
+// Vender en la Tienda (Personajes y skins) con diamantes: solo lo que no es «para todos»
+function recVentaHtml(x) {
+  if (!recRegalable(x) || x.visible === false) return '';
+  const p = (REC.precios || {})[x.id];
+  return `<button class="btn-ghost" type="button" data-venta="${esc(x.id)}" title="Precio en diamantes en Tienda → Personajes y skins"${p ? ' style="border-color:#C64DF0;color:#E7A6FF"' : ''}>${p ? '💎 ' + p + ' · En Tienda' : 'Vender'}</button>`;
+}
 function recItemHtml(x) {
   if (x.fijo) return recFijoHtml(x);
   const R = REC_RAREZA[x.rareza] || REC_RAREZA.comun, seguro = REC.borrar === x.id, T = REC_TIPOS[x.espacio] || REC_TIPOS.racha;
@@ -430,7 +442,7 @@ function recItemHtml(x) {
       <span class="tag" style="--c:#C6E000">${esc(T.nom)}</span><span class="tag" style="--c:${R.c}">${R.nom}</span>${x.visible ? '' : '<span class="tag" style="--c:#8a83a8">Oculto</span>'}</div>
     <div class="bts">
       <button class="btn-ghost" type="button" data-ed="${esc(x.id)}">Editar</button>
-      ${!recRegalable(x) ? '' : `<button class="btn-ghost" type="button" data-rg="${esc(x.id)}">Regalar</button>`}
+      ${!recRegalable(x) ? '' : `<button class="btn-ghost" type="button" data-rg="${esc(x.id)}">Regalar</button>`}${recVentaHtml(x)}
       <button class="btn-ghost" type="button" data-vi="${esc(x.id)}">${x.visible ? 'Ocultar' : 'Mostrar'}</button>
       <button class="btn-ghost rojo" type="button" data-bo="${esc(x.id)}">${seguro ? '¿Borrar? Toca otra vez' : 'Borrar'}</button>
     </div>
@@ -508,7 +520,7 @@ function recFijoHtml(x) {
   const seguro = REC.borrar === x.id;
   let bts;
   if (x.visible === false) bts = `<button class="btn-ghost" type="button" data-rew="${esc(x.id)}">Restaurar</button>`;
-  else bts = (recRegalable(x) ? `<button class="btn-ghost" type="button" data-rg="${esc(x.id)}">Regalar</button>` : '<span class="hint" style="margin:0;font-size:12px">Ya lo tienen todos</span>') +
+  else bts = (recRegalable(x) ? `<button class="btn-ghost" type="button" data-rg="${esc(x.id)}">Regalar</button>` + recVentaHtml(x) : '<span class="hint" style="margin:0;font-size:12px">Ya lo tienen todos</span>') +
     (x.defecto ? '<span class="hint" style="margin:0;font-size:12px">· Viene por defecto</span>'
       : `<button class="btn-ghost rojo" type="button" data-elw="${esc(x.id)}">${seguro ? '¿Eliminar? Toca otra vez' : 'Eliminar'}</button>`);
   return `<div class="rec-it${x.visible === false ? ' oculto' : ''}${REC.sel.includes(x.id) ? ' elegido' : ''}">
@@ -630,6 +642,20 @@ async function recAccionLista(ev) {
   if (b.dataset.rgabrir) { REC.regalar = !REC.regalar; recPintarLista(); return; }
   if (b.dataset.rgp) { REC.rgPara = b.dataset.rgp; recPintarLista(); return; }
   const c = await MCAuth.listo;
+  if (b.dataset.venta) {
+    const x = buscar(b.dataset.venta), antes = (REC.precios || {})[x.id];
+    const t = prompt(`Precio de «${x.nom}» en diamantes en la Tienda (Personajes y skins).\nDéjalo vacío para quitarlo de la Tienda.`, antes || '');
+    if (t === null) return;
+    const n = String(t).trim() === '' ? null : parseInt(t, 10);
+    if (n !== null && !(n >= 1 && n <= 100000)) { toast('Escribe un número de 1 a 100000', true); return; }
+    b.disabled = true;
+    const r = await c.rpc('skin_precio', { p_item: x.id, p_precio: n });
+    b.disabled = false;
+    if (r.error) { toast(/function|does not exist|column/i.test(r.error.message || '') ? 'Falta correr supabase/170-tienda-skins.sql' : /es_gratis/.test(r.error.message || '') ? 'Lo que es para todos no se vende' : (r.error.message || 'No se pudo'), true); return; }
+    REC.precios = REC.precios || {};
+    if (n === null) delete REC.precios[x.id]; else REC.precios[x.id] = n;
+    toast(n === null ? 'Ya no se vende en la Tienda' : `A la venta por ${n} diamantes`); recPintarLista(); return;
+  }
   if (b.dataset.rgok) {
     const d = REC.rgPara === 'todos' ? null : recDestinos(REC.rgTxt);
     if (d && d.malos.length) { toast('No se entiende: ' + d.malos.slice(0, 3).join(', '), true); return; }
