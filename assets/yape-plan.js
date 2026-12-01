@@ -122,7 +122,7 @@
   function toast(t) {
     var v = document.querySelector('.ypl-toast'); if (v) v.remove();
     v = document.createElement('div'); v.className = 'ypl-toast'; v.textContent = t; document.body.appendChild(v);
-    setTimeout(function () { v.remove(); }, 3200);
+    setTimeout(function () { v.remove(); }, Math.max(3200, String(t).length * 60));
   }
   function rpc(fn, args) {
     if (!window.MCAuth) return Promise.reject(new Error('sin auth'));
@@ -139,6 +139,24 @@
   // Achica la captura (máx. 1280 px, JPG) para que suba rápido
   // Achica la captura a 1280 px (JPEG). Si el celular no deja dibujarla (memoria, formato raro, página
   // abierta desde la dirección antigua…), se sube la original tal cual (hasta 8 MB): la IA la lee igual.
+  // ¿La captura salió negra? (apps de bancos que bloquean la captura de pantalla). Revisa una versión chica.
+  function esNegra(file) {
+    return new Promise(function (ok) {
+      var img = new Image(), url = URL.createObjectURL(file), fin = function (v) { URL.revokeObjectURL(url); ok(v); };
+      img.onload = function () {
+        try {
+          var c = document.createElement('canvas'), w = c.width = 60, h = c.height = Math.max(1, Math.round(60 * img.height / img.width));
+          var x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+          var d = x.getImageData(0, 0, w, h).data, os = 0;
+          for (var i = 0; i < d.length; i += 4) if (Math.max(d[i], d[i + 1], d[i + 2]) < 16) os++;
+          fin(os / (d.length / 4) > 0.985);
+        } catch (e) { fin(false); }
+      };
+      img.onerror = function () { fin(false); };
+      img.src = url;
+    });
+  }
+  var MSG_NEGRA = 'Esa captura salió negra: tu banco no deja tomar captura. En la app del pago toca «Compartir» o «Descargar constancia» y sube esa imagen.';
   function achicar(file) {
     var original = function () {
       if (file && /^image\//.test(file.type || 'image/') && file.size <= 8 * 1024 * 1024) return file;
@@ -260,6 +278,8 @@
     o.querySelector('[data-wsp]').addEventListener('click', function (e) { e.preventDefault(); wsp(msgWsp('\nTe paso la captura del Yape.')); });
     o.querySelector('#yplFile').addEventListener('change', function (e) {
       var f = e.target.files && e.target.files[0]; if (!f) return;
+      var inp = e.target;
+      esNegra(f).then(function (negra) { if (!negra) return; archivo = null; inp.value = ''; toast(MSG_NEGRA); var sb = inp.closest('label'); if (sb) { sb.classList.remove('con'); var im = sb.querySelector('img'); if (im) im.remove(); sb.querySelector('span').textContent = 'Elegir otra captura'; } var ps = inp.closest('[id$="P2"]'); if (ps) ps.classList.remove('ok'); if (typeof listo === 'function') listo(); });
       archivo = f;
       var sube = o.querySelector('#yplSube');
       sube.classList.add('con');
