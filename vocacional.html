@@ -64,14 +64,26 @@
   .tcard { --tc: var(--voc); display: flex; align-items: center; gap: 13px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 18px;
     background: linear-gradient(180deg, color-mix(in srgb, var(--s2) 70%, transparent), var(--s)); border: 1px solid var(--b); transition: border-color .18s, transform .18s; }
   @media (hover: hover) { .tcard:hover { border-color: color-mix(in srgb, var(--tc) 60%, var(--b)); transform: translateY(-2px); } }
-  .tcard .ic { width: 46px; height: 46px; flex: none; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--tc) 16%, transparent); border: 1px solid color-mix(in srgb, var(--tc) 40%, transparent); }
-  .tcard .ic svg { width: 24px; height: 24px; stroke: var(--tc); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tcard .ic { width: 50px; height: 50px; flex: none; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--tc) 16%, transparent); border: 1px solid color-mix(in srgb, var(--tc) 40%, transparent); }
+  .tcard .ic svg, .cmp-t .ic svg { width: 36px; height: 36px; stroke: var(--t); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cmp-t .ic { flex: none; width: 42px; height: 42px; display: grid; place-items: center; }
+  .cmp-t .ic svg { width: 34px; height: 34px; }
   .tcard .tx { min-width: 0; flex: 1; }
   .tcard .tx b { display: block; font: 900 16px Nunito, sans-serif; }
   .tcard .tx small { display: block; color: var(--d); font-size: 12.5px; line-height: 1.35; }
   .tcard .est { flex: none; font: 800 12.5px Nunito, sans-serif; padding: 6px 11px; border-radius: 99px; background: var(--tc); color: #0B0818; white-space: nowrap; }
   .tcard .est.hecho { background: transparent; color: var(--tc); border: 1.5px solid var(--tc); }
   .tcard .est.medio { background: color-mix(in srgb, var(--tc) 18%, transparent); color: var(--tc); }
+  .auto { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 14px; margin-bottom: 12px; border-radius: 16px; border: 1px dashed var(--b); cursor: pointer; }
+  .auto span { flex: 1; min-width: 0; }
+  .auto b { display: block; font: 800 14.5px Nunito, sans-serif; }
+  .auto small { color: var(--d); font-size: 12.5px; }
+  .auto input { position: absolute; opacity: 0; pointer-events: none; }
+  .auto i { flex: none; width: 46px; height: 26px; border-radius: 99px; background: var(--b); position: relative; transition: background .2s; }
+  .auto i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--d); transition: transform .2s, background .2s; }
+  .auto input:checked + i { background: var(--l); }
+  .auto input:checked + i::after { transform: translateX(20px); background: var(--lt); }
+  .auto input:focus-visible + i { outline: 2px solid var(--voc); outline-offset: 2px; }
   @media (max-width: 600px) { .tcard .dsc { display: none; } .tcard .tx b { font-size: 15px; } }
   #comparar:disabled { background: var(--s2); color: var(--f); box-shadow: none; opacity: 1; }
 
@@ -172,11 +184,13 @@
   .cmp-tit { font-size: 30px; line-height: 1.1; margin: 4px 0 6px; }
   .cmp-tests { display: grid; gap: 10px; margin: 16px 0; }
   .cmp-t { --tc: var(--voc); display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--s); border: 1px solid var(--b); text-align: left; width: 100%; }
-  .cmp-t .cod { font: 900 22px Nunito, sans-serif; letter-spacing: .06em; min-width: 62px; }
+  .cmp-t .cod { font: 900 22px Nunito, sans-serif; letter-spacing: .06em; margin-left: auto; }
+  .cmp-t .tx { min-width: 0; }
   .cmp-t .tx b { display: block; font: 800 14.5px Nunito, sans-serif; }
   .cmp-t .tx small { color: var(--d); font-size: 12.5px; }
   .cmp-t.falta { border-style: dashed; color: var(--d); }
   .cmp-t.falta .cod { color: var(--f); }
+  .cmp-av { margin: 0 0 14px; }
   .cmp-h { font: 900 18px Nunito, sans-serif; margin-bottom: 10px; }
   .cmp-lista { display: grid; gap: 9px; }
   .cmp-lista button { display: grid; grid-template-columns: 52px 1fr; gap: 4px 12px; align-items: center; width: 100%; text-align: left; background: var(--s2); border: 2px solid transparent; border-radius: 16px; padding: 10px 12px; }
@@ -217,8 +231,24 @@
     .preg { font-size: 34px; min-height: 0; margin-bottom: 16px; }
     .grid2 { grid-template-columns: 1fr 1.15fr; align-items: start; }
     .res-pie { grid-template-columns: 1fr 1fr; }
-    #vCmp { max-width: 920px; margin: 0 auto; }
-    .cmp-tests { grid-template-columns: repeat(3, 1fr); }
+    /* Comparación: dos columnas que entran en la pantalla */
+    #vCmp:not([hidden]) { display: grid; grid-template-columns: 0.9fr 1.25fr; gap: 26px; align-items: center; max-width: 1100px; margin: 0 auto; min-height: calc(100vh - 110px); }
+    .wrap:has(> #vCmp:not([hidden])) { padding-top: 16px; padding-bottom: 16px; }
+    #vCmp .res-cab { text-align: left; margin-bottom: 0; }
+    #vCmp .res-cab p { margin: 0; font-size: 14px; }
+    .cmp-tit { font-size: clamp(26px, 4.6vh, 34px); }
+    .cmp-tests { gap: 8px; margin: 14px 0 0; }
+    .cmp-t { padding: 9px 14px; }
+    .cmp-der { padding: 14px 16px; }
+    .cmp-h { font-size: 17px; margin-bottom: 8px; }
+    .cmp-lista { gap: 7px; }
+    .cmp-lista button { grid-template-columns: 46px 1fr; padding: 7px 10px; gap: 3px 12px; }
+    .cmp-lista .pc { width: 46px; height: 46px; font-size: 15px; }
+    .cmp-lista .nom { font-size: 14.5px; }
+    .cmp-der .acc2 { margin-top: 12px; }
+    .cmp-der .btn, .cmp-der .btn2 { padding: 11px; font-size: 16px; }
+    .cmp-av { margin-top: 12px; font-size: 12px; }
+    .cmp-der .ok { min-height: 0; margin-top: 6px; }
     .opc.dos button { padding: 40px 10px; }
     .acc2 { grid-template-columns: 1fr 1fr; }
   }
@@ -228,10 +258,18 @@
     .wrap:has(> #vIntro:not([hidden])) { padding-top: 0; padding-bottom: 0; }
     .intro { min-height: calc(100vh - 61px); min-height: calc(100dvh - 61px); margin: 0 auto; padding: 16px 0; box-sizing: border-box; }
     .intro img { width: min(260px, 38vh); }
-    .intro h1 { font-size: clamp(32px, 6vh, 42px); margin: 6px 0; }
+    .intro h1 { font-size: clamp(28px, 5.6vh, 42px); margin: 4px 0; }
     .intro p { font-size: 14.5px; }
-    .tests { margin: 12px 0 10px; gap: 8px; }
-    .tcard { padding: 10px 14px; }
+    .tests { margin: 10px 0 8px; gap: 7px; }
+    .intro .chip { font-size: 12.5px; }
+    .intro > div > p:first-of-type { font-size: 14px; line-height: 1.4; }
+    #comparar { padding: 12px; font-size: 17px; }
+    .intro .nota { margin-top: 6px; font-size: 12px; }
+    .tcard { padding: 9px 14px; }
+    .auto { padding: 5px 14px; margin-bottom: 8px; }
+    .tcard .ic { width: 44px; height: 44px; }
+    @media (max-height: 640px) { .tcard .dsc { display: none; } } .tcard .ic svg { width: 32px; height: 32px; }
+    .intro .acc, .intro .nota { margin-top: 8px; }
     .datos { margin: 14px 0; }
     .datos div { padding: 9px 6px; }
     .intro .nota { margin-top: 10px; }
@@ -253,6 +291,8 @@
       <h1 class="tit">¿Qué carrera <em>va contigo</em>?</h1>
       <p>Cada test te mira desde un lado distinto: lo que te gusta, para qué eres bueno y tus talentos. Haz los tres y compáralos: si coinciden en una carrera, es una señal fuerte.</p>
       <div class="tests" id="tests"></div>
+      <label class="auto"><span><b>Pasar solo</b><small>Al responder, va directo a la siguiente pregunta</small></span>
+        <input type="checkbox" id="autoSig"><i aria-hidden="true"></i></label>
       <button class="btn" type="button" id="comparar">Comparar mis tests</button>
       <p class="nota">Son guías para conocerte, no un diagnóstico.</p>
     </div>
@@ -309,13 +349,16 @@
 
   <!-- 4. Los tests juntos -->
   <section id="vCmp" hidden>
-    <div class="res-cab">
-      <small>Tus tests juntos</small>
-      <h2 class="tit cmp-tit" id="cmpTit"></h2>
-      <p id="cmpFrase"></p>
+    <div class="cmp-izq">
+      <div class="res-cab">
+        <small>Tus tests juntos</small>
+        <h2 class="tit cmp-tit" id="cmpTit"></h2>
+        <p id="cmpFrase"></p>
+      </div>
+      <div class="cmp-tests" id="cmpTests"></div>
+      <p class="aviso cmp-av">El % es el promedio de los tests que hiciste. «En los 3» marca las carreras que salen entre las 5 primeras de todos tus tests. Es una guía, no un diagnóstico.</p>
     </div>
-    <div class="cmp-tests" id="cmpTests"></div>
-    <div class="card">
+    <div class="card cmp-der">
       <h3 class="cmp-h">Carreras donde más coinciden</h3>
       <div class="cmp-lista" id="cmpLista"></div>
       <div class="acc2">
@@ -323,7 +366,6 @@
         <button class="btn2" type="button" id="cmpVolver">Ver los tests</button>
       </div>
       <p class="ok" id="cmpOk" role="status"></p>
-      <p class="aviso">El % es el promedio de los tests que hiciste. «En los 3» marca las carreras que salen entre las 5 primeras de todos tus tests.</p>
     </div>
   </section>
 </main>
@@ -357,11 +399,13 @@
     E: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="M14 7l3-3 3 3M17 4v5"/>',
     C: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'
   };
+  // Ícono de cada test con los colores de sus tipos
   var IC_TEST = {
-    riasec: '<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>',
-    chaside: '<path d="M4 7h16v12H4zM9 7V5h6v2M4 12h16"/>',
-    im: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>'
+    riasec: '<path d="M24.0 9.0 L37.0 16.5 L37.0 31.5 L24.0 39.0 L11.0 31.5 L11.0 16.5Z" stroke-width="2"/><path d="M24.0 9.0 L37.0 31.5 L11.0 31.5Z M37.0 16.5 L24.0 39.0 L11.0 16.5Z" stroke-width="1.2" opacity=".35"/><circle cx="24.0" cy="9.0" r="4" fill="#FF9600" stroke="none"/><circle cx="37.0" cy="16.5" r="4" fill="#1CB0F6" stroke="none"/><circle cx="37.0" cy="31.5" r="4" fill="#CE82FF" stroke="none"/><circle cx="24.0" cy="39.0" r="4" fill="#FF6FA8" stroke="none"/><circle cx="11.0" cy="31.5" r="4" fill="#FFC800" stroke="none"/><circle cx="11.0" cy="16.5" r="4" fill="#58CC02" stroke="none"/>',
+    chaside: '<path d="M25.2 7.0A17 17 0 0 1 36.5 12.5" stroke="#58CC02" stroke-width="4.5"/><path d="M38.0 14.4A17 17 0 0 1 40.8 26.6" stroke="#FF6FA8" stroke-width="4.5"/><path d="M40.3 28.9A17 17 0 0 1 32.4 38.8" stroke="#CE82FF" stroke-width="4.5"/><path d="M30.3 39.8A17 17 0 0 1 17.7 39.8" stroke="#FF4B4B" stroke-width="4.5"/><path d="M15.6 38.8A17 17 0 0 1 7.7 28.9" stroke="#1CB0F6" stroke-width="4.5"/><path d="M7.2 26.6A17 17 0 0 1 10.0 14.4" stroke="#7C8CFF" stroke-width="4.5"/><path d="M11.5 12.5A17 17 0 0 1 22.8 7.0" stroke="#FF9600" stroke-width="4.5"/><path d="M17 24.5l5 5 9-10" stroke-width="3.2"/>',
+    im: '<path d="M10.0 21.0L4.5 21.0" stroke="#FF6FA8" stroke-width="3"/><path d="M11.4 14.9L6.4 12.5" stroke="#1CB0F6" stroke-width="3"/><path d="M15.3 10.1L11.8 5.8" stroke="#CE82FF" stroke-width="3"/><path d="M20.9 7.4L19.7 2.0" stroke="#FFC800" stroke-width="3"/><path d="M27.1 7.4L28.3 2.0" stroke="#FF9600" stroke-width="3"/><path d="M32.7 10.1L36.2 5.8" stroke="#2EE6D6" stroke-width="3"/><path d="M36.6 14.9L41.6 12.5" stroke="#7C8CFF" stroke-width="3"/><path d="M38.0 21.0L43.5 21.0" stroke="#58CC02" stroke-width="3"/><path d="M24 12a9 9 0 0 0-5.5 16.1c1 .8 1.5 1.9 1.5 3.1v.8h8v-.8c0-1.2.5-2.3 1.5-3.1A9 9 0 0 0 24 12z" stroke-width="2.4"/><path d="M20.5 37h7M21.5 41h5" stroke-width="2.4"/>'
   };
+
   // Caritas de la escala (1 = nada … 5 = me encantaría)
   var CARAS = [
     { tx: 'No me gustaría nada', c: '#FF4B4B', boca: '<path d="M11 23c2.5-3.5 7.5-3.5 10 0"/>', ojos: '<path d="M10 12l3 2M22 12l-3 2"/>' },
@@ -392,11 +436,11 @@
     var caja = $('tests'); caja.textContent = '';
     T.orden.forEach(function (t) {
       var X = T[t], b = el('button', 'tcard'); b.type = 'button'; b.style.setProperty('--tc', X.color);
-      var ic = el('span', 'ic'); ic.innerHTML = '<svg viewBox="0 0 24 24">' + IC_TEST[t] + '</svg>';
+      var ic = el('span', 'ic'); ic.innerHTML = '<svg viewBox="0 0 48 48">' + IC_TEST[t] + '</svg>';
       var tx = el('span', 'tx'); tx.appendChild(el('b', null, X.nombre + ' · ' + X.titulo));
       var sm = el('small', null, X.PREGUNTAS.length + ' preguntas · ' + X.minutos + ' min'); sm.appendChild(el('span', 'dsc', '. ' + X.desc)); tx.appendChild(sm);
       var g = leer(kGuarda(t)), n = g && g.resp ? g.resp.filter(function (v) { return v; }).length : 0, est;
-      if (res[t] && res[t].p && !(n > 0 && n < X.PREGUNTAS.length)) est = el('span', 'est hecho', '✓ Ver resultado');
+      if (res[t] && res[t].p && !(n > 0 && n < X.PREGUNTAS.length)) { est = el('span', 'est hecho', '✓ Ver'); est.appendChild(el('span', 'dsc', ' resultado')); }
       else if (n > 0 && n < X.PREGUNTAS.length) est = el('span', 'est medio', 'Seguir ' + n + '/' + X.PREGUNTAS.length);
       else est = el('span', 'est', 'Empezar');
       b.appendChild(ic); b.appendChild(tx); b.appendChild(est);
@@ -408,6 +452,10 @@
     $('comparar').textContent = h < 2 ? 'Comparar mis tests (haz al menos 2)' : 'Comparar mis ' + (h === 3 ? '3 ' : '') + 'tests';
   }
   $('comparar').onclick = comparar;
+  // Pasar solo a la siguiente pregunta (apagado: el alumno usa «Siguiente»)
+  var auto = leer('mc_voc_auto') === true;
+  $('autoSig').checked = auto;
+  $('autoSig').onchange = function () { auto = this.checked; guardar('mc_voc_auto', auto); };
 
   // Abrir un test: ver su resultado o empezar / seguir
   function abrir(t, verResultado) {
@@ -446,14 +494,18 @@
     if (i !== ultimaI) { var pq = $('ilus').parentNode; pq.classList.remove('entra'); void pq.offsetWidth; pq.classList.add('entra'); ultimaI = i; }
     Array.prototype.forEach.call($('opc').children, function (b, k) { b.classList.toggle('sel', estado.resp[i] === k + 1); b.classList.remove('pop'); });
     $('atras').disabled = i === 0;
-    var resp = !!estado.resp[i];
+    navSig(i);
+  }
+  function navSig(i) {
+    var resp = !!estado.resp[i], todas = estado.resp.filter(function (v) { return v; }).length >= N;
     $('sigue').disabled = !resp; $('sigue').classList.toggle('listo', resp);
-    $('sigTx').textContent = estado.resp.filter(function (v) { return v; }).length >= N && i === N - 1 ? 'Ver mi resultado' : 'Siguiente';
+    $('sigTx').textContent = todas && i === N - 1 ? 'Ver mi resultado' : 'Siguiente';
   }
   function responder(v) {
     if (avanzando || !D) return;
     var i = estado.i; estado.resp[i] = v;
     Array.prototype.forEach.call($('opc').children, function (b, k) { b.classList.toggle('sel', k + 1 === v); b.classList.toggle('pop', k + 1 === v); });
+    if (!auto) { guardar(kGuarda(D.id), estado); navSig(i); return; }
     avanzando = setTimeout(function () {
       avanzando = null;
       // Siguiente sin responder (por si volvió atrás)
@@ -604,7 +656,8 @@
         else cod.textContent = '···';
         var tx = el('span', 'tx'); tx.appendChild(el('b', null, X.nombre));
         tx.appendChild(el('small', null, r && r.p ? X.TIPOS[X.codigo(r.p)[0]].nombre + ' · ' + r.f.split('-').reverse().join('/') : 'Falta hacerlo · Empezar'));
-        b.appendChild(cod); b.appendChild(tx);
+        var ic = el('span', 'ic'); ic.innerHTML = '<svg viewBox="0 0 48 48">' + IC_TEST[t] + '</svg>';
+        b.appendChild(ic); b.appendChild(tx); b.appendChild(cod);
         b.onclick = function () { abrir(t, !!(r && r.p)); };
         ct.appendChild(b);
       });
@@ -616,7 +669,7 @@
   }
   function pintarCmp() {
     var hs = hechos(), caja = $('cmpLista'); caja.textContent = '';
-    cmpLista.slice(0, 6).forEach(function (o) {
+    cmpLista.slice(0, 5).forEach(function (o) {
       var b = el('button'); b.type = 'button'; b.classList.toggle('sel', o === cmpSel);
       b.appendChild(el('span', 'pc', Math.round(o.prom) + '%'));
       var nom = el('span', 'nom'); nom.appendChild(document.createTextNode(o.carrera));
