@@ -132,20 +132,30 @@
     return o;
   }
   // Achica la captura (máx. 1280 px, JPG) para que suba rápido
+  // Achica la captura a 1280 px (JPEG). Si el celular no deja dibujarla (memoria, formato raro, página
+  // abierta desde la dirección antigua…), se sube la original tal cual (hasta 8 MB): la IA la lee igual.
   function achicar(file) {
+    var original = function () {
+      if (file && /^image\//.test(file.type || 'image/') && file.size <= 8 * 1024 * 1024) return file;
+      throw new Error('imagen');
+    };
     return new Promise(function (ok, mal) {
-      var img = new Image(), url = URL.createObjectURL(file);
+      var img = new Image(), url = URL.createObjectURL(file), listo = false;
+      var fin = function (b) { if (listo) return; listo = true; URL.revokeObjectURL(url); b ? ok(b) : mal(new Error('imagen')); };
       img.onload = function () {
-        var k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
-        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url);
-        c.toBlob(function (b) { b ? ok(b) : mal(new Error('imagen')); }, 'image/jpeg', .82);
+        try {
+          var k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(function (b) { fin(b && b.size > 1000 ? b : null); }, 'image/jpeg', .82);
+        } catch (e) { fin(null); }
       };
-      img.onerror = function () { URL.revokeObjectURL(url); mal(new Error('imagen')); };
+      img.onerror = function () { fin(null); };
+      setTimeout(function () { fin(null); }, 15000);
       img.src = url;
-    });
+    }).catch(original);
   }
+
   function wsp(texto) { window.open('https://wa.me/' + WSP + '?text=' + encodeURIComponent(texto), '_blank'); }
 
   // Panel → Recargas Yape → Pausar compras: se avisa antes de que yapee
@@ -255,7 +265,7 @@
       env.disabled = true; env.textContent = 'Enviando…';
       var ruta = u.id + '/' + Date.now() + '.jpg';
       achicar(archivo).then(function (blob) {
-        return MCAuth.listo.then(function (c) { return c.storage.from('yape').upload(ruta, blob, { contentType: 'image/jpeg', upsert: false }); });
+        return MCAuth.listo.then(function (c) { return c.storage.from('yape').upload(ruta, blob, { contentType: blob.type || 'image/jpeg', upsert: false }); });
       }).then(function (r) {
         if (r && r.error) throw r.error;
         return rpc('yape_pedir_plan', { p_plan: P.plan, p_periodo: P.periodo, p_area: P.area || null, p_codigo: codigo(), p_captura: ruta, p_medio: medio() });
@@ -268,9 +278,9 @@
         if (/yape_dia/.test(m)) return toast('Llegaste al máximo de compras de hoy. Escríbenos por WhatsApp.');
         if (/yape_plan/.test(m)) return toast('Ese plan no está disponible ahora.');
         if (/yape_pausa/.test(m)) return toast('Las compras con Yape están en pausa. Escríbenos por WhatsApp.');
-        if (/imagen/.test(m)) return toast('No se pudo leer esa imagen. Prueba con otra captura.');
+        if (m === 'imagen') return toast('No se pudo abrir esa imagen. Toma la captura otra vez (PNG o JPG) y vuelve a intentar.');
         if (/bucket|does not exist|Could not find the function/i.test(m)) { toast('La compra automática se activa pronto. Te abrimos WhatsApp.'); return wsp(msgWsp('\nYa yapeé a ' + YAPE + ' (' + YAPE_NOMBRE + '). Te paso la captura.')); }
-        toast('No se pudo enviar. Revisa tu internet e intenta otra vez.');
+        console.warn('[yape]', m); toast('No se pudo enviar. Revisa tu internet e intenta otra vez.' + (m ? ' (' + m.slice(0, 60) + ')' : ''));
       });
     });
 
