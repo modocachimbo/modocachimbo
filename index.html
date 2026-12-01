@@ -471,7 +471,7 @@ html:not(.arcade-si) .solo-beta { display: none !important; }
 .j-duelo { grid-row: span 2; background: linear-gradient(160deg, #9b1426, #5e0d27 55%, #3b0b28); border-color: #ff4b4b; }
 .j-duelo .ic { font-size: 120px; right: 24px; bottom: 24px; }
 .j-duelo .chip { background: #ff4b4b; }
-.j-arc { grid-column: 1 / -1; order: 99; min-height: 0; background: linear-gradient(120deg, #5B2BD6, #2A1460 60%, #170D36); border-color: #A35CFF; }
+.j-arc { grid-column: 1 / -1; order: 101; min-height: 0; background: linear-gradient(120deg, #5B2BD6, #2A1460 60%, #170D36); border-color: #A35CFF; }
 .j-arc .chip { background: #A35CFF; color: #fff; }
 .j-arc .ic { font-size: 56px; }
 /* Laboratorio de simuladores (laboratorio.html), abierto a todos */
@@ -1151,6 +1151,11 @@ button.juego { width: 100%; text-align: left; font: inherit; color: #fff; }
   #examenes .juego.j-lab b.tit, #examenes .juego.j-bib b.tit { font-size: 24px; position: relative; z-index: 1; }
   #examenes .j-bib .lomos { zoom: .72; right: 20px; bottom: 14px; }
   #examenes .j-voc { padding-right: 70px; } #examenes .j-voc img { width: 62px; bottom: -14px; }
+  /* Arcade (beta) va debajo de todo, sin estirar la columna: así Flashcards/Carrera y
+     Biblioteca/Laboratorio quedan alineadas con Cursos populares */
+  #examenes .modos { position: relative; }
+  #examenes .j-arc { position: absolute; left: 0; right: 0; top: calc(100% + 10px); min-height: 0; height: 118px; }
+  html.arcade-si .fila1 { margin-bottom: 128px; }
   /* «¡A practicar!» más bajo para dejar espacio a los modos */
   .practicar { min-height: 92px; font-size: clamp(26px, 2.6vw, 44px); }
   .modo-box { padding: 10px 14px; gap: 2px; }
