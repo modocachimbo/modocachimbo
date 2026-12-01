@@ -60,6 +60,20 @@
   .datos small { color: var(--d); font-size: 12px; }
   .intro .acc { display: grid; gap: 10px; }
   .intro .nota { font-size: 12.5px; color: var(--f); margin-top: 16px; }
+  .tests { display: grid; gap: 10px; margin: 18px 0 14px; text-align: left; }
+  .tcard { --tc: var(--voc); display: flex; align-items: center; gap: 13px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 18px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--s2) 70%, transparent), var(--s)); border: 1px solid var(--b); transition: border-color .18s, transform .18s; }
+  @media (hover: hover) { .tcard:hover { border-color: color-mix(in srgb, var(--tc) 60%, var(--b)); transform: translateY(-2px); } }
+  .tcard .ic { width: 46px; height: 46px; flex: none; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--tc) 16%, transparent); border: 1px solid color-mix(in srgb, var(--tc) 40%, transparent); }
+  .tcard .ic svg { width: 24px; height: 24px; stroke: var(--tc); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tcard .tx { min-width: 0; flex: 1; }
+  .tcard .tx b { display: block; font: 900 16px Nunito, sans-serif; }
+  .tcard .tx small { display: block; color: var(--d); font-size: 12.5px; line-height: 1.35; }
+  .tcard .est { flex: none; font: 800 12.5px Nunito, sans-serif; padding: 6px 11px; border-radius: 99px; background: var(--tc); color: #0B0818; white-space: nowrap; }
+  .tcard .est.hecho { background: transparent; color: var(--tc); border: 1.5px solid var(--tc); }
+  .tcard .est.medio { background: color-mix(in srgb, var(--tc) 18%, transparent); color: var(--tc); }
+  @media (max-width: 600px) { .tcard .dsc { display: none; } .tcard .tx b { font-size: 15px; } }
+  #comparar:disabled { background: var(--s2); color: var(--f); box-shadow: none; opacity: 1; }
 
   /* Pregunta */
   .prog { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
@@ -133,8 +147,8 @@
   .res-cab p { color: var(--d); max-width: 540px; margin: 0 auto; }
   .res-cab p b { font-weight: 800; }
   .perfil6 h3, .carr-card h3 { font: 900 18px Nunito, sans-serif; margin: 0 0 10px; }
-  .fila { display: grid; grid-template-columns: 112px 1fr 34px; align-items: center; gap: 10px; margin: 9px 0; font-size: 14px; }
-  .fila b { font-family: Nunito, sans-serif; font-weight: 800; }
+  .fila { display: grid; grid-template-columns: 122px 1fr 34px; align-items: center; gap: 10px; margin: 9px 0; font-size: 14px; }
+  .fila b { font-family: Nunito, sans-serif; font-weight: 800; font-size: 13.5px; line-height: 1.15; }
   .fila .bar { height: 12px; background: var(--b); border-radius: 99px; overflow: hidden; }
   .fila .bar i { display: block; height: 100%; border-radius: 99px; width: 0; transition: width .8s ease; }
   .fila em { font-style: normal; color: var(--d); text-align: right; font-weight: 700; }
@@ -153,6 +167,29 @@
   .ok { text-align: center; color: var(--voc); font-weight: 700; margin-top: 10px; min-height: 1.4em; }
   .ok a { text-decoration: underline; }
   .grid2 { display: grid; gap: 14px; }
+  .res-pie { display: grid; gap: 10px; max-width: 520px; margin: 18px auto 0; }
+  /* Comparación */
+  .cmp-tit { font-size: 30px; line-height: 1.1; margin: 4px 0 6px; }
+  .cmp-tests { display: grid; gap: 10px; margin: 16px 0; }
+  .cmp-t { --tc: var(--voc); display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--s); border: 1px solid var(--b); text-align: left; width: 100%; }
+  .cmp-t .cod { font: 900 22px Nunito, sans-serif; letter-spacing: .06em; min-width: 62px; }
+  .cmp-t .tx b { display: block; font: 800 14.5px Nunito, sans-serif; }
+  .cmp-t .tx small { color: var(--d); font-size: 12.5px; }
+  .cmp-t.falta { border-style: dashed; color: var(--d); }
+  .cmp-t.falta .cod { color: var(--f); }
+  .cmp-h { font: 900 18px Nunito, sans-serif; margin-bottom: 10px; }
+  .cmp-lista { display: grid; gap: 9px; }
+  .cmp-lista button { display: grid; grid-template-columns: 52px 1fr; gap: 4px 12px; align-items: center; width: 100%; text-align: left; background: var(--s2); border: 2px solid transparent; border-radius: 16px; padding: 10px 12px; }
+  .cmp-lista button.sel { border-color: var(--voc); }
+  .cmp-lista .pc { grid-row: span 2; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font: 900 16px Nunito, sans-serif; background: rgba(46,230,214,.12); color: var(--voc); }
+  .cmp-lista .nom { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 800 15px Nunito, sans-serif; }
+  .cmp-lista .en3 { font: 800 11.5px 'Barlow Condensed', sans-serif; letter-spacing: .05em; text-transform: uppercase; background: var(--l); color: var(--lt); border-radius: 6px; padding: 1px 6px; }
+  .cmp-lista .pts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cmp-lista .pts span { font: 700 11.5px Inter, sans-serif; padding: 2px 8px; border-radius: 99px; border: 1px solid; }
+  .opc.dos { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .opc.dos button { flex-direction: column; justify-content: center; gap: 8px; padding: 22px 10px; font-size: 20px; text-align: center; }
+  .opc.dos button svg { width: 46px; height: 46px; }
+  @media (hover: hover) { .opc.dos button:hover { transform: translateY(-2px); } }
   .otra { display: block; text-align: center; color: var(--d); font-weight: 700; margin-top: 18px; text-decoration: underline; background: none; border: 0; width: 100%; }
 
   @media (min-width: 900px) {
@@ -179,6 +216,10 @@
     .ilus svg.esc { width: min(270px, calc(100vh - 330px)); height: auto; aspect-ratio: 1; stroke-width: 2.6; }
     .preg { font-size: 34px; min-height: 0; margin-bottom: 16px; }
     .grid2 { grid-template-columns: 1fr 1.15fr; align-items: start; }
+    .res-pie { grid-template-columns: 1fr 1fr; }
+    #vCmp { max-width: 920px; margin: 0 auto; }
+    .cmp-tests { grid-template-columns: repeat(3, 1fr); }
+    .opc.dos button { padding: 40px 10px; }
     .acc2 { grid-template-columns: 1fr 1fr; }
   }
   /* PC y tablet echada: la presentación entra entera en la pantalla, sin bajar
@@ -189,7 +230,8 @@
     .intro img { width: min(260px, 38vh); }
     .intro h1 { font-size: clamp(32px, 6vh, 42px); margin: 6px 0; }
     .intro p { font-size: 14.5px; }
-    .tipos { margin: 12px 0 2px; }
+    .tests { margin: 12px 0 10px; gap: 8px; }
+    .tcard { padding: 10px 14px; }
     .datos { margin: 14px 0; }
     .datos div { padding: 9px 6px; }
     .intro .nota { margin-top: 10px; }
@@ -199,24 +241,20 @@
 <body>
 <header class="top">
   <a class="x" href="index.html" aria-label="Volver al inicio"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
-  <b>Test vocacional</b>
+  <b id="topTit">Test vocacional</b>
 </header>
 
 <main class="wrap">
-  <!-- 1. Presentación -->
+  <!-- 1. Presentación: los 3 tests -->
   <section class="intro" id="vIntro">
     <img src="assets/buho/avatar/clasico-cuerpo.webp" alt="" width="174" height="180">
     <div>
-      <span class="chip disp">Gratis · 6 minutos</span>
+      <span class="chip disp">Gratis · 3 tests</span>
       <h1 class="tit">¿Qué carrera <em>va contigo</em>?</h1>
-      <p>Responde qué tanto te gustarían 48 actividades. No hay respuestas buenas ni malas: marca lo que sientes, no lo que crees que conviene. Al final te mostramos tu perfil y las carreras de la UNJFSC que más se parecen a ti.</p>
-      <div class="tipos" id="tipos"></div>
-      <div class="datos"><div><b>48</b><small>actividades</small></div><div><b>6</b><small>minutos</small></div><div><b id="nCarr">36</b><small>carreras</small></div></div>
-      <div class="acc">
-        <button class="btn" type="button" id="empezar">Empezar test</button>
-        <button class="btn2" type="button" id="verUltimo" hidden>Ver mi último resultado</button>
-      </div>
-      <p class="nota">Basado en el modelo de intereses de Holland (RIASEC), el más usado en orientación vocacional. Es una guía para conocerte, no un diagnóstico.</p>
+      <p>Cada test te mira desde un lado distinto: lo que te gusta, para qué eres bueno y tus talentos. Haz los tres y compáralos: si coinciden en una carrera, es una señal fuerte.</p>
+      <div class="tests" id="tests"></div>
+      <button class="btn" type="button" id="comparar">Comparar mis tests</button>
+      <p class="nota">Son guías para conocerte, no un diagnóstico.</p>
     </div>
   </section>
 
@@ -241,7 +279,7 @@
   <!-- 3. Resultado -->
   <section id="vRes" hidden>
     <div class="res-cab">
-      <small>Tu código vocacional</small>
+      <small id="resTit">Tu código vocacional</small>
       <div class="codigo" id="codigo"></div>
       <p id="resFrase"></p>
     </div>
@@ -262,7 +300,31 @@
         <p class="ok" id="ok" role="status"></p>
       </div>
     </div>
-    <button class="otra" type="button" id="repetir">Repetir el test</button>
+    <div class="res-pie">
+      <button class="btn" type="button" id="aComparar">Comparar mis tests</button>
+      <button class="btn2" type="button" id="otroTest">Hacer otro test</button>
+    </div>
+    <button class="otra" type="button" id="repetir">Repetir este test</button>
+  </section>
+
+  <!-- 4. Los tests juntos -->
+  <section id="vCmp" hidden>
+    <div class="res-cab">
+      <small>Tus tests juntos</small>
+      <h2 class="tit cmp-tit" id="cmpTit"></h2>
+      <p id="cmpFrase"></p>
+    </div>
+    <div class="cmp-tests" id="cmpTests"></div>
+    <div class="card">
+      <h3 class="cmp-h">Carreras donde más coinciden</h3>
+      <div class="cmp-lista" id="cmpLista"></div>
+      <div class="acc2">
+        <button class="btn" type="button" id="cmpElegir">Elegir como mi carrera</button>
+        <button class="btn2" type="button" id="cmpVolver">Ver los tests</button>
+      </div>
+      <p class="ok" id="cmpOk" role="status"></p>
+      <p class="aviso">El % es el promedio de los tests que hiciste. «En los 3» marca las carreras que salen entre las 5 primeras de todos tus tests.</p>
+    </div>
   </section>
 </main>
 
@@ -271,26 +333,34 @@
 <script src="assets/auth.js"></script>
 <script src="assets/vocacional.js"></script>
 <script src="assets/vocacional-ilus.js"></script>
+<script src="assets/voc-tests.js"></script>
 <script>
 (function () {
-  var V = window.MCVocacional, $ = function (id) { return document.getElementById(id); };
-  var N = V.PREGUNTAS.length, GUARDA = 'mc_voc', RES = 'mc_voc_res';
-  var estado = leer(GUARDA) || { resp: [], i: 0 };
-  var ultimo = leer(RES), elegida = null, lista = [];
-
+  var T = window.MCVocTests, $ = function (id) { return document.getElementById(id); };
   function leer(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function guardar(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function ver(id) { ['vIntro', 'vPreg', 'vRes'].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  function ver(id) { ['vIntro', 'vPreg', 'vRes', 'vCmp'].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  // Dónde se guarda cada test (Holland conserva los nombres de antes)
+  function kGuarda(t) { return t === 'riasec' ? 'mc_voc' : 'mc_voc_' + t; }
+  function kRes(t) { return t === 'riasec' ? 'mc_voc_res' : 'mc_voc_res_' + t; }
+  function kPerfil(t) { return t === 'riasec' ? 'vocacional' : 'vocacional_' + t; }
+  var res = {}; T.orden.forEach(function (t) { res[t] = leer(kRes(t)); });
+  function hechos() { return T.orden.filter(function (t) { return res[t] && res[t].p; }); }
 
-  // Dibujos de cada tipo (trazos simples, se pintan con el color del tipo)
-  var ICONOS = {
+  // Dibujos de cada tipo de Holland (los otros tests traen los suyos)
+  T.riasec.ICONOS = {
     R: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.7-.7-2.5z"/>',
     I: '<path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 19l-5-10V3"/><path d="M7.5 15h9"/>',
     A: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.7 0-1.4-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/>',
     S: '<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.3c3 .1 6 1.9 6 5.7"/>',
     E: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="M14 7l3-3 3 3M17 4v5"/>',
     C: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'
+  };
+  var IC_TEST = {
+    riasec: '<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>',
+    chaside: '<path d="M4 7h16v12H4zM9 7V5h6v2M4 12h16"/>',
+    im: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>'
   };
   // Caritas de la escala (1 = nada … 5 = me encantaría)
   var CARAS = [
@@ -306,48 +376,82 @@
       '<circle cx="16" cy="16" r="14" fill="' + x.c + '" fill-opacity=".16"/>' +
       (x.ojos || '<circle cx="11.5" cy="13" r="1.6" fill="currentColor" stroke="none"/><circle cx="20.5" cy="13" r="1.6" fill="currentColor" stroke="none"/>') + x.boca + '</svg>';
   }
+  function siNo(x) {
+    return '<svg viewBox="0 0 32 32" style="color:' + x.c + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
+      '<circle cx="16" cy="16" r="14" fill="' + x.c + '" fill-opacity=".16"/>' + (x.ic === 'si' ? '<path d="M10 16.5l4 4 8-9"/>' : '<path d="M11 11l10 10M21 11L11 21"/>') + '</svg>';
+  }
+  // Botones de respuesta de un test: [{ tx, c, svg }]
+  function opciones(D) {
+    if (!D.escala) return CARAS.map(function (x, k) { return { tx: x.tx, c: x.c, svg: cara(k) }; });
+    return D.escala.map(function (x) { return { tx: x.tx, c: x.c, svg: x.ic ? siNo(x) : cara(x.cara) }; });
+  }
 
-  // Presentación
-  V.ORDEN.forEach(function (t) {
-    var s = el('span'), i = el('i'); i.style.background = V.TIPOS[t].color; s.appendChild(i); s.appendChild(document.createTextNode(V.TIPOS[t].nombre)); $('tipos').appendChild(s);
-  });
-  function contarCarreras() { var n = 0; (MCCarreras.bloques || []).forEach(function (b) { n += (b.carreras || []).length; }); $('nCarr').textContent = n; }
-  contarCarreras();
-  if (MCCarreras.cargar) MCCarreras.cargar().then(contarCarreras);
-  var aMedias = estado.resp.filter(function (v) { return v; }).length;
-  if (aMedias > 0 && aMedias < N) $('empezar').textContent = 'Seguir donde me quedé (' + aMedias + '/' + N + ')';
-  if (ultimo && ultimo.p) $('verUltimo').hidden = false;
+  // ---------- Presentación: los 3 tests
+  var D = null, N = 0, estado = null, ultimo = null, elegida = null, lista = [];
+  function pintarTests() {
+    var caja = $('tests'); caja.textContent = '';
+    T.orden.forEach(function (t) {
+      var X = T[t], b = el('button', 'tcard'); b.type = 'button'; b.style.setProperty('--tc', X.color);
+      var ic = el('span', 'ic'); ic.innerHTML = '<svg viewBox="0 0 24 24">' + IC_TEST[t] + '</svg>';
+      var tx = el('span', 'tx'); tx.appendChild(el('b', null, X.nombre + ' · ' + X.titulo));
+      var sm = el('small', null, X.PREGUNTAS.length + ' preguntas · ' + X.minutos + ' min'); sm.appendChild(el('span', 'dsc', '. ' + X.desc)); tx.appendChild(sm);
+      var g = leer(kGuarda(t)), n = g && g.resp ? g.resp.filter(function (v) { return v; }).length : 0, est;
+      if (res[t] && res[t].p && !(n > 0 && n < X.PREGUNTAS.length)) est = el('span', 'est hecho', '✓ Ver resultado');
+      else if (n > 0 && n < X.PREGUNTAS.length) est = el('span', 'est medio', 'Seguir ' + n + '/' + X.PREGUNTAS.length);
+      else est = el('span', 'est', 'Empezar');
+      b.appendChild(ic); b.appendChild(tx); b.appendChild(est);
+      b.onclick = function () { abrir(t, !!(res[t] && res[t].p) && !(n > 0 && n < X.PREGUNTAS.length)); };
+      caja.appendChild(b);
+    });
+    var h = hechos().length;
+    $('comparar').disabled = h < 2;
+    $('comparar').textContent = h < 2 ? 'Comparar mis tests (haz al menos 2)' : 'Comparar mis ' + (h === 3 ? '3 ' : '') + 'tests';
+  }
+  $('comparar').onclick = comparar;
 
-  $('empezar').onclick = function () { if (estado.resp.filter(function (v) { return v; }).length >= N) estado = { resp: [], i: 0 }; ver('vPreg'); pintarPregunta(); };
-  $('verUltimo').onclick = function () { mostrarResultado(ultimo.p); };
-  $('repetir').onclick = function () { estado = { resp: [], i: 0 }; guardar(GUARDA, estado); ver('vPreg'); pintarPregunta(); };
+  // Abrir un test: ver su resultado o empezar / seguir
+  function abrir(t, verResultado) {
+    D = T[t]; N = D.PREGUNTAS.length; ultimo = res[t];
+    estado = leer(kGuarda(t)) || { resp: [], i: 0 };
+    if (estado.resp.filter(function (v) { return v; }).length >= N) estado = { resp: [], i: 0 };
+    $('topTit').textContent = t === 'riasec' ? 'Test vocacional' : D.nombre;
+    var ops = opciones(D), caja = $('opc'); caja.textContent = ''; caja.classList.toggle('dos', ops.length === 2);
+    ops.forEach(function (x, k) {
+      var b = el('button'); b.type = 'button'; b.style.setProperty('--oc', x.c); b.innerHTML = x.svg; b.appendChild(document.createTextNode(x.tx));
+      b.onclick = function () { responder(k + 1); };
+      caja.appendChild(b);
+    });
+    if (verResultado && ultimo) { mostrarResultado(ultimo.p); return; }
+    ultimaI = -1; ver('vPreg'); pintarPregunta();
+  }
+  function aInicio() { D = null; $('topTit').textContent = 'Test vocacional'; pintarTests(); ver('vIntro'); }
+  $('otroTest').onclick = aInicio;
+  $('cmpVolver').onclick = aInicio;
+  $('repetir').onclick = function () { estado = { resp: [], i: 0 }; guardar(kGuarda(D.id), estado); ultimaI = -1; ver('vPreg'); pintarPregunta(); };
+  $('aComparar').onclick = comparar;
 
-  // Preguntas
-  CARAS.forEach(function (x, k) {
-    var b = el('button'); b.type = 'button'; b.style.setProperty('--oc', x.c); b.innerHTML = cara(k); b.appendChild(document.createTextNode(x.tx));
-    b.onclick = function () { responder(k + 1); };
-    $('opc').appendChild(b);
-  });
+  // ---------- Preguntas
   var avanzando = null, ultimaI = -1;
   function pintarPregunta() {
-    var i = Math.min(estado.i, N - 1), p = V.PREGUNTAS[i];
-    $('pregTx').textContent = p.texto + '?';
+    var i = Math.min(estado.i, N - 1), p = D.PREGUNTAS[i];
+    document.querySelector('.preg-lbl').textContent = D.lbl;
+    $('pregTx').textContent = p.texto + (D.signo || '');
     $('cuenta').textContent = (i + 1) + '/' + N;
     $('barra').style.width = (i / N * 100) + '%';
-    $('ilus').style.setProperty('--c', V.TIPOS[p.tipo].color);
-    var dib = window.MCVocIlus && MCVocIlus(i);
-    $('ilus').innerHTML = (dib ? '<div class="esc-w">' + dib + '</div>' : '<div class="orbe"><svg viewBox="0 0 24 24">' + ICONOS[p.tipo] + '</svg></div>');
+    $('ilus').style.setProperty('--c', D.TIPOS[p.tipo].color);
+    var dib = D.id === 'riasec' && window.MCVocIlus && MCVocIlus(i);
+    $('ilus').innerHTML = dib ? '<div class="esc-w">' + dib + '</div>' : '<div class="orbe"><svg viewBox="0 0 24 24">' + D.ICONOS[p.tipo] + '</svg></div>';
     // El dibujo se va trazando al aparecer
     Array.prototype.forEach.call($('ilus').querySelectorAll('.esc path, .esc circle, .esc rect, .esc ellipse'), function (e) { e.setAttribute('pathLength', '100'); });
     if (i !== ultimaI) { var pq = $('ilus').parentNode; pq.classList.remove('entra'); void pq.offsetWidth; pq.classList.add('entra'); ultimaI = i; }
-    Array.prototype.forEach.call($('opc').children, function (b, k) { b.classList.toggle('sel', estado.resp[i] === k + 1); });
+    Array.prototype.forEach.call($('opc').children, function (b, k) { b.classList.toggle('sel', estado.resp[i] === k + 1); b.classList.remove('pop'); });
     $('atras').disabled = i === 0;
     var resp = !!estado.resp[i];
     $('sigue').disabled = !resp; $('sigue').classList.toggle('listo', resp);
     $('sigTx').textContent = estado.resp.filter(function (v) { return v; }).length >= N && i === N - 1 ? 'Ver mi resultado' : 'Siguiente';
   }
   function responder(v) {
-    if (avanzando) return;
+    if (avanzando || !D) return;
     var i = estado.i; estado.resp[i] = v;
     Array.prototype.forEach.call($('opc').children, function (b, k) { b.classList.toggle('sel', k + 1 === v); b.classList.toggle('pop', k + 1 === v); });
     avanzando = setTimeout(function () {
@@ -355,66 +459,73 @@
       // Siguiente sin responder (por si volvió atrás)
       var sig = i + 1; while (sig < N && estado.resp[sig]) sig++;
       if (sig >= N) { for (sig = 0; sig < N && estado.resp[sig]; sig++); }
-      if (sig >= N) { estado.i = N - 1; guardar(GUARDA, estado); terminar(); return; }
-      estado.i = sig; guardar(GUARDA, estado); pintarPregunta();
+      if (sig >= N) { estado.i = N - 1; guardar(kGuarda(D.id), estado); terminar(); return; }
+      estado.i = sig; guardar(kGuarda(D.id), estado); pintarPregunta();
     }, 320);
   }
-  // En PC: teclas 1–5 para responder, ← para volver
+  // En PC: teclas 1–5 para responder, ← → para moverse
   document.addEventListener('keydown', function (e) {
-    if ($('vPreg').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key >= '1' && e.key <= '5') { e.preventDefault(); responder(+e.key); }
+    if ($('vPreg').hidden || !D || e.ctrlKey || e.metaKey || e.altKey) return;
+    var n = $('opc').children.length;
+    if (e.key >= '1' && e.key <= String(n)) { e.preventDefault(); responder(+e.key); }
     else if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); $('atras').click(); }
     else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); $('sigue').click(); }
   });
   $('sigue').onclick = function () {
     var i = estado.i; if (!estado.resp[i] || avanzando) return;
     if (estado.resp.filter(function (v) { return v; }).length >= N && (i === N - 1 || $('sigTx').textContent !== 'Siguiente')) { terminar(); return; }
-    if (i < N - 1) { estado.i = i + 1; guardar(GUARDA, estado); pintarPregunta(); }
+    if (i < N - 1) { estado.i = i + 1; guardar(kGuarda(D.id), estado); pintarPregunta(); }
   };
-  $('atras').onclick = function () { if (estado.i > 0) { estado.i--; guardar(GUARDA, estado); pintarPregunta(); } };
+  $('atras').onclick = function () { if (estado.i > 0) { estado.i--; guardar(kGuarda(D.id), estado); pintarPregunta(); } };
 
   function terminar() {
-    var p = V.puntajes(estado.resp);
-    ultimo = { p: p, cod: V.codigo(p), f: new Date().toISOString().slice(0, 10) };
-    guardar(RES, ultimo);
-    guardar(GUARDA, null); estado = { resp: [], i: 0 };
+    var p = D.puntajes(estado.resp);
+    var h = new Date(), f = h.getFullYear() + '-' + String(h.getMonth() + 1).padStart(2, '0') + '-' + String(h.getDate()).padStart(2, '0');
+    ultimo = res[D.id] = { p: p, cod: D.codigo(p), f: f };
+    guardar(kRes(D.id), ultimo);
+    guardar(kGuarda(D.id), null); estado = { resp: [], i: 0 };
     mostrarResultado(p);
-    // Se guarda también en el perfil (perfiles.extra.vocacional), sin tocar la carrera
+    // Se guarda también en el perfil (perfiles.extra.vocacional…), sin tocar la carrera
     guardarEnPerfil(null).catch(function () {});
   }
 
-  // Resultado
+  // ---------- Resultado de un test
+  function frase(cod) {
+    var a = D.TIPOS[cod[0]], b = D.TIPOS[cod[1]].nombre.toLowerCase(), c = D.TIPOS[cod[2]].nombre.toLowerCase(), f = $('resFrase');
+    f.textContent = D.id === 'im' ? 'Tu inteligencia más fuerte es la ' : D.id === 'chaside' ? 'Tu área es la ' : 'Eres ';
+    var x = el('b', null, a.nombre.toLowerCase()); x.style.color = a.color; f.appendChild(x);
+    f.appendChild(document.createTextNode(': ' + a.frase + (D.id === 'im' ? ' Le siguen la ' + b + ' y la ' + c + '.' : D.id === 'chaside' ? ' También destacas en ' + b + ' y ' + c + '.' : ' También sales ' + b + ' y ' + c + '.')));
+  }
   function mostrarResultado(p) {
     ver('vRes');
-    var cod = V.codigo(p);
+    var cod = D.codigo(p);
+    $('resTit').textContent = D.id === 'riasec' ? 'Tu código vocacional · Holland' : D.id === 'chaside' ? 'Tu código CHASIDE' : 'Tus 3 inteligencias más fuertes';
     $('codigo').innerHTML = '';
-    cod.split('').forEach(function (t) { var s = el('span', null, t); s.style.color = V.TIPOS[t].color; $('codigo').appendChild(s); });
-    var t0 = V.TIPOS[cod[0]], f = $('resFrase'); f.textContent = 'Eres ';
-    var b = el('b', null, t0.nombre.toLowerCase()); b.style.color = t0.color; f.appendChild(b);
-    f.appendChild(document.createTextNode(': ' + t0.frase + ' También sales ' + V.TIPOS[cod[1]].nombre.toLowerCase() + ' y ' + V.TIPOS[cod[2]].nombre.toLowerCase() + '.'));
+    cod.split('').forEach(function (t) { var s = el('span', null, t); s.style.color = D.TIPOS[t].color; $('codigo').appendChild(s); });
+    frase(cod);
     var caja = $('barras'); caja.textContent = '';
-    V.ORDEN.slice().sort(function (a, c) { return p[c] - p[a]; }).forEach(function (t) {
+    D.ORDEN.slice().sort(function (a, c) { return p[c] - p[a]; }).forEach(function (t) {
       var fila = el('div', 'fila'), bar = el('span', 'bar'), i = el('i');
-      i.style.background = V.TIPOS[t].color; bar.appendChild(i);
-      fila.appendChild(el('b', null, V.TIPOS[t].nombre)); fila.appendChild(bar); fila.appendChild(el('em', null, p[t]));
+      i.style.background = D.TIPOS[t].color; bar.appendChild(i);
+      fila.appendChild(el('b', null, D.TIPOS[t].nombre)); fila.appendChild(bar); fila.appendChild(el('em', null, p[t]));
       caja.appendChild(fila);
       requestAnimationFrame(function () { requestAnimationFrame(function () { i.style.width = Math.max(3, p[t]) + '%'; }); });
     });
-    var pintar = function () {
-      lista = V.ranking(p);
-      elegida = lista[0] || null;
-      pintarCarreras();
-    };
+    var pintar = function () { lista = D.ranking(p); elegida = lista[0] || null; pintarCarreras(); };
     pintar();
-    if (MCCarreras.cargar) MCCarreras.cargar().then(pintar);
+    if (MCCarreras.cargar) MCCarreras.cargar().then(function () { if (!$('vRes').hidden) pintar(); });
     $('ok').textContent = '';
+    var h = hechos().length;
+    $('aComparar').hidden = h < 2;
+    $('aComparar').textContent = 'Comparar mis ' + (h === 3 ? '3 ' : '') + 'tests';
+    $('otroTest').textContent = h < 3 ? 'Hacer otro test' : 'Ver los 3 tests';
   }
   function filaCarrera(x, k) {
     var b = el('button'); b.type = 'button';
     var pc = el('span', 'pc', x.pct + '%'), nom = el('span', 'nom');
     if (k === 0) nom.appendChild(el('span', 'ideal', 'Tu carrera ideal'));
     nom.appendChild(el('b', null, x.carrera));
-    nom.appendChild(el('small', null, x.codigo.split('').slice(0, 2).map(function (t) { return V.TIPOS[t].nombre; }).join(' · ')));
+    nom.appendChild(el('small', null, x.codigo.split('').slice(0, 2).map(function (t) { return D.TIPOS[t].nombre; }).join(' · ')));
     b.appendChild(pc); b.appendChild(nom); b.appendChild(el('span', 'bq', 'Bloque ' + x.bloque));
     b.classList.toggle('sel', elegida === x);
     b.onclick = function () { elegida = x; pintarCarreras(); $('ok').textContent = ''; };
@@ -429,13 +540,13 @@
   $('verTodas').onclick = function () { $('resto').hidden = !$('resto').hidden; pintarCarreras(); };
 
   function guardarEnPerfil(carrera) {
-    if (!window.MCAuth || !MCAuth.perfil || !ultimo) return Promise.resolve(null);
+    if (!window.MCAuth || !MCAuth.perfil) return Promise.resolve(null);
     return MCAuth.listo.then(function () { return MCAuth.perfil(); }).then(function (p) {
       if (!p) throw new Error('sin-sesion');
       var datos = {};
-      if ('extra' in p) {
+      if ('extra' in p && D && ultimo) {
         var extra = {}; Object.keys(p.extra || {}).forEach(function (k) { extra[k] = p.extra[k]; });
-        extra.vocacional = { cod: ultimo.cod, p: ultimo.p, f: ultimo.f };
+        extra[kPerfil(D.id)] = { cod: ultimo.cod, p: ultimo.p, f: ultimo.f };
         datos.extra = extra;
       }
       if (carrera) datos.carrera = carrera;
@@ -443,26 +554,110 @@
       return MCAuth.guardarPerfil(datos);
     });
   }
-  $('elegir').onclick = function () {
-    if (!elegida) return;
-    var btn = this; btn.disabled = true; $('ok').textContent = 'Guardando…';
-    guardarEnPerfil(elegida.carrera).then(function () {
-      $('ok').textContent = '';
-      $('ok').appendChild(document.createTextNode('✓ Listo, ahora postulas a ' + elegida.carrera + ' (Bloque ' + elegida.bloque + '). '));
-      var a = el('a', null, 'Ver Mi perfil'); a.href = 'perfil.html'; $('ok').appendChild(a);
+  function elegirCarrera(carrera, bloque, ok, btn) {
+    btn.disabled = true; ok.textContent = 'Guardando…';
+    guardarEnPerfil(carrera).then(function () {
+      ok.textContent = '';
+      ok.appendChild(document.createTextNode('✓ Listo, ahora postulas a ' + carrera + ' (Bloque ' + bloque + '). '));
+      var a = el('a', null, 'Ver Mi perfil'); a.href = 'perfil.html'; ok.appendChild(a);
     }, function (e) {
-      $('ok').textContent = e && e.code === 'sesion-vencida' ? 'Tu sesión venció. Vuelve a entrar e inténtalo otra vez.' : 'No se pudo guardar. Revisa tu internet e inténtalo otra vez.';
+      ok.textContent = e && e.code === 'sesion-vencida' ? 'Tu sesión venció. Vuelve a entrar e inténtalo otra vez.' : 'No se pudo guardar. Revisa tu internet e inténtalo otra vez.';
     }).then(function () { btn.disabled = false; });
-  };
-
-  // Desde Mi perfil: vocacional.html?ver=1 abre el último resultado
-  if (/[?&]ver=1/.test(location.search) && ultimo && ultimo.p) mostrarResultado(ultimo.p);
-  else if (/[?&]ver=1/.test(location.search) && window.MCAuth && MCAuth.perfil) {
-    MCAuth.listo.then(function () { return MCAuth.perfil(); }).then(function (p) {
-      var v = p && p.extra && p.extra.vocacional;
-      if (v && v.p) { ultimo = v; guardar(RES, v); $('verUltimo').hidden = false; mostrarResultado(v.p); }
-    }, function () {});
   }
+  $('elegir').onclick = function () { if (elegida) elegirCarrera(elegida.carrera, elegida.bloque, $('ok'), this); };
+
+  // ---------- Los tests juntos
+  var cmpLista = [], cmpSel = null;
+  function comparar() {
+    var hs = hechos(); if (hs.length < 2) return;
+    D = null; $('topTit').textContent = 'Test vocacional'; ver('vCmp');
+    var pintar = function () {
+      var por = {}, tops = {};
+      hs.forEach(function (t) {
+        tops[t] = [];
+        T[t].ranking(res[t].p).forEach(function (x, k) {
+          var o = por[x.carrera] || (por[x.carrera] = { carrera: x.carrera, bloque: x.bloque, pct: {}, top: 0 });
+          o.pct[t] = x.pct; if (k < 5) { o.top++; tops[t].push(x.carrera); }
+        });
+      });
+      cmpLista = Object.keys(por).map(function (k) {
+        var o = por[k], s = 0; hs.forEach(function (t) { s += o.pct[t] || 0; }); o.prom = s / hs.length; return o;
+      }).sort(function (a, b) { return (b.top === hs.length) - (a.top === hs.length) || b.prom - a.prom; });
+      cmpSel = cmpLista[0] || null;
+      // Qué tanto coinciden: carreras compartidas entre los top 5 de cada par de tests
+      var pares = 0, comun = 0;
+      for (var a = 0; a < hs.length; a++) for (var b = a + 1; b < hs.length; b++) {
+        pares++; comun += tops[hs[a]].filter(function (c) { return tops[hs[b]].indexOf(c) >= 0; }).length / 5;
+      }
+      var nivel = pares ? comun / pares : 0;
+      var todos = cmpLista.filter(function (o) { return o.top === hs.length; });
+      $('cmpTit').textContent = nivel >= .4 ? 'Tus tests coinciden mucho' : nivel >= .2 ? 'Tus tests coinciden en parte' : 'Tus tests apuntan a lugares distintos';
+      $('cmpFrase').textContent = todos.length
+        ? (hs.length === 3 ? 'Los 3 tests' : 'Los 2 tests') + ' ponen entre tus 5 mejores a ' + todos.slice(0, 3).map(function (o) { return o.carrera; }).join(', ').replace(/, ([^,]*)$/, ' y $1') + '. Es una señal fuerte.'
+        : 'Ninguna carrera sale entre las 5 primeras de todos tus tests. Mira el promedio y piensa qué parte de ti pesa más: lo que te gusta, para qué eres bueno o tus talentos.';
+      if (hs.length < 3) $('cmpFrase').textContent += ' Te falta un test: hazlo para comparar mejor.';
+      var ct = $('cmpTests'); ct.textContent = '';
+      T.orden.forEach(function (t) {
+        var X = T[t], r = res[t], b = el('button', 'cmp-t' + (r && r.p ? '' : ' falta')); b.type = 'button'; b.style.setProperty('--tc', X.color);
+        var cod = el('span', 'cod');
+        if (r && r.p) X.codigo(r.p).split('').forEach(function (l) { var s = el('span', null, l); s.style.color = X.TIPOS[l].color; cod.appendChild(s); });
+        else cod.textContent = '···';
+        var tx = el('span', 'tx'); tx.appendChild(el('b', null, X.nombre));
+        tx.appendChild(el('small', null, r && r.p ? X.TIPOS[X.codigo(r.p)[0]].nombre + ' · ' + r.f.split('-').reverse().join('/') : 'Falta hacerlo · Empezar'));
+        b.appendChild(cod); b.appendChild(tx);
+        b.onclick = function () { abrir(t, !!(r && r.p)); };
+        ct.appendChild(b);
+      });
+      pintarCmp();
+    };
+    pintar();
+    if (MCCarreras.cargar) MCCarreras.cargar().then(function () { if (!$('vCmp').hidden) pintar(); });
+    $('cmpOk').textContent = '';
+  }
+  function pintarCmp() {
+    var hs = hechos(), caja = $('cmpLista'); caja.textContent = '';
+    cmpLista.slice(0, 6).forEach(function (o) {
+      var b = el('button'); b.type = 'button'; b.classList.toggle('sel', o === cmpSel);
+      b.appendChild(el('span', 'pc', Math.round(o.prom) + '%'));
+      var nom = el('span', 'nom'); nom.appendChild(document.createTextNode(o.carrera));
+      if (o.top === hs.length) nom.appendChild(el('span', 'en3', hs.length === 3 ? 'En los 3' : 'En los 2'));
+      b.appendChild(nom);
+      var pts = el('span', 'pts');
+      hs.forEach(function (t) { var s = el('span', null, T[t].corto + ' ' + (o.pct[t] || 0) + '%'); s.style.color = T[t].color; s.style.borderColor = T[t].color; pts.appendChild(s); });
+      b.appendChild(pts);
+      b.onclick = function () { cmpSel = o; pintarCmp(); $('cmpOk').textContent = ''; };
+      caja.appendChild(b);
+    });
+    $('cmpElegir').textContent = cmpSel ? (cmpSel === cmpLista[0] ? 'Elegir como mi carrera' : 'Elegir ' + cmpSel.carrera) : 'Elegir como mi carrera';
+  }
+  $('cmpElegir').onclick = function () { if (cmpSel) elegirCarrera(cmpSel.carrera, cmpSel.bloque, $('cmpOk'), this); };
+
+  // ---------- Arranque
+  pintarTests();
+  if (MCCarreras.cargar) MCCarreras.cargar();
+  var q = location.search;
+  // Resultados guardados en la cuenta (otro dispositivo)
+  function traerDeCuenta() {
+    if (!window.MCAuth || !MCAuth.perfil) return Promise.resolve(false);
+    return MCAuth.listo.then(function () { return MCAuth.perfil(); }).then(function (p) {
+      var hubo = false;
+      T.orden.forEach(function (t) {
+        var v = p && p.extra && p.extra[kPerfil(t)];
+        if (v && v.p && (!res[t] || !res[t].p || (v.f || '') > (res[t].f || ''))) { res[t] = v; guardar(kRes(t), v); hubo = true; }
+      });
+      return hubo;
+    }, function () { return false; });
+  }
+  traerDeCuenta().then(function (hubo) {
+    if (hubo && !$('vIntro').hidden) pintarTests();
+    // Desde Mi perfil: vocacional.html?ver=1 abre la comparación (o el último resultado)
+    if (/[?&]ver=1/.test(q) && $('vIntro').hidden === false) {
+      if (hechos().length >= 2) comparar(); else if (hechos().length) abrir(hechos()[0], true);
+    }
+  });
+  var m = q.match(/[?&]t=(riasec|chaside|im)/);
+  if (m) abrir(m[1], !!(res[m[1]] && res[m[1]].p));
+  else if (/[?&]ver=1/.test(q)) { if (hechos().length >= 2) comparar(); else if (hechos().length) abrir(hechos()[0], true); }
 })();
 </script>
 </body>
