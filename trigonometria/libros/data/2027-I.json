@@ -83,7 +83,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t01-malao79ika.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t01-malao79ika.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "La edad de dos alumnas de la sede de Barranca están dadas por la siguiente ecuación. Calcule $x/y$ si se cumplen:\n$${\\Large \\begin{cases} x + y = \\frac{2\\pi}{9}\\text{ rad} + 3^\\circ \\\\ x - y = 30^g \\end{cases}}$$",
@@ -138,7 +138,7 @@
           }
         ],
         "correct": 3,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t01-33u4xafxn7.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t01-33u4xafxn7.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Efraín construyó un jardín en forma triangular, tal como se muestra en la figura. Calcular el valor de $x$:",
@@ -166,7 +166,7 @@
           }
         ],
         "correct": 0,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t01-33u4xa6wzr.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t01-33u4xa6wzr.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Un auspiciador y dueño de una gran empresa decide premiar al mejor de cuatro colaboradores, otorgándole un bono económico de reconocimiento; para esto hará una rifa de ticket de diferentes colores, tal como lo muestra la figura. El que saque el ticket con el mayor valor se llevará el bono de reconocimiento.\n¿Qué color de ticket es el ganador? Nota: $S$ y $C$ son lo convencional para un mismo ángulo.",
@@ -194,7 +194,7 @@
           }
         ],
         "correct": 0,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t01-33u4xgp9hp.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t01-33u4xgp9hp.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "El equipo de fulbito \"Los inseparables\" está formado por 20 jugadores en buena condición física y los restantes están en proceso de recuperación. Si la cantidad total de jugadores está expresada por el número de grados sexagesimales de la siguiente expresión:\n$${\\Large 4(C + S) = C^2 - S^2}$$\n¿cuántos jugadores están en proceso de recuperación?",
@@ -249,7 +249,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t01-33u4x0kl68.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t01-33u4x0kl68.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Valentino parte de su casa en bicicleta rumbo a su trabajo y demora 12 minutos, girando un ángulo $\\alpha$ la aguja del minutero de su reloj. Si Valentino hubiera ido en bus, la aguja del minutero se habría movido un ángulo $\\beta$ complementario a $\\alpha$ y si hubiera caminado, el minutero habría recorrido un ángulo $\\theta$ suplemento de $\\alpha$. Determine $2\\theta - 3\\beta$.",
@@ -310,7 +310,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t02-3olthf3zbp.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t02-3olthf3zbp.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Se tiene un terreno de forma de un triángulo rectángulo, se sabe que:\n$${\\Large 5\\operatorname{sen} A = 12\\operatorname{sen} B}$$\nReduzca:\n$${\\Large M = \\cot A + \\sec B}$$",
@@ -338,7 +338,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t02-3olth5g7hf.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t02-3olth5g7hf.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Al medir una ventana de forma de triángulo rectángulo $\\text{ABC}$ $(m\\angle B = 90^\\circ)$ se sabe que $\\tan A = 8/15$ y su perímetro es $80\\text{ m}$. Calcule la longitud de la hipotenusa.",
@@ -420,7 +420,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t02-3olthzphne.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t02-3olthzphne.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Una escalera de $400\\text{ cm}$ de longitud descansa sobre una pared lisa, tal como se muestra en la figura. Calcule la distancia del pie de la escalera a la base de la pared. Considere $\\tan\\alpha = 7/24$.",
@@ -448,7 +448,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t02-3olthx5xa5.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t02-3olthx5xa5.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Mauro tiene 2 terrenos en los distritos de Miraflores y San Borja. Si los terrenos tienen las dimensiones mostradas. ¿Cuánto mide la mayor área?",
@@ -476,7 +476,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t02-3olthbt3ys.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t02-3olthbt3ys.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "A Víctor, el jardinero de mi escuela, le han propuesto cercar tres terrenos en forma de triángulos, para lo cual le pagarán $\\text{S/ } 10$ por cada metro del perímetro triangular que ha trabajado. ¿Cuánto es lo máximo que podría ganar?",
@@ -504,7 +504,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t02-3olth053za.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t02-3olth053za.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Thiago participó en una maratón de 36k, cuyos puntos de partida y llegada coinciden. Él comenzó su recorrido por el circuito de maratón, desplazándose $9\\text{ km}$ en dirección $\\text{E}53^\\circ\\text{N}$, para luego dirigirse al $\\text{S}53^\\circ\\text{E}$ hasta quedarse rendido de cansancio al Este del punto de partida. Si el tramo que le faltó recorrer es el menor posible, ¿cuántos kilómetros le faltó a Thiago para llegar a la meta?",
@@ -559,7 +559,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t02-3olthof6ob.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t02-3olthof6ob.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       }
     ]
   },
@@ -1112,7 +1112,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/trigonometria/2027-I/t04-swavxi12wm.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t04-swavxi12wm.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       }
     ]
   },

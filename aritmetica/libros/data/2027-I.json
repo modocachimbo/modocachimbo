@@ -137,7 +137,7 @@
           }
         ],
         "correct": 0,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/aritmetica/2027-I/t01-e3grk22y5a.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/aritmetica/2027-I/t01-e3grk22y5a.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Tres estudiantes de matemática José, Paul y Richard en el curso de lógica discuten de quién dice la verdad, para ello el profesor le da a cada uno su esquema molecular:\n- José: $p\\rightarrow(p\\vee q)$\n- Paul: $(p\\wedge q)\\rightarrow(p\\wedge q)$\n- Richard: $\\sim[(p\\wedge q)\\rightarrow p]$\nIndicar el valor de verdad de cada uno respectivamente al reducir su esquema molecular.",
@@ -273,7 +273,7 @@
           }
         ],
         "correct": 3,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/aritmetica/2027-I/t01-e3grkuwrz4.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/aritmetica/2027-I/t01-e3grkuwrz4.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       }
     ]
   },

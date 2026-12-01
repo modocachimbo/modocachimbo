@@ -29,7 +29,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t02-d7egacvtsn.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t02-d7egacvtsn.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Un cuerpo inicia su movimiento con una aceleración constante cuyo módulo es de $4\\text{ m/s}^2$, luego de alcanzar cierta rapidez \"$v$\" desacelera con $3\\text{ m/s}^2$ hasta detenerse. Determine el tiempo que duró su movimiento si su recorrido total es de $1050\\text{ m}$.",
@@ -84,7 +84,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t02-d7egamms70.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t02-d7egamms70.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Dos ciclistas separados una distancia $x$ se dirigen uno al encuentro del otro por vías paralelas de una pista, con rapideces de $2v$ y $5v$. Cuando se cruzan, el más veloz ha recorrido $45\\text{ m}$ más que el otro. Si los ciclistas realizan MRU, calcule \"$x$\".",
@@ -193,7 +193,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t02-d7ega5cg1t.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t02-d7ega5cg1t.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Una partícula se desplaza en el eje $x$, en donde su velocidad varía con el tiempo de acuerdo a la gráfica adjunta. Determinar la veracidad (V) o falsedad (F) de las siguientes proposiciones:\nI. Su velocidad cuando $t=2\\text{ s}$ es $-3\\hat{i}\\text{ m/s}$.\nII. Es un MRUV con $a=-1\\hat{i}\\text{ m/s}^2$.\nIII. Si en $t=0$ su posición es $x_0=5\\hat{i}\\text{ m}$, en $t=2\\text{ s}$ será: $x=-3\\hat{i}\\text{ m}$.",
@@ -221,7 +221,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t02-d7egaluqxz.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t02-d7egaluqxz.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Un móvil con M.R.U.V. desacelera y llega a la meta con una velocidad de $1\\text{ m/s}$, en el último segundo para llegar a la meta recorre $5\\text{ m}$. Hallar la distancia que recorre en el antepenúltimo segundo antes de llegar a la meta.",
@@ -417,7 +417,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t06-oawr1jpuad.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t06-oawr1jpuad.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Un motociclista con peso de 2 kN (motocicleta y piloto) se mueve sobre una pista horizontal de coeficiente de fricción $\\mu_k$. Al aplicar los frenos recorre 20 m antes de detenerse, hallar $\\mu_k$ si en dicha distancia presenta un cambio de energía cinética de -30 kJ. ($g = 10\\text{ m/s}^2$)",

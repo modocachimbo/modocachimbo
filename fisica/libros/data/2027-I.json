@@ -29,7 +29,7 @@
           }
         ],
         "correct": 3,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t01-ntb7ahc4ap.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t01-ntb7ahc4ap.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En el cuadrado mostrado $M$ y $N$ son puntos medios. Expresar el vector $\\vec{x}$ en función de los vectores $\\vec{A}$ y $\\vec{B}$.",
@@ -57,7 +57,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t01-ntb7a0z8bl.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t01-ntb7a0z8bl.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Se muestra un conjunto de vectores. Sabiendo que los vectores $\\vec{a}$ y $\\vec{b}$ son perpendiculares, $a = 6\\text{ cm}$ y $b = 8\\text{ cm}$; determinar el módulo del vector resultante.",
@@ -85,7 +85,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t01-ntb7alzgfb.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t01-ntb7alzgfb.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Determinar el módulo del vector $\\vec{P}$, tal que su resultante $(\\vec{P} + \\vec{Q})$ sea la menor posible, sabiendo que el módulo del vector $\\vec{Q}$ es $10\\text{ N}$.",
@@ -113,7 +113,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t01-ntb7auy6ty.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t01-ntb7auy6ty.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En el diagrama mostrado, determinar la magnitud de la resultante, si: ${\\large\\displaystyle \\tan\\alpha = \\frac{a}{b}}$",
@@ -141,7 +141,7 @@
           }
         ],
         "correct": 0,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t01-ntb7aukbcu.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t01-ntb7aukbcu.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Se tiene dos vectores $\\vec{A}$ y $\\vec{B}$; de los cuales se sabe que su suma máxima es en módulo $8\\text{ N}$; y que además su suma en módulo cuando están perpendiculares entre sí es $4\\sqrt{2}\\text{ N}$. Determine el módulo de la menor suma de dichos vectores.",
@@ -196,7 +196,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t01-ntb7a7nb65.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t01-ntb7a7nb65.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Dados los vectores mostrados en la figura, determinar el módulo de su vector resultante. El radio de la circunferencia es de 25 unidades.",
@@ -224,7 +224,7 @@
           }
         ],
         "correct": 3,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t01-ntb7ap7rpl.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t01-ntb7ap7rpl.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En el sistema vectorial mostrado, hallar el módulo y dirección del vector resultante, sabiendo que la circunferencia tiene un radio de $25\\sqrt{5}\\text{ cm}$.",
@@ -252,7 +252,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t01-ntb7a4h9sh.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t01-ntb7a4h9sh.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Hallar el módulo de la suma de los vectores, si el cubo en la figura es de lado $1\\text{ m}$.",
@@ -280,7 +280,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t01-ntb7ayjbo7.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t01-ntb7ayjbo7.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       }
     ]
   },
@@ -314,7 +314,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t02-d7egacvtsn.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t02-d7egacvtsn.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Un cuerpo inicia su movimiento con una aceleración constante cuyo módulo es de $4\\text{ m/s}^2$, luego de alcanzar cierta rapidez \"$v$\" desacelera con $3\\text{ m/s}^2$ hasta detenerse. Determine el tiempo que duró su movimiento si su recorrido total es de $1050\\text{ m}$.",
@@ -369,7 +369,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t02-d7egamms70.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t02-d7egamms70.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Dos ciclistas separados una distancia $x$ se dirigen uno al encuentro del otro por vías paralelas de una pista, con rapideces de $2v$ y $5v$. Cuando se cruzan, el más veloz ha recorrido $45\\text{ m}$ más que el otro. Si los ciclistas realizan MRU, calcule \"$x$\".",
@@ -478,7 +478,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t02-d7ega5cg1t.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t02-d7ega5cg1t.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Una partícula se desplaza en el eje $x$, en donde su velocidad varía con el tiempo de acuerdo a la gráfica adjunta. Determinar la veracidad (V) o falsedad (F) de las siguientes proposiciones:\nI. Su velocidad cuando $t=2\\text{ s}$ es $-3\\hat{i}\\text{ m/s}$.\nII. Es un MRUV con $a=-1\\hat{i}\\text{ m/s}^2$.\nIII. Si en $t=0$ su posición es $x_0=5\\hat{i}\\text{ m}$, en $t=2\\text{ s}$ será: $x=-3\\hat{i}\\text{ m}$.",
@@ -506,7 +506,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t02-d7egaluqxz.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t02-d7egaluqxz.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Un móvil con M.R.U.V. desacelera y llega a la meta con una velocidad de $1\\text{ m/s}$, en el último segundo para llegar a la meta recorre $5\\text{ m}$. Hallar la distancia que recorre en el antepenúltimo segundo antes de llegar a la meta.",
@@ -594,7 +594,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t03-h5onei1wes.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t03-h5onei1wes.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Un profesor de Física, con el objetivo de hacer una demostración del movimiento vertical de caída libre, lanza verticalmente hacia arriba un plumón, en ese instante activa su cronómetro, registrando un tiempo de vuelo de $0,8\\text{ s}$. Indique la secuencia correcta del valor de verdad (V) o falsedad (F) de lo que aconteció.\nI. El plumón se lanzó con $8\\text{ m/s}$.\nII. El recorrido total del plumón fue de $6,4\\text{ m}$.\nIII. Luego de $0,5\\text{ s}$, la rapidez del plumón fue de $3\\text{ m/s}$.",
@@ -1531,7 +1531,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t06-oawr1jpuad.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t06-oawr1jpuad.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Un motociclista con peso de 2 kN (motocicleta y piloto) se mueve sobre una pista horizontal de coeficiente de fricción $\\mu_k$. Al aplicar los frenos recorre 20 m antes de detenerse, hallar $\\mu_k$ si en dicha distancia presenta un cambio de energía cinética de -30 kJ. ($g = 10\\text{ m/s}^2$)",
@@ -2040,7 +2040,7 @@
           }
         ],
         "correct": 0,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t08-xz8eso3vm0.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t08-xz8eso3vm0.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Se tiene un recipiente de vidrio de 200 g con agua a $25\\ ^\\circ\\text{C}$ a un volumen de 120 cc. Determine qué calor necesita el conjunto para calentarse hasta $75\\ ^\\circ\\text{C}$. $Ce_{vidrio} = 0{,}18\\ \\text{cal/g}^\\circ\\text{C}$.",
@@ -2176,7 +2176,7 @@
           }
         ],
         "correct": 3,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/fisica/2027-I/t08-xz8esg5683.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/fisica/2027-I/t08-xz8esg5683.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Un proyectil de 50 g que se desplaza a 200 m/s, se incrusta sobre un bloque de hielo que se encuentra a $0\\ ^\\circ\\text{C}$. Suponiendo que el 50 % de la energía cinética se convierte en calor que es absorbido por el hielo, hallar la masa del hielo que se derrite.",

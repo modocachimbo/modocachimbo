@@ -29,7 +29,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t01-680lvzk650.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t01-680lvzk650.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En el Aeropuerto Internacional Jorge Chávez, un grupo de trabajadores han elaborado una tabla de frecuencias con las edades de los pasajeros que viajan por avión en los vuelos establecidos hasta China con las siguientes características:\nAdemás ${\\large\\displaystyle \\overline{abcd}_3 + 1 = \\overline{xyz}_5}$ y $f_4 - f_1 = 5$. El ancho de clase es constante.\nCalcular: $x + y + z$",
@@ -57,7 +57,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t01-680lvlo0ym.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t01-680lvlo0ym.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En el Hospital Regional de Huacho en la mañana se internaron un grupo de pacientes para hacerle la prueba de descarte del COVID-19, la enfermera de turno de dicho Hospital registró las edades de los pacientes y al finalizar los resultados obtenidos se muestran en la siguiente tabla de distribución de frecuencias con ancho de clase constante.\nDonde:\n- $a$: marca de clase del primer intervalo\n- $b$: frecuencia absoluta del primer intervalo\n- $c$: frecuencia absoluta del tercer intervalo\nCalcule el valor de: $a + b + c$",
@@ -85,7 +85,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t01-680lve0967.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t01-680lve0967.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "A un concierto en la playa de Barranca, han asistido 200 personas, el menor de los cuáles tenía 15 años y el mayor 39 años. Se clasifican las personas según sus edades en intervalos de clase de ancho constante. Señale el ancho de clase si es entero.",
@@ -167,7 +167,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t01-680lvlxuaf.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t01-680lvlxuaf.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Se elabora el siguiente cuadro donde se muestra el ingreso mensual de los 100 empleados de una empresa en el norte del país. Los anchos de clase son iguales, además $h_1 + h_5 = 0,6$. ¿Cuántas personas tienen un ingreso mensual entre 510 y 690 soles?",
@@ -195,7 +195,7 @@
           }
         ],
         "correct": 3,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t01-680lve1d1b.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t01-680lve1d1b.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "La tabla de frecuencias mostrada corresponde a las edades de los trabajadores de una empresa distribuidos con ancho de clase iguales. Complete la tabla e indique el valor de $m + n + p + q$.",
@@ -223,7 +223,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t01-680lvcil7o.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t01-680lvcil7o.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Complete el siguiente cuadro de distribución de frecuencia, con respecto a las edades de un grupo de personas que estaban comprando en Plaza Vea, siendo el ancho de clase constante. Calcule $a + x_3 + f_4$.",
@@ -251,7 +251,7 @@
           }
         ],
         "correct": 0,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t01-680lv73d3c.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t01-680lv73d3c.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "La siguiente tabla de distribución de frecuencias fue elaborada con las edades de 25 personas que se encontraban en un cumpleaños. Calcular el número de personas que tienen menos de 13 años.",
@@ -279,7 +279,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t01-680lvj03y4.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t01-680lvj03y4.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       }
     ]
   },
@@ -313,7 +313,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t02-4wovxpnabo.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t02-4wovxpnabo.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En el colegio Fe y Alegría a los alumnos de cuarto grado de secundaria se les toma el examen de la región y los resultados que obtuvieron se registraron en el siguiente gráfico. ¿Cuántos alumnos tienen un puntaje entre 30 y 90?",
@@ -341,7 +341,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t02-4wovxmdf6u.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t02-4wovxmdf6u.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Se realizó una encuesta a los estudiantes que piensan postular a una de las tres universidades que se indican. De cada 25 estudiantes, 8 son mujeres. ¿En cuánto excede el número de estudiantes que postulan a la UNMSM al número de estudiantes que postulan a la UNI?",
@@ -369,7 +369,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t02-4wovx8qz9v.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t02-4wovx8qz9v.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Se realizó una encuesta a 324 estudiantes del 5to año de secundaria de un colegio sobre la preferencia por las universidades a las que quieren postular. Los resultados se representan en los siguientes gráficos. ¿En cuánto excede el número de varones que postula a San Marcos con el número de mujeres que postula a UNI?",
@@ -397,7 +397,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t02-4wovx06gkc.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t02-4wovx06gkc.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "El siguiente diagrama corresponde al número de días que trabajaron cierto número de obreros. Siendo $N$ los obreros que trabajaron menos de 125 días o de 140 días a más, además $3200 < N < 3600$ y:\n$$N = \\dots 6_7 \\qquad N = \\dots 1_{11} \\qquad N = \\dots 7_9$$\n¿Cuántos obreros trabajaron de 150 días a más?",
@@ -425,7 +425,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t02-4wovxk0yla.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t02-4wovxk0yla.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En el siguiente histograma, el número de familias que tiene un gasto mensual entre 875 y 1520 es 544. ¿Cuántas personas hay en total?",
@@ -453,7 +453,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t02-4wovx11xt7.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t02-4wovx11xt7.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Dado el siguiente diagrama circular sobre las preferencias de ciertos diarios: A, B, C, D y E. Se sabe que los que prefieren D son un cuarto más de los que prefieren E. Indique el valor de \"$k^2+6k$\", si en total hay 2700 personas.",
@@ -481,7 +481,7 @@
           }
         ],
         "correct": 3,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t02-4wovx8jkjq.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t02-4wovx8jkjq.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "El siguiente gráfico muestra la ojiva de frecuencias relativas acumuladas de una distribución simétrica. ¿Cuántas observaciones se presentan en el intervalo $[C_1, C_2\\rangle$ si la población es de 1440?",
@@ -509,7 +509,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t02-4wovxzp1o9.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t02-4wovxzp1o9.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Se muestra una gráfica acerca de la aprobación sobre el acuerdo de paz entre Perú y Ecuador. Se sabe que $h_2 = 5h_3$, $f_1 = f_2 + 80$, $f_1 - f_3 = 160$. Si el tamaño de la muestra es $n$ y el $x\\%$ aprueba el acuerdo de paz, calcular $n - x + 60h_3$.",
@@ -537,7 +537,7 @@
           }
         ],
         "correct": 3,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t02-4wovxzao1u.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t02-4wovxzao1u.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En el siguiente histograma de ancho de clase común, se muestran los resultados de una encuesta. Se pide estimar la cantidad de personas que hay en el intervalo ${\\large\\displaystyle \\left[\\frac{2a+b}{3},\\, \\frac{2c+d}{3}\\right]}$, si la población es de 9000 personas.",
@@ -565,7 +565,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/estadistica/2027-I/t02-4wovxls8zx.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t02-4wovxls8zx.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       }
     ]
   },

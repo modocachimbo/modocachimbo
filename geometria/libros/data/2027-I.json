@@ -56,7 +56,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t01-o6vxm2piwf.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t01-o6vxm2piwf.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Un estudiante del aula B1 de las instalaciones de la CPU Huacho, muy habilidoso, reta a sus amigos diciéndoles: \"Quien me conteste las 4 afirmaciones correctamente a la imagen le doy un regalito\".\nSe sabe que AB y PQ al medirlo, ambos tienen $5\\text{ cm}$ de longitud. Si uno de sus compañeros recibió el regalito ¿cuál fue su respuesta?\nI. $\\text{AB} = 5\\text{ cm}$\nII. $\\text{AB} \\cong \\text{PQ}$\nIII. $\\text{AB} = \\text{PQ}$\nIV. $\\overline{\\text{AB}} = \\overline{\\text{PQ}}$",
@@ -84,7 +84,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t01-o6vxm3gu85.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t01-o6vxm3gu85.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Se diseña una línea recta donde se colocan los siguientes puntos de referencia: A, B, C, D y E; Además, se tiene como alcance lo siguiente:\n$${\\large\\displaystyle \\frac{\\text{AB}}{2} = \\frac{\\text{BC}}{3} = \\frac{\\text{CD}}{4} = \\frac{\\text{DE}}{\\text{AB}}}$$\nDetermine el mínimo valor entero (en u) que puede tener la longitud de $\\overline{\\text{AE}}$.",
@@ -139,7 +139,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t01-o6vxmtnncz.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t01-o6vxmtnncz.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Colocar una V si es verdadero o una F si es falso, según lo que corresponda en las siguientes proposiciones:\nI. Si un punto D pertenece al interior de un ángulo BAC, entonces la $m\\angle\\text{BAD} + m\\angle\\text{DAC} = m\\angle\\text{BAC}$.\nII. Si dos ángulos son adyacentes, entonces los interiores de estos son conjuntos disjuntos.\nIII. Por postulado de Euclides: Por un punto exterior a una recta dada, existe una única recta paralela a dicha recta.\nIV. Si dos ángulos tienen un lado en común, también tiene el vértice en común.",
@@ -194,7 +194,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t01-o6vxm67isd.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t01-o6vxm67isd.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Se tiene dos ángulos suplementarios AOB y BOC donde la $m\\angle\\text{AOB}$ es $40^\\circ40'40''$. Determine la medida del ángulo que forma la bisectriz de $m\\angle\\text{BOC}$, y el rayo $\\vec{\\text{OA}}$.",
@@ -276,7 +276,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t01-o6vxmhyn1u.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t01-o6vxmhyn1u.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       }
     ]
   },
@@ -337,7 +337,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t02-oew8m1h4p7.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t02-oew8m1h4p7.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "La figura representa el plano de cierta zona agrícola cuyos sectores $\\overline{\\text{AB}}$, $\\overline{\\text{AD}}$, $\\overline{\\text{BD}}$, y $\\overline{\\text{AC}}$ son los canales de regadío principales que varios grupos de obreros harán faena de limpieza en el distrito de Végueta. Se sabe que la junta de regantes asumirá los gastos para los obreros donde únicamente paga S/. 15.5 por cada $0,16\\text{ m}$ terminado. Si $\\text{AB} = 2n$, $\\text{AD} = 5\\text{ m}$ y $\\text{BD} = 4\\text{ m}$. ¿Cuánto podría recibir en monto entero y como máximo el grupo de obreros que le tocó el sector $\\overline{\\text{CD}}$?",
@@ -365,7 +365,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t02-oew8m7m82t.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t02-oew8m7m82t.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En una pared lateral de un pabellón del centro pre CPU Huacho, unos operarios están realizando trabajo de pintura, para ello emplean una escalera cuyos peldaños están separados de manera equidistante; tras apoyarlo en dicha pared a una distancia de separación de $28,8\\text{ m}$ para que uno de los operarios suba y realice el pintado en lo alto, se da cuenta que subiendo de 3 en 3 peldaños hace 3 pasos más que subiendo de 4 en 4. Determine hasta qué altura (en m) está apoyada la escalera sobre la pared.",
@@ -420,7 +420,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t02-oew8mx4uwk.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t02-oew8mx4uwk.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Colocar una V si es verdadero o una F si es falso, según lo que corresponda en las siguientes proposiciones:\nI. Si dos triángulos son equiláteros y presentan el mismo perímetro, entonces estos son congruentes.\nII. Para cualquier triángulo, la medida de un ángulo exterior es la suma de las medidas de sus dos ángulos interiores remotos.\nIII. Para cualquier triángulo ABC, tenemos $[\\overline{\\text{AB}}] + [\\overline{\\text{BC}}] > [\\overline{\\text{AC}}]$.\nIV. Un punto en el interior de un triángulo necesariamente pertenece a la región de un triángulo.",
@@ -475,7 +475,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t02-oew8muvy4i.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t02-oew8muvy4i.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Se tiene un triángulo ABC, se traza la ceviana interior $\\overline{\\text{BP}}$ de modo que $m\\angle\\text{BAC} = 24,36^\\circ$ y $m\\angle\\text{BPC} = 60^\\circ$. Determine la $m\\angle\\text{ABP}$.",
@@ -530,7 +530,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t02-oew8mh1hnq.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t02-oew8mh1hnq.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Un estudiante sobre un papel A4 realiza las mediciones conforme se muestra en la figura. Si $\\text{AP} = 5\\text{ u}$, halle el máximo valor entero de $\\overline{\\text{PQ}}$.",
@@ -558,7 +558,7 @@
           }
         ],
         "correct": 3,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t02-oew8mwpx7c.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t02-oew8mwpx7c.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       }
     ]
   },
@@ -1420,7 +1420,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t06-7zu620duv8.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t06-7zu620duv8.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En una zona recreativa triangular $ABC$, se proyecta la construcción de un sendero principal representado por la bisectriz interior $AN$. Además, sobre el lado $AB$ se instala un punto de control $M$ de tal manera que: $4(BN) = 3(NC)$ y la distancia entre el inicio del sendero y el punto de control es igual a la distancia entre dicho punto y la intersección del sendero con el lado opuesto. Si se desea conocer qué fracción del lado total $AB$ representa el tramo $BM$.",
@@ -1502,7 +1502,7 @@
           }
         ],
         "correct": 3,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t06-7zu62ow6fu.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t06-7zu62ow6fu.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En un terreno triangular $ABC$, se instalará un sistema de riego cuyo punto central de distribución se encuentra en el incentro $I$. Sobre el lado $AC$ se coloca un sensor $D$ de manera que $m\\angle AID = 90^\\circ$. Durante las mediciones se obtiene que $(BC)(CD) = 64\\text{ m}^2$. Determine la longitud del segmento $IC$.",
@@ -1584,7 +1584,7 @@
           }
         ],
         "correct": 0,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t06-a7t5awcmpy.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t06-a7t5awcmpy.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En una zona montañosa se delimitó un terreno triangular $ABC$. Desde el vértice $B$ se construirá un camino interior $BR$ hacia el lado $AC$, formando dos sectores dentro del terreno. Durante el levantamiento topográfico se determinó que: $m\\angle ABC = 150^\\circ$ y además, el camino fue diseñado de manera que: $m\\angle ABR = m\\angle ACB = x$. Sobre el lado $AC$, el punto $R$ divide al terreno cumpliéndose: $AR = 2$ y $RC = 3$. Determine el valor del ángulo $x$.",
@@ -1666,7 +1666,7 @@
           }
         ],
         "correct": 3,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t06-7zu62u288d.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t06-7zu62u288d.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       }
     ]
   },
@@ -1700,7 +1700,7 @@
           }
         ],
         "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t07-tv3ixvf7px.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t07-tv3ixvf7px.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "Una rueda metálica circular tiene inscrito un marco cuadrado ABCD. Desde el vértice C se tiende un cable hacia un punto Q de la circunferencia, la cual intersecta al lado AD del cuadrado en el punto P. Durante el diseño se sabe que la medida del arco QD = $74^{\\circ}$ y que el lado del cuadrado mide 4 m. Determine la longitud del segmento PQ.",
@@ -1944,7 +1944,7 @@
           }
         ],
         "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/geometria/2027-I/t07-tv3jaa3md4.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t07-tv3jaa3md4.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       }
     ]
   },

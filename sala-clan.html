@@ -647,7 +647,7 @@
       txt(me ? me.puntos + ' pts · ' + me.aciertos + ' de ' + S.n + ' aciertos' + (yo && yo.premio ? ' · +' + yo.premio + ' XP' : '') : '', W / 2, 1105, '900 34px ' + N, '#FFC800');
       if (mvp && me && mvp.yo) { txt('MVP DE LA SALA', W / 2 + 26, 1155, 'italic 900 38px ' + D, '#C6E000'); c.font = 'italic 900 38px ' + D; estrella(W / 2 - c.measureText('MVP DE LA SALA').width / 2 - 8, 1142, 22); }
       else txt(S.titulo + ' · ' + S.n + ' preguntas', W / 2, 1155, '800 28px ' + N, '#A99FC8');
-      txt('modocachimbo.github.io', W / 2, 1270, '900 30px ' + N, '#6F6690');
+      txt('modocachimbo.com', W / 2, 1270, '900 30px ' + N, '#6F6690');
       var f = new Date(); txt(f.toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' }), W / 2, 1310, '700 24px ' + N, '#6F6690');
       return new Promise(function (ok) { cv.toBlob(function (bl) { ok(bl); }, 'image/png'); });
     });

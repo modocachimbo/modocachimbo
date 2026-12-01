@@ -54,7 +54,7 @@ const PROD_AYUDA = {
 };
 const AREAS_COD = [['matematica', 'Matemática'], ['ciencia-tecnologia', 'Ciencia y Tecnología'], ['comunicacion', 'Comunicación'], ['ciencias-sociales', 'Ciencias Sociales']];
 // Link oficial fijo: así el mensaje no muestra el link de una vista previa.
-const SITE_URL = 'https://modocachimbo.github.io/modocachimbo/';
+const SITE_URL = 'https://modocachimbo.com/';
 
 function copiar(texto) {
   const ok = () => toast('Copiado');

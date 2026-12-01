@@ -2594,7 +2594,7 @@
           }
         ],
         "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/modocachimbo/assets/img/algebra/2027-I/t10-rzhn5l2ue9.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "graphic": "<img class=\"mc-img\" src=\"/assets/img/algebra/2027-I/t10-rzhn5l2ue9.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
         "text": "En un examen de Estadística Inferencial, se presentaron \"$m$\" estudiantes y desaprobaron \"$d$\" estudiantes. Determinar el número de estudiantes que aprobaron dicho examen, si \"$m$\" representa la suma de los elementos del $Ran(f)$ y \"$d$\" representa la suma de los dos mayores elementos enteros del $Ran(f)$, siendo la función \"$f$\", definida por la regla:\n$f(x) = \\frac{9x^2 - 6}{x^2 + 4}$",
