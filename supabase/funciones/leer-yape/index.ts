@@ -1,6 +1,6 @@
 // =========================================================
 // Modo Cachimbo · Edge Function «leer-yape»
-// Lee la captura de un Yape con Gemini y la compara con lo que escribió
+// Lee la captura de un pago (Yape, Plin u otro banco) con Gemini y la compara con lo que escribió
 // el alumno (supabase/155-yape-lectura-ia.sql → yape_lectura).
 //
 // Cómo subirla: Supabase → Edge Functions → Deploy a new function →
@@ -30,16 +30,19 @@ const json = (d: unknown, status = 200) =>
 // Primero el que pongas en GEMINI_MODELO; si Google no lo tiene, prueba los siguientes
 const MODELOS = [Deno.env.get('GEMINI_MODELO') || '', 'gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean);
 
-const PROMPT = `Esta imagen debería ser la captura de un pago hecho con Yape (Perú).
+const PROMPT = `Esta imagen debería ser la constancia de un pago hecho en Perú con Yape, con Plin (Interbank, BBVA, Scotiabank…), con Lemon o desde la app de un banco (Banco de la Nación u otro) a un celular.
 Lee SOLO lo que se ve escrito en la imagen y responde en JSON:
-- es_yape: true si es una constancia de pago de Yape («¡Yapeaste!», «Yapeaste», constancia de Yape). false si es otra cosa.
+- es_pago: true si es una constancia de pago o transferencia (Yape, Plin, Lemon o banco). false si es otra cosa.
+- es_yape: true si es una constancia de Yape («¡Yapeaste!», «Yapeaste»). false si es de Plin, Lemon, un banco o es otra cosa.
+- medio: "yape" si es de Yape; "plin" si es de Plin (o dice Plin); "lemon" si es de Lemon; "banco" si es la constancia de un banco sin Plin (ej. Banco de la Nación); "" si no se sabe.
+- banco: el nombre del banco o app si se ve (ej. "Interbank", "BBVA", "Banco de la Nación"), o "".
 - monto: el monto pagado, solo el número con punto decimal (ej. "10" o "12.90").
-- codigo: los 3 dígitos que aparecen junto a «Código de seguridad».
+- codigo: los 3 dígitos que aparecen junto a «Código de seguridad» (solo en Yape; en Plin, Lemon o bancos, "").
 - fecha: la fecha del pago en formato YYYY-MM-DD.
 - hora: la hora del pago en formato 24 h HH:MM.
-- destinatario: el nombre de la persona que RECIBIÓ el pago (sale debajo del monto).
+- destinatario: el nombre de la persona que RECIBIÓ el pago (en Yape sale debajo del monto; en Plin, Lemon y bancos, junto a «Para», «Destino» o «Beneficiario»).
 - destino_digitos: los dígitos visibles del «Nro. de celular» del destino (ej. "708").
-- operacion: el «Nro. de operación», solo dígitos.
+- operacion: el número de operación completo («Nro. de operación», «N° de operación», «Código de operación» o «Número de operación»), solo dígitos. No lo confundas con el código de seguridad ni con un número de celular o de cuenta.
 - editada: true SOLO si ves señales claras de que la captura fue editada o armada: números o letras con otro tipo, tamaño, grosor o color que el resto; cifras desalineadas o encimadas; manchas, borrones o recuadros tapando algo; bordes cortados raros; partes pixeladas distintas al resto. Si se ve normal, false.
 - senales: si editada es true, en pocas palabras qué viste y dónde (ej. "el monto tiene otra letra"). Si no, "".
 Si un dato no se ve, pon "". No inventes nada.`;
@@ -47,11 +50,11 @@ Si un dato no se ve, pon "". No inventes nada.`;
 const ESQUEMA = {
   type: 'OBJECT',
   properties: {
-    es_yape: { type: 'BOOLEAN' }, monto: { type: 'STRING' }, codigo: { type: 'STRING' }, fecha: { type: 'STRING' },
+    es_pago: { type: 'BOOLEAN' }, es_yape: { type: 'BOOLEAN' }, medio: { type: 'STRING' }, banco: { type: 'STRING' }, monto: { type: 'STRING' }, codigo: { type: 'STRING' }, fecha: { type: 'STRING' },
     hora: { type: 'STRING' }, destinatario: { type: 'STRING' }, destino_digitos: { type: 'STRING' }, operacion: { type: 'STRING' },
     editada: { type: 'BOOLEAN' }, senales: { type: 'STRING' },
   },
-  required: ['es_yape', 'monto', 'codigo', 'fecha', 'hora', 'destinatario', 'destino_digitos', 'operacion', 'editada', 'senales'],
+  required: ['es_pago', 'es_yape', 'medio', 'banco', 'monto', 'codigo', 'fecha', 'hora', 'destinatario', 'destino_digitos', 'operacion', 'editada', 'senales'],
 };
 
 function base64(buf: Uint8Array): string {

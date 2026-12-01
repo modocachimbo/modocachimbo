@@ -183,16 +183,26 @@
       '<div class="ypl-dos"><div class="ypl-izq">' +
       '<div class="ypl-top"><span class="ic">' + (P.plan === 'total' ? IC.total : IC.area) + '</span><span><b>' + esc(nombre) + '</b><small>' + per + ' · se activa en tu cuenta</small></span></div>' +
       '<div class="ypl-precio"><span>Total a pagar</span><b id="yplPrecio">' + sol(precio) + '</b></div>' +
-      '<div class="ypl-paso"><span class="ypl-n">1</span><div class="ypl-c"><h4>Yapea <span data-monto>' + sol(precio) + '</span></h4><div class="ypl-num"><div><b>' + YAPE + '</b><small>A nombre de ' + YAPE_NOMBRE + '</small></div><button type="button" data-copiar>Copiar</button></div></div></div>' +
+      '<div class="ypl-paso" id="yplP1"><span class="ypl-n">1</span><div class="ypl-c"><h4 id="yplH1">Yapea <span data-monto>' + sol(precio) + '</span></h4><div class="ypl-num"><div><b>' + YAPE + '</b><small>A nombre de ' + YAPE_NOMBRE + '</small></div><button type="button" data-copiar>Copiar</button></div><div class="pm-nota" id="yplNota"></div></div></div>' +
       '<div class="ypl-nota">' + IC.escudo + '<span>Revisamos cada pago. Si la captura no corresponde a un Yape real, el acceso se quita.</span></div>' +
       '</div><div class="ypl-der">' +
       '<div class="ypl-paso" id="yplP2"><span class="ypl-n">2</span><div class="ypl-c"><h4>Sube tu captura</h4><label class="ypl-sube" id="yplSube">' + IC.sube + '<span>Elegir captura</span><input type="file" accept="image/*" id="yplFile"></label></div></div>' +
-      '<div class="ypl-paso" id="yplP3"><span class="ypl-n">3</span><div class="ypl-c"><h4>Código de seguridad</h4><div class="ypl-cod"><input inputmode="numeric" maxlength="1" aria-label="Primer número"><input inputmode="numeric" maxlength="1" aria-label="Segundo número"><input inputmode="numeric" maxlength="1" aria-label="Tercer número"></div>' +
-        '<div class="ypl-ej"><i><span>?</span><span>?</span><span>?</span></i>Los 3 números que salen en <b>tu</b> captura, junto a «Código de seguridad».</div></div></div>' +
+      '<div class="ypl-paso" id="yplP3"><span class="ypl-n">3</span><div class="ypl-c"><h4 id="yplH3">Código de seguridad</h4><div class="ypl-cod"><input inputmode="numeric" maxlength="1" aria-label="Primer número"><input inputmode="numeric" maxlength="1" aria-label="Segundo número"><input inputmode="numeric" maxlength="1" aria-label="Tercer número"></div>' +
+        '<div class="ypl-ej"><i><span>?</span><span>?</span><span>?</span></i><span id="yplEj">Los 3 números que salen en <b>tu</b> captura, junto a «Código de seguridad».</span></div></div></div>' +
       '<button type="button" class="ypl-bt" id="yplEnviar" disabled>Enviar y activar</button>' +
       '<div class="ypl-nota">' + IC.escudo + '<span>Revisamos cada pago. Si la captura no corresponde a un Yape real, el acceso se quita.</span></div>' +
       '<small class="ypl-ayuda">¿Problemas? <a href="#" data-wsp>Escríbenos por WhatsApp</a></small>' +
       '</div></div>', P.color, 'ancha');
+
+    // ¿Con qué paga? Yape · Plin · Otros bancos (assets/pago-medio.js): cambia qué 3 números escribe
+    var medio = function () { return 'yape'; };
+    function textosMedio() {
+      if (!window.MCPagoMedio) return;
+      var t = MCPagoMedio.textos(medio(), '<span data-monto>' + sol(precio) + '</span>');
+      o.querySelector('#yplH1').innerHTML = t.paso1; o.querySelector('#yplH3').textContent = t.paso3;
+      o.querySelector('#yplEj').innerHTML = t.ej; o.querySelector('#yplNota').textContent = t.nota;
+    }
+    if (window.MCPagoMedio) medio = MCPagoMedio.poner(o.querySelector('#yplP1'), textosMedio);
 
     // El precio de verdad lo da el servidor
     rpc('yape_plan_ver', { p_plan: P.plan, p_periodo: P.periodo, p_area: P.area || null }).then(function (d) {
@@ -248,11 +258,11 @@
         return MCAuth.listo.then(function (c) { return c.storage.from('yape').upload(ruta, blob, { contentType: 'image/jpeg', upsert: false }); });
       }).then(function (r) {
         if (r && r.error) throw r.error;
-        return rpc('yape_pedir_plan', { p_plan: P.plan, p_periodo: P.periodo, p_area: P.area || null, p_codigo: codigo(), p_captura: ruta });
+        return rpc('yape_pedir_plan', { p_plan: P.plan, p_periodo: P.periodo, p_area: P.area || null, p_codigo: codigo(), p_captura: ruta, p_medio: medio() });
       }).then(function (d) { (d && d.leer ? leerCaptura(o, d) : Promise.resolve(d)).then(function (x) { resultado(o, x); }); }, function (e) {
         var m = String(e && (e.message || e) || '');
         env.disabled = false; env.textContent = 'Enviar y activar';
-        if (/yape_codigo/.test(m)) return toast('Escribe los 3 números del código de seguridad.');
+        if (/yape_codigo/.test(m)) return toast(medio() === 'yape' ? 'Escribe los 3 números del código de seguridad.' : 'Escribe los últimos 3 números de la operación.');
         if (/yape_ejemplo/.test(m)) return toast('Escribe el código que sale en TU captura de Yape.');
         if (/yape_muchas/.test(m)) return toast('Ya tienes pagos en revisión. Espera a que terminen.');
         if (/yape_dia/.test(m)) return toast('Llegaste al máximo de compras de hoy. Escríbenos por WhatsApp.');
