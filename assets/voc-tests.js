@@ -231,5 +231,5 @@
   RIASEC.nota = 'Basado en el modelo de intereses de Holland (RIASEC), el más usado en orientación vocacional. Es una guía, no un diagnóstico.';
   RIASEC.escala = null; // caritas de la página
 
-  window.MCVocTests = { orden: ['riasec', 'mc', 'im'], riasec: RIASEC, mc: MC, im: IM };
+  window.MCVocTests = { orden: ['mc', 'riasec', 'im'], riasec: RIASEC, mc: MC, im: IM };
 })();
