@@ -902,6 +902,17 @@
     C.cargar();
   }
   $('btnIngresar').addEventListener('click', function () { MCAuth.abrirIngreso(); });
+  // Al instante: con la sesión guardada en este equipo se muestra ya lo que tienes (lo guardado de
+  // tu colección); cuando la cuenta termina de conectar (a veces tarda unos segundos en renovar la
+  // sesión) se pone al día solo. Si resulta que ya no hay sesión, se muestra «Ingresa».
+  (function () {
+    try {
+      var ref = new URL((window.MC_CONFIG || {}).SUPABASE_URL).hostname.split('.')[0];
+      var g = JSON.parse(localStorage.getItem('sb-' + ref + '-auth-token') || 'null');
+      if (g && g.currentSession) g = g.currentSession;
+      if (g && g.user && g.user.id && localStorage.getItem('mc_coleccion')) cargar(g.user);
+    } catch (e) {}
+  })();
   MCAuth.alCambiar(cargar);
   MCAuth.listo.catch(function () { ver('cargando'); $('cargando').innerHTML = '<p>No se pudo conectar. Revisa tu internet y recarga la página.</p>'; });
 })();
