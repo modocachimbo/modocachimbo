@@ -1000,14 +1000,20 @@ html[data-modo="claro"] select option { background: #F1EFF6 !important; }
   $('bloque').addEventListener('change', function () { llenarCarreras(this.value, ''); });
   llenarCarreras('', '');
 
-  // Resultado del test vocacional (vocacional.html lo guarda en perfiles.extra.vocacional)
-  var TIPO_VOC = { R: ['Realista', '#FF9600'], I: ['Investigador', '#1CB0F6'], A: ['Artístico', '#CE82FF'], S: ['Social', '#FF6FA8'], E: ['Emprendedor', '#FFC800'], C: ['Convencional', '#58CC02'] };
-  function pintarVocacional(v) {
-    if (!v || !/^[RIASEC]{3}$/.test(v.cod || '')) return;
-    var tx = $('vocTx'); tx.textContent = 'Tu código vocacional: ';
-    var b = document.createElement('b');
-    v.cod.split('').forEach(function (t) { var s = document.createElement('span'); s.textContent = t; s.style.color = TIPO_VOC[t][1]; b.appendChild(s); });
-    tx.appendChild(b); tx.appendChild(document.createTextNode(' · ' + TIPO_VOC[v.cod[0]][0] + ' · Ver ›'));
+  // Resultados del test vocacional (vocacional.html los guarda en perfiles.extra:
+  // vocacional_mc = Test Modo Cachimbo, vocacional = Holland, vocacional_im = Inteligencias)
+  function pintarVocacional(x) {
+    x = x || {};
+    var tests = [['vocacional_mc', 'Modo Cachimbo', '#C6E000'], ['vocacional', 'Holland', '#2EE6D6'], ['vocacional_im', 'Inteligencias', '#FFC800']]
+      .filter(function (t) { return x[t[0]] && x[t[0]].cod; });
+    if (!tests.length) return;
+    var tx = $('vocTx'); tx.textContent = 'Test vocacional ' + tests.length + '/3: ';
+    tests.forEach(function (t, k) {
+      var b = document.createElement('b'); b.textContent = x[t[0]].cod; b.style.color = t[2]; b.title = t[1];
+      if (k) tx.appendChild(document.createTextNode(' · '));
+      tx.appendChild(b);
+    });
+    tx.appendChild(document.createTextNode(' · Ver ›'));
     $('vocLink').href = 'vocacional.html?ver=1';
   }
 
@@ -1106,7 +1112,7 @@ html[data-modo="claro"] select option { background: #F1EFF6 !important; }
       var p = PERFIL = rs[0] || {};
       llenarBloques();
       llenarExtras(p.extra);
-      pintarVocacional(p.extra && p.extra.vocacional);
+      pintarVocacional(p.extra);
       CAMPOS.forEach(function (c) { if (c !== 'carrera') $(c).value = p[c] || ''; });
       ponerCarrera(p.carrera || '');
       // Meta del simulacro: solo si ya existe la columna (supabase/23-simulacro-comparar.sql)

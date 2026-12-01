@@ -748,12 +748,17 @@
 
   function guardarEnPerfil(carrera) {
     if (!window.MCAuth || !MCAuth.perfil) return Promise.resolve(null);
-    return MCAuth.listo.then(function () { return MCAuth.perfil(); }).then(function (p) {
+    // Perfil recién traído de la cuenta: así no se pisa un test hecho en otro dispositivo
+    return MCAuth.listo.then(function () { return MCAuth.perfil(true); }).then(function (p) {
       if (!p) throw new Error('sin-sesion');
       var datos = {};
-      if ('extra' in p && D && ultimo) {
+      if ('extra' in p) {
         var extra = {}; Object.keys(p.extra || {}).forEach(function (k) { extra[k] = p.extra[k]; });
-        extra[kPerfil(D.id)] = { cod: ultimo.cod, p: ultimo.p, f: ultimo.f };
+        // Todos los tests que este dispositivo tenga (el más nuevo gana)
+        T.orden.forEach(function (t) {
+          var r = res[t], v = extra[kPerfil(t)];
+          if (r && r.p && (!v || !v.p || (r.f || '') >= (v.f || ''))) extra[kPerfil(t)] = { cod: r.cod, p: r.p, f: r.f };
+        });
         datos.extra = extra;
       }
       if (carrera) datos.carrera = carrera;
