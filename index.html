@@ -1709,6 +1709,10 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
           <div class="nubes" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="halo" aria-hidden="true"></div>
           <div class="plat" aria-hidden="true"><i></i><i></i><i></i></div>
+          <script>/* El escenario que llevas puesto, al instante al recargar (lo guarda pintarEscenario en assets/inicio.js); así no se ve antes el de siempre */
+          (function(){try{var g=JSON.parse(localStorage.getItem('mc_escena_pintada')||'null');if(!g||!g.v||g.id==='escena-galaxia')return;
+          var e=document.getElementById('escena'),p=e.querySelector('.plat');Object.keys(g.v).forEach(function(k){if(g.v[k])e.style.setProperty(k,g.v[k]);});
+          if(g.piso){p.innerHTML=g.piso;p.setAttribute('data-fondo',g.id);}}catch(x){}})();</script>
           <div class="buho" id="buho"></div>
           <div class="globo" id="globo" role="status" aria-live="polite"></div>
           <div class="fechas" id="fechas"></div>
