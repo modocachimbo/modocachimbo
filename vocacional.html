@@ -182,6 +182,30 @@
   .ok { text-align: center; color: var(--voc); font-weight: 700; margin-top: 10px; min-height: 1.4em; }
   .ok a { text-decoration: underline; }
   .grid2 { display: grid; gap: 14px; }
+  /* Test Modo Cachimbo: diseño propio */
+  #vPreg.mc .ilus { background: radial-gradient(120% 90% at 30% 100%, rgba(198,224,0,.22), transparent 60%), linear-gradient(160deg, #1d2208, var(--s)); border-color: rgba(198,224,0,.35); }
+  #vPreg.mc .ilus::before { opacity: .25; }
+  .mc-escena { position: relative; width: 100%; height: 100%; }
+  .mc-buho { position: absolute; right: 4%; bottom: 0; height: 94%; max-width: 62%; object-fit: contain; object-position: bottom; animation: flota 4s ease-in-out infinite; filter: drop-shadow(0 12px 20px rgba(0,0,0,.4)); }
+  .mc-globo { position: absolute; top: 36px; left: 14px; max-width: 40%; background: #fff; color: #151A03; font: 900 13px/1.2 Nunito, sans-serif; padding: 8px 12px; border-radius: 14px 14px 14px 4px; box-shadow: 0 6px 18px rgba(0,0,0,.3); animation: pqIn .4s .15s both; }
+  .mc-marca { position: absolute; left: 14px; top: 12px; font: 800 11px 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--l); opacity: .8; }
+  #vPreg.mc .preg-lbl { color: var(--l); }
+  #vPreg.mc .preg { font-size: 23px; }
+  .opc.cuatro button { gap: 12px; padding: 10px 12px; font: 800 15px/1.25 Nunito, sans-serif; }
+  .opc.cuatro .letra { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(198,224,0,.12); color: var(--l); font: 900 15px Nunito, sans-serif; border: 1px solid rgba(198,224,0,.35); transition: .18s; }
+  .opc.cuatro button { --oc: var(--l); }
+  .opc.cuatro button.sel .letra { background: var(--l); color: var(--lt); }
+  .tcard.propio { border-color: rgba(198,224,0,.45); background: linear-gradient(120deg, rgba(198,224,0,.12), var(--s) 60%); }
+  .tcard.propio .ic { background: rgba(198,224,0,.14); overflow: hidden; }
+  .tcard .ic img, .cmp-t .ic img { width: 120%; height: 120%; object-fit: contain; margin-top: 18%; }
+  .rend { margin-top: 14px; }
+  .rend h3 { font: 900 18px Nunito, sans-serif; margin-bottom: 8px; }
+  .rend-tx { color: var(--d); margin: 12px 0 10px; font-size: 14px; }
+  .rend-tx b { color: var(--t); }
+  .rend-btn { display: inline-block; width: auto; padding: 11px 18px; font-size: 16px; }
+  .rend-nota { display: block; color: var(--f); font-size: 12px; margin-top: 10px; }
+  .rend-nada { color: var(--d); font-size: 14px; }
+  .res-pie:has(> [hidden]) { grid-template-columns: 1fr !important; max-width: 320px; }
   .res-pie { display: grid; gap: 10px; max-width: 520px; margin: 18px auto 0; }
   /* Comparación */
   .cmp-tit { font-size: 30px; line-height: 1.1; margin: 4px 0 6px; }
@@ -253,6 +277,12 @@
     .cmp-av { margin-top: 12px; font-size: 12px; }
     .cmp-der .ok { min-height: 0; margin-top: 6px; }
     .opc.dos button { padding: 40px 10px; }
+    .opc.cuatro { grid-template-columns: 1fr 1fr; }
+    .opc.cuatro button { flex-direction: column; align-items: flex-start; min-height: 96px; padding: 12px 14px; }
+    #vPreg.mc .preg { font-size: 28px; }
+    .mc-globo { font-size: 16px; top: 52px; left: 20px; padding: 10px 14px; }
+    .mc-buho { right: 6%; }
+    .mc-marca { left: 20px; top: 18px; }
     .acc2 { grid-template-columns: 1fr 1fr; }
   }
   /* PC y tablet echada: la presentación entra entera en la pantalla, sin bajar
@@ -328,10 +358,16 @@
       <p id="resFrase"></p>
     </div>
     <div class="grid2">
+      <div class="col-izq">
       <div class="card perfil6">
         <h3>Tu perfil</h3>
         <div id="barras"></div>
         <p class="aviso">Es una guía, no una sentencia. Tus intereses pueden cambiar, y también importan tus notas, tus sueños y lo que te cuenten quienes ya estudian esa carrera. Puedes repetir el test cuando quieras.</p>
+      </div>
+      <div class="card rend" id="rend" hidden>
+        <h3>Tu rendimiento real en la app</h3>
+        <div id="rendIn"></div>
+      </div>
       </div>
       <div class="card carr-card">
         <h3>Carreras UNJFSC que van contigo</h3>
@@ -406,7 +442,7 @@
   // Ícono de cada test con los colores de sus tipos
   var IC_TEST = {
     riasec: '<path d="M24.0 9.0 L37.0 16.5 L37.0 31.5 L24.0 39.0 L11.0 31.5 L11.0 16.5Z" stroke-width="2"/><path d="M24.0 9.0 L37.0 31.5 L11.0 31.5Z M37.0 16.5 L24.0 39.0 L11.0 16.5Z" stroke-width="1.2" opacity=".35"/><circle cx="24.0" cy="9.0" r="4" fill="#FF9600" stroke="none"/><circle cx="37.0" cy="16.5" r="4" fill="#1CB0F6" stroke="none"/><circle cx="37.0" cy="31.5" r="4" fill="#CE82FF" stroke="none"/><circle cx="24.0" cy="39.0" r="4" fill="#FF6FA8" stroke="none"/><circle cx="11.0" cy="31.5" r="4" fill="#FFC800" stroke="none"/><circle cx="11.0" cy="16.5" r="4" fill="#58CC02" stroke="none"/>',
-    chaside: '<path d="M25.2 7.0A17 17 0 0 1 36.5 12.5" stroke="#58CC02" stroke-width="4.5"/><path d="M38.0 14.4A17 17 0 0 1 40.8 26.6" stroke="#FF6FA8" stroke-width="4.5"/><path d="M40.3 28.9A17 17 0 0 1 32.4 38.8" stroke="#CE82FF" stroke-width="4.5"/><path d="M30.3 39.8A17 17 0 0 1 17.7 39.8" stroke="#FF4B4B" stroke-width="4.5"/><path d="M15.6 38.8A17 17 0 0 1 7.7 28.9" stroke="#1CB0F6" stroke-width="4.5"/><path d="M7.2 26.6A17 17 0 0 1 10.0 14.4" stroke="#7C8CFF" stroke-width="4.5"/><path d="M11.5 12.5A17 17 0 0 1 22.8 7.0" stroke="#FF9600" stroke-width="4.5"/><path d="M17 24.5l5 5 9-10" stroke-width="3.2"/>',
+    mc: '',
     im: '<path d="M10.0 21.0L4.5 21.0" stroke="#FF6FA8" stroke-width="3"/><path d="M11.4 14.9L6.4 12.5" stroke="#1CB0F6" stroke-width="3"/><path d="M15.3 10.1L11.8 5.8" stroke="#CE82FF" stroke-width="3"/><path d="M20.9 7.4L19.7 2.0" stroke="#FFC800" stroke-width="3"/><path d="M27.1 7.4L28.3 2.0" stroke="#FF9600" stroke-width="3"/><path d="M32.7 10.1L36.2 5.8" stroke="#2EE6D6" stroke-width="3"/><path d="M36.6 14.9L41.6 12.5" stroke="#7C8CFF" stroke-width="3"/><path d="M38.0 21.0L43.5 21.0" stroke="#58CC02" stroke-width="3"/><path d="M24 12a9 9 0 0 0-5.5 16.1c1 .8 1.5 1.9 1.5 3.1v.8h8v-.8c0-1.2.5-2.3 1.5-3.1A9 9 0 0 0 24 12z" stroke-width="2.4"/><path d="M20.5 37h7M21.5 41h5" stroke-width="2.4"/>'
   };
 
@@ -434,13 +470,21 @@
     return D.escala.map(function (x) { return { tx: x.tx, c: x.c, svg: x.ic ? siNo(x) : cara(x.cara) }; });
   }
 
+  // Búho del alumno: Astra si es mujer, Nova si no (3 poses)
+  var pj = 'nova';
+  function buhoSrc(n) { return 'assets/buho/poses/' + pj + '-' + n + '.webp'; }
+  if (window.MCAuth && MCAuth.perfil) MCAuth.listo.then(function () { return MCAuth.perfil(); }).then(function (p) {
+    if (p && p.sexo === 'mujer') { pj = 'astra'; Array.prototype.forEach.call(document.querySelectorAll('.tcard.propio .ic img, .cmp-t .ic img'), function (im) { im.src = buhoSrc(1); }); }
+  }, function () {});
+
   // ---------- Presentación: los 3 tests
   var D = null, N = 0, estado = null, ultimo = null, elegida = null, lista = [];
   function pintarTests() {
     var caja = $('tests'); caja.textContent = '';
     T.orden.forEach(function (t) {
       var X = T[t], b = el('button', 'tcard'); b.type = 'button'; b.style.setProperty('--tc', X.color);
-      var ic = el('span', 'ic'); ic.innerHTML = '<svg viewBox="0 0 48 48">' + IC_TEST[t] + '</svg>';
+      var ic = el('span', 'ic'); ic.innerHTML = t === 'mc' ? '<img src="' + buhoSrc(1) + '" alt="">' : '<svg viewBox="0 0 48 48">' + IC_TEST[t] + '</svg>';
+      if (t === 'mc') b.classList.add('propio');
       var tx = el('span', 'tx'); tx.appendChild(el('b', null, X.nombre + ' · ' + X.titulo));
       var sm = el('small', null, X.PREGUNTAS.length + ' preguntas · ' + X.minutos + ' min'); sm.appendChild(el('span', 'dsc', '. ' + X.desc)); tx.appendChild(sm);
       var g = leer(kGuarda(t)), n = g && g.resp ? g.resp.filter(function (v) { return v; }).length : 0, est;
@@ -467,12 +511,13 @@
     estado = leer(kGuarda(t)) || { resp: [], i: 0 };
     if (estado.resp.filter(function (v) { return v; }).length >= N) estado = { resp: [], i: 0 };
     $('topTit').textContent = t === 'riasec' ? 'Test vocacional' : D.nombre;
-    var ops = opciones(D), caja = $('opc'); caja.textContent = ''; caja.classList.toggle('dos', ops.length === 2);
+    var ops = opciones(D), caja = $('opc'); caja.textContent = ''; caja.classList.toggle('dos', ops.length === 2); caja.classList.remove('cuatro');
     ops.forEach(function (x, k) {
       var b = el('button'); b.type = 'button'; b.style.setProperty('--oc', x.c); b.innerHTML = x.svg; b.appendChild(document.createTextNode(x.tx));
       b.onclick = function () { responder(k + 1); };
       caja.appendChild(b);
     });
+    $('vPreg').classList.toggle('mc', t === 'mc');
     if (verResultado && ultimo) { mostrarResultado(ultimo.p); return; }
     ultimaI = -1; ver('vPreg'); pintarPregunta();
   }
@@ -488,6 +533,7 @@
   var avanzando = null, ultimaI = -1;
   function pintarPregunta() {
     var i = Math.min(estado.i, N - 1), p = D.PREGUNTAS[i];
+    if (D.id === 'mc') { pintarPropia(i, p); return; }
     document.querySelector('.preg-lbl').textContent = D.lbl;
     $('pregTx').textContent = p.texto + (D.signo || '');
     $('cuenta').textContent = (i + 1) + '/' + N;
@@ -506,6 +552,28 @@
     var resp = !!estado.resp[i], todas = estado.resp.filter(function (v) { return v; }).length >= N;
     $('sigue').disabled = !resp; $('sigue').classList.toggle('listo', resp);
     $('sigTx').textContent = todas && i === N - 1 ? 'Ver mi resultado' : 'Siguiente';
+  }
+  // Test Modo Cachimbo: el búho te plantea la situación y eliges entre 4 opciones
+  var FRASES = ['¿Qué harías tú?', 'Lo primero que sientas', 'No hay respuesta mala', 'Piensa en ti, no en lo que conviene', 'Sé sincero, nadie te ve'];
+  function pintarPropia(i, p) {
+    document.querySelector('.preg-lbl').textContent = p.parte === 1 ? 'Situación ' + p.n + ' de 24' : 'Lo que te importa · ' + p.n + ' de 6';
+    $('pregTx').textContent = p.texto;
+    $('cuenta').textContent = (i + 1) + '/' + N;
+    $('barra').style.width = (i / N * 100) + '%';
+    $('ilus').style.setProperty('--c', '#C6E000');
+    $('ilus').innerHTML = '<div class="mc-escena"><img class="mc-buho" src="' + buhoSrc(i % 3 + 1) + '" alt=""><span class="mc-globo">' +
+      (p.parte === 2 && p.n === 1 ? '¡Ya casi! Ahora, lo que te importa' : FRASES[i % FRASES.length]) + '</span><span class="mc-marca">Modo Cachimbo</span></div>';
+    if (i !== ultimaI) { var pq = $('ilus').parentNode; pq.classList.remove('entra'); void pq.offsetWidth; pq.classList.add('entra'); ultimaI = i; }
+    var caja = $('opc'); caja.textContent = ''; caja.classList.remove('dos'); caja.classList.add('cuatro');
+    p.op.forEach(function (o, k) {
+      var b = el('button'); b.type = 'button';
+      b.appendChild(el('span', 'letra', 'ABCD'[k])); b.appendChild(el('span', 'otx', o[0]));
+      b.classList.toggle('sel', estado.resp[i] === k + 1);
+      b.onclick = function () { responder(k + 1); };
+      caja.appendChild(b);
+    });
+    $('atras').disabled = i === 0;
+    navSig(i);
   }
   function responder(v) {
     if (avanzando || !D) return;
@@ -550,14 +618,14 @@
   // ---------- Resultado de un test
   function frase(cod) {
     var a = D.TIPOS[cod[0]], b = D.TIPOS[cod[1]].nombre.toLowerCase(), c = D.TIPOS[cod[2]].nombre.toLowerCase(), f = $('resFrase');
-    f.textContent = D.id === 'im' ? 'Tu inteligencia más fuerte es la ' : D.id === 'chaside' ? 'Tu área es la ' : 'Eres ';
+    f.textContent = D.id === 'im' ? 'Tu inteligencia más fuerte es la ' : D.id === 'mc' ? 'Tu ruta es ' : 'Eres ';
     var x = el('b', null, a.nombre.toLowerCase()); x.style.color = a.color; f.appendChild(x);
-    f.appendChild(document.createTextNode(': ' + a.frase + (D.id === 'im' ? ' Le siguen la ' + b + ' y la ' + c + '.' : D.id === 'chaside' ? ' También destacas en ' + b + ' y ' + c + '.' : ' También sales ' + b + ' y ' + c + '.')));
+    f.appendChild(document.createTextNode(': ' + a.frase + (D.id === 'im' ? ' Le siguen la ' + b + ' y la ' + c + '.' : D.id === 'mc' ? ' Te siguen ' + b + ' y ' + c + '.' : ' También sales ' + b + ' y ' + c + '.')));
   }
   function mostrarResultado(p) {
     ver('vRes');
     var cod = D.codigo(p);
-    $('resTit').textContent = D.id === 'riasec' ? 'Tu código vocacional · Holland' : D.id === 'chaside' ? 'Tu código CHASIDE' : 'Tus 3 inteligencias más fuertes';
+    $('resTit').textContent = D.id === 'riasec' ? 'Tu código vocacional · Holland' : D.id === 'mc' ? 'Tu ruta Modo Cachimbo' : 'Tus 3 inteligencias más fuertes';
     $('codigo').innerHTML = '';
     cod.split('').forEach(function (t) { var s = el('span', null, t); s.style.color = D.TIPOS[t].color; $('codigo').appendChild(s); });
     frase(cod);
@@ -569,8 +637,20 @@
       caja.appendChild(fila);
       requestAnimationFrame(function () { requestAnimationFrame(function () { i.style.width = Math.max(3, p[t]) + '%'; }); });
     });
-    var pintar = function () { lista = D.ranking(p); elegida = lista[0] || null; pintarCarreras(); };
+    var rend = null;
+    var pintar = function () {
+      lista = D.ranking(p);
+      // Test propio: el 20 % del parecido sale de tu rendimiento real en el bloque
+      if (D.id === 'mc' && rend && rend.ok) {
+        lista.forEach(function (x) { var r = rend.bloque[x.bloque]; if (r != null) { x.exacto = x.exacto * 0.8 + r * 0.2; x.pct = Math.round(x.exacto); } });
+        lista.sort(function (a, b) { return b.exacto - a.exacto || a.carrera.localeCompare(b.carrera); });
+      }
+      elegida = lista[0] || null; pintarCarreras();
+      if (D.id === 'mc') pintarRend(rend, lista[0]);
+    };
+    $('rend').hidden = D.id !== 'mc';
     pintar();
+    if (D.id === 'mc') rendimiento().then(function (r) { rend = r; if (!$('vRes').hidden && D && D.id === 'mc') pintar(); });
     if (MCCarreras.cargar) MCCarreras.cargar().then(function () { if (!$('vRes').hidden) pintar(); });
     $('ok').textContent = '';
     var h = hechos().length;
@@ -578,6 +658,75 @@
     $('aComparar').textContent = 'Comparar mis ' + (h === 3 ? '3 ' : '') + 'tests';
     $('otroTest').textContent = h < 3 ? 'Hacer otro test' : 'Ver los 3 tests';
   }
+  // ---------- Rendimiento real del alumno (tabla progreso: sus prácticas por curso)
+  var AREAS = [
+    { k: 'com', nom: 'Comunicación', c: '#CE82FF', cursos: [['lenguaje', 4, 'Lenguaje'], ['literatura', 2, 'Literatura'], ['raz-verbal', 14, 'Razonamiento verbal']] },
+    { k: 'mat', nom: 'Matemática', c: '#1CB0F6', cursos: [['algebra', 6, 'Álgebra'], ['aritmetica', 4, 'Aritmética'], ['geometria', 4, 'Geometría'], ['trigonometria', 2, 'Trigonometría'], ['estadistica', 4, 'Estadística']] },
+    { k: 'cta', nom: 'Ciencia y Tecnología', c: '#C6E000', cursos: [['biologia', 6, 'Biología'], ['quimica', 6, 'Química'], ['fisica', 4, 'Física'], ['anatomia', 4, 'Anatomía']] },
+    { k: 'ccss', nom: 'Ciencias Sociales', c: '#FF9600', cursos: [['historia-universal', 2, 'Historia universal'], ['historia-peru', 2, 'Historia del Perú'], ['geografia', 4, 'Geografía'], ['psicologia', 4, 'Psicología'], ['filosofia', 2, 'Filosofía'], ['economia', 2, 'Economía'], ['ciudadania', 4, 'Ciudadanía']] }
+  ];
+  function esperarProgreso() {
+    return new Promise(function (ok) {
+      var n = 0; (function mira() { if (window.MCProgreso && MCProgreso.cargar) ok(window.MCProgreso); else if (++n > 30) ok(null); else setTimeout(mira, 150); })();
+    });
+  }
+  function rendimiento() {
+    return esperarProgreso().then(function (P) {
+      if (!P) return null;
+      return P.cargar().then(function (d) {
+        var cur = {};
+        (d.practicas || []).forEach(function (x) {
+          if (['libro', 'repaso', 'fijas'].indexOf(x.tipo) < 0 || !x.carpeta || !x.total) return;
+          var c = cur[x.carpeta] || (cur[x.carpeta] = { ok: 0, tot: 0 }); c.ok += x.correctas || 0; c.tot += x.total;
+        });
+        var area = {}, total = 0, curso = {};
+        AREAS.forEach(function (a) {
+          var s = 0, w = 0;
+          a.cursos.forEach(function (c) { var x = cur[c[0]]; if (x && x.tot >= 5) { var pc = x.ok / x.tot * 100; curso[c[0]] = { pct: pc, n: x.tot, nom: c[2], w: c[1] }; s += pc * c[1]; w += c[1]; total += x.tot; } });
+          area[a.k] = w ? s / w : null;
+        });
+        var bloque = {};
+        (MCCarreras.bloques || []).forEach(function (b) {
+          var s = 0, w = 0; Object.keys(b.puntos || {}).forEach(function (k) { if (area[k] != null) { s += area[k] * b.puntos[k]; w += b.puntos[k]; } });
+          bloque[b.id] = w ? s / w : null;
+        });
+        return { ok: total >= 30, total: total, area: area, curso: curso, bloque: bloque };
+      });
+    }).catch(function () { return null; });
+  }
+  function pintarRend(r, top) {
+    var caja = $('rendIn'); caja.textContent = '';
+    if (!r || !r.ok) {
+      caja.appendChild(el('p', 'rend-nada', r ? 'Aún tienes pocas prácticas (' + r.total + ' preguntas). Cuando respondas unas 30 o más en los cursos, este test sumará tus notas reales.' : 'Entra con tu cuenta y practica en la app: este test sumará tus notas reales por curso.'));
+      return;
+    }
+    AREAS.forEach(function (a) {
+      var v = r.area[a.k], fila = el('div', 'fila'), bar = el('span', 'bar'), i = el('i');
+      i.style.background = a.c; bar.appendChild(i);
+      fila.appendChild(el('b', null, a.nom)); fila.appendChild(bar); fila.appendChild(el('em', null, v == null ? '—' : Math.round(v) + '%'));
+      caja.appendChild(fila);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { i.style.width = v == null ? '0' : Math.max(3, v) + '%'; }); });
+    });
+    if (!top) return;
+    var b = (MCCarreras.bloques || []).filter(function (x) { return x.id === top.bloque; })[0];
+    if (!b || !b.puntos) return;
+    var pesa = Object.keys(b.puntos).sort(function (x, y) { return b.puntos[y] - b.puntos[x]; })[0];
+    var A = AREAS.filter(function (a) { return a.k === pesa; })[0];
+    var flojo = A.cursos.map(function (c) { return r.curso[c[0]] ? { k: c[0], nom: c[2], pct: r.curso[c[0]].pct, w: c[1] } : null; })
+      .filter(Boolean).sort(function (x, y) { return x.pct - y.pct || y.w - x.w; })[0];
+    var sinDato = A.cursos.filter(function (c) { return !r.curso[c[0]]; }).sort(function (x, y) { return y[1] - x[1]; })[0];
+    var p = el('p', 'rend-tx');
+    p.appendChild(document.createTextNode('Para '));
+    p.appendChild(el('b', null, top.carrera));
+    p.appendChild(document.createTextNode(' (Bloque ' + top.bloque + ') lo que más puntos da es ' + A.nom + ' (' + b.puntos[pesa] + ' por pregunta). ' +
+      (r.area[pesa] != null ? 'Vas ' + Math.round(r.area[pesa]) + '%. ' : 'Aún no practicas esa área. ')));
+    var meta = flojo && flojo.pct < 75 ? flojo : sinDato ? { k: sinDato[0], nom: sinDato[2], pct: null } : flojo;
+    if (meta) p.appendChild(document.createTextNode(meta.pct == null ? 'Empieza por ' + meta.nom + '.' : meta.pct < 75 ? 'Te conviene reforzar ' + meta.nom + ' (' + Math.round(meta.pct) + '%).' : '¡Vas muy bien! Sigue así.'));
+    caja.appendChild(p);
+    if (meta) { var a = el('a', 'btn rend-btn', 'Practicar ' + meta.nom); a.href = meta.k + '/index.html'; caja.appendChild(a); }
+    caja.appendChild(el('small', 'rend-nota', 'Tu ranking ya incluye este rendimiento (20 %). Sale de ' + r.total + ' preguntas que respondiste en la app.'));
+  }
+
   function filaCarrera(x, k) {
     var b = el('button'); b.type = 'button';
     var pc = el('span', 'pc', x.pct + '%'), nom = el('span', 'nom');
@@ -662,7 +811,7 @@
         else cod.textContent = '···';
         var tx = el('span', 'tx'); tx.appendChild(el('b', null, X.nombre));
         tx.appendChild(el('small', null, r && r.p ? X.TIPOS[X.codigo(r.p)[0]].nombre + ' · ' + r.f.split('-').reverse().join('/') : 'Falta hacerlo · Empezar'));
-        var ic = el('span', 'ic'); ic.innerHTML = '<svg viewBox="0 0 48 48">' + IC_TEST[t] + '</svg>';
+        var ic = el('span', 'ic'); ic.innerHTML = t === 'mc' ? '<img src="' + buhoSrc(1) + '" alt="">' : '<svg viewBox="0 0 48 48">' + IC_TEST[t] + '</svg>';
         b.appendChild(ic); b.appendChild(tx); b.appendChild(cod);
         b.onclick = function () { abrir(t, !!(r && r.p)); };
         ct.appendChild(b);
@@ -714,7 +863,7 @@
       if (hechos().length >= 2) comparar(); else if (hechos().length) abrir(hechos()[0], true);
     }
   });
-  var m = q.match(/[?&]t=(riasec|chaside|im)/);
+  var m = q.match(/[?&]t=(riasec|mc|im)/);
   if (m) abrir(m[1], !!(res[m[1]] && res[m[1]].p));
   else if (/[?&]ver=1/.test(q)) { if (hechos().length >= 2) comparar(); else if (hechos().length) abrir(hechos()[0], true); }
 })();
