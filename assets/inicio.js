@@ -426,7 +426,15 @@
       '<circle cx="16" cy="23" r="12" fill="' + c[2] + '"/><circle cx="16" cy="23" r="9.5" fill="' + c[1] + '"/><path d="M8.5 19a9.5 9.5 0 0 1 12-5.5 10 10 0 0 0-10 9.5z" fill="' + c[0] + '"/>' +
       '<text x="16" y="28" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-style="italic" font-size="14" fill="' + c[2] + '">' + n + '</text></svg>';
   }
-  function puesto(p) { return p === 1 ? copa() : p <= 3 ? medalla(p) : '<span class="num">' + p + '</span>'; }
+  // Insignias de los 3 primeros (assets/top/puesto-1..3.webp); copa() y medalla() quedan de respaldo
+  function puesto(p) {
+    if (p >= 1 && p <= 3) {
+      var src = 'assets/top/puesto-' + p + '.webp';
+      // span con la misma imagen como máscara: así el brillo solo pasa sobre la insignia
+      return '<span class="puesto-w p' + p + '" style="--pz:url(' + src + ')"><img class="puesto-img" src="' + src + '" alt="' + p + '.º" width="38" height="34" decoding="async"></span>';
+    }
+    return '<span class="num">' + p + '</span>';
+  }
   window.MCTopPuesto = puesto; // lo usa assets/clanes-inicio.js para el top de clanes
   function inicial(nom) { return esc((String(nom || '?').trim()[0] || '?').toUpperCase()); }
   // Foto (o inicial) con el marco y el fondo que cada alumno lleva en Mi colección
