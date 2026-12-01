@@ -1153,6 +1153,10 @@ button.juego { width: 100%; text-align: left; font: inherit; color: #fff; }
   #examenes .j-voc { padding-right: 70px; } #examenes .j-voc img { width: 62px; bottom: -14px; }
   /* Arcade (beta) va debajo de todo, sin estirar la columna: así Flashcards/Carrera y
      Biblioteca/Laboratorio quedan alineadas con Cursos populares */
+  /* La caja del búho no cambia: la columna derecha se ajusta a ella. Duelos, Simulacro y
+     Exámenes toman el espacio que sobre; las filas de Flashcards/Carrera y Biblioteca/Laboratorio
+     miden lo mismo que Cursos populares (assets/inicio.js pone sus altos). Simulacro y
+     Exámenes nunca bajan de su alto mínimo. */
   #examenes .modos { position: relative; }
   #examenes .j-arc { position: absolute; left: 0; right: 0; top: calc(100% + 10px); min-height: 0; height: 118px; }
   html.arcade-si .fila1 { margin-bottom: 128px; }

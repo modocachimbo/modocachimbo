@@ -774,4 +774,24 @@
   }, function () {});
   // La temática (assets/tema.js) llega después de pintar: se revisa otra vez
   setTimeout(pintarFechas, 1500);
+  // PC: las filas de Flashcards/Carrera y Biblioteca/Laboratorio miden lo mismo que el bloque
+  // «Cursos populares» (título + cursos), así quedan alineadas; Duelos/Simulacro/Exámenes se ajustan
+  (function () {
+    var cab = document.querySelector('#cursos .sec-cab'), pop = document.getElementById('populares'), modos = document.querySelector('#examenes .modos');
+    if (!cab || !pop || !modos) return;
+    var pend = 0;
+    function alinear() {
+      pend = 0;
+      if (innerWidth < 901) { modos.style.gridTemplateRows = ''; return; }
+      var t = Math.round(pop.getBoundingClientRect().bottom - cab.getBoundingClientRect().top);
+      if (t < 120) return;
+      var gap = parseFloat(getComputedStyle(modos).rowGap) || 10, fl = Math.round((t - gap) * 0.4), bb = t - gap - fl;
+      var v = '1fr 1fr ' + fl + 'px ' + bb + 'px';
+      if (modos.style.gridTemplateRows !== v) modos.style.gridTemplateRows = v;
+    }
+    function pedir() { if (!pend) pend = requestAnimationFrame(alinear); }
+    addEventListener('resize', pedir);
+    if (window.ResizeObserver) new ResizeObserver(pedir).observe(pop);
+    pedir();
+  })();
 })();
