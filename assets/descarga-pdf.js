@@ -235,7 +235,9 @@
     document.body.appendChild(f);
     var d = f.contentDocument;
     d.open();
-    d.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><base href="' + esc(location.href) + '"><link rel="stylesheet" href="' + CDN.fuentes + '"><link rel="stylesheet" href="' + CDN.katexCss + '"></head><body style="margin:0;background:#fff"></body></html>');
+    // En el celular el navegador agranda la letra solo («text autosizing» de Chrome Android y el ajuste de
+    // iOS): las preguntas medían más y salían 3 por hoja. Con text-size-adjust en 100% se arma igual que en la PC.
+    d.write('<!doctype html><html lang="es" style="-webkit-text-size-adjust:100%;text-size-adjust:100%"><head><meta charset="utf-8"><meta name="viewport" content="width=1300"><base href="' + esc(location.href) + '"><link rel="stylesheet" href="' + CDN.fuentes + '"><link rel="stylesheet" href="' + CDN.katexCss + '"></head><body style="margin:0;background:#fff"></body></html>');
     d.close();
     // Los estilos de tablas, analogías y lecturas de assets/pregunta.js (sin los colores del tema oscuro)
     Array.prototype.forEach.call(document.querySelectorAll('style'), function (st) {
@@ -255,6 +257,7 @@
     var H = ESTILO.hoja, t = ESTILO.tinta;
     return '' +
       '.mcpdf,.mcpdf *{box-sizing:border-box}' +
+      'html,body,.mcpdf,.mcpdf *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}' +
       '.mcpdf{position:relative;width:' + H.w + 'px;height:' + H.h + 'px;overflow:hidden;background:#fff;color:' + t + ';font:400 ' + ESTILO.letra + 'px/1.48 Nunito,Arial,sans-serif;text-align:left;letter-spacing:0;margin:0 0 20px}' +
       '.mcpdf.h{width:' + H.h + 'px;height:' + H.w + 'px}' +
       '.mcpdf .wm{position:absolute;inset:-30% -45%;transform:rotate(-30deg);z-index:0;pointer-events:none}' +
