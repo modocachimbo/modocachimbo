@@ -69,9 +69,9 @@
     },
     // Colores de la ventana (pantalla oscura del sitio)
     pantalla: { comunicacion: '#CE82FF', matematica: '#1CB0F6', 'ciencia-tecnologia': '#C6E000', 'ciencias-sociales': '#FF9600', general: '#1CB0F6' },
-    letra: 13.4,          // px del texto de las preguntas (a 96 ppp ≈ 10 pt)
-    hoja: { w: 794, h: 1123, arriba: 91, abajo: 68, lado: 53, sep: 34, gap: 16 },  // A4 vertical en px (96 ppp)
-    imgAlto: 160,         // alto máximo de un gráfico (px a 96 ppp ≈ 4,2 cm); se achica hasta imgMin si así entra en el hueco
+    letra: 12.9,          // px del texto de las preguntas (a 96 ppp ≈ 10 pt)
+    hoja: { w: 794, h: 1123, arriba: 82, abajo: 60, lado: 46, sep: 28, gap: 13 },  // A4 vertical en px (96 ppp)
+    imgAlto: 150,         // alto máximo de un gráfico (px a 96 ppp ≈ 4,2 cm); se achica hasta imgMin si así entra en el hueco
     imgMin: 90,
     escala: 2             // nitidez de la imagen (2 ≈ 192 ppp)
   };
@@ -189,14 +189,19 @@
     for (var k = 0; k < 3; k++) e = e.replace(/&lt;(u|i|b|em|strong|sub|sup)&gt;([\s\S]*?)&lt;\/\1&gt;/gi, function (x, t, d) { return '<' + t.toLowerCase() + '>' + d + '</' + t.toLowerCase() + '>'; });
     return e.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
   }
-  function textoHtml(q) {
+  function textoHtml(q) { var p = partesPregunta(q); return p.texto + (p.graf ? '<div class="g">' + p.graf + '</div>' : ''); }
+  // Enunciado y gráfico por separado: el gráfico (el de la pregunta y la imagen «al lado» del modo estudio)
+  // puede ir a la derecha de las alternativas, como en el modo estudio
+  function partesPregunta(q) {
     var t = partirFormulas(q._sinLectura != null ? q._sinLectura : q.text);
     if (window.MCPregunta && MCPregunta.armar) {
       var r = MCPregunta.armar(t, { lecPos: q.lecPos, lecSigue: false });
-      return r.html + (q.graphic ? '<div class="g">' + q.graphic + '</div>' : '') + (r.derecha ? '<div class="g">' + r.derecha + '</div>' : '');
+      return { texto: r.html, graf: (q.graphic || '') + (r.derecha || '') };
     }
-    return formatoSimple(t) + (q.graphic ? '<div class="g">' + q.graphic + '</div>' : '');
+    return { texto: formatoSimple(t), graf: q.graphic || '' };
   }
+  // Largo de una alternativa sin fórmulas ni etiquetas (para saber si caben al lado del gráfico)
+  function largoOpcion(o) { return String(o && o.text != null ? o.text : o || '').replace(/\$[^$]*\$/g, 'xxxxx').replace(/<[^>]+>/g, '').length; }
   // Lectura compartida ([TEXTO 1] … [/TEXTO]): se separa del enunciado para ponerla una sola vez
   var RX_LEC = /^\[((?:TEXTO|LECTURA)[^\]]{0,20})\]$/i, RX_LEC_FIN = /^\[\/(?:TEXTO|LECTURA)\]$/i;
   function separarLectura(texto) {
@@ -290,6 +295,10 @@
       '.mcpdf .katex{font-size:1.04em}.mcpdf .ops .katex{font-size:1em}.mcpdf .katex-display{margin:.3em 0!important;overflow:visible!important}' +
       '.mcpdf .ops{display:grid;gap:3px 10px}.mcpdf .ops.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.mcpdf .ops.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.mcpdf .ops.c1{grid-template-columns:1fr}' +
       '.mcpdf .ops b{font-weight:900;color:' + t + '}' +
+      // Gráfico a la derecha de las alternativas (como en el modo estudio)
+      '.mcpdf .qd{display:grid;grid-template-columns:fit-content(56%) minmax(0,44%);justify-content:start;gap:22px;align-items:center}' +
+      '.mcpdf .qd .ops{align-content:center;gap:5px}' +
+      '.mcpdf .gd{margin:0;--imgw:100%;display:flex;align-items:center;justify-content:flex-start}.mcpdf .gd img{margin:0}.mcpdf .gd .mcq-graf{margin:0}.mcpdf .gd svg{max-height:170px}' +
       '.mcpdf .abierta{border-bottom:1.2px solid #9aa3b5;height:22px;margin-top:4px;font-size:10.5px;color:#7d8aa0}' +
       /* Encabezado de tema */
       '.mcpdf .ban{position:relative;overflow:hidden;background:var(--s);border-radius:19px;padding:18px 26px 18px 44px;display:flex;align-items:center;gap:22px}' +
@@ -553,6 +562,7 @@
   /* ---------- Armado de páginas ---------- */
   function Armador(doc, info, op, tam) {
     this.doc = doc; this.info = info; this.op = op; this.tam = tam || {};
+    TAM_IMG = this.tam;   // preguntaHtml lo usa para saber si un gráfico es ancho (va debajo, no al lado)
     this.pal = ESTILO.area[doc.area] || ESTILO.area.general;
     this.modelo = MODELOS[doc.modelo] ? +doc.modelo : 0;   // 0 = formato antiguo (si no se eligió ninguno)
     this.paginas = [];
@@ -684,6 +694,7 @@
     });
     // Alternativas: 3 columnas si todas caben en una línea; si alguna se parte, 2; si aún se parte, 1
     Array.prototype.forEach.call(b.querySelectorAll('.ops'), function (ops) {
+      if (ops.classList.contains('fijo')) { Array.prototype.forEach.call(ops.children, function (c) { if (sale(c)) achicar(c.querySelectorAll('.katex'), c); }); return; }
       var cols = ['c3', 'c2', 'c1'];
       for (var i = 0; i < cols.length; i++) {
         ops.className = 'ops ' + cols[i];
@@ -830,10 +841,24 @@
 
   /* ---------- Piezas ---------- */
   function dos(n) { return n < 10 ? '0' + n : String(n); }
+  var TAM_IMG = {};
+  // ¿El gráfico es ancho (tablas en imagen, esquemas horizontales)? Al lado de las claves quedaría diminuto
+  function grafAncho(html) {
+    var m, rx = /<img[^>]+src="([^"]+)"/gi, ancho = false;
+    while ((m = rx.exec(html))) { var t = TAM_IMG[m[1]]; if (t && t[0] / t[1] > 1.45) ancho = true; }
+    return ancho;
+  }
   function preguntaHtml(q, n, modelo) {
-    var qt = '<div class="qt">' + textoHtml(q) + '</div>', par = modelo ? '' : ')';
+    var P = partesPregunta(q), par = modelo ? '' : ')';
+    // Como en el modo estudio: con gráfico y alternativas cortas, las alternativas en una columna a la izquierda
+    // y el gráfico a la derecha (ocupa mucho menos alto que el gráfico debajo del enunciado)
+    // Las tablas no: al lado quedan diminutas (van debajo del enunciado, a su tamaño)
+    var alLado = P.graf && !/<table|mcq-tabla/i.test(P.graf) && !grafAncho(P.graf) && !esAbierta(q) && q.options.every(function (o) { return largoOpcion(o) <= 34; });
+    var qt = '<div class="qt">' + P.texto + (P.graf && !alLado ? '<div class="g">' + P.graf + '</div>' : '') + '</div>';
+    var lista = esAbierta(q) ? '' : q.options.map(function (o, i) { return '<div><b>' + 'ABCDE'.charAt(i) + par + '</b> <span class="ot">' + opcionHtml(o) + '</span></div>'; }).join('');
     var ops = esAbierta(q) ? '<div class="abierta">Respuesta:</div>'
-      : '<div class="ops c3">' + q.options.map(function (o, i) { return '<div><b>' + 'ABCDE'.charAt(i) + par + '</b> <span class="ot">' + opcionHtml(o) + '</span></div>'; }).join('') + '</div>';
+      : alLado ? '<div class="qd"><div class="ops c1 fijo">' + lista + '</div><div class="g gd">' + P.graf + '</div></div>'
+      : '<div class="ops c3">' + lista + '</div>';
     if (modelo === 2) return '<div class="q2"><div class="nm">' + n + '</div><div class="cu">' + qt + ops + '</div></div>';
     if (modelo === 1) return '<div class="qn1"><span>' + dos(n) + '</span></div>' + qt + ops;
     return '<div class="qn">Pregunta N.º ' + n + '</div>' + qt + ops;
