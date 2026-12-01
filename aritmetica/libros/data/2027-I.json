@@ -720,7 +720,7 @@
         "correct": 3
       },
       {
-        "text": "Un ingeniero agrónomo diseña un sistema de riego automatizado por goteo donde la presión del agua se regula mediante válvulas conectadas en cascada. La presión final registrada en el nodo central (en pascales) responde a la ecuación de sistemas numéricos sucesivos:\n[IMG:assets/img/aritmetica/2027-I/t03-kwa2poqds2.webp]\nDonde el proceso de acoplamiento se repite exactamente \"$a$\" veces. Determine el valor del parámetro \"$a$\" para establecer la calibración inicial del equipo.",
+        "text": "Un ingeniero agrónomo diseña un sistema de riego automatizado por goteo donde la presión del agua se regula mediante válvulas conectadas en cascada. La presión final registrada en el nodo central (en pascales) responde a la ecuación de sistemas numéricos sucesivos:\n$$\\begin{array}{rl}&\\overline{aa}\\hspace{6em}=\\;828\\\\ \\text{“a” veces}&\\hspace{-0.5em}\\left\\{\\begin{array}{l}\\hspace{0.9em}\\overline{1a}\\\\ \\hspace{2em}\\overline{1a}\\\\ \\hspace{3.1em}\\ddots\\\\ \\hspace{4.2em}\\overline{1a}\\\\ \\hspace{5.3em}\\overline{1a}\\end{array}\\right.\\end{array}$$ Donde el proceso de acoplamiento se repite exactamente \"$a$\" veces. Determine el valor del parámetro \"$a$\" para establecer la calibración inicial del equipo.",
         "topic": "Aritmética · Numeración",
         "options": [
           {
