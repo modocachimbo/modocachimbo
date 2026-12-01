@@ -1151,6 +1151,22 @@ button.juego { width: 100%; text-align: left; font: inherit; color: #fff; }
 .rango .em { width: 46px; margin: 0; align-self: center; display: grid; place-items: center; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .6)) drop-shadow(0 0 10px color-mix(in srgb, var(--rc) 55%, transparent)); }
 .rango b { text-shadow: 0 2px 0 rgba(0, 0, 0, .5); }
 .rango > span:last-child { flex: 0 1 260px; min-width: 0; }
+/* Rango y XP en la misma línea; la barra debajo, de lado a lado */
+.rango { display: grid; grid-template-columns: auto auto minmax(110px, 300px); grid-template-rows: auto auto; column-gap: 14px; row-gap: 6px; align-items: center; justify-content: center; }
+.rango .em { grid-row: 1 / 3; }
+.rango > b { grid-column: 2; grid-row: 1; line-height: 1; }
+.rango > span:last-child { display: contents; }
+.rango small { grid-column: 3; grid-row: 1; justify-self: end; text-align: right; white-space: nowrap; }
+.rango .bar { grid-column: 2 / 4; grid-row: 2; margin-top: 0; }
+.rango { padding-top: 6px; padding-bottom: 7px; row-gap: 4px; }
+.rango > b { font-size: 21px; }
+.rango .em { width: 40px; margin: 0 4px; animation: rgoRespira 2.8s ease-in-out infinite; }
+/* El emblema respira al ritmo del aura: crece un poco y brilla con el color del rango */
+@keyframes rgoRespira {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .6)) drop-shadow(0 0 4px color-mix(in srgb, var(--rc) 40%, transparent)); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .6)) drop-shadow(0 0 12px color-mix(in srgb, var(--rc) 85%, transparent)); } }
+@media (prefers-reduced-motion: reduce) { .rango .em { animation: none; } }
+.rango .bar { height: 6px; }
 .rango small b { font: inherit; color: color-mix(in srgb, var(--rc) 55%, #fff); }
 /* Aura en la línea de arriba: brillo del color del rango que respira y una luz que la recorre */
 .rango { isolation: isolate; }
@@ -1166,7 +1182,11 @@ button.juego { width: 100%; text-align: left; font: inherit; color: #fff; }
 .rango .bar i { border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--rc) 70%, #fff), var(--rc)); box-shadow: 0 0 8px color-mix(in srgb, var(--rc) 70%, transparent); }
 /* Celular: la barra termina antes de la columna de botones (con «Nuevo» llega hasta abajo) y el texto baja a 2 líneas */
 @media (max-width: 560px) {
-  .rango { left: 0; right: calc(3% + 70px); justify-content: flex-start; white-space: normal; gap: 10px; padding: 7px 12px 8px; }
+  .rango { left: 0; right: calc(3% + 70px); justify-content: stretch; grid-template-columns: auto auto minmax(0, 1fr); column-gap: 8px; row-gap: 5px; white-space: normal; padding: 7px 12px 8px; }
+  .rango small { white-space: normal; font-size: 11px; line-height: 1.1; }
+  .rango { padding-top: 5px; padding-bottom: 6px; }
+  .rango > b { font-size: 17px; }
+  .rango .em { width: 32px; }
   .rango .em { width: 36px; margin: 0; }
   .rango b { white-space: nowrap; }
   .rango > span:last-child { min-width: 0; }
