@@ -10,7 +10,22 @@
    Datos: supabase/141-yape-recargas.sql (yape_admin, yape_resolver, yape_config).
    Pestaña «Códigos de diamantes»: supabase/144-diamantes-codigos.sql.
    ========================================================= */
-const YP = { d: null, ver: 'revision', ocupado: false, urls: {} };
+const YP = { d: null, ver: 'revision', ocupado: false, urls: {}, mes: null, meses: {} };
+// «Todas» por mes completo (supabase/172-yape-por-mes.sql). Mes en hora de Lima: 'YYYY-MM'
+function ypMesHoy() { return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' }).slice(0, 7); }
+function ypMesMover(m, d) { const [y, n] = m.split('-').map(Number), t = new Date(Date.UTC(y, n - 1 + d, 1)); return t.toISOString().slice(0, 7); }
+function ypMesNom(m) { const t = new Date(m + '-15T12:00:00'); const s = t.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' }); return s.charAt(0).toUpperCase() + s.slice(1); }
+async function ypCargarMes(m) {
+  YP.meses[m] = { cargando: true };
+  try {
+    const c = await MCAuth.listo; const r = await c.rpc('yape_admin_mes', { p_mes: m });
+    if (r.error) throw r.error;
+    YP.meses[m] = r.data || { recargas: [] };
+  } catch (e) {
+    YP.meses[m] = { error: /function|does not exist/i.test(e.message || '') ? 'Falta correr supabase/172-yape-por-mes.sql en Supabase. Mientras, se ven las últimas 80.' : (e.message || 'No se pudo cargar el mes.') };
+  }
+  if (YP.ver === 'todas' && YP.mes === m) pintarYape();
+}
 const YP_URL_AVISO = 'https://tvcrhogybfxphpzpjnis.supabase.co/rest/v1/rpc/yape_aviso';
 const YP_LLAVE = 'sb_publishable_clm6obUTs_391NA7FGG1YA_-eNuj7dU';
 
@@ -62,6 +77,13 @@ const YP_LLAVE = 'sb_publishable_clm6obUTs_391NA7FGG1YA_-eNuj7dU';
   .yp-info { display: grid; gap: 8px; min-width: 0; }
   .yp-l1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .yp-monto { font: 900 22px Nunito, sans-serif; }
+  .yp-mes { display: grid; gap: 8px; margin: 4px 0 14px; padding: 12px 14px; border-radius: 16px; background: var(--surface, #16132a); border: 1px solid var(--border, #2A2346); }
+  .yp-mes-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .yp-mes-nav b { font: 900 18px Nunito, sans-serif; }
+  .yp-mes-nav button { min-width: 44px; font-size: 20px; padding: 4px 12px; }
+  .yp-mes-r { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13.5px; font-weight: 800; color: var(--text-dim); }
+  .yp-mes-r .rev { color: #FFC800; } .yp-mes-r .tot b { color: var(--lime, #C6E000); font-size: 16px; }
+  .yp-mes-r small { flex-basis: 100%; color: var(--text-faint); font-weight: 700; }
   .yp-monto small { font-size: 13px; color: var(--text-dim); font-weight: 800; }
   .yp-tag { font: 900 11px Nunito, sans-serif; text-transform: uppercase; letter-spacing: .5px; border-radius: 100px; padding: 3px 9px; border: 1px solid; }
   .yp-tag.revision, .yp-tag.esperando { color: #FFC800; border-color: rgba(255,200,0,.4); }
@@ -145,6 +167,7 @@ async function cargarYape() {
     return;
   }
   YP.d = r.data || {};
+  YP.meses = {};   // tras aprobar, rechazar o leer: el mes se vuelve a pedir
   ypBadge();
   pintarYape();
 }
@@ -234,8 +257,12 @@ function pintarYape() {
         <button class="btn-main" type="button" id="ypCompensar">Sumar días</button></div>
     </div>`;
   const chip = (v, nom, n) => `<button class="chip${YP.ver === v ? ' on' : ''}" data-v="${v}" type="button">${nom} <span class="c">${n}</span></button>`;
-  const L = D.recargas || [];
-  $('ypChips').innerHTML = chip('revision', 'En revisión', C.revision || 0) + chip('solas', 'Aprobadas solas', C.solas || 0) + chip('todas', 'Todas', L.length) + chip('rechazadas', 'Rechazadas', C.rechazadas != null ? C.rechazadas : L.filter(x => x.estado === 'rechazada').length) + chip('avisos', 'Avisos de Yape', (D.avisos || []).length) + chip('codigos', 'Códigos de diamantes', YP.cods ? YP.cods.filter(x => !x.usado).length : '·');
+  if (!YP.mes) YP.mes = ypMesHoy();
+  const MES = YP.ver === 'todas' ? YP.meses[YP.mes] : null;
+  if (YP.ver === 'todas' && !MES) ypCargarMes(YP.mes);
+  const porMes = !!(MES && MES.recargas);
+  const L = porMes ? MES.recargas.filter(x => !x.oculta) : D.recargas || [];
+  $('ypChips').innerHTML = chip('revision', 'En revisión', C.revision || 0) + chip('solas', 'Aprobadas solas', C.solas || 0) + chip('todas', 'Todas', porMes ? L.length : (D.recargas || []).length) + chip('rechazadas', 'Rechazadas', C.rechazadas != null ? C.rechazadas : L.filter(x => x.estado === 'rechazada').length) + chip('avisos', 'Avisos de Yape', (D.avisos || []).length) + chip('codigos', 'Códigos de diamantes', YP.cods ? YP.cods.filter(x => !x.usado).length : '·');
   $('ypStats').textContent = `${C.revision || 0} en revisión · ${C.esperando || 0} verificándose ahora.`;
   const caja = $('ypList');
   if (YP.ver === 'codigos') { ypCodigos(); return; }
@@ -246,10 +273,12 @@ function pintarYape() {
       : '<div class="state-msg">Aún no llegó ningún aviso de Yape. Revisa que MacroDroid esté configurado.</div>';
     return;
   }
+  if (YP.ver === 'todas' && (!MES || MES.cargando)) { caja.innerHTML = ypBarraMes(null) + '<div class="loader">Cargando ' + esc(ypMesNom(YP.mes).toLowerCase()) + '…</div>'; return; }
+  const barra = YP.ver === 'todas' ? ypBarraMes(MES) : '';
   let F = YP.ver === 'revision' ? L.filter(x => x.estado === 'revision') : YP.ver === 'solas' ? L.filter(x => (x.como === 'confianza' || x.como === 'ia') && x.estado === 'aprobada') : YP.ver === 'rechazadas' ? L.filter(x => x.estado === 'rechazada') : L;
   const q = String(YP.q || '').trim().toLowerCase().replace(/^#/, '');
   if (q) F = L.filter(x => [x.apodo, x.email, x.jid, x.id, x.codigo, x.detalle].some(v => String(v == null ? '' : v).toLowerCase().includes(q)));
-  if (!F.length) { caja.innerHTML = `<div class="state-msg">${q ? 'Ninguna de las últimas 80 compras coincide con «' + esc(q) + '». Búscalo en Alumnos y fichas.' : YP.ver === 'revision' ? 'No hay recargas por revisar.' : YP.ver === 'solas' ? 'No hay recargas aprobadas solas esta semana.' : YP.ver === 'rechazadas' ? 'No hay compras rechazadas.' : 'Aún no hay recargas.'}</div>`; return; }
+  if (!F.length) { caja.innerHTML = barra + `<div class="state-msg">${porMes ? (q ? 'Ninguna compra de ' + esc(ypMesNom(YP.mes).toLowerCase()) + ' coincide con «' + esc(q) + '».' : 'No hubo compras en ' + esc(ypMesNom(YP.mes).toLowerCase()) + '.') : q ? 'Ninguna de las últimas 80 compras coincide con «' + esc(q) + '». Búscalo en Alumnos y fichas.' : YP.ver === 'revision' ? 'No hay recargas por revisar.' : YP.ver === 'solas' ? 'No hay recargas aprobadas solas esta semana.' : YP.ver === 'rechazadas' ? 'No hay compras rechazadas.' : 'Aún no hay recargas.'}</div>`; return; }
   const tarjeta = x => `<div class="rcard yp-card" data-id="${x.id}">
       <div class="yp-cap" data-cap="${esc(x.captura || '')}">${x.captura ? 'Cargando…' : 'Sin captura'}</div>
       <div class="yp-info">
@@ -282,7 +311,7 @@ function pintarYape() {
     if (g && g.d === d) g.l.push(x); else grupos.push({ d, l: [x] });
   });
   const masivo = YP.ver === 'rechazadas' && !q ? `<div class="yp-borrar-todo"><span>Borra la captura y la compra deja de salir aquí. El alumno sigue contando como «tiene una rechazada» 30 días.</span><button class="btn-ghost rech" type="button" id="ypBorrarTodo">Borrar las ${F.length} rechazadas</button></div>` : '';
-  caja.innerHTML = masivo + grupos.map(g => {
+  caja.innerHTML = barra + masivo + grupos.map(g => {
     const ok = g.l.filter(x => x.estado === 'aprobada' && !x.quitado), rev = g.l.filter(x => x.estado === 'revision').length;
     const suma = ok.reduce((t, x) => t + (+x.monto || 0), 0);
     const nom = g.d === hoy ? 'Hoy' : g.d === ayer ? 'Ayer' : new Date(g.d + 'T12:00:00').toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'short' });
@@ -291,6 +320,15 @@ function pintarYape() {
       <div class="yp-dia-n"><span>${g.l.length} ${g.l.length === 1 ? 'compra' : 'compras'}</span>${rev ? '<span class="rev">' + rev + ' en revisión</span>' : ''}<span class="tot">Aprobado <b>${ypSol(suma)}</b></span></div></div>` + g.l.map(tarjeta).join('');
   }).join('');
   ypCapturas();
+}
+
+function ypBarraMes(M) {
+  const hoy = ypMesHoy(), R = M && M.resumen;
+  return `<div class="yp-mes"><div class="yp-mes-nav"><button class="btn-ghost" type="button" data-mes="-1" aria-label="Mes anterior">‹</button>
+      <b>${esc(ypMesNom(YP.mes))}</b>
+      <button class="btn-ghost" type="button" data-mes="1" aria-label="Mes siguiente"${YP.mes >= hoy ? ' disabled' : ''}>›</button></div>
+    ${M && M.error ? `<div class="yp-mes-r" style="color:#ff8fa3">${esc(M.error)}</div>` : R ? `<div class="yp-mes-r"><span>${R.total} ${R.total === 1 ? 'compra' : 'compras'}</span><span>${R.aprobadas} aprobadas</span>${R.revision ? '<span class="rev">' + R.revision + ' en revisión</span>' : ''}${R.rechazadas ? '<span>' + R.rechazadas + ' rechazadas</span>' : ''}<span class="tot">Entró <b>${ypSol(R.soles)}</b></span><small>Planes ${ypSol(R.planes)} · Diamantes ${ypSol(R.diamantes)}</small></div>` : ''}
+  </div>`;
 }
 
 // Las capturas son privadas: se piden con un enlace temporal (1 hora)
@@ -430,6 +468,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('#tab-yape') && !e.target.closest('.yp-ver')) return;
   const v = e.target.closest('.yp-ver'); if (v) { v.remove(); return; }
   const ch = e.target.closest('#ypChips .chip'); if (ch) { YP.ver = ch.dataset.v; pintarYape(); return; }
+  const mb = e.target.closest('[data-mes]'); if (mb) { const m = ypMesMover(YP.mes || ypMesHoy(), +mb.dataset.mes); if (m <= ypMesHoy()) { YP.mes = m; pintarYape(); } return; }
   const fi = e.target.closest('[data-ficha]');
   if (fi) { if (typeof abrirFicha === 'function') abrirFicha(fi.dataset.ficha); return; }
   if (e.target.closest('#ypPausa')) { ypPausa(!(YP.d.ajustes || {}).pausa); return; }
