@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B0818">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/app/icono-32.png">
+<link rel="apple-touch-icon" href="assets/app/icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Ayuda · Modo Cachimbo</title>
+<meta name="description" content="Guías paso a paso y preguntas frecuentes de Modo Cachimbo: planes, Yape, códigos, equipos, simulacros y más.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Barlow+Condensed:ital,wght@1,800;1,900&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #0B0818; --s: #151127; --s2: #1B1633; --b: #2A2346; --l: #C6E000; --t: #EEEAF7; --d: #A99FC8; --wa: #25D366; color-scheme: dark; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--t); font: 600 15.5px/1.55 Nunito, system-ui, sans-serif; min-height: 100vh; }
+  a { color: var(--l); }
+  .caja { max-width: 980px; margin: 0 auto; padding: 14px 16px 70px; }
+
+  /* Barra de arriba */
+  .top { display: flex; align-items: center; gap: 10px; padding: 4px 0 10px; }
+  .volver { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 10px; border-radius: 99px; background: var(--s); border: 2px solid var(--b); color: var(--t); text-decoration: none; font-weight: 800; font-size: 14px; }
+  .volver svg { width: 18px; height: 18px; }
+  .top .marca { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--d); font-weight: 800; font-size: 13px; text-decoration: none; }
+  .top .marca img { width: 30px; height: 30px; border-radius: 9px; }
+
+  /* Portada */
+  .hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px; padding: 24px 24px 0; border-radius: 26px;
+    background: radial-gradient(120% 140% at 100% 0%, rgba(198,224,0,.16), transparent 55%), linear-gradient(160deg, #221a3f, #141027 70%); border: 2px solid var(--b); border-bottom-width: 6px; }
+  .hero .kick { display: inline-block; padding: 4px 12px; border-radius: 99px; background: rgba(198,224,0,.12); border: 1.5px solid rgba(198,224,0,.45); color: var(--l); font: 900 12px Nunito, sans-serif; letter-spacing: 1.2px; text-transform: uppercase; }
+  .hero h1 { margin: 10px 0 6px; font: italic 900 46px/0.95 'Barlow Condensed', Nunito, sans-serif; text-transform: uppercase; color: #fff; }
+  .hero h1 em { font-style: inherit; color: var(--l); }
+  .hero p { color: var(--d); font-weight: 700; max-width: 460px; }
+  .hero .pj { display: flex; align-items: flex-end; height: 150px; }
+  .hero .pj img { height: 100%; width: auto; filter: drop-shadow(0 10px 20px rgba(0,0,0,.45)); }
+  .hero .pj img + img { height: 88%; margin-left: -18px; }
+  .hero .izq { padding-bottom: 22px; }
+
+  /* Buscador */
+  .buscar { position: relative; margin: 18px 0 12px; }
+  .buscar svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; color: var(--d); pointer-events: none; }
+  .buscar input { width: 100%; height: 56px; border-radius: 18px; border: 2px solid var(--b); background: var(--s); color: #fff; padding: 0 16px 0 50px; font: 800 16.5px Nunito, sans-serif; outline: none; }
+  .buscar input:focus { border-color: var(--l); }
+  .buscar input::placeholder { color: #7F77A3; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips button { flex: none; border: 2px solid var(--b); background: var(--s); color: var(--d); border-radius: 99px; padding: 8px 14px; font: 800 14px Nunito, sans-serif; cursor: pointer; }
+  .chips button.on { background: var(--l); border-color: var(--l); color: #141a00; }
+
+  h2.sec { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 26px 0 12px; font: italic 900 28px/1 'Barlow Condensed', Nunito, sans-serif; text-transform: uppercase; color: #fff; }
+  h2.sec small { white-space: nowrap; font: 800 13px Nunito, sans-serif; color: var(--d); text-transform: none; }
+
+  /* Guías */
+  .guias { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .guia { background: var(--s); border: 2px solid var(--b); border-bottom-width: 4px; border-radius: 20px; overflow: hidden; transition: border-color .2s; }
+  .guia.abierta { border-color: rgba(198,224,0,.55); grid-column: 1 / -1; }
+  .guia > button { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+  .gi { flex: none; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: rgba(198,224,0,.1); color: var(--l); }
+  .gi svg { width: 26px; height: 26px; }
+  .guia h3 { font: 900 16.5px/1.25 Nunito, sans-serif; color: #fff; }
+  .guia .res { display: block; margin-top: 2px; color: var(--d); font-size: 13.5px; font-weight: 700; }
+  .flecha { margin-left: auto; flex: none; width: 22px; height: 22px; color: var(--d); transition: transform .25s; }
+  .guia.abierta .flecha { transform: rotate(180deg); color: var(--l); }
+  .pasos { display: none; padding: 0 18px 18px; }
+  .guia.abierta .pasos { display: block; }
+  .pasos ol { list-style: none; counter-reset: p; display: grid; gap: 8px; }
+  .pasos li { counter-increment: p; position: relative; padding: 11px 14px 11px 52px; background: var(--s2); border-radius: 14px; }
+  .pasos li::before { content: counter(p); position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: var(--l); color: #141a00; display: grid; place-items: center; font: 900 15px Nunito, sans-serif; }
+  .pasos li b, .faq b { color: #fff; }
+  .nota { display: flex; gap: 10px; margin-top: 10px; padding: 11px 14px; border-radius: 14px; background: rgba(28,176,246,.09); border: 1.5px solid rgba(28,176,246,.35); color: #CFE9FB; font-size: 14px; }
+  .nota svg { flex: none; width: 20px; height: 20px; color: #1CB0F6; margin-top: 1px; }
+
+  /* Preguntas frecuentes */
+  .faqs { display: grid; gap: 8px; }
+  .faq { background: var(--s); border: 2px solid var(--b); border-radius: 16px; }
+  .faq > button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: none; border: 0; color: #fff; text-align: left; font: 800 15.5px/1.35 Nunito, sans-serif; cursor: pointer; }
+  .faq .q { flex: none; width: 26px; height: 26px; border-radius: 8px; background: rgba(198,224,0,.12); color: var(--l); display: grid; place-items: center; font: 900 14px Nunito, sans-serif; }
+  .faq .r { display: none; padding: 0 16px 16px 54px; color: #CFCBE3; }
+  .faq.abierta { border-color: rgba(198,224,0,.45); }
+  .faq.abierta .r { display: block; }
+  .faq.abierta .flecha { transform: rotate(180deg); color: var(--l); }
+  mark { background: rgba(198,224,0,.3); color: #fff; border-radius: 4px; padding: 0 2px; }
+  .vacio { display: none; padding: 26px 16px; text-align: center; color: var(--d); background: var(--s); border: 2px dashed var(--b); border-radius: 18px; font-weight: 700; }
+
+  /* Contacto */
+  .contacto { margin-top: 30px; display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 22px; background: rgba(37,211,102,.08); border: 2px solid rgba(37,211,102,.45); }
+  .contacto h3 { font: italic 900 24px/1 'Barlow Condensed', Nunito, sans-serif; text-transform: uppercase; color: #fff; }
+  .contacto p { color: var(--d); font-weight: 700; font-size: 14px; margin-top: 4px; }
+  .wa { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 16px; background: var(--wa); color: #06260f; text-decoration: none; font: 900 16px Nunito, sans-serif; box-shadow: 0 5px 0 #149447; }
+  .wa svg { width: 22px; height: 22px; }
+  .wa:active { transform: translateY(4px); box-shadow: 0 1px 0 #149447; }
+  footer { margin-top: 24px; text-align: center; color: #6F6893; font-size: 13px; }
+
+  @media (max-width: 720px) {
+    .guias { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; padding: 18px 18px 0; }
+    .hero h1 { font-size: 36px; margin-top: 28px; }
+    .hero p { font-size: 14px; }
+    .hero .pj { position: absolute; top: 8px; right: 10px; height: 66px; }
+    .hero .pj img + img { margin-left: -12px; }
+    .hero .izq { padding-bottom: 18px; }
+    .contacto { flex-direction: column; align-items: stretch; text-align: center; }
+    .wa { margin: 6px 0 0; justify-content: center; }
+  }
+  @media (max-width: 380px) { .hero .pj { height: 56px; } .hero h1 { font-size: 31px; } }
+</style>
+</head>
+<body>
+<div class="caja">
+  <div class="top">
+    <a class="volver" href="index.html" id="volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Volver</a>
+    <a class="marca" href="index.html"><img src="assets/app/icono-192.png" alt="" width="30" height="30">Modo Cachimbo</a>
+  </div>
+
+  <header class="hero">
+    <div class="izq">
+      <span class="kick">Centro de ayuda</span>
+      <h1>¿En qué te <em>ayudamos?</em></h1>
+      <p>Guías paso a paso y respuestas rápidas para sacarle todo el jugo a Modo Cachimbo.</p>
+    </div>
+    <div class="pj" aria-hidden="true"><img src="assets/buho/poses/nova-3.webp" alt=""><img src="assets/buho/poses/astra-3.webp" alt=""></div>
+  </header>
+
+  <div class="buscar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Busca: Yape, código, tablet, simulacro…" autocomplete="off" aria-label="Buscar en la ayuda">
+  </div>
+  <div class="chips" id="chips" role="tablist"></div>
+
+  <h2 class="sec" id="tGuias">Guías paso a paso <small id="nGuias"></small></h2>
+  <div class="guias" id="guias"></div>
+
+  <h2 class="sec" id="tFaq">Preguntas frecuentes <small id="nFaq"></small></h2>
+  <div class="faqs" id="faqs"></div>
+  <div class="vacio" id="vacio">No encontramos nada con esa búsqueda. Prueba con otra palabra o escríbenos.</div>
+
+  <section class="contacto">
+    <div><h3>¿No encontraste tu respuesta?</h3><p>Escríbenos por WhatsApp y te ayudamos. Si tienes plan, pásanos tu ID de alumno (está en tu Perfil).</p></div>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.5.8 4.9 2.1 6.9L3.6 29l6.7-1.7c1.7.9 3.7 1.4 5.7 1.4 7.2 0 13-5.6 13-12.6S23.2 3 16 3zm0 23.2c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4 1 1-3.8-.2-.4c-1-1.6-1.6-3.5-1.6-5.4 0-5.8 4.6-10.4 10.3-10.4s10.3 4.6 10.3 10.4S21.7 26.2 16 26.2zm5.7-7.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.4 8.4 0 0 1-4.2-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 4 .8.6-.1 1.8-.8 2.1-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg>Escríbenos</a>
+  </section>
+  <footer>Modo Cachimbo · <a href="privacidad.html">Privacidad</a></footer>
+</div>
+
+<script src="assets/mc-config.js"></script>
+<script>
+(function () {
+  var ICON = {
+    celular: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    usuario: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    pago: '<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',
+    llave: '<circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7 20 3m-3.5 3.5 2.8 2.8M14 9l2 2"/>',
+    equipos: '<rect x="2.5" y="4" width="13" height="10" rx="2"/><path d="M6 18h6"/><rect x="16" y="8" width="5.5" height="12" rx="1.5"/>',
+    reloj: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>',
+    libro: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+    descarga: '<path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/>',
+    rayo: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    diamante: '<path d="M6 3h12l3.5 6L12 21 2.5 9zM2.5 9h19M9 3l3 18 3-18"/>'
+  };
+  function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + (ICON[n] || ICON.libro) + '</svg>'; }
+  var FLECHA = '<svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  var INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>';
+  var $ = function (id) { return document.getElementById(id); };
+  var D = null, CAT = 'todo';
+
+  // WhatsApp y botón volver
+  var num = (window.MC_CONFIG && MC_CONFIG.WHATSAPP) || '51917797543';
+  $('wa').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola, necesito ayuda con Modo Cachimbo');
+  try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) $('volver').addEventListener('click', function (e) { e.preventDefault(); history.back(); }); } catch (e) {}
+
+  function sinTildes(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function texto(h) { var d = document.createElement('div'); d.innerHTML = h; return d.textContent; }
+  // Resalta la búsqueda solo en el texto (no dentro de las etiquetas)
+  function resaltar(h, q) {
+    if (!q) return h;
+    return h.replace(/(^|>)([^<]+)/g, function (m, a, t) {
+      var n = sinTildes(t), out = '', i = 0, j;
+      while ((j = n.indexOf(q, i)) >= 0) { out += t.slice(i, j) + '<mark>' + t.slice(j, j + q.length) + '</mark>'; i = j + q.length; }
+      return a + out + t.slice(i);
+    });
+  }
+
+  function pintar() {
+    var q = sinTildes($('q').value.trim());
+    var gs = D.guias.filter(function (g) {
+      if (CAT !== 'todo' && g.cat !== CAT) return false;
+      return !q || sinTildes(g.titulo + ' ' + g.resumen + ' ' + texto(g.pasos.join(' ')) + ' ' + texto(g.nota || '')).indexOf(q) >= 0;
+    });
+    var fs = D.faq.filter(function (f) {
+      if (CAT !== 'todo' && f.cat !== CAT) return false;
+      return !q || sinTildes(f.p + ' ' + texto(f.r)).indexOf(q) >= 0;
+    });
+    $('guias').innerHTML = gs.map(function (g) {
+      return '<article class="guia' + (q && gs.length <= 2 ? ' abierta' : '') + '" id="' + g.id + '"><button type="button" aria-expanded="false"><span class="gi">' + svg(g.icono) + '</span>' +
+        '<span><h3>' + resaltar(g.titulo, q) + '</h3><span class="res">' + resaltar(g.resumen, q) + '</span></span>' + FLECHA + '</button>' +
+        '<div class="pasos"><ol>' + g.pasos.map(function (p) { return '<li>' + resaltar(p, q) + '</li>'; }).join('') + '</ol>' +
+        (g.nota ? '<div class="nota">' + INFO + '<span>' + resaltar(g.nota, q) + '</span></div>' : '') + '</div></article>';
+    }).join('');
+    $('faqs').innerHTML = fs.map(function (f, i) {
+      return '<div class="faq' + (q && fs.length <= 3 ? ' abierta' : '') + '"><button type="button" aria-expanded="false"><span class="q">?</span><span>' + resaltar(f.p, q) + '</span>' + FLECHA + '</button>' +
+        '<div class="r">' + resaltar(f.r, q) + '</div></div>';
+    }).join('');
+    $('tGuias').style.display = gs.length ? '' : 'none';
+    $('tFaq').style.display = fs.length ? '' : 'none';
+    $('nGuias').textContent = gs.length + (gs.length === 1 ? ' guía' : ' guías');
+    $('nFaq').textContent = fs.length + (fs.length === 1 ? ' pregunta' : ' preguntas');
+    $('vacio').style.display = gs.length || fs.length ? 'none' : 'block';
+  }
+
+  function chips() {
+    var cs = [{ id: 'todo', nombre: 'Todo' }].concat(D.categorias);
+    $('chips').innerHTML = cs.map(function (c) { return '<button type="button" role="tab" data-c="' + c.id + '" class="' + (c.id === CAT ? 'on' : '') + '">' + c.nombre + '</button>'; }).join('');
+  }
+
+  // Abrir una guía directo: ayuda.html#equipos
+  function irA(id) {
+    var g = id && D.guias.filter(function (x) { return x.id === id; })[0];
+    if (!g) return;
+    CAT = 'todo'; $('q').value = ''; chips(); pintar();
+    var el = $(id); if (!el) return;
+    el.classList.add('abierta'); el.querySelector('button').setAttribute('aria-expanded', 'true');
+    setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.guia > button, .faq > button');
+    if (b) { var c = b.parentNode, ab = c.classList.toggle('abierta'); b.setAttribute('aria-expanded', ab ? 'true' : 'false'); return; }
+    var ch = e.target.closest('#chips button');
+    if (ch) { CAT = ch.getAttribute('data-c'); chips(); pintar(); }
+  });
+  var t = null;
+  $('q').addEventListener('input', function () { clearTimeout(t); t = setTimeout(pintar, 120); });
+  window.addEventListener('hashchange', function () { irA(location.hash.slice(1)); });
+
+  fetch('assets/ayuda.json?v=1').then(function (r) { return r.json(); }).then(function (d) {
+    D = d; chips(); pintar();
+    var p = new URLSearchParams(location.search).get('q');
+    if (p) { $('q').value = p; pintar(); }
+    if (location.hash) irA(location.hash.slice(1));
+  }).catch(function () {
+    $('vacio').textContent = 'No se pudo cargar la ayuda. Revisa tu internet o escríbenos por WhatsApp.'; $('vacio').style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>

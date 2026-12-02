@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "categorias": [
+    { "id": "empezar", "nombre": "Empezar" },
+    { "id": "planes", "nombre": "Planes y pagos" },
+    { "id": "acceso", "nombre": "Códigos y equipos" },
+    { "id": "estudiar", "nombre": "Estudiar" },
+    { "id": "jugar", "nombre": "Juego y Tienda" },
+    { "id": "problemas", "nombre": "Problemas" }
+  ],
+  "guias": [
+    {
+      "id": "instalar", "cat": "empezar", "icono": "celular",
+      "titulo": "Instala la app en tu celular",
+      "resumen": "Tenla en tu pantalla de inicio como cualquier app.",
+      "pasos": [
+        "Abre <b>Chrome</b> y entra a <b>modocachimbo.com</b>.",
+        "Toca el menú <b>⋮</b> (arriba a la derecha).",
+        "Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.",
+        "En iPhone: abre <b>Safari</b>, toca <b>Compartir</b> y luego <b>Agregar a inicio</b>."
+      ],
+      "nota": "Si tienes un ícono antiguo de Modo Cachimbo, bórralo y vuelve a instalarla desde modocachimbo.com para tener siempre la versión nueva."
+    },
+    {
+      "id": "cuenta", "cat": "empezar", "icono": "usuario",
+      "titulo": "Entra con tu cuenta y completa tus datos",
+      "resumen": "Tu avance, tus planes y tus premios quedan en tu cuenta.",
+      "pasos": [
+        "Toca <b>Ingresar</b> y entra con tu cuenta de <b>Google</b>.",
+        "Completa tu apodo, tu carrera y tu modalidad.",
+        "Entra siempre con la <b>misma cuenta</b>: así tu avance y tu plan te siguen en cualquier equipo."
+      ]
+    },
+    {
+      "id": "yape", "cat": "planes", "icono": "pago",
+      "titulo": "Compra un plan con Yape",
+      "resumen": "Pagas, subes tu captura y tu plan se activa en tu cuenta.",
+      "pasos": [
+        "Entra a <b>Planes</b> (o Tienda → Accesos) y toca el plan que quieres.",
+        "Si tienes un <b>cupón</b>, escríbelo antes de pagar para ver el precio con descuento.",
+        "<b>Yapea</b> el monto exacto al número que sale en la pantalla.",
+        "Sube la <b>captura</b> de tu Yape, tal como sale en tu celular.",
+        "Escribe los <b>3 números del código de seguridad</b> que salen en tu captura y toca <b>Enviar</b>."
+      ],
+      "nota": "Mientras revisamos tu pago puedes empezar a usar tu plan. Cuando lo aprobamos, queda activo hasta su fecha de vencimiento."
+    },
+    {
+      "id": "codigo", "cat": "acceso", "icono": "llave",
+      "titulo": "Activa tu código de alumno",
+      "resumen": "Si te dieron un código, así desbloqueas tu paquete.",
+      "pasos": [
+        "Entra con tu cuenta de Google.",
+        "Toca un curso con candado o el botón <b>Activar código</b>.",
+        "Escribe tu código tal como te llegó (por ejemplo <b>MC-7K3P-Q9XR</b>) y toca <b>Desbloquear</b>.",
+        "Listo: el código se guarda en tu cuenta."
+      ],
+      "nota": "Escribe el código con guiones o sin ellos; no importan las mayúsculas."
+    },
+    {
+      "id": "equipos", "cat": "acceso", "icono": "equipos",
+      "titulo": "Tu plan funciona en un equipo a la vez",
+      "resumen": "Qué hacer cuando te sale «Tu cuenta está abierta en otro equipo».",
+      "pasos": [
+        "Tu plan es de tu <b>cuenta</b>, pero se usa en <b>un equipo a la vez</b>.",
+        "Si entras desde otro celular, tablet o PC, te sale la ventana <b>Usar aquí</b>.",
+        "Toca <b>Usar aquí</b>: se abre en este equipo y se cierra en el otro al instante.",
+        "Para volver al otro equipo, toca <b>Usar aquí</b> allí."
+      ],
+      "nota": "Así nadie puede usar tu cuenta al mismo tiempo que tú. Un equipo que no usas en 7 días se libera solo."
+    },
+    {
+      "id": "simulacro", "cat": "estudiar", "icono": "reloj",
+      "titulo": "Da un simulacro y mira tu puesto",
+      "resumen": "Practica como el día del examen y compárate con tu carrera.",
+      "pasos": [
+        "Entra a <b>Simulacro</b> y elige tu bloque.",
+        "Resuelve con el tiempo corriendo, como en el examen real.",
+        "Al terminar ves tu puntaje y las claves explicadas.",
+        "En tu <b>Perfil</b>, debajo de Estadísticas, ves tu <b>puesto</b> frente a los que postulan a tu misma carrera."
+      ],
+      "nota": "Para ver tu puesto pon tu carrera en tu perfil. Se cuentan los simulacros de los últimos 90 días."
+    },
+    {
+      "id": "estudio", "cat": "estudiar", "icono": "libro",
+      "titulo": "Cómo estudiar un curso",
+      "resumen": "Libros, temas, quiz, repasos y tus preguntas falladas.",
+      "pasos": [
+        "Elige tu <b>área</b> y luego el <b>curso</b>.",
+        "En <b>Libros</b> abre el ciclo y el tema: lee la teoría y practica con el <b>quiz</b>.",
+        "Usa <b>Repaso</b> y <b>Fijas</b> para reforzar lo más importante.",
+        "En <b>Repasar mis falladas</b> vuelves a las preguntas que te salieron mal."
+      ],
+      "nota": "En cada página puedes ver un tutorial rápido desde el menú de tu foto → «Ver tutorial de esta página»."
+    },
+    {
+      "id": "descargas", "cat": "estudiar", "icono": "descarga",
+      "titulo": "Estudia sin internet",
+      "resumen": "Guarda cursos y exámenes en tu celular.",
+      "pasos": [
+        "Entra a <b>Descargas</b>.",
+        "Elige lo que quieres guardar (libros, seminarios, banqueo, simuladores…) o toca <b>Descargar todo</b>.",
+        "Cuando no tengas internet, abre la app: lo descargado se abre igual."
+      ],
+      "nota": "Las descargas son para planes que las incluyen."
+    },
+    {
+      "id": "duelos", "cat": "jugar", "icono": "rayo",
+      "titulo": "Juega duelos con tus amigos",
+      "resumen": "Compite en vivo respondiendo las mismas preguntas.",
+      "pasos": [
+        "Entra a <b>Duelos</b> y toca <b>Crear duelo</b>.",
+        "Comparte el <b>código de la sala</b> con tus amigos.",
+        "Cuando todos estén dentro, empieza el duelo: gana quien acierte más y más rápido.",
+        "Si algo se traba, toca <b>Cancelar duelo</b> y todos van al resultado final."
+      ]
+    },
+    {
+      "id": "tienda", "cat": "jugar", "icono": "diamante",
+      "titulo": "Tienda, diamantes y personajes",
+      "resumen": "Vidas, Doble XP, energía y skins para tu colección.",
+      "pasos": [
+        "Entra a la <b>Tienda</b>.",
+        "En <b>Potenciadores</b> consigues vidas, Doble XP y energía.",
+        "En <b>Personajes</b> compras skins con diamantes para tu colección.",
+        "Lo que compras queda en <b>Guardadas</b>: actívalo cuando quieras."
+      ]
+    }
+  ],
+  "faq": [
+    { "cat": "acceso", "p": "Compré mi plan en el celular, ¿lo puedo usar en la tablet o en la PC?", "r": "Sí. Tu plan es de tu cuenta: entra con la <b>misma cuenta de Google</b> en el otro equipo. Como se usa en un equipo a la vez, toca <b>Usar aquí</b> cuando te lo pida." },
+    { "cat": "acceso", "p": "Me sale «Tu cuenta está abierta en otro equipo», ¿qué hago?", "r": "Toca <b>Usar aquí</b>. Se abre en el equipo que tienes en la mano y se cierra en el otro. No pierdes nada de tu avance." },
+    { "cat": "acceso", "p": "Ya activé mi código pero en otro equipo me lo vuelve a pedir", "r": "Revisa que estés con la <b>misma cuenta de Google</b> y que entres desde <b>modocachimbo.com</b> en Chrome, no desde un ícono antiguo. Si igual te lo pide, escríbenos por WhatsApp con tu ID de alumno." },
+    { "cat": "acceso", "p": "¿Dónde veo mi ID de alumno?", "r": "En tu <b>Perfil</b>. Es el número que nos pasas cuando nos escribes para que te ayudemos más rápido." },
+    { "cat": "acceso", "p": "¿Dónde veo hasta cuándo dura mi plan?", "r": "En tu <b>Perfil → Mis accesos</b> ves cada plan con su fecha de vencimiento." },
+    { "cat": "planes", "p": "Ya envié mi captura de Yape, ¿cuánto tarda en activarse?", "r": "Revisamos los pagos lo antes posible. Mientras tanto puedes empezar a usar tu plan. Si pasa mucho tiempo, escríbenos por WhatsApp." },
+    { "cat": "planes", "p": "Mi captura sale negra o no se sube", "r": "Algunos celulares bloquean la captura dentro de Yape. Toma la captura desde la pantalla de <b>Yapeo exitoso</b>, o pide la constancia y súbela desde tu galería." },
+    { "cat": "planes", "p": "¿Cómo uso un cupón de descuento?", "r": "En <b>Planes</b> escribe tu cupón en el recuadro de cupón (o entra con el link que te pasaron). El precio con descuento sale en cada plan antes de pagar." },
+    { "cat": "planes", "p": "Mi pago salió rechazado", "r": "Suele pasar cuando la captura o el código de seguridad no coinciden con el pago. Vuelve a enviarla bien o escríbenos por WhatsApp con tu captura." },
+    { "cat": "planes", "p": "¿Qué es el grupo VIP Leyenda?", "r": "Es nuestro grupo de WhatsApp para los que tienen plan. Te sale el botón para unirte después de comprar y en el inicio." },
+    { "cat": "empezar", "p": "¿Puedo usar Modo Cachimbo gratis?", "r": "Sí. Hay contenido abierto para todos. Con un plan desbloqueas los cursos, simulacros y descargas que incluye." },
+    { "cat": "empezar", "p": "Cambié de celular, ¿pierdo mi avance?", "r": "No. Tu avance está en tu cuenta. Entra con la misma cuenta de Google en el celular nuevo." },
+    { "cat": "estudiar", "p": "No me sale mi puesto en simulacro", "r": "Pon tu <b>carrera</b> en tu perfil y da al menos un simulacro. Se cuentan los de los últimos 90 días." },
+    { "cat": "estudiar", "p": "Encontré una pregunta con la clave mal", "r": "Usa el botón de <b>reportar</b> en la pregunta. Lo revisamos y lo corregimos." },
+    { "cat": "jugar", "p": "El duelo se quedó congelado", "r": "Espera unos segundos: la app intenta reconectar sola. Si no avanza, toca <b>Cancelar duelo</b>. Revisa también que entres desde modocachimbo.com." },
+    { "cat": "jugar", "p": "¿Cómo consigo diamantes?", "r": "Jugando y completando tus retos. También puedes comprarlos en la <b>Tienda</b>." },
+    { "cat": "problemas", "p": "La app se ve antigua o no carga lo nuevo", "r": "Entra desde <b>modocachimbo.com</b> en Chrome. Si tienes un ícono antiguo, bórralo e instala la app de nuevo desde ahí (⋮ → Agregar a pantalla principal)." },
+    { "cat": "problemas", "p": "Dice «Conexión inestable» o no carga", "r": "Revisa tu internet y toca <b>Reintentar</b>. Si tienes descargas, lo descargado se abre sin internet." }
+  ]
+}

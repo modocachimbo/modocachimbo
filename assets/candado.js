@@ -11,6 +11,7 @@
    ========================================================= */
 (function () {
   var yo = document.currentScript;
+  var RAIZ_AYUDA = ''; try { RAIZ_AYUDA = new URL('..', yo.src).pathname; } catch (e) {}
   // Sin assets/acceso.js nuevo (caché vieja) no hace nada
   if (!window.MCAcceso || !MCAcceso.puerta) return;
 
@@ -137,6 +138,7 @@
       '#mckHoja .mck-yape{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px;border-radius:14px;' +
         'background:linear-gradient(135deg,rgba(116,33,163,.55),rgba(116,33,163,.2));border:2px solid rgba(170,80,230,.9);color:#fff;text-decoration:none;font-size:15px;font-weight:900}' +
       '#mckHoja .mck-yape svg{width:18px;height:18px}' +
+      '#mckHoja .mck-ayuda{display:block;margin-top:8px;color:#8a84ad;font-size:13px;font-weight:800;text-decoration:underline}' +
       '#mckHoja .mck-luego{display:inline-block;margin-top:14px;padding:6px;border:0;background:none;color:#8a84ad;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer}' +
       // PC: dos columnas (lo que incluye a la izquierda, el código a la derecha) para que entre sin bajar
       '@media (min-width:860px){#mckHoja{max-width:820px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:34px 32px 26px}' +
@@ -205,6 +207,7 @@
       (tienda ? '<a class="mck-yape" href="' + esc(tienda) + '">' + YAPE_ICO + 'Comprar con Yape</a>' : '') +
       '<a class="mck-wa" href="' + wa + '" target="_blank" rel="noopener noreferrer">' + WA_ICO + 'Pide tu código por WhatsApp</a>' +
       (op.pagina ? '<a class="mck-luego" href="' + esc(op.volver || '../index.html') + '">Volver</a>' : '<button class="mck-luego" type="button" data-x>Ahora no</button>') +
+      '<a class="mck-ayuda" href="' + RAIZ_AYUDA + 'ayuda.html#' + (llena ? 'equipos' : 'codigo') + '">¿Cómo funciona? Ver ayuda</a>' +
       '</div></div>';
     document.body.appendChild(f);
     requestAnimationFrame(function () { f.classList.add('show'); });

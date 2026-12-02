@@ -479,6 +479,7 @@
         '#mcLleno h3{margin:0 0 6px;font:800 20px/1.25 Sora,Inter,sans-serif}#mcLleno p{margin:0 0 12px;color:#A9A6C4;font-size:14.5px;line-height:1.5}' +
         '#mcLleno ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px;text-align:left}#mcLleno li{display:flex;justify-content:space-between;gap:8px;background:rgba(255,255,255,.05);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700}#mcLleno li small{color:#8E8AAE;font-weight:600}' +
         '#mcLleno .si{width:100%;border:0;border-radius:14px;padding:14px;background:#C6E000;color:#0B0B0B;font:800 16px Nunito,sans-serif;border-bottom:3px solid #9DB300;cursor:pointer}' +
+        '#mcLleno .ay{display:block;margin-top:12px;color:#A9A6C4;font-size:13.5px;font-weight:700}' +
         '#mcLleno .no{margin-top:8px;width:100%;border:0;background:none;color:#A9A6C4;font:700 14px Nunito,sans-serif;padding:10px;cursor:pointer}';
       document.head.appendChild(st);
     }
@@ -488,7 +489,7 @@
       '<h3>Tu cuenta está abierta en ' + n + (n === 1 ? ' equipo' : ' equipos') + '</h3>' +
       '<p>Tu plan se puede usar en ' + n + (n === 1 ? ' equipo' : ' equipos') + ' a la vez. Para seguir aquí toca <b>Usar aquí</b>: se cierra en el otro equipo.</p>' +
       '<ul>' + (c.otros || []).map(function (e) { return '<li><span>' + String(e.equipo || 'Otro equipo').replace(/[&<>"]/g, '') + '</span><small>' + haceCuanto(e.visto) + '</small></li>'; }).join('') + '</ul>' +
-      '<button type="button" class="si">Usar aquí</button></div>';
+      '<button type="button" class="si">Usar aquí</button><a class="ay" href="' + RAIZ + 'ayuda.html#equipos">¿Por qué me sale esto?</a></div>';
     document.body.appendChild(o);
     o.querySelector('.si').onclick = function () {
       var b = this; b.disabled = true; b.textContent = 'Abriendo…';
