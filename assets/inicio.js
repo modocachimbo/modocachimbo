@@ -127,11 +127,19 @@
   btn.addEventListener('click', activar);
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') activar(); });
 
+  // La hoja «Código de alumno» sale una vez y solo al que NO tiene plan activo (ni por ID ni por código).
+  // Antes de decidir se pregunta a su cuenta: en un equipo nuevo aún no estaba guardado su plan.
   function primeraVez(u) {
     var clave = 'mc_bienvenida_' + u.id, visto = false;
-    try { visto = localStorage.getItem(clave) === '1'; localStorage.setItem(clave, '1'); } catch (e) { visto = true; }
-    var tieneCodigo = window.MCAcceso && MCAcceso.activos().length > 0;
-    return !visto && !tieneCodigo;
+    try { visto = localStorage.getItem(clave) === '1'; } catch (e) { visto = true; }
+    if (visto || !window.MCAcceso) return Promise.resolve(false);
+    var A = window.MCAcceso, espera = new Promise(function (ok) { setTimeout(ok, 6000); });
+    var pide = Promise.all([A.refrescarID ? A.refrescarID(false) : null, A.traerDeCuenta ? A.traerDeCuenta() : null]).catch(function () {});
+    return Promise.race([pide, espera]).then(function () {
+      var tiene = A.activos().length > 0;
+      try { localStorage.setItem(clave, '1'); } catch (e) {}
+      return !tiene;
+    });
   }
 
   /* ---------- Accesos activos: botón del código y grupo de WhatsApp ---------- */
@@ -772,7 +780,9 @@
       cargado = true;
       cargarAgenda(); cargarPopulares(); cargarTop(); cargarSim();
     }
-    if (primeraVez(u)) {
+    primeraVez(u).then(function (mostrar) {
+      var a = MCAuth.usuario();
+      if (!mostrar || !a || a.id !== u.id) return seguir();
       var m = u.user_metadata || {};
       var nombre = (m.full_name || m.name || '').split(' ')[0];
       var tit = $('codTitulo');
@@ -780,7 +790,7 @@
       luego.textContent = 'Más tarde';
       fondo.classList.add('show');
       setTimeout(function () { input.focus(); }, 50);
-    } else seguir();
+    });
   }
   // Si no carga Supabase (sin internet) se respeta lo que había en este navegador
   MCAuth.listo.then(function () {

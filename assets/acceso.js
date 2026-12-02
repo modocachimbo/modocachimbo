@@ -608,5 +608,5 @@
     }).catch(function () { return true; });
   }
 
-  window.MCAcceso = { cicloAnterior: cicloAnterior, cicloDescarga: cicloDescarga, verificar: verificar, activar: activar, activos: activos, todos: todos, estado: estado, soltar: soltar, accesoLocal: accesoLocal, idEstado: idEstado, refrescarID: refrescarID, usarAqui: usarAqui, avisoLleno: function () { var c = cacheID(); if (c.lleno && !c.permitido) avisoLleno(c, true); }, nombreProd: nombreProd, celebrar: celebrar, alAbiertos: function (fn) { alAbiertos.push(fn); }, antiguo: antiguo, cubre: cubre, puerta: puerta, AREAS: AREAS };
+  window.MCAcceso = { traerDeCuenta: traerDeCuenta, cicloAnterior: cicloAnterior, cicloDescarga: cicloDescarga, verificar: verificar, activar: activar, activos: activos, todos: todos, estado: estado, soltar: soltar, accesoLocal: accesoLocal, idEstado: idEstado, refrescarID: refrescarID, usarAqui: usarAqui, avisoLleno: function () { var c = cacheID(); if (c.lleno && !c.permitido) avisoLleno(c, true); }, nombreProd: nombreProd, celebrar: celebrar, alAbiertos: function (fn) { alAbiertos.push(fn); }, antiguo: antiguo, cubre: cubre, puerta: puerta, AREAS: AREAS };
 })();
