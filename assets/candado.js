@@ -138,6 +138,12 @@
         'background:linear-gradient(135deg,rgba(116,33,163,.55),rgba(116,33,163,.2));border:2px solid rgba(170,80,230,.9);color:#fff;text-decoration:none;font-size:15px;font-weight:900}' +
       '#mckHoja .mck-yape svg{width:18px;height:18px}' +
       '#mckHoja .mck-luego{display:inline-block;margin-top:14px;padding:6px;border:0;background:none;color:#8a84ad;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer}' +
+      // PC: dos columnas (lo que incluye a la izquierda, el código a la derecha) para que entre sin bajar
+      '@media (min-width:860px){#mckHoja{max-width:820px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:34px 32px 26px}' +
+        '#mckFondo.pagina{align-items:center;padding:24px 16px}' +
+        '#mckHoja .mck-a{text-align:center}#mckHoja .mck-a ul{margin-bottom:0}' +
+        '#mckHoja .mck-ico{width:72px;height:72px;margin:0 auto 10px}#mckHoja .mck-ico svg{width:40px;height:40px}' +
+        '#mckHoja .mck-b{padding-left:30px;border-left:2px dashed #2A2346}#mckHoja .mck-b .mck-btn:first-of-type{margin-top:12px}}' +
       'html.mc-cerrado body>*:not(#mckFondo){visibility:hidden}';
     document.head.appendChild(st);
   }
@@ -187,19 +193,19 @@
     var f = document.createElement('div'); f.id = 'mckFondo'; if (op.pagina) f.className = 'pagina';
     f.innerHTML = '<div id="mckHoja" role="dialog" aria-modal="true" aria-labelledby="mckTit" style="--kc:' + esc(color) + '">' +
       (op.pagina ? '' : '<button class="mck-x" type="button" aria-label="Cerrar">✕</button>') +
-      '<div class="mck-ico">' + CANDADO + '</div>' +
+      '<div class="mck-a"><div class="mck-ico">' + CANDADO + '</div>' +
       '<span class="mck-paq">Incluido en ' + esc(p.nombre) + '</span>' +
       '<h2 id="mckTit">Desbloquea <span>' + esc(op.nombre || p.nombre) + '</span></h2>' +
       (llena ? '<div class="mck-lleno"><b>Tu plan ya está abierto en ' + nEq + (nEq === 1 ? ' equipo' : ' equipos') + '</b><span>Tu plan se usa en ' + nEq + (nEq === 1 ? ' equipo' : ' equipos') + ' a la vez. Toca <b style="display:inline">Usar aquí</b> y se cierra el que usaste hace más tiempo.</span><button type="button" id="mckAqui">Usar aquí</button></div>' : '') +
       '<p class="mck-sub">' + (llena ? 'O ingresa un código de alumno.' : 'Ingresa tu código de alumno para entrar.') + '</p>' +
-      '<ul>' + p.incluye.map(function (t) { return '<li>' + CHECK + '<span>' + esc(t) + '</span></li>'; }).join('') + '</ul>' +
-      '<input type="text" id="mckCod" placeholder="Ej.: MC-7K3P-Q9XR" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de acceso">' +
+      '<ul>' + p.incluye.map(function (t) { return '<li>' + CHECK + '<span>' + esc(t) + '</span></li>'; }).join('') + '</ul></div>' +
+      '<div class="mck-b"><input type="text" id="mckCod" placeholder="Ej.: MC-7K3P-Q9XR" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de acceso">' +
       '<button class="mck-btn" type="button" id="mckBtn">' + CANDADO + '<span>Desbloquear</span></button>' +
       '<div class="mck-err" id="mckErr" role="status"></div>' +
       (tienda ? '<a class="mck-yape" href="' + esc(tienda) + '">' + YAPE_ICO + 'Comprar con Yape</a>' : '') +
       '<a class="mck-wa" href="' + wa + '" target="_blank" rel="noopener noreferrer">' + WA_ICO + 'Pide tu código por WhatsApp</a>' +
       (op.pagina ? '<a class="mck-luego" href="' + esc(op.volver || '../index.html') + '">Volver</a>' : '<button class="mck-luego" type="button" data-x>Ahora no</button>') +
-      '</div>';
+      '</div></div>';
     document.body.appendChild(f);
     requestAnimationFrame(function () { f.classList.add('show'); });
     var caja = f.querySelector('#mckHoja'), inp = f.querySelector('#mckCod'), btn = f.querySelector('#mckBtn'), err = f.querySelector('#mckErr');
