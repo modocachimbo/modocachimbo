@@ -126,6 +126,9 @@
       '#mckHoja .mck-btn svg{width:20px;height:20px}' +
       '#mckHoja .mck-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}' +
       '#mckHoja .mck-btn:disabled{opacity:.6}' +
+      '#mckHoja .mck-lleno{margin:4px 0 12px;padding:12px;border-radius:14px;background:rgba(198,224,0,.08);border:1.5px solid rgba(198,224,0,.45);text-align:left}' +
+      '#mckHoja .mck-lleno b{display:block;font-size:14.5px;font-weight:900;color:#fff}#mckHoja .mck-lleno span{display:block;margin:3px 0 10px;font-size:13px;font-weight:700;color:#bdb9d6;line-height:1.4}' +
+      '#mckHoja .mck-lleno button{width:100%;border:0;border-radius:12px;padding:12px;background:#C6E000;color:#0B0B0B;font:900 15px Nunito,sans-serif;border-bottom:3px solid #9DB300;cursor:pointer}' +
       '#mckHoja .mck-err{display:none;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,75,75,.1);color:#ff8a8a;font-size:13px;font-weight:800;line-height:1.45}' +
       '#mckHoja .mck-err.ok{background:rgba(88,204,2,.12);color:#7be03a}' +
       '#mckHoja .mck-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px;border-radius:14px;' +
@@ -177,13 +180,18 @@
     if (viejo) viejo.remove();
     var wa = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent('¡Hola! Quiero el paquete ' + p.nombre + ' de Modo Cachimbo' + (op.nombre ? ' (para ' + op.nombre + ')' : '') + ' 🎓');
     var tienda = enlaceTienda(producto);
+    // Tiene plan, pero su cuenta ya está abierta en su tope de equipos (supabase/152-usar-aqui.sql): «Usar aquí»
+    var est = MCAcceso.idEstado ? MCAcceso.idEstado() : null;
+    var llena = !!(est && est.lleno && !est.permitido && est.lista && est.lista.length && MCAcceso.usarAqui);
+    var nEq = est ? (est.max || (est.otros || []).length || 2) : 2;
     var f = document.createElement('div'); f.id = 'mckFondo'; if (op.pagina) f.className = 'pagina';
     f.innerHTML = '<div id="mckHoja" role="dialog" aria-modal="true" aria-labelledby="mckTit" style="--kc:' + esc(color) + '">' +
       (op.pagina ? '' : '<button class="mck-x" type="button" aria-label="Cerrar">✕</button>') +
       '<div class="mck-ico">' + CANDADO + '</div>' +
       '<span class="mck-paq">Incluido en ' + esc(p.nombre) + '</span>' +
       '<h2 id="mckTit">Desbloquea <span>' + esc(op.nombre || p.nombre) + '</span></h2>' +
-      '<p class="mck-sub">Ingresa tu código de alumno para entrar.</p>' +
+      (llena ? '<div class="mck-lleno"><b>Tu plan ya está abierto en ' + nEq + (nEq === 1 ? ' equipo' : ' equipos') + '</b><span>Tu plan se usa en ' + nEq + (nEq === 1 ? ' equipo' : ' equipos') + ' a la vez. Toca <b style="display:inline">Usar aquí</b> y se cierra el que usaste hace más tiempo.</span><button type="button" id="mckAqui">Usar aquí</button></div>' : '') +
+      '<p class="mck-sub">' + (llena ? 'O ingresa un código de alumno.' : 'Ingresa tu código de alumno para entrar.') + '</p>' +
       '<ul>' + p.incluye.map(function (t) { return '<li>' + CHECK + '<span>' + esc(t) + '</span></li>'; }).join('') + '</ul>' +
       '<input type="text" id="mckCod" placeholder="Ej.: MC-7K3P-Q9XR" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de acceso">' +
       '<button class="mck-btn" type="button" id="mckBtn">' + CANDADO + '<span>Desbloquear</span></button>' +
@@ -216,6 +224,11 @@
         .then(function () { if (!caja.classList.contains('abierto')) { btn.disabled = false; btn.lastChild.textContent = 'Desbloquear'; } });
     }
     btn.addEventListener('click', probar);
+    var aqui = f.querySelector('#mckAqui');
+    if (aqui) aqui.addEventListener('click', function () {
+      aqui.disabled = true; aqui.textContent = 'Abriendo…';
+      MCAcceso.usarAqui().then(function () { location.reload(); }, function () { aqui.disabled = false; aqui.textContent = 'No se pudo. Toca otra vez'; });
+    });
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') probar(); });
     return { aviso: aviso, cerrar: cerrar };
   }
