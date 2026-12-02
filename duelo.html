@@ -3480,7 +3480,9 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     pintarComodines();
     let r;
     for (let intento = 0; intento < 3 && !r; intento++) {
-      try { r = await rpc('responder_duelo', { p_codigo: G.codigo, p_i: G.actual, p_op: aOriginal(qDe(G.actual), op) }); }
+      // Si la conexión se queda colgada, no se congela: a los 9 s reintenta (si ya llegó, el servidor dice «repetida» y se sincroniza)
+      try { r = await Promise.race([rpc('responder_duelo', { p_codigo: G.codigo, p_i: G.actual, p_op: aOriginal(qDe(G.actual), op) }),
+        new Promise((_, no) => setTimeout(() => no(new Error('Tu conexión está lenta.')), 9000))]); }
       catch (e) {
         if (/terminaste/i.test(e.message || '')) { clearInterval(tic); await recargar(); mostrarResultado(); return; }
         if (intento === 2) { $('veredicto').textContent = textoError(e) + ' Toca para reintentar.'; $('veredicto').className = 'veredicto mal'; botones.forEach(x => { if (!x.classList.contains('fuera')) x.disabled = false; }); G.ocupado = false; return; }
