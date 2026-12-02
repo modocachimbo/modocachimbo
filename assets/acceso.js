@@ -410,7 +410,16 @@
   function refrescarID(ya) {
     if (LIBRE) return Promise.resolve();
     var antes = cacheID();
-    if (Date.now() - (antes.t || 0) < (ya ? 20 * 1000 : 2 * 60 * 1000)) return Promise.resolve();
+    if (Date.now() - (antes.t || 0) < (ya ? 20 * 1000 : 2 * 60 * 1000)) {
+      // Este equipo quedó fuera hace poco: la ventana «Usar aquí» sale igual (no tiene «Ahora no»)
+      if (antes.lleno && !antes.permitido && (antes.lista || []).length) {
+        var u0 = window.MCAuth && MCAuth.usuario ? MCAuth.usuario() : null;
+        if (!u0 || !antes.uid || u0.id === antes.uid) {
+          if (document.body) avisoLleno(antes); else document.addEventListener('DOMContentLoaded', function () { avisoLleno(antes); });
+        }
+      }
+      return Promise.resolve();
+    }
     if (pidiendoID) return pidiendoID;
     pidiendoID = cuenta().then(function (c) {
       if (!c) return;
@@ -458,12 +467,11 @@
   }
   function avisoLleno(c, forzar) {
     if (document.getElementById('mcLleno')) return;
-    if (!forzar && Date.now() - (+leer(K_LLENO) || 0) < 30 * 60 * 1000) return;
     escribir(K_LLENO, String(Date.now()));
     if (!document.getElementById('mcLlenoCss')) {
       var st = document.createElement('style'); st.id = 'mcLlenoCss';
       st.textContent = '#mcLleno{position:fixed;inset:0;z-index:99999;background:rgba(5,5,12,.72);display:grid;place-items:center;padding:16px;font-family:Nunito,Inter,system-ui,sans-serif}' +
-        '#mcLleno .c{width:min(400px,100%);background:#16142A;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:24px 20px 18px;color:#EEEDF6;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}' +
+        '#mcLleno .c{box-sizing:border-box;width:min(400px,100%);background:#16142A;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:24px 20px 18px;color:#EEEDF6;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}' +
         '#mcLleno .ic{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:rgba(198,224,0,.12);display:grid;place-items:center}' +
         '#mcLleno h3{margin:0 0 6px;font:800 20px/1.25 Sora,Inter,sans-serif}#mcLleno p{margin:0 0 12px;color:#A9A6C4;font-size:14.5px;line-height:1.5}' +
         '#mcLleno ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px;text-align:left}#mcLleno li{display:flex;justify-content:space-between;gap:8px;background:rgba(255,255,255,.05);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700}#mcLleno li small{color:#8E8AAE;font-weight:600}' +
@@ -475,11 +483,10 @@
     var n = c.max || (c.otros || []).length;
     o.innerHTML = '<div class="c"><div class="ic"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#C6E000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="2"/><path d="M6 18h5"/><rect x="16" y="8" width="6" height="12" rx="1.5"/></svg></div>' +
       '<h3>Tu cuenta está abierta en ' + n + (n === 1 ? ' equipo' : ' equipos') + '</h3>' +
-      '<p>Tu plan se puede usar en ' + n + (n === 1 ? ' equipo' : ' equipos') + ' a la vez. Si tocas <b>Usar aquí</b>, se cierra el que usaste hace más tiempo.</p>' +
+      '<p>Tu plan se puede usar en ' + n + (n === 1 ? ' equipo' : ' equipos') + ' a la vez. Para seguir aquí toca <b>Usar aquí</b>: se cierra en el otro equipo.</p>' +
       '<ul>' + (c.otros || []).map(function (e) { return '<li><span>' + String(e.equipo || 'Otro equipo').replace(/[&<>"]/g, '') + '</span><small>' + haceCuanto(e.visto) + '</small></li>'; }).join('') + '</ul>' +
-      '<button type="button" class="si">Usar aquí</button><button type="button" class="no">Ahora no</button></div>';
+      '<button type="button" class="si">Usar aquí</button></div>';
     document.body.appendChild(o);
-    o.querySelector('.no').onclick = function () { o.remove(); };
     o.querySelector('.si').onclick = function () {
       var b = this; b.disabled = true; b.textContent = 'Abriendo…';
       usarAqui().then(function () { location.reload(); }, function () { b.disabled = false; b.textContent = 'No se pudo. Toca otra vez'; });
