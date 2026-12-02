@@ -632,6 +632,24 @@
   .pd-debil strong { color: #fff; }
   .pd-debil span:last-child { margin-left: auto; flex: none; padding: 7px 12px; transform: skewX(-10deg); background: linear-gradient(180deg, #e8fb6a, #C6E000); color: #14101f; font: italic 900 15px/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; }
   @media (max-width: 760px) { .pd { grid-template-columns: minmax(0, 1fr); padding: 14px 12px; } .pd-lado h3 { font-size: 26px; } }
+  /* Tu puesto en Simulacro */
+  .sp { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; margin: -8px 0 22px; padding: 16px 18px; border-radius: 18px; overflow: hidden; text-decoration: none; color: inherit;
+    background: radial-gradient(60% 120% at 0% 50%, rgba(206,130,255,.18), transparent 70%), linear-gradient(180deg, #1c1636, #120e24); border: 2px solid #3a2f66; border-bottom-width: 5px; transition: transform .15s; }
+  .sp:hover { transform: translateY(-2px); }
+  .sp-n { text-align: center; min-width: 96px; }
+  .sp-n small { display: block; font: 900 11px/1 Nunito, sans-serif; letter-spacing: .14em; color: #CE82FF; text-transform: uppercase; }
+  .sp-n b { display: block; margin: 2px 0; font: italic 900 58px/.9 'Barlow Condensed', 'Arial Narrow', sans-serif; color: #fff; text-shadow: 0 0 22px rgba(206,130,255,.55); }
+  .sp-n b i { font-style: inherit; font-size: 30px; color: #CE82FF; vertical-align: top; margin-right: 2px; }
+  .sp-n span { font: 800 13px Nunito, sans-serif; color: var(--text-dim); }
+  .sp-tx h3 { margin: 0; font: italic 900 26px/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; color: #fff; }
+  .sp-tx h3 em { font-style: inherit; color: #CE82FF; }
+  .sp-tx p { margin: 5px 0 10px; font: 700 13px/1.4 Nunito, sans-serif; color: var(--text-dim); }
+  .sp-pista { position: relative; height: 10px; border-radius: 99px; background: linear-gradient(90deg, #3a2f66, #CE82FF 70%, #C6E000); }
+  .sp-pista i { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #fff; border: 4px solid #C6E000; box-shadow: 0 0 12px rgba(198,224,0,.8); }
+  .sp-pista-tx { display: flex; justify-content: space-between; margin-top: 6px; font: 800 11px Nunito, sans-serif; color: var(--text-faint, #8a83a8); }
+  .sp-top { padding: 8px 12px; transform: skewX(-10deg); background: linear-gradient(180deg, #e8fb6a, #C6E000); color: #14101f; font: italic 900 20px/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; white-space: nowrap; }
+  .sp-top.baja { background: linear-gradient(180deg, #ffb36b, #FF9600); }
+  @media (max-width: 760px) { .sp { grid-template-columns: auto minmax(0, 1fr); padding: 14px 12px; gap: 12px; } .sp-top { grid-column: 1 / -1; justify-self: start; font-size: 17px; } .sp-n b { font-size: 48px; } .sp-tx h3 { font-size: 22px; } }
   @media (prefers-reduced-motion: reduce) { .pd-radar .yo { animation: none; } }
   /* PC: el menú y el título quedan quietos; solo se desliza el contenido de la derecha */
   @media (min-width: 900px) {
@@ -824,6 +842,8 @@ html[data-modo="claro"] select option { background: #F1EFF6 !important; }
       <h2 class="sec-tit bc" style="--tc:var(--nar)">Estadísticas</h2>
       <!-- Tu poder: radar de 5 puntas con lo que ya se sabe de tu estudio (se calcula aquí, sin consultas nuevas) -->
       <section class="pd bc" id="poder" aria-label="Tu poder de estudio"><p class="nota">Cargando tus estadísticas…</p></section>
+      <!-- Tu puesto en Simulacro frente a los que postulan a tu carrera (supabase/174-simulacro-puesto-carrera.sql) -->
+      <a class="sp bc" id="simPuesto" href="simulacro.html" hidden></a>
       <section class="racha-card" id="racha">
         <div class="rc-cab">
           <span class="rc-fuego" id="rFuego" aria-hidden="true"><i class="fx-halo"></i><svg viewBox="0 0 32 36"><defs><linearGradient id="rcG1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF3D2E"/><stop offset=".55" stop-color="var(--fl1, #FF9600)"/><stop offset="1" stop-color="#FFC21A"/></linearGradient><linearGradient id="rcG2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--fl2, #FFC800)"/><stop offset="1" stop-color="#FFF6C8"/></linearGradient></defs><g class="fx-a"><path class="f1" d="M16 1.5c1.2 4.6 7.6 8.2 9.6 13.6 2.6 7-1.6 17.4-9.6 17.4S3.8 24.9 6.1 17.6c1-3.2 3.3-5.3 4.9-6.9.2 2.8 1.4 4.6 3 5.2C13.3 10.6 14 6 16 1.5z"/></g><g class="fx-b"><path class="f2" d="M16.3 15.5c.6 2.4 4.5 4.4 4.5 8.6a4.8 4.8 0 0 1-9.6 0c0-2 1-3.4 2.1-4.4.2 1.4.8 2.3 1.6 2.6-.4-2.4 0-4.6 1.4-6.8z"/></g></svg><i class="fx-ch"></i><i class="fx-ch"></i><i class="fx-ch"></i></span>
@@ -1849,6 +1869,44 @@ html[data-modo="claro"] select option { background: #F1EFF6 !important; }
         pintar(d);
         try { localStorage.setItem(KV, JSON.stringify({ u: u.id, d: d, t: Date.now() })); } catch (e) {}
       }).catch(function () { hecho = false; if (!pintado) caja.innerHTML = '<p class="nota">No se pudo cargar tu perfil. Revisa tu internet y recarga.</p>'; });
+    }
+    MCAuth.listo.then(function () { cargar(MCAuth.usuario()); MCAuth.alCambiar(cargar); }, function () {});
+  })();
+
+  // Tu puesto en Simulacro: siempre frente a los de TU carrera, así sean pocos (supabase/174-simulacro-puesto-carrera.sql)
+  (function () {
+    var caja = document.getElementById('simPuesto'); if (!caja || !window.MCAuth) return;
+    var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var num = function (n) { return (Math.round(+n * 10) / 10).toLocaleString('es-PE'); };
+    var hecho = false;
+    function cargar(u) {
+      if (!u || hecho) return; hecho = true;
+      MCAuth.listo.then(function (c) { return c.rpc('simulacro_puesto_carrera'); }).then(function (r) {
+        var d = r && r.data;
+        if (r && r.error) throw r.error;
+        if (!d) return;
+        if (d.sin_carrera) {
+          caja.addEventListener('click', function (e) {
+            e.preventDefault();
+            var sel = document.getElementById('carrera'), g = sel && sel.closest('[data-g]');
+            if (window.__pfVer) window.__pfVer(g ? g.getAttribute('data-g') : 'vitrina');
+            if (sel) setTimeout(function () { sel.scrollIntoView({ block: 'center', behavior: 'smooth' }); sel.focus(); }, 250);
+          });
+          caja.innerHTML = '<div class="sp-n"><small>Puesto</small><b>?</b><span>en tu carrera</span></div><div class="sp-tx"><h3>Tu puesto en <em>Simulacro</em></h3><p>Pon tu carrera en tu perfil para ver en qué puesto estás frente a los que postulan a lo mismo que tú.</p></div><span class="sp-top">Poner carrera</span>';
+          caja.hidden = false; return;
+        }
+        if (!d.n || !d.puesto) return;   // no dio simulacro: no se muestra
+        var car = '<b style="color:#fff">' + esc(d.carrera) + '</b>';
+        var top = Math.max(1, Math.round(d.puesto / d.n * 100)), pos = d.n > 1 ? 100 - (d.puesto - 1) / (d.n - 1) * 100 : 100;
+        var txt = d.n === 1 ? 'Por ahora eres el único de ' + car + ' con simulacro. ¡Defiende el primer lugar!'
+          : 'Entre ' + d.n + ' postulantes a ' + car + ', con tu último simulacro (tú ' + num(d.puntaje) + (d.prom != null ? ' · promedio ' + num(d.prom) : '') + ').';
+        var eti = d.puesto === 1 ? '¡Primero!' : top <= 50 ? 'Top ' + top + '%' : '¡A remontar!';
+        caja.innerHTML = '<div class="sp-n"><small>Puesto</small><b><i>#</i>' + d.puesto + '</b><span>de ' + d.n + '</span></div>' +
+          '<div class="sp-tx"><h3>Tu puesto en <em>Simulacro</em></h3><p>' + txt + '</p>' +
+          '<div class="sp-pista"><i style="left:' + pos.toFixed(1) + '%"></i></div><div class="sp-pista-tx"><span>Último</span><span>Primero</span></div></div>' +
+          '<span class="sp-top' + (top > 50 && d.puesto !== 1 ? ' baja' : '') + '">' + eti + '</span>';
+        caja.hidden = false;
+      }).catch(function () {});
     }
     MCAuth.listo.then(function () { cargar(MCAuth.usuario()); MCAuth.alCambiar(cargar); }, function () {});
   })();
