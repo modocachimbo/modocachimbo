@@ -375,6 +375,33 @@
   var CARGADA = Date.now() - (window.performance && performance.now ? performance.now() : 0);
   var timerRecarga = null;
   var A_MEDIAS = /^(simulacro\.html|duelo\.html|arcade-retos\.html|examenes\/)/;
+  // Recarga de verdad con lo nuevo: los scripts y estilos guardados por la app (sw.js) se sirven al instante
+  // y se revisan por detrás, así que un reload normal podía mostrar la versión anterior una vez más.
+  // Aquí se borran del guardado (no los paquetes sin internet), se pide al navegador revisar la app
+  // y recién se recarga. Con tope de 2,5 s para no quedarse esperando.
+  function limpiarYRecargar() {
+    var fin = function () { location.reload(); }, tareas = [];
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+        tareas.push(navigator.serviceWorker.getRegistration().then(function (g) { return g && g.update(); }).catch(function () {}));
+      }
+      if (window.caches && caches.keys) {
+        tareas.push(caches.keys().then(function (ks) {
+          return Promise.all(ks.filter(function (k) { return k.indexOf('mc-pack-') !== 0; }).map(function (k) {
+            return caches.open(k).then(function (c) {
+              return c.keys().then(function (rs) {
+                return Promise.all(rs.filter(function (q) {
+                  var u = new URL(q.url);
+                  return u.origin === location.origin && /\.(js|css|json|html?)$|\/$/i.test(u.pathname);
+                }).map(function (q) { return c.delete(q); }));
+              });
+            });
+          }));
+        }).catch(function () {}));
+      }
+      Promise.race([Promise.all(tareas), new Promise(function (ok) { setTimeout(ok, 2500); })]).then(fin, fin);
+    } catch (e) { fin(); }
+  }
   function revisarRecarga(r) {
     if (!r || !r.id || timerRecarga) return;
     var visto; try { visto = localStorage.getItem(RECARGA); } catch (e) { return; }
@@ -388,7 +415,8 @@
     function recargar() {
       if (demo) { clearInterval(timerRecarga); timerRecarga = null; quitarAviso(); return; } // vista previa: no recarga
       try { localStorage.setItem(RECARGA, String(r.id)); } catch (e) {}
-      location.reload();
+      var b2 = document.querySelector('#mcMantAviso .mcm-ya'); if (b2) { b2.disabled = true; b2.textContent = 'Actualizando…'; }
+      limpiarYRecargar();
     }
     estilos();
     var a = document.getElementById('mcMantAviso');
