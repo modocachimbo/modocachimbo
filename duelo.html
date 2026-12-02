@@ -1654,6 +1654,21 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   .res-clan .vc small { font: 800 11px/1 Nunito, sans-serif; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
   html body .res-clan .x:not(#z) { font: italic 900 34px/1 var(--display) !important; color: #fff; }
   /* Frases rápidas del clan */
+  .cancelar-fila { display: flex; justify-content: center; margin: 18px 0 6px; }
+  .cancelar-duelo { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid rgba(255,75,75,.45); background: rgba(255,75,75,.08); color: #ff9a9a; font: 800 13px Nunito, sans-serif; cursor: pointer; }
+  .cancelar-duelo svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .cancelar-duelo:hover { background: rgba(255,75,75,.16); color: #fff; }
+  .cd-fondo { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 18px; background: rgba(8,6,18,.78); backdrop-filter: blur(3px); }
+  .cd-caja { width: min(380px, 100%); padding: 22px 20px 18px; border-radius: 22px; background: linear-gradient(180deg, #221b40, #15112a); border: 2px solid #3a2f66; border-bottom-width: 5px; text-align: center; color: #fff; }
+  .cd-caja .ic { width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,75,75,.15); color: #FF4B4B; }
+  .cd-caja .ic svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .cd-caja h3 { margin: 0 0 6px; font: italic 900 26px/1 var(--display, 'Barlow Condensed'), sans-serif; text-transform: uppercase; }
+  .cd-caja p { margin: 0 0 16px; color: #c9c1e6; font: 700 14px/1.45 Nunito, sans-serif; }
+  .cd-caja .bts { display: grid; gap: 8px; }
+  .cd-caja button { border: 0; border-radius: 14px; padding: 13px; font: 900 15px Nunito, sans-serif; cursor: pointer; }
+  .cd-caja .si { background: #FF4B4B; color: #fff; border-bottom: 4px solid #c22d2d; }
+  .cd-caja .no { background: #2a2350; color: #fff; }
+  .cd-caja .err { color: #ff9a9a; font-size: 13px; margin: -6px 0 10px; }
   .frases { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 10px auto 0; max-width: 640px; padding: 8px 10px; border-radius: 18px; background: var(--surface); border: 2px solid #2a2346; border-bottom-width: 4px; }
   html body .frases > span:not(#z) { font: 800 15px/1 var(--display) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); margin-right: 2px; }
   .frases button { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 11px 0 9px; border-radius: 12px; cursor: pointer; background: #1F1936; color: #fff; border: 2px solid #322B52; border-bottom-width: 4px; font: 800 13px/1 Nunito, sans-serif; }
@@ -1899,6 +1914,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     </div>
     <div class="reac" id="reac" role="group" aria-label="Reaccionar"></div>
     <div class="frases" id="frases" role="group" aria-label="Frases para tu clan" hidden></div>
+    <div class="cancelar-fila"><button type="button" class="cancelar-duelo" id="cancelarDuelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>Cancelar duelo</button></div>
   </section>
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
@@ -3268,7 +3284,46 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     pintarPregunta();
     vivo(); sondeo = setInterval(siVisible(vivo), 3000);
     cuentaFinal();
+    vigilarCancelado();
   }
+  // Cancelar duelo (supabase/175-duelo-cancelar.sql): termina para todos y pasan al final
+  let cdT = 0;
+  function cerrarPorCancelar(x) {
+    clearInterval(cdT); clearInterval(cfT); pararSondeo(); clearInterval(tic);
+    document.querySelectorAll('.cd-fondo').forEach(e => e.remove());
+    if (x && !x.yo) toast('<b>' + esc(x.por || 'Alguien') + '</b> canceló el duelo', 'var(--rojo)', SALA_IC.x);
+    setTimeout(async () => { await recargar(); mostrarResultado(); }, x && x.yo ? 200 : 1400);
+  }
+  function vigilarCancelado() {
+    clearInterval(cdT);
+    if (!G) return;
+    const cod = G.codigo;
+    cdT = setInterval(siVisible(() => {
+      if (!G || G.codigo !== cod || $('juego').hidden) { clearInterval(cdT); return; }
+      rpc('duelo_cierre', { p_codigo: cod }).then(x => { if (x && x.cancelado && G && G.codigo === cod && !$('juego').hidden) cerrarPorCancelar(x); }).catch(() => {});
+    }), 5000);
+  }
+  $('cancelarDuelo').addEventListener('click', () => {
+    if (!G) return;
+    const f = document.createElement('div'); f.className = 'cd-fondo';
+    f.innerHTML = '<div class="cd-caja" role="dialog" aria-modal="true" aria-labelledby="cdTit"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>' +
+      '<h3 id="cdTit">¿Cancelar el duelo?</h3><p>Termina ahora <b>para todos</b>, con los puntos que tienen en este momento, y pasan a la pantalla final.</p><div class="err" hidden></div>' +
+      '<div class="bts"><button type="button" class="si">Sí, cancelar para todos</button><button type="button" class="no">No, seguir jugando</button></div></div>';
+    document.body.appendChild(f);
+    f.addEventListener('click', async e => {
+      if (e.target === f || e.target.closest('.no')) { f.remove(); return; }
+      const si = e.target.closest('.si'); if (!si || si.disabled) return;
+      si.disabled = true; si.textContent = 'Cancelando…';
+      try {
+        await Promise.race([rpc('cancelar_duelo', { p_codigo: G.codigo }), new Promise((_, no) => setTimeout(() => no(new Error('Tu conexión está lenta. Intenta otra vez.')), 9000))]);
+        cerrarPorCancelar({ yo: true });
+      } catch (er) {
+        si.disabled = false; si.textContent = 'Sí, cancelar para todos';
+        const m = f.querySelector('.err'); m.hidden = false;
+        m.textContent = /function|does not exist/i.test(er.message || '') ? 'Esta opción se activa muy pronto.' : textoError(er);
+      }
+    });
+  });
   // Marcador en vivo: un cuadro por jugador (puesto, puntos, anillo de avance, racha y comodines usados)
   function jugadores() {
     // Lo que no cambia en el juego (rango, foto, marco, pin, ID) sale de ver_duelo; el avance, del sondeo
