@@ -407,10 +407,10 @@
   var pidiendoID = null;
   // Pregunta a Supabase como mucho una vez cada 2 minutos.
   // ya: la página no abre con lo guardado, se vuelve a preguntar si pasaron 20 s (por si se lo acaban de dar)
-  function refrescarID(ya) {
+  function refrescarID(ya, forzar) {
     if (LIBRE) return Promise.resolve();
     var antes = cacheID();
-    if (Date.now() - (antes.t || 0) < (ya ? 20 * 1000 : 2 * 60 * 1000)) {
+    if (!forzar && Date.now() - (antes.t || 0) < (ya ? 20 * 1000 : 2 * 60 * 1000)) {
       // Este equipo quedó fuera hace poco: la ventana «Usar aquí» sale igual (no tiene «Ahora no»)
       if (antes.lleno && !antes.permitido && (antes.lista || []).length) {
         var u0 = window.MCAuth && MCAuth.usuario ? MCAuth.usuario() : null;
@@ -447,7 +447,7 @@
 
   /* ---- «Usar aquí» (supabase/152-usar-aqui.sql) ----
      La cuenta ya está abierta en su tope de equipos: este equipo no entra solo.
-     «Usar aquí» cierra el equipo usado hace más tiempo. Se avisa una vez cada 30 min por equipo. */
+     «Usar aquí» cierra el otro equipo y le avisa en vivo (canal «equipos-<cuenta>»). */
   var K_LLENO = 'mc_lleno_aviso';
   function usarAqui() {
     return cuenta().then(function (c) {
@@ -455,6 +455,9 @@
       return c.rpc('acceso_usar_aqui', { p_dispositivo: dispositivo(), p_equipo: equipo() });
     }).then(function (r) {
       if (r.error) throw r.error;
+      // Aviso en vivo a sus otros equipos: el que quedó fuera se cierra al toque
+      return avisarOtros().then(function () { return r; });
+    }).then(function (r) {
       var d = r.data || {}, u = MCAuth.usuario();
       escribir(K_ID, JSON.stringify({ uid: u ? u.id : '', t: Date.now(), ok: Date.now(), permitido: d.permitido !== false, lleno: !!d.lleno, otros: d.otros || [], equipos: d.equipos || 0, max: d.max || 0,
         lista: (d.lista || []).map(function (g) { return { id: g.id, producto: g.producto, vence: g.vence || '' }; }) }));
@@ -556,12 +559,46 @@
       Promise.all(borrando).then(function () { clearTimeout(t); recargar(); });
     }).catch(function () {});
   }
+  /* ---- Un equipo a la vez, en tiempo real ----
+     Cada equipo con plan por ID escucha el canal de su cuenta. Cuando otro toca «Usar aquí»,
+     avisa por ese canal y este revisa al toque: si quedó fuera, sale la ventana «Usar aquí»
+     (y la página abierta por ID se recarga con candado). Si el canal no conecta, se revisa
+     cada minuto mientras se ve la página, y siempre al volver a ella. */
+  var canal = null, enVivo = false;
+  function tienePlanID() { var c = cacheID(); return (c.lista || []).length > 0; }
+  function escuchar() {
+    if (LIBRE || canal || !tienePlanID()) return;
+    cuenta().then(function (c) {
+      var u = c && MCAuth.usuario ? MCAuth.usuario() : null;
+      if (!c || !c.channel || !u || canal) return;
+      canal = c.channel('equipos-' + u.id, { config: { broadcast: { self: false } } })
+        .on('broadcast', { event: 'usar-aqui' }, function (m) {
+          if (m && m.payload && m.payload.d === dispositivo()) return;
+          refrescarID(true, true);
+        })
+        .subscribe(function (st) { enVivo = st === 'SUBSCRIBED'; });
+    }).catch(function () {});
+  }
+  function avisarOtros() {
+    if (!canal || !enVivo) return Promise.resolve();
+    var envio = Promise.resolve(canal.send({ type: 'broadcast', event: 'usar-aqui', payload: { d: dispositivo() } })).catch(function () {});
+    return Promise.race([envio, new Promise(function (ok) { setTimeout(ok, 1500); })]);
+  }
+  setTimeout(escuchar, 2500);
+  setInterval(function () {
+    if (document.visibilityState !== 'visible' || !tienePlanID()) return;
+    escuchar();
+    // Sin canal: cada minuto. Con canal: cada 3 min por si se perdió algún aviso
+    if (!enVivo || Date.now() - (cacheID().t || 0) > 3 * 60 * 1000) refrescarID(true, true);
+  }, 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && tienePlanID()) refrescarID(true); });
+
   setInterval(vigilar, 5 * 60 * 1000);
   document.addEventListener('visibilitychange', vigilar);
   window.addEventListener('focus', vigilar);
   setTimeout(vigilar, 4000);
   revisarAbiertos();
-  setTimeout(function () { refrescarID(); }, 1500);
+  setTimeout(function () { refrescarID(true); }, 1500);
 
   /* ---- Ciclos gratis y ciclos que se cobran ----
      En Libros, Seminarios y Banqueo. Panel → Web → Planes y precios → «Ciclos que se cobran»
