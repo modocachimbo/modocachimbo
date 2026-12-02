@@ -183,7 +183,7 @@
     // Pantalla echada (PC, tablet o celular en horizontal): la misma tarjeta del inicio (búho, marco,
     // banner y rango), en chiquito, en todas las páginas que tienen el botón de la cuenta.
     // Celular parado: el botón de la cuenta no sale (ahorra espacio; el perfil está en el inicio).
-    var pagina = location.href.replace(/[?#].*$/, '');
+    var pagina = location.href.replace(/[?#].*$/, '').replace(/(^|\/)([^\/.]+)$/, function (m, a, b) { return a + b + '.html'; });   // /perfil = perfil.html
     if (pagina.indexOf(BASE + 'panel/') !== 0 && window.matchMedia && matchMedia('(min-aspect-ratio: 4/3)').matches) tarjetaChica();
     // Cuenta suspendida desde el panel (assets/suspension.js); el panel no se bloquea
     if (pagina.indexOf(BASE + 'panel/') !== 0) {

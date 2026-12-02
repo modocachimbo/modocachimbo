@@ -1971,7 +1971,7 @@
    Las capturas de pantalla no se pueden evitar desde una página web.
    ========================================================= */
 (function () {
-  var PAGINAS = /\/(quiz|repaso|fijas|repaso-mixto|falladas|simulacro|guerra)\.html$/i;
+  var PAGINAS = /\/(quiz|repaso|fijas|repaso-mixto|falladas|simulacro|guerra)(\.html)?$/i;   // con o sin .html
   if (!PAGINAS.test(location.pathname)) return;
 
   var css = document.createElement('style');

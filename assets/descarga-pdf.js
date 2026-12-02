@@ -1737,7 +1737,7 @@
     return new Promise(function (ok) { if (listo()) return ok(); document.addEventListener(evento, function () { ok(); }, { once: true }); });
   }
   var ruta = location.pathname.replace(/\/+$/, '').split('/');
-  var archivo = ruta[ruta.length - 1] || 'index.html';
+  var archivo = (ruta[ruta.length - 1] || 'index.html').replace(/(^|\/)([^\/.]+)$/, '$1$2.html');   // /vocabulario = vocabulario.html
   var SEC = { libros: 'libro', seminarios: 'seminario', banqueo: 'banqueo' };
   var NOM_SEC = { libro: 'Libros', seminario: 'Seminarios', banqueo: 'Banqueo' };
 

@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script>/* Dirección limpia: modocachimbo.com/perfil (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
 <script src="assets/guardia.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2139,8 +2140,8 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     for (const k in CLAN) if (m.indexOf(k) >= 0) return CLAN[k];
     return m || 'Algo falló. Intenta de nuevo.';
   }
-  function enlace(cod) { return new URL('duelo.html?d=' + cod, location.href).href; }
-  function irA(cod) { history.replaceState(null, '', 'duelo.html' + (cod ? '?d=' + cod : '')); }
+  function enlace(cod) { return new URL('duelo?d=' + cod, location.href).href; }
+  function irA(cod) { history.replaceState(null, '', 'duelo' + (cod ? '?d=' + cod : '')); }
   function son(n, x) { try { if (window.MCSonido && MCSonido.activo && MCSonido[n]) MCSonido[n](x); } catch (e) {} }
   // Sondeo: con la pestaña oculta no se pregunta nada (ahorra tráfico de Supabase)
   const siVisible = fn => () => { if (!document.hidden) return fn(); };
@@ -4360,9 +4361,9 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
       rr(x, 70, by, W - 140, 150, 30); x.fillStyle = 'rgba(198,224,0,.08)'; x.fill(); x.lineWidth = 4; x.setLineDash([18, 12]); x.strokeStyle = 'rgba(198,224,0,.7)'; x.stroke(); x.setLineDash([]);
       x.textAlign = 'center';
       x.font = 'italic 900 70px "Barlow Condensed", sans-serif'; x.fillStyle = '#fff'; x.fillText('¿ME GANAS? RÉTAME EN', W / 2, by + 78);
-      x.font = '800 32px Nunito, sans-serif'; x.fillStyle = '#C6E000'; x.fillText(new URL('duelo.html', location.href).href.replace(/^https?:\/\//, ''), W / 2, by + 124);
+      x.font = '800 32px Nunito, sans-serif'; x.fillStyle = '#C6E000'; x.fillText(new URL('duelo', location.href).href.replace(/^https?:\/\//, ''), W / 2, by + 124);
       const bl = await new Promise(r => cv.toBlob(r, 'image/png'));
-      if (bl) mostrarFotoSala(bl, 'Foto del resultado', 'duelo-resultado-modo-cachimbo.png', '¿Me ganas? Te reto en Modo Cachimbo: ' + new URL('duelo.html', location.href).href);
+      if (bl) mostrarFotoSala(bl, 'Foto del resultado', 'duelo-resultado-modo-cachimbo.png', '¿Me ganas? Te reto en Modo Cachimbo: ' + new URL('duelo', location.href).href);
     } catch (e) { $('resError').textContent = 'No se pudo armar la foto. Intenta otra vez.'; $('resError').hidden = false; }
     btn.disabled = false;
   }
