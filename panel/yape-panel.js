@@ -77,6 +77,7 @@ const YP_LLAVE = 'sb_publishable_clm6obUTs_391NA7FGG1YA_-eNuj7dU';
   .yp-info { display: grid; gap: 8px; min-width: 0; }
   .yp-l1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .yp-monto { font: 900 22px Nunito, sans-serif; }
+  .yp-vd { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; border: 1px solid; font-size: 12px; font-weight: 900; }
   .yp-mes { display: grid; gap: 8px; margin: 4px 0 14px; padding: 12px 14px; border-radius: 16px; background: var(--surface, #16132a); border: 1px solid var(--border, #2A2346); }
   .yp-mes-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .yp-mes-nav b { font: 900 18px Nunito, sans-serif; }
@@ -168,6 +169,7 @@ async function cargarYape() {
   }
   YP.d = r.data || {};
   YP.meses = {};   // tras aprobar, rechazar o leer: el mes se vuelve a pedir
+  if (String(YP.q || '').trim()) ypBuscarServ();
   ypBadge();
   pintarYape();
 }
@@ -262,7 +264,7 @@ function pintarYape() {
   if (YP.ver === 'todas' && !MES) ypCargarMes(YP.mes);
   const porMes = !!(MES && MES.recargas);
   const L = porMes ? MES.recargas.filter(x => !x.oculta) : D.recargas || [];
-  $('ypChips').innerHTML = chip('revision', 'En revisión', C.revision || 0) + chip('solas', 'Aprobadas solas', C.solas || 0) + chip('todas', 'Todas', porMes ? L.length : (D.recargas || []).length) + chip('rechazadas', 'Rechazadas', C.rechazadas != null ? C.rechazadas : L.filter(x => x.estado === 'rechazada').length) + chip('avisos', 'Avisos de Yape', (D.avisos || []).length) + chip('codigos', 'Códigos de diamantes', YP.cods ? YP.cods.filter(x => !x.usado).length : '·');
+  $('ypChips').innerHTML = chip('revision', 'En revisión', C.revision || 0) + chip('solas', 'Aprobadas solas', C.solas || 0) + chip('todas', 'Todas', porMes ? L.length : (D.recargas || []).length) + chip('rechazadas', 'Rechazadas', C.rechazadas != null ? C.rechazadas : L.filter(x => x.estado === 'rechazada').length) + chip('vencer', 'Por vencer', typeof FX !== 'undefined' && FX.pv ? FX.pv.filter(x => x.dias >= 0).length : '·') + chip('avisos', 'Avisos de Yape', (D.avisos || []).length) + chip('codigos', 'Códigos de diamantes', YP.cods ? YP.cods.filter(x => !x.usado).length : '·');
   $('ypStats').textContent = `${C.revision || 0} en revisión · ${C.esperando || 0} verificándose ahora.`;
   const caja = $('ypList');
   if (YP.ver === 'codigos') { ypCodigos(); return; }
@@ -277,8 +279,16 @@ function pintarYape() {
   const barra = YP.ver === 'todas' ? ypBarraMes(MES) : '';
   let F = YP.ver === 'revision' ? L.filter(x => x.estado === 'revision') : YP.ver === 'solas' ? L.filter(x => (x.como === 'confianza' || x.como === 'ia') && x.estado === 'aprobada') : YP.ver === 'rechazadas' ? L.filter(x => x.estado === 'rechazada') : L;
   const q = String(YP.q || '').trim().toLowerCase().replace(/^#/, '');
-  if (q) F = L.filter(x => [x.apodo, x.email, x.jid, x.id, x.codigo, x.detalle].some(v => String(v == null ? '' : v).toLowerCase().includes(q)));
-  if (!F.length) { caja.innerHTML = barra + `<div class="state-msg">${porMes ? (q ? 'Ninguna compra de ' + esc(ypMesNom(YP.mes).toLowerCase()) + ' coincide con «' + esc(q) + '».' : 'No hubo compras en ' + esc(ypMesNom(YP.mes).toLowerCase()) + '.') : q ? 'Ninguna de las últimas 80 compras coincide con «' + esc(q) + '». Búscalo en Alumnos y fichas.' : YP.ver === 'revision' ? 'No hay recargas por revisar.' : YP.ver === 'solas' ? 'No hay recargas aprobadas solas esta semana.' : YP.ver === 'rechazadas' ? 'No hay compras rechazadas.' : 'Aún no hay recargas.'}</div>`; return; }
+  const B = q && YP.busq && YP.busq.q.toLowerCase().replace(/^#/, '') === q ? YP.busq : null;
+  let cabeza = barra;
+  if (q && B && B.lista) {
+    F = B.lista;
+    cabeza = `<div class="yp-mes"><div class="yp-mes-r"><span>Buscando «${esc(q)}» en <b style="color:#fff">todas las compras</b></span><span class="tot">${F.length}${F.length === 200 ? '+' : ''} ${F.length === 1 ? 'resultado' : 'resultados'}</span></div></div>`;
+  } else if (q) {
+    F = L.filter(x => [x.apodo, x.email, x.jid, x.id, x.codigo, x.detalle].some(v => String(v == null ? '' : v).toLowerCase().includes(q)));
+    cabeza = barra + (B && B.error ? `<div class="state-msg" style="color:#FFC800;padding:8px 0">${esc(B.error)}</div>` : '<div class="state-msg" style="padding:8px 0">Buscando en todas las compras…</div>');
+  }
+  if (!F.length) { caja.innerHTML = cabeza + `<div class="state-msg">${B && B.lista ? 'Ninguna compra coincide con «' + esc(q) + '» (busqué en todas).' : porMes ? (q ? 'Ninguna compra de ' + esc(ypMesNom(YP.mes).toLowerCase()) + ' coincide con «' + esc(q) + '».' : 'No hubo compras en ' + esc(ypMesNom(YP.mes).toLowerCase()) + '.') : q ? 'Ninguna de las últimas 80 compras coincide con «' + esc(q) + '». Búscalo en Alumnos y fichas.' : YP.ver === 'revision' ? 'No hay recargas por revisar.' : YP.ver === 'solas' ? 'No hay recargas aprobadas solas esta semana.' : YP.ver === 'rechazadas' ? 'No hay compras rechazadas.' : 'Aún no hay recargas.'}</div>`; return; }
   const tarjeta = x => `<div class="rcard yp-card" data-id="${x.id}">
       <div class="yp-cap" data-cap="${esc(x.captura || '')}">${x.captura ? 'Cargando…' : 'Sin captura'}</div>
       <div class="yp-info">
@@ -290,7 +300,7 @@ function pintarYape() {
         ${x.aviso ? `<div class="yp-avtx">Aviso de Yape: ${esc(x.aviso)}</div>` : ''}
         ${x.motivo && x.estado === 'revision' ? `<div class="yp-al">Por qué: <b>${esc(x.motivo)}</b></div>` : ''}
         ${ypLectura(x)}
-        ${x.plan && x.vence && x.estado === 'aprobada' ? `<div class="yp-al">${x.quitado ? '<b style="color:var(--rosa,#ff6b9a)">Acceso quitado</b>' : 'Activo hasta el <b style="color:var(--lime,#C6E000)">' + esc(String(x.vence).split('-').reverse().join('/')) + '</b>'}</div>` : ''}
+        ${x.plan && x.vence && x.estado === 'aprobada' ? `<div class="yp-al">${x.quitado ? '<b style="color:var(--rosa,#ff6b9a)">Acceso quitado</b>' : ypVence(x.vence)}</div>` : ''}
         ${x.plan && x.prueba && x.estado === 'revision' ? '<div class="yp-al">Tiene <b>acceso de prueba hasta mañana</b>. Si rechazas, se le quita.</div>' : ''}
         ${x.nota ? `<div class="yp-al">Nota: ${esc(x.nota)}</div>` : ''}
         ${x.estado === 'aprobada' ? '<div class="yp-acc">' + (x.usuario ? '<button class="btn-ghost" type="button" data-ficha="' + esc(x.usuario) + '">Ver ficha</button>' : '') + (x.captura ? '<button class="btn-ghost" type="button" data-leer>' + (x.lectura ? 'Leer otra vez' : 'Leer con IA') + '</button>' : '') + '<button class="btn-ghost rech" type="button" data-yp="quitar">' + (x.como === 'confianza' || x.como === 'ia' ? 'No me llegó · ' : '') + (x.plan ? 'Quitar acceso' : 'Quitar diamantes') + '</button></div>' : ''}
@@ -311,7 +321,7 @@ function pintarYape() {
     if (g && g.d === d) g.l.push(x); else grupos.push({ d, l: [x] });
   });
   const masivo = YP.ver === 'rechazadas' && !q ? `<div class="yp-borrar-todo"><span>Borra la captura y la compra deja de salir aquí. El alumno sigue contando como «tiene una rechazada» 30 días.</span><button class="btn-ghost rech" type="button" id="ypBorrarTodo">Borrar las ${F.length} rechazadas</button></div>` : '';
-  caja.innerHTML = barra + masivo + grupos.map(g => {
+  caja.innerHTML = cabeza + masivo + grupos.map(g => {
     const ok = g.l.filter(x => x.estado === 'aprobada' && !x.quitado), rev = g.l.filter(x => x.estado === 'revision').length;
     const suma = ok.reduce((t, x) => t + (+x.monto || 0), 0);
     const nom = g.d === hoy ? 'Hoy' : g.d === ayer ? 'Ayer' : new Date(g.d + 'T12:00:00').toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'short' });
@@ -322,6 +332,15 @@ function pintarYape() {
   ypCapturas();
 }
 
+// «Vence el 15/12 · en 4 días» (o «Venció hace 2 días») con color según lo que falta
+function ypVence(v) {
+  const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' });
+  const d = Math.round((new Date(v + 'T12:00:00') - new Date(hoy + 'T12:00:00')) / 864e5);
+  const f = esc(String(v).split('-').reverse().join('/'));
+  const col = d < 0 ? '#9A9A9A' : d === 0 ? '#FF4B4B' : d <= 3 ? '#FF9600' : d <= 7 ? '#FBBF24' : 'var(--lime,#C6E000)';
+  const txt = d < 0 ? 'venció hace ' + (-d) + (d === -1 ? ' día' : ' días') : d === 0 ? 'vence HOY' : 'en ' + d + (d === 1 ? ' día' : ' días');
+  return (d < 0 ? 'Venció el ' : 'Vence el ') + `<b style="color:${col}">${f}</b> <span class="yp-vd" style="color:${col};border-color:${col}">${txt}</span>`;
+}
 function ypBarraMes(M) {
   const hoy = ypMesHoy(), R = M && M.resumen;
   return `<div class="yp-mes"><div class="yp-mes-nav"><button class="btn-ghost" type="button" data-mes="-1" aria-label="Mes anterior">‹</button>
@@ -388,7 +407,19 @@ async function ypCompensar(btn) {
     await cargarYape();
   } catch (e) { btn.disabled = false; btn.dataset.seguro = ''; btn.textContent = 'Sumar días'; toast(/could not find|does not exist|schema cache/i.test(e.message || '') ? 'Primero corre supabase/151-panel-imprevistos.sql' : e.message || 'No se pudo.', true); }
 }
-document.addEventListener('input', e => { if (e.target.id === 'ypBuscar') { YP.q = e.target.value; pintarYape(); const s = $('ypBuscar'); if (s && document.activeElement !== s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } } });
+// Buscar en TODAS las compras (supabase/173-yape-buscar.sql), no solo en las de la pantalla
+let ypBuscaT = 0;
+async function ypBuscarServ() {
+  const q = String(YP.q || '').trim();
+  if (!q.replace(/^#/, '')) return;
+  try {
+    const c = await MCAuth.listo; const r = await c.rpc('yape_admin_buscar', { p_q: q });
+    if (r.error) throw r.error;
+    YP.busq = { q, lista: r.data || [] };
+  } catch (e) { YP.busq = { q, error: /function|does not exist/i.test(e.message || '') ? 'Para buscar en todas las compras falta correr supabase/173-yape-buscar.sql. Mientras, busco solo en las de la pantalla.' : (e.message || 'No se pudo buscar.') }; }
+  if (String(YP.q || '').trim() === q) pintarYape();
+}
+document.addEventListener('input', e => { if (e.target.id === 'ypBuscar') { YP.q = e.target.value; clearTimeout(ypBuscaT); if (YP.q.trim().replace(/^#/, '').length >= 1) ypBuscaT = setTimeout(ypBuscarServ, 350); pintarYape(); const s = $('ypBuscar'); if (s && document.activeElement !== s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } } });
 
 // ---------- Códigos de diamantes (supabase/144-diamantes-codigos.sql) ----------
 // Javier crea un código, se lo pasa al alumno por WhatsApp y el alumno lo canjea en la Tienda
@@ -467,7 +498,10 @@ async function ypConfig(p) {
 document.addEventListener('click', e => {
   if (!e.target.closest('#tab-yape') && !e.target.closest('.yp-ver')) return;
   const v = e.target.closest('.yp-ver'); if (v) { v.remove(); return; }
-  const ch = e.target.closest('#ypChips .chip'); if (ch) { YP.ver = ch.dataset.v; pintarYape(); return; }
+  const ch = e.target.closest('#ypChips .chip');
+  // «Por vencer» abre la sección Por vencer (con WhatsApp y Alargar), que ya incluye los planes de Yape
+  if (ch && ch.dataset.v === 'vencer') { const t = document.querySelector('.tab[data-tab="porvencer"]'); if (t) t.click(); return; }
+  if (ch) { YP.ver = ch.dataset.v; pintarYape(); return; }
   const mb = e.target.closest('[data-mes]'); if (mb) { const m = ypMesMover(YP.mes || ypMesHoy(), +mb.dataset.mes); if (m <= ypMesHoy()) { YP.mes = m; pintarYape(); } return; }
   const fi = e.target.closest('[data-ficha]');
   if (fi) { if (typeof abrirFicha === 'function') abrirFicha(fi.dataset.ficha); return; }
