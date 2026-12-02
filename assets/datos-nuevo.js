@@ -236,14 +236,14 @@
     }, 60);
   }
 
-  // A todos les sale una vez para revisar sus datos (en este dispositivo); al que le falta algo, siempre
+  // Solo sale si le falta algún dato; con todo lleno, nunca
   function claveVisto() { var u = MCAuth.usuario(); return u ? 'mc_datos_ok:' + u.id : ''; }
   function visto() { try { return !!localStorage.getItem(claveVisto()); } catch (e) { return true; } }
   function marcarVisto() { try { localStorage.setItem(claveVisto(), String(Date.now())); } catch (e) {} }
   function revisarAlumno(u) {
     if (!u || abierto) return;
     MCAuth.perfil().then(function (p) {
-      if (!p || (!falta(p) && visto())) return;
+      if (!p || !falta(p)) return;   // con sus datos completos ya no sale
       return cargarCarreras().then(function (C) { abrir(p, C); });
     }).catch(function () {});
   }

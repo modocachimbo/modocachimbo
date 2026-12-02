@@ -10,6 +10,8 @@ window.MC_CONFIG = {
   WHATSAPP: '51917797543',
   // Grupo de WhatsApp de Modo Cachimbo (botón del inicio)
   WHATSAPP_GRUPO: 'https://chat.whatsapp.com/GVi8UEvJYyLDqbpL2E8jrl',
+  // Grupo VIP Leyenda (solo para los que tienen plan): assets/vip-grupo.js
+  WHATSAPP_VIP: 'https://chat.whatsapp.com/I5dUc409eteLQ7lGDMNPi4',
   // Login de alumnos (Supabase). La clave "publishable" es pública:
   // puede ir aquí. La "secret" / service_role NUNCA va en el sitio.
   SUPABASE_URL: 'https://tvcrhogybfxphpzpjnis.supabase.co',

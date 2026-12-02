@@ -351,6 +351,8 @@
           '<button type="button" class="ypl-bt" data-cerrar>Entendido</button></div>';
       }
       caja.innerHTML = h;
+      // Grupo VIP Leyenda (assets/vip-grupo.js): al que ya pagó o está en revisión
+      if (d.estado !== 'rechazada' && window.MCVipGrupo) { var est = caja.querySelector('.ypl-est'), bt = est && est.querySelector('.ypl-bt'); if (est) est.insertBefore(MCVipGrupo.tarjeta(), bt); }
       var w = caja.querySelector('[data-wsp2]'); if (w) w.addEventListener('click', function () { wsp(msgWsp('\nMi compra no se activó.')); });
     }
   }
