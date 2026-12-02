@@ -1655,6 +1655,11 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   .res-clan .vc small { font: 800 11px/1 Nunito, sans-serif; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
   html body .res-clan .x:not(#z) { font: italic 900 34px/1 var(--display) !important; color: #fff; }
   /* Frases rápidas del clan */
+  .dl-conexion { display: flex; align-items: center; gap: 10px; margin: 0 auto 10px; max-width: 640px; padding: 9px 12px; border-radius: 14px; background: rgba(255,150,0,.12); border: 1.5px solid rgba(255,150,0,.5); color: #ffd7a1; font: 800 13px Nunito, sans-serif; }
+  .dl-conexion span:nth-child(2) { flex: 1; }
+  .dl-conexion .pt { width: 10px; height: 10px; border-radius: 50%; background: #FF9600; animation: dlPt 1s ease-in-out infinite; flex: none; }
+  .dl-conexion button { border: 0; border-radius: 10px; padding: 6px 10px; background: #FF9600; color: #1a1000; font: 900 12.5px Nunito, sans-serif; cursor: pointer; }
+  @keyframes dlPt { 50% { opacity: .3; } }
   .cancelar-fila { display: flex; justify-content: center; margin: 18px 0 6px; }
   .cancelar-duelo { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid rgba(255,75,75,.45); background: rgba(255,75,75,.08); color: #ff9a9a; font: 800 13px Nunito, sans-serif; cursor: pointer; }
   .cancelar-duelo svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
@@ -3302,6 +3307,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     vivo(); sondeo = setInterval(siVisible(vivo), 3000);
     cuentaFinal();
     vigilarCancelado();
+    vigia();
   }
   // Cancelar duelo (supabase/175-duelo-cancelar.sql): termina para todos y pasan al final
   let cdT = 0;
@@ -3475,6 +3481,68 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
       (G.espejo ? tag('var(--morado)', IC.espejo, 'Espejo') : '') + (G.bonus > 0 ? tag('var(--rojo)', IC.volcan, 'Vale doble') : '');
     pintarFuego();
   }
+  /* ---------- A prueba de fallas ----------
+     resincronizar(): pregunta al servidor en qué pregunta vas, tus puntos y cuánto tiempo te queda,
+     y vuelve a dibujar el juego sin recargar la página. Se usa cuando:
+       · una respuesta no llega o llega dos veces · algo falla al responder
+       · el reloj se detiene (la pestaña se durmió) · vuelves a la app · vuelve el internet
+       · te quedas «esperando» más de 25 s */
+  let resyncHasta = 0, vigiaT = 0, fallosVivo = 0;
+  async function resincronizar(motivo, forzar) {
+    if (!G || !V || $('juego').hidden) return;
+    if (!forzar && Date.now() < resyncHasta) return;
+    resyncHasta = Date.now() + 4000;
+    const cod = G.codigo;
+    let r;
+    try { r = await Promise.race([rpcRapido('empezar_duelo', { p_codigo: cod }), new Promise((_, no) => setTimeout(() => no(new Error('lento')), 9000))]); }
+    catch (e) { resyncHasta = Date.now() + 1500; if (G) { G.ocupado = false; conexion(false); } return; }
+    if (!G || G.codigo !== cod || !r) return;
+    conexion(true);
+    if (r.espera) { setTimeout(() => resincronizar('espera', true), Math.min(+r.espera, 5000) + 60); return; }
+    if (r.terminado || +r.actual >= G.n) { clearInterval(tic); pararSondeo(); await recargar(); mostrarResultado(); return; }
+    // Quita ataques a medias (hielo, fuego, sismo) para que nada quede tapando las alternativas
+    document.querySelectorAll('#pregCard .quema, .borde-fuego, .fx-pantalla').forEach(x => x.remove());
+    $('pregCard').classList.remove('congelada');
+    G.ef = null; G.efecto = null; G.bloqueo = 0; G.hielo = 0;
+    G.actual = +r.actual || 0; G.puntos = +r.puntos || 0; G.ok = (r.respuestas || []).map(x => !!x.ok);
+    if (r.usados) G.usados = r.usados; G.activo = r.activo || null;
+    if (r.fuego != null) G.fuego = +r.fuego; if (r.bonus != null) G.bonus = +r.bonus; if (r.espejo != null) G.espejo = !!r.espejo;
+    G.fin = Date.now() + G.seg * 1000 - (+r.lleva || 0);
+    G.ocupado = false;
+    pintarPregunta();
+    if (!sondeo) { vivo(); sondeo = setInterval(siVisible(vivo), 3000); }
+    if (motivo !== 'volver') console.info('[duelo] resincronizado:', motivo);
+  }
+  // Cartel «Sin conexión…» arriba del juego (se quita solo al volver)
+  function conexion(ok) {
+    fallosVivo = ok ? 0 : fallosVivo + 1;
+    let c = document.getElementById('dlConexion');
+    if (fallosVivo < 2 && navigator.onLine !== false) { if (c) c.remove(); return; }
+    if (!c) {
+      c = document.createElement('div'); c.id = 'dlConexion'; c.className = 'dl-conexion'; c.setAttribute('role', 'status');
+      c.innerHTML = '<span class="pt"></span><span>Conexión inestable: reconectando…</span><button type="button">Reintentar</button>';
+      c.querySelector('button').addEventListener('click', () => resincronizar('boton', true));
+      $('juego').insertBefore(c, $('juego').firstChild);
+    }
+  }
+  function vigia() {
+    clearInterval(vigiaT);
+    vigiaT = setInterval(() => {
+      if (!G || $('juego').hidden || document.hidden || G.actual >= G.n) return;
+      const ahora = Date.now();
+      // Esperando respuesta del servidor más de 25 s
+      if (G.ocupado && G.ocupadoDesde && ahora - G.ocupadoDesde > 25000) { resincronizar('colgado'); return; }
+      // El reloj dejó de moverse
+      if (!G.ocupado && !G.efecto && (!G.ticUlt || ahora - G.ticUlt > 3000)) { resincronizar('reloj'); return; }
+      // Se acabó el tiempo hace rato y no se mandó nada
+      if (!G.ocupado && G.fin && ahora - G.fin > 6000) { resincronizar('tiempo'); return; }
+    }, 2000);
+  }
+  // Al volver a la app (el celular duerme las pestañas) o al volver el internet
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && G && !$('juego').hidden) resincronizar('volver', true); });
+  window.addEventListener('online', () => { if (G && !$('juego').hidden) resincronizar('online', true); });
+  window.addEventListener('offline', () => { if (G && !$('juego').hidden) conexion(false); });
+
   function avisoJuego(html, color, ic) { $('pAviso').innerHTML = html ? '<div class="aviso-j" style="--c:' + color + '"><span class="ci">' + ic + '</span><div style="flex:1;min-width:0">' + html + '</div></div>' : ''; }
   function pintarEspia() {
     const e = G.espia;
@@ -3488,7 +3556,15 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
       e.map(x => '<div>' + avatar({ apodo: x.apodo, color: col[x.apodo] }) + '<span class="' + (x.estado === 'acerto' ? 'ok">Acertó' : x.estado === 'fallo' ? 'mal">Falló' : 'pen">Pensando…') + '</span>' + quedan(x.apodo) + '</div>').join('') + '</div></div>', 'var(--azul)', IC.espia);
   }
   let tic = null;
+  // Si algo falla al dibujar la pregunta (fórmula, gráfico, comodines…), el reloj igual arranca y se puede seguir
   function pintarPregunta() {
+    try { pintarPreguntaInterno(); }
+    catch (e) {
+      console.warn('[duelo] pintarPregunta', e);
+      if (G) { G.ocupado = false; clearInterval(tic); tic = setInterval(reloj, 200); reloj(); }
+    }
+  }
+  function pintarPreguntaInterno() {
     const i = G.actual, q = qDe(i);
     G.espia = null; avisoJuego('');
     $('veredicto').textContent = ''; $('veredicto').className = 'veredicto';
@@ -3530,6 +3606,8 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   }
   const PERIM = 157.1;
   function reloj() {
+    if (!G) return;
+    G.ticUlt = Date.now();
     const ahora = Date.now(), congelado = ahora < G.hielo;
     const quedan = Math.max(0, congelado ? G.fin - G.hielo : G.fin - ahora), s = Math.ceil(quedan / 1000);
     $('seg').textContent = s;
@@ -3544,8 +3622,13 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const b = e.target.closest('button[data-k]');
     if (b && !b.disabled && G && !G.ocupado && !G.efecto && Date.now() >= (G.bloqueo || 0)) responder(+b.dataset.k, b);
   });
-  async function responder(op, boton) {
-    G.ocupado = true; G.ticVisto = 0;
+  // Si algo inesperado falla al responder, el duelo se vuelve a sincronizar con el servidor (no se congela)
+  function responder(op, boton) {
+    return responderInterno(op, boton).catch(e => { console.warn('[duelo] responder', e); resincronizar('error', true); });
+  }
+  async function responderInterno(op, boton) {
+    G.ocupado = true; G.ticVisto = 0; G.ocupadoDesde = Date.now();
+    let esperaInicio = 0;
     const botones = $('pAlts').querySelectorAll('button');
     botones.forEach(x => { x.disabled = true; });
     if (boton) boton.classList.add('on');
@@ -3557,12 +3640,14 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
         new Promise((_, no) => setTimeout(() => no(new Error('Tu conexión está lenta.')), 9000))]); }
       catch (e) {
         if (/terminaste/i.test(e.message || '')) { clearInterval(tic); await recargar(); mostrarResultado(); return; }
+        // El reloj del celular va adelantado: el servidor aún no empezó. Espera y reintenta (sin contar el intento)
+        if (/a[uú]n no empieza/i.test(e.message || '') && esperaInicio++ < 10) { intento--; await new Promise(ok => setTimeout(ok, 1200)); continue; }
         if (intento === 2) { $('veredicto').textContent = textoError(e) + ' Toca para reintentar.'; $('veredicto').className = 'veredicto mal'; botones.forEach(x => { if (!x.classList.contains('fuera')) x.disabled = false; }); G.ocupado = false; return; }
         await new Promise(ok => setTimeout(ok, 800));
       }
     }
     const tR = Date.now();
-    if (r.repetida) { pararSondeo(); clearInterval(tic); empezar(); return; }  // otra pestaña avanzó: se sincroniza
+    if (r.repetida) { resincronizar('repetida', true); return; }  // otra pestaña avanzó (o una respuesta llegó dos veces): se sincroniza
     // Escudo: falló pero elige otra vez (el reloj sigue)
     if (r.reintenta) {
       G.activo = null;
@@ -3947,8 +4032,10 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     if (!G || enVivo) return;
     enVivo = true;
     let r = null;
-    try { r = await rpcRapido('duelo_vivo', { p_codigo: G.codigo, p_desde: G.ultimo == null ? 9e15 : G.ultimo }); } catch (e) {}
+    try { r = await Promise.race([rpcRapido('duelo_vivo', { p_codigo: G.codigo, p_desde: G.ultimo == null ? 9e15 : G.ultimo }),
+      new Promise((_, no) => setTimeout(() => no(new Error('lento')), 8000))]); } catch (e) {}
     enVivo = false;
+    if (G) conexion(!!r);
     if (!r || !G) return;
     G.jug = r.jugadores;
     if (G.ultimo != null) {
