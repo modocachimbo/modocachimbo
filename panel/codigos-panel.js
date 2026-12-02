@@ -300,6 +300,15 @@ const cxEstado = e => `<span class="cx-e" style="background:${CX_EST[e] || '#9A9
   .cx-flot button.r { background: #5a1010; color: #FFB3B3; }
   .cx-flot button.x { background: none; color: #151A03; text-decoration: underline; }
   .cx-mas-filas { display: block; margin: 10px auto 0; }
+  .cx-mes { display: flex; align-items: center; gap: 6px; width: 100%; margin-bottom: 4px; }
+  .cx-mes select { flex: 0 1 260px; }
+  .cx-mb { width: 38px; height: 38px; border-radius: 12px; border: 2px solid #2F284E; background: var(--surface); color: var(--text); font: 900 20px/1 Nunito, sans-serif; cursor: pointer; }
+  .cx-mb:disabled { opacity: .35; cursor: default; }
+  .cx-t tr.cx-dia td { background: none !important; border: 0 !important; padding: 14px 4px 2px; color: var(--accent); font: 900 13px Nunito, sans-serif; letter-spacing: .03em; text-align: left !important; }
+  .cx-t tr.cx-dia td span { margin-left: 8px; background: #272041; color: var(--text); border-radius: 8px; padding: 1px 7px; font-size: 11.5px; }
+  .cx-yape { display: block; margin-top: 3px; font-size: 11.5px; color: #C6E000; }
+  .cx-quien .cx-yape b { display: inline; color: #fff; font-weight: 900; overflow-wrap: normal; }
+  .cx-yape .cx-cs { background: #2A2346; border-radius: 6px; padding: 0 5px; letter-spacing: 2px; }
   @media (max-width: 800px) {
     .cx-res { grid-template-columns: 1fr 1fr; }
     .cx-t thead { display: none; }
@@ -307,6 +316,7 @@ const cxEstado = e => `<span class="cx-e" style="background:${CX_EST[e] || '#9A9
     .cx-t tr { background: var(--surface); border: 2px solid #2A2346; border-radius: 16px; margin-bottom: 8px; padding: 10px 12px; display: grid; grid-template-columns: 26px 1fr auto; gap: 4px 10px; align-items: center; }
     .cx-t tr.sel { border-color: var(--accent); background: #1B1F0E; }
     .cx-t tr.cx-det { display: block; margin-top: -4px; }
+    .cx-t tr.cx-dia { display: block; background: none; border: 0; padding: 0; margin: 6px 0 0; }
     .cx-t td { background: none !important; border: 0 !important; padding: 0; border-radius: 0 !important; }
     .cx-t tr:not(.cx-det) td:nth-child(1) { grid-row: 1; }
     .cx-t tr:not(.cx-det) td:nth-child(2) { grid-column: 2; grid-row: 1; }
@@ -794,10 +804,26 @@ const PID_ORIG = { Compra: ['Compra Yape', '#C6E000'], Prueba: ['Prueba (en revi
 const pidOrigen = a => /^Prueba Yape/.test(a.nota || '') ? 'Prueba' : /^Yape /.test(a.nota || '') ? 'Compra' : /^Código /.test(a.nota || '') ? 'Codigo' : 'Panel';
 const pidOrigTag = a => { const [t, col] = PID_ORIG[pidOrigen(a)]; return `<span class="cx-e" style="background:${col}22;color:${col};margin:0 0 4px;display:inline-block">${t}</span>`; };
 
+// Mes y día de cada plan (hora de Lima)
+const pidLima = t => new Date(new Date(t).getTime() - 5 * 3600e3);
+const pidMes = a => a.creado ? pidLima(a.creado).toISOString().slice(0, 7) : '';
+const pidDia = a => a.creado ? pidLima(a.creado).toISOString().slice(0, 10) : '';
+const PID_MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const PID_DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const pidMesTxt = m => { const [y, n] = m.split('-'); const t = PID_MESES[+n - 1]; return t.charAt(0).toUpperCase() + t.slice(1) + ' ' + y; };
+const pidDiaTxt = d => { const x = new Date(d + 'T12:00:00Z'), hoy = cxHoy(), ayer = new Date(Date.parse(hoy + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+  const t = PID_DIAS[x.getUTCDay()] + ' ' + x.getUTCDate() + ' de ' + PID_MESES[x.getUTCMonth()]; return (d === hoy ? 'Hoy · ' : d === ayer ? 'Ayer · ' : '') + t.charAt(0).toUpperCase() + t.slice(1); };
+// Datos de su recarga en Recargas Yape (supabase/178): # · código de seguridad · monto
+const pidYape = a => { const y = a.yape; if (!y) return '';
+  return `<span class="cx-yape">Yape <b>#${esc(y.id)}</b>${y.codigo ? ` · código <b class="cx-cs">${esc(y.codigo)}</b>` : ''}${y.monto != null ? ` · S/ ${esc(String(+y.monto))}` : ''}${y.estado && y.estado !== 'aprobada' ? ` · ${esc(y.estado === 'revision' ? 'en revisión' : y.estado)}` : ''}</span>`; };
+
 function renderPorId() {
   renderVista();
   if (CD.vista !== 'id') return;
-  const L = PID.lista;
+  const meses = [...new Set(PID.lista.map(pidMes).filter(Boolean))].sort().reverse();
+  if (PID.mes === undefined) PID.mes = meses.includes(cxHoy().slice(0, 7)) ? cxHoy().slice(0, 7) : '';
+  if (PID.mes && !meses.includes(PID.mes)) PID.mes = '';
+  const L = PID.mes ? PID.lista.filter(a => pidMes(a) === PID.mes) : PID.lista;
   const pronto = a => pidVigente(a) && a.vence && cxDias(a.vence) <= 7;
   const pasa = (a, e) => e === 'Todos' || (e === 'Activos' ? pidVigente(a) : e === 'Vencidos' ? !pidVigente(a) : e === 'Pronto' ? pronto(a)
     : e === 'Compras' ? /Compra|Prueba/.test(pidOrigen(a)) : e === 'Codigos' ? pidOrigen(a) === 'Codigo' : e === 'Panel' ? pidOrigen(a) === 'Panel' : esDescarga(a));
@@ -805,19 +831,27 @@ function renderPorId() {
   const FILTROS = ['Todos', 'Compras', 'Codigos', 'Panel', 'Activos', 'Pronto', 'Vencidos', 'Descargas'];
   if (!FILTROS.includes(PID.filtro)) PID.filtro = 'Todos';
   const eqUso = L.reduce((s, a) => s + pidEquipos(a).length, 0);
-  $('cdStats').innerHTML = PID.err ? '' : `<b>${L.length}</b> planes en cuentas · <b>${cuenta('Compras')}</b> comprados con Yape · <b>${cuenta('Codigos')}</b> por código · <b>${cuenta('Panel')}</b> dados en el panel`;
+  $('cdStats').innerHTML = PID.err ? '' : `${PID.mes ? pidMesTxt(PID.mes) + ': ' : ''}<b>${L.length}</b> planes en cuentas · <b>${cuenta('Compras')}</b> comprados con Yape · <b>${cuenta('Codigos')}</b> por código · <b>${cuenta('Panel')}</b> dados en el panel`;
   $('cdRes').innerHTML = PID.err ? '' : `<div><small>Activos</small><b style="color:#C6E000">${cuenta('Activos')}</b></div>
     <div><small>Vencen en 7 días</small><b style="color:#FF9600">${cuenta('Pronto')}</b>${puedeTab('porvencer') ? '<button type="button" data-ir="porvencer">Ver en Por vencer ›</button>' : ''}</div>
     <div><small>Vencidos</small><b style="color:#9A9A9A">${cuenta('Vencidos')}</b></div>
     <div><small>Equipos en uso</small><b style="color:#38BDF8">${eqUso}</b></div>`;
   $('cdChips').innerHTML = PID.err ? '' : FILTROS.map(e =>
     `<button type="button" class="chip st ${e === PID.filtro ? 'on' : ''}" data-e="${e}">${{ Descargas: 'Descargas PDF', Pronto: 'Vencen pronto', Compras: 'Compras Yape', Codigos: 'Por código', Panel: 'Dados en el panel' }[e] || e} <span class="c">${cuenta(e)}</span></button>`).join('');
+  const iM = meses.indexOf(PID.mes);
+  if (!PID.err) $('cdChips').insertAdjacentHTML('afterbegin', `<div class="cx-mes">
+      <button type="button" class="cx-mb" data-pmes="${esc(PID.mes ? (meses[iM + 1] || '') : (meses[0] || ''))}" ${PID.mes && iM === meses.length - 1 ? 'disabled' : ''} aria-label="Mes anterior">‹</button>
+      <select class="inp" id="pidMes"><option value="">Todos los meses</option>${meses.map(m => `<option value="${m}"${m === PID.mes ? ' selected' : ''}>${pidMesTxt(m)} · ${PID.lista.filter(a => pidMes(a) === m).length}</option>`).join('')}</select>
+      <button type="button" class="cx-mb" data-pmes="${esc(PID.mes && iM > 0 ? meses[iM - 1] : '')}" ${!PID.mes || iM <= 0 ? 'disabled' : ''} aria-label="Mes siguiente">›</button>
+    </div>`);
   $('cdChips').querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => { PID.filtro = ch.dataset.e; CD.mostrar = 0; renderPorId(); }));
+  const sm = $('pidMes'); if (sm) sm.addEventListener('change', () => { PID.mes = sm.value; CD.mostrar = 0; renderPorId(); });
+  $('cdChips').querySelectorAll('[data-pmes]').forEach(b => b.addEventListener('click', () => { PID.mes = b.dataset.pmes; CD.mostrar = 0; renderPorId(); }));
   if (PID.err) { $('cdList').innerHTML = `<div class="state-msg error">${esc(PID.err)}</div>`; return; }
   const q = $('cdBuscar').value.trim().toLowerCase();
-  const rows = L.filter(a => pasa(a, PID.filtro) && (!q || [a.jid, a.apodo, a.email, a.nota, etiquetaProd(a.producto)].join(' ').toLowerCase().includes(q)));
+  const rows = (q ? PID.lista : L).filter(a => pasa(a, PID.filtro) && (!q || [a.jid, a.apodo, a.email, a.nota, etiquetaProd(a.producto), a.yape && a.yape.id, a.yape && a.yape.codigo].join(' ').toLowerCase().includes(q)));
   if (!L.length) { $('cdList').innerHTML = '<div class="state-msg">Aún no diste nada por ID. El alumno te pasa su ID (Perfil → su tarjeta → copiar) y tú tocas <b>＋ Dar por ID</b>.</div>'; return; }
-  if (!rows.length) { $('cdList').innerHTML = '<div class="state-msg">Nada con ese filtro.</div>'; return; }
+  if (!rows.length) { $('cdList').innerHTML = `<div class="state-msg">${PID.mes ? 'Nada en ' + pidMesTxt(PID.mes) + ' con ese filtro.' : 'Nada con ese filtro.'}</div>`; return; }
   // Equipos que vale cada alumno: el más alto de sus accesos activos (0 = sin límite), igual que en Supabase
   const maxDe = u => {
     const m = L.filter(x => x.usuario === u && pidVigente(x)).map(x => x.max_equipos == null ? (PID.equipos || 0) : x.max_equipos);
@@ -825,17 +859,18 @@ function renderPorId() {
   };
   const tope = Math.max(60, CD.mostrar || 0), ver = rows.slice(0, tope);
   $('cdList').innerHTML = `<table class="cx-t sin-ck"><thead><tr><th></th><th>ID</th><th>Paquete</th><th>Alumno</th><th>Equipos</th><th>Vence</th><th></th></tr></thead><tbody>
-    ${ver.map(a => {
+    ${ver.map((a, i) => {
+      const dia = pidDia(a), sep = dia && dia !== pidDia(ver[i - 1] || {}) ? `<tr class="cx-dia"><td colspan="7">${esc(pidDiaTxt(dia))}<span>${ver.filter(x => pidDia(x) === dia).length}</span></td></tr>` : '';
       const max = maxDe(a.usuario), vig = pidVigente(a), eqs = pidEquipos(a);
       const sub = [esDescarga(a) ? (a.limite_dia ? a.limite_dia + ' descargas al día' : 'límite general de descargas') : '',
         a.max_equipos != null ? (a.max_equipos ? a.max_equipos + (a.max_equipos === 1 ? ' equipo' : ' equipos') : 'equipos sin límite') : ''].filter(Boolean).join(' · ');
       const det = CD.det === 'p:' + a.id ? `<tr class="cx-det"><td colspan="7">${eqs.length ? eqs.map(x => `<div class="cx-dev"><span>${cxIcoEquipo(x.equipo)}<span><b>${esc(x.equipo || 'Equipo')}</b> · último uso ${esc(fechaCorta(x.visto))}</span></span>
           <button class="rbtn" type="button" data-plib="${a.id}" data-disp="${esc(x.dispositivo)}">Liberar</button></div>`).join('') : '<div class="hint">Aún no entra en ningún equipo.</div>'}
         ${eqs.length > 1 ? `<div class="rfoot" style="margin-top:8px;"><button class="rbtn danger" type="button" data-plib="${a.id}" data-disp="">Liberar todos</button></div>` : ''}</td></tr>` : '';
-      return `<tr class="${vig ? '' : 'dim'}"><td></td>
+      return `${sep}<tr class="${vig ? '' : 'dim'}"><td></td>
         <td>${a.jid ? `<button class="cx-cod" type="button" data-copy="${esc(a.jid)}" title="Copiar ID">ID ${esc(a.jid)} ${CX_ICO.copiar}</button>` : '<span class="cx-cod">Sin ID</span>'}</td>
         <td class="cx-pq">${pidOrigTag(a)}<br>${esc(etiquetaProd(a.producto))}${sub ? `<small>${esc(sub)}</small>` : ''}</td>
-        <td class="cx-quien"><b>${esc(a.apodo || 'Sin apodo')}</b>${puedeTab('alumnos') ? `<button class="cx-lnk" type="button" data-cx-ficha="${esc(a.usuario)}">${esc(a.email || '')} · Ficha ›</button>` : `<small>${esc(a.email || '')}</small>`}${a.nota ? `<small>${esc(a.nota)}</small>` : ''}</td>
+        <td class="cx-quien"><b>${esc(a.apodo || 'Sin apodo')}</b>${puedeTab('alumnos') ? `<button class="cx-lnk" type="button" data-cx-ficha="${esc(a.usuario)}">${esc(a.email || '')} · Ficha ›</button>` : `<small>${esc(a.email || '')}</small>`}${a.nota ? `<small>${esc(a.nota)}</small>` : ''}${pidYape(a)}</td>
         <td class="cx-eq"><b>${eqs.length}</b> de ${max || '∞'}<div class="bar"><i style="width:${max ? Math.min(100, Math.round(eqs.length / max * 100)) : 0}%"></i></div></td>
         <td class="cx-v">${cxVence(a.vence, !vig)}</td>
         ${cxAcciones(String(a.id), vig ? 'Activo' : 'Vencido', !!a.vence, vig ? '' : 'Renovar')}</tr>${det}`;
