@@ -139,7 +139,8 @@ async function cargarCodigos() {
   $('cdList').innerHTML = '<div class="loader">Cargando códigos…</div>';
   try {
     cargarPorId();
-    const [r] = await Promise.all([api('codigos'), cargarLimites(), cargarDuenos()]);
+    const [r] = await Promise.all([codApi('codigos'), cargarLimites(), cargarDuenos()]);
+    if (r.duenos) CD.duenos = Object.assign({}, CD.duenos || {}, r.duenos);
     CD.lista = r.codigos || []; CD.config = r.config || CD.config; CD.hoy = r.hoy; CD.cargada = true;
     renderConfigAcceso(); renderCodigos();
     sincronizarDescargas();
@@ -327,7 +328,7 @@ function renderVista() {
   const v = CD.vista || 'codigos';
   box.innerHTML = `<div class="cx-sub">
     <button type="button" class="${v === 'codigos' ? 'on' : ''}" data-vista="codigos">Códigos<span class="c">${CD.lista.length}</span></button>
-    <button type="button" class="${v === 'id' ? 'on' : ''}" data-vista="id">Por ID<span class="c">${PID.err ? '!' : PID.lista.length}</span></button>
+    <button type="button" class="${v === 'id' ? 'on' : ''}" data-vista="id">Compras y por ID<span class="c">${PID.err ? '!' : PID.lista.length}</span></button>
     <button type="button" class="${v === 'ajustes' ? 'on' : ''}" data-vista="ajustes">Acceso libre y ajustes</button></div>
     <div class="cx-res" id="cdRes"${v === 'ajustes' ? ' hidden' : ''}></div>`;
   box.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => {
@@ -358,7 +359,7 @@ function renderCodigos() {
   const pasa = (c, e) => e === 'Todos' || (e === 'Descargas' ? esDescarga(c) : e === 'Pronto' ? pronto(c) : c.estado === e);
   const cuenta = e => L.filter(c => pasa(c, e)).length;
   const disp = L.reduce((s, c) => s + c.dispositivos.length, 0);
-  $('cdStats').innerHTML = `<b>${L.length}</b> código${L.length === 1 ? '' : 's'} · <b>${disp}</b> equipo${disp === 1 ? '' : 's'} registrados${CD.duenosErr ? ' · <span style="color:#FBBF24">para ver quién usa cada código falta correr supabase/87-codigos-duenos.sql</span>' : ''}`;
+  $('cdStats').innerHTML = `<b>${L.length}</b> código${L.length === 1 ? '' : 's'} · <b>${disp}</b> cuenta${disp === 1 ? '' : 's'} con código${CD.duenosErr ? ' · <span style="color:#FBBF24">para ver quién usa cada código falta correr supabase/87-codigos-duenos.sql</span>' : ''}`;
   $('cdRes').innerHTML = `<div><small>Activos</small><b style="color:#C6E000">${cuenta('Activo')}</b></div>
     <div><small>Llenos</small><b style="color:#38BDF8">${cuenta('Lleno')}</b></div>
     <div><small>Vencen en 7 días</small><b style="color:#FF9600">${cuenta('Pronto')}</b>${puedeTab('porvencer') ? '<button type="button" data-ir="porvencer">Ver en Por vencer ›</button>' : ''}</div>
@@ -376,7 +377,7 @@ function renderCodigos() {
   if (!L.length) { $('cdList').innerHTML = '<div class="state-msg">Aún no hay códigos. Crea uno con <b>Crear códigos</b> o trae los antiguos con <b>Importar</b>.</div>'; return; }
   if (!rows.length) { $('cdList').innerHTML = '<div class="state-msg">No hay códigos con ese filtro.</div>'; return; }
   const tope = Math.max(60, CD.mostrar || 0), ver = rows.slice(0, tope);
-  $('cdList').innerHTML = `<table class="cx-t"><thead><tr><th><button type="button" class="cx-ck${ver.every(c => CD.sel.has(c.codigo)) ? ' on' : ''}" data-cx-todos aria-label="Elegir todos"></button></th><th>Código</th><th>Paquete</th><th>Lo usa</th><th>Equipos</th><th>Vence</th><th></th></tr></thead><tbody>
+  $('cdList').innerHTML = `<table class="cx-t"><thead><tr><th><button type="button" class="cx-ck${ver.every(c => CD.sel.has(c.codigo)) ? ' on' : ''}" data-cx-todos aria-label="Elegir todos"></button></th><th>Código</th><th>Paquete</th><th>Lo usa</th><th>Cuentas</th><th>Vence</th><th></th></tr></thead><tbody>
     ${ver.map(c => {
       const usados = c.usosAnt + c.dispositivos.length, d = duenos(c), sel = CD.sel.has(c.codigo);
       const lim = esDescarga(c) ? (CD.limites[c.codigo] ? CD.limites[c.codigo] + ' descargas al día' : 'límite general de descargas') : '';
@@ -385,9 +386,9 @@ function renderCodigos() {
         : d.n === 1 ? `<b>${esc(d.lista[0].apodo || 'Sin apodo')}</b>${puedeTab('alumnos') ? `<button class="cx-lnk" type="button" data-cx-ficha="${esc(d.lista[0].usuario)}">${d.lista[0].jid ? 'ID ' + d.lista[0].jid + ' · ' : ''}Ficha ›</button>` : `<small>${d.lista[0].jid ? 'ID ' + d.lista[0].jid : ''}</small>`}${c.nota ? `<small>${esc(c.nota)}</small>` : ''}`
         : `<b>${d.n} cuentas</b><button class="cx-lnk" type="button" data-cx-det="q:${esc(c.codigo)}">Ver quiénes ›</button>${c.nota ? `<small>${esc(c.nota)}</small>` : ''}`;
       const det = CD.det === 'q:' + c.codigo ? `<tr class="cx-det"><td colspan="7">${d.lista.map(x => `<div class="cx-dev"><span><b>${esc(x.apodo || 'Sin apodo')}</b>${x.jid ? ' · ID ' + x.jid : ''} · ${esc(x.email || '')}</span>${puedeTab('alumnos') ? `<button class="rbtn" type="button" data-cx-ficha="${esc(x.usuario)}">Ficha</button>` : ''}</div>`).join('')}</td></tr>`
-        : CD.det === 'e:' + c.codigo ? `<tr class="cx-det"><td colspan="7">${c.dispositivos.length ? c.dispositivos.map(x => `<div class="cx-dev"><span>${cxIcoEquipo(x.equipo)}<span><b>${esc(x.equipo || 'Equipo')}</b> · activado ${esc(fechaCorta(x.alta))} · último uso ${esc(fechaCorta(x.ultimo))}</span></span>
-            <button class="rbtn" type="button" data-lib="${esc(c.codigo)}" data-id="${esc(x.id)}">Liberar</button></div>`).join('') : '<div class="hint">Aún no hay equipos registrados con este código.</div>'}
-          <div class="rfoot" style="margin-top:8px;">${c.usosAnt ? `<button class="rbtn" type="button" data-lib="${esc(c.codigo)}" data-id="anteriores">Reiniciar usos anteriores (${c.usosAnt})</button>` : ''}${usados ? `<button class="rbtn danger" type="button" data-lib="${esc(c.codigo)}" data-id="todos">Liberar todos</button>` : ''}</div></td></tr>` : '';
+        : CD.det === 'e:' + c.codigo ? `<tr class="cx-det"><td colspan="7">${c.dispositivos.length ? c.dispositivos.map(x => `<div class="cx-dev"><span>${cxIcoEquipo(x.equipo)}<span><b>${esc(x.equipo || 'Cuenta')}</b> · canjeado ${esc(fechaCorta(x.alta))}</span></span>
+            <button class="rbtn" type="button" data-lib="${esc(c.codigo)}" data-id="${esc(x.id)}">Quitar</button></div>`).join('') : '<div class="hint">Aún nadie canjeó este código.</div>'}
+          <div class="rfoot" style="margin-top:8px;">${c.usosAnt ? `<button class="rbtn" type="button" data-lib="${esc(c.codigo)}" data-id="anteriores">Reiniciar usos anteriores (${c.usosAnt})</button>` : ''}${usados ? `<button class="rbtn danger" type="button" data-lib="${esc(c.codigo)}" data-id="todos">Quitar a todos</button>` : ''}</div></td></tr>` : '';
       return `<tr class="${sel ? 'sel' : ''}${['Vencido', 'Desactivado'].includes(c.estado) ? ' dim' : ''}">
         <td><button type="button" class="cx-ck${sel ? ' on' : ''}" data-cx-sel="${esc(c.codigo)}" aria-label="Elegir"></button></td>
         <td><button class="cx-cod" type="button" data-copy="${esc(c.codigo)}" title="Copiar código">${esc(c.codigo)} ${CX_ICO.copiar}</button></td>
@@ -403,7 +404,7 @@ function renderCodigos() {
       <button type="button" data-cx-lote="apagar">Apagar</button><button type="button" class="r" data-cx-lote="borrar">Borrar</button><button type="button" class="x" data-cx-lote="nada">Quitar selección</button></div>` : ''}`;
   if (CD.menu && $('cxMenu')) {
     const c = L.find(x => x.codigo === CD.menu);
-    if (c) $('cxMenu').innerHTML = `<button type="button" data-cx-m="editar">Editar</button><button type="button" data-cx-m="equipos">Equipos (${c.dispositivos.length})</button>
+    if (c) $('cxMenu').innerHTML = `<button type="button" data-cx-m="editar">Editar</button><button type="button" data-cx-m="equipos">Cuentas (${c.dispositivos.length})</button>
       <button type="button" data-cx-m="msg">Copiar mensaje</button><button type="button" data-cx-m="apagar">${c.activo === false ? 'Prender' : 'Apagar'}</button><button type="button" class="r" data-cx-m="borrar">Borrar</button>`;
   }
 }
@@ -411,7 +412,7 @@ function renderCodigos() {
 // Guardar un código en la hoja con cambios (vence, activo) y avisar a la cuenta del alumno
 async function cxGuardarCod(c, cambios) {
   const datos = { producto: c.producto, max: c.max, vence: c.vence || '', nota: c.nota || '', editar: c.codigo, activo: c.activo !== false, ...cambios };
-  await api('guardarCodigo', { datos: JSON.stringify(datos) });
+  await codApi('guardarCodigo', datos);
   Object.assign(c, { vence: datos.vence, activo: datos.activo });
   c.estado = !c.activo ? 'Desactivado' : (c.vence && CD.hoy && CD.hoy > c.vence) ? 'Vencido' : (c.max > 0 && c.usosAnt + c.dispositivos.length >= c.max) ? 'Lleno' : 'Activo';
   if ('vence' in cambios && typeof fxRpc === 'function') fxRpc('codigo_cuenta_vence', { p_codigo: c.codigo, p_vence: datos.vence }).catch(() => {});
@@ -448,7 +449,7 @@ async function cxLote(accion) {
       <div class="mfoot"><button type="button" class="btn-ghost" data-x>Cancelar</button><button type="button" class="btn-main" id="fxOk" style="background:#FF4B4B;box-shadow:0 4px 0 #a32b2b;color:#fff">Borrar</button></div>`);
     m.o.querySelector('#fxOk').addEventListener('click', () => {
       m.cerrar();
-      correr('Borrando', async c => { await api('borrarCodigo', { codigo: c.codigo }); CD.lista = CD.lista.filter(x => x !== c); CD.sel.delete(c.codigo); });
+      correr('Borrando', async c => { await codApi('borrarCodigo', { codigo: c.codigo }); CD.lista = CD.lista.filter(x => x !== c); CD.sel.delete(c.codigo); });
     });
   }
 }
@@ -506,7 +507,7 @@ $('cdList').addEventListener('click', async e => {
     }
     if (d.cxM === 'borrar') {
       if (b.dataset.seguro !== '1') { CD.menu = key; b.dataset.seguro = '1'; b.textContent = '¿Seguro? Toca otra vez'; return; }
-      try { await api('borrarCodigo', { codigo: c.codigo }); CD.lista = CD.lista.filter(x => x !== c); CD.sel && CD.sel.delete(c.codigo); toast('Código borrado'); sincronizarDescargas(); }
+      try { await codApi('borrarCodigo', { codigo: c.codigo }); CD.lista = CD.lista.filter(x => x !== c); CD.sel && CD.sel.delete(c.codigo); toast('Código borrado'); sincronizarDescargas(); }
       catch (er) { toast(er.message, true); }
       renderCodigos(); return;
     }
@@ -515,7 +516,7 @@ $('cdList').addEventListener('click', async e => {
     const todos = d.id === 'todos';
     if (todos && !b.classList.contains('confirm')) { b.classList.add('confirm'); b.textContent = '¿Seguro? Toca otra vez'; return; }
     b.disabled = true;
-    try { await api('liberar', { codigo: d.lib, id: d.id }); toast(todos ? 'Todos los equipos liberados: pedirán el código otra vez' : d.id === 'anteriores' ? 'Usos anteriores reiniciados' : 'Equipo liberado: pedirá el código otra vez'); await cargarCodigos(); }
+    try { await codApi('liberar', { codigo: d.lib, id: d.id }); toast(todos ? 'Quitado a todas las cuentas: tendrán que escribir el código otra vez' : d.id === 'anteriores' ? 'Usos anteriores reiniciados' : 'Quitado a esa cuenta: se le cierra en unos segundos'); await cargarCodigos(); }
     catch (er) { toast(er.message, true); b.disabled = false; }
     return;
   }
@@ -605,7 +606,7 @@ function editarCodigo(orig) {
       ${CD.limErr ? `<div class="hint" style="color:var(--red);margin-top:6px;">${esc(CD.limErr)}</div>` : ''}
     </div>
     <div class="cdgrid">
-      <label>Dispositivos<input class="inp" id="cdMax" type="number" min="1" max="10000" value="${orig ? (orig.max || 2) : 2}"></label>
+      <label title="Cuántos alumnos pueden canjearlo. Cada uno lo usa en su cuenta, en 1 equipo a la vez.">Cuentas (alumnos)<input class="inp" id="cdMax" type="number" min="1" max="10000" value="${orig ? (orig.max || 1) : 1}"></label>
       <label class="ck" style="align-self:end;"><input type="checkbox" id="cdSinLim" ${orig && !orig.max ? 'checked' : ''}>Sin límite</label>
       <label>Vence (opcional)<input class="inp" id="cdVence" type="date" value="${orig ? esc(orig.vence) : ''}"></label>
     </div>
@@ -668,7 +669,7 @@ function editarCodigo(orig) {
     const conDescarga = esDescarga(datos), limite = conDescarga ? Math.min(500, Math.max(0, parseInt(o.querySelector('#cdLimDia').value, 10) || 0)) : 0;
     const btn = o.querySelector('#cdSave'); btn.disabled = true; btn.innerHTML = '<span class="spin-s"></span> Guardando…';
     try {
-      const r = await api('guardarCodigo', { datos: JSON.stringify(datos) });
+      const r = await codApi('guardarCodigo', datos);
       // El código ya quedó guardado; si el límite falla se avisa sin perder el código
       let avisoLim = '';
       const cods = orig ? [orig.codigo] : r.creados;
@@ -730,7 +731,7 @@ function importarCodigos() {
   o.querySelector('#impOk').addEventListener('click', async () => {
     const b = o.querySelector('#impOk'); b.disabled = true; b.innerHTML = '<span class="spin-s"></span> Importando…';
     try {
-      const r = await api('importarCodigos', { filas: JSON.stringify(filas) });
+      const r = await codApi('importarCodigos', filas);
       cerrar(); await cargarCodigos();
       toast(`${r.importados} importado${r.importados === 1 ? '' : 's'}` + (r.saltados.length ? ` · ${r.saltados.length} saltado${r.saltados.length === 1 ? '' : 's'} (ya existían o no son válidos)` : ''));
     } catch (e) { b.disabled = false; b.textContent = 'Importar'; const er = o.querySelector('#impErr'); er.textContent = e.message; er.classList.add('show'); }
@@ -745,6 +746,35 @@ const PID_FALTA = 'Falta correr supabase/70-acceso-por-id.sql en Supabase.';
 const pidError = e => /(could not find|does not exist|schema cache).*acceso_id_|acceso_id_.*(could not find|does not exist|schema cache)/i.test(e && e.message || '') ? PID_FALTA
   : /no autorizado/.test(e && e.message || '') ? 'Tu cuenta no tiene permiso de Códigos.'
   : (e && e.message) || 'Entra al panel con tu cuenta de Google para dar acceso por ID.';
+/* ---------- Códigos en Supabase (supabase/177-codigos-en-supabase.sql) ----------
+   Mismas respuestas que daba el Google Sheet para que la pantalla no cambie.
+   «dispositivos» ahora son las CUENTAS que canjearon el código.
+   El «Acceso libre y ajustes» sigue en el Apps Script. */
+const COD_FALTA = 'Falta correr supabase/177-codigos-en-supabase.sql en Supabase.';
+const codError = e => /(could not find|does not exist|schema cache)/i.test(e && e.message || '') && /codigo/i.test(e && e.message || '') ? new Error(COD_FALTA) : e;
+async function codApi(accion, d) {
+  try {
+    if (accion === 'codigos') {
+      const [lista, hoja] = await Promise.all([pidRpc('codigos_lista'), api('codigos').catch(() => ({}))]);
+      const hoy = lista.hoy, duenos = {};
+      const codigos = (lista.codigos || []).map(c => {
+        const cuentas = c.cuentas || [];
+        duenos[c.codigo] = { n: cuentas.length, lista: cuentas.map(u => ({ usuario: u.usuario, apodo: u.apodo, jid: u.jid, email: u.email })) };
+        const x = { codigo: c.codigo, producto: c.producto, max: c.max, usosAnt: c.usosAnt || 0, nota: c.nota || '', vence: c.vence || '', activo: c.activo !== false, creado: c.creado,
+          dispositivos: cuentas.map(u => ({ id: u.usuario, alta: u.alta, ultimo: u.alta, equipo: (u.apodo || 'Sin apodo') + (u.jid ? ' · ID ' + u.jid : '') + (u.email ? ' · ' + u.email : '') })) };
+        x.estado = !x.activo ? 'Desactivado' : (x.vence && hoy > x.vence) ? 'Vencido' : (x.max > 0 && x.usosAnt + x.dispositivos.length >= x.max) ? 'Lleno' : 'Activo';
+        return x;
+      });
+      return { codigos, duenos, hoy, config: hoja.config || CD.config };
+    }
+    if (accion === 'guardarCodigo') return await pidRpc('codigo_guardar', { p: d });
+    if (accion === 'borrarCodigo') return await pidRpc('codigo_borrar', { p_codigo: d.codigo });
+    if (accion === 'liberar') return await pidRpc('codigo_liberar', { p_codigo: d.codigo, p_id: d.id });
+    if (accion === 'importarCodigos') return await pidRpc('codigos_importar', { p: d });
+  } catch (e) { throw codError(e); }
+  throw new Error('Acción no válida');
+}
+
 async function pidRpc(fn, args) {
   const r = await (await MCAuth.listo).rpc(fn, args || {});
   if (r.error) throw r.error;
@@ -759,22 +789,29 @@ async function cargarPorId() {
 }
 const pidVigente = a => !a.vence || !PID.hoy || a.vence >= PID.hoy;
 const pidEquipos = a => Array.isArray(a.equipos) ? a.equipos : [];
+// De dónde salió cada acceso (por su nota): compra con Yape (Tienda/Planes), prueba en revisión, código canjeado o dado en el panel
+const PID_ORIG = { Compra: ['Compra Yape', '#C6E000'], Prueba: ['Prueba (en revisión)', '#FF9600'], Codigo: ['Código', '#38BDF8'], Panel: ['Dado en el panel', '#A99FC8'] };
+const pidOrigen = a => /^Prueba Yape/.test(a.nota || '') ? 'Prueba' : /^Yape /.test(a.nota || '') ? 'Compra' : /^Código /.test(a.nota || '') ? 'Codigo' : 'Panel';
+const pidOrigTag = a => { const [t, col] = PID_ORIG[pidOrigen(a)]; return `<span class="cx-e" style="background:${col}22;color:${col};margin:0 0 4px;display:inline-block">${t}</span>`; };
+
 function renderPorId() {
   renderVista();
   if (CD.vista !== 'id') return;
   const L = PID.lista;
   const pronto = a => pidVigente(a) && a.vence && cxDias(a.vence) <= 7;
-  const pasa = (a, e) => e === 'Todos' || (e === 'Activos' ? pidVigente(a) : e === 'Vencidos' ? !pidVigente(a) : e === 'Pronto' ? pronto(a) : esDescarga(a));
+  const pasa = (a, e) => e === 'Todos' || (e === 'Activos' ? pidVigente(a) : e === 'Vencidos' ? !pidVigente(a) : e === 'Pronto' ? pronto(a)
+    : e === 'Compras' ? /Compra|Prueba/.test(pidOrigen(a)) : e === 'Codigos' ? pidOrigen(a) === 'Codigo' : e === 'Panel' ? pidOrigen(a) === 'Panel' : esDescarga(a));
   const cuenta = e => L.filter(a => pasa(a, e)).length;
-  if (!['Todos', 'Activos', 'Pronto', 'Vencidos', 'Descargas'].includes(PID.filtro)) PID.filtro = 'Todos';
+  const FILTROS = ['Todos', 'Compras', 'Codigos', 'Panel', 'Activos', 'Pronto', 'Vencidos', 'Descargas'];
+  if (!FILTROS.includes(PID.filtro)) PID.filtro = 'Todos';
   const eqUso = L.reduce((s, a) => s + pidEquipos(a).length, 0);
-  $('cdStats').innerHTML = PID.err ? '' : `<b>${L.length}</b> accesos dados por ID, sin código`;
+  $('cdStats').innerHTML = PID.err ? '' : `<b>${L.length}</b> planes en cuentas · <b>${cuenta('Compras')}</b> comprados con Yape · <b>${cuenta('Codigos')}</b> por código · <b>${cuenta('Panel')}</b> dados en el panel`;
   $('cdRes').innerHTML = PID.err ? '' : `<div><small>Activos</small><b style="color:#C6E000">${cuenta('Activos')}</b></div>
     <div><small>Vencen en 7 días</small><b style="color:#FF9600">${cuenta('Pronto')}</b>${puedeTab('porvencer') ? '<button type="button" data-ir="porvencer">Ver en Por vencer ›</button>' : ''}</div>
     <div><small>Vencidos</small><b style="color:#9A9A9A">${cuenta('Vencidos')}</b></div>
     <div><small>Equipos en uso</small><b style="color:#38BDF8">${eqUso}</b></div>`;
-  $('cdChips').innerHTML = PID.err ? '' : ['Todos', 'Activos', 'Pronto', 'Vencidos', 'Descargas'].map(e =>
-    `<button type="button" class="chip st ${e === PID.filtro ? 'on' : ''}" data-e="${e}">${{ Descargas: 'Descargas PDF', Pronto: 'Vencen pronto' }[e] || e} <span class="c">${cuenta(e)}</span></button>`).join('');
+  $('cdChips').innerHTML = PID.err ? '' : FILTROS.map(e =>
+    `<button type="button" class="chip st ${e === PID.filtro ? 'on' : ''}" data-e="${e}">${{ Descargas: 'Descargas PDF', Pronto: 'Vencen pronto', Compras: 'Compras Yape', Codigos: 'Por código', Panel: 'Dados en el panel' }[e] || e} <span class="c">${cuenta(e)}</span></button>`).join('');
   $('cdChips').querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => { PID.filtro = ch.dataset.e; CD.mostrar = 0; renderPorId(); }));
   if (PID.err) { $('cdList').innerHTML = `<div class="state-msg error">${esc(PID.err)}</div>`; return; }
   const q = $('cdBuscar').value.trim().toLowerCase();
@@ -797,7 +834,7 @@ function renderPorId() {
         ${eqs.length > 1 ? `<div class="rfoot" style="margin-top:8px;"><button class="rbtn danger" type="button" data-plib="${a.id}" data-disp="">Liberar todos</button></div>` : ''}</td></tr>` : '';
       return `<tr class="${vig ? '' : 'dim'}"><td></td>
         <td>${a.jid ? `<button class="cx-cod" type="button" data-copy="${esc(a.jid)}" title="Copiar ID">ID ${esc(a.jid)} ${CX_ICO.copiar}</button>` : '<span class="cx-cod">Sin ID</span>'}</td>
-        <td class="cx-pq">${esc(etiquetaProd(a.producto))}${sub ? `<small>${esc(sub)}</small>` : ''}</td>
+        <td class="cx-pq">${pidOrigTag(a)}<br>${esc(etiquetaProd(a.producto))}${sub ? `<small>${esc(sub)}</small>` : ''}</td>
         <td class="cx-quien"><b>${esc(a.apodo || 'Sin apodo')}</b>${puedeTab('alumnos') ? `<button class="cx-lnk" type="button" data-cx-ficha="${esc(a.usuario)}">${esc(a.email || '')} · Ficha ›</button>` : `<small>${esc(a.email || '')}</small>`}${a.nota ? `<small>${esc(a.nota)}</small>` : ''}</td>
         <td class="cx-eq"><b>${eqs.length}</b> de ${max || '∞'}<div class="bar"><i style="width:${max ? Math.min(100, Math.round(eqs.length / max * 100)) : 0}%"></i></div></td>
         <td class="cx-v">${cxVence(a.vence, !vig)}</td>

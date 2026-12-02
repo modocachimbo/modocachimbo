@@ -329,8 +329,31 @@
   }
 
   // Activa un código. producto = página actual (o '' desde el inicio)
+  // Primero Supabase (supabase/177): el código se canjea y queda como plan de la cuenta.
+  // Si no está en Supabase (o no hay cuenta), sigue el Google Sheet de siempre.
   function activar(codigo, x) {
     codigo = String(codigo || '').toUpperCase().replace(/\s+/g, '');
+    return canjear(codigo, x).then(function (r) { return r || activarEnHoja(codigo, x); });
+  }
+  function canjear(codigo, x) {
+    if (LIBRE || !codigo) return Promise.resolve(null);
+    return cuenta().then(function (c) {
+      if (!c) return null;
+      return c.rpc('canjear_codigo', { p_codigo: codigo }).then(function (r) {
+        if (r.error || !r.data) return null;          // sin supabase/177 todavía: va al Sheet
+        var d = r.data;
+        if (!d.ok && (d.motivo === 'no-existe' || d.motivo === 'sin-cuenta')) return null;
+        if (!d.ok) return { ok: false, motivo: d.motivo, mensaje: d.mensaje };
+        // Ya es un plan de su cuenta: se trae al toque
+        return refrescarID(true, true).then(function () {
+          var res = { ok: true, codigo: d.codigo, producto: d.producto, vence: d.vence || '', porId: true, mensaje: d.mensaje };
+          if (x && !idCubre(x) && idEstado().permitido) { res.ok = false; res.mensaje = 'Tu código quedó activado en tu cuenta, pero es para otro paquete.'; }
+          return res;
+        });
+      }, function () { return null; });
+    });
+  }
+  function activarEnHoja(codigo, x) {
     return jsonp2({ action: 'activar', codigo: codigo, producto: puerta(x || ''), dispositivo: dispositivo(), equipo: equipo() })
       .then(function (r) {
         if (r && r.ok) {

@@ -160,7 +160,7 @@ function fxOps(caja, alElegir) {
 async function fxCodigos() {
   if (CD.cargada) return CD.lista;
   if (!PASS) return null;
-  try { const r = await api('codigos'); CD.lista = r.codigos || []; CD.hoy = r.hoy; CD.cargada = true; return CD.lista; }
+  try { const r = await codApi('codigos'); CD.lista = r.codigos || []; CD.hoy = r.hoy; CD.cargada = true; return CD.lista; }
   catch (e) { return null; }
 }
 
@@ -361,7 +361,7 @@ function fxExtender(x, quien, despues) {
       else {
         const c = x.hoja; if (!c) throw new Error('Entra al panel con la contraseña para alargar códigos.');
         vence = fxSumar(c.vence, dias);
-        await api('guardarCodigo', { datos: JSON.stringify({ producto: c.producto, max: c.max, vence, nota: c.nota || '', editar: c.codigo, activo: true }) });
+        await codApi('guardarCodigo', { producto: c.producto, max: c.max, vence, nota: c.nota || '', editar: c.codigo, activo: true });
         Object.assign(c, { vence, activo: true, estado: 'Activo' });
         fxRpc('codigo_cuenta_vence', { p_codigo: c.codigo, p_vence: vence }).catch(() => {});
         if (typeof esDescarga === 'function' && esDescarga(c) && typeof sincronizarDescargas === 'function') sincronizarDescargas();
@@ -517,7 +517,7 @@ document.addEventListener('click', async e => {
     return;
   }
   if (b.dataset.libCod) {
-    try { await api('liberar', { codigo: b.dataset.libCod, id: b.dataset.libDev }); CD.cargada = false; toast('Equipo liberado: pedirá el código otra vez'); abrirFicha(a.usuario); } catch (er) { toast(er.message || 'No se pudo', true); }
+    try { await codApi('liberar', { codigo: b.dataset.libCod, id: b.dataset.libDev }); CD.cargada = false; toast('Código quitado a esta cuenta'); abrirFicha(a.usuario); } catch (er) { toast(er.message || 'No se pudo', true); }
   }
 });
 
