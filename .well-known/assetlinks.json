@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.modocachimbo.app",
+      "sha256_cert_fingerprints": [
+        "CC:F7:0C:46:F5:89:74:AD:0D:C2:F3:E6:03:A7:A4:8A:1C:DB:1B:48:EE:78:C7:78:80:73:9A:74:FF:D0:B8:64",
+        "2A:52:73:7D:0F:50:3F:8E:E8:12:5D:82:CF:AF:EB:80:2A:55:2D:BB:48:88:AC:45:F7:8D:63:23:7F:D5:9B:8D"
+      ]
+    }
+  }
+]
