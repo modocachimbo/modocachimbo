@@ -60,6 +60,17 @@
     }
     return renovando;
   }
+  // Candado de la sesión con tope de 4 s. Supabase pide la sesión con un candado del navegador antes de
+  // CADA consulta; en algunos celulares (iPhone al volver de segundo plano, la app y el navegador a la vez)
+  // ese candado se queda tomado por una renovación colgada y TODAS las consultas esperan para siempre
+  // («Cargando…» sin fin, duelos congelados). Si en 4 s no se libera, se sigue sin esperarlo.
+  function candadoSesion(nombre, espera, fn) {
+    var L = typeof navigator !== 'undefined' && navigator.locks;
+    if (!L || !L.request || typeof AbortController === 'undefined') return Promise.resolve().then(fn);
+    var ctrl = new AbortController(), tomado = false, t = setTimeout(function () { if (!tomado) ctrl.abort(); }, 4000);
+    return L.request(nombre, { mode: 'exclusive', signal: ctrl.signal }, function () { tomado = true; clearTimeout(t); return fn(); })
+      .catch(function (e) { clearTimeout(t); if (!tomado && e && e.name === 'AbortError') return fn(); throw e; });
+  }
   function fetchConRenovar(url, init) {
     var u = String(url && url.url || url);
     return fetch(url, init).then(function (res) {
@@ -79,7 +90,7 @@
   var listo = (CFG.SUPABASE_URL && CFG.SUPABASE_KEY ? cargarSDK() : Promise.reject(new Error('sin-config')))
     .then(function () {
       cliente = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, {
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: candadoSesion },
         global: { fetch: fetchConRenovar }
       });
       cliente.auth.onAuthStateChange(function (evento, s) {
