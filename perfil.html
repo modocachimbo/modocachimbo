@@ -1898,7 +1898,10 @@ html[data-modo="claro"] select option { background: #F1EFF6 !important; }
           caja.innerHTML = '<div class="sp-n"><small>Puesto</small><b>?</b><span>en tu carrera</span></div><div class="sp-tx"><h3>Tu puesto en <em>Simulacro</em></h3><p>Pon tu carrera en tu perfil para ver en qué puesto estás frente a los que postulan a lo mismo que tú.</p></div><span class="sp-top">Poner carrera</span>';
           caja.hidden = false; return;
         }
-        if (!d.n || !d.puesto) return;   // no dio simulacro: no se muestra
+        if (!d.n || !d.puesto) {   // aún no da simulacro: lo invitamos a dar uno
+          caja.innerHTML = '<div class="sp-n"><small>Puesto</small><b>?</b><span>en tu carrera</span></div><div class="sp-tx"><h3>Tu puesto en <em>Simulacro</em></h3><p>Aún no das ningún simulacro. Realiza uno para ver en qué puesto estás frente a los que postulan a tu misma carrera.</p></div><span class="sp-top">Dar simulacro</span>';
+          caja.hidden = false; return;
+        }
         var car = '<b style="color:#fff">' + esc(d.carrera) + '</b>';
         var top = Math.max(1, Math.round(d.puesto / d.n * 100)), pos = d.n > 1 ? 100 - (d.puesto - 1) / (d.n - 1) * 100 : 100;
         var txt = d.n === 1 ? 'Por ahora eres el único de ' + car + ' con simulacro. ¡Defiende el primer lugar!'
