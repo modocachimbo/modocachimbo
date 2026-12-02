@@ -249,7 +249,7 @@
   function iniciar(intento) {
     intento = intento || 0;
     if (!window.MCCorazones && intento < 40) { setTimeout(function () { iniciar(intento + 1); }, 250); return; }
-    var pagina = location.pathname.replace(/^.*\//, '');
+    var pagina = location.pathname.replace(/^.*\//, '').replace(/(^|\/)([^\/.]+)$/, '$1$2.html');
     if (pagina === '' || pagina === 'index.html') enInicio();
     else if (pagina === 'perfil.html') enPerfil();
   }

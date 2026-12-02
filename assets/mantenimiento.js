@@ -82,7 +82,7 @@
     cursos: { n: 'los Libros y cursos', re: /^(?!examenes\/|assets\/|panel\/|areas\/)[a-z-]+\// },
     vocabulario: { n: 'Vocabulario y Flashcards', re: /^(vocabulario|tarjetas)\.html/ }
   };
-  var RUTA = (function () { var h = location.href.split(/[?#]/)[0]; return h.indexOf(BASE) === 0 ? h.slice(BASE.length) : location.pathname.replace(/^\/+/, ''); })();
+  var RUTA = (function () { var h = location.href.split(/[?#]/)[0]; return (h.indexOf(BASE) === 0 ? h.slice(BASE.length) : location.pathname.replace(/^\/+/, '')).replace(/(^|\/)([^\/.]+)$/, '$1$2.html'); })();
   var EN_INICIO = RUTA === '' || RUTA === 'index.html';
   function partes(c) { return (c && c.secciones || []).filter(function (k) { return PARTES[k]; }); }
   function aplicaAqui(c) {

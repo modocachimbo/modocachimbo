@@ -73,7 +73,7 @@
   // Solo rutas internas del sitio (evita mandar a otra web)
   function destino() {
     var v = new URLSearchParams(location.search).get('volver') || '';
-    return /^[a-z0-9][a-z0-9\-\/._]*\.html(\?[a-z0-9=&%._\-]*)?$/i.test(v) && v.indexOf('..') < 0 ? v : '';
+    return /^[a-z0-9][a-z0-9\-\/._]*(\.html)?(\?[a-z0-9=&%._\-]*)?$/i.test(v) && v.indexOf('..') < 0 ? v : '';
   }
   function seguir() {
     var d = destino();

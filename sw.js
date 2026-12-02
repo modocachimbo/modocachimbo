@@ -80,7 +80,7 @@ async function primeroGuardado(req) {
   return r;
 }
 
-// Lo guardado para esta página: exacta, sin ?…, y «./» ↔ «index.html»
+// Lo guardado para esta página: exacta, sin ?…, «./» ↔ «index.html» y «/perfil» ↔ «/perfil.html»
 async function guardadaDe(req, c) {
   const pagina = req.mode === 'navigate';
   let hit = await c.match(req) || await enPaquete(req);
@@ -88,7 +88,9 @@ async function guardadaDe(req, c) {
   hit = await c.match(req, { ignoreSearch: true }) || await enPaquete(req, { ignoreSearch: true });
   if (hit) return hit;
   const u = new URL(req.url);
-  const otra = u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname.endsWith('/index.html') ? u.pathname.slice(0, -10) : null;
+  // «./» ↔ «index.html» y «/perfil» ↔ «/perfil.html» (direcciones sin .html)
+  const p = u.pathname, ult = p.slice(p.lastIndexOf('/') + 1);
+  const otra = p.endsWith('/') ? p + 'index.html' : p.endsWith('/index.html') ? p.slice(0, -10) : p.endsWith('.html') ? p.slice(0, -5) : ult.indexOf('.') < 0 ? p + '.html' : null;
   if (!otra) return undefined;
   const alt = new URL(otra, u.origin).href;
   return await c.match(alt, { ignoreSearch: true }) || await enPaquete(new Request(alt), { ignoreSearch: true });

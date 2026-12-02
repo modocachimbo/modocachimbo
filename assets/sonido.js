@@ -169,8 +169,8 @@
   // Qué suena al tocar cada cosa de la web (si el enlace no trae su propio data-mc-nav)
   var EN_AREA = /\/areas\//.test(location.pathname);
   // Flashcards trae sus propios sonidos: ahí solo suenan retroceder y la casita
-  var EN_TARJETAS = /\/tarjetas\.html$/.test(location.pathname);
-  var EN_SIMULACRO = /\/simulacro\.html$/.test(location.pathname);
+  var EN_TARJETAS = /\/tarjetas(\.html)?$/.test(location.pathname);
+  var EN_SIMULACRO = /\/simulacro(\.html)?$/.test(location.pathname);
   function tipoDe(a) {
     if (a.matches('a.back, a.home-btn, a.volver, a.logo')) return 'volver';
     // Tutorial: Siguiente con la burbuja, Atrás y Saltar como retroceder, ¡Listo! con campanitas

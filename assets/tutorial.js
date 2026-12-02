@@ -71,7 +71,7 @@
     biblioteca: '#grupos .estante', coleccion: '#conSesion', perfil: '#conSesion' };
 
   function pagina() {
-    var rel = location.pathname.slice(ROOT.pathname.length).replace(/^\/+/, '');
+    var rel = location.pathname.slice(ROOT.pathname.length).replace(/^\/+/, '').replace(/(^|\/)([^\/.]+)$/, '$1$2.html');   // /perfil = /perfil.html
     var seg = rel.split('/'), resto = seg.slice(1).join('/');
     if (rel === '' || rel === 'index.html') return 'inicio';
     if (rel === 'simulacro.html') return 'simulacro';

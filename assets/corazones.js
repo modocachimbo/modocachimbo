@@ -19,7 +19,7 @@
 
   /* ---------- ¿Qué página es? ---------- */
   var rel = location.href.replace(/[?#].*$/, '');
-  rel = rel.indexOf(BASE) === 0 ? rel.slice(BASE.length) : '';
+  rel = rel.indexOf(BASE) === 0 ? rel.slice(BASE.length).replace(/(^|\/)([^\/.]+)$/, '$1$2.html') : '';
   var PAG = (function () {
     var m;
     if ((m = /^([a-z0-9-]+)\/libros\/quiz\.html$/.exec(rel))) return { fuente: 'libro', curso: m[1] };

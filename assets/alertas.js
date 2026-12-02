@@ -73,7 +73,7 @@
 
   /* ---------- Contexto de la página ---------- */
   function contexto() {
-    var rel = location.pathname.slice(ROOT.pathname.length).replace(/^\/+/, '');
+    var rel = location.pathname.slice(ROOT.pathname.length).replace(/^\/+/, '').replace(/(^|\/)([^\/.]+)$/, '$1$2.html');   // /perfil = /perfil.html
     var seg = rel.split('/');
     var q = new URLSearchParams(location.search);
     var ctx = { pagina: null, carpeta: null, anio: q.get('year') || null, tema: q.get('tema') || null };

@@ -91,7 +91,7 @@
     };
     // ¿Hay un ejercicio, flashcards o duelo a medias? (recargar haría perder lo avanzado)
     var aMedias = function () {
-      if (/duelo\.html$/.test(location.pathname)) return true;
+      if (/duelo(\.html)?$/.test(location.pathname)) return true;
       return ['quizBody', 'juego'].some(function (id) { var e = document.getElementById(id); return e && !e.hidden && e.offsetParent !== null; });
     };
     var avisar = function () {
