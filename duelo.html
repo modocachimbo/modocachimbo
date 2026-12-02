@@ -511,6 +511,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" media="print" onload="this.media='all'">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="document.dispatchEvent(new Event('mc:katex'))"></script>
+<link rel="preconnect" href="https://tvcrhogybfxphpzpjnis.supabase.co" crossorigin>
 <script src="assets/mc-config.js"></script>
 <script src="assets/acceso.js"></script>
 <script src="assets/candado.js" data-producto="duelo" data-nombre="Duelos" data-volver="index.html"></script>
@@ -2107,6 +2108,22 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   function rpc(nombre, args) {
     return MCAuth.listo.then(c => c.rpc(nombre, args || {})).then(r => { if (r.error) throw r.error; return r.data; });
   }
+  // En el juego (responder, marcador en vivo, comodines): va directo al servidor con la sesión que ya hay,
+  // sin pasar por la revisión de sesión de Supabase antes de cada pedido (más rápido y no se cuelga).
+  // Si la sesión venció (401), usa el camino normal, que la renueva.
+  function rpcRapido(nombre, args) {
+    const C = window.MC_CONFIG || {}, tk = window.MCAuth && MCAuth.token && MCAuth.token();
+    if (!tk || !C.SUPABASE_URL || !C.SUPABASE_KEY || typeof fetch !== 'function') return rpc(nombre, args);
+    return fetch(C.SUPABASE_URL + '/rest/v1/rpc/' + nombre, {
+      method: 'POST', body: JSON.stringify(args || {}),
+      headers: { apikey: C.SUPABASE_KEY, Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json', Accept: 'application/json' }
+    }).then(r => r.text().then(t => {
+      if (r.status === 401) return rpc(nombre, args);
+      let d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {}
+      if (!r.ok) { const e = new Error((d && (d.message || d.error)) || 'Error ' + r.status); e.code = d && d.code; throw e; }
+      return d;
+    }));
+  }
   function textoError(e) {
     const m = String((e && e.message) || e || '');
     if (/Could not find the function|does not exist|PGRST202/i.test(m + (e && e.code))) return 'Los duelos aún no están activados. Avísale a Modo Cachimbo.';
@@ -3300,7 +3317,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const cod = G.codigo;
     cdT = setInterval(siVisible(() => {
       if (!G || G.codigo !== cod || $('juego').hidden) { clearInterval(cdT); return; }
-      rpc('duelo_cierre', { p_codigo: cod }).then(x => { if (x && x.cancelado && G && G.codigo === cod && !$('juego').hidden) cerrarPorCancelar(x); }).catch(() => {});
+      rpcRapido('duelo_cierre', { p_codigo: cod }).then(x => { if (x && x.cancelado && G && G.codigo === cod && !$('juego').hidden) cerrarPorCancelar(x); }).catch(() => {});
     }), 5000);
   }
   $('cancelarDuelo').addEventListener('click', () => {
@@ -3536,7 +3553,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     let r;
     for (let intento = 0; intento < 3 && !r; intento++) {
       // Si la conexión se queda colgada, no se congela: a los 9 s reintenta (si ya llegó, el servidor dice «repetida» y se sincroniza)
-      try { r = await Promise.race([rpc('responder_duelo', { p_codigo: G.codigo, p_i: G.actual, p_op: aOriginal(qDe(G.actual), op) }),
+      try { r = await Promise.race([rpcRapido('responder_duelo', { p_codigo: G.codigo, p_i: G.actual, p_op: aOriginal(qDe(G.actual), op) }),
         new Promise((_, no) => setTimeout(() => no(new Error('Tu conexión está lenta.')), 9000))]); }
       catch (e) {
         if (/terminaste/i.test(e.message || '')) { clearInterval(tic); await recargar(); mostrarResultado(); return; }
@@ -3616,7 +3633,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const i = G.actual;
     $('cbar').querySelectorAll('button').forEach(x => { x.disabled = true; });
     let r;
-    try { r = await rpc('usar_comodin', n ? { p_codigo: G.codigo, p_k: k, p_i: i, p_n: n } : { p_codigo: G.codigo, p_k: k, p_i: i }); }
+    try { r = await rpcRapido('usar_comodin', n ? { p_codigo: G.codigo, p_k: k, p_i: i, p_n: n } : { p_codigo: G.codigo, p_k: k, p_i: i }); }
     catch (err) { toast(esc(textoError(err)), 'var(--rojo)', IC[k]); pintarComodines(); return; }
     if (!G || G.actual !== i) return;
     G.usados.push({ k, i, quita: r.quita });
@@ -3661,7 +3678,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const b = e.target.closest('#btnFuego'); if (!b || b.disabled || !G) return;
     b.disabled = true;
     let r;
-    try { r = await rpc('lanzar_fuego', { p_codigo: G.codigo }); }
+    try { r = await rpcRapido('lanzar_fuego', { p_codigo: G.codigo }); }
     catch (err) { toast(esc(textoError(err)), 'var(--rojo)', IC.llama); pintarFuego(); return; }
     G.fuego = 0; G.fuegoI = G.actual;
     if (r.tipo === 'volcan') G.bonus = 2;
@@ -3930,7 +3947,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     if (!G || enVivo) return;
     enVivo = true;
     let r = null;
-    try { r = await rpc('duelo_vivo', { p_codigo: G.codigo, p_desde: G.ultimo == null ? 9e15 : G.ultimo }); } catch (e) {}
+    try { r = await rpcRapido('duelo_vivo', { p_codigo: G.codigo, p_desde: G.ultimo == null ? 9e15 : G.ultimo }); } catch (e) {}
     enVivo = false;
     if (!r || !G) return;
     G.jug = r.jugadores;
