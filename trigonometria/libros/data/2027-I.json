@@ -58,7 +58,7 @@
         "correct": 4
       },
       {
-        "text": "El Tutor Brayan estuvo regando un terreno de forma triangular como muestra la figura. Halle el valor de $x$ en la figura.",
+        "text": "El Tutor Brayan estuvo regando un terreno de forma triangular como muestra la figura. Halle el valor de $x$ en la figura.\n[GRÁFICO: triángulo]\nvértices: A, B, C\nrecto: C\nángulos: A=3x°, B=40^g\n[/GRÁFICO]",
         "topic": "Trigonometría · Sistema de medidas angulares",
         "options": [
           {
@@ -82,8 +82,7 @@
             "text": "25"
           }
         ],
-        "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t01-malao79ika.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "correct": 2
       },
       {
         "text": "La edad de dos alumnas de la sede de Barranca están dadas por la siguiente ecuación. Calcule $x/y$ si se cumplen:\n$${\\Large \\begin{cases} x + y = \\frac{2\\pi}{9}\\text{ rad} + 3^\\circ \\\\ x - y = 30^g \\end{cases}}$$",
