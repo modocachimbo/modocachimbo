@@ -284,7 +284,7 @@
     "name": "Razones trigonométricas de ángulos agudos",
     "questions": [
       {
-        "text": "La tutora Cecilia preparó un pastel triangular como muestra la figura, calcule el valor de $x$ si $\\tan \\alpha = 2/3$.",
+        "text": "La tutora Cecilia preparó un pastel triangular como muestra la figura, calcule el valor de $x$ si $\\tan \\alpha = 2/3$.\n[GRÁFICO: triángulo]\nvértices: A, B, C\nrecto: C\nlados: AC=2x, BC=x+1\nángulos: A=α\n[/GRÁFICO]",
         "topic": "Trigonometría · Razones trigonométricas de ángulos agudos",
         "options": [
           {
@@ -308,8 +308,7 @@
             "text": "12"
           }
         ],
-        "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t02-3olthf3zbp.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "correct": 2
       },
       {
         "text": "Se tiene un terreno de forma de un triángulo rectángulo, se sabe que:\n$${\\Large 5\\operatorname{sen} A = 12\\operatorname{sen} B}$$\nReduzca:\n$${\\Large M = \\cot A + \\sec B}$$",
