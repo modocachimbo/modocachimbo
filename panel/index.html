@@ -788,6 +788,7 @@
         <button class="tab disp" data-tab="avance" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 3v18"/><path d="m12.5 14 1.5 1.5 3-3"/></svg><span>Avance del ciclo</span></button>
         <button class="tab disp" data-tab="subir" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Subir tema</span></button>
         <button class="tab disp" data-tab="examen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg><span>Subir examen</span></button>
+        <button class="tab disp" data-tab="musica" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Subir música</span></button>
         <button class="tab disp" data-tab="editar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span>Editar preguntas</span></button>
         <button class="tab disp" data-tab="vocab" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M10 14V8.5l5 5.5V8.5"/><path d="M10 5.8c.8-.6 1.7-.6 2.5 0s1.7.6 2.5 0"/></svg><span>Vocabulario</span></button>
         <button class="tab disp" data-tab="cursos" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Cursos</span></button>
@@ -1349,6 +1350,22 @@ E) Alternativa"></textarea>
         <div id="ntpCaja"></div>
       </div>
 
+      <!-- Subir música: listas y canciones del reproductor «Música para estudiar» (musica-panel.js) -->
+      <div id="tab-musica" hidden>
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Música para estudiar</div>
+            <h1 class="disp">Subir música</h1>
+            <p>Sube tus canciones (MP3 de Suno), ponles letra y portada, y ordénalas en listas. Cada lista la activas para todos, solo para influencers o la dejas oculta.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="mus-sec" id="musNuevaLista" type="button">＋ Nueva lista</button>
+            <button class="btn-main" id="musNueva" type="button">＋ Subir canción</button>
+          </div>
+        </div>
+        <div id="musCuerpo"><div class="loader">Cargando…</div></div>
+      </div>
+
       <!-- Anuncios flotantes: imagen al entrar al inicio, con link y conteo de vistas y clics (anuncios-panel.js) -->
       <div id="tab-anuncios" hidden>
         <div class="page-head">
@@ -1426,7 +1443,6 @@ E) Alternativa"></textarea>
             <p>Agrega a los influencers por su ID. Lo que subas en Recursos como «Solo influencers» les llega en un sobre y lo tienen solo mientras estén aquí: si los quitas, se les quita.</p>
           </div>
         </div>
-        <div id="musCaja"></div>
         <div id="infCuerpo"><div class="loader">Cargando…</div></div>
       </div>
 
@@ -1836,7 +1852,7 @@ E) Alternativa"></textarea>
   const CARGAR = {
     cursos: f => { cargarCursos(); cargarPractica(); }, perfil: f => cargarPerfilCfg(), frases: f => cargarFrases(), temasfijos: f => cargarTemasFijos(), teoria: f => cargarTeoria(f), planes: f => cargarPlanes(), vocab: f => cargarVocabulario(),
     ciclos: f => cargarCiclos(f), alumnos: f => cargarAlumnos(f), porvencer: f => cargarPorVencer(f), codigos: () => cargarCodigos(), simulacro: () => cargarTopSimulacro(), topxp: () => cargarTopXp(), clanes: () => cargarClanes(),
-    agenda: () => cargarAgenda(), tematicas: () => cargarTematicas(), recursos: () => cargarRecursos(), biblioteca: () => cargarBiblioteca(), regalos: () => cargarRegalos(), influencers: () => { cargarInfluencers(); cargarMusicaAjuste(); }, descargas: () => cargarDescargas(), resenas: () => cargarResenas(), yape: () => cargarYape(), alertas: () => cargarAlertas(), anuncios: () => cargarAnuncios(), notif: () => cargarNotificaciones(), corr: () => cargarCorrecciones(),
+    agenda: () => cargarAgenda(), tematicas: () => cargarTematicas(), recursos: () => cargarRecursos(), biblioteca: () => cargarBiblioteca(), regalos: () => cargarRegalos(), influencers: () => cargarInfluencers(), musica: () => cargarMusica(), descargas: () => cargarDescargas(), resenas: () => cargarResenas(), yape: () => cargarYape(), alertas: () => cargarAlertas(), anuncios: () => cargarAnuncios(), notif: () => cargarNotificaciones(), corr: () => cargarCorrecciones(),
     pausa: () => cargarPausa(), equipo: () => cargarEquipo(), historial: () => cargarHistorial(), avance: () => cargarAvance(), verif: f => cargarVerificar(f)
   };
   function cargarSeccion(tab, forzar) {
@@ -1853,7 +1869,7 @@ E) Alternativa"></textarea>
     window.scrollTo(0, 0);
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
     const pestana = t.dataset.tab === 'examen' ? 'subir' : t.dataset.tab; // "Subir examen" usa la misma pantalla que "Subir tema"
-    ['reportes', 'subir', 'editar', 'cursos', 'ciclos', 'teoria', 'temasfijos', 'vocab', 'perfil', 'frases', 'alertas', 'tutorial', 'codigos', 'alumnos', 'porvencer', 'corr', 'simulacro', 'topxp', 'clanes', 'agenda', 'tematicas', 'recursos', 'biblioteca', 'regalos', 'influencers', 'descargas', 'resenas', 'yape', 'equipo', 'historial', 'avance', 'verif', 'anuncios', 'notif', 'planes', 'pausa'].forEach(id => { $('tab-' + id).hidden = id !== pestana; });
+    ['reportes', 'subir', 'editar', 'cursos', 'ciclos', 'teoria', 'temasfijos', 'vocab', 'perfil', 'frases', 'alertas', 'tutorial', 'codigos', 'alumnos', 'porvencer', 'corr', 'simulacro', 'topxp', 'clanes', 'agenda', 'tematicas', 'recursos', 'biblioteca', 'regalos', 'influencers', 'descargas', 'resenas', 'yape', 'equipo', 'historial', 'avance', 'verif', 'anuncios', 'notif', 'planes', 'pausa', 'musica'].forEach(id => { $('tab-' + id).hidden = id !== pestana; });
     if (t.dataset.tab === 'tutorial' && !TU.datos) cargarTutorial();
     // Las que tienen textos por guardar (Perfil, Frases, Vocabulario) no se recargan solas al tocarlas otra vez
     cargarSeccion(t.dataset.tab, yaEstaba && !['perfil', 'frases', 'vocab', 'planes', 'temasfijos', 'teoria'].includes(t.dataset.tab));
@@ -2914,7 +2930,7 @@ E) Alternativa"></textarea>
 <script src="../assets/push.js?v=2"></script>
 <script src="notificaciones-panel.js?v=2"></script>
 <script src="influencers-panel.js?v=4"></script>
-<script src="musica-panel.js?v=1"></script>
+<script src="musica-panel.js?v=2"></script>
 <script src="biblioteca-panel.js"></script>
 <script src="regalos-panel.js?v=11"></script>
 <script src="ficha-panel.js?v=7"></script>
