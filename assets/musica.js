@@ -90,9 +90,12 @@
     if (p) { var po = portada(p.c.portada); return { t: p.c.titulo, s: p.c.artista, sub: p.l.nombre, g: po.g, img: po.img, url: po.url, tinte: po.tinte, cancion: p }; }
     var e = est(E.est); return { t: e.t, s: e.s, sub: 'Generado en vivo', g: e.g, img: e.img, tinte: e.tinte };
   }
-  function cargarCatalogo() {
-    try { var g = JSON.parse(sessionStorage.getItem('mc_musica_cat') || 'null'); if (g && Date.now() - g.t < 10 * 60000) { CAT = g.d; pintar(); return; } } catch (e) {}
-    if (!window.MCAuth) return;
+  // Guardado 10 min solo si hay canciones; al abrir el reproductor se vuelve a pedir (máx. 1 vez por minuto)
+  var catPedido = 0;
+  function cargarCatalogo(forzar) {
+    if (!forzar) try { var g = JSON.parse(sessionStorage.getItem('mc_musica_cat') || 'null'); if (g && g.d && g.d.length && Date.now() - g.t < 10 * 60000) { CAT = g.d; pintar(); return; } } catch (e) {}
+    if (!window.MCAuth || Date.now() - catPedido < 60000) return;
+    catPedido = Date.now();
     MCAuth.listo.then(function (c) { return c.rpc('musica_catalogo'); }).then(function (r) {
       if (!r || r.error || !Array.isArray(r.data)) return;
       CAT = r.data.filter(function (l) { return l.canciones && l.canciones.length; });
@@ -626,7 +629,7 @@
     if (raiz) raiz.remove(); var st = document.getElementById('mxCss'); if (st) st.remove();
   }
 
-  function abrir() { raiz.classList.add('abierto', 'activo'); }
+  function abrir() { raiz.classList.add('abierto', 'activo'); cargarCatalogo(true); }
   function cerrar() { raiz.classList.remove('abierto'); if (!sonando && !E.son && !E.pomo) raiz.classList.remove('activo'); }
   function vista(v) {
     raiz.querySelectorAll('.mx-vista').forEach(function (e) { e.classList.toggle('on', e.dataset.v === v); });
