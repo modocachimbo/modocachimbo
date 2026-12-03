@@ -439,6 +439,11 @@
   '.mx.der .mx-fab{left:auto;right:max(16px,env(safe-area-inset-right))}.mx.der .mx-mini{left:auto;right:max(12px,env(safe-area-inset-right))}' +
   '.mx-fab.mx-mueve,.mx-mini.mx-mueve{transition:none;box-shadow:0 18px 40px rgba(0,0,0,.55);cursor:grabbing}' +
   '@media(min-width:700px){.mx.der .mx-panel{left:auto;right:max(16px,env(safe-area-inset-right))}}' +
+  '.mx-mini .mx-min{width:24px;height:34px;margin-left:-4px;display:grid;place-items:center;color:var(--t3);flex-shrink:0}.mx-mini .mx-min svg{width:18px;height:18px;transform:rotate(90deg)}.mx.der .mx-mini .mx-min svg{transform:rotate(-90deg)}' +
+  '.mx.chico .mx-mini{width:62px;height:62px;padding:6px;border-radius:50%;justify-content:center;cursor:pointer}.mx.chico .mx-mini>:not([data-r="miniCov"]){display:none}' +
+  '.mx.chico [data-r="miniCov"]>*{width:48px!important;height:48px!important;border-radius:50%!important}' +
+  '.mx.chico.sonando .mx-mini{box-shadow:0 0 0 3px var(--lima),0 12px 28px rgba(0,0,0,.5);animation:mxLate 2.4s ease-in-out infinite}' +
+  '@keyframes mxLate{50%{box-shadow:0 0 0 6px rgba(198,224,0,.35),0 12px 28px rgba(0,0,0,.5)}}' +
   '.mx.activo .mx-fab{display:none}.mx.activo .mx-mini{display:flex}' +
   '.mx-velo{position:fixed;inset:0;z-index:61;background:rgba(5,3,14,.55);opacity:0;pointer-events:none;transition:opacity .25s}' +
   '.mx-panel{position:fixed;z-index:62;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + var(--abajo) + env(safe-area-inset-bottom,0px));width:340px;max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(180deg,var(--tinte,#2a2150) 0%,var(--fondo) 46%);border:1px solid var(--linea);border-radius:26px;padding:10px 18px 12px;box-shadow:0 30px 70px rgba(0,0,0,.6);opacity:0;transform:translateY(16px) scale(.97);transform-origin:bottom left;pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1);scrollbar-width:none;visibility:hidden}' +
@@ -571,6 +576,7 @@
         '<button class="mx-tx" type="button" data-a="abrir"><b data-r="miniT"></b><small data-r="miniS"></small></button>' +
         '<button class="mx-b" type="button" data-a="play" data-r="miniPlay" aria-label="Reproducir o pausar"></button>' +
         '<button class="mx-b" type="button" data-a="sig" aria-label="Siguiente">' + ic('next') + '</button>' +
+        '<button class="mx-min" type="button" data-a="encoger" aria-label="Encoger a burbuja">' + ic('down') + '</button>' +
       '</div>' +
       '<div class="mx-velo" data-a="cerrar"></div>' +
       '<section class="mx-panel" role="dialog" aria-label="Música para estudiar">' +
@@ -615,6 +621,7 @@
       if (b.dataset.c) { if (E.can !== b.dataset.c) { E.can = b.dataset.c; E.pos = 0; guardar(); } tocar(); return; }
       if (b.dataset.amb) return alternarAmb(b.dataset.amb);
       var a = b.dataset.a;
+      if (a === 'encoger') { chico(true); return; }
       if (a === 'abrir') abrir();
       else if (a === 'cerrar') cerrar();
       else if (a === 'play') alternar();
@@ -626,6 +633,9 @@
     });
     raiz.querySelector('.mx-fab').addEventListener('click', function () { abrir(); });
     arrastrable(raiz.querySelector('.mx-fab')); arrastrable(raiz.querySelector('.mx-mini'));
+    // Encogida: solo la portada; un toque la vuelve a abrir como barra
+    raiz.querySelector('.mx-mini').addEventListener('click', function () { if (raiz.classList.contains('chico')) chico(false); });
+    try { if (localStorage.getItem('mc_musica_chico') === '1') raiz.classList.add('chico'); } catch (e) {}
     ponerPos();
     ['wheel', 'touchmove'].forEach(function (n) { refs.letra.addEventListener(n, function () { letraMano = Date.now(); }, { passive: true }); });
     refs.letra.addEventListener('click', function (e) {
@@ -702,6 +712,10 @@
     });
     // Si se arrastró, el clic de soltar no abre nada
     el.addEventListener('click', function (e) { if (movido) { e.stopPropagation(); e.preventDefault(); movido = false; } }, true);
+  }
+  function chico(si) {
+    raiz.classList.toggle('chico', si);
+    try { localStorage.setItem('mc_musica_chico', si ? '1' : '0'); } catch (e) {}
   }
   function vista(v) {
     raiz.querySelectorAll('.mx-vista').forEach(function (e) { e.classList.toggle('on', e.dataset.v === v); });
