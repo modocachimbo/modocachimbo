@@ -392,7 +392,7 @@
         "correct": 4
       },
       {
-        "text": "Irene le promete a José por ser el mes de su aniversario de matrimonio, prepararle una pizza de forma triangular como representa en la figura. Si Irene invirtió para preparar la pizza:\n$${\\Large M = 25(\\operatorname{sen}\\theta + \\cos\\theta)\\text{ soles}}$$\nCalcule cuánto gastó Irene para engreír a su esposo.",
+        "text": "Irene le promete a José por ser el mes de su aniversario de matrimonio, prepararle una pizza de forma triangular como representa en la figura. Si Irene invirtió para preparar la pizza:\n$${\\Large M = 25(\\operatorname{sen}\\theta + \\cos\\theta)\\text{ soles}}$$\nCalcule cuánto gastó Irene para engreír a su esposo.\n[GRÁFICO: triángulo]\nvértices: A, B, C\nrecto: C\nlados: AC=24, BC=7\nángulos: A=θ\n[/GRÁFICO]",
         "topic": "Trigonometría · Razones trigonométricas de ángulos agudos",
         "options": [
           {
@@ -416,8 +416,7 @@
             "text": "12"
           }
         ],
-        "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t02-3olthzphne.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "correct": 2
       },
       {
         "text": "Una escalera de $400\\text{ cm}$ de longitud descansa sobre una pared lisa, tal como se muestra en la figura. Calcule la distancia del pie de la escalera a la base de la pared. Considere $\\tan\\alpha = 7/24$.",
