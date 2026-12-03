@@ -34,6 +34,12 @@
     document.head.appendChild(tema);
   }
 
+  // Música para estudiar (demo: solo admin + influencers, lo decide musica.js); no en el panel ni en los juegos con sonido propio
+  if (!/\/panel\/|\/(arcade|arcade-retos|duelo|guerra)(\.html)?$/.test(location.pathname) && !document.getElementById('mcMusicaJs')) {
+    var mus = document.createElement('script'); mus.id = 'mcMusicaJs'; mus.src = BASE + 'assets/musica.js'; mus.defer = true;
+    document.head.appendChild(mus);
+  }
+
   // Sin internet: sw.js guarda lo que pasa por él. Antes se registraba al terminar de cargar
   // la página (evento load), que con señal lenta a veces nunca llega, y en la primera visita
   // la página y sus scripts ya se habían bajado sin pasar por sw.js: si el alumno cerraba la
