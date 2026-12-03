@@ -1426,6 +1426,7 @@ E) Alternativa"></textarea>
             <p>Agrega a los influencers por su ID. Lo que subas en Recursos como «Solo influencers» les llega en un sobre y lo tienen solo mientras estén aquí: si los quitas, se les quita.</p>
           </div>
         </div>
+        <div id="musCaja"></div>
         <div id="infCuerpo"><div class="loader">Cargando…</div></div>
       </div>
 
@@ -1835,7 +1836,7 @@ E) Alternativa"></textarea>
   const CARGAR = {
     cursos: f => { cargarCursos(); cargarPractica(); }, perfil: f => cargarPerfilCfg(), frases: f => cargarFrases(), temasfijos: f => cargarTemasFijos(), teoria: f => cargarTeoria(f), planes: f => cargarPlanes(), vocab: f => cargarVocabulario(),
     ciclos: f => cargarCiclos(f), alumnos: f => cargarAlumnos(f), porvencer: f => cargarPorVencer(f), codigos: () => cargarCodigos(), simulacro: () => cargarTopSimulacro(), topxp: () => cargarTopXp(), clanes: () => cargarClanes(),
-    agenda: () => cargarAgenda(), tematicas: () => cargarTematicas(), recursos: () => cargarRecursos(), biblioteca: () => cargarBiblioteca(), regalos: () => cargarRegalos(), influencers: () => cargarInfluencers(), descargas: () => cargarDescargas(), resenas: () => cargarResenas(), yape: () => cargarYape(), alertas: () => cargarAlertas(), anuncios: () => cargarAnuncios(), notif: () => cargarNotificaciones(), corr: () => cargarCorrecciones(),
+    agenda: () => cargarAgenda(), tematicas: () => cargarTematicas(), recursos: () => cargarRecursos(), biblioteca: () => cargarBiblioteca(), regalos: () => cargarRegalos(), influencers: () => { cargarInfluencers(); cargarMusicaAjuste(); }, descargas: () => cargarDescargas(), resenas: () => cargarResenas(), yape: () => cargarYape(), alertas: () => cargarAlertas(), anuncios: () => cargarAnuncios(), notif: () => cargarNotificaciones(), corr: () => cargarCorrecciones(),
     pausa: () => cargarPausa(), equipo: () => cargarEquipo(), historial: () => cargarHistorial(), avance: () => cargarAvance(), verif: f => cargarVerificar(f)
   };
   function cargarSeccion(tab, forzar) {
@@ -2913,6 +2914,7 @@ E) Alternativa"></textarea>
 <script src="../assets/push.js?v=2"></script>
 <script src="notificaciones-panel.js?v=2"></script>
 <script src="influencers-panel.js?v=4"></script>
+<script src="musica-panel.js?v=1"></script>
 <script src="biblioteca-panel.js"></script>
 <script src="regalos-panel.js?v=11"></script>
 <script src="ficha-panel.js?v=7"></script>
