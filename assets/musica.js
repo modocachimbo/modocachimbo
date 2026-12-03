@@ -2,9 +2,9 @@
    Modo Cachimbo · Música para estudiar (DEMO)
    Reproductor flotante: mini barra abajo a la izquierda y panel con
    Ahora · Letra · Listas · Ambiente.
-   - Mientras es demo solo lo ven admin + influencers: usa el mismo
-     permiso que el Arcade en beta (assets/arcade-beta.js → clase
-     "arcade-si" en <html>).
+   - Quién lo ve lo decide su propio interruptor (separado del Arcade):
+     Panel → Influencers → «Música para estudiar» (supabase/179-musica-demo.sql).
+     Por defecto solo admin + influencers.
    - Toda la música y los sonidos se generan en el navegador con Web
      Audio: no hay archivos, no gasta datos y funciona sin internet.
    - Lo que eliges (estación, sonidos, volumen, Pomodoro) se guarda en
@@ -19,7 +19,6 @@
   var BASE = script && script.src ? script.src.replace(/assets\/musica\.js(\?.*)?$/, '') : '../';
   var IMG = BASE + 'assets/buho/';
   var K = 'mc_musica';
-  var raizHtml = document.documentElement;
 
   var montado = false;
 
@@ -557,15 +556,35 @@
   // Si el navegador suspende el audio (pantalla apagada, otra pestaña), se refleja al volver
   document.addEventListener('visibilitychange', function () { if (!document.hidden && ctx && sonando && ctx.state === 'suspended') ctx.resume(); });
 
-  // ---------- Permiso (demo): mismo que el Arcade en beta ----------
-  function revisarPermiso() { if (raizHtml.classList.contains('arcade-si')) montar(); else desmontar(); }
-  document.addEventListener('mc-arcade', revisarPermiso);
-  if (!document.querySelector('script[src*="arcade-beta.js"]')) {
-    var sb = document.createElement('script'); sb.src = BASE + 'assets/arcade-beta.js'; sb.defer = true;
-    (document.body || document.head).appendChild(sb);
+  // ---------- Permiso: interruptor propio (supabase/179-musica-demo.sql) ----------
+  // Panel → Influencers → «Música para estudiar»: solo influencers / todos / apagado.
+  // La respuesta se guarda en el teléfono (sí: 30 min, no: 10 min) para no gastar consultas.
+  var KP = 'mc_musica_ok', P_SI = 30 * 60000, P_NO = 10 * 60000;
+  function leerP() { try { return JSON.parse(localStorage.getItem(KP) || 'null'); } catch (e) { return null; } }
+  function poner(ok) { if (ok) montar(); else desmontar(); }
+  var gp = leerP();
+  function revisarPermiso() {
+    if (!window.MCAuth) { if (gp) poner(gp.ok); return; }
+    MCAuth.listo.then(function (c) {
+      var u = MCAuth.usuario();
+      if (!u) { poner(false); return; }
+      if (gp && gp.u === u.id && Date.now() - gp.t < (gp.ok ? P_SI : P_NO)) { poner(gp.ok); return; }
+      if (gp && gp.u === u.id) poner(gp.ok);   // mientras confirma, lo último que se supo
+      return c.rpc('musica_acceso').then(function (r) {
+        // Si aún no se pegó el SQL 179, usa el permiso del Arcade beta (admin + influencers)
+        if (r.error && (r.error.code === 'PGRST202' || /musica_acceso/.test(r.error.message || ''))) return c.rpc('arcade_acceso');
+        return r;
+      }).then(function (r) {
+        if (r.error) { if (!gp) poner(false); return; }
+        var ok = r.data === true;
+        gp = { u: u.id, ok: ok, t: Date.now() };
+        try { localStorage.setItem(KP, JSON.stringify(gp)); } catch (e) {}
+        poner(ok);
+      });
+    }).catch(function () { if (gp) poner(gp.ok); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revisarPermiso); else revisarPermiso();
-
+  if (window.MCAuth && MCAuth.alCambiar) try { MCAuth.alCambiar(function (u) { if (!u || !gp || gp.u !== u.id) { gp = null; try { localStorage.removeItem(KP); } catch (e) {} } revisarPermiso(); }); } catch (e) {}
 
   window.MCMusicaDemo = { abrir: function (v, s) { abrir(); if (v) vista(v); if (s) seg(s); }, tocar: tocar, pausar: pausar, montar: montar };
 })();

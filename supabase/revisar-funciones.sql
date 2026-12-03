@@ -95,6 +95,7 @@ from (values
   ('mis_duelos','22-duelos-v2.sql'),
   ('mis_novedades','03-novedades.sql'),
   ('moderar_resena','46-resenas.sql'),
+  ('musica_acceso','179-musica-demo.sql'),
   ('nivel_alumnos','43-ayudantes-regalos.sql'),
   ('numero_simulacro','101-numero-simulacro.sql'),
   ('ordenar_resenas','46-resenas.sql'),
