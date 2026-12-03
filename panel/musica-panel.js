@@ -97,6 +97,21 @@ const MUS_IC = {
   .mus-covs .mus-cov.on { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(198,224,0,.25); }
   .mus-covs .mus-cov.up { border: 2px dashed #3a3260; display: grid; place-items: center; color: var(--text-dim); font: 700 22px Nunito, sans-serif; }
   .mus-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; border: 2px solid #5b3a86; background: rgba(206,130,255,.08); color: #CE82FF; border-radius: 999px; padding: 7px 12px; font: 800 12px Nunito, sans-serif; cursor: pointer; }
+  .mus-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mus-pill.lima { border-color: #3a4a00; background: rgba(198,224,0,.08); color: var(--accent); }
+  .mus-sinc-velo { z-index: 95; }
+  .mus-ayuda { margin: 0 0 12px; color: var(--text-dim); font: 600 13px/1.5 Nunito, sans-serif; }
+  .mus-ayuda b { color: var(--text); }
+  .mus-sinc audio { width: 100%; }
+  .mus-lin { position: relative; margin: 12px 0; max-height: 42vh; overflow: auto; padding: 8px 4px; border: 2px solid var(--border); border-radius: 14px; background: #120e22; }
+  .mus-lin i { display: block; font: 900 10px Nunito, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); font-style: normal; margin: 12px 8px 4px; }
+  .mus-lin div { display: flex; gap: 10px; align-items: baseline; padding: 6px 8px; border-radius: 10px; font: 800 15px Nunito, sans-serif; color: var(--text-dim); cursor: pointer; }
+  .mus-lin div span { font: 700 11px ui-monospace, monospace; color: #5d5584; flex-shrink: 0; }
+  .mus-lin div.ya { color: var(--text); } .mus-lin div.ya span { color: var(--accent); }
+  .mus-lin div.on { background: rgba(198,224,0,.12); color: #fff; font-size: 17px; }
+  .mus-ctrl { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+  .mus-ctrl .btn-main { font-size: 16px; padding: 14px; }
+  .mus-cuenta { margin-right: auto; align-self: center; color: var(--text-dim); font: 800 12px Nunito, sans-serif; }
   .mus-pill svg { width: 15px; height: 15px; }
   .mus-sw { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #221C3C; font: 800 14px Nunito, sans-serif; }
   .mus-sw small { display: block; color: var(--text-dim); font: 600 12px Nunito, sans-serif; }
@@ -264,7 +279,8 @@ function abrirCancion(can, listaId) {
     <label class="mus-lab">Portada</label><div class="mus-covs" data-f="covs">${musPortadas(MUS.form.portada)}</div>
     <label class="mus-lab" for="musLet">Letra (opcional; deja las etiquetas [Chorus], [Verse]… si quieres)</label>
     <textarea class="mus-in" id="musLet" maxlength="6000" placeholder="Pega aquí la letra de la canción">${musEsc(can ? can.letra : '')}</textarea>
-    <button class="mus-pill" type="button" data-prompt>${MUS_IC.chispa}Copiar prompt para crear la letra con Claude</button>
+    <div class="mus-pills"><button class="mus-pill lima" type="button" data-sinc>${MUS_IC.nota}<span data-f="sincTx">Sincronizar letra</span></button>
+    <button class="mus-pill" type="button" data-prompt>${MUS_IC.chispa}Copiar prompt para crear la letra con Claude</button></div>
     <div class="mus-sw"><div>Activa<small>Si la apagas, no sale en el reproductor (no se borra)</small></div><button class="mus-tog${!can || can.activa ? ' on' : ''}" type="button" data-act aria-label="Activa"></button></div>
     <div class="mus-err" data-f="err" hidden></div>
     <div class="mus-pie"><button class="mus-sec" type="button" data-cerrar>Cancelar</button><button class="btn-main" type="submit">${can ? 'Guardar cambios' : 'Subir canción'}</button></div>
@@ -282,6 +298,14 @@ function abrirCancion(can, listaId) {
     const tit = v.querySelector('#musTit'); if (!tit.value) tit.value = f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim().slice(0, 80);
   });
   v.querySelector('[data-act]').addEventListener('click', e => e.currentTarget.classList.toggle('on'));
+  const txtLet = v.querySelector('#musLet'), sincTx = () => { v.querySelector('[data-f="sincTx"]').textContent = musLetraSinc(txtLet.value) ? 'Letra sincronizada ✓ · rehacer' : 'Sincronizar letra'; };
+  sincTx(); txtLet.addEventListener('input', sincTx);
+  v.querySelector('[data-sinc]').addEventListener('click', () => {
+    const src = MUS.form.audioUrl || (can && can.archivo);
+    if (!src) return musError(v, 'Primero elige el MP3.');
+    if (!musLineas(txtLet.value).some(x => !x.tag)) return musError(v, 'Primero pega la letra.');
+    abrirSinc(src, txtLet.value, txt => { txtLet.value = txt; sincTx(); });
+  });
   v.querySelector('[data-prompt]').addEventListener('click', () => {
     const t = MUS_PROMPT(v.querySelector('#musTit').value.trim());
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => musToast('Prompt copiado. Pégalo en Claude.'), () => musToast('No se pudo copiar.', true));
@@ -343,6 +367,75 @@ function abrirLista(l) {
       btn.disabled = false; musError(v, 'No se pudo guardar: ' + (err.message || err));
     }
   });
+}
+
+// ---------- Sincronizar letra: tocas «Siguiente línea» cuando empieza cada una ----------
+const MUS_TL = /^\[(\d{1,2}):(\d{1,2}(?:[.,]\d{1,3})?)\]\s*(.*)$/;
+function musLetraSinc(txt) { return String(txt || '').split('\n').some(l => MUS_TL.test(l.trim())); }
+function musLineas(txt) {
+  return String(txt || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const m = MUS_TL.exec(l);
+    if (m) return { tx: m[3], t: +m[1] * 60 + parseFloat(m[2].replace(',', '.')) };
+    if (/^\[.*\]$/.test(l)) return { tag: l };
+    return { tx: l, t: null };
+  });
+}
+function musTiempo(t) { const m = Math.floor(t / 60), x = t - m * 60; return String(m).padStart(2, '0') + ':' + x.toFixed(2).padStart(5, '0'); }
+function abrirSinc(src, txt, listo) {
+  const ls = musLineas(txt), idx = ls.map((x, i) => x.tag ? -1 : i).filter(i => i >= 0);
+  let n = idx.findIndex(i => ls[i].t == null); if (n < 0) n = 0;
+  const w = document.createElement('div'); w.className = 'mus-velo mus-sinc-velo';
+  w.innerHTML = `<div class="mus-form mus-sinc">
+    <h3>${MUS_IC.nota} Sincronizar letra<button class="mus-b" type="button" data-x aria-label="Cerrar">✕</button></h3>
+    <p class="mus-ayuda">Dale play y toca <b>Siguiente línea</b> (o la barra espaciadora) justo cuando empieza cada línea. Si te equivocas, toca <b>Atrás</b>. También puedes tocar una línea para seguir desde ahí.</p>
+    <audio controls preload="auto" src="${musEsc(src)}" data-au></audio>
+    <div class="mus-lin" data-lin></div>
+    <div class="mus-ctrl"><button class="mus-sec" type="button" data-atras>↶ Atrás</button><button class="btn-main" type="button" data-sig>Siguiente línea</button></div>
+    <div class="mus-pie"><span class="mus-cuenta" data-cuenta></span><button class="mus-sec" type="button" data-x>Cancelar</button><button class="btn-main" type="button" data-ok>Guardar tiempos</button></div>
+  </div>`;
+  document.body.appendChild(w);
+  const au = w.querySelector('[data-au]'), lin = w.querySelector('[data-lin]');
+  const pintar = () => {
+    lin.innerHTML = ls.map((x, i) => x.tag ? `<i>${musEsc(x.tag.slice(1, -1))}</i>` :
+      `<div data-i="${i}" class="${i === idx[n] ? 'on' : ls[i].t != null ? 'ya' : ''}"><span>${ls[i].t != null ? musTiempo(ls[i].t) : '--:--.--'}</span>${musEsc(x.tx) || '♪'}</div>`).join('');
+    const on = lin.querySelector('.on'); if (on) lin.scrollTop = on.offsetTop - lin.clientHeight * .4;
+    const hechas = idx.filter(i => ls[i].t != null).length;
+    w.querySelector('[data-cuenta]').textContent = hechas + ' de ' + idx.length + ' líneas';
+    w.querySelector('[data-sig]').disabled = n >= idx.length;
+  };
+  const sig = () => {
+    if (n >= idx.length) return;
+    if (au.paused) { au.play().catch(() => {}); if (!au.currentTime) return; }
+    ls[idx[n]].t = au.currentTime; n++; pintar();
+  };
+  const atras = () => {
+    if (!n) return; n--; ls[idx[n]].t = null;
+    const prev = n ? ls[idx[n - 1]].t : 0; au.currentTime = Math.max(0, (prev || 0) - 1); pintar();
+  };
+  const cerrar = () => { au.pause(); document.removeEventListener('keydown', tecla, true); w.remove(); };
+  const tecla = e => {
+    if (e.code === 'Space' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); e.stopPropagation(); sig(); }
+    else if (e.key === 'Backspace') { e.preventDefault(); atras(); }
+    else if (e.key === 'Escape') { e.stopPropagation(); cerrar(); }
+  };
+  document.addEventListener('keydown', tecla, true);
+  w.querySelector('[data-sig]').addEventListener('click', sig);
+  w.querySelector('[data-atras]').addEventListener('click', atras);
+  w.querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', cerrar));
+  lin.addEventListener('click', e => {
+    const d = e.target.closest('[data-i]'); if (!d) return;
+    const i = +d.dataset.i, k = idx.indexOf(i); n = k;
+    for (let j = k; j < idx.length; j++) ls[idx[j]].t = null;
+    const prev = k ? ls[idx[k - 1]].t : 0; au.currentTime = Math.max(0, (prev || 0) - 1); pintar();
+  });
+  w.querySelector('[data-ok]').addEventListener('click', () => {
+    const out = ls.map(x => x.tag ? x.tag : x.t != null ? '[' + musTiempo(x.t) + '] ' + x.tx : x.tx);
+    // Separa las partes con una línea en blanco, como venía de Suno
+    listo(out.map((l, i) => (i && ls[i].tag ? '\n' : '') + l).join('\n'));
+    cerrar(); musToast('Tiempos listos. Toca «Guardar cambios» para guardarlos.');
+  });
+  pintar();
+  return { w, ls, idx, sig, pintar, setN: x => { n = x; } };
 }
 
 function formEventos(v) {

@@ -115,7 +115,7 @@
     au = new Audio(); au.preload = 'auto';
     au.addEventListener('ended', function () { sigCancion(1); });
     au.addEventListener('timeupdate', function () {
-      pintarBarra();
+      pintarBarra(); seguirLetra();
       if (Date.now() - ultGuardado > 4000) { ultGuardado = Date.now(); E.pos = au.currentTime; E.posId = au.dataset.id; guardar(); }
     });
     au.addEventListener('loadedmetadata', pintarBarra);
@@ -505,6 +505,11 @@
   '.mx-letra[data-r="letra"]{text-align:left;max-height:46vh;overflow:auto;scrollbar-width:none;padding:14px 2px 6px}' +
   '.mx-letra[data-r="letra"] p{color:var(--t);font-size:20px;margin:0 0 10px}.mx-letra[data-r="letra"] i{display:block;font:900 10px/1 Nunito,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--lima);margin:16px 0 8px;font-style:normal}' +
   '.mx [hidden]{display:none!important}' +
+  '.mx-letra.sinc[data-r="letra"]{position:relative;padding:18vh 2px 26vh;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent)}' +
+  '.mx-letra.sinc[data-r="letra"] p{color:rgba(255,255,255,.26);font-size:21px;margin:0 0 14px;padding-right:6%;cursor:pointer;transform-origin:left center;transition:color .35s,transform .35s,opacity .35s}' +
+  '.mx-letra.sinc[data-r="letra"] p.ya{color:rgba(255,255,255,.42)}' +
+  '.mx-letra.sinc[data-r="letra"] p.on{color:#fff;transform:scale(1.045);text-shadow:0 0 18px rgba(198,224,0,.25)}' +
+  '.mx-letra.sinc[data-r="letra"] i{opacity:.7}' +
   '.mx-letra{padding:22px 4px 10px;text-align:center}.mx-letra p{margin:0 0 14px;font:900 22px/1.25 Nunito,sans-serif;color:rgba(255,255,255,.22)}.mx-letra p.on{color:var(--t)}' +
   '.mx-letra small{display:block;font-size:12.5px;color:var(--t2);font-weight:600;line-height:1.45;max-width:270px;margin:4px auto 0}' +
   '.mx-aviso{position:fixed;z-index:63;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);opacity:0;background:#1D1834;border:1px solid var(--linea);color:var(--t);padding:11px 16px;border-radius:14px;font:800 13.5px Nunito,sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:.3s;pointer-events:none;white-space:nowrap}' +
@@ -525,12 +530,30 @@
     refs.barI.style.width = d ? (t / d * 100) + '%' : '0%';
     refs.t1.textContent = barraTiempo(t); refs.t2.textContent = d ? '-' + barraTiempo(d - t) : '';
   }
+  // Letra: «[Coro]» es una etiqueta; «[01:23.45] línea» trae el segundo en que empieza (formato LRC)
+  var TL = /^\[(\d{1,2}):(\d{1,2}(?:[.,]\d{1,3})?)\]\s*(.*)$/;
+  function letraSinc(txt) { return txt.split(/\n/).some(function (l) { return TL.test(l.trim()); }); }
   function letraHtml(txt) {
+    var sinc = letraSinc(txt);
     return txt.split(/\n/).map(function (l) {
       l = l.trim(); if (!l) return '';
+      var m = TL.exec(l);
+      if (m) return '<p data-t="' + (+m[1] * 60 + parseFloat(m[2].replace(',', '.'))) + '">' + (esc(m[3]) || '♪') + '</p>';
       if (/^\[.*\]$/.test(l)) return '<i>' + esc(l.slice(1, -1)) + '</i>';
-      return '<p>' + esc(l) + '</p>';
+      return sinc ? '' : '<p>' + esc(l) + '</p>';
     }).join('');
+  }
+  // Ilumina la línea que suena y la sube al centro (como en Spotify); si el alumno mueve la letra, espera 3 s
+  var letraI = -1, letraMano = 0;
+  function seguirLetra(forzar) {
+    var L = refs.letra; if (!L || L.hidden || !L.classList.contains('sinc') || !au) return;
+    var ps = L.querySelectorAll('p[data-t]'), t = au.currentTime + 0.2, i = -1;
+    for (var k = 0; k < ps.length; k++) { if (+ps[k].dataset.t <= t) i = k; else break; }
+    if (i === letraI && !forzar) return;
+    letraI = i;
+    for (k = 0; k < ps.length; k++) { ps[k].classList.toggle('on', k === i); ps[k].classList.toggle('ya', k < i); }
+    var q = ps[Math.max(i, 0)];
+    if (q && Date.now() - letraMano > 3000) L.scrollTo({ top: Math.max(0, q.offsetTop - L.clientHeight * 0.38), behavior: forzar ? 'auto' : 'smooth' });
   }
 
   function montar() {
@@ -599,6 +622,11 @@
       else if (a === 'pomo') { if (E.pomo) pomoParar(); else pomoIniciar(); }
     });
     raiz.querySelector('.mx-fab').addEventListener('click', function () { abrir(); });
+    ['wheel', 'touchmove'].forEach(function (n) { refs.letra.addEventListener(n, function () { letraMano = Date.now(); }, { passive: true }); });
+    refs.letra.addEventListener('click', function (e) {
+      var q = e.target.closest('p[data-t]'); if (!q || !au || !pista()) return;
+      au.currentTime = +q.dataset.t; letraMano = 0; if (!sonando) tocar(); seguirLetra(true);
+    });
     refs.vol.addEventListener('input', function () { volumen(refs.vol.value / 100); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && raiz.classList.contains('abierto')) cerrar(); });
 
@@ -634,6 +662,7 @@
   function vista(v) {
     raiz.querySelectorAll('.mx-vista').forEach(function (e) { e.classList.toggle('on', e.dataset.v === v); });
     raiz.querySelectorAll('.mx-pie button').forEach(function (e) { e.classList.toggle('on', e.dataset.v === v); });
+    if (v === 'letra') { letraMano = 0; setTimeout(function () { seguirLetra(true); }, 30); }
   }
   function seg(s) {
     raiz.querySelectorAll('.mx-seg button').forEach(function (e) { e.classList.toggle('on', e.dataset.s === s); });
@@ -692,7 +721,10 @@
     refs.vacio.hidden = CAT.length > 0;
     var tieneLetra = p && p.c.letra && p.c.letra.trim();
     refs.letra.hidden = !tieneLetra; refs.sinLetra.hidden = !!tieneLetra;
-    if (tieneLetra && refs.letra.dataset.id !== p.c.id) { refs.letra.innerHTML = letraHtml(p.c.letra); refs.letra.dataset.id = p.c.id; }
+    if (tieneLetra && refs.letra.dataset.id !== p.c.id) {
+      refs.letra.innerHTML = letraHtml(p.c.letra); refs.letra.dataset.id = p.c.id;
+      refs.letra.classList.toggle('sinc', letraSinc(p.c.letra)); refs.letra.scrollTop = 0; letraI = -1; seguirLetra(true);
+    }
     refs.amb.innerHTML = AMB.map(function (a) { return '<button type="button" data-amb="' + a[0] + '" class="' + (E.amb[a[0]] ? 'on' : '') + '" aria-pressed="' + !!E.amb[a[0]] + '"><span>' + ic(a[2]) + '</span>' + a[1] + '</button>'; }).join('');
     pintarTiempo();
   }
