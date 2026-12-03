@@ -280,7 +280,7 @@
     "name": "Gráficos estadísticos",
     "questions": [
       {
-        "text": "Renato observa los resultados del club peruano Vergüenza Crema en la Copa Libertadores 2026. Si consideramos que por cada partido ganado se obtiene 3 puntos; por cada empate, 1 punto; y por cada partido perdido, 0 puntos. ¿Qué porcentaje del total de puntos posibles logró obtener?",
+        "text": "Renato observa los resultados del club peruano Vergüenza Crema en la Copa Libertadores 2026.\n[GRÁFICO: barras]\neje x: tipo de partido\neje y: cantidad\nG: 7\nE: 5\nP: 6\n[/GRÁFICO]\nSi consideramos que por cada partido ganado se obtiene 3 puntos; por cada empate, 1 punto; y por cada partido perdido, 0 puntos. ¿Qué porcentaje del total de puntos posibles logró obtener?\nA) 48,07%\nB) 48,09%\nC) 48,11%\nD) 48,13%\nE) 48,15%",
         "topic": "Estadística · Gráficos estadísticos",
         "options": [
           {
@@ -304,8 +304,7 @@
             "text": "48,15%"
           }
         ],
-        "correct": 4,
-        "graphic": "<img class=\"mc-img\" src=\"/assets/img/estadistica/2027-I/t02-4wovxpnabo.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "correct": 4
       },
       {
         "text": "En el colegio Fe y Alegría a los alumnos de cuarto grado de secundaria se les toma el examen de la región y los resultados que obtuvieron se registraron en el siguiente gráfico. ¿Cuántos alumnos tienen un puntaje entre 30 y 90?",
