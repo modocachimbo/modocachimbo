@@ -311,7 +311,7 @@
         "correct": 2
       },
       {
-        "text": "Se tiene un terreno de forma de un triángulo rectángulo, se sabe que:\n$${\\Large 5\\operatorname{sen} A = 12\\operatorname{sen} B}$$\nReduzca:\n$${\\Large M = \\cot A + \\sec B}$$",
+        "text": "Se tiene un terreno de forma de un triángulo rectángulo, se sabe que:\n$${\\Large 5\\operatorname{sen} A = 12\\operatorname{sen} B}$$\nReduzca:\n$${\\Large M = \\cot A + \\sec B}$$\n[GRÁFICO: triángulo]\nvértices: A, B, C\nrecto: C\nlados: AC=b, BC=a, AB=c\nángulos: A=A, B=B\n[/GRÁFICO]",
         "topic": "Trigonometría · Razones trigonométricas de ángulos agudos",
         "options": [
           {
@@ -335,8 +335,7 @@
             "text": "$5/2$"
           }
         ],
-        "correct": 2,
-        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t02-3olth5g7hf.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "correct": 2
       },
       {
         "text": "Al medir una ventana de forma de triángulo rectángulo $\\text{ABC}$ $(m\\angle B = 90^\\circ)$ se sabe que $\\tan A = 8/15$ y su perímetro es $80\\text{ m}$. Calcule la longitud de la hipotenusa.",
