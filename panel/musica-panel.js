@@ -439,7 +439,13 @@ function abrirSinc(src, txt, listo) {
 }
 
 function formEventos(v) {
-  v.addEventListener('click', e => { if (e.target === v || e.target.closest('[data-cerrar]')) cerrarForm(); });
+  // Solo cierra si el clic empezó y terminó en el fondo (al seleccionar texto y soltar afuera no se pierde lo escrito)
+  let abajoFondo = false;
+  v.addEventListener('pointerdown', e => { abajoFondo = e.target === v; });
+  v.addEventListener('click', e => {
+    if (e.target.closest('[data-cerrar]')) return cerrarForm();
+    if (e.target === v && abajoFondo) { abajoFondo = false; cerrarForm(); }
+  });
   v.querySelector('[data-f="covs"]').addEventListener('click', e => {
     const s = e.target.closest('[data-por]'); if (!s) return;
     MUS.form.portada = s.dataset.por; v.querySelectorAll('[data-por]').forEach(x => x.classList.toggle('on', x === s));
