@@ -2569,7 +2569,7 @@
         "correct": 4
       },
       {
-        "text": "En la figura, se muestra la gráfica de la función $f$ definida por:\n$f(x) = a + \\sqrt{x - b}$; $\\{a; b\\} \\subset \\mathbb{Z}$.\nCalcule el valor de $L = \\frac{a + 2b + 3k}{f(5) \\cdot (1 - \\sqrt{6})}$",
+        "text": "En la figura, se muestra la gráfica de la función $f$ definida por:\n$f(x) = a + \\sqrt{x - b}$; $\\{a; b\\} \\subset \\mathbb{Z}$.\nCalcule el valor de $L = \\frac{a + 2b + 3k}{f(5) \\cdot (1 - \\sqrt{6})}$\n[GRÁFICO: función]\nf: y = 3 * raiz((x - 3) / 5) + 3 [3; 11]\nx: -1, 12\ny: -1, 8\nmarcas x: 3, 8\nmarcas y: 3, k=6\npuntos: (3; 3), (8; 6)\ncuadrícula: no\nguías: sí\n[/GRÁFICO]",
         "topic": "Álgebra · Funciones",
         "options": [
           {
@@ -2593,8 +2593,7 @@
             "text": "4"
           }
         ],
-        "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/assets/img/algebra/2027-I/t10-rzhn5l2ue9.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "correct": 1
       },
       {
         "text": "En un examen de Estadística Inferencial, se presentaron \"$m$\" estudiantes y desaprobaron \"$d$\" estudiantes. Determinar el número de estudiantes que aprobaron dicho examen, si \"$m$\" representa la suma de los elementos del $Ran(f)$ y \"$d$\" representa la suma de los dos mayores elementos enteros del $Ran(f)$, siendo la función \"$f$\", definida por la regla:\n$f(x) = \\frac{9x^2 - 6}{x^2 + 4}$",
