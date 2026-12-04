@@ -142,7 +142,9 @@
     function ejes(o, x0, y0, x1, y1) {
       return L(x0, y0, x1 + 6, y0, 'var(--g-eje)') + flecha(x1 + 6, y0, 'x') + L(x0, y0, x0, y1 - 6, 'var(--g-eje)') + flecha(x0, y1 - 6, 'y') +
         (o['eje y'] ? T(x0 + 7, y1 - 6, o['eje y'], { a: 'start', i: 1, c: 'var(--g-b2)', w: 800 }) : '') +
-        (o['eje x'] ? T(x1 + 13, y0 + 30, o['eje x'], { a: 'end', i: 1, c: 'var(--g-b2)', w: 800 }) : '');
+        (o['eje x'] ? (/ \/ /.test(o['eje x']) || o._ejeArriba
+          ? o['eje x'].split(' / ').map(function (t, q, a) { return T(x1 + 13, y0 - 8 - (a.length - 1 - q) * 14, t, { a: 'end', i: 1, c: 'var(--g-b2)', w: 800 }); }).join('')
+          : T(x1 + 13, y0 + 30, o['eje x'], { a: 'end', i: 1, c: 'var(--g-b2)', w: 800 })) : '');
     }
     // Etiquetas del eje vertical sin encimarse (se separan al menos 12 px)
     function etiquetasY(arr, x0) {
@@ -207,11 +209,24 @@
         if (!relleno) p.forEach(function (q) { out += '<circle cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="3" style="fill:var(--g-lin)"/>'; });
       }
       // "rótulo: 480u^2": texto dentro de la barra más baja (por ejemplo el área sombreada)
-      var rot = o['rótulo'] || o.rotulo;
-      if (rot && n) {
+      // "rótulo: 480u^2; 55": el número después del ; dice en qué x va (si no, en la barra más baja)
+      var rot = lista(o['rótulo'] || o.rotulo);
+      if (rot.length && n) {
         var kb = 0; hs.forEach(function (h, i) { if (h.v < hs[kb].v) kb = i; });
-        out += T((X(bordes[kb]) + X(bordes[kb + 1])) / 2, (y0 + Y(hs[kb].v)) / 2 + 4, rot, { f: 11.5, w: 900, halo: 1 });
+        var rx = rot[1] != null && numerico ? X(num(rot[1])) : (X(bordes[kb]) + X(bordes[kb + 1])) / 2;
+        out += T(rx, (y0 + Y(hs[kb].v)) / 2 + 4, rot[0], { f: 11.5, w: 900, halo: 1 });
       }
+      // "nota: Polígono de / frecuencias": texto a la derecha con una línea que apunta al polígono
+      var nota = o.nota;
+      if (nota && pol) {
+        var ln = nota.split(' / '), ult = hs[n - 1], ax = (X(bordes[n - 1]) + X(bordes[n])) / 2, bx = X(hi);
+        var px = ax + (bx - ax) * 0.45, py = Y(ult.v) + (Y(0) - Y(ult.v)) * 0.45;
+        var tx = W - 4, ty = Math.max(y1 + 30, Y(ult.v * 0.75) - 14 * ln.length);
+        ln.forEach(function (t, q) { out += T(tx, ty + q * 14, t, { a: 'end', f: 11, i: 1, w: 800, halo: 1 }); });
+        var lx = tx - 26, ly = ty + (ln.length - 1) * 14 + 6;
+        out += '<polyline points="' + r1(lx) + ',' + r1(ly) + ' ' + r1(lx - 4) + ',' + r1(ly + 22) + ' ' + r1(px + 2) + ',' + r1(py) + '" style="fill:none;stroke:var(--g-tx)" stroke-width="1.3"/>';
+      }
+      if (o.origen != null) out += T(x0 - 6, y0 + 15, o.origen, { a: 'end', f: 11 });
       return svg(W, H, ejes(o, x0, y0, x1, y1) + out + guias + etiquetasY(ys, x0));
     }
 
@@ -264,7 +279,14 @@
       var cien = apil && tot.every(function (t) { return Math.abs(t - 100) < .5; });
       var W = 320, conLey = leyN.length > 1, out = '', ys = [];
       if (!horizontal) {
-        var H = 222, x0 = 40, y0 = 178, x1 = W - 16, y1 = conLey ? 44 : 28;
+        // "leyenda: G: ganados; E: empates": recuadro arriba a la derecha (el gráfico se corre a la izquierda)
+        // "leyenda: derecha": las series (Mujeres, Varones) en un recuadro a la derecha, una debajo de otra
+        var leyDer = /^derecha/.test(sinTilde(o.leyenda || '')) && leyN.length > 1, ley = leyDer ? [] : lista(o.leyenda);
+        if (leyDer) conLey = false;
+        var anchoLey = leyDer ? Math.max.apply(null, leyN.map(function (t) { return String(t).length; })) * 6.6 + 34 : ley.length ? Math.max.apply(null, ley.map(function (t) { return String(t).length; })) * 6.3 + 16 : 0;
+        var H = 222, x0 = 40, y0 = 178, x1 = W - 16 - (anchoLey ? anchoLey + 8 : 0), y1 = conLey ? 44 : 28;
+        var tonos = sinTilde(o.colores || o.tonos || '');
+        var tono = function (j, k) { return r1(0.1 + 0.55 * j / Math.max(1, k - 1)); };
         var top = cien ? 100 : max * (apil ? 1.08 : 1.15) || 1, Y = function (v) { return y0 - v / top * (y0 - y1); };
         var dosLineas = 0, paso = (x1 - x0) / filas.length, bw = paso * (modo === 'agrupadas' ? 0.78 : 0.52);
         filas.forEach(function (f, i) {
@@ -272,12 +294,17 @@
           f.v.forEach(function (h, j) {
             if (apil) {
               var ya = Y(acc), yb = Y(acc + h.v);
-              out += R(cx - bw / 2, yb, bw, ya - yb, k > 1 ? 'var(--g' + (j % 6 + 1) + 'f)' : 'var(--g-rell)', k > 1 ? C(j) : null);
+              var degr = k > 1 && /^degrad|^tono|^gris/.test(tonos);
+              out += R(cx - bw / 2, yb, bw, ya - yb, degr ? 'var(--g-b)' : k > 1 ? 'var(--g' + (j % 6 + 1) + 'f)' : 'var(--g-rell)', degr ? null : k > 1 ? C(j) : null, degr ? ' fill-opacity="' + tono(j, k) + '"' : '');
               if (ya - yb > 13 && h.et) out += T(cx, (ya + yb) / 2 + 4, h.et + (cien && !/%/.test(h.et) ? '%' : ''), { f: 10.5, w: 900 });
               acc += h.v;
             } else {
               var w = modo === 'agrupadas' ? bw / f.v.length : bw, x = cx - bw / 2 + j * w, y = Y(h.v);
-              out += R(x, y, w, y0 - y, k > 1 ? 'var(--g' + (j % 6 + 1) + 'f)' : 'var(--g-rell)', k > 1 ? C(j) : null, ' rx="2"');
+              // "colores: degradado" (de claro a oscuro, como en los libros) o "colores: distintos" (uno por barra)
+              var rell = k > 1 ? 'var(--g' + (j % 6 + 1) + 'f)' : 'var(--g-rell)', bor = k > 1 ? C(j) : null, op = '';
+              if (k === 1 && /^degrad|^tono|^gris/.test(tonos)) { rell = 'var(--g-b)'; op = ' fill-opacity="' + (filas.length > 1 ? r1(0.18 + 0.67 * i / (filas.length - 1)) : .5) + '"'; }
+              else if (k === 1 && /^distint|^varios|^color/.test(tonos)) { rell = 'var(--g' + (i % 6 + 1) + 'f)'; bor = C(i); }
+              out += R(x, y, w, y0 - y, rell, bor, ' rx="2"' + op);
               if (k > 1) out += T(x + w / 2, y - 4, h.et, { f: 10 });
               else { out = L(x0, y, x, y, 'var(--g-gu)', 1, 1) + out; ys.push({ y: y, t: h.et }); }
             }
@@ -294,16 +321,35 @@
         var guiasY = '';
         if (o['marcas y']) lista(o['marcas y']).map(valor).forEach(function (mv) {
           if (isNaN(mv.v)) return;
-          var hasta = x0;
+          // llega hasta la barra donde termina esa altura (un tramo o la barra entera); si no hay, hasta la última que la alcanza
+          var hasta = x0, exacta = -1, ultima = -1;
           filas.forEach(function (f, i) {
-            var alto = apil ? tot[i] : Math.max.apply(null, f.v.map(function (h) { return h.v; }));
-            if (alto >= mv.v - 1e-9) hasta = x0 + i * paso + paso / 2 + bw / 2;
+            var acc2 = 0, alto = apil ? tot[i] : Math.max.apply(null, f.v.map(function (h) { return h.v; }));
+            f.v.forEach(function (h) { acc2 = apil ? acc2 + h.v : h.v; if (Math.abs(acc2 - mv.v) < 1e-6 * Math.max(1, mv.v)) exacta = i; });
+            if (alto >= mv.v - 1e-9) ultima = i;
           });
+          var kk = exacta >= 0 ? exacta : ultima;
+          if (kk >= 0) hasta = x0 + kk * paso + paso / 2 - bw / 2;
           guiasY += L(x0, Y(mv.v), Math.max(hasta, x0 + 12), Y(mv.v), 'var(--g-gu)', 1, 1);
           if (mv.et) ys.push({ y: Y(mv.v), t: mv.et });
         });
         if (cien) ys.push({ y: Y(100), t: '100%' });
-        return svg(W, H + (dosLineas ? 12 : 0), ejes(o, x0, y0, x1, y1) + guiasY + out + etiquetasY(ys, x0) + (conLey ? leyenda(leyN, W, 14) : ''));
+        var cajaLey = '';
+        if (leyDer) {
+          var lx2 = W - 6 - anchoLey, nS = leyN.length;
+          cajaLey = R(lx2, y1 + 4, anchoLey, nS * 20 + 8, 'none', 'var(--g-tx)', ' stroke-width="1.2"');
+          leyN.slice().reverse().forEach(function (t, q) {
+            var j = nS - 1 - q, yy = y1 + 10 + q * 20, degr2 = /^degrad|^tono|^gris/.test(tonos);
+            cajaLey += R(lx2 + 7, yy, 14, 14, degr2 ? 'var(--g-b)' : 'var(--g' + (j % 6 + 1) + 'f)', degr2 ? null : C(j), degr2 ? ' fill-opacity="' + tono(j, nS) + '"' : '') + T(lx2 + 27, yy + 11, t, { a: 'start', f: 11 });
+          });
+        } else if (anchoLey) {
+          var lx = W - 6 - anchoLey;
+          cajaLey = R(lx, y1 - 2, anchoLey, ley.length * 15 + 8, 'none', 'var(--g-tx)', ' stroke-width="1.2"');
+          ley.forEach(function (t, q) { cajaLey += T(lx + 8, y1 + 12 + q * 15, t, { a: 'start', f: 10.5, i: 1, w: 800 }); });
+        }
+        // Con recuadro a la derecha, el eje x sigue hasta el borde y su nombre va encima del eje
+        if (anchoLey) o._ejeArriba = 1;
+        return svg(W, H + (dosLineas ? 12 : 0), ejes(o, x0, y0, anchoLey ? W - 20 : x1, y1) + cajaLey + guiasY + out + etiquetasY(ys, x0) + (conLey ? leyenda(leyN, W, 14) : ''));
       }
       var largo = Math.max.apply(null, filas.map(function (f) { return String(f.n).length; }));
       var hx0 = Math.min(110, 14 + largo * 6.6), alto = (modo === 'agrupadas' ? 16 * k + 12 : 30), Hh = (conLey ? 30 : 12) + filas.length * alto + 34;
@@ -796,8 +842,8 @@
     }
 
     var GEO = ['x', 'y', 'eje x', 'eje y', 'puntos', 'segmentos', 'ángulo', 'angulo', 'marcas x', 'marcas y', 'guías', 'guias', 'coordenadas', 'cuadrícula', 'cuadricula', 'conjuntos', 'regiones', 'valores', 'universo', 'sombrear', 'vértices', 'vertices', 'recto', 'ángulos', 'angulos', 'lados', 'modo', 'resultante', 'marcas'];
-    var CLAVES = ['x', 'y', 'alturas', 'sombrear', 'eje x', 'eje y', 'series', 'polígono', 'poligono', 'destacar', 'separar', 'centro', 'valores', 'datos', 'puntos', 'recta', 'cada', 'unidad', 'clave', 'estilo', 'orientación', 'orientacion', 'rótulo', 'rotulo'];
-    var CAT = ['eje x', 'eje y', 'marcas y', 'arcos', 'series', 'destacar', 'separar', 'centro', 'estilo', 'cada', 'unidad', 'orientación', 'orientacion'];
+    var CLAVES = ['x', 'y', 'alturas', 'sombrear', 'eje x', 'eje y', 'series', 'polígono', 'poligono', 'destacar', 'separar', 'centro', 'valores', 'datos', 'puntos', 'recta', 'cada', 'unidad', 'clave', 'estilo', 'orientación', 'orientacion', 'rótulo', 'rotulo', 'nota', 'origen'];
+    var CAT = ['eje x', 'eje y', 'marcas y', 'arcos', 'leyenda', 'colores', 'tonos', 'series', 'destacar', 'separar', 'centro', 'estilo', 'cada', 'unidad', 'orientación', 'orientacion'];
     // tipo + líneas → { html } o { error }
     function dibujar(tipo, lineas) {
       var t = sinTilde(tipo), o = {}, pares = [], error = null;
