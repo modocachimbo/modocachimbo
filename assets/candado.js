@@ -308,6 +308,8 @@
     if (/^areas\/[a-z-]+\.html$/.test(r)) return null;
     if ((m = /^([a-z-]+)\/(?:(?:index|ordinario)\.html)?$/.exec(r)) && CURSOS[m[1]]) return null;
     if ((m = /^([a-z-]+)\/libros\//.exec(r)) && CURSOS[m[1]]) return null;
+    // Seminarios y Banqueo: la lista de ciclos se ve sin código; cada ciclo actual lo pide al practicar
+    if ((m = /^([a-z-]+)\/(?:seminarios|banqueo|banqueo-ord)\/(?:index\.html)?$/.exec(r)) && CURSOS[m[1]]) return null;
     if (r === 'simulacro.html') return 'simulacro';
     if (r === 'duelo.html') return 'duelo';
     if (r === 'biblioteca.html') return 'biblioteca';
@@ -378,7 +380,14 @@
   // Sin esperar al servidor: si este dispositivo ya tenía acceso, la página se ve al toque
   var local = MCAcceso.accesoLocal(PRODUCTO);
   if (!local) { css(); raiz.classList.add('mc-cerrado'); }
+  // data-por-ciclo: si la página es de un ciclo anterior (?year=), se abre gratis (acceso.js · cicloAnterior)
+  var YEAR = ''; try { YEAR = new URLSearchParams(location.search).get('year') || ''; } catch (e) {}
+  var porCiclo = yo.hasAttribute('data-por-ciclo') && YEAR && MCAcceso.cicloAnterior;
   function iniciar() {
+    if (!porCiclo) return revisar();
+    MCAcceso.cicloAnterior(YEAR).then(function (gratis) { if (gratis) abrir(); else revisar(); }, revisar);
+  }
+  function revisar() {
     if (!local) cerrar();
     MCAcceso.verificar(PRODUCTO).then(function (v) {
       if (v.acceso) { if (!listo) abrir(); }
