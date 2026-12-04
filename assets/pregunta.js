@@ -63,6 +63,8 @@
   var RX_MARCA = /^\[IMAGEN(\s+DERECHA)?\]$/i;
   var RX_LEC = /^\[((?:TEXTO|LECTURA)[^\]]{0,20})\]$/i, RX_LEC_FIN = /^\[\/(?:TEXTO|LECTURA)\]$/i;
   var RX_ETQ = /^\[ETIQUETA\s*:\s*([^\]]{0,40})\]$/i;
+  // [CENTRO] … [/CENTRO]: esas líneas del enunciado van centradas (datos sueltos, fórmulas)
+  var RX_CEN = /^\[CENTRO\]$/i, RX_CEN_FIN = /^\[\/CENTRO\]$/i;
   function esTabla(l) { return /^\|.*\|$/.test(l); }
   function esColumnas(l) { return !esTabla(l) && /\s\|\|\s/.test(l); }
   // "CORDERO : OVEJA" o "<u>ÁRBOL</u> : BOSQUE ::" (dos puntos con espacios a los lados, una sola vez)
@@ -142,7 +144,8 @@
     function ejes(o, x0, y0, x1, y1) {
       return L(x0, y0, x1 + 6, y0, 'var(--g-eje)') + flecha(x1 + 6, y0, 'x') + L(x0, y0, x0, y1 - 6, 'var(--g-eje)') + flecha(x0, y1 - 6, 'y') +
         (o['eje y'] ? T(x0 + 7, y1 - 6, o['eje y'], { a: 'start', i: 1, c: 'var(--g-b2)', w: 800 }) : '') +
-        (o['eje x'] ? (/ \/ /.test(o['eje x']) || o._ejeArriba
+        // Nombre corto (I_i, x) o con " / ": encima del eje, al final, como en los libros
+        (o['eje x'] ? (/ \/ /.test(o['eje x']) || o._ejeArriba || o['eje x'].replace(/[_^]\{?\w+\}?/g, '').length <= 2
           ? o['eje x'].split(' / ').map(function (t, q, a) { return T(x1 + 13, y0 - 8 - (a.length - 1 - q) * 14, t, { a: 'end', i: 1, c: 'var(--g-b2)', w: 800 }); }).join('')
           : T(x1 + 13, y0 + 30, o['eje x'], { a: 'end', i: 1, c: 'var(--g-b2)', w: 800 })) : '');
     }
@@ -186,6 +189,8 @@
       var bordes = []; for (var i = 0; i <= n; i++) bordes.push(numerico ? nums[i] : i);
       var w0 = bordes[1] - bordes[0], wn = bordes[n] - bordes[n - 1];
       var lo = bordes[0] - (pol ? w0 / 2 : 0), hi = bordes[n] + (pol ? wn / 2 : 0);
+      // "inicio: 80": el eje x empieza antes de la primera barra (deja un espacio, como en los libros)
+      if (numerico && o.inicio != null && num(o.inicio) < lo) lo = num(o.inicio);
       var X = function (v) { return x0 + 10 + (v - lo) / (hi - lo) * (x1 - x0 - 16); };
       var max = Math.max.apply(null, hs.map(function (h) { return h.v; })) * 1.12 || 1;
       var Y = function (v) { return y0 - v / max * (y0 - y1); };
@@ -842,7 +847,7 @@
     }
 
     var GEO = ['x', 'y', 'eje x', 'eje y', 'puntos', 'segmentos', 'ángulo', 'angulo', 'marcas x', 'marcas y', 'guías', 'guias', 'coordenadas', 'cuadrícula', 'cuadricula', 'conjuntos', 'regiones', 'valores', 'universo', 'sombrear', 'vértices', 'vertices', 'recto', 'ángulos', 'angulos', 'lados', 'modo', 'resultante', 'marcas'];
-    var CLAVES = ['x', 'y', 'alturas', 'sombrear', 'eje x', 'eje y', 'series', 'polígono', 'poligono', 'destacar', 'separar', 'centro', 'valores', 'datos', 'puntos', 'recta', 'cada', 'unidad', 'clave', 'estilo', 'orientación', 'orientacion', 'rótulo', 'rotulo', 'nota', 'origen'];
+    var CLAVES = ['x', 'y', 'alturas', 'sombrear', 'eje x', 'eje y', 'series', 'polígono', 'poligono', 'destacar', 'separar', 'centro', 'valores', 'datos', 'puntos', 'recta', 'cada', 'unidad', 'clave', 'estilo', 'orientación', 'orientacion', 'rótulo', 'rotulo', 'nota', 'origen', 'inicio'];
     var CAT = ['eje x', 'eje y', 'marcas y', 'arcos', 'leyenda', 'colores', 'tonos', 'series', 'destacar', 'separar', 'centro', 'estilo', 'cada', 'unidad', 'orientación', 'orientacion'];
     // tipo + líneas → { html } o { error }
     function dibujar(tipo, lineas) {
@@ -919,6 +924,14 @@
     for (var i = 0; i < lineas.length; i++) {
       var l = lineas[i].trim(), m;
       if ((m = l.match(RX_ETQ))) { etiqueta = m[1].trim(); continue; }
+      if (RX_CEN.test(l)) {
+        cerrarParrafo();
+        var cen = [];
+        for (i++; i < lineas.length && !RX_CEN_FIN.test(lineas[i].trim()); i++) if (lineas[i].trim()) cen.push(lineas[i].trim());
+        if (cen.length) partes.push('<span class="mcq-p mcq-centro">' + cen.map(formato).join('<br>') + '</span>');
+        continue;
+      }
+      if (RX_CEN_FIN.test(l)) continue;
       if ((m = l.match(RX_LEC))) {
         // Lectura: las líneas seguidas forman un párrafo (vienen cortadas del PDF); línea en blanco = párrafo nuevo
         cerrarParrafo();
@@ -1367,7 +1380,7 @@
 
   var st = document.createElement('style');
   st.textContent =
-    '.mcq-p{display:block;white-space:normal}.mcq-p+.mcq-p{margin-top:10px}' +
+    '.mcq-p{display:block;white-space:normal}.mcq-p+.mcq-p{margin-top:10px}.mcq-centro{text-align:center}' +
     '.mcq-per{position:relative;display:inline-block}.mcq-per::before{content:"";position:absolute;left:-.05em;right:-.05em;top:-.12em;height:.24em;border:.07em solid currentColor;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;box-sizing:border-box}' +
     '.mcq-con-etq{position:relative}' +
     '.mcq-etq{position:absolute;top:-13px;right:16px;z-index:1;max-width:60%;padding:4px 11px;border-radius:999px;background:#2A2052;border:2px solid #5B47A6;color:#EDE6FF;font:900 11.5px/1.2 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 3px 0 rgba(0,0,0,.25);pointer-events:none}' +
