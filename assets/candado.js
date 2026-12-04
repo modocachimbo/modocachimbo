@@ -303,7 +303,11 @@
     var u; try { u = new URL(href, location.href); } catch (e) { return null; }
     if (u.origin !== location.origin || !RAIZ || u.pathname.indexOf(RAIZ) !== 0) return null;
     var r = u.pathname.slice(RAIZ.length), q = function (k) { return u.searchParams.get(k) || ''; }, m;
-    if ((m = /^areas\/([a-z-]+)\.html$/.exec(r)) && MCAcceso.AREAS[m[1]]) return 'area-' + m[1];
+    // Áreas, la portada de cada curso y sus Libros se abren sin código: los ciclos anteriores
+    // son gratis (plan Bronce) y el ciclo actual pide código adentro (libros/quiz.html · cicloAnterior)
+    if (/^areas\/[a-z-]+\.html$/.test(r)) return null;
+    if ((m = /^([a-z-]+)\/(?:(?:index|ordinario)\.html)?$/.exec(r)) && CURSOS[m[1]]) return null;
+    if ((m = /^([a-z-]+)\/libros\//.exec(r)) && CURSOS[m[1]]) return null;
     if (r === 'simulacro.html') return 'simulacro';
     if (r === 'duelo.html') return 'duelo';
     if (r === 'biblioteca.html') return 'biblioteca';
