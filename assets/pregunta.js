@@ -185,12 +185,15 @@
       var polTxt = o['polígono'] || o.poligono || '', relleno = /^rell|^somb/i.test(polTxt);
       var pol = soloPoligono || relleno || /^s[ií]/i.test(polTxt);
       var W = 320, H = 222, x0 = 40, y0 = 180, x1 = W - 20, y1 = 26;
-      var lim = xs.length === n + 1, nums = xs.map(num), numerico = lim && nums.every(function (v) { return !isNaN(v); });
+      // "anchos: iguales": todas las barras del mismo ancho aunque los límites no estén igual de separados (como en el libro)
+      var iguales = /^igual/i.test(sinTilde(o.anchos || ''));
+      var lim = xs.length === n + 1, nums = xs.map(num), numerico = !iguales && lim && nums.every(function (v) { return !isNaN(v); });
       var bordes = []; for (var i = 0; i <= n; i++) bordes.push(numerico ? nums[i] : i);
       var w0 = bordes[1] - bordes[0], wn = bordes[n] - bordes[n - 1];
       var lo = bordes[0] - (pol ? w0 / 2 : 0), hi = bordes[n] + (pol ? wn / 2 : 0);
       // "inicio: 80": el eje x empieza antes de la primera barra (deja un espacio, como en los libros)
       if (numerico && o.inicio != null && num(o.inicio) < lo) lo = num(o.inicio);
+      else if (!numerico && o.inicio != null) lo = Math.min(lo, -0.7);
       var X = function (v) { return x0 + 10 + (v - lo) / (hi - lo) * (x1 - x0 - 16); };
       var max = Math.max.apply(null, hs.map(function (h) { return h.v; })) * 1.12 || 1;
       var Y = function (v) { return y0 - v / max * (y0 - y1); };
@@ -847,7 +850,7 @@
     }
 
     var GEO = ['x', 'y', 'eje x', 'eje y', 'puntos', 'segmentos', 'ángulo', 'angulo', 'marcas x', 'marcas y', 'guías', 'guias', 'coordenadas', 'cuadrícula', 'cuadricula', 'conjuntos', 'regiones', 'valores', 'universo', 'sombrear', 'vértices', 'vertices', 'recto', 'ángulos', 'angulos', 'lados', 'modo', 'resultante', 'marcas'];
-    var CLAVES = ['x', 'y', 'alturas', 'sombrear', 'eje x', 'eje y', 'series', 'polígono', 'poligono', 'destacar', 'separar', 'centro', 'valores', 'datos', 'puntos', 'recta', 'cada', 'unidad', 'clave', 'estilo', 'orientación', 'orientacion', 'rótulo', 'rotulo', 'nota', 'origen', 'inicio'];
+    var CLAVES = ['x', 'y', 'alturas', 'sombrear', 'eje x', 'eje y', 'series', 'polígono', 'poligono', 'destacar', 'separar', 'centro', 'valores', 'datos', 'puntos', 'recta', 'cada', 'unidad', 'clave', 'estilo', 'orientación', 'orientacion', 'rótulo', 'rotulo', 'nota', 'origen', 'inicio', 'anchos'];
     var CAT = ['eje x', 'eje y', 'marcas y', 'arcos', 'leyenda', 'colores', 'tonos', 'series', 'destacar', 'separar', 'centro', 'estilo', 'cada', 'unidad', 'orientación', 'orientacion'];
     // tipo + líneas → { html } o { error }
     function dibujar(tipo, lineas) {
