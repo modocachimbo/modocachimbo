@@ -63,6 +63,8 @@
   var RX_MARCA = /^\[IMAGEN(\s+DERECHA)?\]$/i;
   var RX_LEC = /^\[((?:TEXTO|LECTURA)[^\]]{0,20})\]$/i, RX_LEC_FIN = /^\[\/(?:TEXTO|LECTURA)\]$/i;
   var RX_ETQ = /^\[ETIQUETA\s*:\s*([^\]]{0,40})\]$/i;
+  // [CENTRO] … [/CENTRO]: esas líneas del enunciado van centradas (datos sueltos, fórmulas)
+  var RX_CEN = /^\[CENTRO\]$/i, RX_CEN_FIN = /^\[\/CENTRO\]$/i;
   function esTabla(l) { return /^\|.*\|$/.test(l); }
   function esColumnas(l) { return !esTabla(l) && /\s\|\|\s/.test(l); }
   // "CORDERO : OVEJA" o "<u>ÁRBOL</u> : BOSQUE ::" (dos puntos con espacios a los lados, una sola vez)
@@ -112,7 +114,7 @@
     function valor(s) {
       s = String(s).trim();
       var m = s.match(/^(.*?)\s*=\s*(-?\d+(?:[.,]\d+)?)\s*[%°]?$/);
-      if (m) return { et: m[1].trim() || m[2], v: num(m[2]) };
+      if (m) return { et: m[1].trim(), v: num(m[2]) }; // "=88": mide 88 y no lleva etiqueta
       var n = num(s);
       if (isNaN(n)) { var c = s.match(/^(\d+(?:[.,]\d+)?)?\s*[a-zA-Z]$/); if (c) n = c[1] ? num(c[1]) : 1; }
       return { et: s, v: n };
@@ -142,7 +144,10 @@
     function ejes(o, x0, y0, x1, y1) {
       return L(x0, y0, x1 + 6, y0, 'var(--g-eje)') + flecha(x1 + 6, y0, 'x') + L(x0, y0, x0, y1 - 6, 'var(--g-eje)') + flecha(x0, y1 - 6, 'y') +
         (o['eje y'] ? T(x0 + 7, y1 - 6, o['eje y'], { a: 'start', i: 1, c: 'var(--g-b2)', w: 800 }) : '') +
-        (o['eje x'] ? T(x1 + 13, y0 + 30, o['eje x'], { a: 'end', i: 1, c: 'var(--g-b2)', w: 800 }) : '');
+        // Nombre corto (I_i, x) o con " / ": encima del eje, al final, como en los libros
+        (o['eje x'] ? (/ \/ /.test(o['eje x']) || o._ejeArriba || o['eje x'].replace(/[_^]\{?\w+\}?/g, '').length <= 2
+          ? o['eje x'].split(' / ').map(function (t, q, a) { return T(x1 + 13, y0 - 8 - (a.length - 1 - q) * 14, t, { a: 'end', i: 1, c: 'var(--g-b2)', w: 800 }); }).join('')
+          : T(x1 + 13, y0 + 30, o['eje x'], { a: 'end', i: 1, c: 'var(--g-b2)', w: 800 })) : '');
     }
     // Etiquetas del eje vertical sin encimarse (se separan al menos 12 px)
     function etiquetasY(arr, x0) {
@@ -177,12 +182,18 @@
       if (xs.length !== n + 1 && xs.length !== n) return err('En x: van ' + (n + 1) + ' límites (o ' + n + ' marcas de clase) para ' + n + ' alturas');
       var mal = hs.filter(function (h) { return isNaN(h.v); })[0];
       if (mal) return err('No sé qué tan alta dibujar «' + mal.et + '»: escribe por ejemplo ' + mal.et + '=20');
-      var pol = soloPoligono || /^s[ií]/i.test(o['polígono'] || o.poligono || '');
+      var polTxt = o['polígono'] || o.poligono || '', relleno = /^rell|^somb/i.test(polTxt);
+      var pol = soloPoligono || relleno || /^s[ií]/i.test(polTxt);
       var W = 320, H = 222, x0 = 40, y0 = 180, x1 = W - 20, y1 = 26;
-      var lim = xs.length === n + 1, nums = xs.map(num), numerico = lim && nums.every(function (v) { return !isNaN(v); });
+      // "anchos: iguales": todas las barras del mismo ancho aunque los límites no estén igual de separados (como en el libro)
+      var iguales = /^igual/i.test(sinTilde(o.anchos || ''));
+      var lim = xs.length === n + 1, nums = xs.map(num), numerico = !iguales && lim && nums.every(function (v) { return !isNaN(v); });
       var bordes = []; for (var i = 0; i <= n; i++) bordes.push(numerico ? nums[i] : i);
       var w0 = bordes[1] - bordes[0], wn = bordes[n] - bordes[n - 1];
       var lo = bordes[0] - (pol ? w0 / 2 : 0), hi = bordes[n] + (pol ? wn / 2 : 0);
+      // "inicio: 80": el eje x empieza antes de la primera barra (deja un espacio, como en los libros)
+      if (numerico && o.inicio != null && num(o.inicio) < lo) lo = num(o.inicio);
+      else if (!numerico && o.inicio != null) lo = Math.min(lo, -0.7);
       var X = function (v) { return x0 + 10 + (v - lo) / (hi - lo) * (x1 - x0 - 16); };
       var max = Math.max.apply(null, hs.map(function (h) { return h.v; })) * 1.12 || 1;
       var Y = function (v) { return y0 - v / max * (y0 - y1); };
@@ -191,7 +202,7 @@
         var a = X(bordes[i]), b = X(bordes[i + 1]), y = Y(h.v);
         guias += L(x0, y, pol && soloPoligono ? (a + b) / 2 : a, y, 'var(--g-gu)', 1, 1);
         ys.push({ y: y, t: h.et });
-        if (!soloPoligono) out += R(a, y, b - a, y0 - y, somb.indexOf(i + 1) >= 0 ? 'var(--g-somb)' : 'var(--g-rell)');
+        if (!soloPoligono) out += R(a, y, b - a, y0 - y, relleno ? 'none' : somb.indexOf(i + 1) >= 0 ? 'var(--g-somb)' : 'var(--g-rell)');
       });
       if (lim) xs.forEach(function (lx, i) { out += T(X(bordes[i]), y0 + 15, lx, { f: 11 }); });
       else xs.forEach(function (lx, i) { out += T((X(bordes[i]) + X(bordes[i + 1])) / 2, y0 + 15, lx, { f: 11 }); });
@@ -199,9 +210,31 @@
         var p = [[X(lo), Y(0)]];
         hs.forEach(function (h, i) { p.push([(X(bordes[i]) + X(bordes[i + 1])) / 2, Y(h.v)]); });
         p.push([X(hi), Y(0)]);
-        out += '<polyline points="' + p.map(function (q) { return r1(q[0]) + ',' + r1(q[1]); }).join(' ') + '" style="fill:none;stroke:var(--g-lin)" stroke-width="2.2"/>';
-        p.forEach(function (q) { out += '<circle cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="3" style="fill:var(--g-lin)"/>'; });
+        var ptsTxt = p.map(function (q) { return r1(q[0]) + ',' + r1(q[1]); }).join(' ');
+        // "polígono: relleno": el área bajo el polígono sale sombreada y las barras solo con su borde
+        if (relleno) out = '<polygon points="' + ptsTxt + '" style="fill:var(--g-somb);stroke:none"/>' + out;
+        out += '<polyline points="' + ptsTxt + '" style="fill:none;stroke:var(--g-lin)" stroke-width="2.2"/>';
+        if (!relleno) p.forEach(function (q) { out += '<circle cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="3" style="fill:var(--g-lin)"/>'; });
       }
+      // "rótulo: 480u^2": texto dentro de la barra más baja (por ejemplo el área sombreada)
+      // "rótulo: 480u^2; 55": el número después del ; dice en qué x va (si no, en la barra más baja)
+      var rot = lista(o['rótulo'] || o.rotulo);
+      if (rot.length && n) {
+        var kb = 0; hs.forEach(function (h, i) { if (h.v < hs[kb].v) kb = i; });
+        var rx = rot[1] != null && numerico ? X(num(rot[1])) : (X(bordes[kb]) + X(bordes[kb + 1])) / 2;
+        out += T(rx, (y0 + Y(hs[kb].v)) / 2 + 4, rot[0], { f: 11.5, w: 900, halo: 1 });
+      }
+      // "nota: Polígono de / frecuencias": texto a la derecha con una línea que apunta al polígono
+      var nota = o.nota;
+      if (nota && pol) {
+        var ln = nota.split(' / '), ult = hs[n - 1], ax = (X(bordes[n - 1]) + X(bordes[n])) / 2, bx = X(hi);
+        var px = ax + (bx - ax) * 0.45, py = Y(ult.v) + (Y(0) - Y(ult.v)) * 0.45;
+        var tx = W - 4, ty = Math.max(y1 + 30, Y(ult.v * 0.75) - 14 * ln.length);
+        ln.forEach(function (t, q) { out += T(tx, ty + q * 14, t, { a: 'end', f: 11, i: 1, w: 800, halo: 1 }); });
+        var lx = tx - 26, ly = ty + (ln.length - 1) * 14 + 6;
+        out += '<polyline points="' + r1(lx) + ',' + r1(ly) + ' ' + r1(lx - 4) + ',' + r1(ly + 22) + ' ' + r1(px + 2) + ',' + r1(py) + '" style="fill:none;stroke:var(--g-tx)" stroke-width="1.3"/>';
+      }
+      if (o.origen != null) out += T(x0 - 6, y0 + 15, o.origen, { a: 'end', f: 11 });
       return svg(W, H, ejes(o, x0, y0, x1, y1) + out + guias + etiquetasY(ys, x0));
     }
 
@@ -254,28 +287,77 @@
       var cien = apil && tot.every(function (t) { return Math.abs(t - 100) < .5; });
       var W = 320, conLey = leyN.length > 1, out = '', ys = [];
       if (!horizontal) {
-        var H = 222, x0 = 40, y0 = 178, x1 = W - 16, y1 = conLey ? 44 : 28;
+        // "leyenda: G: ganados; E: empates": recuadro arriba a la derecha (el gráfico se corre a la izquierda)
+        // "leyenda: derecha": las series (Mujeres, Varones) en un recuadro a la derecha, una debajo de otra
+        var leyDer = /^derecha/.test(sinTilde(o.leyenda || '')) && leyN.length > 1, ley = leyDer ? [] : lista(o.leyenda);
+        if (leyDer) conLey = false;
+        var anchoLey = leyDer ? Math.max.apply(null, leyN.map(function (t) { return String(t).length; })) * 6.6 + 34 : ley.length ? Math.max.apply(null, ley.map(function (t) { return String(t).length; })) * 6.3 + 16 : 0;
+        var H = 222, x0 = 40, y0 = 178, x1 = W - 16 - (anchoLey ? anchoLey + 8 : 0), y1 = conLey ? 44 : 28;
+        var tonos = sinTilde(o.colores || o.tonos || '');
+        var tono = function (j, k) { return r1(0.1 + 0.55 * j / Math.max(1, k - 1)); };
         var top = cien ? 100 : max * (apil ? 1.08 : 1.15) || 1, Y = function (v) { return y0 - v / top * (y0 - y1); };
-        var paso = (x1 - x0) / filas.length, bw = paso * (modo === 'agrupadas' ? 0.78 : 0.52);
+        var dosLineas = 0, paso = (x1 - x0) / filas.length, bw = paso * (modo === 'agrupadas' ? 0.78 : 0.52);
         filas.forEach(function (f, i) {
           var cx = x0 + i * paso + paso / 2, acc = 0;
           f.v.forEach(function (h, j) {
             if (apil) {
               var ya = Y(acc), yb = Y(acc + h.v);
-              out += R(cx - bw / 2, yb, bw, ya - yb, k > 1 ? 'var(--g' + (j % 6 + 1) + 'f)' : 'var(--g-rell)', k > 1 ? C(j) : null);
-              if (ya - yb > 13) out += T(cx, (ya + yb) / 2 + 4, h.et + (cien && !/%/.test(h.et) ? '%' : ''), { f: 10.5, w: 900 });
+              var degr = k > 1 && /^degrad|^tono|^gris/.test(tonos);
+              out += R(cx - bw / 2, yb, bw, ya - yb, degr ? 'var(--g-b)' : k > 1 ? 'var(--g' + (j % 6 + 1) + 'f)' : 'var(--g-rell)', degr ? null : k > 1 ? C(j) : null, degr ? ' fill-opacity="' + tono(j, k) + '"' : '');
+              if (ya - yb > 13 && h.et) out += T(cx, (ya + yb) / 2 + 4, h.et + (cien && !/%/.test(h.et) ? '%' : ''), { f: 10.5, w: 900 });
               acc += h.v;
             } else {
               var w = modo === 'agrupadas' ? bw / f.v.length : bw, x = cx - bw / 2 + j * w, y = Y(h.v);
-              out += R(x, y, w, y0 - y, k > 1 ? 'var(--g' + (j % 6 + 1) + 'f)' : 'var(--g-rell)', k > 1 ? C(j) : null, ' rx="2"');
+              // "colores: degradado" (de claro a oscuro, como en los libros) o "colores: distintos" (uno por barra)
+              var rell = k > 1 ? 'var(--g' + (j % 6 + 1) + 'f)' : 'var(--g-rell)', bor = k > 1 ? C(j) : null, op = '';
+              if (k === 1 && /^degrad|^tono|^gris/.test(tonos)) { rell = 'var(--g-b)'; op = ' fill-opacity="' + (filas.length > 1 ? r1(0.18 + 0.67 * i / (filas.length - 1)) : .5) + '"'; }
+              else if (k === 1 && /^distint|^varios|^color/.test(tonos)) { rell = 'var(--g' + (i % 6 + 1) + 'f)'; bor = C(i); }
+              out += R(x, y, w, y0 - y, rell, bor, ' rx="2"' + op);
               if (k > 1) out += T(x + w / 2, y - 4, h.et, { f: 10 });
               else { out = L(x0, y, x, y, 'var(--g-gu)', 1, 1) + out; ys.push({ y: y, t: h.et }); }
             }
           });
-          out += T(cx, y0 + 16, f.n, { i: 1, f: filas.length > 5 ? 10 : 12 });
+          var fz = filas.length > 5 ? 10 : 12, nom = String(f.n).trim(), cort = -1, salto = 1;
+          // Nombre largo en dos líneas: corta en " / " (No saben / No opinan), antes de "(" o en el espacio del medio
+          if (/ \/ /.test(nom)) { cort = nom.indexOf(' / '); salto = 3; }
+          else if (nom.length * fz * 0.55 > paso - 4) { cort = nom.lastIndexOf(' ('); if (cort <= 0) cort = nom.lastIndexOf(' ', Math.ceil(nom.length / 2) + 3); }
+          if (cort > 0) dosLineas = 1;
+          if (cort > 0) out += T(cx, y0 + 15, nom.slice(0, cort), { i: 1, f: fz }) + T(cx, y0 + 15 + fz + 1, nom.slice(cort + salto), { i: 1, f: fz });
+          else out += T(cx, y0 + 16, nom, { i: 1, f: fz });
+        });
+        // "marcas y: a=160, 192, 280": líneas punteadas desde el eje hasta la barra que llega a esa altura
+        var guiasY = '';
+        if (o['marcas y']) lista(o['marcas y']).map(valor).forEach(function (mv) {
+          if (isNaN(mv.v)) return;
+          // llega hasta la barra donde termina esa altura (un tramo o la barra entera); si no hay, hasta la última que la alcanza
+          var hasta = x0, exacta = -1, ultima = -1;
+          filas.forEach(function (f, i) {
+            var acc2 = 0, alto = apil ? tot[i] : Math.max.apply(null, f.v.map(function (h) { return h.v; }));
+            f.v.forEach(function (h) { acc2 = apil ? acc2 + h.v : h.v; if (Math.abs(acc2 - mv.v) < 1e-6 * Math.max(1, mv.v)) exacta = i; });
+            if (alto >= mv.v - 1e-9) ultima = i;
+          });
+          var kk = exacta >= 0 ? exacta : ultima;
+          if (kk >= 0) hasta = x0 + kk * paso + paso / 2 - bw / 2;
+          guiasY += L(x0, Y(mv.v), Math.max(hasta, x0 + 12), Y(mv.v), 'var(--g-gu)', 1, 1);
+          if (mv.et) ys.push({ y: Y(mv.v), t: mv.et });
         });
         if (cien) ys.push({ y: Y(100), t: '100%' });
-        return svg(W, H, ejes(o, x0, y0, x1, y1) + out + etiquetasY(ys, x0) + (conLey ? leyenda(leyN, W, 14) : ''));
+        var cajaLey = '';
+        if (leyDer) {
+          var lx2 = W - 6 - anchoLey, nS = leyN.length;
+          cajaLey = R(lx2, y1 + 4, anchoLey, nS * 20 + 8, 'none', 'var(--g-tx)', ' stroke-width="1.2"');
+          leyN.slice().reverse().forEach(function (t, q) {
+            var j = nS - 1 - q, yy = y1 + 10 + q * 20, degr2 = /^degrad|^tono|^gris/.test(tonos);
+            cajaLey += R(lx2 + 7, yy, 14, 14, degr2 ? 'var(--g-b)' : 'var(--g' + (j % 6 + 1) + 'f)', degr2 ? null : C(j), degr2 ? ' fill-opacity="' + tono(j, nS) + '"' : '') + T(lx2 + 27, yy + 11, t, { a: 'start', f: 11 });
+          });
+        } else if (anchoLey) {
+          var lx = W - 6 - anchoLey;
+          cajaLey = R(lx, y1 - 2, anchoLey, ley.length * 15 + 8, 'none', 'var(--g-tx)', ' stroke-width="1.2"');
+          ley.forEach(function (t, q) { cajaLey += T(lx + 8, y1 + 12 + q * 15, t, { a: 'start', f: 10.5, i: 1, w: 800 }); });
+        }
+        // Con recuadro a la derecha, el eje x sigue hasta el borde y su nombre va encima del eje
+        if (anchoLey) o._ejeArriba = 1;
+        return svg(W, H + (dosLineas ? 12 : 0), ejes(o, x0, y0, anchoLey ? W - 20 : x1, y1) + cajaLey + guiasY + out + etiquetasY(ys, x0) + (conLey ? leyenda(leyN, W, 14) : ''));
       }
       var largo = Math.max.apply(null, filas.map(function (f) { return String(f.n).length; }));
       var hx0 = Math.min(110, 14 + largo * 6.6), alto = (modo === 'agrupadas' ? 16 * k + 12 : 30), Hh = (conLey ? 30 : 12) + filas.length * alto + 34;
@@ -320,6 +402,7 @@
       if (resto >= 0) ds[resto].g = Math.max(0, 360 - usado);
       var total = ds.reduce(function (a, d) { return a + d.g; }, 0);
       if (total > 361) return err('Los sectores suman ' + Math.round(total) + '°: no pueden pasar de 360°');
+      var sinArcos = /^no/i.test(o.arcos || o['ángulos'] || ''); // "arcos: no": sin el arco del ángulo en el centro
       var d3 = estilo === '3d', dona = estilo === 'dona', dest = sinTilde(o.destacar || o.separar || '');
       var W = 420, cx = 210, r = d3 ? 96 : 74, ry = d3 ? 50 : r, prof = d3 ? 20 : 0, cy = d3 ? 86 : 104, H = d3 ? 196 : 208;
       var rad = Math.PI / 180, a = -90, tapas = '', lados = '', etq = '';
@@ -345,7 +428,7 @@
         var e1 = P(m, r * 0.94, ox, oy, baja), e2 = P(m, r + 12, ox, oy, baja), e3 = P(m, r + 16, ox, oy, baja);
         etq += L(e1[0], e1[1], e2[0], e2[1], col, 0, 1.2) + T(e3[0], e3[1] + 4 + (sn > .3 ? 6 : 0), p[0], { f: 13, w: 900, a: Math.abs(cs) < .25 ? 'middle' : cs > 0 ? 'start' : 'end' });
         // Sector dado en grados: arco del ángulo en el centro (90° con su cuadradito), como en los libros
-        if (ds[i].grado && !dona && g < 359) {
+        if (ds[i].grado && !dona && g < 359 && !sinArcos) {
           var ra = Math.min(r * 0.3, 26), sy = d3 ? ry / r : 1;
           var Q = function (ang, rr) { return [cx + ox + rr * Math.cos(ang * rad), cy + oy + rr * sy * Math.sin(ang * rad)]; };
           if (Math.abs(g - 90) < 0.5) {
@@ -767,8 +850,8 @@
     }
 
     var GEO = ['x', 'y', 'eje x', 'eje y', 'puntos', 'segmentos', 'ángulo', 'angulo', 'marcas x', 'marcas y', 'guías', 'guias', 'coordenadas', 'cuadrícula', 'cuadricula', 'conjuntos', 'regiones', 'valores', 'universo', 'sombrear', 'vértices', 'vertices', 'recto', 'ángulos', 'angulos', 'lados', 'modo', 'resultante', 'marcas'];
-    var CLAVES = ['x', 'y', 'alturas', 'sombrear', 'eje x', 'eje y', 'series', 'polígono', 'poligono', 'destacar', 'separar', 'centro', 'valores', 'datos', 'puntos', 'recta', 'cada', 'unidad', 'clave', 'estilo', 'orientación', 'orientacion'];
-    var CAT = ['eje x', 'eje y', 'series', 'destacar', 'separar', 'centro', 'estilo', 'cada', 'unidad', 'orientación', 'orientacion'];
+    var CLAVES = ['x', 'y', 'alturas', 'sombrear', 'eje x', 'eje y', 'series', 'polígono', 'poligono', 'destacar', 'separar', 'centro', 'valores', 'datos', 'puntos', 'recta', 'cada', 'unidad', 'clave', 'estilo', 'orientación', 'orientacion', 'rótulo', 'rotulo', 'nota', 'origen', 'inicio', 'anchos'];
+    var CAT = ['eje x', 'eje y', 'marcas y', 'arcos', 'leyenda', 'colores', 'tonos', 'series', 'destacar', 'separar', 'centro', 'estilo', 'cada', 'unidad', 'orientación', 'orientacion'];
     // tipo + líneas → { html } o { error }
     function dibujar(tipo, lineas) {
       var t = sinTilde(tipo), o = {}, pares = [], error = null;
@@ -844,6 +927,14 @@
     for (var i = 0; i < lineas.length; i++) {
       var l = lineas[i].trim(), m;
       if ((m = l.match(RX_ETQ))) { etiqueta = m[1].trim(); continue; }
+      if (RX_CEN.test(l)) {
+        cerrarParrafo();
+        var cen = [];
+        for (i++; i < lineas.length && !RX_CEN_FIN.test(lineas[i].trim()); i++) if (lineas[i].trim()) cen.push(lineas[i].trim());
+        if (cen.length) partes.push('<span class="mcq-p mcq-centro">' + cen.map(formato).join('<br>') + '</span>');
+        continue;
+      }
+      if (RX_CEN_FIN.test(l)) continue;
       if ((m = l.match(RX_LEC))) {
         // Lectura: las líneas seguidas forman un párrafo (vienen cortadas del PDF); línea en blanco = párrafo nuevo
         cerrarParrafo();
@@ -1292,7 +1383,7 @@
 
   var st = document.createElement('style');
   st.textContent =
-    '.mcq-p{display:block;white-space:normal}.mcq-p+.mcq-p{margin-top:10px}' +
+    '.mcq-p{display:block;white-space:normal}.mcq-p+.mcq-p{margin-top:10px}.mcq-centro{text-align:center}' +
     '.mcq-per{position:relative;display:inline-block}.mcq-per::before{content:"";position:absolute;left:-.05em;right:-.05em;top:-.12em;height:.24em;border:.07em solid currentColor;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;box-sizing:border-box}' +
     '.mcq-con-etq{position:relative}' +
     '.mcq-etq{position:absolute;top:-13px;right:16px;z-index:1;max-width:60%;padding:4px 11px;border-radius:999px;background:#2A2052;border:2px solid #5B47A6;color:#EDE6FF;font:900 11.5px/1.2 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 3px 0 rgba(0,0,0,.25);pointer-events:none}' +
