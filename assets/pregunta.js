@@ -348,6 +348,7 @@
       if (resto >= 0) ds[resto].g = Math.max(0, 360 - usado);
       var total = ds.reduce(function (a, d) { return a + d.g; }, 0);
       if (total > 361) return err('Los sectores suman ' + Math.round(total) + '°: no pueden pasar de 360°');
+      var sinArcos = /^no/i.test(o.arcos || o['ángulos'] || ''); // "arcos: no": sin el arco del ángulo en el centro
       var d3 = estilo === '3d', dona = estilo === 'dona', dest = sinTilde(o.destacar || o.separar || '');
       var W = 420, cx = 210, r = d3 ? 96 : 74, ry = d3 ? 50 : r, prof = d3 ? 20 : 0, cy = d3 ? 86 : 104, H = d3 ? 196 : 208;
       var rad = Math.PI / 180, a = -90, tapas = '', lados = '', etq = '';
@@ -373,7 +374,7 @@
         var e1 = P(m, r * 0.94, ox, oy, baja), e2 = P(m, r + 12, ox, oy, baja), e3 = P(m, r + 16, ox, oy, baja);
         etq += L(e1[0], e1[1], e2[0], e2[1], col, 0, 1.2) + T(e3[0], e3[1] + 4 + (sn > .3 ? 6 : 0), p[0], { f: 13, w: 900, a: Math.abs(cs) < .25 ? 'middle' : cs > 0 ? 'start' : 'end' });
         // Sector dado en grados: arco del ángulo en el centro (90° con su cuadradito), como en los libros
-        if (ds[i].grado && !dona && g < 359) {
+        if (ds[i].grado && !dona && g < 359 && !sinArcos) {
           var ra = Math.min(r * 0.3, 26), sy = d3 ? ry / r : 1;
           var Q = function (ang, rr) { return [cx + ox + rr * Math.cos(ang * rad), cy + oy + rr * sy * Math.sin(ang * rad)]; };
           if (Math.abs(g - 90) < 0.5) {
@@ -796,7 +797,7 @@
 
     var GEO = ['x', 'y', 'eje x', 'eje y', 'puntos', 'segmentos', 'ángulo', 'angulo', 'marcas x', 'marcas y', 'guías', 'guias', 'coordenadas', 'cuadrícula', 'cuadricula', 'conjuntos', 'regiones', 'valores', 'universo', 'sombrear', 'vértices', 'vertices', 'recto', 'ángulos', 'angulos', 'lados', 'modo', 'resultante', 'marcas'];
     var CLAVES = ['x', 'y', 'alturas', 'sombrear', 'eje x', 'eje y', 'series', 'polígono', 'poligono', 'destacar', 'separar', 'centro', 'valores', 'datos', 'puntos', 'recta', 'cada', 'unidad', 'clave', 'estilo', 'orientación', 'orientacion', 'rótulo', 'rotulo'];
-    var CAT = ['eje x', 'eje y', 'marcas y', 'series', 'destacar', 'separar', 'centro', 'estilo', 'cada', 'unidad', 'orientación', 'orientacion'];
+    var CAT = ['eje x', 'eje y', 'marcas y', 'arcos', 'series', 'destacar', 'separar', 'centro', 'estilo', 'cada', 'unidad', 'orientación', 'orientacion'];
     // tipo + líneas → { html } o { error }
     function dibujar(tipo, lineas) {
       var t = sinTilde(tipo), o = {}, pares = [], error = null;
