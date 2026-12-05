@@ -793,6 +793,8 @@
   #cicloFF .sel-pop { width: max(100%, 340px); }
   #cicloFF .ciclos:not(#z) { grid-template-columns: 1fr; gap: 6px; }
   #cicloFF .nota { margin: 2px 4px 0; }
+  #cicloFF .sel-pop, #cicloFF .ciclos { scrollbar-width: none; }
+  #cicloFF .sel-pop::-webkit-scrollbar, #cicloFF .ciclos::-webkit-scrollbar { display: none; }
   .ciclo-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
   .ciclo-tags small { color: var(--dim); font-size: 12.5px; font-weight: 700; }
   .sel-op > svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
@@ -1641,7 +1643,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     const completos = CICLOS.filter(c => !c.falta.length);
     // Personalizado: el ciclo actual (el más nuevo); rápido: el último con todos los cursos listos
     const porDefecto = pers ? CICLOS[CICLOS.length - 1].id : ((completos.length ? completos : listos)[(completos.length ? completos : listos).length - 1] || {}).id;
-    caja.innerHTML = CICLOS.map(c => {
+    caja.innerHTML = CICLOS.slice().reverse().map(c => { // el más nuevo arriba
       const ok = !c.falta.length || PRUEBA || pers;
       const det = !c.falta.length ? 'Todos los cursos listos'
         : pers ? 'Algunos cursos con pocos temas'
@@ -1676,7 +1678,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   $('cicloFF').querySelector('.sel-x').addEventListener('click', () => abrirCiclos(false));
   $('cicloFF').querySelector('.sel-fondo').addEventListener('click', () => abrirCiclos(false));
   $('cicloFF').addEventListener('keydown', e => { if (e.key === 'Escape' && SEL_ABIERTO === $('cicloFF')) { abrirCiclos(false); $('cicloBtn').focus(); } });
-  function ciclosSel() { return [].slice.call($('ciclos').querySelectorAll('input:checked')).map(i => i.value); }
+  function ciclosSel() { return [].slice.call($('ciclos').querySelectorAll('input:checked')).map(i => i.value).sort((a, b) => ordenCiclo(a) - ordenCiclo(b)); }
   $('ciclos').addEventListener('change', e => {
     const l = e.target.closest('.ciclo'); if (l) l.classList.toggle('on', e.target.checked);
     pintarCicloVal();
