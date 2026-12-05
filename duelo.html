@@ -1898,6 +1898,13 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
 
   /* ===== PC: una pantalla (1366×768) ===== */
   @media (min-width: 1100px) {
+    body:has(#crear:not([hidden])) .wrap { max-width: 1280px; }
+    #crear .crea.v4 .tq button { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 3px 6px; padding: 8px 4px 7px; }
+    #crear .crea.v4 .tq button svg { width: 22px; height: 22px; }
+    #crear .crea.v4 .tq button b { font-size: 22px; }
+    #crear .crea.v4 .tq button small { width: 100%; }
+    html body #crear .crea.v4 .reglas li:not(#z) { padding: 7px 4px 6px; }
+    #crear .crea.v4 .reglas .ri { width: 26px; height: 26px; margin-bottom: 1px; }
     #crear .crea.v4 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 26px; align-items: stretch; padding: 16px 22px 20px; }
     html body #crear .crea.v4 > h3:not(#z) { grid-column: 1 / -1; margin-bottom: 12px; }
     #crear .crea.v4 .k { justify-content: space-between; gap: 16px; }
@@ -2720,7 +2727,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     $('cmdSw').setAttribute('aria-checked', String(sel.comodines));
     $('cartasCaja').classList.toggle('off', !sel.comodines);
     $('cmdNota').innerHTML = sel.comodines
-      ? 'En la sala, cada uno elige en secreto <b>' + k + ' cartas</b> de 13, en 4 grupos.'
+      ? 'Cada uno elige <b>' + k + ' cartas</b> en secreto en la sala.'
       : 'Sin cartas: gana el que más sabe, sin ayudas.';
     // Reglas en cuatro cuadritos; el detalle va al pasar el mouse
     $('reglas').innerHTML = [
