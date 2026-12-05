@@ -290,6 +290,8 @@
   .chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; text-align: left; border: 2px solid #322B52; border-bottom-width: 3px; background: #201A38; color: #e6e6e6; border-radius: 12px; padding: 7px 11px; font: 800 13px 'Nunito', sans-serif; cursor: pointer; }
   .chip em { font-style: normal; color: #6f6f6f; font-size: 11.5px; }
   .chip.on { border-color: var(--ac); background: rgba(var(--ac-rgb), .12); }
+  .chip.extra { display: none; }
+  .chip.mas { border-style: dashed; background: none; color: var(--ac); font-weight: 900; cursor: pointer; }
   .cant { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .cant button { position: relative; background: #1D1834; color: #f2f2f2; border: 2px solid #2F284E; border-bottom-width: 5px; border-radius: 14px; padding: 10px 4px 8px; font: 1000 22px/1.1 'Nunito', sans-serif; cursor: pointer; }
   .cant button small { display: block; font: 800 11px 'Nunito', sans-serif; color: #8a8a8a; }
@@ -381,7 +383,7 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
 @media (min-width: 1000px) {
   body { padding: 16px 24px; }
   .elegir.show { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 34px; align-items: start;
-    grid-template-areas: "cab der" "p1 der" "p2 der"; }
+    grid-template-areas: "cab der" "p1 der" "p2 der"; grid-template-rows: auto auto 1fr; }
   .elegir.show > .rp-cab { grid-area: cab; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; }
   .rp-cab .rp-hero { grid-row: 1 / span 3; margin: 0 !important; }
   .rp-cab .rp-globo { display: none !important; }
@@ -402,6 +404,17 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
   html.mc-global .cursos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .p-ciclo .fil { padding: 6px 10px; }
   .card > .footer { display: none; }
+  /* Temas compactos para que entre sin barra */
+  .rp-der .tc { margin-top: 6px; }
+  .rp-der .tc > summary { padding: 8px 12px; font-size: 14px; }
+  .rp-der .chips { gap: 6px; padding: 0 10px 10px; }
+  .rp-der .chip { padding: 4px 9px; font-size: 12.5px; border-bottom-width: 2px; border-radius: 10px; }
+  .rp-der .paso { margin-top: 12px; } .rp-der .paso + .paso { margin-top: 16px !important; }
+  .rp-der .cant button { padding-top: 8px; padding-bottom: 6px; }
+  .rp-der .resumen { margin-top: 8px; }
+  .rp-der #temas { max-height: none; overflow: visible; }
+  .rp-der > * { flex-shrink: 0; }
+  .rp-cab .el-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   /* Ciclo y fuente quedan abajo: el menú se abre hacia arriba */
   .dd-menu { top: auto; bottom: calc(100% + 6px); }
 }
@@ -558,7 +571,9 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
 
   const NOMBRE = {}, MAN = {};          // MAN[fuente][curso] = manifest
   const ACCESO = {};                    // curso → 'ok' | 'no' | 'revisando'
-  const SEL = { cursos: {}, temas: {}, ciclos: {}, fuentes: { libros: true }, n: 20, abiertos: {} };
+  const SEL = { cursos: {}, temas: {}, ciclos: {}, fuentes: { libros: true }, n: 20, abiertos: {}, vermas: {} };
+  // Temas que se ven de cada curso antes del botón «+N más» (así la lista no necesita barra)
+  const VER_TEMAS = 6;
   let TEMAS = {};                       // curso → [{ k, f, nom, qs }]
   let cargaTemas = 0;
   const cacheDatos = {};
@@ -639,7 +654,8 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
     $('temas').innerHTML = !elegidos.length ? '<p class="resumen" style="margin:0">Elige al menos un curso.</p>' : elegidos.map(c => {
       const temas = TEMAS[c] || [], marc = temas.filter(t => SEL.temas[c + '|' + t.k]).length;
       return '<details class="tc" data-c="' + c + '"' + (SEL.abiertos[c] ? ' open' : '') + '><summary>' + esc(NOMBRE[c] || c) + '<span>' + (marc ? marc + ' de ' + temas.length + ' temas' : 'Todos los temas') + '</span>' + ICO_FLECHA + '</summary><div class="chips">' +
-        (temas.length ? temas.map(t => '<button type="button" class="chip' + (SEL.temas[c + '|' + t.k] ? ' on' : '') + '" data-c="' + c + '" data-k="' + esc(t.k) + '">' + esc(t.nom) + ' <em>' + (t.f === 'banqueo' ? 'Banqueo · ' : t.f === 'seminarios' ? 'Seminario · ' : '') + t.qs.length + '</em></button>').join('') : '<span class="chip" style="cursor:default;opacity:.6">No hay temas en ese ciclo y fuente</span>') + '</div></details>';
+        (temas.length ? temas.map((t, i) => '<button type="button" class="chip' + (SEL.temas[c + '|' + t.k] ? ' on' : '') + (i >= VER_TEMAS && !SEL.vermas[c] && !SEL.temas[c + '|' + t.k] ? ' extra' : '') + '" data-c="' + c + '" data-k="' + esc(t.k) + '">' + esc(t.nom) + ' <em>' + (t.f === 'banqueo' ? 'Banqueo · ' : t.f === 'seminarios' ? 'Seminario · ' : '') + t.qs.length + '</em></button>').join('') +
+          (temas.length > VER_TEMAS ? '<button type="button" class="chip mas" data-mas="' + c + '">' + (SEL.vermas[c] ? 'Ver menos' : '+' + (temas.length - VER_TEMAS) + ' más') + '</button>' : '') : '<span class="chip" style="cursor:default;opacity:.6">No hay temas en ese ciclo y fuente</span>') + '</div></details>';
     }).join('');
     // Cantidad y resumen
     const P = pool().length;
@@ -679,12 +695,19 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
     SEL.fuentes[f] = !SEL.fuentes[f]; pintar(); cargarTemas();
   });
   $('temas').addEventListener('click', e => {
+    const m = e.target.closest('.chip[data-mas]');
+    if (m) { SEL.vermas[m.dataset.mas] = !SEL.vermas[m.dataset.mas]; pintar(); return; }
     const b = e.target.closest('.chip[data-k]'); if (!b) return;
     const k = b.dataset.c + '|' + b.dataset.k;
     if (SEL.temas[k]) delete SEL.temas[k]; else SEL.temas[k] = 1;
     pintar();
   });
-  $('temas').addEventListener('toggle', e => { const d = e.target.closest('details[data-c]'); if (d) SEL.abiertos[d.dataset.c] = d.open; }, true);
+  // Un curso abierto a la vez: al abrir uno se cierran los demás
+  $('temas').addEventListener('toggle', e => {
+    const d = e.target.closest('details[data-c]'); if (!d) return;
+    SEL.abiertos[d.dataset.c] = d.open;
+    if (d.open) $('temas').querySelectorAll('details[open]').forEach(x => { if (x !== d) { x.open = false; SEL.abiertos[x.dataset.c] = false; } });
+  }, true);
   $('cant').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (!b) return; SEL.n = +b.dataset.n; pintar(); });
 
   // Desplegables de Ciclo y Fuente: se abren con su botón y se cierran al tocar fuera
