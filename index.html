@@ -278,7 +278,9 @@
   .cod-activar:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--lima-osc, #8fa300); }
   .cod-activar:disabled { opacity: .6; cursor: default; }
   .cod-yape, .cod-wa { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 12px; border-radius: 14px; text-decoration: none; font-size: 14px; font-weight: 900; }
-  .cod-yape { background: linear-gradient(135deg, rgba(116,33,163,.55), rgba(116,33,163,.2)); border: 2px solid rgba(170,80,230,.9); color: #fff; font-size: 15px; }
+  .cod-yape { background: linear-gradient(180deg, #A58DFF, #7B5CF5); border: 0; box-shadow: 0 4px 0 #4B3A99; color: #fff; font-size: 15px; text-shadow: 0 1px 0 rgba(40,20,110,.5); transition: transform .08s; }
+  .cod-yape:active { transform: translateY(3px); box-shadow: 0 1px 0 #4B3A99; animation: none; }
+  .cod-yape{position:relative;overflow:hidden;isolation:isolate;animation:mcTiendaLatido 2.4s ease-in-out infinite}.cod-yape::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:mcTiendaBrillo 2.4s ease-in-out infinite}.cod-yape svg{animation:mcTiendaIco 2.4s ease-in-out infinite}@keyframes mcTiendaLatido{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}@keyframes mcTiendaBrillo{0%,35%{left:-60%}75%,100%{left:120%}}@keyframes mcTiendaIco{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-12deg) scale(1.15)}76%{transform:rotate(10deg) scale(1.15)}84%{transform:rotate(0) scale(1)}}@media (prefers-reduced-motion:reduce){.cod-yape,.cod-yape::after,.cod-yape svg{animation:none}}
   .cod-wa { background: rgba(37,211,102,.1); border: 2px solid rgba(37,211,102,.25); color: #25D366; }
   .cod-yape svg, .cod-wa svg { width: 18px; height: 18px; }
   .cod-yape[hidden] { display: none; }
@@ -1557,7 +1559,7 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <script>try{var mcPl=JSON.parse(localStorage.getItem('mc_planes')||'null');var mcTm=mcPl&&mcPl.tienda&&mcPl.tienda.modo;if(mcTm==='apagado')document.documentElement.classList.add('desc-off');if(mcTm==='todos')document.documentElement.classList.add('desc-todos');}catch(e){}</script>
 <script src="assets/mc-config.js"></script>
 <script src="assets/acceso.js?v=174"></script>
-<script src="assets/candado.js?v=173"></script>
+<script src="assets/candado.js?v=174"></script>
 <script src="assets/auth.js?v=11"></script>
 <script src="assets/datos-nuevo.js?v=2"></script>
 <script src="assets/vip-grupo.js?v=1" data-auto defer></script>
@@ -1852,7 +1854,7 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <script src="assets/buho/rosa-antigua-datos.js"></script>
 <script src="assets/buho/buho-vivo.js"></script>
 <script src="assets/buho.js"></script>
-<script src="assets/inicio.js?v=210"></script>
+<script src="assets/inicio.js?v=211"></script>
 <script src="assets/clanes.js?v=8"></script>
 <script src="assets/clanes-inicio.js?v=3"></script>
 <script>
