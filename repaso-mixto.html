@@ -423,6 +423,9 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
   .rp-der .chip.mas { display: none; }
   .rp-der #temas { scrollbar-width: none; overscroll-behavior: contain; }
   .rp-der #temas::-webkit-scrollbar { display: none; }
+  /* Sin búho en PC: el título queda alineado a la izquierda */
+  .rp-cab { display: block !important; }
+  .rp-cab .rp-hero { display: none !important; }
 }
 @media (min-width: 1000px) and (max-height: 700px) { .rp-der #temas { max-height: calc(100vh - 360px); } .rp-cab .rp-buho { width: 80px; height: 84px; } .rp-cab .rp-buho .mcb { width: 66px; } }
 </style>
