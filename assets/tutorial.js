@@ -46,7 +46,7 @@
     falladas: [['inicio', 'Pantalla de inicio', '#startScreen'], ['cuantas', 'Cuántas preguntas tienes', visible(['#startScreen .rp-stats', '#startScreen .start-info'])], ['empezar', 'Botón Empezar', '#btnStart']],
     duelo: [['filtros', 'Ciclo, curso y tema', '#crear .filtros'], ['fuentes', 'De dónde salen las preguntas', cercaDe('#fuentes', '.campo')],
       ['jugadores', 'Jugadores e inicio automático', cercaDe('#jugadores', '.campo')], ['cantidad', 'Número de preguntas', cercaDe('#cantidad', '.campo')],
-      ['tiempo', 'Tiempo por pregunta', cercaDe('#tiempo', '.campo')], ['comodines', 'Comodines', cercaDe('#cmdSw', '.campo')],
+      ['tiempo', 'Tiempo por pregunta', cercaDe('#tiempo', '.campo')], ['comodines', 'Cartas', cercaDe('#cmdSw', '.campo')],
       ['reglas', 'Reglas del duelo', '#crear .reglas'], ['crear', 'Botón Crear duelo', '#btnCrear'], ['codigo', 'Entrar con un código', cercaDe('#codUnirse', '.card')],
       ['mis', 'Mis duelos', cercaDe('#misDuelos', '.card')], ['ranking', 'Top de la semana', cercaDe('#rank', '.card')]],
     repaso: [['inicio', 'Pantalla de inicio', '#startScreen'], ['stats', 'Corazones, preguntas y temas', visible(['#startScreen .rp-stats', '#startScreen .start-info'])],
