@@ -1867,6 +1867,8 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   #crear .jcc .ab .m { position: absolute; bottom: 2px; left: 26px; width: 34px; height: 46px; border-radius: 9px; display: grid; place-items: center; color: #fff; transform-origin: 50% 100%;
     background: linear-gradient(160deg, color-mix(in srgb, var(--c) 85%, #fff), color-mix(in srgb, var(--c) 70%, #000)); border: 2.5px solid #fff; box-shadow: 0 3px 0 rgba(0,0,0,.35); }
   #crear .jcc .ab .m svg { width: 20px; height: 20px; }
+  #crear .jcc .ab .m { overflow: hidden; }
+  #crear .jcc .ab .m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
   #crear .jcc .ab .m:nth-child(1) { transform: rotate(-16deg) translateX(-22px); }
   #crear .jcc .ab .m:nth-child(2) { z-index: 1; bottom: 6px; }
   #crear .jcc .ab .m:nth-child(3) { transform: rotate(16deg) translateX(22px); }
@@ -2893,7 +2895,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   $('tiempo').addEventListener('click', e => { const b = e.target.closest('[data-seg]'); if (b) { sel.seg = +b.dataset.seg; son('toque'); pintarOpciones(); } });
   $('cmdSw').addEventListener('click', () => { sel.comodines = !sel.comodines; son(sel.comodines ? 'comodin' : 'toque'); pintarOpciones(); });
   // Tres cartas de muestra con los íconos de hoy (sus colores son los de su grupo)
-  $('cartasArte').innerHTML = ['mitad', 'doble', 'hielo'].map(k => '<span class="m" style="--c:' + CMD[k].c + '">' + IC[k] + '</span>').join('');
+  $('cartasArte').innerHTML = ['mitad', 'doble', 'hielo'].map(k => '<span class="m" style="--c:' + CMD[k].c + '"><img src="assets/cartas/' + k + '.webp" alt="" decoding="async"></span>').join('');
   function temasNom(o) { return (o.temas || []).map(k => (TEMAS.filter(t => t.k === k)[0] || {}).nom || o.temasNom && o.temasNom[k]).filter(Boolean); }
   function tituloDe(o, noms) {
     const partes = [o.cursos && o.cursos.length ? nombreCursos(o.cursos) : o.curso === 'todos' ? 'Todos los cursos' : (NOMBRE[o.curso] || o.curso)];
