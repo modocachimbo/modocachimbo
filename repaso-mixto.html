@@ -253,6 +253,28 @@
   .aviso a { color: #FFC800; }
   .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
   .fil { background: #1D1834; border: 2px solid #2F284E; border-bottom-width: 4px; border-radius: 12px; padding: 7px 12px; color: #bdbdbd; font: 900 13px 'Nunito', sans-serif; cursor: pointer; }
+
+  /* Ciclo y fuente: menús desplegables con casillas */
+  .dds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dd { position: relative; }
+  .dd-btn { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; background: #1D1834; border: 2px solid #2F284E; border-bottom-width: 4px; border-radius: 13px; padding: 8px 12px; color: #f2f0ff; cursor: pointer; font: 900 14px 'Nunito', sans-serif; }
+  .dd-btn small { display: block; font: 900 10.5px 'Nunito', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8a84ad; }
+  .dd-btn b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dd-btn > small + b { display: block; }
+  .dd-btn { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "s i" "b i"; row-gap: 1px; }
+  .dd-btn small { grid-area: s; } .dd-btn b { grid-area: b; } .dd-btn svg { grid-area: i; }
+  .dd-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; color: var(--ac); transition: transform .15s; }
+  .dd.abierto .dd-btn { border-color: var(--ac); }
+  .dd.abierto .dd-btn svg { transform: rotate(180deg); }
+  .dd-menu { display: none; position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); min-width: 200px; padding: 6px; border-radius: 14px; background: #1A1630; border: 2px solid #322B54; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+  .dd.abierto .dd-menu { display: block; }
+  #ddFuente .dd-menu { left: auto; right: 0; }
+  .dd-menu .filtros { display: flex; flex-direction: column; gap: 2px; }
+  .dd-menu .fil { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none !important; border: 0 !important; border-radius: 10px; padding: 9px 10px !important; color: #dcd8f0 !important; }
+  .dd-menu .fil:hover { background: rgba(255,255,255,.05) !important; }
+  .dd-menu .fil::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 6px; border: 2px solid #4a4370; background: transparent center/12px no-repeat; }
+  .dd-menu .fil.on::before { border-color: var(--ac); background-color: var(--ac); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+  .dd-menu .fil em { margin-left: auto; }
   .fil em { font-style: normal; font-size: 10.5px; margin-left: 4px; padding: 1px 6px; border-radius: 6px; vertical-align: 1px; }
   .fil em.gratis { background: rgba(88,204,2,.16); color: #7be03a; }
   .fil em.pago { display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; border-radius: 6px; background: linear-gradient(135deg, #FFD000, #FF9600); color: #2a1600; vertical-align: -4px; }
@@ -354,6 +376,36 @@ html[data-modo="claro"] .cant button { background: #F1EFF6 !important; color: #1
 html[data-modo="claro"] .resumen { color: #6B6485 !important; }
 html[data-modo="claro"] .resumen b { color: #1A1626 !important; }
 html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
+
+/* PC: todo en una pantalla. Izquierda: búho + título, cursos y ciclo/fuente. Derecha: temas (con su propio scroll), cantidad y Empezar */
+@media (min-width: 1000px) {
+  body { padding: 16px 24px; }
+  .elegir.show { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 34px; align-items: start;
+    grid-template-areas: "cab der" "p1 der" "p2 der"; }
+  .elegir.show > .rp-cab { grid-area: cab; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; }
+  .rp-cab .rp-hero { grid-row: 1 / span 3; margin: 0 !important; }
+  .rp-cab .rp-globo { display: none !important; }
+  .rp-cab .rp-buho { width: 96px; height: 100px; }
+  .rp-cab .rp-buho .mcb { width: 80px; }
+  .rp-cab .el-eb, .rp-cab .el-tit, .rp-cab .el-sub { text-align: left !important; margin: 0; }
+  .rp-cab .el-tit { font-size: 34px !important; margin: 2px 0 4px; }
+  .rp-cab .el-sub { font-size: 13px; line-height: 1.4; }
+  .elegir.show > .p-cursos { grid-area: p1; margin-top: 16px; }
+  .elegir.show > .p-ciclo { grid-area: p2; margin-top: 16px; }
+  .elegir.show > .rp-der { grid-area: der; display: flex; flex-direction: column; min-height: 0; padding-left: 30px; border-left: 2px dashed #2A2346; }
+  .rp-der > .paso:first-child { margin-top: 4px; }
+  .rp-der #temas { max-height: calc(100vh - 380px); min-height: 120px; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; }
+  .rp-der .tc:first-child { margin-top: 0; }
+  .rp-der .el-go { margin-top: 14px; }
+  .cursos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cursos .cur { padding-top: 10px; padding-bottom: 10px; }
+  html.mc-global .cursos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-ciclo .fil { padding: 6px 10px; }
+  .card > .footer { display: none; }
+  /* Ciclo y fuente quedan abajo: el menú se abre hacia arriba */
+  .dd-menu { top: auto; bottom: calc(100% + 6px); }
+}
+@media (min-width: 1000px) and (max-height: 700px) { .rp-der #temas { max-height: calc(100vh - 330px); } .rp-cab .rp-buho { width: 80px; height: 84px; } .rp-cab .rp-buho .mcb { width: 66px; } }
 </style>
 <script src="assets/quiz-ancho.js?v=11"></script>
 </head>
@@ -366,6 +418,7 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
     </div>
 
     <section class="elegir show" id="elegir">
+      <div class="rp-cab">
       <div class="rp-hero">
         <div class="rp-buho"><div class="escena" id="rpEscena"></div></div>
         <div class="rp-globo" id="rpGlobo"></div>
@@ -373,19 +426,23 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
       <div class="el-eb bc">Repaso mixto</div>
       <h1 class="el-tit bc" id="elTit">Mezcla tus cursos</h1>
       <p class="el-sub">Preguntas de los cursos y temas que elijas, todas mezcladas. Cada pregunta tiene la misma probabilidad de salir.</p>
+      </div>
 
-      <div class="paso">
+      <div class="paso p-cursos">
         <div class="paso-lbl">1. Cursos <button type="button" id="cursosTodos">Todos</button></div>
         <div class="cursos" id="cursos"><p class="state-msg" style="padding:10px 0">Cargando cursos…</p></div>
         <div class="aviso" id="aviso" hidden></div>
       </div>
 
-      <div class="paso">
+      <div class="paso p-ciclo">
         <div class="paso-lbl">Ciclo y fuente</div>
-        <div class="filtros" id="ciclos"></div>
-        <div class="filtros" id="fuentes" style="margin-top:8px"></div>
+        <div class="dds">
+          <div class="dd" id="ddCiclo"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false"><small>Ciclo</small><b id="ddCicloTx">—</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd-menu"><div class="filtros" id="ciclos"></div></div></div>
+          <div class="dd" id="ddFuente"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false"><small>Fuente</small><b id="ddFuenteTx">—</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd-menu"><div class="filtros" id="fuentes"></div></div></div>
+        </div>
       </div>
 
+      <div class="rp-der">
       <div class="paso">
         <div class="paso-lbl">2. Temas <small>Opcional</small></div>
         <div id="temas"></div>
@@ -400,6 +457,7 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
       </div>
 
       <button class="btn primary el-go" id="btnStart" type="button" disabled>Empezar repaso</button>
+      </div>
     </section>
 
     <div class="header" id="quizHeader" style="display:none;"></div>
@@ -572,6 +630,9 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
     }).join('');
     // Ciclos y fuentes
     $('ciclos').innerHTML = ciclosTodos().map(c => '<button type="button" class="fil' + (SEL.ciclos[c] ? ' on' : '') + '" data-ciclo="' + esc(c) + '">Ciclo ' + esc(c) + (GRATIS[c] === true ? ' <em class="gratis">Gratis</em>' : GRATIS[c] === false ? ' <em class="pago" title="Con código">' + (window.MCCandado ? MCCandado.svg : '') + '</em>' : '') + '</button>').join('');
+    const cs = ciclosSel().sort((a, b) => ordenCiclo(a) - ordenCiclo(b));
+    $('ddCicloTx').textContent = cs.length ? cs.join(', ') : '—';
+    $('ddFuenteTx').textContent = FUENTES.filter(([f]) => SEL.fuentes[f]).map(x => x[1]).join(', ') || '—';
     $('fuentes').innerHTML = FUENTES.map(([f, nom]) => '<button type="button" class="fil' + (SEL.fuentes[f] ? ' on' : '') + '" data-f="' + f + '">' + nom + '</button>').join('');
     // Temas de los cursos elegidos
     const elegidos = AREA.cursos.filter(c => SEL.cursos[c] && puede(c));
@@ -625,6 +686,19 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
   });
   $('temas').addEventListener('toggle', e => { const d = e.target.closest('details[data-c]'); if (d) SEL.abiertos[d.dataset.c] = d.open; }, true);
   $('cant').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (!b) return; SEL.n = +b.dataset.n; pintar(); });
+
+  // Desplegables de Ciclo y Fuente: se abren con su botón y se cierran al tocar fuera
+  document.querySelectorAll('.dd').forEach(dd => {
+    dd.querySelector('.dd-btn').addEventListener('click', e => {
+      e.stopPropagation();
+      const abrir = !dd.classList.contains('abierto');
+      document.querySelectorAll('.dd.abierto').forEach(x => { x.classList.remove('abierto'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); });
+      if (abrir) { dd.classList.add('abierto'); dd.querySelector('.dd-btn').setAttribute('aria-expanded', 'true'); }
+    });
+    dd.querySelector('.dd-menu').addEventListener('click', e => e.stopPropagation());
+  });
+  document.addEventListener('click', () => document.querySelectorAll('.dd.abierto').forEach(x => { x.classList.remove('abierto'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.dd.abierto').forEach(x => x.classList.remove('abierto')); });
 
   // Acceso: el mismo código que abre el Repaso de cada curso (curso, VIP Repasos o VIP total)
   function revisarAccesos() {
