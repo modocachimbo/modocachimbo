@@ -2637,6 +2637,11 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
       if (a !== ACCESO_CICLO) { ACCESO_CICLO = a; if (!$('crear').hidden) actualizarFiltros(); }
     }, () => {});
   }
+  function pintarCiclos(ids, todosOk) {
+    if (todosOk == null) todosOk = !(ACCESO_CICLO !== true && ids.some(id => GRATIS[id] === false));
+    $('selCiclo').innerHTML = (todosOk ? '<option value="todos">Todos los ciclos</option>' : '') + ids.map(id => '<option value="' + esc(id) + '" data-tg="' + (GRATIS[id] === false ? 'c' : GRATIS[id] ? 'g' : '') + '"' + (id === sel.ciclo ? ' selected' : '') + '>' + esc(id) + '</option>').join('');
+    pintarBloqueo();
+  }
   const cicloBloqueado = () => ACCESO_CICLO !== true && sel.ciclo !== 'todos' && GRATIS[sel.ciclo] === false;
   function pintarBloqueo() {
     const b = cicloBloqueado();
@@ -2657,7 +2662,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const t = ++turno, todos = !sel.cursos.length;
     sel.curso = todos ? 'todos' : sel.cursos.length === 1 ? sel.cursos[0] : 'varios';
     conteo = {}; TEMAS = []; disponibles = null;
-    pintarFuentes(); pintarTemas();
+    pintarFuentes(); pintarTemas(); pintarCantidad();   // preguntas, tiempo y cartas se ven al toque, sin esperar
     $('filtroNota').textContent = 'Buscando preguntas…';
     const cursos = todos ? CURSOS.map(c => c.id) : sel.cursos.slice();
     const L = await Promise.all(cursos.map(c => Promise.all(fuentesPara(c, sel.fuente).map(f => ciclosDe(c, f)))));
@@ -2665,16 +2670,17 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const hay = {};
     L.forEach(x => x.forEach(y => y.forEach(id => { hay[id] = 1; })));
     const ids = Object.keys(hay).sort((a, b) => ordenCiclo(b) - ordenCiclo(a));
-    await revisarCiclos(ids);
-    if (t !== turno) return;
+    // Con código no hace falta esperar: la llave y «Gratis» se pintan cuando lleguen
+    const pc = revisarCiclos(ids);
+    if (ACCESO_CICLO === true) pc.then(() => { if (t === turno) pintarCiclos(ids); });
+    else { await pc; if (t !== turno) return; }
     // Sin código: el ciclo actual sale con llave y «Todos los ciclos» no está (traería preguntas del ciclo actual)
     const sinCod = ACCESO_CICLO !== true, conLlave = ids.some(id => GRATIS[id] === false), gratis = ids.filter(id => GRATIS[id] !== false);
     const todosOk = !(sinCod && conLlave);
     if (sel.cicloAuto && ids.length) sel.ciclo = (sinCod && gratis[0]) || ids[0];   // de entrada, el ciclo más reciente que puede jugar
     if (sel.ciclo !== 'todos' && !hay[sel.ciclo]) sel.ciclo = 'todos';
     if (sel.ciclo === 'todos' && !todosOk) sel.ciclo = gratis[0] || ids[0];
-    $('selCiclo').innerHTML = (todosOk ? '<option value="todos">Todos los ciclos</option>' : '') + ids.map(id => '<option value="' + esc(id) + '" data-tg="' + (GRATIS[id] === false ? 'c' : GRATIS[id] ? 'g' : '') + '"' + (id === sel.ciclo ? ' selected' : '') + '>' + esc(id) + '</option>').join('');
-    pintarBloqueo();
+    pintarCiclos(ids, todosOk);
 
     // Cuántas preguntas tiene cada fuente en estos cursos y ciclo (por[f][i] = las del curso i)
     const por = {};
