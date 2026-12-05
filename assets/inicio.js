@@ -100,6 +100,7 @@
     if (matchMedia("(hover: hover) and (pointer: fine)").matches) setTimeout(function () { input.focus(); }, 50);
   }
   $('salCodigo').addEventListener('click', abrirCodigo);
+  if ($('accCodigo')) $('accCodigo').addEventListener('click', abrirCodigo);
   // Desde Perfil · Mis accesos: index.html#codigo abre la ventana directo
   if (location.hash === '#codigo') { history.replaceState(null, '', location.pathname + location.search); abrirCodigo(); }
   async function activar() {
