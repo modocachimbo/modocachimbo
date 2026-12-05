@@ -16,6 +16,7 @@
   if (!window.MCAcceso || !MCAcceso.puerta) return;
 
   var WA_NUM = '51917797543';
+  function enApp() { return document.documentElement.classList.contains('mc-app') || !!window.MCEnApp; }
   var CANDADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="mck-arco" d="M7.5 10.5V7.8a4.5 4.5 0 0 1 9 0v2.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10" width="16" height="11.5" rx="3" fill="currentColor"/><circle cx="12" cy="15.2" r="1.7" fill="#2a1a00"/><path d="M12 15.8v2.4" stroke="#2a1a00" stroke-width="1.8" stroke-linecap="round"/></svg>';
   var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -169,7 +170,9 @@
       '#mckHoja .mck-err.ok{background:rgba(88,204,2,.12);color:#7be03a}' +
       '#mckHoja .mck-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px;border-radius:14px;' +
         'background:rgba(37,211,102,.1);border:2px solid rgba(37,211,102,.25);color:#25D366;text-decoration:none;font-size:14px;font-weight:900}' +
-      '#mckHoja .mck-wa svg{width:18px;height:18px}' +
+      '#mckHoja .mck-wa svg,#mckHoja .mck-soporte svg{width:18px;height:18px}' +
+      '#mckHoja .mck-soporte{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px;border-radius:14px;' +
+        'background:rgba(37,211,102,.1);border:2px solid rgba(37,211,102,.25);color:#25D366;text-decoration:none;font-size:14px;font-weight:900}' +
       '#mckHoja .mck-yape{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px;border-radius:14px;' +
         'background:linear-gradient(135deg,rgba(116,33,163,.55),rgba(116,33,163,.2));border:2px solid rgba(170,80,230,.9);color:#fff;text-decoration:none;font-size:15px;font-weight:900}' +
       '#mckHoja .mck-yape svg{width:18px;height:18px}' +
@@ -241,6 +244,8 @@
       '<div class="mck-err" id="mckErr" role="status"></div>' +
       (tienda ? '<a class="mck-yape" href="' + esc(tienda) + '">' + YAPE_ICO + 'Comprar con Yape</a>' : '') +
       '<a class="mck-wa" href="' + wa + '" target="_blank" rel="noopener noreferrer">' + WA_ICO + 'Pide tu código por WhatsApp</a>' +
+      // En la app de Play no se vende nada: solo ayuda si el código falla
+      (enApp() ? '<a class="mck-soporte" href="https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent('¡Hola! Tengo un problema con mi código de Modo Cachimbo 🙏') + '" target="_blank" rel="noopener noreferrer">' + WA_ICO + '¿Problema con tu código?</a>' : '') +
       (op.pagina ? '<a class="mck-luego" href="' + esc(op.volver || '../index.html') + '">Volver</a>' : '<button class="mck-luego" type="button" data-x>Ahora no</button>') +
       '<a class="mck-ayuda" href="' + RAIZ_AYUDA + 'ayuda.html#' + (llena ? 'equipos' : 'codigo') + '">¿Cómo funciona? Ver ayuda</a>' +
       '</div></div>';
