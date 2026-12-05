@@ -253,6 +253,9 @@
   .aviso a { color: #FFC800; }
   .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
   .fil { background: #1D1834; border: 2px solid #2F284E; border-bottom-width: 4px; border-radius: 12px; padding: 7px 12px; color: #bdbdbd; font: 900 13px 'Nunito', sans-serif; cursor: pointer; }
+  .fil em { font-style: normal; font-size: 10.5px; margin-left: 4px; padding: 1px 6px; border-radius: 6px; vertical-align: 1px; }
+  .fil em.gratis { background: rgba(88,204,2,.16); color: #7be03a; }
+  .fil em.pago { background: none; padding: 0; }
   .fil.on { border-color: var(--ac); border-bottom-color: var(--ac-d); color: var(--ac); background: rgba(var(--ac-rgb), .1); }
   .tc { border: 2px solid #2C2549; border-radius: 14px; background: #1A1630; margin-top: 8px; }
   .tc > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; font: 900 15px 'Nunito', sans-serif; }
@@ -281,6 +284,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="document.dispatchEvent(new Event('mc:katex'))"></script>
 <script src="assets/mc-config.js"></script>
 <script src="assets/acceso.js"></script>
+<script src="assets/candado.js"></script>
 <script src="assets/pregunta.js"></script>
 <script src="assets/partida.js"></script>
 <script src="assets/sonido.js"></script>
@@ -521,6 +525,10 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
     return Object.keys(t).sort((a, b) => ordenCiclo(a) - ordenCiclo(b));
   }
   const ciclosSel = () => Object.keys(SEL.ciclos).filter(c => SEL.ciclos[c]);
+  // Ciclos anteriores: gratis para todos (assets/acceso.js · cicloAnterior). Si solo eligió ciclos anteriores, todos los cursos se abren sin código
+  const GRATIS = {};
+  const soloGratis = () => { const cs = ciclosSel(); return cs.length > 0 && cs.every(c => GRATIS[c] === true); };
+  const puede = c => ACCESO[c] === 'ok' || soloGratis();
 
   async function cargarTemas() {
     const yo = ++cargaTemas, ciclos = ciclosSel(), T = {};
@@ -547,7 +555,7 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
   function pool() {
     const out = [];
     AREA.cursos.forEach(c => {
-      if (!SEL.cursos[c] || ACCESO[c] !== 'ok') return;
+      if (!SEL.cursos[c] || !puede(c)) return;
       const temas = TEMAS[c] || [], marcados = temas.filter(t => SEL.temas[c + '|' + t.k]);
       (marcados.length ? marcados : temas).forEach(t => out.push.apply(out, t.qs));
     });
@@ -558,14 +566,14 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
     // Cursos
     $('cursos').innerHTML = AREA.cursos.map(c => {
       const a = ACCESO[c], n = (TEMAS[c] || []).length;
-      if (a !== 'ok') return '<button type="button" class="cur bloq" data-c="' + c + '">' + ICO_CANDADO + '<div>' + esc(NOMBRE[c] || c) + '<small>' + (a === 'revisando' ? 'Revisando acceso…' : 'Necesita código') + '</small></div></button>';
+      if (!puede(c)) return '<button type="button" class="cur bloq" data-c="' + c + '">' + ICO_CANDADO + '<div>' + esc(NOMBRE[c] || c) + '<small>' + (a === 'revisando' ? 'Revisando acceso…' : 'Ciclo actual con código') + '</small></div></button>';
       return '<button type="button" class="cur' + (SEL.cursos[c] ? ' on' : '') + '" data-c="' + c + '" aria-pressed="' + !!SEL.cursos[c] + '">' + ICO_CHK + '<div>' + esc(NOMBRE[c] || c) + '<small>' + n + (n === 1 ? ' tema' : ' temas') + '</small></div></button>';
     }).join('');
     // Ciclos y fuentes
-    $('ciclos').innerHTML = ciclosTodos().map(c => '<button type="button" class="fil' + (SEL.ciclos[c] ? ' on' : '') + '" data-ciclo="' + esc(c) + '">Ciclo ' + esc(c) + '</button>').join('');
+    $('ciclos').innerHTML = ciclosTodos().map(c => '<button type="button" class="fil' + (SEL.ciclos[c] ? ' on' : '') + '" data-ciclo="' + esc(c) + '">Ciclo ' + esc(c) + (GRATIS[c] === true ? ' <em class="gratis">Gratis</em>' : GRATIS[c] === false ? ' <em class="pago">🔒</em>' : '') + '</button>').join('');
     $('fuentes').innerHTML = FUENTES.map(([f, nom]) => '<button type="button" class="fil' + (SEL.fuentes[f] ? ' on' : '') + '" data-f="' + f + '">' + nom + '</button>').join('');
     // Temas de los cursos elegidos
-    const elegidos = AREA.cursos.filter(c => SEL.cursos[c] && ACCESO[c] === 'ok');
+    const elegidos = AREA.cursos.filter(c => SEL.cursos[c] && puede(c));
     $('temas').innerHTML = !elegidos.length ? '<p class="resumen" style="margin:0">Elige al menos un curso.</p>' : elegidos.map(c => {
       const temas = TEMAS[c] || [], marc = temas.filter(t => SEL.temas[c + '|' + t.k]).length;
       return '<details class="tc" data-c="' + c + '"' + (SEL.abiertos[c] ? ' open' : '') + '><summary>' + esc(NOMBRE[c] || c) + '<span>' + (marc ? marc + ' de ' + temas.length + ' temas' : 'Todos los temas') + '</span>' + ICO_FLECHA + '</summary><div class="chips">' +
@@ -584,14 +592,16 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
   $('cursos').addEventListener('click', e => {
     const b = e.target.closest('.cur'); if (!b) return;
     const c = b.dataset.c;
-    if (ACCESO[c] !== 'ok') {
-      $('aviso').innerHTML = 'Para <b>' + esc(NOMBRE[c] || c) + '</b> necesitas su código de Repaso. Actívalo en <a href="' + c + '/index.html">la página del curso</a> o en "Ingresar código" del inicio.';
+    if (!puede(c)) {
+      $('aviso').innerHTML = 'El ciclo actual de <b>' + esc(NOMBRE[c] || c) + '</b> necesita código. Los <b>ciclos anteriores son gratis</b>: elígelos arriba en «Ciclo». ' + (window.MCCandado ? '<a href="#" id="avisoCod">Ingresar código</a>' : 'Actívalo en «Activar código» del inicio.');
+      const ac = document.getElementById('avisoCod');
+      if (ac) ac.onclick = ev => { ev.preventDefault(); const h = MCCandado.hoja('repaso-' + c, { nombre: 'Repaso de ' + (NOMBRE[c] || c), alAbrir: () => location.reload() }); };
       $('aviso').hidden = false; return;
     }
     SEL.cursos[c] = !SEL.cursos[c]; pintar();
   });
   $('cursosTodos').addEventListener('click', () => {
-    const ok = AREA.cursos.filter(c => ACCESO[c] === 'ok'), todos = ok.every(c => SEL.cursos[c]);
+    const ok = AREA.cursos.filter(c => puede(c)), todos = ok.every(c => SEL.cursos[c]);
     ok.forEach(c => { SEL.cursos[c] = !todos; }); pintar();
   });
   $('ciclos').addEventListener('click', e => {
@@ -625,7 +635,6 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
         const antes = ACCESO[c];
         ACCESO[c] = v && v.acceso ? 'ok' : 'no';
         if (ACCESO[c] === 'ok' && antes !== 'ok') SEL.cursos[c] = true;
-        if (ACCESO[c] !== 'ok') delete SEL.cursos[c];
         pintar();
       }).catch(() => { if (ACCESO[c] !== 'ok') { ACCESO[c] = 'no'; pintar(); } });
       if (ACCESO[c] === 'ok') SEL.cursos[c] = true;
@@ -642,7 +651,15 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
     const deLibros = {}; AREA.cursos.forEach(c => (MAN.libros[c] || []).forEach(m => { if (m && m.id) deLibros[m.id] = 1; }));
     const L = Object.keys(deLibros).sort((a, b) => ordenCiclo(a) - ordenCiclo(b));
     const actual = L[L.length - 1] || ciclosTodos().slice(-1)[0];
-    if (actual) SEL.ciclos[actual] = true;
+    // El ciclo más nuevo con temas entre los cursos del área (Libros, Seminarios, Banqueo) es el que se cobra
+    const todosMan = []; FUENTES.forEach(([f]) => AREA.cursos.forEach(c => (MAN[f][c] || []).forEach(m => { if (m && m.id) todosMan.push(m); })));
+    await Promise.all(ciclosTodos().map(c => MCAcceso.cicloAnterior ? MCAcceso.cicloAnterior(c, todosMan).then(g => { GRATIS[c] = !!g; }, () => {}) : null));
+    // Sin ningún código: arranca con el ciclo anterior más nuevo (gratis) para que pueda practicar al toque
+    const conCodigo = AREA.cursos.some(c => MCAcceso.accesoLocal('repaso-' + c));
+    const gratisNuevo = L.filter(c => GRATIS[c]).slice(-1)[0];
+    if (!conCodigo && gratisNuevo) SEL.ciclos[gratisNuevo] = true;
+    else if (actual) SEL.ciclos[actual] = true;
+    AREA.cursos.forEach(c => { SEL.cursos[c] = true; });
     revisarAccesos();
     pintar();
     cargarTemas();

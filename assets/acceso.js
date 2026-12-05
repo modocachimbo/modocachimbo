@@ -652,13 +652,14 @@
     return pedidoCiclos;
   }
   // true si el ciclo "year" se practica gratis (sin código y sin PDF)
-  function cicloAnterior(year) {
+  // man (opcional): la lista de ciclos [{ id, temas }] a usar en vez de data/manifest.json de la página (Repaso mixto junta la de varios cursos)
+  function cicloAnterior(year, man) {
     var o = ordenCiclo(year);
     if (!o || !window.fetch) return Promise.resolve(false);
     return reglaCiclos().then(function (R) {
       if (R.modo === 'lista' && Array.isArray(R.cobrados)) return R.cobrados.indexOf(year) < 0;
-      if (!pedidoManifest) pedidoManifest = fetch('data/manifest.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
-      return pedidoManifest.then(function (m) {
+      if (!man && !pedidoManifest) pedidoManifest = fetch('data/manifest.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+      return (man ? Promise.resolve(man) : pedidoManifest).then(function (m) {
         // Un ciclo nuevo sin temas ("Próximamente") todavía no vuelve gratis al anterior
         var max = 0; (Array.isArray(m) ? m : []).forEach(function (c) { if (c && c.temas > 0) max = Math.max(max, ordenCiclo(c.id)); });
         return max > o;
