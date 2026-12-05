@@ -2585,7 +2585,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const todos = !sel.cursos.length;
     $('fuentes').innerHTML = FUENTES.map(f => {
       const n = conteo[f.id], abierto = fuenteAbierta(sel.cursos, f.id);
-      const vacio = !todos && n === 0, vip = !vacio && !abierto;
+      const vacio = n === 0, vip = !vacio && !abierto;   // sin preguntas: apagada y no se puede tocar
       const sub = vacio ? 'Aún sin preguntas' : vip ? 'Con tu código VIP'
         : n != null ? plural(n, 'pregunta', 'preguntas') : todos ? (f.id === 'libro' ? 'Todos los cursos' : f.id === 'mezcla' ? 'Libro y lo que tengas' : 'Tus cursos con código') : 'Contando…';
       return '<button type="button" data-f="' + f.id + '" style="--c:' + f.c + '" class="' + (sel.fuente === f.id ? 'on' : '') + (vip ? ' vip' : '') + '"' + (vacio ? ' disabled' : '') + '>' +
