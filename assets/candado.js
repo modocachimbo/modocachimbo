@@ -396,6 +396,16 @@
     if (MCAcceso.alAbiertos) MCAcceso.alAbiertos(vista);
     var t = 0;
     new MutationObserver(function () { clearTimeout(t); t = setTimeout(decorar, 60); }).observe(document.body, { childList: true, subtree: true });
+    // Tarjetas con data-candado-vista (Flashcards del inicio): si está cerrada, abre directo la ventana del código
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('[data-candado-vista].mck-cerrado');
+      if (!el) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      var lista = el.getAttribute('data-candado-vista').split(/\s+/).filter(Boolean);
+      var nom = el.querySelector('.tit, b, h3'), ir = function () { vista(); el.click(); };
+      var h = hoja(lista[0], { nombre: nom ? nom.textContent.trim() : '', alAbrir: ir });
+      MCAcceso.verificar(lista[0]).then(function (v) { if (v && v.acceso) { h.cerrar(); ir(); } });
+    }, true);
     // Cualquier otro link con candado (los de texto, «¡A practicar!»…) también pide el código
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
