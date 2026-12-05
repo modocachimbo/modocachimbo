@@ -795,6 +795,11 @@
   #cicloFF .nota { margin: 2px 4px 0; }
   #cicloFF .sel-pop, #cicloFF .ciclos { scrollbar-width: none; }
   #cicloFF .sel-pop::-webkit-scrollbar, #cicloFF .ciclos::-webkit-scrollbar { display: none; }
+  .ciclo.llave { width: 100%; text-align: left; color: var(--text); background: var(--surface-2); border-color: color-mix(in srgb, var(--oro) 55%, var(--borde-g)); }
+  .ciclo.llave:hover { border-color: var(--oro); }
+  .ciclo.llave small { color: var(--oro-tx); }
+  .ciclo-candado { display: grid; place-items: center; width: 26px; height: 26px; flex-shrink: 0; border-radius: 8px; background: var(--oro); }
+  .ciclo-candado svg { width: 16px; height: 16px; fill: none; stroke: #1a1400; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .ciclo-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
   .ciclo-tags small { color: var(--dim); font-size: 12.5px; font-weight: 700; }
   .sel-op > svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
@@ -1196,6 +1201,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   const AREA_DE = {}; AREAS.forEach(a => a.cursos.forEach(c => { AREA_DE[c[0]] = a; }));
   const NOMBRE = {};
   const MAN = {};
+  let ACCESO_SIM = null;      // true: tiene código del simulacro
+  const GRATIS = {};         // ciclo → true si es anterior (gratis), false si es el actual (con código)
   let CICLOS = [];           // [{ id, falta: [...] }]
   let REPETIR = null;        // fila de simulacros cuando se repite
   let S = null;              // examen en curso (se guarda en el navegador)
@@ -1639,17 +1646,21 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     if (!CICLOS.length) { caja.innerHTML = '<p class="vacia">Todavía no hay libros subidos.</p>'; return; }
     const antes = conservar ? ciclosSel() : [];
     const pers = esPers();
-    const listos = CICLOS.filter(c => !c.falta.length || PRUEBA || pers);
-    const completos = CICLOS.filter(c => !c.falta.length);
+    const conLlave = c => ACCESO_SIM !== true && GRATIS[c.id] === false;
+    const listos = CICLOS.filter(c => (!c.falta.length || PRUEBA || pers) && !conLlave(c));
+    const completos = CICLOS.filter(c => !c.falta.length && !conLlave(c));
     // Personalizado: el ciclo actual (el más nuevo); rápido: el último con todos los cursos listos
-    const porDefecto = pers ? CICLOS[CICLOS.length - 1].id : ((completos.length ? completos : listos)[(completos.length ? completos : listos).length - 1] || {}).id;
+    const porDefecto = pers ? (listos[listos.length - 1] || {}).id : ((completos.length ? completos : listos)[(completos.length ? completos : listos).length - 1] || {}).id;
     caja.innerHTML = CICLOS.slice().reverse().map(c => { // el más nuevo arriba
-      const ok = !c.falta.length || PRUEBA || pers;
+      const llave = conLlave(c);
+      const ok = (!c.falta.length || PRUEBA || pers) && !llave;
       const det = !c.falta.length ? 'Todos los cursos listos'
         : pers ? 'Algunos cursos con pocos temas'
         : (PRUEBA ? 'Modo prueba · ' : '') + 'Faltan temas en ' + c.falta.length + (c.falta.length === 1 ? ' curso' : ' cursos');
       const falta = c.falta.map(f => (NOMBRE[f.curso] || f.curso) + ' (' + f.temas + ' de ' + MIN_TEMAS + ' temas)').join(', ');
       const marcado = ok && (antes.length ? antes.indexOf(c.id) >= 0 : c.id === porDefecto);
+      if (llave) return '<button type="button" class="ciclo llave" data-llave="' + esc(c.id) + '"><span class="ciclo-candado">' + LLAVE + '</span>' +
+        '<div><b>' + esc(c.id) + '</b><small>Ciclo actual · ingresa tu código</small></div></button>';
       return '<label class="ciclo ' + (ok ? (marcado ? 'on' : '') : 'off') + '"' + (falta ? ' title="Falta completar: ' + esc(falta) + '"' : '') + '><input type="checkbox" value="' + esc(c.id) + '"' + (ok ? '' : ' disabled') + (marcado ? ' checked' : '') + '>' +
         '<div><b>' + esc(c.id) + '</b><small>' + det + '</small></div></label>';
     }).join('');
@@ -1659,6 +1670,13 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     pintarCicloVal();
     actualizarEmpezar();
   }
+  const LLAVE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>';
+  // El ciclo actual con llave abre la misma ventana de código de toda la web (assets/candado.js)
+  $('ciclos').addEventListener('click', e => {
+    const b = e.target.closest('[data-llave]'); if (!b || !window.MCCandado) return;
+    abrirCiclos(false);
+    MCCandado.hoja(PRODUCTO, { nombre: 'Simulacro del ciclo ' + b.dataset.llave, alAbrir: () => { ACCESO_SIM = true; pintarCiclos(true); } });
+  });
   function pintarCicloVal() {
     const sel = ciclosSel(), c1 = CICLOS.filter(c => sel.indexOf(c.id) >= 0);
     const det = !sel.length ? '' : sel.length > 1 ? 'Al azar entre ' + sel.length + ' ciclos'
@@ -2604,6 +2622,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     CICLOS = Object.keys(todos).sort((a, b) => ordenCiclo(a) - ordenCiclo(b)).map(c => ({
       id: c, falta: ids.filter(id => temasDe(id, c) < MIN_TEMAS).map(id => ({ curso: id, temas: temasDe(id, c) }))
     }));
+    const man = CICLOS.map(c => ({ id: c.id, temas: ids.reduce((t, id) => t + temasDe(id, c.id), 0) }));
+    await Promise.all(CICLOS.map(c => MCAcceso.cicloAnterior ? MCAcceso.cicloAnterior(c.id, man).then(g => { GRATIS[c.id] = !!g; }, () => { GRATIS[c.id] = false; }) : (GRATIS[c.id] = true)));
   }
   async function iniciar() {
     aviso('Cargando…');
@@ -2627,11 +2647,14 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     }
     abrirCrear();
   }
+  // Simulacro abierto para todos: los ciclos anteriores son gratis y el ciclo actual pide código
   async function verificarAcceso() {
-    if (PRUEBA) { abrir(); return; }
-    if (MCAcceso.accesoLocal(PRODUCTO)) abrir();
-    const v = await MCAcceso.verificar(PRODUCTO);
-    if (v.acceso) abrir(); else bloquear(v.mensaje);
+    if (PRUEBA) { ACCESO_SIM = true; abrir(); return; }
+    try { if (MCAcceso.accesoLocal(PRODUCTO)) ACCESO_SIM = true; } catch (e) {}
+    abrir();
+    const v = await MCAcceso.verificar(PRODUCTO).catch(() => null);
+    const a = !!(v && v.acceso);
+    if (a !== ACCESO_SIM) { ACCESO_SIM = a; if (CICLOS.length) pintarCiclos(true); }
   }
   verificarAcceso();
 })();
