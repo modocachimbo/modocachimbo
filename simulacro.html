@@ -447,6 +447,32 @@
   .rep { display: inline-flex; align-items: center; gap: 6px; }
   .rep svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   @media (max-width: 420px) { .rep span { display: none; } .rep { padding: 9px; } }
+  /* Mis simulacros: todos en la lista, con desplazamiento sin barra; en PC llega hasta abajo, alineado con la otra columna */
+  .lista .rep.ver { margin-left: auto; padding: 9px; }
+  .lista .rep.ver span { display: none; }
+  .lista .rep.ver + .rep { margin-left: 0; }
+  #misSim { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  #misSim::-webkit-scrollbar { display: none; }
+  @media (min-width: 821px) {
+    .crear { align-items: stretch; }
+    .crear > .col { display: flex; flex-direction: column; }
+    .mis-sim { flex: 1 1 0; display: flex; flex-direction: column; min-height: 220px; }
+    .mis-sim #misSim { flex: 1 1 0; max-height: none; min-height: 0; align-content: start; }
+  }
+  .ver-sim { width: min(460px, calc(100vw - 24px)); max-height: 80vh; margin: auto; padding: 14px; color: var(--text); background: var(--surface); border: 2px solid var(--borde-g); border-bottom-width: 5px; border-radius: 18px; }
+  .ver-sim::backdrop { background: rgba(5,3,14,.65); }
+  .ver-sim-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  html body .ver-sim-cab b:not(#z) { font: italic 900 22px/1 var(--display) !important; text-transform: uppercase; }
+  #verSimL { list-style: none; display: grid; gap: 8px; padding: 0; margin: 0; }
+  #verSimL > li { background: var(--surface-2); border-radius: 14px; padding: 10px 12px; display: grid; gap: 6px; }
+  .vs-top { display: flex; align-items: baseline; gap: 8px; }
+  .vs-n { font-weight: 900; }
+  .vs-f { color: var(--dim); font-size: 12.5px; font-weight: 700; }
+  .vs-p { margin-left: auto; color: var(--accent); font-size: 18px; font-weight: 900; }
+  .vs-p small { color: var(--dim); font-size: 12px; }
+  .vs-cib, .vs-areas { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; font-weight: 800; }
+  .vs-cib .g { color: var(--good, #58cc02); } .vs-cib .r { color: var(--bad); } .vs-cib .n { color: var(--dim); }
+  .vs-areas span { color: var(--dim); } .vs-areas b { color: var(--c); }
   .rank li { border-radius: 14px; font-weight: 800; }
 
   /* ===== Toque Free Fire del inicio (letra cuadrada, fichas con degradé, etiquetas inclinadas,
@@ -1085,11 +1111,11 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
           <div id="dist"></div>
           <p class="nota">Puntaje máximo de tu bloque: <b id="maxPts">200</b> puntos.</p>
         </div>
-        <div class="card">
+        <div class="card mis-sim">
           <h3><i class="h-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></i>Mis simulacros</h3>
           <ul class="lista" id="misSim"><li class="vacia">Cargando…</li></ul>
-          <button type="button" class="ver-mas-sim" id="misSimMas" aria-controls="misSim" hidden></button>
         </div>
+        <dialog class="ver-sim" id="verSim"><div class="ver-sim-cab"><b id="verSimTit"></b><button type="button" class="sel-x" id="verSimX" aria-label="Cerrar">×</button></div><ul id="verSimL"></ul></dialog>
       </div>
     </div>
     <!-- Top simulacro: igual al del inicio, a todo el ancho al final -->
@@ -1710,11 +1736,36 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     $('btnEmpezar').disabled = no;
   }
 
-  $('misSimMas').addEventListener('click', () => {
-    const caja = $('misSim'), abierta = caja.classList.toggle('abierta'), n = caja.querySelectorAll('li.extra').length;
-    $('misSimMas').textContent = abierta ? 'Ver menos' : 'Ver ' + n + ' más';
-    $('misSimMas').setAttribute('aria-expanded', String(abierta));
+  // Ver: los intentos de ese simulacro (supabase/09-simulacros.sql · simulacro_intentos)
+  $('verSimX').addEventListener('click', () => $('verSim').close());
+  $('verSim').addEventListener('click', e => { if (e.target === $('verSim')) $('verSim').close(); });
+  $('misSim').addEventListener('click', e => {
+    const b = e.target.closest('[data-ver]'); if (!b) return;
+    $('verSimTit').textContent = b.dataset.nom;
+    $('verSimL').innerHTML = '<li class="vacia">Cargando…</li>';
+    $('verSim').showModal();
+    cliente().then(c => c.from('simulacro_intentos').select('puntaje,maximo,correctas,incorrectas,blancos,segundos,areas,creado').eq('simulacro', b.dataset.ver).order('creado', { ascending: false }).limit(20))
+      .then(r => {
+        if (r.error) throw r.error;
+        const L = r.data || [];
+        $('verSimL').innerHTML = !L.length ? '<li class="vacia">Todavía no hay intentos guardados.</li>' : L.map((x, i) => '<li><div class="vs-top"><span class="vs-n">Intento ' + (L.length - i) + '</span><span class="vs-f">' + fecha(x.creado) + ' · ' + Math.round((+x.segundos || 0) / 60) + ' min</span><b class="vs-p">' + num1(+x.puntaje || 0) + '<small>/' + num1(+x.maximo || 0) + '</small></b></div>' +
+          '<div class="vs-cib"><span class="g">✓ ' + (x.correctas || 0) + '</span><span class="r">✗ ' + (x.incorrectas || 0) + '</span><span class="n">– ' + (x.blancos || 0) + '</span></div>' +
+          (x.areas ? '<div class="vs-areas">' + AREAS.filter(a => x.areas[a.k]).map(a => '<span style="--c:' + a.c + '">' + esc(a.nom) + ' <b>' + num1(+x.areas[a.k].p || 0) + '</b></span>').join('') + '</div>' : '') + '</li>').join('');
+      })
+      .catch(() => { $('verSimL').innerHTML = '<li class="vacia">No se pudo cargar. Revisa tu conexión.</li>'; });
   });
+  // Nombre por defecto: Simulacro #1, #2… (cuántos simulacros tiene + 1), si el alumno no lo cambió
+  let N_SIM = 0, NOM_AUTO = '';
+  function sugerirNombre() {
+    const el = $('nombre'), nom = el.value.trim();
+    if (nom && nom !== NOM_AUTO) return;
+    NOM_AUTO = (MODO === 'libre' ? 'Libre' : esPers() ? 'Personalizado' : 'Simulacro') + ' #' + (N_SIM + 1);
+    el.value = NOM_AUTO;
+  }
+  function contarSimulacros() {
+    cliente().then(c => c.from('simulacros').select('id', { count: 'exact', head: true }).eq('usuario', uid()))
+      .then(r => { if (r && !r.error && r.count != null) { N_SIM = r.count; sugerirNombre(); } }).catch(() => {});
+  }
   function pintarMisSimulacros() {
     const caja = $('misSim');
     const leer = (c, cols) => c.from('simulacros').select(cols).order('actualizado', { ascending: false }).limit(30);
@@ -1730,12 +1781,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
         if (rap.length) { MEJOR = Math.max.apply(null, rap); pintarMejor(); }
         caja.innerHTML = L.map(s => '<li><span class="mejor"><b>' + num1(+s.mejor || 0) + '</b><small>mejor</small></span><div><b>' + esc(s.nombre) + (s.libre ? '<span class="etq">Libre</span>' : s.personalizado ? '<span class="etq">Personalizado</span>' : '') + '</b><small>' + esc((s.ciclos || []).join(', ')) + ' · ' +
           s.intentos + (s.intentos === 1 ? ' intento' : ' intentos') + ' · ' + fecha(s.actualizado) + '</small></div>' +
+          '<button type="button" class="btn sec mini rep ver" data-ver="' + esc(s.id) + '" data-nom="' + esc(s.nombre) + '" aria-label="Ver intentos de ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Ver</span></button>' +
           '<a class="btn sec mini rep" href="simulacro.html?repetir=' + encodeURIComponent(s.id) + '" aria-label="Repetir ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/></svg><span>Repetir</span></a></li>').join('');
-        // Solo los 2 últimos a la vista; el resto con "Ver más"
-        caja.querySelectorAll('li').forEach((li, i) => li.classList.toggle('extra', i >= 2));
-        const mas = $('misSimMas'), resto = L.length - 2;
-        mas.hidden = resto <= 0; caja.classList.remove('abierta');
-        mas.textContent = 'Ver ' + resto + ' más'; mas.setAttribute('aria-expanded', 'false');
       })
       .catch(() => { caja.innerHTML = '<li class="vacia">No se pudo cargar tu lista.</li>'; });
   }
@@ -1834,7 +1881,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       $('btnEmpezar').textContent = 'Empezar de nuevo';
     } else {
       llenarBloques(bAuto && bAuto.id, MCCarreras.oficial(perfil.carrera));
-      $('nombre').value = 'Simulacro ' + new Date().toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit' });
+      sugerirNombre();
+      contarSimulacros();
       pintarCiclos();
     }
     pintarTiempo();
@@ -2140,8 +2188,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     $('crearSub').textContent = libre ? 'Elige las áreas, cursos y temas que quieras. Te sugerimos cuántas preguntas y cuánto tiempo, y tú decides. Los puntos son los de tu carrera.'
       : pers ? 'Elige los temas que quieres reforzar y cuántas preguntas. Los cursos y los puntos son los mismos del examen de admisión.' : '80 preguntas al azar de cada curso, repartidas como en el examen de admisión: 80% de los libros y 20% de banqueo, seminarios y Vocabulario.';
     $('ciclosNota').textContent = pers ? 'Los temas que ves abajo son de los ciclos que marques.' : 'Con un ciclo, las preguntas salen solo de ese ciclo. Con dos o más, salen al azar de los ciclos que elijas, con la misma cantidad por curso.';
-    const nom = $('nombre').value.trim(), fechaHoy = new Date().toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit' });
-    if (!nom || ['Simulacro ', 'Personalizado ', 'Libre '].some(x => nom === x + fechaHoy)) $('nombre').value = (libre ? 'Libre ' : pers ? 'Personalizado ' : 'Simulacro ') + fechaHoy;
+    sugerirNombre();
     $('btnEmpezar').textContent = pers ? 'Empezar mi simulacro' : 'Empezar simulacro';
     if (libre) { if (LIBRE.cantAuto) CANT = sugCant(); if (LIBRE.minAuto) minutos = sugMin(CANT); }
     else if (pers) { if ([80, 60, 40, 20].indexOf(CANT) < 0) CANT = 80; minutos = MIN_PERS[CANT] || 120; }
