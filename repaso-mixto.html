@@ -426,6 +426,16 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
   /* Sin búho en PC: el título queda alineado a la izquierda */
   .rp-cab { display: block !important; }
   .rp-cab .rp-hero { display: none !important; }
+  /* Áreas con muchos cursos: tarjetas más bajas para que entren */
+  .cursos:has(> :nth-child(5)) .cur { padding: 6px 12px; gap: 8px; font-size: 14px; border-radius: 14px; border-bottom-width: 4px; }
+  .cursos:has(> :nth-child(5)) .cur > div { overflow: hidden; }
+  .cursos:has(> :nth-child(5)) .cur > div, .cursos:has(> :nth-child(5)) .cur small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cursos:has(> :nth-child(5)) .cur small { font-size: 11px; }
+  /* Global (muchos cursos): la lista de cursos se desplaza por dentro, barra oculta */
+  .cursos:has(> :nth-child(7)) { max-height: calc(100vh - 400px); min-height: 120px; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; padding-bottom: 4px; }
+  .cursos:has(> :nth-child(7))::-webkit-scrollbar { display: none; }
+  html.mc-global .cursos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.mc-global .rp-der #temas { max-height: calc(100vh - 365px); }
 }
 @media (min-width: 1000px) and (max-height: 700px) { .rp-der #temas { max-height: calc(100vh - 360px); } .rp-cab .rp-buho { width: 80px; height: 84px; } .rp-cab .rp-buho .mcb { width: 66px; } }
 </style>
