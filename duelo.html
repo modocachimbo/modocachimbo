@@ -1428,6 +1428,10 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   html body .res .resto .lugar.fila > b:not(#z) { grid-column: 3; grid-row: 1; justify-self: start; max-width: 100%; }
   html body .res .resto .lugar.fila > small:not(#z) { grid-row: 2; justify-self: start; }
   html body .res .resto .lugar.fila > strong:not(#z) { justify-self: end; }
+  /* Tabla final: nombres y puntos con la letra gruesa de la ventana de código */
+  html body .res .podio .lugar > b:not(#z), html body .res .resto .lugar.fila > b:not(#z) { font: italic 900 21px/1.05 var(--display) !important; letter-spacing: .03em; text-transform: uppercase; }
+  html body .res .resto .lugar.fila > strong:not(#z) { font: italic 900 32px/1 var(--display) !important; color: var(--jc); padding-right: 4px; }
+  html body .res .resto .lugar.fila > .np:not(#z) { font: italic 900 22px/1 var(--display) !important; }
   html body .res .resto .np:not(#z) { grid-row: 1 / span 2; font: italic 900 22px/1 var(--display); color: var(--dim); font-style: italic; }
   .res .resto .aro { grid-row: 1 / span 2; width: 40px; height: 40px; display: grid; place-items: center; }
   html body .res .resto .aro .av:not(#z) { width: 40px; height: 40px; border-radius: 11px; font-size: 16px; }
