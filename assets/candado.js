@@ -256,7 +256,8 @@
     function cerrar() { f.classList.remove('show'); setTimeout(function () { f.remove(); }, 200); }
     if (!op.pagina) {
       f.addEventListener('click', function (e) { if (e.target === f || e.target.closest('.mck-x,[data-x]')) cerrar(); });
-      setTimeout(function () { inp.focus(); }, 80);
+      // En celular y tablet no se abre el teclado solo (tapa la ventana); en PC sí
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) setTimeout(function () { inp.focus(); }, 80);
     }
     function aviso(t, ok) { err.textContent = t; err.className = 'mck-err' + (ok ? ' ok' : ''); err.style.display = 'block'; }
     function probar() {
