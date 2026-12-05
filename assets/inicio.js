@@ -91,10 +91,10 @@
   var codCaja = fondo.querySelector('.cod-caja');
   // El candado tiembla con un código malo (la clase se quita para poder repetirlo)
   function tiembla() { codCaja.classList.remove('error'); void codCaja.offsetWidth; codCaja.classList.add('error'); }
-  fondo.addEventListener('click', function (e) { if (e.target === fondo && luego.textContent === 'Cerrar') cerrarCodigo(); });
+  fondo.addEventListener('click', function (e) { if (e.target === fondo && luego.textContent === 'Ahora no') cerrarCodigo(); });
   function abrirCodigo() {
     $('codTitulo').innerHTML = 'Activa tu <span>código</span>';
-    luego.textContent = 'Cerrar';
+    luego.textContent = 'Ahora no';
     input.value = ''; msg.className = 'cod-msg'; codCaja.classList.remove('abierto', 'error');
     fondo.classList.add('show');
     setTimeout(function () { input.focus(); }, 50);
