@@ -1243,7 +1243,7 @@
         "correct": 1
       },
       {
-        "text": "A través de una encuesta realizada a 300 trabajadores sobre sus salarios mensuales, se pudo apreciar la siguiente tabla de distribución de frecuencias de igual ancho de clase.\n| $I_i$ | $f_i$ | $F_i$ | $H_i$ |\n|---|---|---|---|\n| [$180 - \\quad \\rangle$ | | 47 | |\n| [$ \\quad - \\quad \\rangle$ | | | 0,43 |\n| [$ \\quad - 260 \\rangle$ | | 196 | |\n| [$ \\quad - \\quad \\rangle$ | | | |\n| [$ \\quad - \\quad \\rangle$ | | | 0,89 |\nCalcule $M_e + x_4$",
+        "text": "A través de una encuesta realizada a 300 trabajadores sobre sus salarios mensuales, se pudo apreciar la siguiente tabla de distribución de frecuencias de igual ancho de clase.\n| $I_i$ | $f_i$ | $F_i$ | $H_i$ |\n|---|---|---|---|\n| [$180 - \\quad \\rangle$ | | 47 | |\n| [$ \\quad - \\quad \\rangle$ | | | 0,43 |\n| [$ \\quad - \\quad  \\rangle$ | | 196 | |\n| [$ \\quad - 260 \\rangle$ | | | 0,89 |\n| [$ \\quad - \\quad \\rangle$ | | |  |\nCalcule $M_e + x_4$",
         "topic": "Estadística · Medidas de Tendencia Central: Mediana",
         "options": [
           {
