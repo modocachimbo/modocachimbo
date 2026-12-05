@@ -1720,6 +1720,11 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   .foto-caja .fb svg { width: 19px; height: 19px; }
   .foto-caja .fb.comp { background: var(--lima); color: #151A03; border-color: #8fa300; }
   .foto-caja .fb.x { flex: 0 0 52px; padding: 0; }
+  /* La X va en la esquina de la foto: en celular los botones no la empujan fuera de la pantalla */
+  .foto-caja { position: relative; }
+  .foto-caja .fb { min-width: 0; white-space: nowrap; }
+  html body .foto-caja .fb.x:not(#z) { position: absolute; top: -12px; right: -12px; z-index: 2; width: 46px; height: 46px; flex: none; border-radius: 50%; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+  @media (max-width: 400px) { html body .foto-caja .fb:not(#z) { font-size: 15px !important; padding-left: 8px; padding-right: 8px; } }
   /* ===== Comodines v4: 4 grupos (Sabiduría, Fortuna, Guardia, Asalto) ===== */
   html body .cmds.v4:not(#z) { display: grid; grid-template-columns: 1fr; gap: 12px; }
   .cmds.v4 .grupo .gfila:has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
