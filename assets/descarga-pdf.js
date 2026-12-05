@@ -1399,6 +1399,76 @@
       });
     }))).then(function () { return tam; });
   }
+  // Pasa una hoja a imagen. Si el navegador «bloquea» la hoja (Tainted canvas: alguna imagen o gráfico
+  // le llegó como de otro sitio, p. ej. por un ahorrador de datos, una extensión o lo guardado sin internet),
+  // se busca qué imagen fue, se vuelve a bajar limpia (o se quita) y se intenta otra vez.
+  function hojaAImagen(el) {
+    var op = { scale: ESTILO.escala, backgroundColor: '#ffffff', useCORS: true, logging: false, windowWidth: 1200 };
+    var pasar = function () {
+      return html2canvas(el, op).then(function (cv) {
+        try { return cv.toDataURL('image/jpeg', 0.9); } finally { cv.width = cv.height = 0; }
+      });
+    };
+    return pasar().catch(function (e) {
+      if (!esBloqueo(e)) throw e;
+      return limpiarBloqueos(el).then(pasar).catch(function (e2) {
+        if (esBloqueo(e2)) throw new Error('Tu navegador no dejó armar el PDF (bloqueó una imagen). Prueba con Chrome actualizado o desde la PC.');
+        throw e2;
+      });
+    });
+  }
+  function esBloqueo(e) { return e && (e.name === 'SecurityError' || /tainted|insecure/i.test(e.message || '')); }
+  // ¿Dibujar esta imagen bloquea un lienzo?
+  function bloquea(img) {
+    try { var c = document.createElement('canvas'); c.width = c.height = 1; c.getContext('2d').drawImage(img, 0, 0, 1, 1); c.toDataURL(); return false; }
+    catch (e) { return esBloqueo(e); }
+  }
+  function cargar(src) {
+    return new Promise(function (ok) {
+      var x = new Image(), t = setTimeout(function () { ok(null); }, 10000);
+      x.onload = function () { clearTimeout(t); ok(x); }; x.onerror = function () { clearTimeout(t); ok(null); };
+      x.src = src;
+    });
+  }
+  function aDataUrl(url) {
+    return fetch(url, { credentials: 'same-origin', cache: 'reload' }).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); })
+      .then(function (b) { return new Promise(function (ok, mal) { var f = new FileReader(); f.onload = function () { ok(f.result); }; f.onerror = mal; f.readAsDataURL(b); }); });
+  }
+  function limpiarBloqueos(el) {
+    var D = el.ownerDocument, tareas = [];
+    Array.prototype.forEach.call(el.querySelectorAll('img'), function (im) {
+      var src = im.currentSrc || im.src; if (!src) return;
+      tareas.push(cargar(src).then(function (x) {
+        if (x && !bloquea(x)) return;
+        // Se vuelve a bajar el archivo y se pone como data: (ya no cuenta como de otro sitio)
+        return aDataUrl(src).then(cargar).then(function (y) {
+          if (y && !bloquea(y)) { im.src = y.src; im.removeAttribute('srcset'); return; }
+          throw new Error();
+        }).catch(function () { im.style.visibility = 'hidden'; im.removeAttribute('src'); });
+      }));
+    });
+    // Gráficos en SVG: lo que bloquea es un foreignObject o una imagen de afuera dentro del SVG
+    Array.prototype.forEach.call(el.querySelectorAll('svg'), function (sv) {
+      if (sv.parentNode && sv.parentNode.closest && sv.parentNode.closest('svg')) return;
+      var prueba = function () { return cargar('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(sv))); };
+      tareas.push(prueba().then(function (x) {
+        if (!x || !bloquea(x)) return;
+        Array.prototype.forEach.call(sv.querySelectorAll('foreignObject,image,feImage'), function (n) { n.remove(); });
+        return prueba().then(function (y) { if (y && bloquea(y)) sv.style.visibility = 'hidden'; });
+      }));
+    });
+    // Lienzos de la hoja que ya vengan bloqueados
+    Array.prototype.forEach.call(el.querySelectorAll('canvas'), function (c) {
+      try { c.getContext('2d').getImageData(0, 0, 1, 1); } catch (e) { if (esBloqueo(e)) c.style.visibility = 'hidden'; }
+    });
+    // Fondos con url() de otro sitio
+    Array.prototype.forEach.call(el.querySelectorAll('*'), function (n) {
+      var bg = (D.defaultView.getComputedStyle(n).backgroundImage || '');
+      var m = bg.match(/url\(["']?([^"')]+)["']?\)/); if (!m || /^data:/.test(m[1])) return;
+      tareas.push(cargar(m[1]).then(function (x) { if (!x || bloquea(x)) n.style.backgroundImage = 'none'; }));
+    });
+    return Promise.all(tareas);
+  }
   function generar(doc, op, info, avance) {
     return prepararLibrerias().then(function () { return precargar(doc); }).then(function (tam) {
       if (op && op.modelo) doc = Object.assign({}, doc, { modelo: op.modelo });
@@ -1421,11 +1491,9 @@
         var pg = paginas[i];
         if (avance) avance(i + 1, paginas.length);
         if (window.MCPregunta && MCPregunta.grafico) MCPregunta.grafico.fijarColores(pg.el); // gráficos escritos como texto
-        return html2canvas(pg.el, { scale: ESTILO.escala, backgroundColor: '#ffffff', useCORS: true, logging: false, windowWidth: 1200 }).then(function (cv) {
-          var img = cv.toDataURL('image/jpeg', 0.9);
+        return hojaAImagen(pg.el).then(function (img) {
           if (i > 0) pdf.addPage('a4', pg.horizontal ? 'l' : 'p');
           if (pg.horizontal) pdf.addImage(img, 'JPEG', 0, 0, 297, 210, undefined, 'FAST'); else pdf.addImage(img, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
-          cv.width = cv.height = 0;
           i++;
           return new Promise(function (r) { setTimeout(r, 0); }).then(siguiente);
         });
@@ -1642,8 +1710,13 @@
         msg.innerHTML = '<div class="mcd-barra"><i></i></div><div class="mcd-est">Registrando tu descarga…</div>';
         var barra = msg.querySelector('.mcd-barra i'), est = msg.querySelector('.mcd-est');
         var equipoTxt = (function () { var u = navigator.userAgent || ''; return (/Android/i.test(u) ? 'Android' : /iPhone|iPad/i.test(u) ? 'iPhone/iPad' : /Windows/i.test(u) ? 'Windows' : /Mac/i.test(u) ? 'Mac' : 'Otro'); })();
-        rpc('pedir_descarga', { p: { tipo: reg.tipo, ref: doc.ref || location.pathname, titulo: doc.titulo, equipo: equipoTxt } }).then(function (r) {
+        var num = null;   // N.º ya contado: si el PDF falla después, se devuelve (supabase/181)
+        // Las librerías se bajan antes de contar la descarga: si no cargan, no se descuenta nada
+        prepararLibrerias().then(function () {
+          return rpc('pedir_descarga', { p: { tipo: reg.tipo, ref: doc.ref || location.pathname, titulo: doc.titulo, equipo: equipoTxt } });
+        }).then(function (r) {
           if (!r || r.error) throw new Error((r && r.error) || 'No se pudo registrar la descarga.');
+          num = r.num;
           // Simulacro: el N.º sale de la cuenta (supabase/101), así es el mismo en el celular y en la PC.
           // Sin ese SQL o sin respuesta, se queda el número guardado en el teléfono.
           return (reg.tipo === 'simulacro' && doc.ref ? rpc('numero_simulacro', { p_ref: doc.ref }).then(function (n) {
@@ -1656,12 +1729,20 @@
           }).then(function (res) {
             var nombre = 'ModoCachimbo-' + slug(doc.titulo) + '-' + r.num + '.pdf';
             res.pdf.save(nombre);
+            num = null;
             ocupado = false; btn.disabled = false;
             msg.innerHTML = '<div class="mcd-ok">¡Listo! Se descargó <b>' + esc(nombre) + '</b> (' + res.paginas + ' páginas). N.º ' + esc(r.num) + '.' + (r.quedan_dia != null ? ' Te quedan ' + r.quedan_dia + ' hoy.' : '') + '</div>';
           });
         }).catch(function (err) {
+          var texto = esc(err && err.message || 'No se pudo descargar.');
           ocupado = false; btn.disabled = false;
-          msg.innerHTML = '<div class="mcd-err">' + esc(err && err.message || 'No se pudo descargar.') + '</div>';
+          msg.innerHTML = '<div class="mcd-err">' + texto + '</div>';
+          if (!num) return;
+          // Falló después de contarla: se devuelve el cupo
+          rpc('devolver_descarga', { p_num: num, p_motivo: String(err && err.message || '').slice(0, 300) + ' · ' + (navigator.userAgent || '').slice(0, 150) }).then(function (d) {
+            if (!d || !d.ok) return;
+            msg.innerHTML = '<div class="mcd-err">' + texto + '<br><b>No se descontó de tus descargas de hoy.</b></div>';
+          }, function () {});
         });
       });
     }).catch(function (err) {
