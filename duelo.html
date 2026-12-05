@@ -2014,8 +2014,6 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   .tile .rs .dif { font-weight: 800; }
   .tile .rs .dif.atras { color: #FF6B6B; } .tile .rs .dif.delante { color: #7EE04A; } .tile .rs .dif.igual { color: #b8b0d8; }
   /* 5–6 jugadores sin Furia: «Tus cartas» va en la columna de la pregunta, no detrás del marcador */
-  html body #juego.lateral:has(> #fuegoBar:empty):has(> #cbar:not([hidden])) > #cbar:not(#z) { grid-column: 2; grid-row: auto; }
-  html body #juego.lateral:has(> #fuegoBar:empty):has(> #cbar:not([hidden])) > .amb-fila:not(#z) { grid-column: 2; grid-row: auto; }
   @media (min-width: 900px) and (orientation: landscape) {
     html body #juego.lateral:has(> #fuegoBar:empty):has(> #cbar:not([hidden])) > #cbar:not(#z) { grid-column: 2; grid-row: 1; }
     html body #juego.lateral:has(> #fuegoBar:empty):has(> #cbar:not([hidden])) > .amb-fila:not(#z) { grid-column: 3; grid-row: 1; }
