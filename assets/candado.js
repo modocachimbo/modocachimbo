@@ -176,6 +176,11 @@
         'background:linear-gradient(180deg,#A58DFF,#7B5CF5);border:0;box-shadow:0 4px 0 #4B3A99;color:#fff;text-decoration:none;font-size:15px;font-weight:900}' +
       '#mckHoja .mck-yape svg{width:18px;height:18px}#mckHoja .mck-yape svg{width:28px;height:28px;margin:-6px 0;filter:drop-shadow(0 2px 0 rgba(40,20,110,.55))}#mckHoja .mck-yape{text-shadow:0 1px 0 rgba(40,20,110,.5);transition:transform .08s}#mckHoja .mck-yape:active{transform:translateY(3px);box-shadow:0 1px 0 #4B3A99;animation:none}' +
       '#mckHoja .mck-yape{position:relative;overflow:hidden;isolation:isolate;animation:mcTiendaLatido 2.4s ease-in-out infinite}#mckHoja .mck-yape::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:mcTiendaBrillo 2.4s ease-in-out infinite}#mckHoja .mck-yape svg{animation:mcTiendaIco 2.4s ease-in-out infinite}@keyframes mcTiendaLatido{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}@keyframes mcTiendaBrillo{0%,35%{left:-60%}75%,100%{left:120%}}@keyframes mcTiendaIco{0%,55%,100%{transform:translateX(0) rotate(0)}65%{transform:translateX(4px) rotate(-8deg)}75%{transform:translateX(-2px) rotate(3deg)}85%{transform:translateX(0) rotate(0)}}@media (prefers-reduced-motion:reduce){#mckHoja .mck-yape,#mckHoja .mck-yape::after,#mckHoja .mck-yape svg{animation:none}}' +
+      // Con sesión iniciada: primero se confirma si su plan (por ID o código) ya lo abre; recién si no, se muestra lo del código
+      '#mckHoja .mck-verif-tx{display:none;align-items:center;justify-content:center;gap:10px;padding:18px 0 10px;color:#dcd8f0;font-size:16px;font-weight:900}' +
+      '#mckHoja .mck-verif-tx i{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:var(--kc);animation:mck-gira .8s linear infinite}' +
+      '@keyframes mck-gira{to{transform:rotate(360deg)}}' +
+      '#mckHoja.mck-verif .mck-verif-tx{display:flex}#mckHoja.mck-verif .mck-b>:not(.mck-verif-tx),#mckHoja.mck-verif .mck-sub,#mckHoja.mck-verif .mck-lleno{display:none!important}' +
       '#mckHoja .mck-ayuda{display:block;margin-top:8px;color:#8a84ad;font-size:13px;font-weight:800;text-decoration:underline}' +
       '#mckHoja .mck-luego{display:inline-block;margin-top:14px;padding:6px;border:0;background:none;color:#8a84ad;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer}' +
       // PC: dos columnas (lo que incluye a la izquierda, el código a la derecha) para que entre sin bajar
@@ -203,6 +208,14 @@
     return COLOR_AREA[area] || (!afuera && cs.getPropertyValue('--accent').trim()) || def;
   }
 
+  // Color de la tarjeta tocada (Duelos rojo, Simulacro amarillo, Flashcards lima…): la ventana del código lo usa
+  function colorTarjeta(el) {
+    var t = el && el.closest && el.closest('.juego');
+    if (!t) return '';
+    var c = getComputedStyle(t).borderTopColor;
+    return c && !/rgba\(.*,\s*0\)$|transparent/.test(c) ? c : '';
+  }
+
   /* ---- Comprar con Yape: página Planes (precios.html) con la compra que abre este candado (solo web, no en la app) ---- */
   function enlaceTienda(producto) {
     if (document.documentElement.classList.contains('mc-app') || window.MCEnApp) return '';
@@ -223,7 +236,7 @@
     op = op || {};
     css();
     var p = paquete(producto), viejo = document.getElementById('mckFondo');
-    var color = colorPagina(producto, p.color, !op.pagina);
+    var color = op.color || colorPagina(producto, p.color, !op.pagina);
     if (viejo) viejo.remove();
     var wa = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent('¡Hola! Quiero el paquete ' + p.nombre + ' de Modo Cachimbo' + (op.nombre ? ' (para ' + op.nombre + ')' : '') + ' 🎓');
     var tienda = enlaceTienda(producto);
@@ -240,7 +253,7 @@
       (llena ? '<div class="mck-lleno"><b>Tu plan ya está abierto en ' + nEq + (nEq === 1 ? ' equipo' : ' equipos') + '</b><span>Tu plan se usa en ' + nEq + (nEq === 1 ? ' equipo' : ' equipos') + ' a la vez. Toca <b style="display:inline">Usar aquí</b> y se cierra el que usaste hace más tiempo.</span><button type="button" id="mckAqui">Usar aquí</button></div>' : '') +
       '<p class="mck-sub">' + (llena ? 'O ingresa un código de alumno.' : 'Ingresa tu código de alumno para entrar.') + '</p>' +
       '</div>' +
-      '<div class="mck-b"><input type="text" id="mckCod" placeholder="Ej.: MC-7K3P-Q9XR" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de acceso">' +
+      '<div class="mck-b"><div class="mck-verif-tx" role="status"><i></i>Verificando tu plan…</div><input type="text" id="mckCod" placeholder="Ej.: MC-7K3P-Q9XR" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de acceso">' +
       '<button class="mck-btn" type="button" id="mckBtn">' + CANDADO + '<span>Desbloquear</span></button>' +
       '<div class="mck-err" id="mckErr" role="status"></div>' +
       (tienda ? '<a class="mck-yape" data-compra href="' + esc(tienda) + '">' + TIENDA_ICO + 'Comprar en tienda</a>' : '') +
@@ -253,6 +266,9 @@
     document.body.appendChild(f);
     requestAnimationFrame(function () { f.classList.add('show'); });
     var caja = f.querySelector('#mckHoja'), inp = f.querySelector('#mckCod'), btn = f.querySelector('#mckBtn'), err = f.querySelector('#mckErr');
+    var verif = !op.pagina && !!(window.MCAuth && MCAuth.usuario && MCAuth.usuario());
+    function listo() { caja.classList.remove('mck-verif'); }
+    if (verif) { caja.classList.add('mck-verif'); setTimeout(listo, 8000); }
     function cerrar() { f.classList.remove('show'); setTimeout(function () { f.remove(); }, 200); }
     if (!op.pagina) {
       f.addEventListener('click', function (e) { if (e.target === f || e.target.closest('.mck-x,[data-x]')) cerrar(); });
@@ -281,7 +297,7 @@
       MCAcceso.usarAqui().then(function () { location.reload(); }, function () { aqui.disabled = false; aqui.textContent = 'No se pudo. Toca otra vez'; });
     });
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') probar(); });
-    return { aviso: aviso, cerrar: cerrar };
+    return { aviso: aviso, cerrar: cerrar, listo: listo };
   }
 
   /* ---- Candado afuera, en la tarjeta que lleva a la página ----
@@ -330,10 +346,11 @@
       if (!el.classList.contains('mck-cerrado')) return;
       e.preventDefault(); e.stopImmediatePropagation();
       // Puede estar abierto para todos desde el panel, o el código vino de la cuenta
-      var h = hoja(producto, { nombre: op.nombre, alAbrir: function () { abierto(); if (boton) boton.innerHTML = boton.__txt; if (op.alAbrir) op.alAbrir(); } });
+      var h = hoja(producto, { nombre: op.nombre, color: colorTarjeta(el), alAbrir: function () { abierto(); if (boton) boton.innerHTML = boton.__txt; if (op.alAbrir) op.alAbrir(); } });
       MCAcceso.verificar(x).then(function (v) {
         if (v && v.acceso) { h.cerrar(); pintar(false); if (op.alAbrir) op.alAbrir(); else if (link) location.href = link.href; else el.click(); }
-      });
+        else h.listo();
+      }, h.listo);
     }, true);
   }
 
@@ -403,8 +420,8 @@
       e.preventDefault(); e.stopImmediatePropagation();
       var lista = el.getAttribute('data-candado-vista').split(/\s+/).filter(Boolean);
       var nom = el.querySelector('.tit, b, h3'), ir = function () { vista(); el.click(); };
-      var h = hoja(lista[0], { nombre: nom ? nom.textContent.trim() : '', alAbrir: ir });
-      MCAcceso.verificar(lista[0]).then(function (v) { if (v && v.acceso) { h.cerrar(); ir(); } });
+      var h = hoja(lista[0], { nombre: nom ? nom.textContent.trim() : '', color: colorTarjeta(el), alAbrir: ir });
+      MCAcceso.verificar(lista[0]).then(function (v) { if (v && v.acceso) { h.cerrar(); ir(); } else h.listo(); }, h.listo);
     }, true);
     // Cualquier otro link con candado (los de texto, «¡A practicar!»…) también pide el código
     document.addEventListener('click', function (e) {
@@ -414,8 +431,8 @@
       if (!x || MCAcceso.accesoLocal(x)) return;
       e.preventDefault();
       var nom = a.querySelector('b'), ir = function () { location.href = a.href; };
-      var h = hoja(x, { nombre: nom ? nom.textContent.trim() : '', alAbrir: ir });
-      MCAcceso.verificar(x).then(function (v) { if (v && v.acceso) { h.cerrar(); ir(); } });
+      var h = hoja(x, { nombre: nom ? nom.textContent.trim() : '', color: colorTarjeta(a), alAbrir: ir });
+      MCAcceso.verificar(x).then(function (v) { if (v && v.acceso) { h.cerrar(); ir(); } else h.listo(); }, h.listo);
     }, true);
   }
 
