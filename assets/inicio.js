@@ -97,7 +97,7 @@
     luego.textContent = 'Ahora no';
     input.value = ''; msg.className = 'cod-msg'; codCaja.classList.remove('abierto', 'error');
     fondo.classList.add('show');
-    setTimeout(function () { input.focus(); }, 50);
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) setTimeout(function () { input.focus(); }, 50);
   }
   $('salCodigo').addEventListener('click', abrirCodigo);
   // Desde Perfil · Mis accesos: index.html#codigo abre la ventana directo
@@ -789,7 +789,7 @@
       tit.textContent = nombre ? '¡Hola, ' + nombre + '!' : '¡Hola!'; tit.insertAdjacentHTML('beforeend', MANO);
       luego.textContent = 'Más tarde';
       fondo.classList.add('show');
-      setTimeout(function () { input.focus(); }, 50);
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) setTimeout(function () { input.focus(); }, 50);
     });
   }
   // Si no carga Supabase (sin internet) se respeta lo que había en este navegador
