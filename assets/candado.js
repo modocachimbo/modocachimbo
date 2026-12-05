@@ -149,7 +149,7 @@
       '#mckHoja h2{margin:10px 0 4px;font:italic 900 32px/1 ' + BC + '!important;text-transform:uppercase;letter-spacing:.01em;color:#fff}' +
       '#mckHoja h2 span{color:var(--kc)}' +
       '#mckHoja h2 *,#mckHoja .mck-btn *{font-family:' + BC + '!important;font-style:italic!important;font-weight:900!important}' +
-      '#mckHoja .mck-sub{margin:0 0 16px;color:#a59fc4;font-size:14px;font-weight:700;line-height:1.45}' +
+      '#mckHoja .mck-sub{margin:0 0 18px;color:#a59fc4;font-size:14px;font-weight:700;line-height:1.45}' +
       '#mckHoja ul{list-style:none;margin:0 0 18px;padding:12px 14px;border-radius:16px;background:#0f0b1e;border:2px solid #241e3e;text-align:left;display:grid;gap:8px}' +
       '#mckHoja li{display:flex;gap:9px;align-items:flex-start;font-size:14px;font-weight:800;color:#dcd8f0;line-height:1.35}' +
       '#mckHoja li svg{flex:none;width:18px;height:18px;margin-top:1px;color:#58CC02}' +
@@ -178,9 +178,9 @@
       // PC: dos columnas (lo que incluye a la izquierda, el código a la derecha) para que entre sin bajar
       '@media (min-width:860px){#mckHoja{max-width:820px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:34px 32px 26px}' +
         '#mckFondo.pagina{align-items:center;padding:24px 16px}' +
-        '#mckHoja .mck-a{text-align:center}#mckHoja .mck-a ul{margin-bottom:0}' +
+        '#mckHoja .mck-a{text-align:center}#mckHoja .mck-a .mck-sub{margin-bottom:0}' +
         '#mckHoja .mck-ico{width:72px;height:72px;margin:0 auto 10px}#mckHoja .mck-ico svg{width:40px;height:40px}' +
-        '#mckHoja .mck-b{padding-left:30px;border-left:2px dashed #2A2346}#mckHoja .mck-b .mck-btn:first-of-type{margin-top:12px}}' +
+        '#mckHoja:has(.mck-x){padding-top:52px}#mckHoja .mck-b{padding-left:30px;border-left:2px dashed #2A2346}#mckHoja .mck-b .mck-btn:first-of-type{margin-top:12px}}' +
       'html.mc-cerrado body>*:not(#mckFondo){visibility:hidden}';
     document.head.appendChild(st);
   }
@@ -235,7 +235,7 @@
       '<h2 id="mckTit">Desbloquea <span>' + esc(op.nombre || p.nombre) + '</span></h2>' +
       (llena ? '<div class="mck-lleno"><b>Tu plan ya está abierto en ' + nEq + (nEq === 1 ? ' equipo' : ' equipos') + '</b><span>Tu plan se usa en ' + nEq + (nEq === 1 ? ' equipo' : ' equipos') + ' a la vez. Toca <b style="display:inline">Usar aquí</b> y se cierra el que usaste hace más tiempo.</span><button type="button" id="mckAqui">Usar aquí</button></div>' : '') +
       '<p class="mck-sub">' + (llena ? 'O ingresa un código de alumno.' : 'Ingresa tu código de alumno para entrar.') + '</p>' +
-      '<ul>' + p.incluye.map(function (t) { return '<li>' + CHECK + '<span>' + esc(t) + '</span></li>'; }).join('') + '</ul></div>' +
+      '</div>' +
       '<div class="mck-b"><input type="text" id="mckCod" placeholder="Ej.: MC-7K3P-Q9XR" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de acceso">' +
       '<button class="mck-btn" type="button" id="mckBtn">' + CANDADO + '<span>Desbloquear</span></button>' +
       '<div class="mck-err" id="mckErr" role="status"></div>' +
