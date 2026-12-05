@@ -78,6 +78,37 @@
       ':is(#mck-z,.juego) .mck-cinta svg{width:17px!important;height:17px!important}' +
       // La de la Biblioteca es baja: solo el candado, arriba a la derecha, sin tapar el título
       '.juego.j-bib.mck-cerrado .mck-cinta{top:8px;bottom:auto;left:auto;right:-4px;padding:6px 10px}.juego.j-bib .mck-cinta>span{display:none!important}' +
+      /* Tarjetas de los cursos (Libro, Repaso, Fijas…): sin cinta encima del ícono; esquina naranja con el candado */
+      '.course.mck-cerrado::after{content:""!important;inset:0 0 auto auto!important;width:56px!important;height:56px!important;z-index:3;border-radius:0!important;' +
+        'background:linear-gradient(225deg,#FFB000 0 43%,transparent 43.5%)!important}' +
+      // La esquina se recorta con la curva de la tarjeta (sin salirse del borde)
+      '.course.mck-cerrado{overflow:hidden!important;isolation:isolate}' +
+      '.course.mck-cerrado>*:not(.mck-cinta){filter:none}' +
+      '.course.mck-cerrado .icon,.course.mck-cerrado h3,.course.mck-cerrado .rule{opacity:.5}' +
+      '.course>.mck-cinta{top:7px!important;right:7px!important;left:auto!important;bottom:auto!important;padding:0!important;transform:none!important;' +
+        'background:none!important;box-shadow:none!important;color:#2a1a00!important}' +
+      '.course>.mck-cinta>*{transform:none}.course>.mck-cinta span{display:none!important}' +
+      '.course>.mck-cinta svg{width:17px!important;height:17px!important}' +
+      '.course.mck-cerrado{overflow:hidden}' +
+      '.course>.mck-cinta.ok{color:#06260a!important}' +
+      '.course.mck-cerrado .mck-btxt,.course.mck-cerrado .mck-btxt *{font:inherit!important;font-style:normal!important;text-transform:none;letter-spacing:0;white-space:nowrap}' +
+      '.course.mck-cerrado .mck-btxt{gap:6px}.course.mck-cerrado .mck-btxt svg{width:14px;height:14px;flex:none}' +
+      '.course.mck-cerrado .btn{max-width:100%;white-space:nowrap}' +
+      /* Botón bloqueado animado: un brillo que pasa y el candado que se mueve */
+      '.course.mck-cerrado .btn{position:relative;overflow:hidden}' +
+      '.course.mck-cerrado .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;' +
+        'background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:mck-brillo 3.2s ease-in-out infinite}' +
+      '.course.mck-cerrado .mck-btxt svg,.mck-cerrado>.mck-cinta svg{transform-origin:50% 85%;animation:mck-meneo 3.2s ease-in-out infinite}' +
+      '@keyframes mck-brillo{0%,55%{left:-60%}85%,100%{left:120%}}' +
+      '@keyframes mck-meneo{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-14deg)}72%{transform:rotate(12deg)}78%{transform:rotate(-8deg)}84%{transform:rotate(0)}}' +
+      '@media (prefers-reduced-motion:reduce){.course.mck-cerrado .btn::after,.course.mck-cerrado .mck-btxt svg,.mck-cerrado>.mck-cinta svg{animation:none}}' +
+      /* Tarjetas grandes del inicio (Duelos, Simulacro, Exámenes, Biblioteca…): la misma esquina naranja con candado */
+      '.juego.mck-cerrado::after{background:linear-gradient(225deg,#FFB000 50%,transparent 50.5%) top right/48px 48px no-repeat!important}' +
+      '.juego.mck-cerrado>*:not(.mck-cinta){filter:saturate(.6) brightness(.8)}' +
+      '.juego.mck-cerrado .mck-cinta,.juego.j-bib.mck-cerrado .mck-cinta{top:6px!important;right:6px!important;left:auto!important;bottom:auto!important;padding:0!important;' +
+        'transform:none!important;background:none!important;box-shadow:none!important;color:#2a1a00!important}' +
+      '.juego.mck-cerrado .mck-cinta>*{transform:none}.juego.mck-cerrado .mck-cinta span{display:none!important}' +
+      '.juego.mck-cerrado .mck-cinta svg{width:16px!important;height:16px!important}' +
       '.mck-cerrado .chip{visibility:hidden}' +
       '.mck-cinta.ok{background:linear-gradient(90deg,#58CC02,#2FA84F);color:#06260a!important;box-shadow:0 3px 0 #1f7a2e,0 6px 14px rgba(0,0,0,.45)}' +
       '.mck-cinta.ok .mck-arco{transform:translateY(-3px) rotate(-18deg);transform-origin:16.5px 10px}' +
@@ -261,7 +292,7 @@
     if (boton && boton.__txt == null) boton.__txt = boton.innerHTML;
     function pintar(cerrado) {
       el.classList.toggle('mck-cerrado', cerrado);
-      if (boton) { boton.innerHTML = cerrado ? '<span class="mck-btxt">' + CANDADO + 'Desbloquear</span>' : boton.__txt; }
+      if (boton) { boton.innerHTML = cerrado ? '<span class="mck-btxt">' + CANDADO + (el.classList.contains('course') ? '<span>Entrar</span>' : 'Desbloquear') + '</span>' : boton.__txt; }
       if (cerrado && !cinta) {
         cinta = document.createElement('b'); cinta.className = 'mck-cinta' + (op.chica ? ' chica' : '');
         cinta.innerHTML = CANDADO + '<span>Con código</span>';
@@ -276,6 +307,7 @@
     }
     pintar(!MCAcceso.accesoLocal(x));
     el.__mckPintar = function () { pintar(!MCAcceso.accesoLocal(x)); };
+    el.__mckBoton = boton;
     if (marcados.indexOf(el) < 0) marcados.push(el);
     // Con códigos en el equipo (o recién traídos de la cuenta): se confirma con el servidor una vez por página
     if (el.classList.contains('mck-cerrado') && MCAcceso.activos().length) {
@@ -303,7 +335,13 @@
     var u; try { u = new URL(href, location.href); } catch (e) { return null; }
     if (u.origin !== location.origin || !RAIZ || u.pathname.indexOf(RAIZ) !== 0) return null;
     var r = u.pathname.slice(RAIZ.length), q = function (k) { return u.searchParams.get(k) || ''; }, m;
-    if ((m = /^areas\/([a-z-]+)\.html$/.exec(r)) && MCAcceso.AREAS[m[1]]) return 'area-' + m[1];
+    // Áreas, la portada de cada curso y sus Libros se abren sin código: los ciclos anteriores
+    // son gratis (plan Bronce) y el ciclo actual pide código adentro (libros/quiz.html · cicloAnterior)
+    if (/^areas\/[a-z-]+\.html$/.test(r)) return null;
+    if ((m = /^([a-z-]+)\/(?:(?:index|ordinario)\.html)?$/.exec(r)) && CURSOS[m[1]]) return null;
+    if ((m = /^([a-z-]+)\/libros\//.exec(r)) && CURSOS[m[1]]) return null;
+    // Seminarios y Banqueo: la lista de ciclos se ve sin código; cada ciclo actual lo pide al practicar
+    if ((m = /^([a-z-]+)\/(?:seminarios|banqueo|banqueo-ord)\/(?:index\.html)?$/.exec(r)) && CURSOS[m[1]]) return null;
     if (r === 'simulacro.html') return 'simulacro';
     if (r === 'duelo.html') return 'duelo';
     if (r === 'biblioteca.html') return 'biblioteca';
@@ -331,7 +369,13 @@
       Array.prototype.forEach.call(document.querySelectorAll(op.cintas), function (el) {
         var a = el.matches('a[href]') ? el : el.querySelector('a[href]');
         var x = el.getAttribute('data-candado') || (a && destino(a.href));
-        if (!x || (el.__mck && el.__mckX === x)) return;
+        if (!x) return;
+        if (el.__mck && el.__mckX === x) {
+          // Otro script cambió el texto del botón (p. ej. «Entrar» de Repaso 2027-I): vuelve a poner el candado
+          var bt = el.__mckBoton;
+          if (bt && el.classList.contains('mck-cerrado') && !bt.querySelector('.mck-btxt')) { bt.__txt = bt.innerHTML; el.__mckPintar(); }
+          return;
+        }
         el.__mckX = x;
         var b = el.querySelector('b, h3');
         marcar(el, x, { nombre: el.getAttribute('data-candado-nombre') || (b ? b.textContent.trim() : ''), chica: el.matches(op.chicas || '_'), link: a });
@@ -374,7 +418,14 @@
   // Sin esperar al servidor: si este dispositivo ya tenía acceso, la página se ve al toque
   var local = MCAcceso.accesoLocal(PRODUCTO);
   if (!local) { css(); raiz.classList.add('mc-cerrado'); }
+  // data-por-ciclo: si la página es de un ciclo anterior (?year=), se abre gratis (acceso.js · cicloAnterior)
+  var YEAR = ''; try { YEAR = new URLSearchParams(location.search).get('year') || ''; } catch (e) {}
+  var porCiclo = yo.hasAttribute('data-por-ciclo') && YEAR && MCAcceso.cicloAnterior;
   function iniciar() {
+    if (!porCiclo) return revisar();
+    MCAcceso.cicloAnterior(YEAR).then(function (gratis) { if (gratis) abrir(); else revisar(); }, revisar);
+  }
+  function revisar() {
     if (!local) cerrar();
     MCAcceso.verificar(PRODUCTO).then(function (v) {
       if (v.acceso) { if (!listo) abrir(); }
