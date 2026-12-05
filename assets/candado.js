@@ -187,6 +187,7 @@
     document.head.appendChild(st);
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var TIENDA_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=\"M3.5 9 5 4h14l1.5 5\"/><path d=\"M3.5 9a2.8 2.8 0 0 0 5.67 0 2.8 2.8 0 0 0 5.66 0 2.8 2.8 0 0 0 5.67 0\"/><path d=\"M5 11.5V20h14v-8.5\"/><path d=\"M10 20v-5h4v5\"/></svg>';
   var WA_ICO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.05 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.05 2zm5.8 14.1c-.25.7-1.44 1.33-2 1.41-.52.08-1.16.11-1.87-.12a17 17 0 0 1-1.69-.63c-2.98-1.29-4.93-4.29-5.08-4.49-.14-.2-1.21-1.62-1.21-3.08s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.28 1.66 2.07 1.14 1.02 2.1 1.33 2.4 1.48.3.15.48.13.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.71-.17 1.41z"/></svg>';
 
   // El color de la página: el de su área (la de la página o la del curso) o, si no tiene, su color propio (--accent)
@@ -202,7 +203,6 @@
   }
 
   /* ---- Comprar con Yape: página Planes (precios.html) con la compra que abre este candado (solo web, no en la app) ---- */
-  var YAPE_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9.5 8l2.5 3 2.5-3M12 11v4.5"/></svg>';
   function enlaceTienda(producto) {
     if (document.documentElement.classList.contains('mc-app') || window.MCEnApp) return '';
     var raiz = yo && yo.src ? yo.src.replace(/assets\/candado\.js.*$/, '') : '';
@@ -241,7 +241,7 @@
       '<div class="mck-b"><input type="text" id="mckCod" placeholder="Ej.: MC-7K3P-Q9XR" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de acceso">' +
       '<button class="mck-btn" type="button" id="mckBtn">' + CANDADO + '<span>Desbloquear</span></button>' +
       '<div class="mck-err" id="mckErr" role="status"></div>' +
-      (tienda ? '<a class="mck-yape" data-compra href="' + esc(tienda) + '">' + YAPE_ICO + 'Comprar plan</a>' : '') +
+      (tienda ? '<a class="mck-yape" data-compra href="' + esc(tienda) + '">' + TIENDA_ICO + 'Comprar en tienda</a>' : '') +
       '<a class="mck-wa" href="' + wa + '" target="_blank" rel="noopener noreferrer">' + WA_ICO + 'Pide tu código por WhatsApp</a>' +
       // En la app de Play no se vende nada: solo ayuda si el código falla
       ('<a class="mck-soporte" href="https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent('¡Hola! Tengo un problema con mi código de Modo Cachimbo 🙏') + '" target="_blank" rel="noopener noreferrer">' + WA_ICO + '¿Problema con tu código?</a>') +
