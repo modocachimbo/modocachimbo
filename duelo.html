@@ -1993,6 +1993,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
       radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--c) 45%, #fff) 0, var(--c) 42%, color-mix(in srgb, var(--c) 45%, #08051a) 100%); }
   .pt svg, .eleccion.v4 .ec .ci svg { width: 58% !important; height: 58% !important; filter: drop-shadow(0 2px 0 #1b0f2e) drop-shadow(0 0 6px rgba(0,0,0,.35)); }
   .pt svg { width: 62% !important; height: 62% !important; }
+  .pt img, .eleccion.v4 .ec .ci img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   html body .eleccion.v4 .ec .ci:not(#z) { width: 100%; height: auto; border-radius: 12px; box-shadow: none; margin-bottom: 4px; }
   .eleccion.v4 .ec { padding: 6px 6px 9px !important; }
   .eleccion.v4 .ec .tipo { z-index: 2; }
@@ -3470,13 +3471,16 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   }
   /* Elegir comodines en la sala: secreto, se guarda apenas completa la cantidad */
   let mano = null, manoGuardada = '', guardandoMano = false;
+  // Portada ilustrada de cada carta (assets/cartas/*.webp); si no carga, queda el ícono
+  const portada = k => '<img src="assets/cartas/' + k + '.webp" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=IC_CARTA[\'' + k + '\']">';
+  window.IC_CARTA = IC;
   function pintarEleccion(primera) {
     const d = V, caja = $('retoElegir');
     if (!d.yo || !(d.cmd_cant > 0) || d.empieza) { caja.innerHTML = ''; caja.classList.remove('abierto'); $('btnCartas').hidden = true; return; }
     if (primera || mano == null) { mano = (d.yo.mano || []).slice(); manoGuardada = mano.slice().sort().join(','); }
     if (!primera && caja.firstChild) return pintarCuentaMano();
     const pool = ORDEN_CMD.filter(k => (d.comodines || []).indexOf(k) >= 0);
-    const ecCard = k => '<button type="button" class="ec" data-k="' + k + '" data-t="' + CMD[k].t + '" style="--c:' + CMD[k].c + ';--tc:' + TIPOS[CMD[k].t][1] + '" aria-pressed="false"><span class="ci">' + IC[k] + '</span><b>' + CMD[k].nom + '</b><small>' + CMD[k].que + '</small><span class="dura">' + IC.tiempo + CMD[k].dura + '</span></button>';
+    const ecCard = k => '<button type="button" class="ec" data-k="' + k + '" data-t="' + CMD[k].t + '" style="--c:' + CMD[k].c + ';--tc:' + TIPOS[CMD[k].t][1] + '" aria-pressed="false"><span class="ci">' + portada(k) + '</span><b>' + CMD[k].nom + '</b><small>' + CMD[k].que + '</small><span class="dura">' + IC.tiempo + CMD[k].dura + '</span></button>';
     caja.innerHTML = '<div class="ec-velo" data-cerrar="1"><div class="eleccion v4" role="dialog" aria-label="Elige tus cartas"><div class="ec-cab"><h3>Elige tus cartas</h3><span class="ec-cuenta" id="ecCuenta"></span><button type="button" class="ec-x" data-cerrar="1" aria-label="Cerrar">✕</button></div>' +
       '<p>Son secretas: tus rivales las verán recién en la pantalla VS. Máximo <b>2 del mismo grupo</b>. Si no eliges, te tocan al azar.</p>' +
       '<div class="ec-grupos" id="ecGrid">' + ORDEN_TIPOS.map(t => { const ks = pool.filter(k => CMD[k].t === t); return ks.length ? '<div class="grupo" data-g="' + t + '" style="--c:' + TIPOS[t][1] + ';--k:' + ks.length + '">' + grupoCab(t).replace('</small></div>', '</small><span class="gcuenta"></span></div>') + '<div class="gfila">' + ks.map(ecCard).join('') + '</div></div>' : ''; }).join('') +
@@ -3499,7 +3503,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const listo = mano.length === n && mano.slice().sort().join(',') === manoGuardada;
     $('ecCuenta').className = 'ec-cuenta' + (listo ? ' listo' : '');
     $('ecCuenta').innerHTML = '<b>' + mano.length + '/' + n + '</b> ' + (listo ? 'Guardadas' : mano.length === n ? 'Guardando…' : 'elegidas');
-    const carta = k => '<i class="pt" style="--c:' + CMD[k].c + '">' + IC[k] + '</i>';
+    const carta = k => '<i class="pt" style="--c:' + CMD[k].c + '">' + portada(k) + '</i>';
     $('ecMano').innerHTML = Array.from({ length: n }, (_, i) => mano[i] ? '<button type="button" class="em on" data-quitar="' + mano[i] + '" title="Quitar">' + carta(mano[i]) + '<b>' + CMD[mano[i]].corto + '</b></button>' : '<span class="em"></span>').join('');
     $('cartasMini').innerHTML = (mano.length ? mano : ['mitad', 'doble', 'hielo'].filter(k => CMD[k])).slice(0, 5).map(carta).join('');
     $('cartasCnt').textContent = mano.length + '/' + n;
