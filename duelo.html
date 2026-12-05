@@ -1428,6 +1428,10 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   html body .res .resto .lugar.fila > b:not(#z) { grid-column: 3; grid-row: 1; justify-self: start; max-width: 100%; }
   html body .res .resto .lugar.fila > small:not(#z) { grid-row: 2; justify-self: start; }
   html body .res .resto .lugar.fila > strong:not(#z) { justify-self: end; }
+  /* Tabla final: nombres y puntos con la letra gruesa de la ventana de código */
+  html body .res .podio .lugar > b:not(#z), html body .res .resto .lugar.fila > b:not(#z) { font: italic 900 21px/1.05 var(--display) !important; letter-spacing: .03em; text-transform: uppercase; }
+  html body .res .resto .lugar.fila > strong:not(#z) { font: italic 900 32px/1 var(--display) !important; color: var(--jc); padding-right: 4px; }
+  html body .res .resto .lugar.fila > .np:not(#z) { font: italic 900 22px/1 var(--display) !important; }
   html body .res .resto .np:not(#z) { grid-row: 1 / span 2; font: italic 900 22px/1 var(--display); color: var(--dim); font-style: italic; }
   .res .resto .aro { grid-row: 1 / span 2; width: 40px; height: 40px; display: grid; place-items: center; }
   html body .res .resto .aro .av:not(#z) { width: 40px; height: 40px; border-radius: 11px; font-size: 16px; }
@@ -1981,21 +1985,43 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   .btn-cartas:hover { border-color: var(--lima); }
   .btn-cartas:active { transform: translateY(2px); border-bottom-width: 3px; }
   .btn-cartas .mini { display: flex; flex: none; padding-left: 4px; }
-  .btn-cartas .mini .pt { width: 42px; margin-right: -12px; border-radius: 9px; box-shadow: 0 4px 10px rgba(0,0,0,.45); }
-  .btn-cartas .mini .pt:nth-child(odd) { transform: rotate(-8deg); } .btn-cartas .mini .pt:nth-child(even) { transform: rotate(7deg) translateY(-2px); }
+  .btn-cartas .mini .cpt { width: 42px; margin-right: -12px; border-radius: 9px; box-shadow: 0 4px 10px rgba(0,0,0,.45); }
+  .btn-cartas .mini .cpt:nth-child(odd) { transform: rotate(-8deg); } .btn-cartas .mini .cpt:nth-child(even) { transform: rotate(7deg) translateY(-2px); }
   .btn-cartas .tx { margin-left: 14px; min-width: 0; flex: 1; }
   html body .btn-cartas .tx b:not(#z) { display: block; font: italic 900 23px/1 var(--display) !important; text-transform: uppercase; letter-spacing: .03em; }
   .btn-cartas .tx small { display: block; margin-top: 3px; font: 700 12.5px/1.25 Nunito, sans-serif; color: #b8b0d8; }
   html body .btn-cartas .cnt:not(#z) { flex: none; font: 900 19px/1 var(--display) !important; color: #151A03; background: var(--oro); padding: 7px 11px 6px; border-radius: 10px; }
   .btn-cartas.listo .cnt { background: var(--lima) !important; }
   .btn-cartas:not(.listo) .cnt { animation: invLate 1.8s ease-in-out infinite; }
+  /* Marcador: números rectos y claros, «+1» al sumar y diferencia contigo */
+  html body .barra .tile .pt:not(#z) { position: relative; overflow: visible; padding-right: 3px; font-style: italic !important; font-weight: 900 !important; letter-spacing: .01em; color: var(--jc); text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  html body .barra.muchos .tile:not(.yo) .pt:not(#z) { font-size: 30px !important; }
+  /* Nombres con la misma letra gruesa de la ventana de código */
+  html body .barra .tile .nm:not(#z) { font-style: italic !important; font-weight: 900 !important; letter-spacing: .03em; }
+  /* Tu camino: una sola barra (sirve igual para 10 o 100 preguntas) */
+  html body .barra .camino.largo:not(#z) { height: 12px; gap: 0; border-radius: 99px; overflow: hidden; background: #2C2549; box-shadow: inset 0 0 0 2px rgba(0,0,0,.25); }
+  html body .barra .camino.largo i:not(#z) { height: 100%; }
+  html body .barra .camino.largo i.ya:not(#z) { box-shadow: none; animation: camYa 1s ease-in-out infinite alternate; min-width: 3px; }
+  @keyframes camYa { from { opacity: .45; } to { opacity: 1; } }
+  .camino-l .c-ok { color: #7EE04A; } .camino-l .c-mal { color: #FF6B6B; }
+  .tile .pt-sube { position: absolute; right: -4px; top: -14px; font: 900 15px/1 Nunito, sans-serif; font-style: normal; color: #58CC02; background: #0f1a05; border: 2px solid #58CC02; border-radius: 8px; padding: 2px 5px; pointer-events: none; animation: ptSube 1.4s ease-out forwards; }
+  @keyframes ptSube { 0% { opacity: 0; transform: translateY(8px) scale(.6); } 15% { opacity: 1; transform: translateY(0) scale(1.15); } 30% { transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+  .tile .rs .dif { font-weight: 800; }
+  .tile .rs .dif.atras { color: #FF6B6B; } .tile .rs .dif.delante { color: #7EE04A; } .tile .rs .dif.igual { color: #b8b0d8; }
+  /* 5–6 jugadores sin Furia: «Tus cartas» va en la columna de la pregunta, no detrás del marcador */
+  html body #juego.lateral:has(> #fuegoBar:empty):has(> #cbar:not([hidden])) > #cbar:not(#z) { grid-column: 2; grid-row: auto; }
+  html body #juego.lateral:has(> #fuegoBar:empty):has(> #cbar:not([hidden])) > .amb-fila:not(#z) { grid-column: 2; grid-row: auto; }
+  @media (min-width: 900px) and (orientation: landscape) {
+    html body #juego.lateral:has(> #fuegoBar:empty):has(> #cbar:not([hidden])) > #cbar:not(#z) { grid-column: 2; grid-row: 1; }
+    html body #juego.lateral:has(> #fuegoBar:empty):has(> #cbar:not([hidden])) > .amb-fila:not(#z) { grid-column: 3; grid-row: 1; }
+  }
   /* Portada de cada carta: fondo con rayos del color del grupo y el dibujo encima */
-  .pt, .eleccion.v4 .ec .ci { position: relative; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; color: #fff; border: 2px solid #1b0f2e;
+  .cpt, .eleccion.v4 .ec .ci { position: relative; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; color: #fff; border: 2px solid #1b0f2e;
     background: repeating-conic-gradient(from 4deg at 50% 46%, rgba(255,255,255,.2) 0 9deg, transparent 9deg 22.5deg),
       radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--c) 45%, #fff) 0, var(--c) 42%, color-mix(in srgb, var(--c) 45%, #08051a) 100%); }
-  .pt svg, .eleccion.v4 .ec .ci svg { width: 58% !important; height: 58% !important; filter: drop-shadow(0 2px 0 #1b0f2e) drop-shadow(0 0 6px rgba(0,0,0,.35)); }
-  .pt svg { width: 62% !important; height: 62% !important; }
-  .pt img, .eleccion.v4 .ec .ci img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cpt svg, .eleccion.v4 .ec .ci svg { width: 58% !important; height: 58% !important; filter: drop-shadow(0 2px 0 #1b0f2e) drop-shadow(0 0 6px rgba(0,0,0,.35)); }
+  .cpt svg { width: 62% !important; height: 62% !important; }
+  .cpt img, .eleccion.v4 .ec .ci img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   html body .eleccion.v4 .ec .ci:not(#z) { width: 100%; height: auto; border-radius: 12px; box-shadow: none; margin-bottom: 4px; }
   .eleccion.v4 .ec { padding: 6px 6px 9px !important; }
   .eleccion.v4 .ec .tipo { z-index: 2; }
@@ -2016,7 +2042,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   .em-fila { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 96px)); gap: 8px; }
   .em { position: relative; display: grid; align-content: start; gap: 4px; aspect-ratio: 1; border-radius: 12px; border: 2px dashed #3a3360; background: rgba(0,0,0,.2); padding: 0; color: var(--text); }
   .em.on { aspect-ratio: auto; border: 0; background: none; cursor: pointer; }
-  .em .pt { border-radius: 12px; }
+  .em .cpt { border-radius: 12px; }
   html body .em b:not(#z) { font: 800 13px/1 var(--display) !important; text-transform: uppercase; letter-spacing: .04em; text-align: center; }
   #retoElegir .ec-fuego { margin-top: 0; }
   html body .ec-listo:not(#z) { margin-top: auto; width: 100%; background: var(--lima) !important; color: #151A03 !important; border-color: #8fa300 !important; box-shadow: 0 4px 0 #8fa300; font: italic 900 21px/1 var(--display) !important; padding: 12px 16px 10px; }
@@ -2360,7 +2386,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   // Comodines: nombre, corto (botón), qué hace, cuánto dura, grupo. El color es el de su grupo.
   const CMD = {
     mitad: { nom: 'Oráculo', corto: 'Oráculo', que: 'Quita 3 alternativas malas: quedan 2', dura: 'Esta pregunta', t: 'sabiduria' },
-    espia: { nom: 'Ojo de halcón', corto: 'Halcón', que: 'Ves en vivo quién acierta y sus cartas. Quita la niebla', dura: 'Esta pregunta', t: 'sabiduria' },
+    espia: { nom: 'Ojo de halcón', corto: 'Halcón', que: 'Ves los puntos de todos, quién acierta y sus cartas', dura: 'Esta pregunta', t: 'sabiduria' },
     reloj: { nom: 'Reloj de arena', corto: 'Reloj', que: '+10 s para ti y te salva de Arenas del tiempo', dura: 'Esta pregunta', t: 'sabiduria' },
     doble: { nom: 'Corona doble', corto: 'Corona', que: 'Si aciertas, vale 2', dura: 'No en la final', t: 'fortuna' },
     apuesta: { nom: 'Dado de oro', corto: 'Dado', que: 'Apuesta 1, 2 o 3 puntos: los ganas o los pierdes', dura: 'No en la final', t: 'fortuna' },
@@ -3505,7 +3531,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const listo = mano.length === n && mano.slice().sort().join(',') === manoGuardada;
     $('ecCuenta').className = 'ec-cuenta' + (listo ? ' listo' : '');
     $('ecCuenta').innerHTML = '<b>' + mano.length + '/' + n + '</b> ' + (listo ? 'Guardadas' : mano.length === n ? 'Guardando…' : 'elegidas');
-    const carta = k => '<i class="pt" style="--c:' + CMD[k].c + '">' + portada(k) + '</i>';
+    const carta = k => '<i class="cpt" style="--c:' + CMD[k].c + '">' + portada(k) + '</i>';
     $('ecMano').innerHTML = Array.from({ length: n }, (_, i) => mano[i] ? '<button type="button" class="em on" data-quitar="' + mano[i] + '" title="Quitar">' + carta(mano[i]) + '<b>' + CMD[mano[i]].corto + '</b></button>' : '<span class="em"></span>').join('');
     $('cartasMini').innerHTML = (mano.length ? mano : ['mitad', 'doble', 'hielo'].filter(k => CMD[k])).slice(0, 5).map(carta).join('');
     $('cartasCnt').textContent = mano.length + '/' + n;
@@ -3658,7 +3684,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const reglas = [['var(--lima)', IC.check, 'Por pregunta: 1 propio + 1 ataque']];
     if (js.some(j => (j.mano || []).indexOf('furia') >= 0)) reglas.push(['var(--rojo)', IC.furia, 'Furia: 3 seguidas Llamarada, 5 Volcán']);
     if (V.relampago != null) reglas.push(['var(--azul)', IC.zap, 'Pregunta ' + (V.relampago + 1) + ': relámpago +2']);
-    if (V.n >= 8) reglas.push(['var(--dim)', IC.niebla, 'Últimas 3: puntos ocultos']);
+    reglas.push(['var(--dim)', IC.niebla, 'Puntos de rivales ocultos: Ojo de halcón los muestra']);
     if (C) reglas.unshift(['var(--lima)', IC.check, 'Gana el clan con mejor promedio']);
     c.innerHTML = '<div class="vs-esc"><div class="vs-tit">' + esc(V.titulo || 'Duelo') + '</div>' +
       (C && C[1] ? '<div class="vs-clanes"><div class="vc ka"><span class="e">' + escudoDe(C[0]) + '</span><b>' + esc(C[0].nombre) + '</b></div><div class="x">VS</div><div class="vc kb"><span class="e">' + escudoDe(C[1]) + '</span><b>' + esc(C[1].nombre) + '</b></div></div>' : '') +
@@ -3707,7 +3733,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     }).catch(() => {});
     $('barra').style.setProperty('--n', V.jugadores.length);
     $('camino').style.setProperty('--n', G.n);
-    $('camino').classList.toggle('largo', G.n > 40);   // muchas preguntas: una sola barra seguida
+    $('camino').classList.add('largo');   // una sola barra seguida, para 10 o 100 preguntas
     $('reac').innerHTML = '<span>Reaccionar</span>' + ORDEN_CARAS.map(k => '<button type="button" data-cara="' + k + '" aria-label="' + NOM_CARA[k] + '" title="' + NOM_CARA[k] + '">' + CARAS[k] + '</button>').join('');
     $('reac').hidden = V.jugadores.length < 2;
     pintarFrases();
@@ -3769,9 +3795,10 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   // Niebla final: en las 3 últimas preguntas (duelos de 8 o más) no se ven los puntos de los demás
   const enNiebla = () => G && G.v3 && G.n >= 8 && G.actual >= G.n - 3 && G.actual < G.n && !G.usados.some(u => u.k === 'espia' && u.i === G.actual);
   function pintarBarra() {
-    const js0 = jugadores(), niebla = enNiebla(), muchos = js0.length >= 5;
+    const js0 = jugadores(), niebla = ocultaPts(), nieblaFin = enNiebla(), muchos = js0.length >= 5;
     const pos = j => 1 + js0.filter(x => x.puntos > j.puntos).length;
     const clave = j => j.yo ? '' : j.apodo;
+    const miPts = (js0.filter(j => j.yo)[0] || {}).puntos || 0;
     // Con 5 o 6 el marcador va ordenado por puesto; en la niebla el orden queda congelado (no da pistas)
     let js = js0;
     if (muchos) {
@@ -3788,6 +3815,12 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     if (muchos) $('tiles').querySelectorAll('.tile').forEach(t => { antes[t.dataset.apodo] = t.getBoundingClientRect(); });
     $('tiles').innerHTML = js.map(j => {
       const p = pos(j), hecho = Math.min(j.actual, G.n), oculto = niebla && !j.yo;
+      // Marcador: «+1/+2» cuando suma y, en cada rival, cuánto te lleva o le llevas
+      const k = clave(j), d = j.puntos - miPts;
+      G.pop = G.pop || {};
+      if (G.ptAntes && G.ptAntes[k] != null && j.puntos > G.ptAntes[k]) G.pop[k] = { v: j.puntos - G.ptAntes[k], t: Date.now() };
+      const sube = G.pop[k] && Date.now() - G.pop[k].t < 1400 ? G.pop[k].v : 0;
+      const dif = j.yo || oculto ? '' : ' · <b class="dif ' + (d > 0 ? 'atras' : d < 0 ? 'delante' : 'igual') + '">' + (d > 0 ? 'te lleva ' + d : d < 0 ? 'le llevas ' + (-d) : 'empatados') + '</b>';
       const ev = (j.fuego > 0 && !j.yo ? '<span style="--c:' + (j.fuego > 1 ? 'var(--rojo)' : 'var(--naranja)') + '" title="Tiene ' + (j.fuego > 1 ? 'Volcán' : 'Llamarada') + ' cargada">' + IC[j.fuego > 1 ? 'volcan' : 'llama'] + '</span>'
         : j.racha >= 3 ? '<span style="--c:var(--naranja)" title="Racha de ' + j.racha + '">' + IC.fuego + '</span>' : '') +
         (j.espejo && !j.yo ? '<span style="--c:var(--morado)" title="Tiene Espejo">' + IC.espejo + '</span>' : '') +
@@ -3795,8 +3828,9 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
       return '<div class="tile ' + colorDe(j) + (j.yo ? ' yo' : '') + (j.yo && G.espejo ? ' espejo' : '') + (oculto ? ' niebla' : '') + (j.terminado && hecho < G.n ? ' fuera' : '') + '" data-apodo="' + esc(j.yo ? '' : j.apodo) + '" style="--pg:' + (hecho / G.n).toFixed(3) + '"><span class="pos' + (niebla ? ' oculto' : p === 1 ? ' p1' : '') + '">' + (niebla ? '?' : p + '.º') + '</span>' +
         (ev ? '<span class="ev">' + ev + '</span>' : '') +
         '<div class="ring"><svg viewBox="0 0 46 46" aria-hidden="true"><path class="f" d="' + MARCO + '"/><path class="a" d="' + MARCO + '" pathLength="100" stroke-dasharray="100" stroke-dashoffset="' + (100 * (1 - hecho / G.n)).toFixed(1) + '"/></svg>' + avatar(j) + '</div>' +
-        '<span class="nm">' + esc(nombreDe(j)) + '</span><span class="pt">' + (oculto ? '?' : j.puntos) + '</span><span class="rs">' + (j.terminado ? (hecho < G.n ? 'Fuera' : 'Terminó') : hecho + ' de ' + G.n) + '</span></div>';
+        '<span class="nm">' + esc(nombreDe(j)) + '</span><span class="pt">' + (oculto ? '?' : j.puntos) + (sube > 0 && !oculto ? '<em class="pt-sube">+' + sube + '</em>' : '') + '</span><span class="rs">' + (j.terminado ? (hecho < G.n ? 'Fuera' : 'Terminó') : hecho + ' de ' + G.n) + dif + '</span></div>';
     }).join('');
+    G.ptAntes = {}; js0.forEach(j => { G.ptAntes[clave(j)] = j.puntos; });
     if (muchos) $('tiles').querySelectorAll('.tile').forEach(t => {
       const a = antes[t.dataset.apodo]; if (!a) return;
       const b = t.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
@@ -3805,9 +3839,10 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     });
     const ultima = G.final ? G.n - 1 : -1;
     $('camino').innerHTML = Array.from({ length: G.n }, (_, i) => '<i class="' + (i < G.ok.length ? (G.ok[i] ? 'ok' : 'mal') : i === G.actual ? 'ya' : '') + (i === ultima ? ' fin' : '') + '"></i>').join('');
-    $('camTxt').textContent = 'Tu camino · ' + G.ok.filter(Boolean).length + ' de ' + G.ok.length;
+    const okN = G.ok.filter(Boolean).length;
+    $('camTxt').innerHTML = 'Tu camino · <span class="c-ok">' + okN + ' ✓</span> <span class="c-mal">' + (G.ok.length - okN) + ' ✗</span>';
     $('pNum').textContent = 'Pregunta ' + Math.min(G.actual + 1, G.n) + ' de ' + G.n;
-    pintarNiebla(js, niebla);
+    pintarNiebla(js, nieblaFin);
     pintarTira(js0, niebla);
     pintarFuego();
   }
@@ -4146,7 +4181,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     else if (k === 'espejo') { G.espejo = true; toast('Espejo activo 2 preguntas: el próximo ataque rebota', 'var(--morado)', IC.espejo); }
     else if (k === 'robar') golpe('Arenas del tiempo: les quitaste hasta 8 segundos', 'Tus rivales ya terminaron: no había tiempo que quitar');
     else if (k === 'terremoto') golpe('¡Sismo! Sus alternativas tiemblan y se mezclan', 'Tus rivales ya terminaron');
-    else if (k === 'espia') { G.espia = r.espia || []; pintarEspia(); espiaRapido(i); if (G.v3 && G.n >= 8 && i >= G.n - 3) toast('Ojo de halcón: la niebla se levanta en esta pregunta', 'var(--azul)', IC.espia); }
+    else if (k === 'espia') { G.espia = r.espia || []; pintarEspia(); espiaRapido(i); if (G.v3) toast('Ojo de halcón: ves los puntos de todos en esta pregunta', 'var(--azul)', IC.espia); }
     if (G.jug) G.jug.forEach(j => { if (j.yo) j.usados = (j.usados || []).concat(k); });
     pintarComodines(); pintarBarra();
   }
@@ -4440,6 +4475,8 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   });
   // Cada 3 s (solo con la pestaña visible): marcador, robos, comodines y reacciones de los demás, y el reloj según el servidor
   let enVivo = false;
+  // Duelo con cartas: los puntos de los rivales van nublados todo el duelo; Ojo de halcón los muestra en esa pregunta
+  const ocultaPts = () => G && G.v3 && G.actual < G.n && !G.usados.some(u => u.k === 'espia' && u.i === G.actual);
   async function vivo() {
     if (!G || enVivo) return;
     enVivo = true;
