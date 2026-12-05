@@ -2044,7 +2044,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
           <div class="campo c-jug" style="--c:var(--azul)">
             <span class="lbl"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></i>Jugadores</span>
             <div class="chips jug" id="jugadores"><button type="button" data-j="2" class="on"><span class="pj"><i class="c0"></i><i class="c1"></i></span>1 vs 1</button><button type="button" data-j="3"><span class="pj"><i class="c0"></i><i class="c1"></i><i class="c2"></i></span>3</button><button type="button" data-j="4"><span class="pj"><i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i></span>4</button><button type="button" data-j="5"><span class="pj"><i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></span>5</button><button type="button" data-j="6"><span class="pj"><i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></span>6</button></div>
-            <label class="check auto"><input type="checkbox" id="chkAuto" checked role="switch"><span><b>Inicio automático</b><small>Empieza solo cuando se llena la sala. Si lo quitas, tú tocas Iniciar.</small></span></label>
+            <label class="check auto"><input type="checkbox" id="chkAuto" role="switch"><span><b>Inicio automático</b><small>Empieza solo cuando se llena la sala. Si lo quitas, tú tocas Iniciar.</small></span></label>
           </div>
         </div>
         <!-- Columna 3: tiempo, cartas, resumen y crear -->
@@ -2303,7 +2303,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   const ESTADOS = { ganaste: 'Ganaste', perdiste: 'Perdiste', empate: 'Empate', 'sin-resultado': 'Sin rivales', 'te-toca': 'Te toca', 'a-medias': 'A medias', esperando: 'Esperando', 'no-jugaste': 'No jugaste', 'en-sala': 'En la sala', cancelado: 'No se inició' };
 
   let CURSOS = [], NOMBRE = {};
-  let sel = { ciclo: 'todos', cicloAuto: true, curso: 'todos', cursos: [], temas: [], fuente: 'mezcla', n: 10, libre: 75, jugadores: 2, auto: true, seg: 30, comodines: true };
+  let sel = { ciclo: 'todos', cicloAuto: true, curso: 'todos', cursos: [], temas: [], fuente: 'mezcla', n: 10, libre: 75, jugadores: 2, auto: false, seg: 30, comodines: true };
   let V = null;          // estado del duelo (ver_duelo)
   let G = null;          // partida en curso
   let sondeo = null;     // intervalo que mira el avance de los demás
