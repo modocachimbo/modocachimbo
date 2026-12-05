@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="assets/app.js" defer></script>
 <title>Duelos · Modo Cachimbo</title>
-<meta name="description" content="Reta hasta a 3 amigos: las mismas preguntas, con comodines, reacciones y la final Todo o nada. Gana quien suma más puntos.">
+<meta name="description" content="Reta hasta 5 amigos: las mismas preguntas, con cartas, reacciones y la final Todo o nada. Gana quien suma más puntos.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;0,1000;1,600;1,700;1,800;1,900;1,1000&display=swap');
 
@@ -1969,6 +1969,88 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   html[data-modo="claro"] .md-panel { background: #FFFFFF; border-color: #DCD8E8; }
   html[data-modo="claro"] .md-x { background: #F1EFF6; border-color: #DCD8E8; color: #1A1626; }
   html[data-modo="claro"] .camino.largo { background: #DCD8E8 !important; }
+
+  /* ===== Sala v5: cabecera con código al lado, botón «Mis cartas» y panel de cartas ===== */
+  .r-izq { min-width: 0; }
+  .r-pie { display: grid; gap: 12px; margin-top: 14px; }
+  .r-pie .botones { margin-top: 0; }
+  .btn-cartas { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer; color: var(--text); padding: 10px 14px; border-radius: 18px;
+    background: linear-gradient(135deg, #1d1640, #2a1b55); border: 2px solid #4a3c8a; border-bottom: 5px solid #2b2160; }
+  .btn-cartas:hover { border-color: var(--lima); }
+  .btn-cartas:active { transform: translateY(2px); border-bottom-width: 3px; }
+  .btn-cartas .mini { display: flex; flex: none; padding-left: 4px; }
+  .btn-cartas .mini .pt { width: 42px; margin-right: -12px; border-radius: 9px; box-shadow: 0 4px 10px rgba(0,0,0,.45); }
+  .btn-cartas .mini .pt:nth-child(odd) { transform: rotate(-8deg); } .btn-cartas .mini .pt:nth-child(even) { transform: rotate(7deg) translateY(-2px); }
+  .btn-cartas .tx { margin-left: 14px; min-width: 0; flex: 1; }
+  html body .btn-cartas .tx b:not(#z) { display: block; font: italic 900 23px/1 var(--display) !important; text-transform: uppercase; letter-spacing: .03em; }
+  .btn-cartas .tx small { display: block; margin-top: 3px; font: 700 12.5px/1.25 Nunito, sans-serif; color: #b8b0d8; }
+  html body .btn-cartas .cnt:not(#z) { flex: none; font: 900 19px/1 var(--display) !important; color: #151A03; background: var(--oro); padding: 7px 11px 6px; border-radius: 10px; }
+  .btn-cartas.listo .cnt { background: var(--lima) !important; }
+  .btn-cartas:not(.listo) .cnt { animation: invLate 1.8s ease-in-out infinite; }
+  /* Portada de cada carta: fondo con rayos del color del grupo y el dibujo encima */
+  .pt, .eleccion.v4 .ec .ci { position: relative; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; color: #fff; border: 2px solid #1b0f2e;
+    background: repeating-conic-gradient(from 4deg at 50% 46%, rgba(255,255,255,.2) 0 9deg, transparent 9deg 22.5deg),
+      radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--c) 45%, #fff) 0, var(--c) 42%, color-mix(in srgb, var(--c) 45%, #08051a) 100%); }
+  .pt svg, .eleccion.v4 .ec .ci svg { width: 58% !important; height: 58% !important; filter: drop-shadow(0 2px 0 #1b0f2e) drop-shadow(0 0 6px rgba(0,0,0,.35)); }
+  .pt svg { width: 62% !important; height: 62% !important; }
+  .pt img, .eleccion.v4 .ec .ci img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  html body .eleccion.v4 .ec .ci:not(#z) { width: 100%; height: auto; border-radius: 12px; box-shadow: none; margin-bottom: 4px; }
+  .eleccion.v4 .ec { padding: 6px 6px 9px !important; }
+  .eleccion.v4 .ec .tipo { z-index: 2; }
+  .eleccion.v4 .ec.on::after { z-index: 2; }
+  /* Panel: se abre con «Mis cartas» */
+  #retoElegir .ec-velo { display: none; }
+  #retoElegir.abierto .ec-velo { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(8,5,20,.8); animation: quemaEntra .2s both; }
+  #retoElegir .eleccion { width: min(1220px, 100%); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; margin: 0; padding: 16px 18px; border-radius: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  #retoElegir .ec-cab { flex-wrap: nowrap; }
+  #retoElegir .ec-cab .ec-cuenta { margin-left: auto; }
+  .ec-x { flex: none; width: 40px; height: 40px; border-radius: 12px; cursor: pointer; border: 2px solid var(--borde-g); background: var(--surface); color: var(--text); font: 900 18px/1 Nunito, sans-serif; }
+  #retoElegir .eleccion > p { margin: 4px 0 10px; }
+  html body #retoElegir .ec-grupos:not(#z) { display: flex; flex-wrap: wrap; gap: 12px; }
+  #retoElegir .grupo, #retoElegir .ec-mano { flex: var(--k) 1 calc(var(--k) * 118px); min-width: 0; }
+  html body #retoElegir .grupo .gfila:not(#z) { grid-template-columns: repeat(var(--k), minmax(0, 1fr)); padding-bottom: 0; }
+  #retoElegir .ec-mano { display: flex; flex-direction: column; gap: 10px; border-radius: 18px; padding: 10px 12px 12px; border: 2px solid var(--borde-g); background: var(--surface); }
+  #retoElegir .ec-mano .gcab { margin-bottom: 0; } #retoElegir .ec-mano .gcab b { color: var(--text) !important; }
+  .em-fila { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 96px)); gap: 8px; }
+  .em { position: relative; display: grid; align-content: start; gap: 4px; aspect-ratio: 1; border-radius: 12px; border: 2px dashed #3a3360; background: rgba(0,0,0,.2); padding: 0; color: var(--text); }
+  .em.on { aspect-ratio: auto; border: 0; background: none; cursor: pointer; }
+  .em .pt { border-radius: 12px; }
+  html body .em b:not(#z) { font: 800 13px/1 var(--display) !important; text-transform: uppercase; letter-spacing: .04em; text-align: center; }
+  #retoElegir .ec-fuego { margin-top: 0; }
+  html body .ec-listo:not(#z) { margin-top: auto; width: 100%; background: var(--lima) !important; color: #151A03 !important; border-color: #8fa300 !important; box-shadow: 0 4px 0 #8fa300; font: italic 900 21px/1 var(--display) !important; padding: 12px 16px 10px; }
+  @media (max-width: 700px) {
+    #retoElegir.abierto .ec-velo { padding: 0; place-items: stretch; }
+    #retoElegir .eleccion { max-height: none; height: 100%; border-radius: 0; padding: 14px 12px 18px; }
+    #retoElegir .grupo, #retoElegir .ec-mano { flex-basis: 100%; }
+    html body #retoElegir .grupo .gfila:not(#z) { grid-template-columns: repeat(var(--k), minmax(0, 1fr)); gap: 6px; }
+    #retoElegir .ec small { font-size: 10px; }
+    #retoElegir .ec .dura { display: none; }
+    .btn-cartas .tx small { font-size: 11.5px; }
+  }
+  /* PC: todo en una pantalla, sin subtítulo, código a la derecha */
+  @media (min-width: 1100px) {
+    body:has(#reto:not([hidden])) .wrap { max-width: 1280px; }
+    html body #reto .centro:not(#z) { max-width: 1240px; padding: 18px 20px 16px; text-align: left; }
+    html body #reto .centro > :not(.arena):not(#z) { max-width: none; }
+    #reto .r-cab { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; }
+    html body #retoTit:not(#z) { font-size: 32px !important; margin-top: 6px; }
+    #reto .r-izq .ficha { justify-content: flex-start; margin-top: 8px; }
+    #reto .r-izq .hint { margin-top: 4px; }
+    #retoCompartir { display: flex; align-items: center; gap: 10px; }
+    #retoCompartir .ticket { margin: 0; text-align: left; padding: 10px 16px; }
+    html body #retoCompartir .ticket .codigo:not(#z) { font-size: 40px !important; letter-spacing: 7px; margin: 4px 0 2px; }
+    #retoCompartir .botones.dos { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+    html body #retoCompartir .botones .btn:not(#z) { font-size: 17px !important; padding: 11px 14px 9px; white-space: nowrap; }
+    #reto .cierre { position: relative; z-index: 4; margin: 10px auto -40px; top: 12px; display: flex; width: fit-content; }
+    #reto .r-izq .ficha span { padding-top: 4px; padding-bottom: 4px; }
+    #reto .arena { margin-top: 10px; }
+    #reto .arena.n2 { --bh0: 145px; } #reto .arena.n3 { --bh0: 140px; } #reto .arena.n4 { --bh0: 135px; } #reto .arena.n5, #reto .arena.n6 { --bh0: 125px; }
+    #reto .arena .fila { padding-top: 14px; padding-bottom: 14px; }
+    #reto .r-pie { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: stretch; }
+    #reto .r-pie:has(> #btnCartas[hidden]) { grid-template-columns: 1fr; }
+    #reto .r-pie .botones, #reto .r-pie #btnJugar { height: 100%; }
+    #reto .nota { text-align: center; margin-top: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -2088,13 +2170,13 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   <!-- 2. Compartir / sala -->
   <section id="reto" hidden>
     <div class="card centro" style="margin-top:14px">
+      <div class="r-cab">
+      <div class="r-izq">
       <div class="eyebrow" id="retoEye">Duelo creado</div>
       <h1 id="retoTit"></h1>
       <p class="hint" id="retoSub"></p>
       <div class="ficha" id="retoFicha"></div>
-      <div class="cierre" id="retoCierre"><i></i><span></span></div>
-      <div class="arena" id="retoSala"></div>
-      <div id="retoElegir"></div>
+      </div>
       <div id="retoCompartir">
         <div class="ticket">
           <small>Código de la sala</small>
@@ -2106,9 +2188,16 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
           <button class="btn sec" type="button" id="btnCopiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar enlace</button>
         </div>
       </div>
-      <div class="botones">
-        <button class="btn" type="button" id="btnJugar">Entrar a la sala</button>
       </div>
+      <div class="cierre" id="retoCierre"><i></i><span></span></div>
+      <div class="arena" id="retoSala"></div>
+      <div class="r-pie">
+        <button type="button" class="btn-cartas" id="btnCartas" hidden><span class="mini" id="cartasMini"></span><span class="tx"><b>Mis cartas</b><small id="cartasTx"></small></span><span class="cnt" id="cartasCnt"></span></button>
+        <div class="botones">
+          <button class="btn" type="button" id="btnJugar">Entrar a la sala</button>
+        </div>
+      </div>
+      <div id="retoElegir"></div>
       <div id="retoAmigos"></div>
       <p class="nota" id="retoNota"></p>
       <p class="nota error" id="retoError" hidden></p>
@@ -2269,7 +2358,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   // Comodines: nombre, corto (botón), qué hace, cuánto dura, grupo. El color es el de su grupo.
   const CMD = {
     mitad: { nom: 'Oráculo', corto: 'Oráculo', que: 'Quita 3 alternativas malas: quedan 2', dura: 'Esta pregunta', t: 'sabiduria' },
-    espia: { nom: 'Ojo de halcón', corto: 'Halcón', que: 'Ves en vivo quién acierta y sus comodines. Quita la niebla', dura: 'Esta pregunta', t: 'sabiduria' },
+    espia: { nom: 'Ojo de halcón', corto: 'Halcón', que: 'Ves en vivo quién acierta y sus cartas. Quita la niebla', dura: 'Esta pregunta', t: 'sabiduria' },
     reloj: { nom: 'Reloj de arena', corto: 'Reloj', que: '+10 s para ti y te salva de Arenas del tiempo', dura: 'Esta pregunta', t: 'sabiduria' },
     doble: { nom: 'Corona doble', corto: 'Corona', que: 'Si aciertas, vale 2', dura: 'No en la final', t: 'fortuna' },
     apuesta: { nom: 'Dado de oro', corto: 'Dado', que: 'Apuesta 1, 2 o 3 puntos: los ganas o los pierdes', dura: 'No en la final', t: 'fortuna' },
@@ -3337,7 +3426,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   function fichaHtml(d) {
     const c = d.comodines || [], f = (color, ic, txt) => '<span style="--c:' + color + '"><i class="fi">' + ic + '</i>' + txt + '</span>';
     return f('var(--lima)', IC.libro, '<b>' + esc(d.titulo) + '</b>') + f('var(--naranja)', IC.fijas, '<b>' + d.n + '</b> preguntas') + f('var(--morado)', IC.tiempo, '<b>' + tiempoTxt(d.seg || 60) + '</b> cada una') +
-      (d.cmd_cant > 0 ? f('var(--azul)', IC.mitad, '<b>' + d.cmd_cant + '</b> comodines a elegir') : c.length ? f('var(--azul)', IC.mitad, '<b>' + c.length + '</b> comodines sorpresa') : '') +
+      (d.cmd_cant > 0 ? f('var(--azul)', IC.mitad, '<b>' + d.cmd_cant + '</b> cartas a elegir') : c.length ? f('var(--azul)', IC.mitad, '<b>' + c.length + '</b> cartas sorpresa') : '') +
       (d.cmd_cant > 0 ? f('var(--rojo)', IC.furia, '<b>Furia</b>: Llamarada por racha') : '') + (d.relampago != null ? f('var(--azul)', IC.zap, 'Pregunta <b>relámpago</b>') : '') + (d.final ? f('var(--oro)', IC.final, 'Final <b>×3</b>') : '');
   }
   function pintarReto() {
@@ -3349,13 +3438,14 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
       ? 'Comparte el código con tu clan. Los ataques solo le pegan al clan rival. Gana el clan con mejor promedio de puntos.'
       : soyCreador ? 'Envíales el código o el enlace. Todos empiezan a la vez cuando la sala esté lista.'
       : 'Las mismas ' + d.n + ' preguntas para todos. Gana quien suma más puntos.';
+    $('retoSub').hidden = soyCreador && !C;
     $('retoFicha').innerHTML = fichaHtml(d);
     pintarSala(d);
     pintarCierre($('retoCierre'));
     $('retoCompartir').hidden = d.cerrado;
     $('retoCodigo').textContent = d.codigo;
     $('retoEnlace').textContent = enlace(d.codigo);
-    $('btnWa').href = 'https://wa.me/?text=' + encodeURIComponent('⚔️ Te reto a un duelo en Modo Cachimbo: ' + d.titulo + ', ' + d.n + ' preguntas de ' + tiempoTxt(d.seg || 60) + ((d.comodines || []).length ? ', con comodines' : '') + '. Entra a la sala: ' + enlace(d.codigo));
+    $('btnWa').href = 'https://wa.me/?text=' + encodeURIComponent('⚔️ Te reto a un duelo en Modo Cachimbo: ' + d.titulo + ', ' + d.n + ' preguntas de ' + tiempoTxt(d.seg || 60) + ((d.comodines || []).length ? ', con cartas' : '') + '. Entra a la sala: ' + enlace(d.codigo));
     pintarBoton();
     pintarEleccion(true);
     pintarAmigos(true);
@@ -3381,17 +3471,23 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   }
   /* Elegir comodines en la sala: secreto, se guarda apenas completa la cantidad */
   let mano = null, manoGuardada = '', guardandoMano = false;
+  // Portada ilustrada de cada carta (assets/cartas/*.webp); si no carga, queda el ícono
+  const portada = k => '<img src="assets/cartas/' + k + '.webp" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=IC_CARTA[\'' + k + '\']">';
+  window.IC_CARTA = IC;
   function pintarEleccion(primera) {
     const d = V, caja = $('retoElegir');
-    if (!d.yo || !(d.cmd_cant > 0) || d.empieza) { caja.innerHTML = ''; return; }
+    if (!d.yo || !(d.cmd_cant > 0) || d.empieza) { caja.innerHTML = ''; caja.classList.remove('abierto'); $('btnCartas').hidden = true; return; }
     if (primera || mano == null) { mano = (d.yo.mano || []).slice(); manoGuardada = mano.slice().sort().join(','); }
     if (!primera && caja.firstChild) return pintarCuentaMano();
     const pool = ORDEN_CMD.filter(k => (d.comodines || []).indexOf(k) >= 0);
-    const ecCard = k => '<button type="button" class="ec" data-k="' + k + '" data-t="' + CMD[k].t + '" style="--c:' + CMD[k].c + ';--tc:' + TIPOS[CMD[k].t][1] + '" aria-pressed="false"><span class="ci">' + IC[k] + '</span><b>' + CMD[k].nom + '</b><small>' + CMD[k].que + '</small><span class="dura">' + IC.tiempo + CMD[k].dura + '</span></button>';
-    caja.innerHTML = '<div class="eleccion v4"><div class="ec-cab"><h3>Elige tus comodines</h3><span class="ec-cuenta" id="ecCuenta"></span></div>' +
-      '<p>Son secretos: tus rivales los verán recién en la pantalla VS. Máximo <b>2 del mismo grupo</b>. Si no eliges, te tocan al azar.</p>' +
-      '<div class="ec-grupos" id="ecGrid">' + ORDEN_TIPOS.map(t => { const ks = pool.filter(k => CMD[k].t === t); return ks.length ? '<div class="grupo" data-g="' + t + '" style="--c:' + TIPOS[t][1] + '">' + grupoCab(t).replace('</small></div>', '</small><span class="gcuenta"></span></div>') + '<div class="gfila">' + ks.map(ecCard).join('') + '</div></div>' : ''; }).join('') + '</div>' +
-      '<div class="ec-fuego"><span class="ci">' + IC.furia + '</span><div><b>Llamarada y Volcán son de Furia.</b> Solo quien elige Furia los carga: 3 seguidas, Llamarada; 5, Volcán. Si fallas, se apaga.</div></div></div>';
+    const ecCard = k => '<button type="button" class="ec" data-k="' + k + '" data-t="' + CMD[k].t + '" style="--c:' + CMD[k].c + ';--tc:' + TIPOS[CMD[k].t][1] + '" aria-pressed="false"><span class="ci">' + portada(k) + '</span><b>' + CMD[k].nom + '</b><small>' + CMD[k].que + '</small><span class="dura">' + IC.tiempo + CMD[k].dura + '</span></button>';
+    caja.innerHTML = '<div class="ec-velo" data-cerrar="1"><div class="eleccion v4" role="dialog" aria-label="Elige tus cartas"><div class="ec-cab"><h3>Elige tus cartas</h3><span class="ec-cuenta" id="ecCuenta"></span><button type="button" class="ec-x" data-cerrar="1" aria-label="Cerrar">✕</button></div>' +
+      '<p>Son secretas: tus rivales las verán recién en la pantalla VS. Máximo <b>2 del mismo grupo</b>. Si no eliges, te tocan al azar.</p>' +
+      '<div class="ec-grupos" id="ecGrid">' + ORDEN_TIPOS.map(t => { const ks = pool.filter(k => CMD[k].t === t); return ks.length ? '<div class="grupo" data-g="' + t + '" style="--c:' + TIPOS[t][1] + ';--k:' + ks.length + '">' + grupoCab(t).replace('</small></div>', '</small><span class="gcuenta"></span></div>') + '<div class="gfila">' + ks.map(ecCard).join('') + '</div></div>' : ''; }).join('') +
+      '<div class="ec-mano" style="--k:' + Math.max(4, d.cmd_cant) + '"><div class="gcab"><b>Tu mano</b></div><div class="em-fila" id="ecMano" style="--n:' + d.cmd_cant + '"></div>' +
+      (pool.indexOf('furia') >= 0 ? '<div class="ec-fuego"><span class="ci">' + IC.furia + '</span><div><b>Llamarada y Volcán son de Furia.</b> 3 seguidas, Llamarada; 5, Volcán. Si fallas, se apaga.</div></div>' : '') +
+      '<button type="button" class="btn ec-listo" data-cerrar="1">Listo</button></div></div></div></div>';
+    $('btnCartas').hidden = false;
     pintarCuentaMano();
   }
   function pintarCuentaMano() {
@@ -3406,16 +3502,26 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     g.querySelectorAll('.grupo').forEach(x => { const c = enGrupo(x.dataset.g); x.querySelector('.gcuenta').textContent = c + '/2'; x.classList.toggle('full', c >= 2); });
     const listo = mano.length === n && mano.slice().sort().join(',') === manoGuardada;
     $('ecCuenta').className = 'ec-cuenta' + (listo ? ' listo' : '');
-    $('ecCuenta').innerHTML = '<b>' + mano.length + '/' + n + '</b> ' + (listo ? 'Guardados' : mano.length === n ? 'Guardando…' : 'elegidos');
+    $('ecCuenta').innerHTML = '<b>' + mano.length + '/' + n + '</b> ' + (listo ? 'Guardadas' : mano.length === n ? 'Guardando…' : 'elegidas');
+    const carta = k => '<i class="pt" style="--c:' + CMD[k].c + '">' + portada(k) + '</i>';
+    $('ecMano').innerHTML = Array.from({ length: n }, (_, i) => mano[i] ? '<button type="button" class="em on" data-quitar="' + mano[i] + '" title="Quitar">' + carta(mano[i]) + '<b>' + CMD[mano[i]].corto + '</b></button>' : '<span class="em"></span>').join('');
+    $('cartasMini').innerHTML = (mano.length ? mano : ['mitad', 'doble', 'hielo'].filter(k => CMD[k])).slice(0, 5).map(carta).join('');
+    $('cartasCnt').textContent = mano.length + '/' + n;
+    $('btnCartas').classList.toggle('listo', listo);
+    $('cartasTx').textContent = listo ? 'Listas. Toca para cambiarlas.' : 'Elige ' + n + ' en secreto. Si no eliges, te tocan al azar.';
   }
   $('retoElegir').addEventListener('click', async e => {
-    const b = e.target.closest('.ec'); if (!b || b.disabled || !V) return;
+    const q = e.target.closest('[data-quitar]');
+    if (!q && e.target.closest('[data-cerrar]') && (e.target === e.target.closest('[data-cerrar]') || e.target.closest('button[data-cerrar]'))) { $('retoElegir').classList.remove('abierto'); return; }
+    const b = q ? $('ecGrid').querySelector('.ec[data-k="' + q.dataset.quitar + '"]') : e.target.closest('.ec'); if (!b || b.disabled || !V) return;
     const k = b.dataset.k, i = mano.indexOf(k);
     if (i >= 0) mano.splice(i, 1); else if (mano.length < V.cmd_cant && mano.filter(x => CMD[x] && CMD[x].t === CMD[k].t).length < 2) mano.push(k);
     son(i >= 0 ? 'toque' : 'comodin');
     pintarCuentaMano();
     guardarMano();
   });
+  $('btnCartas').addEventListener('click', () => { $('retoElegir').classList.add('abierto'); son('toque'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('retoElegir').classList.remove('abierto'); });
   async function guardarMano() {
     if (!V || guardandoMano || mano.length !== V.cmd_cant || mano.slice().sort().join(',') === manoGuardada) return;
     const enviar = mano.slice();
@@ -3502,7 +3608,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     precarga = rpc('empezar_duelo', { p_codigo: V.codigo }).then(r => cargarRefs(r.preguntas)).catch(() => null);   // se cargan durante la cuenta
     if (V.cmd_cant > 0) { pantallaVS(fin); return; }
     const cmds = V.comodines || [], c = $('cuenta');
-    c.innerHTML = '<div>' + (cmds.length ? '<h2>¡Comodines del duelo!</h2><p>Todos tienen los mismos. Úsalos cuando quieras, una vez cada uno.</p><div class="par" id="ruleta">' +
+    c.innerHTML = '<div>' + (cmds.length ? '<h2>¡Cartas del duelo!</h2><p>Todos tienen los mismos. Úsalos cuando quieras, una vez cada uno.</p><div class="par" id="ruleta">' +
       cmds.map(() => '<div class="cmd gira"><div class="ci"></div><b>&nbsp;</b><small>&nbsp;</small></div>').join('') + '</div>' : '') +
       '<b class="num" id="cuentaNum"></b><span class="txt" id="cuentaTxt"></span></div>';
     c.hidden = false;
@@ -3766,7 +3872,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const delante = !G.jug || G.jug.some(j => !j.yo && j.puntos > G.puntos);
     const lista = G.cmd.filter(k => CMD[k] && k !== 'furia');   // Furia no se toca: es la barra de fuego
     $('cbar').hidden = !lista.length;
-    $('cbar').innerHTML = '<span class="t">Tus comodines</span>' + lista.map(k => {
+    $('cbar').innerHTML = '<span class="t">Tus cartas</span>' + lista.map(k => {
       const usado = usados.indexOf(k) >= 0, atk = ATAQUES.indexOf(k) >= 0, activo = usoAqui(k) || (k === 'espejo' && G.espejo);
       const motivo = (k === 'doble' || k === 'apuesta') && ultima ? ' (no en la final: ya vale 3)' : atk && ultima ? ' (en la final no hay ataques)'
         : k === 'ladron' && !delante ? ' (vas primero: nadie va delante)' : !usado && (atk ? ataqueYa : propioYa) ? (atk ? ' (ya atacaste en esta pregunta)' : ' (ya usaste uno propio en esta pregunta)') : '';
@@ -3855,7 +3961,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const col = {}, usa = {}, mano = {};
     jugadores().forEach(j => { col[j.apodo] = j.color; usa[j.apodo] = j.usados || []; });
     ((V && V.jugadores) || []).forEach(j => { if (!j.yo) mano[j.apodo] = j.mano || []; });
-    const quedan = a => { const q = (mano[a] || []).filter(k => CMD[k] && (usa[a] || []).indexOf(k) < 0); return '<span class="qd" title="Comodines que le quedan">' + (q.length ? q.map(k => '<i style="--c:' + CMD[k].c + '" title="' + esc(CMD[k].nom) + '">' + IC[k] + '</i>').join('') : '<em>sin comodines</em>') + '</span>'; };
+    const quedan = a => { const q = (mano[a] || []).filter(k => CMD[k] && (usa[a] || []).indexOf(k) < 0); return '<span class="qd" title="Cartas que le quedan">' + (q.length ? q.map(k => '<i style="--c:' + CMD[k].c + '" title="' + esc(CMD[k].nom) + '">' + IC[k] + '</i>').join('') : '<em>sin cartas</em>') + '</span>'; };
     avisoJuego('<div class="espia"><div>' + ya.length + ' de ' + plural(e.length, 'rival', 'rivales') + ' ya ' + (ya.length === 1 ? 'respondió' : 'respondieron') + ' · ' + ok + ' ' + (ok === 1 ? 'acertó' : 'acertaron') + '</div><div class="fil">' +
       e.map(x => '<div>' + avatar({ apodo: x.apodo, color: col[x.apodo] }) + '<span class="' + (x.estado === 'acerto' ? 'ok">Acertó' : x.estado === 'fallo' ? 'mal">Falló' : 'pen">Pensando…') + '</span>' + quedan(x.apodo) + '</div>').join('') + '</div></div>', 'var(--azul)', IC.espia);
   }

@@ -1713,7 +1713,7 @@
     if (SALA === null) { SALA = false; K.rpc('clan_duelo_mio').catch(function () { return K.rpc('clan_sala_mia'); }).then(function (d) { SALA = d || false; if (vista === 'guerra') pintar(); }, function () { SALA = false; }); }
     var s = SALA && SALA.sala;
     return '<div class="card salac"><div class="sc-tx"><div class="h2">' + (s ? '<i class="vivo"></i>' : '') + 'Sala de clan <em>gratis · hasta 6 vs 6</em></div>' +
-      '<p class="small">' + (s ? esc(s.titulo) + (s.rival ? ' · contra <b style="color:#fff">' + esc(s.rival) + '</b>' : ' · esperando rival') : 'Duelo en vivo contra otro clan, con comodines y preguntas al azar.') + '</p>' +
+      '<p class="small">' + (s ? esc(s.titulo) + (s.rival ? ' · contra <b style="color:#fff">' + esc(s.rival) + '</b>' : ' · esperando rival') : 'Duelo en vivo contra otro clan, con cartas y preguntas al azar.') + '</p>' +
       '<span class="sc-tk">' + SV.espadas + 'En ronda: hasta +5 000 por jugador (según las preguntas)</span></div>' +
       '<a class="cb l" href="' + (s ? (s.codigo.length === 6 ? 'duelo.html?d=' : 'sala-clan.html?c=') + s.codigo : 'sala-clan.html') + '">' + (s ? 'Entrar a la sala' : 'Ir a salas') + '</a></div>';
   }
