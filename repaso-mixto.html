@@ -255,7 +255,8 @@
   .fil { background: #1D1834; border: 2px solid #2F284E; border-bottom-width: 4px; border-radius: 12px; padding: 7px 12px; color: #bdbdbd; font: 900 13px 'Nunito', sans-serif; cursor: pointer; }
   .fil em { font-style: normal; font-size: 10.5px; margin-left: 4px; padding: 1px 6px; border-radius: 6px; vertical-align: 1px; }
   .fil em.gratis { background: rgba(88,204,2,.16); color: #7be03a; }
-  .fil em.pago { background: none; padding: 0; }
+  .fil em.pago { display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; border-radius: 6px; background: linear-gradient(135deg, #FFD000, #FF9600); color: #2a1600; vertical-align: -4px; }
+  .fil em.pago svg { width: 12px; height: 12px; fill: currentColor; }
   .fil.on { border-color: var(--ac); border-bottom-color: var(--ac-d); color: var(--ac); background: rgba(var(--ac-rgb), .1); }
   .tc { border: 2px solid #2C2549; border-radius: 14px; background: #1A1630; margin-top: 8px; }
   .tc > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; font: 900 15px 'Nunito', sans-serif; }
@@ -570,7 +571,7 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
       return '<button type="button" class="cur' + (SEL.cursos[c] ? ' on' : '') + '" data-c="' + c + '" aria-pressed="' + !!SEL.cursos[c] + '">' + ICO_CHK + '<div>' + esc(NOMBRE[c] || c) + '<small>' + n + (n === 1 ? ' tema' : ' temas') + '</small></div></button>';
     }).join('');
     // Ciclos y fuentes
-    $('ciclos').innerHTML = ciclosTodos().map(c => '<button type="button" class="fil' + (SEL.ciclos[c] ? ' on' : '') + '" data-ciclo="' + esc(c) + '">Ciclo ' + esc(c) + (GRATIS[c] === true ? ' <em class="gratis">Gratis</em>' : GRATIS[c] === false ? ' <em class="pago">🔒</em>' : '') + '</button>').join('');
+    $('ciclos').innerHTML = ciclosTodos().map(c => '<button type="button" class="fil' + (SEL.ciclos[c] ? ' on' : '') + '" data-ciclo="' + esc(c) + '">Ciclo ' + esc(c) + (GRATIS[c] === true ? ' <em class="gratis">Gratis</em>' : GRATIS[c] === false ? ' <em class="pago" title="Con código">' + (window.MCCandado ? MCCandado.svg : '') + '</em>' : '') + '</button>').join('');
     $('fuentes').innerHTML = FUENTES.map(([f, nom]) => '<button type="button" class="fil' + (SEL.fuentes[f] ? ' on' : '') + '" data-f="' + f + '">' + nom + '</button>').join('');
     // Temas de los cursos elegidos
     const elegidos = AREA.cursos.filter(c => SEL.cursos[c] && puede(c));
