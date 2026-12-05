@@ -1990,8 +1990,16 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   .btn-cartas.listo .cnt { background: var(--lima) !important; }
   .btn-cartas:not(.listo) .cnt { animation: invLate 1.8s ease-in-out infinite; }
   /* Marcador: números rectos y claros, «+1» al sumar y diferencia contigo */
-  html body .tile .pt:not(#z) { position: relative; overflow: visible; font-style: normal !important; font-weight: 900 !important; letter-spacing: .01em; color: var(--jc); text-shadow: 0 2px 0 rgba(0,0,0,.35); }
-  html body .barra.muchos .tile:not(.yo) .pt:not(#z) { font-size: 26px !important; }
+  html body .barra .tile .pt:not(#z) { position: relative; overflow: visible; padding-right: 3px; font-style: italic !important; font-weight: 900 !important; letter-spacing: .01em; color: var(--jc); text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  html body .barra.muchos .tile:not(.yo) .pt:not(#z) { font-size: 30px !important; }
+  /* Nombres con la misma letra gruesa de la ventana de código */
+  html body .barra .tile .nm:not(#z) { font-style: italic !important; font-weight: 900 !important; letter-spacing: .03em; }
+  /* Tu camino: una sola barra (sirve igual para 10 o 100 preguntas) */
+  html body .barra .camino.largo:not(#z) { height: 12px; gap: 0; border-radius: 99px; overflow: hidden; background: #2C2549; box-shadow: inset 0 0 0 2px rgba(0,0,0,.25); }
+  html body .barra .camino.largo i:not(#z) { height: 100%; }
+  html body .barra .camino.largo i.ya:not(#z) { box-shadow: none; animation: camYa 1s ease-in-out infinite alternate; min-width: 3px; }
+  @keyframes camYa { from { opacity: .45; } to { opacity: 1; } }
+  .camino-l .c-ok { color: #7EE04A; } .camino-l .c-mal { color: #FF6B6B; }
   .tile .pt-sube { position: absolute; right: -4px; top: -14px; font: 900 15px/1 Nunito, sans-serif; font-style: normal; color: #58CC02; background: #0f1a05; border: 2px solid #58CC02; border-radius: 8px; padding: 2px 5px; pointer-events: none; animation: ptSube 1.4s ease-out forwards; }
   @keyframes ptSube { 0% { opacity: 0; transform: translateY(8px) scale(.6); } 15% { opacity: 1; transform: translateY(0) scale(1.15); } 30% { transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
   .tile .rs .dif { font-weight: 800; }
@@ -3721,7 +3729,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     }).catch(() => {});
     $('barra').style.setProperty('--n', V.jugadores.length);
     $('camino').style.setProperty('--n', G.n);
-    $('camino').classList.toggle('largo', G.n > 40);   // muchas preguntas: una sola barra seguida
+    $('camino').classList.add('largo');   // una sola barra seguida, para 10 o 100 preguntas
     $('reac').innerHTML = '<span>Reaccionar</span>' + ORDEN_CARAS.map(k => '<button type="button" data-cara="' + k + '" aria-label="' + NOM_CARA[k] + '" title="' + NOM_CARA[k] + '">' + CARAS[k] + '</button>').join('');
     $('reac').hidden = V.jugadores.length < 2;
     pintarFrases();
@@ -3827,7 +3835,8 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     });
     const ultima = G.final ? G.n - 1 : -1;
     $('camino').innerHTML = Array.from({ length: G.n }, (_, i) => '<i class="' + (i < G.ok.length ? (G.ok[i] ? 'ok' : 'mal') : i === G.actual ? 'ya' : '') + (i === ultima ? ' fin' : '') + '"></i>').join('');
-    $('camTxt').textContent = 'Tu camino · ' + G.ok.filter(Boolean).length + ' de ' + G.ok.length;
+    const okN = G.ok.filter(Boolean).length;
+    $('camTxt').innerHTML = 'Tu camino · <span class="c-ok">' + okN + ' ✓</span> <span class="c-mal">' + (G.ok.length - okN) + ' ✗</span>';
     $('pNum').textContent = 'Pregunta ' + Math.min(G.actual + 1, G.n) + ' de ' + G.n;
     pintarNiebla(js, nieblaFin);
     pintarTira(js0, niebla);
