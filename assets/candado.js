@@ -149,7 +149,7 @@
       '#mckHoja h2{margin:10px 0 4px;font:italic 900 32px/1 ' + BC + '!important;text-transform:uppercase;letter-spacing:.01em;color:#fff}' +
       '#mckHoja h2 span{color:var(--kc)}' +
       '#mckHoja h2 *,#mckHoja .mck-btn *{font-family:' + BC + '!important;font-style:italic!important;font-weight:900!important}' +
-      '#mckHoja .mck-sub{margin:0 0 16px;color:#a59fc4;font-size:14px;font-weight:700;line-height:1.45}' +
+      '#mckHoja .mck-sub{margin:0 0 18px;color:#a59fc4;font-size:14px;font-weight:700;line-height:1.45}' +
       '#mckHoja ul{list-style:none;margin:0 0 18px;padding:12px 14px;border-radius:16px;background:#0f0b1e;border:2px solid #241e3e;text-align:left;display:grid;gap:8px}' +
       '#mckHoja li{display:flex;gap:9px;align-items:flex-start;font-size:14px;font-weight:800;color:#dcd8f0;line-height:1.35}' +
       '#mckHoja li svg{flex:none;width:18px;height:18px;margin-top:1px;color:#58CC02}' +
@@ -169,22 +169,26 @@
       '#mckHoja .mck-err.ok{background:rgba(88,204,2,.12);color:#7be03a}' +
       '#mckHoja .mck-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px;border-radius:14px;' +
         'background:rgba(37,211,102,.1);border:2px solid rgba(37,211,102,.25);color:#25D366;text-decoration:none;font-size:14px;font-weight:900}' +
-      '#mckHoja .mck-wa svg{width:18px;height:18px}' +
+      '#mckHoja .mck-wa svg,#mckHoja .mck-soporte svg{width:18px;height:18px}' +
+      '#mckHoja .mck-soporte{display:none}html.mc-app #mckHoja .mck-soporte{display:flex}#mckHoja .mck-soporte{align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px;border-radius:14px;' +
+        'background:rgba(37,211,102,.1);border:2px solid rgba(37,211,102,.25);color:#25D366;text-decoration:none;font-size:14px;font-weight:900}' +
       '#mckHoja .mck-yape{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px;border-radius:14px;' +
-        'background:linear-gradient(135deg,rgba(116,33,163,.55),rgba(116,33,163,.2));border:2px solid rgba(170,80,230,.9);color:#fff;text-decoration:none;font-size:15px;font-weight:900}' +
-      '#mckHoja .mck-yape svg{width:18px;height:18px}' +
+        'background:linear-gradient(180deg,#A58DFF,#7B5CF5);border:0;box-shadow:0 4px 0 #4B3A99;color:#fff;text-decoration:none;font-size:15px;font-weight:900}' +
+      '#mckHoja .mck-yape svg{width:18px;height:18px}#mckHoja .mck-yape svg{width:28px;height:28px;margin:-6px 0;filter:drop-shadow(0 2px 0 rgba(40,20,110,.55))}#mckHoja .mck-yape{text-shadow:0 1px 0 rgba(40,20,110,.5);transition:transform .08s}#mckHoja .mck-yape:active{transform:translateY(3px);box-shadow:0 1px 0 #4B3A99;animation:none}' +
+      '#mckHoja .mck-yape{position:relative;overflow:hidden;isolation:isolate;animation:mcTiendaLatido 2.4s ease-in-out infinite}#mckHoja .mck-yape::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:mcTiendaBrillo 2.4s ease-in-out infinite}#mckHoja .mck-yape svg{animation:mcTiendaIco 2.4s ease-in-out infinite}@keyframes mcTiendaLatido{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}@keyframes mcTiendaBrillo{0%,35%{left:-60%}75%,100%{left:120%}}@keyframes mcTiendaIco{0%,55%,100%{transform:translateX(0) rotate(0)}65%{transform:translateX(4px) rotate(-8deg)}75%{transform:translateX(-2px) rotate(3deg)}85%{transform:translateX(0) rotate(0)}}@media (prefers-reduced-motion:reduce){#mckHoja .mck-yape,#mckHoja .mck-yape::after,#mckHoja .mck-yape svg{animation:none}}' +
       '#mckHoja .mck-ayuda{display:block;margin-top:8px;color:#8a84ad;font-size:13px;font-weight:800;text-decoration:underline}' +
       '#mckHoja .mck-luego{display:inline-block;margin-top:14px;padding:6px;border:0;background:none;color:#8a84ad;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer}' +
       // PC: dos columnas (lo que incluye a la izquierda, el código a la derecha) para que entre sin bajar
       '@media (min-width:860px){#mckHoja{max-width:820px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:34px 32px 26px}' +
         '#mckFondo.pagina{align-items:center;padding:24px 16px}' +
-        '#mckHoja .mck-a{text-align:center}#mckHoja .mck-a ul{margin-bottom:0}' +
+        '#mckHoja .mck-a{text-align:center}#mckHoja .mck-a .mck-sub{margin-bottom:0}' +
         '#mckHoja .mck-ico{width:72px;height:72px;margin:0 auto 10px}#mckHoja .mck-ico svg{width:40px;height:40px}' +
-        '#mckHoja .mck-b{padding-left:30px;border-left:2px dashed #2A2346}#mckHoja .mck-b .mck-btn:first-of-type{margin-top:12px}}' +
+        '#mckHoja:has(.mck-x){padding-top:52px}#mckHoja .mck-b{padding-left:30px;border-left:2px dashed #2A2346}#mckHoja .mck-b .mck-btn:first-of-type{margin-top:12px}}' +
       'html.mc-cerrado body>*:not(#mckFondo){visibility:hidden}';
     document.head.appendChild(st);
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var TIENDA_ICO = '<svg class="mc-carrito" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 8h6.5l2 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14h31.5l-4.2 15.2a3 3 0 0 1-2.9 2.2H17.6a3 3 0 0 1-2.9-2.3z" fill="#fff"/><path d="M13.4 19h29.1l-1.1 4.2H14.5z" fill="#C6E000"/><path d="M17 36h22" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="19" cy="41" r="3.6" fill="#C6E000" stroke="#2A1F5C" stroke-width="1.6"/><circle cx="36" cy="41" r="3.6" fill="#C6E000" stroke="#2A1F5C" stroke-width="1.6"/><path d="M30 3l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#C6E000"/></svg>';
   var WA_ICO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.05 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.05 2zm5.8 14.1c-.25.7-1.44 1.33-2 1.41-.52.08-1.16.11-1.87-.12a17 17 0 0 1-1.69-.63c-2.98-1.29-4.93-4.29-5.08-4.49-.14-.2-1.21-1.62-1.21-3.08s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.28 1.66 2.07 1.14 1.02 2.1 1.33 2.4 1.48.3.15.48.13.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.71-.17 1.41z"/></svg>';
 
   // El color de la página: el de su área (la de la página o la del curso) o, si no tiene, su color propio (--accent)
@@ -200,7 +204,6 @@
   }
 
   /* ---- Comprar con Yape: página Planes (precios.html) con la compra que abre este candado (solo web, no en la app) ---- */
-  var YAPE_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9.5 8l2.5 3 2.5-3M12 11v4.5"/></svg>';
   function enlaceTienda(producto) {
     if (document.documentElement.classList.contains('mc-app') || window.MCEnApp) return '';
     var raiz = yo && yo.src ? yo.src.replace(/assets\/candado\.js.*$/, '') : '';
@@ -235,12 +238,14 @@
       '<h2 id="mckTit">Desbloquea <span>' + esc(op.nombre || p.nombre) + '</span></h2>' +
       (llena ? '<div class="mck-lleno"><b>Tu plan ya está abierto en ' + nEq + (nEq === 1 ? ' equipo' : ' equipos') + '</b><span>Tu plan se usa en ' + nEq + (nEq === 1 ? ' equipo' : ' equipos') + ' a la vez. Toca <b style="display:inline">Usar aquí</b> y se cierra el que usaste hace más tiempo.</span><button type="button" id="mckAqui">Usar aquí</button></div>' : '') +
       '<p class="mck-sub">' + (llena ? 'O ingresa un código de alumno.' : 'Ingresa tu código de alumno para entrar.') + '</p>' +
-      '<ul>' + p.incluye.map(function (t) { return '<li>' + CHECK + '<span>' + esc(t) + '</span></li>'; }).join('') + '</ul></div>' +
+      '</div>' +
       '<div class="mck-b"><input type="text" id="mckCod" placeholder="Ej.: MC-7K3P-Q9XR" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de acceso">' +
       '<button class="mck-btn" type="button" id="mckBtn">' + CANDADO + '<span>Desbloquear</span></button>' +
       '<div class="mck-err" id="mckErr" role="status"></div>' +
-      (tienda ? '<a class="mck-yape" href="' + esc(tienda) + '">' + YAPE_ICO + 'Comprar con Yape</a>' : '') +
+      (tienda ? '<a class="mck-yape" data-compra href="' + esc(tienda) + '">' + TIENDA_ICO + 'Comprar en tienda</a>' : '') +
       '<a class="mck-wa" href="' + wa + '" target="_blank" rel="noopener noreferrer">' + WA_ICO + 'Pide tu código por WhatsApp</a>' +
+      // En la app de Play no se vende nada: solo ayuda si el código falla
+      ('<a class="mck-soporte" href="https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent('¡Hola! Tengo un problema con mi código de Modo Cachimbo 🙏') + '" target="_blank" rel="noopener noreferrer">' + WA_ICO + '¿Problema con tu código?</a>') +
       (op.pagina ? '<a class="mck-luego" href="' + esc(op.volver || '../index.html') + '">Volver</a>' : '<button class="mck-luego" type="button" data-x>Ahora no</button>') +
       '<a class="mck-ayuda" href="' + RAIZ_AYUDA + 'ayuda.html#' + (llena ? 'equipos' : 'codigo') + '">¿Cómo funciona? Ver ayuda</a>' +
       '</div></div>';
