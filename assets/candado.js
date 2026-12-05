@@ -377,7 +377,7 @@
     // Seminarios y Banqueo: la lista de ciclos se ve sin código; cada ciclo actual lo pide al practicar
     if ((m = /^([a-z-]+)\/(?:seminarios|banqueo|banqueo-ord)\/(?:index\.html)?$/.exec(r)) && CURSOS[m[1]]) return null;
     if (r === 'simulacro.html') return 'simulacro';
-    if (r === 'duelo.html') return 'duelo';
+    if (r === 'duelo.html') return null;   // adentro: ciclos anteriores gratis, el ciclo actual pide código
     if (r === 'biblioteca.html') return 'biblioteca';
     if (/^examenes\//.test(r)) return 'examenes';
     if (r === 'tarjetas.html') return CURSOS[q('curso')] ? 'tarjetas-' + q('curso') : null;

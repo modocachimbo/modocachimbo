@@ -515,7 +515,8 @@
 <link rel="preconnect" href="https://tvcrhogybfxphpzpjnis.supabase.co" crossorigin>
 <script src="assets/mc-config.js"></script>
 <script src="assets/acceso.js"></script>
-<script src="assets/candado.js" data-producto="duelo" data-nombre="Duelos" data-volver="index.html"></script>
+<!-- Duelos abierto para todos: los ciclos anteriores son gratis y el ciclo actual pide código adentro (MCCandado.hoja) -->
+<script src="assets/candado.js"></script>
 <script src="assets/pregunta.js"></script>
 <script src="assets/auth.js"></script>
 <script src="assets/ranking.js"></script>
@@ -1767,6 +1768,208 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   @media (max-width: 560px) { html body #juego:has(> #fuegoBar:empty) > #cbar .cbtn:not(#z) { font-size: 12.5px !important; gap: 4px; padding-right: 6px; } }
   .cbtn.atk:not(:disabled) svg { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 40%, transparent); }
 </style>
+<style id="duelo-v4">
+  /* ===== Crea tu duelo v4 (2026-12): barra arriba, 3 columnas en PC, Top a lo ancho, Mis duelos en panel ===== */
+  /* Barra de arriba */
+  #crear .barra-top { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: stretch; gap: 14px; }
+  #crear .barra-top .tt { display: flex; flex-direction: column; justify-content: center; min-width: 0; margin: 0; }
+  #crear .barra-top .un { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 18px; background: var(--surface); border: 2px solid var(--borde-g); border-bottom-width: 5px; }
+  html body #crear .barra-top .un label:not(#z) { font: italic 900 17px/1 var(--display) !important; text-transform: uppercase; letter-spacing: .02em; color: var(--text); white-space: nowrap; margin: 0; }
+  #crear .barra-top #codUnirse { width: 150px; flex: none; height: 48px; padding: 0 10px; }
+  html body #crear .barra-top #btnUnirse:not(#z) { height: 48px; padding: 0 18px; margin: 0; }
+  #crear .mis-btn { display: flex; align-items: center; gap: 8px; padding: 0 18px; border-radius: 18px; background: var(--surface); border: 2px solid var(--borde-g); border-bottom-width: 5px; color: var(--text); cursor: pointer; white-space: nowrap;
+    font: italic 900 19px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+  #crear .mis-btn svg { width: 22px; height: 22px; fill: none; stroke: var(--lima-tx); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  #crear .mis-btn i { font: 900 12px/22px Nunito, sans-serif; font-style: normal; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--lima); color: #2b3300; text-align: center; }
+  #crear .mis-btn i.toca { background: var(--azul); color: #fff; }
+  #crear .mis-btn:active { transform: translateY(2px); border-bottom-width: 3px; }
+
+  /* Tarjeta Crear: en celular una columna; en PC tres */
+  #crear .crear.v4 { display: block; }
+  #crear .crea.v4 .k { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  #crear .crea.v4 .k > .campo, #crear .crea.v4 .k > .filtros { margin: 0; }
+  #crear .crea.v4 .filtro-nota { display: none; }
+  #crear .crea.v4 .k2, #crear .crea.v4 .k3 { margin-top: 18px; }
+  #crear .crea.v4 .lbl { width: 100%; }
+  #crear em.disp { margin-left: auto; font: 800 12px/1 Nunito, sans-serif; font-style: normal; text-transform: none; letter-spacing: 0; color: var(--oro-tx); background: rgba(255,200,0,.12); padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
+  #crear em.disp.poco { color: var(--rojo); background: rgba(255,75,75,.12); }
+  #crear .filtros { position: relative; }
+  #crear .filtros .mt-list { grid-column: 1 / -1; margin-top: 0; }
+  #crear .filtros .mt-btn, #crear .filtros .sel-btn { min-height: 52px; }
+
+  /* Ciclo: llave en el ciclo actual y «Gratis» en los anteriores */
+  #crear .sel-btn .k-ic, #crear .sel-lista .k-ic { display: inline-grid; place-items: center; width: 18px; height: 18px; color: var(--naranja); flex: none; }
+  #crear .sel-btn .k-ic svg, #crear .sel-lista .k-ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transform: none; }
+  #crear .sel-btn > span { display: flex; align-items: center; gap: 8px; }
+  #crear .sel-lista button { display: flex; align-items: center; gap: 8px; }
+  #crear .sel-lista .tg { margin-left: auto; font: 900 10.5px/1 Nunito, sans-serif; letter-spacing: .05em; text-transform: uppercase; padding: 4px 8px; border-radius: 8px; }
+  #crear .sel-lista .tg.g { background: rgba(88,204,2,.15); color: #7be03a; }
+  #crear .sel-lista .tg.c { background: rgba(255,150,0,.15); color: var(--naranja); }
+  #crear .filtros.bloq .c-cursos, #crear .filtros.bloq .c-temas, #crear .filtros.bloq .mt-list { display: none !important; }
+  #crear .lock-f { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 18px 16px; border-radius: 18px; border: 2px dashed rgba(255,150,0,.55); background: rgba(255,150,0,.07); }
+  #crear .lock-f[hidden] { display: none; }
+  #crear .lock-f .lk-ic svg { width: 40px; height: 40px; fill: rgba(255,150,0,.25); stroke: var(--naranja); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  html body #crear .lock-f b:not(#z) { font: italic 900 22px/1.05 var(--display) !important; text-transform: uppercase; letter-spacing: .02em; color: var(--text); }
+  #crear .lock-f small { font: 700 13px/1.35 Nunito, sans-serif; color: var(--dim); max-width: 34ch; }
+  html body #crear .lock-f .lk-bt:not(#z) { margin-top: 6px; border: 0; cursor: pointer; padding: 12px 26px 11px; border-radius: 16px; color: #fff; background: linear-gradient(100deg, #7b3fe0, #b36bff 55%, #7b3fe0); background-size: 200% 100%;
+    font: italic 900 24px/1 var(--display) !important; letter-spacing: .03em; text-transform: uppercase; box-shadow: 0 5px 0 #4a1f99; animation: lkBrillo 2.6s ease-in-out infinite; }
+  #crear .lock-f .lk-bt:active { transform: translateY(4px); box-shadow: 0 1px 0 #4a1f99; }
+  @keyframes lkBrillo { 0%, 100% { background-position: 0 0; } 50% { background-position: 100% 0; } }
+  @media (prefers-reduced-motion: reduce) { html body #crear .lock-f .lk-bt:not(#z) { animation: none; } }
+
+  /* Preguntas: 10 · 20 · 30 · 50 y Libre (de 5 a 100) */
+  html body #crear .cq:not(#z) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  #crear .cq > button { cursor: pointer; text-align: center; padding: 12px 4px 10px; border-radius: 14px; background: var(--surface-2); border: 2px solid var(--borde-g); border-bottom-width: 5px; color: var(--text);
+    font: italic 900 24px/1 var(--display); }
+  #crear .cq > button.on { border-color: var(--naranja); border-bottom-color: #b36a00; color: var(--naranja); background: color-mix(in srgb, var(--naranja) 14%, var(--surface-2)); }
+  #crear .cq > button:disabled { opacity: .35; cursor: default; }
+  #crear .cq .lbx { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 14px; border: 2px solid var(--borde-g); border-bottom-width: 5px; background: var(--surface-2); cursor: pointer; }
+  #crear .cq .lbx.on { border-color: var(--naranja); border-bottom-color: #b36a00; background: color-mix(in srgb, var(--naranja) 14%, var(--surface-2)); }
+  #crear .lbx .lb-b { width: 44px; height: 38px; border-radius: 12px; display: grid; place-items: center; cursor: pointer; background: #2A2346; border: 2px solid #3a3260; border-bottom-width: 4px; font: 900 20px/1 Nunito, sans-serif; color: var(--text); }
+  #crear .lbx .lb-b:disabled { opacity: .35; cursor: default; }
+  #crear .lbx .lb-b:not(:disabled):active { transform: translateY(2px); border-bottom-width: 2px; }
+  #crear .lbx .lb-n { display: flex; align-items: baseline; justify-content: center; gap: 8px; min-width: 0; line-height: 1; }
+  #crear .lbx .lb-n b { font: italic 900 28px/1 var(--display); color: var(--dim); }
+  #crear .lbx.on .lb-n b { color: var(--naranja); }
+  #crear .lbx .lb-n small { font: 800 11px/1 Nunito, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
+  #crear .lb-info { margin-top: 8px; font: 700 12.5px/1.4 Nunito, sans-serif; color: var(--dim); }
+  #crear .lb-info b { color: var(--text); }
+
+  /* De dónde salen: «De todo» a lo ancho y las otras 4 de a dos */
+  html body #crear .fte:not(#z) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #crear .fte > :first-child { grid-column: 1 / -1; }
+
+  /* Jugadores: los 5 en una fila */
+  html body #crear .chips.jug:not(#z) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  html body #crear .chips.jug button:not(#z) { min-width: 0; padding: 10px 2px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; font-size: 16px !important; }
+  #crear .chips.jug .pj { order: 2; }
+  #crear .chips.jug .pj i { width: 13px; height: 13px; margin-left: -5px; }
+  #crear .chips.jug .pj i:first-child { margin-left: 0; }
+
+  /* Tiempo: tarjetas con reloj */
+  #crear .tq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #crear .tq button { cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 9px; border-radius: 16px; background: var(--surface-2); border: 2px solid var(--borde-g); border-bottom-width: 5px; text-align: center; color: var(--text); min-width: 0; }
+  #crear .tq button svg { width: 30px; height: 30px; fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  #crear .tq button svg circle { fill: color-mix(in srgb, var(--c) 20%, transparent); }
+  #crear .tq button b { font: italic 900 24px/1 var(--display); white-space: nowrap; }
+  #crear .tq button small { font: 800 10.5px/1.1 Nunito, sans-serif; color: var(--dim); text-transform: uppercase; letter-spacing: .04em; }
+  #crear .tq button.on { border-color: var(--c); border-bottom-color: color-mix(in srgb, var(--c) 60%, #070512); background: color-mix(in srgb, var(--c) 16%, var(--surface-2)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
+  #crear .tq button.on b { color: var(--c); }
+  #crear .tq button:active { transform: translateY(2px); border-bottom-width: 3px; }
+  #crear .tq-tot { margin-top: 8px; font: 700 12.5px/1.4 Nunito, sans-serif; color: var(--dim); }
+  #crear .tq-tot b { color: var(--text); }
+
+  /* Jugar con cartas: solo el cuadro; las cartas se eligen en la sala */
+  #crear .jcc { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: linear-gradient(100deg, rgba(255,200,0,.10), rgba(206,130,255,.08)); border: 2px solid rgba(255,200,0,.45); border-bottom-width: 5px; transition: opacity .15s, filter .15s; }
+  #crear .jcc.off { background: var(--surface-2); border-color: var(--borde-g); }
+  #crear .jcc.off .ab { filter: grayscale(1); opacity: .5; }
+  #crear .jcc .ab { position: relative; width: 84px; height: 62px; flex: none; }
+  #crear .jcc .ab .m { position: absolute; bottom: 2px; left: 26px; width: 34px; height: 46px; border-radius: 9px; display: grid; place-items: center; color: #fff; transform-origin: 50% 100%;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) 85%, #fff), color-mix(in srgb, var(--c) 70%, #000)); border: 2.5px solid #fff; box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  #crear .jcc .ab .m svg { width: 20px; height: 20px; }
+  #crear .jcc .ab .m:nth-child(1) { transform: rotate(-16deg) translateX(-22px); }
+  #crear .jcc .ab .m:nth-child(2) { z-index: 1; bottom: 6px; }
+  #crear .jcc .ab .m:nth-child(3) { transform: rotate(16deg) translateX(22px); }
+  #crear .jcc .tx { flex: 1; min-width: 0; }
+  html body #crear .jcc .tx > b:not(#z) { display: block; font: italic 900 21px/1.05 var(--display) !important; text-transform: uppercase; letter-spacing: .02em; color: var(--text); }
+  #crear .jcc .tx small { display: block; margin-top: 3px; font: 700 12.5px/1.35 Nunito, sans-serif; color: var(--dim); }
+  #crear .jcc .tx small b { color: var(--oro-tx); }
+  #crear .jcc .sw { flex: none; margin-left: 4px; }
+  html body #crear .k3 .reglas:not(#z) { margin: 0; }
+  html body #crear .k3 #btnCrear:not(#z) { margin-top: 0; }
+
+  /* Top a lo ancho debajo */
+  #crear .top-ancho { margin-top: 18px; }
+
+  /* Mis duelos: panel lateral */
+  .md-fondo { position: fixed; inset: 0; z-index: 900; background: rgba(8,5,20,.6); display: flex; justify-content: flex-end; animation: mdF .18s ease-out; }
+  .md-fondo[hidden] { display: none; }
+  .md-panel { width: min(440px, 94vw); height: 100%; overflow-y: auto; background: var(--bg, #120e22); border-left: 2px solid var(--borde-g); padding: 18px 16px 28px; box-shadow: -18px 0 40px rgba(0,0,0,.45); animation: mdP .22s ease-out; }
+  .md-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  html body .md-cab h3:not(#z) { display: flex; align-items: center; gap: 10px; margin: 0; font: italic 900 26px/1 var(--display) !important; text-transform: uppercase; color: var(--text); }
+  .md-x { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--borde-g); border-bottom-width: 4px; background: var(--surface-2); color: var(--text); font: 900 16px/1 Nunito, sans-serif; cursor: pointer; }
+  @keyframes mdF { from { opacity: 0; } }
+  @keyframes mdP { from { transform: translateX(40px); opacity: 0; } }
+  body.md-abierto { overflow: hidden; }
+
+  /* Camino de muchas preguntas (más de 40): una sola barra seguida */
+  html body .camino.largo:not(#z) { gap: 0; border-radius: 10px; overflow: hidden; background: #2C2549; }
+  html body .camino.largo i:not(#z) { border-radius: 0; clip-path: none; box-shadow: none; }
+
+  /* ===== PC: una pantalla (1366×768) ===== */
+  @media (min-width: 1100px) {
+    body:has(#crear:not([hidden])) .wrap { max-width: 1280px; }
+    #crear .crea.v4 .tq button { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 3px 6px; padding: 8px 4px 7px; }
+    #crear .crea.v4 .tq button svg { width: 22px; height: 22px; }
+    #crear .crea.v4 .tq button b { font-size: 22px; }
+    #crear .crea.v4 .tq button small { width: 100%; }
+    html body #crear .crea.v4 .reglas li:not(#z) { padding: 7px 4px 6px; }
+    #crear .crea.v4 .reglas .ri { width: 26px; height: 26px; margin-bottom: 1px; }
+    #crear .crea.v4 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 26px; align-items: stretch; padding: 16px 22px 20px; }
+    html body #crear .crea.v4 > h3:not(#z) { grid-column: 1 / -1; margin-bottom: 12px; }
+    #crear .crea.v4 .k { justify-content: space-between; gap: 16px; }
+    #crear .crea.v4 .k2, #crear .crea.v4 .k3 { margin-top: 0; }
+    html body #crear .crea.v4 .filtros:not(#z) { grid-template-columns: 1fr; gap: 16px; }
+    #crear .crea.v4 .filtros .mt-btn, #crear .crea.v4 .filtros .sel-btn { min-height: 58px; }
+    /* Las listas de cursos y temas se abren encima, sin mover las columnas */
+    #crear .crea.v4 .filtros .mt-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; max-height: 360px; box-shadow: 0 16px 34px rgba(0,0,0,.5); }
+    #crear .crea.v4 .c-fte { flex: 1; display: flex; flex-direction: column; }
+    #crear .crea.v4 .c-fte .fte { flex: 1; grid-auto-rows: 1fr; }
+    #crear .crea.v4 .c-jug { display: flex; flex-direction: column; gap: 10px; }
+    html body #crear .crea.v4 .check.auto:not(#z) { margin-top: 0; }
+    #crear .crea.v4 .jcc { min-height: 92px; }
+    #crear .crear.v4 .top-ancho { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; align-items: center; }
+    #crear .top-ancho .top-cab { grid-column: 1 / -1; }
+    #crear .top-ancho .podio { grid-column: 1; }
+    #crear .top-ancho .sim-lista { grid-column: 2; align-self: stretch; border-top: 0; border-left: 1px solid var(--borde-g); }
+    html body #crear .top-ancho .sim-lista li.extra:not(#z) { display: grid; }
+    #crear .top-ancho .ver-mas { display: none !important; }
+  }
+  @media (min-width: 1100px) and (max-width: 1280px) {
+    #crear .crea.v4 { column-gap: 18px; padding: 14px 16px 18px; }
+    #crear .tq button b { font-size: 21px; }
+  }
+
+  /* ===== Tablet y celular ===== */
+  @media (max-width: 1099px) {
+    #crear .barra-top { grid-template-columns: minmax(0, 1fr) auto; }
+    #crear .barra-top .un { grid-column: 1 / -1; grid-row: 2; }
+    #crear .barra-top .tt { grid-row: 1; }
+    #crear .mis-btn { grid-row: 1; align-self: start; margin-top: 8px; padding: 9px 14px; border-radius: 999px; font-size: 16px; }
+    #crear .barra-top #codUnirse { flex: 1; width: auto; min-width: 0; }
+    html body #crear .crea.v4 .filtros:not(#z) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #crear .filtros .c-temas { grid-column: 1 / -1; }
+    #crear .filtros.bloq .c-ciclo { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    #crear .barra-top { gap: 10px; }
+    #crear .barra-top .un { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 10px 12px; }
+    #crear .barra-top .un label { grid-column: 1 / -1; }
+    html body #crear .barra-top .un label:not(#z) { font-size: 15px !important; }
+    #crear .mis-btn { font-size: 14px; padding: 8px 12px; gap: 6px; }
+    #crear .mis-btn svg { width: 18px; height: 18px; }
+    html body #crear .chips.jug button:not(#z) { font-size: 15px !important; }
+    #crear .tq button b { font-size: 22px; }
+    #crear .jcc { padding: 12px; gap: 10px; }
+    #crear .jcc .ab { width: 66px; height: 54px; }
+    #crear .jcc .ab .m { width: 28px; height: 38px; left: 19px; border-radius: 7px; }
+    #crear .jcc .ab .m svg { width: 16px; height: 16px; }
+    #crear .jcc .ab .m:nth-child(1) { transform: rotate(-16deg) translateX(-17px); }
+    #crear .jcc .ab .m:nth-child(3) { transform: rotate(16deg) translateX(17px); }
+    html body #crear .jcc .tx > b:not(#z) { font-size: 19px !important; }
+  }
+
+  /* Modo claro */
+  html[data-modo="claro"] #crear .barra-top .un, html[data-modo="claro"] #crear .mis-btn { background: #FFFFFF; border-color: #DCD8E8; }
+  html[data-modo="claro"] #crear .cq > button, html[data-modo="claro"] #crear .cq .lbx, html[data-modo="claro"] #crear .tq button { background: #F1EFF6; border-color: #DCD8E8; color: #1A1626; }
+  html[data-modo="claro"] #crear .cq > button.on, html[data-modo="claro"] #crear .cq .lbx.on { background: color-mix(in srgb, var(--naranja) 12%, #FFFFFF); border-color: var(--naranja); }
+  html[data-modo="claro"] #crear .tq button.on { background: color-mix(in srgb, var(--c) 12%, #FFFFFF); border-color: var(--c); }
+  html[data-modo="claro"] #crear .lbx .lb-b { background: #FFFFFF; border-color: #DCD8E8; color: #1A1626; }
+  html[data-modo="claro"] #crear .jcc.off { background: #F1EFF6; border-color: #DCD8E8; }
+  html[data-modo="claro"] .md-panel { background: #FFFFFF; border-color: #DCD8E8; }
+  html[data-modo="claro"] .md-x { background: #F1EFF6; border-color: #DCD8E8; color: #1A1626; }
+  html[data-modo="claro"] .camino.largo { background: #DCD8E8 !important; }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1783,82 +1986,102 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
 
   <!-- 1. Crear -->
   <section id="crear" hidden>
-    <div class="hero">
-      <h1 class="due-tit">Duelos</h1>
-      <p class="due-sub">Reta hasta a 3 amigos: las mismas preguntas, comodines y una final que vale triple.</p>
+    <!-- Arriba: título, entrar con código y Mis duelos (abre un panel) -->
+    <div class="barra-top">
+      <div class="tt hero">
+        <h1 class="due-tit">Duelos</h1>
+        <p class="due-sub">Reta hasta a 5 amigos: las mismas preguntas, cartas y una final que vale triple.</p>
+      </div>
+      <div class="un">
+        <label for="codUnirse">¿Tienes un código?</label>
+        <input type="text" id="codUnirse" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" aria-label="Código del duelo">
+        <button class="btn azul" type="button" id="btnUnirse">Entrar</button>
+      </div>
+      <button type="button" class="mis-btn" id="btnMisDuelos" aria-controls="mdFondo" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>Mis duelos <i id="mdCuenta" hidden></i></button>
     </div>
-    <div class="crear">
-      <div class="card crea">
+    <div class="crear v4">
+      <div class="card crea v4">
         <h3><i class="h-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5 13 13M3.5 3.5h4l9 9M20.5 3.5 11 13M20.5 3.5h-4l-4.2 4.2M6 15.5 8.5 18M18 15.5 15.5 18M4 20l3-3M20 20l-3-3"/></svg></i>Crea tu duelo</h3>
-        <div class="filtros">
-          <div class="campo">
-            <label for="selCiclo"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>Ciclo</label>
-            <select id="selCiclo"><option value="todos">Todos los ciclos</option></select>
+        <!-- Columna 1: ciclo, cursos, temas y cuántas preguntas -->
+        <div class="k k1">
+          <div class="filtros">
+            <div class="campo c-ciclo">
+              <label for="selCiclo"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>Ciclo</label>
+              <select id="selCiclo"><option value="todos">Todos los ciclos</option></select>
+            </div>
+            <div class="campo c-cursos">
+              <label for="cuBtn"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></i>Cursos</label>
+              <button type="button" class="mt-btn cu" id="cuBtn" aria-expanded="false" aria-controls="cuList"><span>Todos los cursos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+            </div>
+            <div class="campo c-temas">
+              <label for="mtBtn"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></i>Temas</label>
+              <button type="button" class="mt-btn" id="mtBtn" aria-expanded="false" aria-controls="mtList" disabled><span>Elige un curso primero</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+            </div>
+            <!-- Ciclo actual sin código: en vez de Cursos y Temas -->
+            <div class="lock-f" id="cicloLock" hidden>
+              <span class="lk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="m11.5 11.5 8-8M16.5 6.5l2.5 2.5M14 9l2 2"/></svg></span>
+              <b id="cicloLockTit">Es el ciclo actual</b>
+              <small>Sus cursos y temas se juegan con código. Los ciclos anteriores son gratis.</small>
+              <button type="button" class="lk-bt" id="cicloLockBtn">Activar código</button>
+            </div>
+            <div class="mt-list cu" id="cuList" hidden></div>
+            <div class="mt-list" id="mtList" hidden></div>
           </div>
-          <div class="campo">
-            <label for="cuBtn"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></i>Cursos</label>
-            <button type="button" class="mt-btn cu" id="cuBtn" aria-expanded="false" aria-controls="cuList"><span>Todos los cursos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-          </div>
-          <div class="campo">
-            <label for="mtBtn"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></i>Temas</label>
-            <button type="button" class="mt-btn" id="mtBtn" aria-expanded="false" aria-controls="mtList" disabled><span>Elige un curso primero</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-          </div>
-        </div>
-        <div class="mt-list cu" id="cuList" hidden></div>
-        <div class="mt-list" id="mtList" hidden></div>
-        <p class="filtro-nota" id="filtroNota" role="status"></p>
-        <div class="campo">
-          <span class="lbl"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></i>De dónde salen</span>
-          <div class="fte" id="fuentes"></div>
-          <p class="nota error" id="fuenteNota" hidden></p>
-        </div>
-        <div class="campo" style="--c:var(--azul)">
-          <span class="lbl"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></i>Jugadores</span>
-          <div class="chips jug" id="jugadores"><button type="button" data-j="2" class="on"><span class="pj"><i class="c0"></i><i class="c1"></i></span>1 vs 1</button><button type="button" data-j="3"><span class="pj"><i class="c0"></i><i class="c1"></i><i class="c2"></i></span>3</button><button type="button" data-j="4"><span class="pj"><i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i></span>4</button><button type="button" data-j="5"><span class="pj"><i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></span>5</button><button type="button" data-j="6"><span class="pj"><i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></span>6</button></div>
-          <label class="check auto"><input type="checkbox" id="chkAuto" checked role="switch"><span><b>Inicio automático</b><small>Empieza solo cuando se llena la sala. Si lo quitas, tú tocas Iniciar.</small></span></label>
-        </div>
-        <div class="campo" style="--c:var(--naranja)">
-          <span class="lbl"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></i>Preguntas</span>
-          <div class="chips" id="cantidad"></div>
-        </div>
-        <div class="campo" style="--c:var(--morado)">
-          <label class="lbl" for="rngSeg"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 3h4"/></svg></i>Tiempo por pregunta</label>
-          <div class="tiempo" id="tiempo">
-            <div class="val"><b id="segVal">30 s</b><small id="segTotal"></small></div>
-            <input type="range" class="rng" id="rngSeg" min="0" max="5" step="1" value="1" aria-valuetext="30 segundos">
-            <div class="ticks" id="segTicks"></div>
+          <p class="filtro-nota" id="filtroNota" role="status"></p>
+          <div class="campo c-preg" style="--c:var(--naranja)">
+            <span class="lbl"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></i>Preguntas<em class="disp" id="dispN" hidden></em></span>
+            <div class="cq" id="cantidad"></div>
+            <p class="lb-info" id="libreInfo">Libre: de 5 a 100, de 5 en 5.</p>
           </div>
         </div>
-        <div class="campo" style="--c:var(--oro)">
-          <div class="cmd-cab"><span class="lbl" id="cmdLbl"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="12" height="17" rx="2.5" transform="rotate(-8 10 12)"/><path d="M14.5 4.5 19 5.5a2 2 0 0 1 1.5 2.4L18 19"/><path d="m9 10 1.5 2L9 14l-1.5-2z"/></svg></i>Comodines</span><button type="button" class="sw" id="cmdSw" role="switch" aria-checked="true" aria-labelledby="cmdLbl"></button></div>
-          <p class="nota" id="cmdNota" style="margin-top:0"></p>
-          <div class="cmds" id="cmdLista"></div>
+        <!-- Columna 2: de dónde salen, jugadores e inicio automático -->
+        <div class="k k2">
+          <div class="campo c-fte">
+            <span class="lbl"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></i>De dónde salen</span>
+            <div class="fte" id="fuentes"></div>
+            <p class="nota error" id="fuenteNota" hidden></p>
+          </div>
+          <div class="campo c-jug" style="--c:var(--azul)">
+            <span class="lbl"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></i>Jugadores</span>
+            <div class="chips jug" id="jugadores"><button type="button" data-j="2" class="on"><span class="pj"><i class="c0"></i><i class="c1"></i></span>1 vs 1</button><button type="button" data-j="3"><span class="pj"><i class="c0"></i><i class="c1"></i><i class="c2"></i></span>3</button><button type="button" data-j="4"><span class="pj"><i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i></span>4</button><button type="button" data-j="5"><span class="pj"><i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></span>5</button><button type="button" data-j="6"><span class="pj"><i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></span>6</button></div>
+            <label class="check auto"><input type="checkbox" id="chkAuto" checked role="switch"><span><b>Inicio automático</b><small>Empieza solo cuando se llena la sala. Si lo quitas, tú tocas Iniciar.</small></span></label>
+          </div>
         </div>
-        <ul class="reglas" id="reglas"></ul>
-        <button class="btn" type="button" id="btnCrear">Crear duelo</button>
-        <p class="nota error" id="crearError" hidden></p>
+        <!-- Columna 3: tiempo, cartas, resumen y crear -->
+        <div class="k k3">
+          <div class="campo c-tiempo" style="--c:var(--morado)">
+            <span class="lbl"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 3h4"/></svg></i>Tiempo por pregunta</span>
+            <div class="tq" id="tiempo" role="radiogroup" aria-label="Tiempo por pregunta"></div>
+            <p class="tq-tot" id="segTotal"></p>
+          </div>
+          <div class="jcc" id="cartasCaja">
+            <div class="ab" id="cartasArte" aria-hidden="true"></div>
+            <div class="tx"><b id="cmdLbl">Jugar con cartas</b><small id="cmdNota"></small></div>
+            <button type="button" class="sw" id="cmdSw" role="switch" aria-checked="true" aria-labelledby="cmdLbl"></button>
+          </div>
+          <ul class="reglas" id="reglas"></ul>
+          <p class="nota error" id="crearError" hidden></p>
+          <button class="btn" type="button" id="btnCrear">Crear duelo</button>
+        </div>
       </div>
-      <div class="col">
-        <div class="card">
-          <h3><i class="h-ic az"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="m11.5 11.5 8-8M16.5 6.5l2.5 2.5M14 9l2 2"/></svg></i>¿Tienes un código?</h3>
-          <div class="unirse">
-            <input type="text" id="codUnirse" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" aria-label="Código del duelo">
-            <button class="btn azul" type="button" id="btnUnirse">Entrar</button>
-          </div>
+      <!-- Top de duelos: el mismo podio del Top simulacro, a lo ancho -->
+      <section class="top-d top-ancho" id="topDuelo">
+        <div class="top-cab">Top duelos · semana <span class="cierra" id="dueCierra"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/></svg><span></span></span></div>
+        <div class="podio" id="podio"><p class="sim-vacio">Cargando…</p></div>
+        <ol class="sim-lista" id="rank"></ol>
+        <button class="ver-mas" type="button" id="rankMas" hidden>Ver top 10 ▾</button>
+      </section>
+    </div>
+    <!-- Mis duelos: panel que sale de la derecha -->
+    <div class="md-fondo" id="mdFondo" hidden>
+      <aside class="md-panel" role="dialog" aria-modal="true" aria-labelledby="mdTit">
+        <div class="md-cab">
+          <h3 id="mdTit"><i class="h-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></i>Mis duelos</h3>
+          <button type="button" class="md-x" id="mdCerrar" aria-label="Cerrar">✕</button>
         </div>
-        <div class="card">
-          <h3><i class="h-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></i>Mis duelos</h3>
-          <ul class="lista" id="misDuelos"><li class="vacia">Cargando…</li></ul>
-          <button type="button" class="ver-mas-d" id="misDuelosMas" aria-controls="misDuelos" hidden></button>
-        </div>
-        <!-- Top de duelos: el mismo podio del Top simulacro -->
-        <section class="top-d" id="topDuelo">
-          <div class="top-cab">Top duelos · semana <span class="cierra" id="dueCierra"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/></svg><span></span></span></div>
-          <div class="podio" id="podio"><p class="sim-vacio">Cargando…</p></div>
-          <ol class="sim-lista" id="rank"></ol>
-          <button class="ver-mas" type="button" id="rankMas" hidden>Ver top 10 ▾</button>
-        </section>
-      </div>
+        <ul class="lista" id="misDuelos"><li class="vacia">Cargando…</li></ul>
+        <button type="button" class="ver-mas-d" id="misDuelosMas" aria-controls="misDuelos" hidden></button>
+      </aside>
     </div>
   </section>
 
@@ -1951,7 +2174,10 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   const $ = id => document.getElementById(id);
   const LETRAS = 'ABCDEFGH';
   const TIEMPOS = [15, 30, 45, 60, 90, 120];   // segundos por pregunta (supabase/22-duelos-v2.sql: 15 a 120)
-  const CANTIDADES = [5, 10, 15, 20, 25, 30];
+  const CANTIDADES = [10, 20, 30, 50];   // y «Libre»: de 5 a 100, de 5 en 5 (supabase/182-duelo-100-preguntas.sql)
+  const LIBRE_MIN = 5, LIBRE_MAX = 100;
+  // Tarjetas del tiempo por pregunta: segundos, nombre y color
+  const TIEMPOS_Q = [[15, 'Rayo', 'var(--rojo)'], [30, 'Rápido', 'var(--naranja)'], [45, 'Normal', 'var(--oro)'], [60, 'Clásico', 'var(--lima)'], [90, 'Calma', 'var(--azul)'], [120, 'Pensador', 'var(--morado)']];
   const XP_PUESTO = [40, 20, 10];
 
   /* ---------- Íconos propios (SVG) ---------- */
@@ -2077,7 +2303,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   const ESTADOS = { ganaste: 'Ganaste', perdiste: 'Perdiste', empate: 'Empate', 'sin-resultado': 'Sin rivales', 'te-toca': 'Te toca', 'a-medias': 'A medias', esperando: 'Esperando', 'no-jugaste': 'No jugaste', 'en-sala': 'En la sala', cancelado: 'No se inició' };
 
   let CURSOS = [], NOMBRE = {};
-  let sel = { ciclo: 'todos', cicloAuto: true, curso: 'todos', cursos: [], temas: [], fuente: 'mezcla', n: 10, jugadores: 2, auto: true, seg: 30, comodines: true };
+  let sel = { ciclo: 'todos', cicloAuto: true, curso: 'todos', cursos: [], temas: [], fuente: 'mezcla', n: 10, libre: 75, jugadores: 2, auto: true, seg: 30, comodines: true };
   let V = null;          // estado del duelo (ver_duelo)
   let G = null;          // partida en curso
   let sondeo = null;     // intervalo que mira el avance de los demás
@@ -2093,6 +2319,8 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   const lista = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' y ' + L[L.length - 1] : (L[0] || '');
   const tiempoTxt = s => s < 60 ? s + ' s' : (s % 60 ? String(s / 60).replace('.', ',') : s / 60) + ' min';
   const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+  // Duración total: «38 min» o «1 h 15 min»
+  const durTxt = seg => { const m = Math.max(1, Math.round(seg / 60)); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : ''); };
   function renderMath(el) {
     // KaTeX carga sin bloquear la página: si aún no llegó, se dibuja apenas llegue
     if (!window.renderMathInElement) { document.addEventListener('mc:katex', () => renderMath(el), { once: true }); return; }
@@ -2391,6 +2619,39 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
       return s + (!delCurso || sel.temas.indexOf(t.k) >= 0 ? t.n : 0);
     }, 0);
   }
+  /* ---------- Ciclos gratis y ciclo actual con código (assets/acceso.js · cicloAnterior) ----------
+     Duelos está abierto para todos: los ciclos anteriores se juegan gratis y el ciclo actual pide código */
+  const GRATIS = {};
+  let CICLOS_MAN = null, ACCESO_CICLO = null;
+  function revisarCiclos(ids) {
+    if (!window.MCAcceso || !MCAcceso.cicloAnterior) { ids.forEach(id => { GRATIS[id] = true; }); return Promise.resolve(); }
+    // La lista de todos los cursos decide cuál es el ciclo actual (el más nuevo con temas)
+    if (!CICLOS_MAN && !sel.cursos.length) CICLOS_MAN = ids.map(id => ({ id, temas: 1 }));
+    const man = CICLOS_MAN || ids.map(id => ({ id, temas: 1 }));
+    return Promise.all(ids.filter(id => GRATIS[id] == null).map(id => MCAcceso.cicloAnterior(id, man).then(g => { GRATIS[id] = !!g; }, () => { GRATIS[id] = false; })));
+  }
+  if (window.MCAcceso) {
+    try { if (MCAcceso.accesoLocal('duelo')) ACCESO_CICLO = true; } catch (e) {}
+    MCAcceso.verificar('duelo').then(v => {
+      const a = !!(v && v.acceso);
+      if (a !== ACCESO_CICLO) { ACCESO_CICLO = a; if (!$('crear').hidden) actualizarFiltros(); }
+    }, () => {});
+  }
+  const cicloBloqueado = () => ACCESO_CICLO !== true && sel.ciclo !== 'todos' && GRATIS[sel.ciclo] === false;
+  function pintarBloqueo() {
+    const b = cicloBloqueado();
+    $('cicloLock').hidden = !b;
+    $('cicloLock').closest('.filtros').classList.toggle('bloq', b);
+    $('cicloLockTit').textContent = sel.ciclo + ' es el ciclo actual';
+    if (b) { $('cuList').hidden = true; $('mtList').hidden = true; }
+  }
+  // La misma ventana de código de toda la web (assets/candado.js)
+  function abrirCodigo() {
+    if (!window.MCCandado) return;
+    MCCandado.hoja('duelo', { nombre: 'Duelos del ciclo ' + sel.ciclo, alAbrir: () => { ACCESO_CICLO = true; actualizarFiltros(); } });
+  }
+  $('cicloLockBtn').addEventListener('click', () => { son('toque'); abrirCodigo(); });
+
   // Ciclo → Curso → Temas: cada lista muestra solo lo que existe con lo elegido
   async function actualizarFiltros() {
     const t = ++turno, todos = !sel.cursos.length;
@@ -2404,9 +2665,16 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     const hay = {};
     L.forEach(x => x.forEach(y => y.forEach(id => { hay[id] = 1; })));
     const ids = Object.keys(hay).sort((a, b) => ordenCiclo(b) - ordenCiclo(a));
-    if (sel.cicloAuto && ids.length) sel.ciclo = ids[0];   // de entrada, el ciclo actual (el más reciente)
+    await revisarCiclos(ids);
+    if (t !== turno) return;
+    // Sin código: el ciclo actual sale con llave y «Todos los ciclos» no está (traería preguntas del ciclo actual)
+    const sinCod = ACCESO_CICLO !== true, conLlave = ids.some(id => GRATIS[id] === false), gratis = ids.filter(id => GRATIS[id] !== false);
+    const todosOk = !(sinCod && conLlave);
+    if (sel.cicloAuto && ids.length) sel.ciclo = (sinCod && gratis[0]) || ids[0];   // de entrada, el ciclo más reciente que puede jugar
     if (sel.ciclo !== 'todos' && !hay[sel.ciclo]) sel.ciclo = 'todos';
-    $('selCiclo').innerHTML = '<option value="todos">Todos los ciclos</option>' + ids.map(id => '<option value="' + esc(id) + '"' + (id === sel.ciclo ? ' selected' : '') + '>' + esc(id) + '</option>').join('');
+    if (sel.ciclo === 'todos' && !todosOk) sel.ciclo = gratis[0] || ids[0];
+    $('selCiclo').innerHTML = (todosOk ? '<option value="todos">Todos los ciclos</option>' : '') + ids.map(id => '<option value="' + esc(id) + '" data-tg="' + (GRATIS[id] === false ? 'c' : GRATIS[id] ? 'g' : '') + '"' + (id === sel.ciclo ? ' selected' : '') + '>' + esc(id) + '</option>').join('');
+    pintarBloqueo();
 
     // Cuántas preguntas tiene cada fuente en estos cursos y ciclo (por[f][i] = las del curso i)
     const por = {};
@@ -2431,26 +2699,36 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
       : '<span class="error">No hay preguntas con este filtro. Prueba con otro ciclo o con "De todo".</span>';
     pintarCantidad();
   }
-  // Las cantidades que no alcanzan se bloquean
+  // Las cantidades que no alcanzan se bloquean. «Libre»: de 5 a 100, de 5 en 5
   function pintarCantidad() {
-    if (disponibles != null && disponibles >= 5 && sel.n > disponibles) sel.n = CANTIDADES.filter(n => n <= disponibles).pop();
-    $('cantidad').innerHTML = CANTIDADES.map(n => '<button type="button" data-n="' + n + '" class="' + (n === sel.n ? 'on' : '') + '"' + (disponibles != null && n > disponibles ? ' disabled' : '') + '>' + n + '</button>').join('');
+    const hay = disponibles != null && disponibles >= LIBRE_MIN;
+    const tope = hay ? Math.min(LIBRE_MAX, Math.max(LIBRE_MIN, Math.floor(disponibles / 5) * 5)) : LIBRE_MAX;
+    sel.libre = Math.min(Math.max(sel.libre, LIBRE_MIN), tope);
+    if (hay && sel.n > disponibles) sel.n = CANTIDADES.indexOf(sel.n) >= 0 ? (CANTIDADES.filter(n => n <= disponibles).pop() || sel.libre) : sel.libre;
+    const libre = CANTIDADES.indexOf(sel.n) < 0;
+    $('cantidad').innerHTML = CANTIDADES.map(n => '<button type="button" data-n="' + n + '" class="' + (n === sel.n ? 'on' : '') + '" aria-pressed="' + (n === sel.n) + '"' + (disponibles != null && n > disponibles ? ' disabled' : '') + '>' + n + '</button>').join('') +
+      '<div class="lbx' + (libre ? ' on' : '') + '" data-libre role="group" aria-label="Cantidad libre de preguntas">' +
+      '<button type="button" class="lb-b" data-d="-5" aria-label="5 preguntas menos"' + (sel.libre <= LIBRE_MIN ? ' disabled' : '') + '>−</button>' +
+      '<span class="lb-n"><b>' + sel.libre + '</b><small>preguntas · libre</small></span>' +
+      '<button type="button" class="lb-b" data-d="5" aria-label="5 preguntas más"' + (sel.libre >= tope ? ' disabled' : '') + '>+</button></div>';
+    $('libreInfo').innerHTML = libre ? 'Libre: <b>' + sel.n + ' preguntas</b>. Cambia de 5 en 5 (de 5 a ' + tope + ').' : 'Libre: de 5 a ' + tope + ', de 5 en 5.';
+    const d = $('dispN');
+    d.hidden = disponibles == null;
+    if (disponibles != null) { d.textContent = disponibles ? plural(disponibles, 'disponible', 'disponibles') : 'Sin preguntas'; d.classList.toggle('poco', disponibles < sel.n); }
     pintarOpciones();
   }
-  // Tiempo, comodines y reglas: dependen de la cantidad y del tiempo elegido
+  // Tiempo, cartas y reglas: dependen de la cantidad y del tiempo elegido
   function pintarOpciones() {
-    const s = sel.seg, i = TIEMPOS.indexOf(s), r = $('rngSeg');
-    r.value = i; r.style.setProperty('--p', (i / (TIEMPOS.length - 1) * 100) + '%');
-    r.setAttribute('aria-valuetext', s < 60 ? s + ' segundos' : tiempoTxt(s).replace('min', 'minutos'));
-    $('segVal').textContent = tiempoTxt(s);
-    $('segTotal').textContent = 'Total: hasta ' + Math.max(1, Math.round(sel.n * s / 60)) + ' min';
-    $('segTicks').innerHTML = TIEMPOS.map(x => '<button type="button" data-seg="' + x + '" class="' + (x === s ? 'on' : '') + '" tabindex="-1">' + tiempoTxt(x) + '</button>').join('');
+    const s = sel.seg;
+    $('tiempo').innerHTML = TIEMPOS_Q.map(x => '<button type="button" role="radio" aria-checked="' + (x[0] === s) + '" data-seg="' + x[0] + '" style="--c:' + x[2] + '" class="' + (x[0] === s ? 'on' : '') + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2.5h4"/></svg><b>' + tiempoTxt(x[0]) + '</b><small>' + x[1] + '</small></button>').join('');
+    $('segTotal').innerHTML = 'Todo el duelo dura hasta <b>' + durTxt(sel.n * s) + '</b> (' + sel.n + ' preguntas × ' + tiempoTxt(s) + ').';
     const k = cuantosCmd(sel.n);
     $('cmdSw').setAttribute('aria-checked', String(sel.comodines));
+    $('cartasCaja').classList.toggle('off', !sel.comodines);
     $('cmdNota').innerHTML = sel.comodines
-      ? 'En la sala, cada uno elige en secreto <b>' + k + ' comodines</b> de estos 13 (máximo 2 del mismo grupo). Cada uno se usa 1 vez; por pregunta, 1 propio y 1 ataque.'
-      : 'Sin comodines: gana el que más sabe, sin ayudas.';
-    $('cmdLista').classList.toggle('off', !sel.comodines);
+      ? 'Cada uno elige <b>' + k + ' cartas</b> en secreto en la sala.'
+      : 'Sin cartas: gana el que más sabe, sin ayudas.';
     // Reglas en cuatro cuadritos; el detalle va al pasar el mouse
     $('reglas').innerHTML = [
       ['var(--morado)', IC.tiempo, tiempoTxt(s), 'por pregunta', 'Si se acaba el tiempo, cuenta como no respondida.'],
@@ -2510,13 +2788,17 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   });
   $('chkAuto').addEventListener('change', () => { sel.auto = $('chkAuto').checked; });
   $('cantidad').addEventListener('click', e => {
-    const b = e.target.closest('[data-n]'); if (!b || b.disabled) return;
-    sel.n = +b.dataset.n; errorCrear(); pintarCantidad();
+    const b = e.target.closest('[data-n]'), d = e.target.closest('[data-d]'), lx = e.target.closest('[data-libre]');
+    if (b) { if (b.disabled) return; sel.n = +b.dataset.n; }
+    else if (d) { if (d.disabled) return; sel.libre += +d.dataset.d; sel.n = sel.libre; }
+    else if (lx) sel.n = sel.libre;
+    else return;
+    son('toque'); errorCrear(); pintarCantidad();
   });
-  $('rngSeg').addEventListener('input', () => { sel.seg = TIEMPOS[+$('rngSeg').value]; pintarOpciones(); });
-  $('segTicks').addEventListener('click', e => { const b = e.target.closest('[data-seg]'); if (b) { sel.seg = +b.dataset.seg; son('toque'); pintarOpciones(); } });
+  $('tiempo').addEventListener('click', e => { const b = e.target.closest('[data-seg]'); if (b) { sel.seg = +b.dataset.seg; son('toque'); pintarOpciones(); } });
   $('cmdSw').addEventListener('click', () => { sel.comodines = !sel.comodines; son(sel.comodines ? 'comodin' : 'toque'); pintarOpciones(); });
-  $('cmdLista').innerHTML = cmdGrupos(ORDEN_CMD, cmdCard); $('cmdLista').classList.add('v3', 'v4');
+  // Tres cartas de muestra con los íconos de hoy (sus colores son los de su grupo)
+  $('cartasArte').innerHTML = ['mitad', 'doble', 'hielo'].map(k => '<span class="m" style="--c:' + CMD[k].c + '">' + IC[k] + '</span>').join('');
   function temasNom(o) { return (o.temas || []).map(k => (TEMAS.filter(t => t.k === k)[0] || {}).nom || o.temasNom && o.temasNom[k]).filter(Boolean); }
   function tituloDe(o, noms) {
     const partes = [o.cursos && o.cursos.length ? nombreCursos(o.cursos) : o.curso === 'todos' ? 'Todos los cursos' : (NOMBRE[o.curso] || o.curso)];
@@ -2545,10 +2827,11 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     } });
   }
   $('btnCrear').addEventListener('click', async () => {
+    if (cicloBloqueado()) { abrirCodigo(); return; }
     const b = $('btnCrear');
     b.disabled = true; b.textContent = 'Armando preguntas…'; errorCrear();
     try { await abrirDuelo(await crearDuelo(sel)); }
-    catch (e) { errorCrear(textoError(e)); }
+    catch (e) { errorCrear(sel.n > 40 && /preguntas no v/.test(String(e && e.message)) ? 'Por ahora el máximo es 40 preguntas. Elige 40 o menos.' : textoError(e)); }
     b.disabled = false; b.textContent = 'Crear duelo';
   });
   function unirse() {
@@ -2562,14 +2845,27 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   // Ícono y color de cada estado en "Mis duelos"
   const ICO_EST = { ganaste: ['copa', 'var(--verde)'], perdiste: ['medalla', 'var(--rojo)'], empate: ['igual', 'var(--oro)'],
     'te-toca': ['espera', 'var(--azul)'], 'a-medias': ['espera', 'var(--azul)'], 'en-sala': ['espera', 'var(--azul)'], esperando: ['espera', 'var(--azul)'] };
-  const VISIBLES = 3;   // los demás duelos van en "Ver más"
+  const VISIBLES = 8;   // los demás duelos van en "Ver más"
+  // Mis duelos: panel que sale de la derecha
+  function panelMisDuelos(abrir) {
+    $('mdFondo').hidden = !abrir;
+    document.body.classList.toggle('md-abierto', abrir);
+    $('btnMisDuelos').setAttribute('aria-expanded', String(abrir));
+    if (abrir) { son('toque'); $('mdCerrar').focus(); } else $('btnMisDuelos').focus();
+  }
+  $('btnMisDuelos').addEventListener('click', () => panelMisDuelos(true));
+  $('mdCerrar').addEventListener('click', () => panelMisDuelos(false));
+  $('mdFondo').addEventListener('click', e => { if (e.target === $('mdFondo')) panelMisDuelos(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('mdFondo').hidden) panelMisDuelos(false); });
   $('misDuelosMas').addEventListener('click', () => {
     const abierta = $('misDuelos').classList.toggle('abierta'), n = $('misDuelos').querySelectorAll('li.extra').length;
     $('misDuelosMas').textContent = abierta ? 'Ver menos' : 'Ver ' + n + ' más';
     $('misDuelosMas').setAttribute('aria-expanded', String(abierta));
   });
   function pintarMisDuelos(L) {
-    const mas = $('misDuelosMas');
+    const mas = $('misDuelosMas'), cta = $('mdCuenta');
+    cta.hidden = !L.length; cta.textContent = L.length;
+    cta.classList.toggle('toca', L.some(d => d.estado === 'te-toca'));
     mas.hidden = L.length <= VISIBLES; mas.textContent = 'Ver ' + (L.length - VISIBLES) + ' más'; mas.setAttribute('aria-expanded', 'false');
     $('misDuelos').classList.remove('abierta');
     $('misDuelos').innerHTML = L.length ? L.map((d, i) => {
@@ -3297,6 +3593,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     }).catch(() => {});
     $('barra').style.setProperty('--n', V.jugadores.length);
     $('camino').style.setProperty('--n', G.n);
+    $('camino').classList.toggle('largo', G.n > 40);   // muchas preguntas: una sola barra seguida
     $('reac').innerHTML = '<span>Reaccionar</span>' + ORDEN_CARAS.map(k => '<button type="button" data-cara="' + k + '" aria-label="' + NOM_CARA[k] + '" title="' + NOM_CARA[k] + '">' + CARAS[k] + '</button>').join('');
     $('reac').hidden = V.jugadores.length < 2;
     pintarFrases();
@@ -4436,6 +4733,8 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
 (function () {
   var FLECHA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
   var abierto = null;
+  // Ciclo: llave en el que pide código (data-tg="c") y «Gratis» en los anteriores (data-tg="g")
+  var LLAVE = '<span class="k-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="m11.5 11.5 8-8M16.5 6.5l2.5 2.5M14 9l2 2"/></svg></span>';
   function cerrar() { if (!abierto) return; abierto.classList.remove('abierto'); var l = abierto.querySelector('.sel-lista'); if (l) l.remove(); abierto.querySelector('.sel-btn').setAttribute('aria-expanded', 'false'); abierto = null; }
   document.querySelectorAll('.filtros select').forEach(function (sel) {
     var caja = document.createElement('div'); caja.className = 'sel';
@@ -4448,6 +4747,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     function pintar() {
       var o = sel.selectedOptions[0];
       btn.innerHTML = '<span></span>' + FLECHA; btn.firstChild.textContent = o ? o.textContent : '';
+      if (o && o.getAttribute('data-tg') === 'c') btn.firstChild.insertAdjacentHTML('afterbegin', LLAVE);
       btn.disabled = sel.disabled;
     }
     pintar();
@@ -4463,6 +4763,9 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
         if (o.disabled || o.hidden) return;
         var li = document.createElement('li'), b = document.createElement('button');
         b.type = 'button'; b.textContent = o.textContent; b.setAttribute('role', 'option');
+        var tg = o.getAttribute('data-tg');
+        if (tg === 'c') { b.insertAdjacentHTML('afterbegin', LLAVE); b.insertAdjacentHTML('beforeend', '<em class="tg c">Con código</em>'); }
+        else if (tg === 'g') b.insertAdjacentHTML('beforeend', '<em class="tg g">Gratis</em>');
         if (k === sel.selectedIndex) { b.className = 'on'; b.setAttribute('aria-selected', 'true'); }
         b.addEventListener('click', function (ev) {
           ev.stopPropagation(); cerrar(); btn.focus();
