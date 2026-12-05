@@ -208,6 +208,14 @@
     return COLOR_AREA[area] || (!afuera && cs.getPropertyValue('--accent').trim()) || def;
   }
 
+  // Color de la tarjeta tocada (Duelos rojo, Simulacro amarillo, Flashcards lima…): la ventana del código lo usa
+  function colorTarjeta(el) {
+    var t = el && el.closest && el.closest('.juego');
+    if (!t) return '';
+    var c = getComputedStyle(t).borderTopColor;
+    return c && !/rgba\(.*,\s*0\)$|transparent/.test(c) ? c : '';
+  }
+
   /* ---- Comprar con Yape: página Planes (precios.html) con la compra que abre este candado (solo web, no en la app) ---- */
   function enlaceTienda(producto) {
     if (document.documentElement.classList.contains('mc-app') || window.MCEnApp) return '';
@@ -228,7 +236,7 @@
     op = op || {};
     css();
     var p = paquete(producto), viejo = document.getElementById('mckFondo');
-    var color = colorPagina(producto, p.color, !op.pagina);
+    var color = op.color || colorPagina(producto, p.color, !op.pagina);
     if (viejo) viejo.remove();
     var wa = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent('¡Hola! Quiero el paquete ' + p.nombre + ' de Modo Cachimbo' + (op.nombre ? ' (para ' + op.nombre + ')' : '') + ' 🎓');
     var tienda = enlaceTienda(producto);
@@ -338,7 +346,7 @@
       if (!el.classList.contains('mck-cerrado')) return;
       e.preventDefault(); e.stopImmediatePropagation();
       // Puede estar abierto para todos desde el panel, o el código vino de la cuenta
-      var h = hoja(producto, { nombre: op.nombre, alAbrir: function () { abierto(); if (boton) boton.innerHTML = boton.__txt; if (op.alAbrir) op.alAbrir(); } });
+      var h = hoja(producto, { nombre: op.nombre, color: colorTarjeta(el), alAbrir: function () { abierto(); if (boton) boton.innerHTML = boton.__txt; if (op.alAbrir) op.alAbrir(); } });
       MCAcceso.verificar(x).then(function (v) {
         if (v && v.acceso) { h.cerrar(); pintar(false); if (op.alAbrir) op.alAbrir(); else if (link) location.href = link.href; else el.click(); }
         else h.listo();
@@ -412,7 +420,7 @@
       e.preventDefault(); e.stopImmediatePropagation();
       var lista = el.getAttribute('data-candado-vista').split(/\s+/).filter(Boolean);
       var nom = el.querySelector('.tit, b, h3'), ir = function () { vista(); el.click(); };
-      var h = hoja(lista[0], { nombre: nom ? nom.textContent.trim() : '', alAbrir: ir });
+      var h = hoja(lista[0], { nombre: nom ? nom.textContent.trim() : '', color: colorTarjeta(el), alAbrir: ir });
       MCAcceso.verificar(lista[0]).then(function (v) { if (v && v.acceso) { h.cerrar(); ir(); } else h.listo(); }, h.listo);
     }, true);
     // Cualquier otro link con candado (los de texto, «¡A practicar!»…) también pide el código
@@ -423,7 +431,7 @@
       if (!x || MCAcceso.accesoLocal(x)) return;
       e.preventDefault();
       var nom = a.querySelector('b'), ir = function () { location.href = a.href; };
-      var h = hoja(x, { nombre: nom ? nom.textContent.trim() : '', alAbrir: ir });
+      var h = hoja(x, { nombre: nom ? nom.textContent.trim() : '', color: colorTarjeta(a), alAbrir: ir });
       MCAcceso.verificar(x).then(function (v) { if (v && v.acceso) { h.cerrar(); ir(); } else h.listo(); }, h.listo);
     }, true);
   }
