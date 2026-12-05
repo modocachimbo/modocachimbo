@@ -266,9 +266,15 @@
     document.body.appendChild(f);
     requestAnimationFrame(function () { f.classList.add('show'); });
     var caja = f.querySelector('#mckHoja'), inp = f.querySelector('#mckCod'), btn = f.querySelector('#mckBtn'), err = f.querySelector('#mckErr');
-    var verif = !op.pagina && !!(window.MCAuth && MCAuth.usuario && MCAuth.usuario());
+    // «Verificando tu plan…» solo con sesión y si su plan por ID no se confirmó hace poco: pregunta una vez a Supabase
+    // (rápido). Si lo abre, quien llamó entra solo; si no, se muestra el código al toque (lo lento sigue por detrás)
+    var est0 = MCAcceso.idEstado ? MCAcceso.idEstado() : {};
+    var verif = !op.pagina && !!(window.MCAuth && MCAuth.usuario && MCAuth.usuario()) && Date.now() - (est0.t || 0) > 2 * 60 * 1000 && !!MCAcceso.refrescarID;
     function listo() { caja.classList.remove('mck-verif'); }
-    if (verif) { caja.classList.add('mck-verif'); setTimeout(listo, 8000); }
+    if (verif) {
+      caja.classList.add('mck-verif'); setTimeout(listo, 5000);
+      MCAcceso.refrescarID(true, true).then(function () { if (!MCAcceso.accesoLocal(producto)) listo(); }, listo);
+    }
     function cerrar() { f.classList.remove('show'); setTimeout(function () { f.remove(); }, 200); }
     if (!op.pagina) {
       f.addEventListener('click', function (e) { if (e.target === f || e.target.closest('.mck-x,[data-x]')) cerrar(); });
