@@ -104,10 +104,14 @@
       '@media (prefers-reduced-motion:reduce){.course.mck-cerrado .btn::after,.course.mck-cerrado .mck-btxt svg,.mck-cerrado>.mck-cinta svg{animation:none}}' +
       /* Tarjetas grandes del inicio (Duelos, Simulacro, Exámenes, Biblioteca…): la misma esquina naranja con candado */
       '.juego.mck-cerrado::after{background:linear-gradient(225deg,#FFB000 50%,transparent 50.5%) top right/48px 48px no-repeat!important}' +
+      ':is(.fc-c,.ex-mod-link).mck-cerrado::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(225deg,#FFB000 50%,transparent 50.5%) top right/42px 42px no-repeat!important}' +
+      '.ex-mod:has(>.ex-mod-link.mck-cerrado){overflow:hidden}' +
       '.juego.mck-cerrado>*:not(.mck-cinta){filter:saturate(.6) brightness(.8)}' +
-      '.juego.mck-cerrado .mck-cinta,.juego.j-bib.mck-cerrado .mck-cinta{top:6px!important;right:6px!important;left:auto!important;bottom:auto!important;padding:0!important;' +
+      ':is(.fc-c,.ex-mod-link).mck-cerrado>*:not(.mck-cinta){filter:saturate(.6);opacity:.7}' +
+      ':is(.fc-c,.ex-mod-link).mck-cerrado>.mck-cinta,.juego.mck-cerrado .mck-cinta,.juego.j-bib.mck-cerrado .mck-cinta{top:6px!important;right:6px!important;left:auto!important;bottom:auto!important;padding:0!important;' +
         'transform:none!important;background:none!important;box-shadow:none!important;color:#2a1a00!important}' +
-      '.juego.mck-cerrado .mck-cinta>*{transform:none}.juego.mck-cerrado .mck-cinta span{display:none!important}' +
+      ':is(.juego,.fc-c,.ex-mod-link).mck-cerrado .mck-cinta>*{transform:none}:is(.juego,.fc-c,.ex-mod-link).mck-cerrado .mck-cinta span{display:none!important}' +
+      ':is(.fc-c,.ex-mod-link).mck-cerrado>.mck-cinta{top:4px!important;right:4px!important}:is(.fc-c,.ex-mod-link).mck-cerrado>.mck-cinta svg{width:14px!important;height:14px!important}' +
       '.juego.mck-cerrado .mck-cinta svg{width:16px!important;height:16px!important}' +
       '.mck-cerrado .chip{visibility:hidden}' +
       '.mck-cinta.ok{background:linear-gradient(90deg,#58CC02,#2FA84F);color:#06260a!important;box-shadow:0 3px 0 #1f7a2e,0 6px 14px rgba(0,0,0,.45)}' +
@@ -362,7 +366,7 @@
       // Tarjetas que dejaron de llevar a una página (p. ej. «Próximamente»): sin candado
       Array.prototype.forEach.call(document.querySelectorAll('.mck-cerrado'), function (el) {
         var a = el.matches('a[href]') ? el : el.querySelector('a[href]');
-        if (el.matches(op.cintas) && (a || el.getAttribute('data-candado'))) return;
+        if (el.matches(op.cintas) && (a || el.getAttribute('data-candado') || el.hasAttribute('data-candado-vista'))) return;
         el.classList.remove('mck-cerrado');
         var c = el.querySelector(':scope > .mck-cinta'); if (c) c.remove();
       });
@@ -381,7 +385,8 @@
         marcar(el, x, { nombre: el.getAttribute('data-candado-nombre') || (b ? b.textContent.trim() : ''), chica: el.matches(op.chicas || '_'), link: a });
       });
     }
-    decorar();
+    decorar(); vista();
+    if (MCAcceso.alAbiertos) MCAcceso.alAbiertos(vista);
     var t = 0;
     new MutationObserver(function () { clearTimeout(t); t = setTimeout(decorar, 60); }).observe(document.body, { childList: true, subtree: true });
     // Cualquier otro link con candado (los de texto, «¡A practicar!»…) también pide el código
@@ -397,7 +402,19 @@
     }, true);
   }
 
-  window.MCCandado = { marcar: marcar, hoja: hoja, paquete: paquete, vigilar: vigilar, destino: destino, svg: CANDADO };
+  /* Solo la vista (sin pedir código al tocar): la tarjeta lleva la esquina con candado si el alumno
+     no tiene ninguno de los productos de data-candado-vista (separados por espacio). Adentro cada curso pide su código. */
+  function vista() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-candado-vista]'), function (el) {
+      var lista = el.getAttribute('data-candado-vista').split(/\s+/).filter(Boolean);
+      var cerrado = !lista.some(function (x) { return MCAcceso.accesoLocal(x); });
+      el.classList.toggle('mck-cerrado', cerrado);
+      var c = el.querySelector(':scope > .mck-cinta');
+      if (cerrado && !c) { c = document.createElement('b'); c.className = 'mck-cinta'; c.innerHTML = CANDADO + '<span>Con código</span>'; el.appendChild(c); }
+      else if (!cerrado && c) c.remove();
+    });
+  }
+  window.MCCandado = { vista: vista, marcar: marcar, hoja: hoja, paquete: paquete, vigilar: vigilar, destino: destino, svg: CANDADO };
 
   /* ---- Página completa ---- */
   var PRODUCTO = yo && yo.getAttribute('data-producto');
