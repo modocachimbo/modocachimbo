@@ -3162,10 +3162,17 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
     guerraPedida = d.codigo;
     MCAuth.listo.then(c => c.rpc('guerra_duelo_cerrar', { p_codigo: d.codigo })).then(r => {
       const x = r && r.data;
-      if (!x || !x.cuenta) return;
+      if (!x) return;
+      // MVP del clan ganador: +10 diamantes (supabase/184-diamantes-gratis.sql)
+      const mvpH = x.mvp && x.mvp.yo && x.mvp.diamantes > 0 ? '<div class="res-guerra res-mvp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#C64DF0" stroke="#3A0A6A" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 9h20" stroke="#fff" stroke-width="1.2" opacity=".5"/></svg><span>¡Fuiste el <b>MVP</b> de tu clan! Ganaste <b>+' + x.mvp.diamantes + '</b> diamantes.</span></div>' : '';
+      if (!x.cuenta) {
+        if (!x.listo) { guerraPedida = ''; return; }
+        if (mvpH) { GUERRA_RES = '<div id="resGuerra">' + mvpH + '</div>'; const b0 = document.getElementById('resGuerra'); if (b0) b0.outerHTML = GUERRA_RES; }
+        return;
+      }
       if (!x.listo) { guerraPedida = ''; return; }
       const m = x.mio;
-      GUERRA_RES = '<div class="res-guerra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l9 9M20 3l-9 9" stroke="#C6E000" stroke-width="3" stroke-linecap="round"/><path d="M3 21l5-5M21 21l-5-5M6 14l4 4M18 14l-4 4" stroke="#FFC800" stroke-width="3" stroke-linecap="round"/></svg><span>' +
+      GUERRA_RES = mvpH + '<div class="res-guerra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l9 9M20 3l-9 9" stroke="#C6E000" stroke-width="3" stroke-linecap="round"/><path d="M3 21l5-5M21 21l-5-5M6 14l4 4M18 14l-4 4" stroke="#FFC800" stroke-width="3" stroke-linecap="round"/></svg><span>' +
         (m ? 'Guerra de clanes · Ronda ' + x.ronda + ': sumaste <b>+' + Number(m.puntos).toLocaleString('en-US') + '</b> para tu clan.' : 'Guerra de clanes: ya jugaste tus 3 duelos de esta ronda; este no suma puntos.') + '</span></div>';
       const box = document.getElementById('resGuerra'); if (box) box.outerHTML = GUERRA_RES;
     }).catch(() => { guerraPedida = ''; });
