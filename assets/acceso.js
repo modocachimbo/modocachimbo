@@ -647,7 +647,9 @@
         escribir('mc_planes', JSON.stringify(v));
         return v;
       }, function () { return null; });
-    var espera = new Promise(function (ok) { setTimeout(function () { ok(null); }, g ? 1200 : 3500); });
+    // Si ya hay ajustes guardados en este equipo se usan al instante (la red solo los actualiza para la próxima vez)
+    if (g) { pedidoCiclos = Promise.resolve(deG(g)); return pedidoCiclos; }
+    var espera = new Promise(function (ok) { setTimeout(function () { ok(null); }, 3500); });
     pedidoCiclos = Promise.race([red, espera]).then(function (v) { return deG(v || g); });
     return pedidoCiclos;
   }

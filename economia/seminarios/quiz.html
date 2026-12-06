@@ -753,6 +753,8 @@
   }
 
   // Ciclos anteriores: gratis para practicar (assets/acceso.js · cicloAnterior). Solo el ciclo más nuevo pide código
+  // Si este equipo ya tiene acceso, abre al instante (lo demás se confirma en segundo plano)
+  if (MCAcceso.accesoLocal && MCAcceso.accesoLocal(PRODUCTO)) unlockAndStart();
   (MCAcceso.cicloAnterior ? MCAcceso.cicloAnterior(year) : Promise.resolve(false))
     .then(function (libre) { if (libre) unlockAndStart(); else verificarAcceso(); }, verificarAcceso);
   // === Fin candado ===

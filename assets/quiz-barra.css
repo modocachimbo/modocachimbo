@@ -21,3 +21,6 @@
 #quizBody #topicBadge{margin-top:8px!important}
 #quizBody .navrow{margin-bottom:22px!important}
 @media (max-width:640px){#quizBody .navrow{margin-bottom:16px!important;padding-bottom:4px}}
+/* Mientras se revisa el acceso y cargan las preguntas no hay ninguna pantalla visible: mostrar «Cargando…» en vez de la tarjeta vacía. */
+.card:not(:has(.lockscreen.show,.startscreen.show,.endscreen.show,#quizHeader:not([style*="none"])))::after{content:"Cargando preguntas…";display:block;text-align:center;padding:56px 24px 64px;font:800 15px 'Nunito','Inter',sans-serif;color:#cfc8ea;animation:qbCarga 1.1s ease-in-out infinite alternate}
+@keyframes qbCarga{from{opacity:.35}to{opacity:1}}
