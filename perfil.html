@@ -496,6 +496,14 @@
   /* Letra gruesita en toda la web (Nunito); las fórmulas y el código conservan su letra */
   body, body :not(.pj):not(.pj *):not(.mct):not(.mct *):not(.bc):not(.bc *):not(.katex):not(.katex *):not(code):not(pre):not(kbd):not(samp):not(.formato):not(.ta.big):not(.cdnuevos code) { font-family: 'Nunito', 'Inter', system-ui, sans-serif !important; }
   body { font-weight: 600; }
+  /* PC: menú lateral entra completo (hasta «Ayuda») y Mi progreso por curso en 2 columnas */
+  @media (min-width: 900px) {
+    .ma-rail.muchos { gap: 6px !important; }
+    .ma-rail.muchos .r { height: 48px !important; }
+    .ma-rail.muchos .r span { white-space: nowrap; overflow: visible; text-overflow: clip; }
+    .ma-rail.muchos .r.on { letter-spacing: -.2px; }
+    .prog-cursos { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px !important; }
+  }
 </style>
 <script src="assets/mc-config.js"></script>
 <script src="assets/acceso.js"></script>
