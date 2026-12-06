@@ -260,7 +260,7 @@
   .ayuda-pie { display: block; margin: 26px auto 0; max-width: 560px; padding: 14px 18px; border-radius: 16px; background: #151127; border: 2px solid #2A2346; color: #A99FC8; text-align: center; text-decoration: none; font-weight: 700; font-size: 14.5px; }
   .ayuda-pie b { color: #C6E000; }
   /* ---------- Tienda: ofertas, secciones y diamantes (2026-12-06) ---------- */
-  .tnav { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .tnav { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
   .tnav a { padding: 7px 14px; border-radius: 99px; border: 1.5px solid var(--b); background: rgba(21,17,39,.7); font: 800 13px Nunito, sans-serif; color: var(--d); transition: border-color .15s, color .15s; }
   .tnav a:hover { border-color: var(--l); color: var(--t); }
   .ofertas { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 0 0 18px; }
@@ -276,13 +276,14 @@
   .of-tx b { display: block; font: 900 15px Nunito, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .of-tx i { display: block; font-style: normal; font-size: 12px; color: var(--d); }
   .of-pc { flex: none; font: italic 800 30px/1 'Barlow Condensed', sans-serif; color: var(--c); text-shadow: 0 0 18px color-mix(in srgb, var(--c) 45%, transparent); }
+  @media (max-width: 600px) { .ofertas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 2px; } .ofertas::-webkit-scrollbar { display: none; } .of-c { flex: 0 0 86%; scroll-snap-align: start; } }
   .dias { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 26px; }
   @media (max-width: 900px) { .dias { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .dias { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
   .dc { position: relative; display: flex; flex-direction: column; align-items: center; padding: 16px 10px 12px; border-radius: 18px; text-align: center;
     background: radial-gradient(80% 60% at 50% 0%, rgba(192,123,255,.16), transparent 70%), var(--s); border: 1.5px solid var(--b); border-bottom-width: 4px; transition: transform .12s, border-color .15s; }
   .dc:hover { transform: translateY(-3px); border-color: #C07BFF; }
-  .dc.top { border-color: rgba(192,123,255,.6); }
+  .dc.dest { border-color: rgba(192,123,255,.6); }
   .dc img { width: 74px; height: 74px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(192,123,255,.35)); }
   .dc b { font: italic 800 26px/1 'Barlow Condensed', sans-serif; margin-top: 6px; }
   .dc small { font: 800 12px Nunito, sans-serif; color: var(--d); }
@@ -296,7 +297,7 @@
 <body>
 <header class="top">
   <a class="x" href="index.html" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
-  <b>Planes</b>
+  <b>Premium</b>
 </header>
 
 <main class="wrap">
@@ -497,7 +498,7 @@
   function pintarDias() {
     document.getElementById('dias').innerHTML = DIAS.map(function (p, i) {
       var r = MCPlanes.recarga(CFG, p.s), n = DOBLE ? p.n * 2 : p.n;
-      return '<a class="dc' + (p.tag === 'Popular' || p.tag === 'Mejor precio' ? ' top' : '') + '" href="tienda.html?paq=' + i + '" data-paq="' + i + '">' +
+      return '<a class="dc' + (p.tag === 'Popular' || p.tag === 'Mejor precio' ? ' dest' : '') + '" href="tienda.html?paq=' + i + '" data-paq="' + i + '">' +
         (DOBLE ? '<span class="dc-x2">x2</span>' : p.tag ? '<span class="dc-t">' + p.tag + '</span>' : '') +
         '<img src="assets/diamantes/' + p.f + '.webp" alt="" loading="lazy">' +
         '<b>' + n.toLocaleString('en-US') + '</b>' + (DOBLE ? '<small><s>' + p.n.toLocaleString('en-US') + '</s> diamantes</small>' : '<small>diamantes</small>') +
