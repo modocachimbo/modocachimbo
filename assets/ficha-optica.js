@@ -10,6 +10,7 @@
    3) Mide qué tan rellena está cada burbuja.
    MCFicha.leer(imagen, { ficha: 0, total: 80 }) →
      { ok, resp: [k|null…], dudas: [i…], dobles: [i…], mensaje }
+   Usa el motor de OptiCheck si está cargado (assets/opticheck-omr.js); si no, el lector propio.
    La geometría es la misma de descarga-pdf.js (OPTI y MK): si cambia allá, cambiar aquí.
    ========================================================= */
 (function () {
@@ -115,8 +116,26 @@
     return s / n;
   }
 
+  // Con el motor de OptiCheck (assets/opticheck-omr.js), que ya conoce esta ficha; si no cargó, el lector propio de abajo
   function leer(img, op) {
     op = op || {};
+    if (window.OMR && OMR.CACHIMBO_PROFILE) {
+      try {
+        var Pc = OMR.CACHIMBO_PROFILE, d = OMR.detect(img, Pc);
+        if (d.mode === 'manual') return { ok: false, mensaje: 'No encontramos los 4 cuadros negros de las esquinas. Toma la foto de frente, con toda la hoja a la vista y buena luz.' };
+        var wp = OMR.warp(img, d.corners, 900, Math.round(900 * Pc.aspect)), rd = OMR.read(wp, Pc);
+        var ini0 = (op.ficha || 0) * 80, tot0 = op.total || 80, out = { ok: true, resp: [], dudas: [], dobles: [] };
+        rd.answers.forEach(function (a, k) {
+          var qi = ini0 + k; if (qi >= tot0) return;
+          out.resp[qi] = a && a !== '*' ? 'ABCDE'.indexOf(a) : null;
+          if (rd.flags[k] === 'multi') out.dobles.push(qi); else if (rd.flags[k] === 'weak') out.dudas.push(qi);
+        });
+        return out;
+      } catch (e) { /* sigue con el lector propio */ }
+    }
+    return leerPropio(img, op);
+  }
+  function leerPropio(img, op) {
     var G = grises(img), T = otsu(G.g);
     var c = cuadros(G, Math.min(T, 110)) ;
     var esq = elegirEsquinas(c);
