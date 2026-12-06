@@ -869,6 +869,11 @@
   #cicloFF .nota { margin: 2px 4px 0; }
   #cicloFF .sel-pop, #cicloFF .ciclos { scrollbar-width: none; }
   #cicloFF .sel-pop::-webkit-scrollbar, #cicloFF .ciclos::-webkit-scrollbar { display: none; }
+  .ciclo b .ct { display: inline-flex; align-items: center; gap: 3px; margin-left: 7px; padding: 2px 7px; border-radius: 6px; font: 800 10.5px/1.2 Nunito, sans-serif; font-style: normal; letter-spacing: .03em; text-transform: uppercase; vertical-align: 2px; }
+  .ciclo b .ct svg, .sel-tag.cod svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+  .ct-cod { background: color-mix(in srgb, var(--oro) 20%, transparent); color: var(--oro-tx, var(--oro)); }
+  .ct-gratis { background: color-mix(in srgb, var(--ok, #2ecc71) 18%, transparent); color: var(--ok, #2ecc71); }
+  .sel-tag.cod { display: inline-flex; align-items: center; gap: 3px; }
   .ciclo.llave { width: 100%; text-align: left; color: var(--text); background: var(--surface-2); border-color: color-mix(in srgb, var(--oro) 55%, var(--borde-g)); }
   .ciclo.llave:hover { border-color: var(--oro); }
   .ciclo.llave small { color: var(--oro-tx); }
@@ -956,6 +961,45 @@
   .tc-est { font-weight: 700; margin-top: 10px; }
   .vocab { border-radius: 14px; border-width: 2px; }
   html[data-modo="claro"] .fuente.on:not(#z) { color: var(--text) !important; }
+  /* Pulido visual: fuentes compactas, botones con color */
+  /* Ciclo y fuentes en una fila; lo que no tiene temas, apagado */
+  .tf-fila { display: grid; gap: 12px; margin-top: 14px; }
+  .tf-fila #campoCiclos { margin: 0; }
+  html body .temas-card .tf-fila .lbl-t:not(#z) { margin: 0 0 8px; }
+  .fuente:disabled, .fuente.vacia:not(.on) { opacity: .45; cursor: not-allowed; filter: grayscale(.7); }
+  .fuente:disabled:active { transform: none; border-bottom-width: 5px; margin-bottom: 0; }
+  .ta.sin { opacity: .5; filter: grayscale(.6); }
+  .ta.sin > summary { pointer-events: none; cursor: default; }
+  .ta.sin .ta-fl { visibility: hidden; }
+  .temas-acc .btn:disabled { opacity: .4; cursor: not-allowed; }
+  html body .temas-card .lbl-t:not(#z) { margin: 16px 0 8px; }
+  .ta { margin-top: 8px; }
+  .ta > summary { padding: 8px 12px; }
+  @media (min-width: 900px) {
+    .tf-fila { grid-template-columns: minmax(230px, 1fr) 2.3fr; align-items: start; gap: 16px; }
+    .tf-fila #campoCiclos .lbl { margin-bottom: 8px; }
+    .fuente { padding: 9px 12px; } .f-ic { width: 38px; height: 38px; border-radius: 12px; } .f-ic svg { width: 24px; height: 24px; }
+    html body .fuente b:not(#z) { font-size: 18px !important; }
+  }
+  #temasTodos { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--borde-g)); }
+  #temasTodos:hover { background: color-mix(in srgb, var(--accent) 12%, var(--surface-2)); }
+  #temasLimpiar:hover { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 50%, var(--borde-g)); }
+  .fuente.on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--f) 16%, transparent), 0 8px 22px -10px var(--f); }
+  .fuente.on .f-ic { animation: fuenteSalta .35s ease; }
+  @keyframes fuenteSalta { 40% { transform: scale(1.15) rotate(-6deg); } }
+  .ta > summary { border-radius: 14px; transition: background .15s ease; }
+  .ta > summary:hover { background: color-mix(in srgb, var(--c) 7%, transparent); }
+  .ta-bar { max-width: none; height: 9px; }
+  .ta-fl { border-color: color-mix(in srgb, var(--c) 40%, var(--borde-g)); }
+  .ta-fl svg { transition: transform .2s ease; }
+  .ta[open] .ta-fl { background: var(--c); border-color: var(--c); }
+  .ta[open] > summary .ta-fl svg { transform: rotate(180deg); stroke: #111; }
+  @media (min-width: 561px) {
+    .fuente { grid-template-columns: auto 1fr; justify-items: start; align-items: center; column-gap: 12px; row-gap: 3px; padding: 12px 16px; text-align: left; }
+    .fuente .f-ic { grid-row: 1 / 3; }
+    html body .fuente b:not(#z) { margin-top: 0; align-self: end; }
+    .fuente small { align-self: start; }
+  }
   @media (max-width: 560px) {
     .temas-card { padding: 16px 14px; }
     html body .temas-cab h3:not(#z) { font-size: 25px; }
@@ -1095,12 +1139,13 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
           <button class="btn sec mini" type="button" id="temasLimpiar"><svg class="ico-btn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Limpiar</button>
         </div>
       </div>
+      <div class="tf-fila" id="tfFila"><div class="tf-fuentes">
       <div class="lbl-t">¿De dónde salen las preguntas?</div>
       <div class="fuentes" id="fuentes">
         <button type="button" class="fuente on" data-f="libros" style="--f:var(--mat)"><span class="f-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h11.5A2.5 2.5 0 0 1 20 5v13H7a2 2 0 0 0-2 2V3.5a1 1 0 0 1 1-1z" fill="currentColor"/><path d="M5 20a2 2 0 0 1 2-2h13v3.5H7A2 2 0 0 1 5 20z" fill="currentColor" opacity=".45"/><path d="M9 7h7M9 10.5h5" stroke="#10131a" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg></span><b>Libros</b><small id="fnLibros"></small></button>
         <button type="button" class="fuente" data-f="banqueo" style="--f:var(--ccss)"><span class="f-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="14" height="15" rx="2.5" fill="currentColor" opacity=".45"/><rect x="3" y="6" width="14" height="15.5" rx="2.5" fill="currentColor"/><path d="M8 11a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.5M10 17.3h.01" stroke="#10131a" stroke-width="2.1" stroke-linecap="round" fill="none" opacity=".6"/></svg></span><b>Banqueo</b><small id="fnBanqueo"></small></button>
         <button type="button" class="fuente" data-f="seminarios" style="--f:var(--com)"><span class="f-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="19" height="12.5" rx="2" fill="currentColor" opacity=".45"/><path d="M6 12.5 9.5 9l2.5 2.5L17 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="8" cy="18.5" r="2.5" fill="currentColor"/><circle cx="16" cy="18.5" r="2.5" fill="currentColor"/></svg></span><b>Seminarios</b><small id="fnSeminarios"></small></button>
-      </div>
+      </div></div></div>
       <div class="lbl-t">Temas por área</div>
       <div id="temasLista"><p class="vacia" style="margin-top:12px">Cargando temas…</p></div>
     </section>
@@ -1574,8 +1619,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
         if (!n) return '';
         return areaHTML(a, n, +p[a.k] || 0, a.cursos.filter(c => Q[c[0]]).map(c => { const x = P && P[c[0]], el = x && x.elegidos.length; return (el ? '<b style="color:' + (x.falta ? 'var(--bad)' : 'var(--text)') + '">' : '') + esc(NOMBRE[c[0]] || c[0]) + ' ' + Q[c[0]] + (el ? '</b>' : ''); }).join(' · '));
       }).join('') +
-        '<p class="nota" style="margin-top:0"><b>En negrita:</b> cursos con temas elegidos. Los demás salen de todos sus temas.' + (P && P['raz-verbal'].voc ? ' En Razonamiento Verbal, ' + P['raz-verbal'].voc + ' son de Vocabulario.' : '') + '</p>' +
-        '<div class="consejo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg><div><b>Recomendación:</b> elige los temas que más fallas. Si quieres más preguntas distintas, marca también Banqueo y Seminarios. ' + (libre ? 'El simulacro libre no entra al ranking y sus puntos son los de tu carrera.' : 'Este simulacro no entra al ranking;') + ' Para medirte con los demás da el <b>simulacro rápido</b>.</div></div>';
+        '<p class="nota" style="margin-top:0"><b>En negrita:</b> cursos con temas elegidos. Los demás salen de todos sus temas.' + (P && P['raz-verbal'].voc ? ' En Razonamiento Verbal, ' + P['raz-verbal'].voc + ' son de Vocabulario.' : '') + '</p>';
       $('maxPts').textContent = fmtNum(AREAS.reduce((s, a) => s + a.cursos.reduce((t, c) => t + Q[c[0]], 0) * (+p[a.k] || 0), 0));
       pintarResumen();
       return;
@@ -1741,7 +1785,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       if (llave) return '<button type="button" class="ciclo llave" data-llave="' + esc(c.id) + '"><span class="ciclo-candado">' + LLAVE + '</span>' +
         '<div><b>' + esc(c.id) + '</b><small>Ciclo actual · ingresa tu código</small></div></button>';
       return '<label class="ciclo ' + (ok ? (marcado ? 'on' : '') : 'off') + '"' + (falta ? ' title="Falta completar: ' + esc(falta) + '"' : '') + '><input type="checkbox" value="' + esc(c.id) + '"' + (ok ? '' : ' disabled') + (marcado ? ' checked' : '') + '>' +
-        '<div><b>' + esc(c.id) + '</b><small>' + det + '</small></div></label>';
+        '<div><b>' + esc(c.id) + (GRATIS[c.id] === false ? '<em class="ct ct-cod">' + LLAVE + 'Con código</em>' : GRATIS[c.id] ? '<em class="ct ct-gratis">Gratis</em>' : '') + '</b><small>' + det + '</small></div></label>';
     }).join('');
     if (!listos.length) {
       $('ciclosNota').textContent = 'Un ciclo se habilita cuando todos los cursos del simulacro tienen al menos ' + MIN_TEMAS + ' temas subidos.';
@@ -1760,7 +1804,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     const sel = ciclosSel(), c1 = CICLOS.filter(c => sel.indexOf(c.id) >= 0);
     const det = !sel.length ? '' : sel.length > 1 ? 'Al azar entre ' + sel.length + ' ciclos'
       : (c1[0] && !c1[0].falta.length ? 'Todos los cursos listos' : 'Algunos cursos con pocos temas');
-    $('cicloVal').innerHTML = sel.length ? '<span class="ciclo-tags">' + sel.map(id => '<i class="sel-tag">' + esc(id) + '</i>').join('') + '<small>' + det + '</small></span>'
+    $('cicloVal').innerHTML = sel.length ? '<span class="ciclo-tags">' + sel.map(id => '<i class="sel-tag' + (GRATIS[id] === false ? ' cod' : '') + '">' + (GRATIS[id] === false ? LLAVE : '') + esc(id) + '</i>').join('') + '<small>' + det + '</small></span>'
       : '<span class="nada">Elige uno o más ciclos</span>';
   }
   function abrirCiclos(abrir) {
@@ -2250,7 +2294,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
             (PERS.vocab ? x.voc + ' de sus ' + x.n + ' preguntas serán de sinónimos y antónimos de la sección Vocabulario' : 'Agrega preguntas de sinónimos y antónimos con las palabras de la sección Vocabulario') + '</small></div></div>' : '') + '</div>';
       }).join('');
       nSel += sel;
-      return '<details class="ta" data-a="' + a.k + '" style="--c:' + a.c + ';--ico:url(assets/icons/' + a.ico + '.svg)"' + (PERS.abiertas[a.k] ? ' open' : '') + '><summary><i class="a-ic"></i><span class="ta-tx"><b>' + a.nom + '</b>' +
+      return '<details class="ta' + (tot ? '' : ' sin') + '" data-a="' + a.k + '" style="--c:' + a.c + ';--ico:url(assets/icons/' + a.ico + '.svg)"' + (PERS.abiertas[a.k] && tot ? ' open' : '') + (tot ? '' : ' aria-disabled="true"') + '><summary><i class="a-ic"></i><span class="ta-tx"><b>' + a.nom + '</b>' +
         '<span class="ta-bar" aria-hidden="true"><i style="width:' + (tot ? sel / tot * 100 : 0).toFixed(1) + '%"></i></span></span><span class="cnt' + (sel ? ' on' : '') + '"><b>' + sel + '</b>/' + tot + '<small>temas</small></span><span class="ta-fl">' + ICO_FLECHA + '</span></summary><div class="ta-body">' + cuerpo + '</div></details>';
     }).join('');
     $('temasRes').innerHTML = nErr
@@ -2260,7 +2304,11 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       const f = b.dataset.f, n = cursosLibre().reduce((t, [c]) => t + TEMAS[c].filter(x => x.f === f).length, 0);
       b.classList.toggle('on', !!PERS.fuentes[f]); b.setAttribute('aria-pressed', !!PERS.fuentes[f]);
       b.querySelector('small').textContent = n + (n === 1 ? ' tema' : ' temas');
+      // Sin temas en esa fuente: el botón se desactiva (si estaba elegida, se puede quitar)
+      b.disabled = !n && !PERS.fuentes[f]; b.classList.toggle('vacia', !n);
     });
+    const hayTemas = cursosLibre().some(([c]) => TEMAS[c].some(t => PERS.fuentes[t.f]));
+    $('temasTodos').disabled = !hayTemas; $('temasLimpiar').disabled = !nSel;
     if (libre) {
       // Cuántas preguntas hay con lo que eligió (sin contar Vocabulario)
       const hay = cursosLibre().reduce((t, [c]) => t + P[c].hay, 0);
@@ -2372,6 +2420,11 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     $('modos').querySelectorAll('.modo').forEach(b => { b.classList.toggle('on', b.dataset.modo === m); b.setAttribute('aria-checked', b.dataset.modo === m); });
     $('cursosCard').hidden = !libre;
     $('temasCard').hidden = !pers; $('campoCantidad').hidden = !pers;
+    // En Personalizado el ciclo va arriba, dentro de «Elige tus temas» (ciclo → fuentes → temas)
+    const cc = $('campoCiclos');
+    if (!ponerModo.casa) ponerModo.casa = { p: cc.parentNode, s: cc.nextElementSibling };
+    if (pers) $('tfFila').insertBefore(cc, $('tfFila').firstChild);
+    else if (cc.parentNode !== ponerModo.casa.p) ponerModo.casa.p.insertBefore(cc, ponerModo.casa.s);
     $('topSim').hidden = pers; // el personalizado y el libre no entran al ranking
     $('crearTit').textContent = libre ? 'Arma tu simulacro libre' : pers ? 'Personaliza tu simulacro' : 'Crea tu simulacro';
     $('crearSub').textContent = libre ? 'Elige las áreas, cursos y temas que quieras. Te sugerimos cuántas preguntas y cuánto tiempo, y tú decides. Los puntos son los de tu carrera.'
