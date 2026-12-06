@@ -297,14 +297,14 @@
   .tnav button.on { background: var(--l); border-color: var(--l); color: var(--lt); }
   .tnav button i { font-style: normal; font: italic 800 13px/1 'Barlow Condensed', sans-serif; padding: 3px 6px; border-radius: 99px; background: var(--rosa); color: #2a0414; }
   .tnav button i:empty { display: none; }
-  body[data-tab="pdf"] #planes, body[data-tab="pdf"] #ofPlanes, body[data-tab="pdf"] #amigos, body[data-tab="pdf"] #detalle, body[data-tab="pdf"] #comparar, body[data-tab="pdf"] #secDia, body[data-tab="pdf"] .periodo,
-  body[data-tab="dia"] #planes, body[data-tab="dia"] #ofPlanes, body[data-tab="dia"] #amigos, body[data-tab="dia"] #detalle, body[data-tab="dia"] #comparar, body[data-tab="dia"] #secExtras, body[data-tab="dia"] .barra,
+  body[data-tab="pdf"] #planes, body[data-tab="pdf"] #amigos, body[data-tab="pdf"] #detalle, body[data-tab="pdf"] #comparar, body[data-tab="pdf"] #secDia, body[data-tab="pdf"] .periodo,
+  body[data-tab="dia"] #planes, body[data-tab="dia"] #amigos, body[data-tab="dia"] #detalle, body[data-tab="dia"] #comparar, body[data-tab="dia"] #secExtras, body[data-tab="dia"] .barra .cupon, body[data-tab="dia"] #cuMsg, body[data-tab="dia"] .periodo,
   body[data-tab="planes"] #secExtras, body[data-tab="planes"] #secDia { display: none !important; }
   @media (max-width: 600px) { .tnav { flex-wrap: nowrap; gap: 6px; } .tnav button { padding: 7px 10px; font-size: 12.5px; white-space: nowrap; gap: 4px; } .tnav button i { font-size: 11.5px; padding: 2px 4px; } }
   /* Menos espacio: héroe más bajo, sin títulos repetidos (ya está la pestaña), sin pasos en Diamantes */
   .hero { margin-bottom: 10px; padding-top: 4px; } .hero h1 { font-size: 38px; } .hero p { margin-top: 4px; }
   body[data-tab="pdf"] #secExtras > h3.sec, body[data-tab="dia"] #secDia > h3.sec, body[data-tab="dia"] .pasos { display: none !important; }
-  .barra .sec-of { margin: 0; flex: 0 1 auto; } .barra .sec-of .of-c { flex: 0 1 auto; }
+  .barra .sec-of { margin: 0; flex: 0 1 auto; } .barra .sec-of .of-c { flex: 0 1 auto; padding: 6px 12px 6px 6px; border-radius: 14px; } .barra .of-ic { width: 32px; height: 32px; } .barra .of-tx b { font-size: 14px; } .barra .of-pc { font-size: 24px; }
   .sec-of { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 16px; max-width: 1100px; }
   .sec-of:empty { display: none; }
   .sec-of .of-c { flex: 0 1 420px; padding: 9px 12px; }
@@ -509,19 +509,24 @@
       '<span class="of-pc">' + (o.tipo === 'doble' ? 'x2' : '-' + o.pct + '%') + '</span></div>';
   }
   // Cada oferta sale en su sección (la General en todas); en la pestaña, un puntito si hay oferta
+  var OFS = {};
   function pintarOfertas() {
     var l = MCPlanes.vigentes(CFG), g = l.filter(function (o) { return o.tipo === 'general'; });
     function de(t) { var x = l.filter(function (o) { return o.tipo === t; }); var m = x.concat(g).sort(function (a, b) { return b.pct - a.pct; })[0]; return m ? [m] : []; }
     var dia = de('diamantes').concat(DOBLE ? l.filter(function (o) { return o.tipo === 'doble'; }) : []);
-    [['ofPlanes', 'ofbPlanes', de('planes')], ['ofPdf', 'ofbPdf', de('pdf')], ['ofDia', 'ofbDia', dia]].forEach(function (x) {
-      document.getElementById(x[0]).innerHTML = x[2].map(chip).join('');
-      document.getElementById(x[1]).textContent = x[2].length ? (x[2][0].tipo === 'doble' ? 'x2' : '-' + x[2][0].pct + '%') : '';
+    OFS = { planes: de('planes'), pdf: de('pdf'), dia: dia };
+    [['planes', 'ofbPlanes'], ['pdf', 'ofbPdf'], ['dia', 'ofbDia']].forEach(function (x) {
+      var o = OFS[x[0]];
+      document.getElementById(x[1]).textContent = o.length ? (o[0].tipo === 'doble' ? 'x2' : '-' + o[0].pct + '%') : '';
     });
+    // La oferta de la pestaña va en la misma fila que el cupón
+    document.getElementById('ofPlanes').innerHTML = (OFS[TAB] || []).map(chip).join('');
   }
   // Pestañas: Planes · Descargas PDF · Diamantes (una a la vez; #pdf o #diamantes en la dirección)
   var TAB = location.hash === '#pdf' ? 'pdf' : location.hash === '#diamantes' ? 'dia' : 'planes';
   function verTab(t) {
     TAB = t; document.body.setAttribute('data-tab', t);
+    var ob = document.getElementById('ofPlanes'); if (ob) ob.innerHTML = (OFS[t] || []).map(chip).join('');
     document.querySelectorAll('.tnav button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); b.setAttribute('aria-selected', b.dataset.t === t); });
     try { history.replaceState(null, '', location.pathname + location.search + (t === 'planes' ? '' : t === 'pdf' ? '#pdf' : '#diamantes')); } catch (e) {}
   }
