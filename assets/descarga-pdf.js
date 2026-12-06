@@ -2025,7 +2025,7 @@
     var s = window.MC_SET; if (!s) return;
     if (s.tipo === 'fijas') registrar({
       tipo: 'fijas', area: AREA_DE[s.carpeta],
-      lugar: function () { var i = document.querySelector('#startScreen .start-info'); return i && { padre: i.parentNode, antes: i.nextSibling, solo: true, clase: 'mcd-solo', texto: 'Descargar PDF', envolver: true }; },
+      lugar: function () { var i = document.querySelector('#startScreen .rp-stats, #startScreen .start-info'); return i && { padre: i.parentNode, antes: i.nextSibling, solo: true, clase: 'mcd-solo', texto: 'Descargar PDF', envolver: true }; },
       datos: function () {
         var x = window.MC_SET, nom = NOM_CURSO[x.carpeta] || x.curso;
         return { formato: 'tema', tipo: 'fijas', area: AREA_DE[x.carpeta] || 'general', etiqueta: 'FIJAS', numero: '', titulo: 'Fijas · ' + nom, subtitulo: nom + ' · Fijas ' + x.year,
