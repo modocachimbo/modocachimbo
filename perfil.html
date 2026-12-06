@@ -506,6 +506,13 @@
     .ma-pf .ma-esc .bh { width: 40% !important; bottom: 14% !important; }
     .ma-pf .ma-esc .marcas .em { width: 46px; height: 46px; }
   }
+  /* PC · Mi cuenta: Notificaciones junto a Tu sesión, y Ayuda junto a Cerrar sesión */
+  @media (min-width: 900px) {
+    div:has(> #notifBox) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; align-items: stretch; }
+    div:has(> #notifBox) > * { grid-column: 1 / -1; }
+    div:has(> #notifBox) > #notifBox, div:has(> #notifBox) > #sesionBox, div:has(> #notifBox) > #ayudaWa, div:has(> #notifBox) > #btnSalir { grid-column: auto; }
+    div:has(> #notifBox) > #btnSalir { align-self: center; }
+  }
   /* PC: menú lateral entra completo (hasta «Ayuda») y Mi progreso por curso en 2 columnas */
   @media (min-width: 900px) {
     .ma-rail.muchos { gap: 6px !important; }
