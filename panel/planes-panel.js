@@ -15,6 +15,7 @@ const PL = { v: null, cambios: false, cargado: false };
   .pl-card h3 { font-size: 16px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
   .pl-card h3 i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
   .pl-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pl-of { padding: 10px 0; border-top: 1px solid rgba(255,255,255,.08); } .pl-of .pl-dos { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-top: 6px; }
   .pl-extra { padding: 10px 0; border-top: 1px solid var(--border, #2a2346); } .pl-extra:first-of-type { border-top: 0; }
   .pl-cuatro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .pl-card .fld { margin-top: 10px; }
@@ -180,11 +181,17 @@ function renderPlanes(errores) {
     </div>
 
     <div class="pcard pl-card pl-sec">
-      <label class="pl-sw"><input type="checkbox" data-g="descuento" data-k="activa" ${v.descuento && v.descuento.activa ? 'checked' : ''}> Descuento para todos los accesos <span class="hint">menos la preventa</span></label>
-      <div class="pl-dos">
-        <div><label class="fld">Descuento (%)</label><input class="inp" type="number" min="1" max="90" step="0.01" data-g="descuento" data-k="pct" value="${(v.descuento && v.descuento.pct) || 10}"></div>
-        <div><label class="fld">Texto de la oferta</label><input class="inp" maxlength="50" data-g="descuento" data-k="texto" value="${esc((v.descuento && v.descuento.texto) || '')}"></div>
-      </div>
+      <h3>Ofertas <span class="hint">si hay General y una por separado, vale la mayor (no se suman) · la preventa sigue aparte · «Hasta» vacío = sin fecha</span></h3>
+      ${[['descuento', 'General', 'todo: planes, PDF y recargas de diamantes'], ['planes', 'Planes', 'Amatista y Leyenda'], ['pdf', 'Descargas PDF', 'paquetes de PDF'], ['diamantes', 'Diamantes', 'precio en S/ de las recargas'], ['doble', 'Recarga doble', 'la PRIMERA recarga de cada alumno da el doble de diamantes']].map(([k, t, d]) => {
+        const o = k === 'descuento' ? (v.descuento || {}) : ((v.ofertas || {})[k] || {}), at = k === 'descuento' ? 'data-g="descuento"' : `data-o="${k}"`;
+        return `<div class="pl-of">
+        <label class="pl-sw"><input type="checkbox" ${at} data-k="activa" ${o.activa ? 'checked' : ''}> <b>${t}</b> <span class="hint">${d}</span></label>
+        <div class="pl-dos">
+          ${k === 'doble' ? '' : `<div><label class="fld">Descuento (%)</label><input class="inp" type="number" min="1" max="90" step="0.01" ${at} data-k="pct" value="${o.pct || 10}"></div>`}
+          <div><label class="fld">Texto</label><input class="inp" maxlength="50" ${at} data-k="texto" value="${esc(o.texto || '')}"></div>
+          <div><label class="fld">Hasta</label><input class="inp" type="date" ${at} data-k="hasta" value="${esc(o.hasta || '')}"></div>
+        </div></div>`;
+      }).join('')}
     </div>
 
     <div class="pcard pl-card pl-sec" id="cuCaja"></div>
@@ -245,6 +252,10 @@ function renderPlanes(errores) {
     const [i, j] = el.dataset.pq.split(':').map(Number);
     v.extras[i].paquetes[j][el.dataset.k] = el.value;
     plCambio();
+  }));
+  body.querySelectorAll('[data-o]').forEach(el => el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+    v.ofertas = v.ofertas || {}; v.ofertas[el.dataset.o] = v.ofertas[el.dataset.o] || {};
+    v.ofertas[el.dataset.o][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
   }));
   body.querySelectorAll('[data-g]').forEach(el => el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
     v[el.dataset.g][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
@@ -310,6 +321,12 @@ async function guardarPlanes() {
     delete x.mes; delete x.ciclo;
     x.paquetes = (x.paquetes || []).map(q => ({ n: parseInt(q.n, 10) || 0, precio: num(q.precio), tag: String(q.tag || '').trim() }));
     if (x.activa && x.paquetes.some(q => q.n < 1 || q.n > 500 || !q.precio)) err.push(`${x.nombre || 'Descargas PDF'}: cada paquete necesita PDF al día (1 a 500) y precio.`);
+  });
+  v.descuento.hasta = /^\d{4}-\d{2}-\d{2}$/.test(v.descuento.hasta || '') ? v.descuento.hasta : '';
+  Object.keys(v.ofertas || {}).forEach(k => {
+    const o = v.ofertas[k]; o.activa = !!o.activa; o.texto = String(o.texto || '').trim();
+    o.hasta = /^\d{4}-\d{2}-\d{2}$/.test(o.hasta || '') ? o.hasta : '';
+    if (k === 'doble') delete o.pct; else o.pct = Math.max(1, Math.min(90, Math.round((parseFloat(String(o.pct).replace(',', '.')) || 10) * 100) / 100));
   });
   v.descuento.pct = Math.max(1, Math.min(90, Math.round((parseFloat(String(v.descuento.pct).replace(',', '.')) || 10) * 100) / 100)); v.descuento.texto = String(v.descuento.texto || '').trim();
   v.preventa.pct = Math.round((parseFloat(String(v.preventa.pct).replace(',', '.')) || 0) * 100) / 100; delete v.preventa.precio; v.preventa.cupos = Math.max(0, parseInt(v.preventa.cupos, 10) || 0);
