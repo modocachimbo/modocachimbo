@@ -964,6 +964,7 @@
   /* Pulido visual: fuentes compactas, botones con color */
   /* Ciclo y fuentes en una fila; lo que no tiene temas, apagado */
   .tf-fila { display: grid; gap: 12px; margin-top: 14px; }
+  .cursos-card .tf-fila { margin: 14px 0 6px; }
   .tf-fila #campoCiclos { margin: 0; }
   html body .temas-card .tf-fila .lbl-t:not(#z) { margin: 0 0 8px; }
   .fuente:disabled, .fuente.vacia:not(.on) { opacity: .45; cursor: not-allowed; filter: grayscale(.7); }
@@ -2274,7 +2275,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     if (!TEMAS) { caja.innerHTML = '<p class="vacia" style="margin-top:12px">Cargando temas…</p>'; actualizarEmpezar(); return; }
     const P = plan(), libre = MODO === 'libre';
     let nSel = 0, nErr = 0;
-    caja.innerHTML = libre && !cursosLibre().length ? '<p class="vacia" style="margin-top:12px">Primero elige al menos un curso abajo, en «Elige áreas y cursos».</p>' : AREAS.map(a => {
+    caja.innerHTML = libre && !cursosLibre().length ? '<p class="vacia" style="margin-top:12px">Primero elige al menos un curso arriba, en «Elige áreas y cursos».</p>' : AREAS.map(a => {
       const cursos = a.cursos.filter(c => !libre || LIBRE.cursos[c[0]]);
       if (!cursos.length) return '';
       let sel = 0, tot = 0;
@@ -2425,6 +2426,10 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     if (!ponerModo.casa) ponerModo.casa = { p: cc.parentNode, s: cc.nextElementSibling };
     if (pers) $('tfFila').insertBefore(cc, $('tfFila').firstChild);
     else if (cc.parentNode !== ponerModo.casa.p) ponerModo.casa.p.insertBefore(cc, ponerModo.casa.s);
+    // Libre en tres pasos: ciclo y fuentes arriba (en «Elige áreas y cursos»), luego cursos, y debajo los temas
+    const tf = $('tfFila'), tc = $('temasCard'), cu = $('cursosCard');
+    if (libre) { cu.insertBefore(tf, cu.querySelector('.tcab-tit').nextSibling); cu.after(tc); }
+    else { tc.insertBefore(tf, tc.querySelector('.temas-cab').nextSibling); tc.after(cu); }
     $('topSim').hidden = pers; // el personalizado y el libre no entran al ranking
     $('crearTit').textContent = libre ? 'Arma tu simulacro libre' : pers ? 'Personaliza tu simulacro' : 'Crea tu simulacro';
     $('crearSub').textContent = libre ? 'Elige las áreas, cursos y temas que quieras. Te sugerimos cuántas preguntas y cuánto tiempo, y tú decides. Los puntos son los de tu carrera.'
