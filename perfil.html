@@ -500,6 +500,12 @@
   /* Letra gruesita en toda la web (Nunito); las fórmulas y el código conservan su letra */
   body, body :not(.pj):not(.pj *):not(.mct):not(.mct *):not(.bc):not(.bc *):not(.katex):not(.katex *):not(code):not(pre):not(kbd):not(samp):not(.formato):not(.ta.big):not(.cdnuevos code) { font-family: 'Nunito', 'Inter', system-ui, sans-serif !important; }
   body { font-weight: 600; }
+  /* Celular: escenario del personaje más bajo para que tu tarjeta se vea sin bajar */
+  @media (max-width: 899px) {
+    .ma-pf .ma-esc { height: 270px !important; }
+    .ma-pf .ma-esc .bh { width: 40% !important; bottom: 14% !important; }
+    .ma-pf .ma-esc .marcas .em { width: 46px; height: 46px; }
+  }
   /* PC: menú lateral entra completo (hasta «Ayuda») y Mi progreso por curso en 2 columnas */
   @media (min-width: 900px) {
     .ma-rail.muchos { gap: 6px !important; }
