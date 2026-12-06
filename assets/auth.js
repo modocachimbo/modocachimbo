@@ -286,7 +286,15 @@
       return g && g.d && g.d.id === usuario().id && Date.now() - g.t < 10 * 60000 ? g.d : null;
     } catch (e) { return null; }
   }
-  function recordarPerfil(p) { try { if (p) sessionStorage.setItem('mc_perfil', JSON.stringify({ t: Date.now(), d: p })); else sessionStorage.removeItem('mc_perfil'); } catch (e) {} }
+  function recordarPerfil(p) {
+    try { if (p) sessionStorage.setItem('mc_perfil', JSON.stringify({ t: Date.now(), d: p })); else sessionStorage.removeItem('mc_perfil'); } catch (e) {}
+    try { if (p) localStorage.setItem('mc_perfil_visto', JSON.stringify({ id: p.id, apodo: p.apodo, nombre: p.nombre, foto_url: p.foto_url })); else localStorage.removeItem('mc_perfil_visto'); } catch (e) {}
+  }
+  // Lo último que se vio de tu perfil (nombre y foto): el chip de arriba sale con tu apodo al toque
+  // y no con el nombre de Google por un segundo mientras llega tu perfil
+  function perfilVisto() {
+    try { var v = JSON.parse(localStorage.getItem('mc_perfil_visto') || 'null'); return v && usuario() && v.id === usuario().id ? v : null; } catch (e) { return null; }
+  }
   function perfil(forzar) {
     if (!usuario()) return Promise.resolve(null);
     if (perfilCache && !forzar) return Promise.resolve(perfilCache);
@@ -350,6 +358,8 @@
     '.mcu-chip{display:flex;align-items:center;gap:10px;min-width:132px;max-width:220px;background:var(--surface,#151127);border:1px solid var(--border,#2A2346);color:var(--text,#f2f2f2);border-radius:100px;padding:5px 20px 5px 5px;cursor:pointer;font:600 14.5px Inter,sans-serif}' +
     '.mcu-chip .mcu-nom{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '.mcu-chip:hover{border-color:var(--accent,#C6E000)}' +
+    // Donde va la tarjeta del perfil (assets/tarjeta-perfil.js), el chip simple no se muestra mientras se arma
+    '[data-mc-tarjeta] .mcu-chip:not(.mct){visibility:hidden}' +
     '.mcu-av{width:34px;height:34px;border-radius:50%;background:var(--accent,#C6E000);color:#0e0e0e;display:flex;align-items:center;justify-content:center;font:800 13px Sora,sans-serif;overflow:hidden;flex-shrink:0}' +
     '.mcu-av img{width:100%;height:100%;object-fit:cover}' +
     '.mct-chica .mcu-chip.mct{zoom:.6;min-width:340px}' +
@@ -506,7 +516,7 @@
       var cont = el('div', 'mcu-user');
       var chip = el('button', 'mcu-chip'); chip.type = 'button';
       chip.setAttribute('aria-haspopup', 'true');
-      var av = el('span', 'mcu-av'), f = foto(perfilCache), n = nombreCorto(perfilCache);
+      var pv = perfilCache || perfilVisto(), av = el('span', 'mcu-av'), f = foto(pv), n = nombreCorto(pv);
       if (f) { var img = el('img'); img.alt = ''; img.referrerPolicy = 'no-referrer'; img.src = f; av.appendChild(img); }
       else av.textContent = n.charAt(0).toUpperCase();
       chip.appendChild(av);
