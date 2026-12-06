@@ -957,7 +957,25 @@
   .vocab { border-radius: 14px; border-width: 2px; }
   html[data-modo="claro"] .fuente.on:not(#z) { color: var(--text) !important; }
   /* Pulido visual: fuentes compactas, botones con color */
-  .temas-card #campoCiclos { margin-top: 18px; }
+  /* Ciclo y fuentes en una fila; lo que no tiene temas, apagado */
+  .tf-fila { display: grid; gap: 12px; margin-top: 14px; }
+  .tf-fila #campoCiclos { margin: 0; }
+  html body .temas-card .tf-fila .lbl-t:not(#z) { margin: 0 0 8px; }
+  .fuente:disabled, .fuente.vacia:not(.on) { opacity: .45; cursor: not-allowed; filter: grayscale(.7); }
+  .fuente:disabled:active { transform: none; border-bottom-width: 5px; margin-bottom: 0; }
+  .ta.sin { opacity: .5; filter: grayscale(.6); }
+  .ta.sin > summary { pointer-events: none; cursor: default; }
+  .ta.sin .ta-fl { visibility: hidden; }
+  .temas-acc .btn:disabled { opacity: .4; cursor: not-allowed; }
+  html body .temas-card .lbl-t:not(#z) { margin: 16px 0 8px; }
+  .ta { margin-top: 8px; }
+  .ta > summary { padding: 8px 12px; }
+  @media (min-width: 900px) {
+    .tf-fila { grid-template-columns: minmax(230px, 1fr) 2.3fr; align-items: start; gap: 16px; }
+    .tf-fila #campoCiclos .lbl { margin-bottom: 8px; }
+    .fuente { padding: 9px 12px; } .f-ic { width: 38px; height: 38px; border-radius: 12px; } .f-ic svg { width: 24px; height: 24px; }
+    html body .fuente b:not(#z) { font-size: 18px !important; }
+  }
   #temasTodos { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--borde-g)); }
   #temasTodos:hover { background: color-mix(in srgb, var(--accent) 12%, var(--surface-2)); }
   #temasLimpiar:hover { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 50%, var(--borde-g)); }
@@ -1116,12 +1134,13 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
           <button class="btn sec mini" type="button" id="temasLimpiar"><svg class="ico-btn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Limpiar</button>
         </div>
       </div>
+      <div class="tf-fila" id="tfFila"><div class="tf-fuentes">
       <div class="lbl-t">¿De dónde salen las preguntas?</div>
       <div class="fuentes" id="fuentes">
         <button type="button" class="fuente on" data-f="libros" style="--f:var(--mat)"><span class="f-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h11.5A2.5 2.5 0 0 1 20 5v13H7a2 2 0 0 0-2 2V3.5a1 1 0 0 1 1-1z" fill="currentColor"/><path d="M5 20a2 2 0 0 1 2-2h13v3.5H7A2 2 0 0 1 5 20z" fill="currentColor" opacity=".45"/><path d="M9 7h7M9 10.5h5" stroke="#10131a" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg></span><b>Libros</b><small id="fnLibros"></small></button>
         <button type="button" class="fuente" data-f="banqueo" style="--f:var(--ccss)"><span class="f-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="14" height="15" rx="2.5" fill="currentColor" opacity=".45"/><rect x="3" y="6" width="14" height="15.5" rx="2.5" fill="currentColor"/><path d="M8 11a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.5M10 17.3h.01" stroke="#10131a" stroke-width="2.1" stroke-linecap="round" fill="none" opacity=".6"/></svg></span><b>Banqueo</b><small id="fnBanqueo"></small></button>
         <button type="button" class="fuente" data-f="seminarios" style="--f:var(--com)"><span class="f-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="19" height="12.5" rx="2" fill="currentColor" opacity=".45"/><path d="M6 12.5 9.5 9l2.5 2.5L17 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="8" cy="18.5" r="2.5" fill="currentColor"/><circle cx="16" cy="18.5" r="2.5" fill="currentColor"/></svg></span><b>Seminarios</b><small id="fnSeminarios"></small></button>
-      </div>
+      </div></div></div>
       <div class="lbl-t">Temas por área</div>
       <div id="temasLista"><p class="vacia" style="margin-top:12px">Cargando temas…</p></div>
     </section>
@@ -2271,7 +2290,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
             (PERS.vocab ? x.voc + ' de sus ' + x.n + ' preguntas serán de sinónimos y antónimos de la sección Vocabulario' : 'Agrega preguntas de sinónimos y antónimos con las palabras de la sección Vocabulario') + '</small></div></div>' : '') + '</div>';
       }).join('');
       nSel += sel;
-      return '<details class="ta" data-a="' + a.k + '" style="--c:' + a.c + ';--ico:url(assets/icons/' + a.ico + '.svg)"' + (PERS.abiertas[a.k] ? ' open' : '') + '><summary><i class="a-ic"></i><span class="ta-tx"><b>' + a.nom + '</b>' +
+      return '<details class="ta' + (tot ? '' : ' sin') + '" data-a="' + a.k + '" style="--c:' + a.c + ';--ico:url(assets/icons/' + a.ico + '.svg)"' + (PERS.abiertas[a.k] && tot ? ' open' : '') + (tot ? '' : ' aria-disabled="true"') + '><summary><i class="a-ic"></i><span class="ta-tx"><b>' + a.nom + '</b>' +
         '<span class="ta-bar" aria-hidden="true"><i style="width:' + (tot ? sel / tot * 100 : 0).toFixed(1) + '%"></i></span></span><span class="cnt' + (sel ? ' on' : '') + '"><b>' + sel + '</b>/' + tot + '<small>temas</small></span><span class="ta-fl">' + ICO_FLECHA + '</span></summary><div class="ta-body">' + cuerpo + '</div></details>';
     }).join('');
     $('temasRes').innerHTML = nErr
@@ -2281,7 +2300,11 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       const f = b.dataset.f, n = cursosLibre().reduce((t, [c]) => t + TEMAS[c].filter(x => x.f === f).length, 0);
       b.classList.toggle('on', !!PERS.fuentes[f]); b.setAttribute('aria-pressed', !!PERS.fuentes[f]);
       b.querySelector('small').textContent = n + (n === 1 ? ' tema' : ' temas');
+      // Sin temas en esa fuente: el botón se desactiva (si estaba elegida, se puede quitar)
+      b.disabled = !n && !PERS.fuentes[f]; b.classList.toggle('vacia', !n);
     });
+    const hayTemas = cursosLibre().some(([c]) => TEMAS[c].some(t => PERS.fuentes[t.f]));
+    $('temasTodos').disabled = !hayTemas; $('temasLimpiar').disabled = !nSel;
     if (libre) {
       // Cuántas preguntas hay con lo que eligió (sin contar Vocabulario)
       const hay = cursosLibre().reduce((t, [c]) => t + P[c].hay, 0);
@@ -2396,7 +2419,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     // En Personalizado el ciclo va arriba, dentro de «Elige tus temas» (ciclo → fuentes → temas)
     const cc = $('campoCiclos');
     if (!ponerModo.casa) ponerModo.casa = { p: cc.parentNode, s: cc.nextElementSibling };
-    if (pers) $('temasCard').insertBefore(cc, $('temasCard').querySelector('.lbl-t'));
+    if (pers) $('tfFila').insertBefore(cc, $('tfFila').firstChild);
     else if (cc.parentNode !== ponerModo.casa.p) ponerModo.casa.p.insertBefore(cc, ponerModo.casa.s);
     $('topSim').hidden = pers; // el personalizado y el libre no entran al ranking
     $('crearTit').textContent = libre ? 'Arma tu simulacro libre' : pers ? 'Personaliza tu simulacro' : 'Crea tu simulacro';
