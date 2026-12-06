@@ -73,7 +73,7 @@
     hoja: { w: 794, h: 1123, arriba: 82, abajo: 60, lado: 46, sep: 28, gap: 13 },  // A4 vertical en px (96 ppp)
     imgAlto: 150,         // alto máximo de un gráfico (px a 96 ppp ≈ 4,2 cm); se achica hasta imgMin si así entra en el hueco
     imgMin: 90,
-    escala: 2             // nitidez de la imagen (2 ≈ 192 ppp)
+    escala: 3.125         // nitidez de la imagen (3,125 = 300 ppp)
   };
   var PX_MM = 794 / 210;
   var FUENTES = ['800 20px "Barlow Condensed"', '600 20px "Barlow Condensed"', '700 20px "Barlow Condensed"', '900 20px "Barlow Condensed"', 'italic 900 20px "Barlow Condensed"', '400 14px Nunito', '700 14px Nunito', '800 14px Nunito', '900 14px Nunito'];
@@ -1020,7 +1020,7 @@
     var BX = { l: MK.x0 + P.mk[0] * Wm, t: MK.y0 + P.mk[1] * Hm, w: (P.mk[2] - P.mk[0]) * Wm, h: (P.mk[3] - P.mk[1]) * Hm };
     var doc = A.doc, logo = logoSvg(A.pal.c);
     for (var f = 0; f < fichas; f++) {
-      var pg = A.nuevaPagina(true); pg.sinCab = true;
+      var pg = A.nuevaPagina(true); pg.sinCab = true; pg.vector = true;
       var h = '', ini = f * porFicha;
       [[MK.x0, MK.y0], [MK.x1, MK.y0], [MK.x1, MK.y1], [MK.x0, MK.y1]].forEach(function (p) { h += '<div class="mk" style="left:' + mm(p[0] - MK.s / 2) + ';top:' + mm(p[1] - MK.s / 2) + ';width:' + mm(MK.s) + ';height:' + mm(MK.s) + '"></div>'; });
       for (var c = 0; c < P.cols; c++) {
@@ -1484,6 +1484,124 @@
     });
     return Promise.all(tareas);
   }
+  // La ficha óptica va en vectorial (líneas y letras nítidas al imprimir, a cualquier tamaño):
+  // se recorre la hoja ya armada y se dibuja cada cuadro, círculo y palabra en su lugar con jsPDF.
+  function fichaVectorial(pdf, pg) {
+    var root = pg.el, W = pg.horizontal ? 297 : 210, R0 = root.getBoundingClientRect(), k = W / R0.width, PT = 72 / 25.4;
+    var win = root.ownerDocument.defaultView;
+    var col = function (s) { var m = String(s || '').match(/rgba?\(([^)]+)\)/); if (!m) return null; var v = m[1].split(',').map(parseFloat); if (v.length > 3) { if (v[3] === 0) return null; v = v.slice(0, 3).map(function (n) { return Math.round(255 - (255 - n) * v[3]); }); } return v; };
+    var X = function (v) { return (v - R0.left) * k; }, Y = function (v) { return (v - R0.top) * k; };
+    var tareas = [];
+    function forma(r, cs, modo) {
+      var x = X(r.left), y = Y(r.top), w = r.width * k, h = r.height * k, rad = parseFloat(cs.borderTopLeftRadius) || 0;
+      if (/%/.test(cs.borderTopLeftRadius) || rad * 2 >= Math.min(r.width, r.height) - 0.5) pdf.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, modo);
+      else if (rad > 0) pdf.roundedRect(x, y, w, h, rad * k, rad * k, modo);
+      else pdf.rect(x, y, w, h, modo);
+    }
+    function trazo(r, cs) {
+      var lados = ['Top', 'Right', 'Bottom', 'Left'].map(function (s) { return { w: parseFloat(cs['border' + s + 'Width']) || 0, c: col(cs['border' + s + 'Color']), st: cs['border' + s + 'Style'] }; });
+      var igual = lados.every(function (l) { return l.w === lados[0].w && l.st === lados[0].st && String(l.c) === String(lados[0].c); });
+      if (igual) {
+        var l = lados[0]; if (!l.w || !l.c || l.st === 'none') return;
+        var bw = l.w * k, rr = { left: r.left + l.w / 2, top: r.top + l.w / 2, width: r.width - l.w, height: r.height - l.w };
+        pdf.setDrawColor(l.c[0], l.c[1], l.c[2]); pdf.setLineWidth(bw);
+        if (l.st === 'dashed') pdf.setLineDashPattern([bw * 2.2, bw * 1.6], 0);
+        forma(rr, cs, 'S'); pdf.setLineDashPattern([], 0);
+        return;
+      }
+      lados.forEach(function (l, i) {
+        if (!l.w || !l.c || l.st === 'none') return;
+        pdf.setFillColor(l.c[0], l.c[1], l.c[2]);
+        var x = X(r.left), y = Y(r.top), w = r.width * k, h = r.height * k, b = l.w * k;
+        if (i === 0) pdf.rect(x, y, w, b, 'F'); else if (i === 1) pdf.rect(x + w - b, y, b, h, 'F');
+        else if (i === 2) pdf.rect(x, y + h - b, w, b, 'F'); else pdf.rect(x, y, b, h, 'F');
+      });
+    }
+    function degradado(r, cs) {
+      var bg = cs.backgroundImage || ''; if (!/gradient/.test(bg)) return;
+      var x = X(r.left), y = Y(r.top), w = r.width * k, h = r.height * k;
+      pdf.setFillColor(0, 0, 0);
+      if (/radial/.test(bg)) { pdf.circle(x + w / 2, y + h / 2, w * 0.25, 'F'); return; }
+      pdf.saveGraphicsState();
+      if (/90deg/.test(bg)) pdf.rect(x, y, w / 2, h, null); else pdf.rect(x, y + h / 2, w, h / 2, null);
+      pdf.clip(); pdf.discardPath();
+      pdf.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 'F');
+      pdf.restoreGraphicsState();
+    }
+    function texto(nodo, cs) {
+      var s = nodo.data, re = /\S+/g, m, rg = root.ownerDocument.createRange();
+      var c = col(cs.color) || [0, 0, 0], peso = parseInt(cs.fontWeight, 10) >= 600, it = cs.fontStyle === 'italic';
+      var fs = parseFloat(cs.fontSize) * k * PT, ls = (parseFloat(cs.letterSpacing) || 0) * k;
+      pdf.setFont('helvetica', peso ? (it ? 'bolditalic' : 'bold') : (it ? 'italic' : 'normal'));
+      pdf.setTextColor(c[0], c[1], c[2]);
+      // Primero se miden todas las palabras: si la letra del PDF es más ancha, todo el texto se achica por igual
+      var pal = [], esc = 1;
+      while ((m = re.exec(s))) {
+        rg.setStart(nodo, m.index); rg.setEnd(nodo, m.index + m[0].length);
+        var r = rg.getBoundingClientRect(); if (!r.width) continue;
+        var t = cs.textTransform === 'uppercase' ? m[0].toUpperCase() : m[0], w = r.width * k;
+        pal.push({ t: t, r: r, w: w });
+        if (t !== '✕' && t !== '✓') { pdf.setFontSize(fs); var tw0 = pdf.getTextWidth(t) + ls * (t.length - 1); if (tw0 > w * 0.94) esc = Math.min(esc, w * 0.94 / tw0); }
+      }
+      pal.forEach(function (p) {
+        var t = p.t, r = p.r, w = p.w, cx = X(r.left + r.width / 2), cy = Y(r.top + r.height / 2);
+        if (t === '✕' || t === '✓') {
+          var a = Math.min(w, r.height * k) * 0.32; pdf.setDrawColor(c[0], c[1], c[2]); pdf.setLineWidth(a * 0.35);
+          if (t === '✕') { pdf.line(cx - a, cy - a, cx + a, cy + a); pdf.line(cx - a, cy + a, cx + a, cy - a); }
+          else pdf.lines([[a * 0.7, a * 0.8], [a * 1.3, -a * 1.8]], cx - a, cy);
+          return;
+        }
+        pdf.setFontSize(fs * esc);
+        var sp = ls * esc, tw = pdf.getTextWidth(t) + sp * (t.length - 1);
+        pdf.text(t, cx - tw / 2, cy, { baseline: 'middle', charSpace: sp });
+      });
+    }
+    function marcaAgua(wm) {
+      var clip = wm.parentNode, r = clip.getBoundingClientRect(), cs = win.getComputedStyle(wm.firstChild), c = col(cs.color) || [220, 220, 220];
+      pdf.saveGraphicsState(); pdf.rect(X(r.left), Y(r.top), r.width * k, r.height * k, null); pdf.clip(); pdf.discardPath();
+      pdf.setFont('helvetica', 'normal'); pdf.setFontSize(parseFloat(cs.fontSize) * k * PT); pdf.setTextColor(c[0], c[1], c[2]);
+      var a = 30 * Math.PI / 180;
+      Array.prototype.forEach.call(wm.children, function (d) {
+        var tn = d.firstChild; if (!tn || tn.nodeType !== 3 || !tn.data) return;
+        var rg = root.ownerDocument.createRange(); rg.setStart(tn, 0); rg.setEnd(tn, 1);
+        var b = rg.getBoundingClientRect(), x0 = X(b.left + b.width / 2), y0 = Y(b.top + b.height / 2);
+        pdf.text(tn.data + tn.data + tn.data, x0, y0, { angle: 30, baseline: 'middle' });
+      });
+      pdf.restoreGraphicsState();
+    }
+    function svg(el) {
+      var r = el.getBoundingClientRect(), x = X(r.left), y = Y(r.top), w = r.width * k, h = r.height * k;
+      tareas.push(new Promise(function (ok) {
+        var im = new Image(), f = 6;
+        im.onload = function () {
+          try { var cv = document.createElement('canvas'); cv.width = Math.round(r.width * f); cv.height = Math.round(r.height * f); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); pdf.addImage(cv.toDataURL('image/png'), 'PNG', x, y, w, h); } catch (e) {}
+          ok();
+        };
+        im.onerror = function () { ok(); };
+        var s = new XMLSerializer().serializeToString(el);
+        if (!/xmlns=/.test(s)) s = s.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+        im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+      }));
+    }
+    (function recorrer(el) {
+      var cs = win.getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      if (el.classList && el.classList.contains('wm')) { try { marcaAgua(el); } catch (e) { console.log('wm', e.message); } return; }
+      if (el.tagName.toLowerCase() === 'svg') { svg(el); return; }
+      var r = el.getBoundingClientRect();
+      if (el !== root && r.width && r.height) {
+        var bg = col(cs.backgroundColor);
+        if (bg) { pdf.setFillColor(bg[0], bg[1], bg[2]); forma(r, cs, 'F'); }
+        degradado(r, cs); trazo(r, cs);
+        if (el.tagName === 'LI') { var bc = col(cs.color) || [0, 0, 0]; pdf.setFillColor(bc[0], bc[1], bc[2]); pdf.circle(X(r.left) - 2, Y(r.top + (parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.3) / 2), 0.45, 'F'); }
+      }
+      Array.prototype.forEach.call(el.childNodes, function (n) {
+        if (n.nodeType === 3) { if (/\S/.test(n.data)) texto(n, cs); }
+        else if (n.nodeType === 1) recorrer(n);
+      });
+    })(root);
+    return Promise.all(tareas);
+  }
   function generar(doc, op, info, avance) {
     return prepararLibrerias().then(function () { return precargar(doc); }).then(function (tam) {
       if (op && op.modelo) doc = Object.assign({}, doc, { modelo: op.modelo });
@@ -1506,6 +1624,10 @@
         var pg = paginas[i];
         if (avance) avance(i + 1, paginas.length);
         if (window.MCPregunta && MCPregunta.grafico) MCPregunta.grafico.fijarColores(pg.el); // gráficos escritos como texto
+        if (pg.vector) {
+          if (i > 0) pdf.addPage('a4', pg.horizontal ? 'l' : 'p');
+          return fichaVectorial(pdf, pg).then(function () { i++; return siguiente(); });
+        }
         return hojaAImagen(pg.el).then(function (img) {
           if (i > 0) pdf.addPage('a4', pg.horizontal ? 'l' : 'p');
           if (pg.horizontal) pdf.addImage(img, 'JPEG', 0, 0, 297, 210, undefined, 'FAST'); else pdf.addImage(img, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
