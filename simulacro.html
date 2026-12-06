@@ -1121,13 +1121,6 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
         <span><b>Libre</b><small>Tú eliges áreas, cursos, temas, preguntas y tiempo</small></span><span class="chip-ff">A tu gusto</span>
       </button>
     </div>
-    <section class="card cursos-card" id="cursosCard" hidden>
-      <div class="tcab-tit">
-        <i class="tcab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" opacity=".4"/><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" opacity=".4"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/></svg></i>
-        <div><h3>Elige áreas y cursos</h3><p class="temas-res" id="cursosRes">Toca un área para marcar todos sus cursos, o elige curso por curso.</p></div>
-      </div>
-      <div id="cursosLista" class="la-lista"></div>
-    </section>
     <section class="card temas-card" id="temasCard" hidden>
       <div class="temas-cab">
         <div class="tcab-tit">
@@ -1148,6 +1141,13 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       </div></div></div>
       <div class="lbl-t">Temas por área</div>
       <div id="temasLista"><p class="vacia" style="margin-top:12px">Cargando temas…</p></div>
+    </section>
+    <section class="card cursos-card" id="cursosCard" hidden>
+      <div class="tcab-tit">
+        <i class="tcab-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" opacity=".4"/><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" opacity=".4"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/></svg></i>
+        <div><h3>Elige áreas y cursos</h3><p class="temas-res" id="cursosRes">Toca un área para marcar todos sus cursos, o elige curso por curso.</p></div>
+      </div>
+      <div id="cursosLista" class="la-lista"></div>
     </section>
     <div class="crear">
       <div class="card ajustes">
@@ -2274,7 +2274,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     if (!TEMAS) { caja.innerHTML = '<p class="vacia" style="margin-top:12px">Cargando temas…</p>'; actualizarEmpezar(); return; }
     const P = plan(), libre = MODO === 'libre';
     let nSel = 0, nErr = 0;
-    caja.innerHTML = libre && !cursosLibre().length ? '<p class="vacia" style="margin-top:12px">Primero elige al menos un curso en «Elige áreas y cursos».</p>' : AREAS.map(a => {
+    caja.innerHTML = libre && !cursosLibre().length ? '<p class="vacia" style="margin-top:12px">Primero elige al menos un curso abajo, en «Elige áreas y cursos».</p>' : AREAS.map(a => {
       const cursos = a.cursos.filter(c => !libre || LIBRE.cursos[c[0]]);
       if (!cursos.length) return '';
       let sel = 0, tot = 0;
