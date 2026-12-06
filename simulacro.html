@@ -967,7 +967,7 @@
   .cursos-card .tf-fila { margin: 14px 0 6px; }
   /* Ciclo y fuentes: títulos a la misma altura y cajas del mismo alto */
   html body .tf-fila #campoCiclos > .lbl:not(#z), html body .temas-card .tf-fila .lbl-t:not(#z), html body .tf-fila .lbl-t:not(#z) { display: flex; align-items: center; gap: 10px; height: 26px; margin: 0 0 8px; color: var(--dim); }
-  .tf-fila #campoCiclos .sel-btn, .tf-fila .fuente { height: 64px; box-sizing: border-box; }
+  @media (min-width: 561px) { .tf-fila #campoCiclos .sel-btn, .tf-fila .fuente { height: 64px; box-sizing: border-box; } }
   html body .tf-fila #campoCiclos > .lbl:not(#z) { margin-bottom: 8px !important; }
   .tf-fila #campoCiclos .sel-ff { margin-top: 0 !important; }
   .tf-fila #campoCiclos { gap: 0; }
