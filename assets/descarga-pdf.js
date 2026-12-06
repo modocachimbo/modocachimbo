@@ -353,7 +353,7 @@
       '.mcpdf .mk{position:absolute;background:#000}' +
       '.mcpdf .fbox{position:absolute;border:2px solid #1593c9}.mcpdf .fvl{position:absolute;width:0;border-left:1.4px solid #1593c9}.mcpdf .fzb{position:absolute}' +
       '.mcpdf .fnm{position:absolute;text-align:right;font:900 10.5px/15px Nunito,Arial;color:#0d6f9a}.mcpdf .fnm.off{color:#c2c7d2}' +
-      '.mcpdf .fbb{position:absolute;border:1.1px solid #3aa9d6;border-radius:50%;font:700 7.4px Nunito,Arial;color:#6cbfe0;display:flex;align-items:center;justify-content:center;background:#fff}.mcpdf .fbb.off{border-color:#d3d8e0;color:#d3d8e0}' +
+      '.mcpdf .fbb{position:absolute;border:1.2px solid #3aa9d6;border-radius:50%;font:700 8px Nunito,Arial;color:#6cbfe0;display:flex;align-items:center;justify-content:center;background:#fff}.mcpdf .fbb.off{border-color:#d3d8e0;color:#d3d8e0}' +
       '.mcpdf .fiz{position:absolute;color:#0d6f9a;font-family:Nunito,Arial;display:flex;flex-direction:column;justify-content:space-between}.mcpdf .fiz>div{margin-top:0!important;margin-bottom:0!important}.mcpdf .fiz .hd{text-align:center;font:900 8.4px/15px Nunito,Arial;letter-spacing:.1em;text-transform:uppercase;color:#0d6f9a;border-bottom:1.1px solid #1593c9}' +
       '.mcpdf .fti{text-align:center}.mcpdf .fti svg{display:block;margin:0 auto 3px}.mcpdf .fti b{display:block;font:800 19px/1 Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#1a1626}' +
       '.mcpdf .fti small{display:block;font:italic 600 9.5px Georgia,serif;color:#1a1626;margin-top:2px}.mcpdf .fti .hi{font:500 16px/1 Nunito,Arial;letter-spacing:.06em;text-transform:uppercase;color:#1a1626;margin-top:5px}' +
@@ -364,15 +364,15 @@
       '.mcpdf .fcod .cc{display:flex;flex-direction:column;align-items:center;gap:3.2px;padding:5px 0;border-right:1.1px solid #1593c9}.mcpdf .fcod .cc:last-child{border-right:0}.mcpdf .fcod .cc.sh{background:#cdeaf7}' +
       '.mcpdf .fcod .cc span{width:15px;height:15px;border:1.1px solid #3aa9d6;border-radius:50%;font:700 8px/13px Nunito,Arial;text-align:center;color:#6cbfe0;background:#fff}' +
       '.mcpdf .fnb{border:1.3px solid #1593c9;margin-bottom:7px}.mcpdf .fnb>div{height:38px;border-bottom:1.1px solid #1593c9;text-align:center}.mcpdf .fnb>div:last-child{border-bottom:0}.mcpdf .fnb span,.mcpdf .ffi span,.mcpdf .fhu span{font:800 7.6px Nunito,Arial;letter-spacing:.1em;text-transform:uppercase;color:#0d6f9a}' +
-      '.mcpdf .fbt{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:end}.mcpdf .ffi{height:92px;text-align:center;border:1.3px solid #1593c9;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;margin-bottom:7px}' +
-      '.mcpdf .fhu{width:92px;height:92px;margin:0;text-align:center;border:1.3px solid #6b7388;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}.mcpdf .fhu span{color:#4a5468}' +
-      '.mcpdf .fde{position:absolute;display:grid;grid-template-columns:1.05fr 1fr;gap:12px;align-items:start}.mcpdf .fdc{text-align:center;padding-top:2px}.mcpdf .fdc svg{display:block;margin:0 auto 5px}' +
+      '.mcpdf .fbt{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:stretch;height:92px}.mcpdf .ffi{height:auto;text-align:center;border:1.3px solid #1593c9;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;margin-bottom:7px}' +
+      '.mcpdf .fhu{width:92px;height:auto;margin:0;text-align:center;border:1.3px solid #6b7388;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}.mcpdf .fhu span{color:#4a5468}' +
+      '.mcpdf .fde{position:absolute;display:grid;grid-template-columns:1fr 1.1fr;gap:12px;align-items:stretch}.mcpdf .fdc{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}.mcpdf .fdc svg{display:block;margin:0 auto 5px}' +
       '.mcpdf .fdc h1{font:800 22px/1 Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.06em;margin:0;text-transform:uppercase;color:#1a1626}.mcpdf .fdc .un{font:800 10px Nunito,Arial;letter-spacing:.08em;color:#0d6f9a;text-transform:uppercase;margin-top:3px}' +
       '.mcpdf .fdc .hr{display:inline-block;margin-top:9px;border:1.4px solid #1593c9;border-radius:4px;padding:3px 14px;font:800 14px/1.1 Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0d6f9a}' +
       '.mcpdf .fdc .sim{font:700 10.5px Nunito,Arial;color:#4a5468;margin-top:5px}' +
-      '.mcpdf .fdi{display:grid;gap:6px}.mcpdf .ib{border:1.3px solid #1593c9;border-radius:5px;overflow:hidden;font-size:8.6px;line-height:1.35;color:#2a3242}.mcpdf .ib .it{background:#1593c9;color:#fff;text-align:center;font:800 10.5px/17px Barlow Condensed,Arial;letter-spacing:.12em;text-transform:uppercase}' +
-      '.mcpdf .ib ul{margin:4px 0 5px;padding:0 8px 0 18px}.mcpdf .ib .ej{padding:2px 8px}.mcpdf .esc{text-align:center;font:800 8.4px Nunito,Arial;letter-spacing:.06em;color:#0d6f9a;text-transform:uppercase}' +
-      '.mcpdf .ej{display:flex;gap:7px;align-items:center;margin-top:2px}.mcpdf .ej i{width:14px;height:14px;border-radius:50%;border:1.1px solid #3aa9d6;display:inline-block;font:900 9px/12px Arial;text-align:center;font-style:normal;color:#000}.mcpdf .ej i.ok{background:#000;border-color:#000}.mcpdf .ej small{font:800 8px Nunito,Arial;color:#0d6f9a;letter-spacing:.06em;text-transform:uppercase;width:58px}' +
+      '.mcpdf .fdi{display:flex;flex-direction:column;justify-content:space-between;gap:5px}.mcpdf .ib{border:1.3px solid #1593c9;border-radius:5px;overflow:hidden;font-size:8.6px;line-height:1.35;color:#2a3242}.mcpdf .ib .it{background:#1593c9;color:#fff;text-align:center;font:800 10.5px/17px Barlow Condensed,Arial;letter-spacing:.12em;text-transform:uppercase}' +
+      '.mcpdf .ib ul{margin:5px 0 6px;padding:0 10px 0 20px;font-size:9.2px;line-height:1.45}.mcpdf .ib .ejs{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:6px 10px}.mcpdf .ib .ej{padding:0;margin:0}.mcpdf .esc{text-align:center;font:800 8.4px Nunito,Arial;letter-spacing:.06em;color:#0d6f9a;text-transform:uppercase}' +
+      '.mcpdf .ej{display:flex;gap:7px;align-items:center;margin-top:2px}.mcpdf .ej i{width:14px;height:14px;border-radius:50%;border:1.1px solid #3aa9d6;display:inline-block;font:900 9px/12px Arial;text-align:center;font-style:normal;color:#000}.mcpdf .ej i.ok{background:#000;border-color:#000}.mcpdf .ej small{font:800 8.4px Nunito,Arial;color:#0d6f9a;letter-spacing:.06em;text-transform:uppercase;width:72px}.mcpdf .ej i{width:15px;height:15px}' +
       '.mcpdf :is(strong,b,em,i,u,sup,sub){color:inherit}.mcpdf .mcq-p :is(strong,b){color:inherit;font-weight:900}' +
       cssModelos();
   }
@@ -1009,7 +1009,7 @@
   }
 
   /* ---------- Ficha óptica (mismas medidas que lee el escáner: assets/ficha-optica.js y assets/opticheck-omr.js) ---------- */
-  var OPTI = { cols: 4, rows: 20, opts: 5, x0: 0.0558, dx: 0.0385, dcol: 0.2522, y0: 0.0292, dy: 0.04938, r: 0.0142, aspect: 0.7254, vlines: [0, 0.2413, 0.4916, 0.7441, 1], mk: [0.35769, 0.29886, 0.96538, 0.95131] };
+  var OPTI = { cols: 4, rows: 20, opts: 5, x0: 0.0558, dx: 0.0385, dcol: 0.2522, y0: 0.0292, dy: 0.04938, r: 0.0150, aspect: 0.75854, vlines: [0, 0.2413, 0.4916, 0.7441, 1], mk: [0.35769, 0.26906, 0.96538, 0.95131] };
   function armarFichas(A, qs) {
     var P = OPTI, porFicha = P.cols * P.rows, fichas = Math.max(1, Math.ceil(qs.length / porFicha));
     var mm = function (v) { return (v * PX_MM).toFixed(2) + 'px'; };
@@ -1049,9 +1049,9 @@
         '<div class="fbt"><div class="ffi"><span>Firma del postulante (dentro del recuadro)</span></div><div class="fhu"><span>Huella índice derecho</span></div></div></div>';
       h += '<div class="fde" style="left:' + mm(BX.l) + ';top:' + mm(10) + ';width:' + mm(BX.w) + ';height:' + mm(BX.t - 12) + '">' +
         '<div class="fdc">' + logo.replace('<svg', '<svg style="height:34px;width:auto"') + '<h1>Simulacro de admisión</h1><div class="un">Modo Cachimbo · Preparación UNJFSC</div>' +
-        '<div class="hr">Hoja de respuestas</div><div class="sim">' + esc(doc.titulo) + (fichas > 1 ? ' · Ficha ' + (f + 1) + ' de ' + fichas : '') + '</div></div>' +
+        '<div class="hr">Hoja de respuestas' + (fichas > 1 ? ' · ' + (f + 1) + ' de ' + fichas : '') + '</div></div>' +
         '<div class="fdi"><div class="ib"><div class="it">Instrucciones</div><ul><li>Usa solo lápiz 2B, no lapicero.</li><li>Rellena el círculo completo y solo uno por pregunta.</li><li>Si te equivocas, borra bien y vuelve a marcar.</li><li>No dobles la hoja ni marques sobre los 4 cuadros negros.</li></ul></div>' +
-        '<div class="ib"><div class="it">Ejemplos de marca</div><div class="ej"><small>Correcto</small><i class="ok"></i></div><div class="ej"><small>Incorrecto</small><i style="border-style:dashed"></i><i style="background:linear-gradient(90deg,#000 50%,#fff 50%)"></i><i style="background:radial-gradient(#000 25%,#fff 30%)"></i><i class="x">✓</i></div></div>' +
+        '<div class="ib"><div class="it">Ejemplos de marca</div><div class="ejs"><div class="ej"><small>Correcto</small><i class="ok"></i></div><div class="ej"><small>Incorrecto</small><i style="border-style:dashed"></i><i class="x">✕</i><i style="background:linear-gradient(90deg,#000 50%,#fff 50%)"></i><i style="background:radial-gradient(#000 25%,#fff 30%)"></i><i class="x">✓</i></div></div></div>' +
         '<div class="esc">Escanéala en Modo Cachimbo › Mis simulacros</div></div></div>';
       // La ficha no lleva cabecera ni márgenes: va sobre toda la hoja
       pg.c.style.left = '0'; pg.c.style.top = '0'; pg.c.style.width = '100%'; pg.c.style.height = '100%';

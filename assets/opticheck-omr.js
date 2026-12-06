@@ -8,8 +8,9 @@ if (window.OMR) return;
 const OMR = (() => {
   const DEFAULT_PROFILE = {cols:4, rows:20, opts:5, x0:0.0558, dx:0.0385, dcol:0.2522, y0:0.0292, dy:0.04938, r:0.0142, aspect:0.7254, vlines:[0,0.2413,0.4916,0.7441,1], hlines:[0,1], ref:'tabla', mk:[0.35769,0.29886,0.96538,0.95131]};
 
-  // Hoja de respuestas Modo Cachimbo (A4 horizontal, una ficha por hoja). Medida sobre el PDF original.
-  const CACHIMBO_PROFILE = {cols:4, rows:20, opts:5, x0:0.05474, dx:0.03859, dcol:0.2528, y0:0.02721, dy:0.04958, r:0.0144, aspect:0.72425, vlines:[0,0.2417,0.4923,0.7453,1], hlines:[0,1], ref:'tabla', mk:[0.35839,0.30028,0.96455,0.95035]};
+  // Hoja de respuestas Modo Cachimbo (A4 horizontal, una ficha por hoja). Medida sobre el PDF original;
+  // 2026-12: recuadro más alto (sube hasta el código del postulante) y burbujas algo más grandes.
+  const CACHIMBO_PROFILE = {cols:4, rows:20, opts:5, x0:0.05474, dx:0.03859, dcol:0.2528, y0:0.02721, dy:0.04958, r:0.0152, aspect:0.75745, vlines:[0,0.2417,0.4923,0.7453,1], hlines:[0,1], ref:'tabla', mk:[0.35839,0.27048,0.96455,0.95035]};
 
   function toGray(img, maxSide){
     const s = Math.min(1, maxSide / Math.max(img.width, img.height));
