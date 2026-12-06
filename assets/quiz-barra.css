@@ -1,0 +1,20 @@
+/* Barra única del quiz (Práctica, Repaso, Fijas): sin título grande ni pie; corazones, «Pregunta N de M», puntos y sonido en una fila con la barrita de avance debajo. */
+#quizHeader .title,.footer{display:none!important}
+.card>.topnav,.card .topnav{margin-bottom:0!important}
+#quizHeader:not([style*="none"]){display:grid!important}
+#quizHeader{grid-template-columns:auto minmax(0,1fr) auto;max-width:100%;box-sizing:border-box;align-items:center;gap:6px 16px;margin:6px 0 10px!important}
+#quizHeader .topbar{display:contents}
+#quizHeader .lives{grid-column:1;grid-row:1}
+#quizHeader .progress-label{grid-column:2;grid-row:1;text-align:center;margin:0!important;font-size:13px!important;color:#cfc8ea!important}
+#quizHeader .stat{grid-column:3;grid-row:1}
+#quizHeader .progress-track{grid-column:1/-1;grid-row:2;height:6px!important;margin:0!important}
+.qp-top{display:flex;align-items:center;gap:10px}
+@media (max-width:640px){
+ #quizHeader{gap:6px 10px}#quizHeader .lives svg,#quizHeader .lives>*{width:14px!important;height:14px!important}#quizHeader .progress-label{font-size:11px!important}#quizHeader .lives{gap:2px!important}#quizHeader{gap:6px 6px}
+ #quizBody .question{padding:14px 16px!important}
+ #quizBody .options{gap:8px!important}
+ #quizBody .options>*{min-height:0!important;padding-top:10px!important;padding-bottom:10px!important}
+ #quizBody .navrow{position:sticky;bottom:0;background:linear-gradient(transparent,#14112a 30%);padding-top:14px}
+}
+
+#quizHeader .stat,#quizHeader .progress-label{white-space:nowrap}
