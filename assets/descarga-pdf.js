@@ -1740,8 +1740,8 @@
       ['reverso', 'Reverso detrás', 'La respuesta en la hoja siguiente, para imprimir a doble cara', true]];
     var o = [['preguntas', 'Preguntas', qs.length + ' preguntas a dos columnas', true, true],
       ['hoja', 'Hoja de respuestas', 'Burbujas para marcar a mano', doc.formato !== 'simulacro'],
-      ['claves', 'Claves', 'Al final, con las respuestas correctas', true]];
-    if (hayMcq && e.ficha !== false) o.splice(1, 0, ['ficha', 'Ficha óptica', qs.length > 80 ? 'Dos hojas horizontales (80 + ' + (qs.length - 80) + ')' : 'Hoja horizontal para calificar con la app', doc.formato === 'simulacro']);
+      ['claves', 'Claves', 'Al final, con las respuestas correctas', doc.formato !== 'simulacro']];
+    if (hayMcq && e.ficha !== false) o.splice(1, 0, ['ficha', 'Ficha óptica', qs.length > 80 ? 'Dos hojas horizontales (80 + ' + (qs.length - 80) + ')' : 'Hoja horizontal para calificar con la app', false]);
     return o;
   }
 
