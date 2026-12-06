@@ -351,19 +351,25 @@
       '.mcpdf .tj .n{position:absolute;right:12px;bottom:8px;font:800 13px Barlow Condensed,Arial;color:#9aa3b5}' +
       /* Ficha óptica */
       '.mcpdf .mk{position:absolute;background:#000}' +
-      '.mcpdf .fbox{position:absolute;border:2px solid ' + t + '}.mcpdf .fvl{position:absolute;width:0;border-left:1.4px solid ' + t + '}.mcpdf .fzb{position:absolute}' +
-      '.mcpdf .fnm{position:absolute;text-align:right;font:900 10.5px/15px Nunito,Arial}.mcpdf .fnm.off{color:#c2c7d2}' +
-      '.mcpdf .fbb{position:absolute;border:1.1px solid #5a6b80;border-radius:50%;font:700 7.4px Nunito,Arial;color:#7d8aa0;display:flex;align-items:center;justify-content:center;background:#fff}.mcpdf .fbb.off{border-color:#d3d8e0;color:#d3d8e0}' +
-      '.mcpdf .fiz{position:absolute}.mcpdf .fiz .tt{font:800 20px/1 Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:14px 0 11px}' +
-      '.mcpdf .fiz .f{border:1.3px solid #b8c0cf;border-radius:8px;padding:4px 9px 21px;margin-bottom:8px;font:900 8.2px Nunito,Arial;color:#6b7388;letter-spacing:.1em;text-transform:uppercase}' +
-      '.mcpdf .fiz .fila{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mcpdf .fiz .dni{display:flex;gap:4px;margin-top:4px}.mcpdf .fiz .dni i{flex:1;height:24px;border:1.1px solid #b8c0cf;border-radius:4px}' +
-      '.mcpdf .fiz .gr{display:flex;gap:7px;margin-top:5px}.mcpdf .fiz .gr span{width:19px;height:19px;border:1.1px solid #5a6b80;border-radius:50%;font:700 8px/17px Nunito,Arial;text-align:center;color:#7d8aa0;letter-spacing:0}' +
-      '.mcpdf .fde{position:absolute}.mcpdf .fde h1{font:800 28px/1 Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.06em;margin:0;text-transform:uppercase}.mcpdf .fde h1 em{font-style:normal;color:var(--c)}' +
-      '.mcpdf .fde .sim{font:600 14px Barlow Condensed,Arial;letter-spacing:.08em;color:#4a5468;text-transform:uppercase;margin-top:4px}' +
-      '.mcpdf .badge{position:absolute;right:0;top:4px;display:inline-flex;align-items:center;gap:6px;border:1.3px solid var(--c);color:var(--o);border-radius:99px;padding:3px 11px;font:900 8.8px Nunito,Arial;letter-spacing:.08em;text-transform:uppercase}.mcpdf .badge i{width:9px;height:9px;background:#000}' +
-      '.mcpdf .instr{display:grid;grid-template-columns:1.55fr 1fr;gap:11px;margin-top:11px}.mcpdf .instr>div{border:1.3px solid #b8c0cf;border-radius:8px;padding:7px 11px;font-size:10px;line-height:1.4}' +
-      '.mcpdf .instr h4{margin:0 0 3px;font:800 12px Barlow Condensed,Arial;letter-spacing:.1em;text-transform:uppercase;color:var(--o)}.mcpdf .instr ul{margin:0;padding-left:14px}' +
-      '.mcpdf .ej{display:flex;gap:8px;align-items:center;margin-top:3px}.mcpdf .ej i{width:17px;height:17px;border-radius:50%;border:1.1px solid #5a6b80;display:inline-block}.mcpdf .ej i.ok{background:#000;border-color:#000}.mcpdf .ej small{font-size:9px;color:#6b7388}' +
+      '.mcpdf .fbox{position:absolute;border:2px solid #1593c9}.mcpdf .fvl{position:absolute;width:0;border-left:1.4px solid #1593c9}.mcpdf .fzb{position:absolute}' +
+      '.mcpdf .fnm{position:absolute;text-align:right;font:900 10.5px/15px Nunito,Arial;color:#0d6f9a}.mcpdf .fnm.off{color:#c2c7d2}' +
+      '.mcpdf .fbb{position:absolute;border:1.1px solid #3aa9d6;border-radius:50%;font:700 7.4px Nunito,Arial;color:#6cbfe0;display:flex;align-items:center;justify-content:center;background:#fff}.mcpdf .fbb.off{border-color:#d3d8e0;color:#d3d8e0}' +
+      '.mcpdf .fiz{position:absolute;color:#0d6f9a}.mcpdf .fiz .lb{font:900 7.8px Nunito,Arial;letter-spacing:.1em;text-transform:uppercase;color:#0d6f9a}' +
+      '.mcpdf .fcab{display:flex;align-items:center;gap:9px;padding-bottom:6px;border-bottom:1.4px solid #1593c9}.mcpdf .fcab b{display:block;font:800 15px/1 Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1a1626}.mcpdf .fcab small{font:700 8.5px Nunito,Arial;color:#4a5468;letter-spacing:.06em}' +
+      '.mcpdf .fbar{margin:7px 0;background:#1593c9;color:#fff;text-align:center;font:800 13px/22px Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:4px}' +
+      '.mcpdf .fbl{display:flex;align-items:center;gap:6px;border:1.3px solid #1593c9;border-radius:5px;padding:5px 8px;margin-bottom:7px}.mcpdf .fbl .bo{width:16px;height:16px;border:1.1px solid #3aa9d6;border-radius:50%;font:700 7.6px/14px Nunito,Arial;text-align:center;color:#6cbfe0}.mcpdf .fbl .au{width:72px;height:16px;border:1.1px solid #3aa9d6;border-radius:3px}' +
+      '.mcpdf .fcod{border:1.3px solid #1593c9;border-radius:5px;padding:5px 8px 7px;margin-bottom:8px}.mcpdf .fcod .cg{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:5px}' +
+      '.mcpdf .fcod .cc{display:flex;flex-direction:column;align-items:center;gap:2.2px;background:#f0f9fd;border-radius:4px;padding:3px 0}.mcpdf .fcod .cw{width:100%;height:17px;border:1.1px solid #3aa9d6;border-radius:3px;background:#fff;margin-bottom:2px}' +
+      '.mcpdf .fcod .cc span{width:13px;height:13px;border:1px solid #3aa9d6;border-radius:50%;font:700 6.8px/11px Nunito,Arial;text-align:center;color:#6cbfe0;background:#fff}' +
+      '.mcpdf .fln{margin-top:13px}.mcpdf .fln i{display:block;height:15px;border-bottom:1.3px solid #1593c9}.mcpdf .fln span{display:block;text-align:center;font:800 7.4px Nunito,Arial;letter-spacing:.12em;text-transform:uppercase;color:#0d6f9a;margin-top:2px}' +
+      '.mcpdf .ffi{margin-top:12px;height:64px;border:1.3px solid #1593c9;border-radius:5px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font:800 7.4px Nunito,Arial;letter-spacing:.12em;text-transform:uppercase;color:#0d6f9a}' +
+      '.mcpdf .fde{position:absolute;display:grid;grid-template-columns:1.05fr 1fr;gap:12px;align-items:start}.mcpdf .fdc{text-align:center;padding-top:2px}.mcpdf .fdc svg{display:block;margin:0 auto 5px}' +
+      '.mcpdf .fdc h1{font:800 22px/1 Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.06em;margin:0;text-transform:uppercase;color:#1a1626}.mcpdf .fdc .un{font:800 10px Nunito,Arial;letter-spacing:.08em;color:#0d6f9a;text-transform:uppercase;margin-top:3px}' +
+      '.mcpdf .fdc .hr{display:inline-block;margin-top:9px;border:1.4px solid #1593c9;border-radius:4px;padding:3px 14px;font:800 14px/1.1 Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0d6f9a}' +
+      '.mcpdf .fdc .sim{font:700 10.5px Nunito,Arial;color:#4a5468;margin-top:5px}' +
+      '.mcpdf .fdi{display:grid;gap:6px}.mcpdf .ib{border:1.3px solid #1593c9;border-radius:5px;overflow:hidden;font-size:8.6px;line-height:1.35;color:#2a3242}.mcpdf .ib .it{background:#1593c9;color:#fff;text-align:center;font:800 10.5px/17px Barlow Condensed,Arial;letter-spacing:.12em;text-transform:uppercase}' +
+      '.mcpdf .ib ul{margin:4px 0 5px;padding:0 8px 0 18px}.mcpdf .ib .ej{padding:2px 8px}.mcpdf .esc{text-align:center;font:800 8.4px Nunito,Arial;letter-spacing:.06em;color:#0d6f9a;text-transform:uppercase}' +
+      '.mcpdf .ej{display:flex;gap:7px;align-items:center;margin-top:2px}.mcpdf .ej i{width:14px;height:14px;border-radius:50%;border:1.1px solid #3aa9d6;display:inline-block;font:900 9px/12px Arial;text-align:center;font-style:normal;color:#000}.mcpdf .ej i.ok{background:#000;border-color:#000}.mcpdf .ej small{font:800 8px Nunito,Arial;color:#0d6f9a;letter-spacing:.06em;text-transform:uppercase;width:58px}' +
       '.mcpdf :is(strong,b,em,i,u,sup,sub){color:inherit}.mcpdf .mcq-p :is(strong,b){color:inherit;font-weight:900}' +
       cssModelos();
   }
@@ -992,11 +998,6 @@
     }
     var ab = qs.map(function (q, i) { return esAbierta(q) ? '<div><b>' + (i + 1) + ')</b> ' + esc(respAbierta(q)) + '</div>' : ''; }).filter(Boolean);
     if (ab.length) A.ancho('<div class="abiertas"><div class="tit" style="font-size:15px">Preguntas abiertas (✎)</div>' + ab.join('') + '</div>', { gap: 12 });
-    var txt = cl.join(''), partes = [];
-    for (var k = 0; k < txt.length; k += 80) partes.push(txt.slice(k, k + 80));
-    A.ancho('<div class="opt"><b>Clave para OptiCheck</b>' + partes.map(function (p, j) {
-      return (partes.length > 1 ? '<small style="font-weight:900">Ficha ' + (j + 1) + ':</small> ' : '') + '<code>' + p.replace(/(.{5})/g, '$1 ').trim() + '</code>';
-    }).join('<br>') + '<p>Copia el texto en OptiCheck → Clave para calificar la ficha óptica. Un guion (-) es una pregunta que no se califica.</p></div>', { gap: 14 });
     if (op && op.puntaje) {
       var filas = op.puntaje.map(function (r) { return '<tr><td>' + esc(r[0]) + ' <span style="color:#6b7388">(' + r[1] + '–' + r[2] + ')</span></td><td></td><td></td><td></td><td></td></tr>'; }).join('');
       A.ancho('<div class="tit" style="font-size:16px;margin-bottom:6px">Tu puntaje</div><table class="punt"><tr><th>' + esc(op.puntajeCol || 'Área') + '</th><th>Correctas</th><th>Incorrectas</th><th>En blanco</th><th>Puntaje</th></tr>' + filas + '<tr><th>Total</th><th></th><th></th><th></th><th></th></tr></table>', { gap: 10 });
@@ -1004,7 +1005,7 @@
     } else A.ancho('<p class="nota">Este material es personal e intransferible: cada descarga lleva un número único que identifica a quien la hizo.</p>');
   }
 
-  /* ---------- Ficha óptica (mismas medidas que la plantilla por defecto de OptiCheck) ---------- */
+  /* ---------- Ficha óptica (mismas medidas que lee el escáner: assets/ficha-optica.js y assets/opticheck-omr.js) ---------- */
   var OPTI = { cols: 4, rows: 20, opts: 5, x0: 0.0558, dx: 0.0385, dcol: 0.2522, y0: 0.0292, dy: 0.04938, r: 0.0142, aspect: 0.7254, vlines: [0, 0.2413, 0.4916, 0.7441, 1], mk: [0.35769, 0.29886, 0.96538, 0.95131] };
   function armarFichas(A, qs) {
     var P = OPTI, porFicha = P.cols * P.rows, fichas = Math.max(1, Math.ceil(qs.length / porFicha));
@@ -1020,7 +1021,7 @@
         var cl = BX.l + P.vlines[c] * BX.w, cw = (P.vlines[c + 1] - P.vlines[c]) * BX.w;
         for (var r = 0; r < P.rows; r++) {
           var cy = BX.t + (P.y0 + r * P.dy) * BX.h, qn = ini + c * P.rows + r + 1, q = qs[qn - 1], off = !q || esAbierta(q);
-          if (r % 2 === 1) h += '<div class="fzb" style="background:' + A.pal.s + ';left:' + mm(cl) + ';top:' + mm(cy - P.dy * BX.h / 2) + ';width:' + mm(cw) + ';height:' + mm(P.dy * BX.h) + '"></div>';
+          if (r % 2 === 1) h += '<div class="fzb" style="background:#e3f4fb;left:' + mm(cl) + ';top:' + mm(cy - P.dy * BX.h / 2) + ';width:' + mm(cw) + ';height:' + mm(P.dy * BX.h) + '"></div>';
           var ax = BX.l + (P.x0 + c * P.dcol) * BX.w, rr = P.r * BX.w;
           h += '<div class="fnm' + (off ? ' off' : '') + '" style="left:' + mm(cl + 0.6) + ';width:' + mm(ax - cl - 0.6 - rr - 0.9) + ';top:' + mm(cy - 2) + '">' + qn + '</div>';
           for (var o = 0; o < P.opts; o++) {
@@ -1031,22 +1032,28 @@
       }
       h += '<div class="fbox" style="left:' + mm(BX.l) + ';top:' + mm(BX.t) + ';width:' + mm(BX.w) + ';height:' + mm(BX.h) + '"></div>';
       P.vlines.slice(1, -1).forEach(function (fx) { h += '<div class="fvl" style="left:' + mm(BX.l + fx * BX.w) + ';top:' + mm(BX.t) + ';height:' + mm(BX.h) + '"></div>'; });
-      h += '<div class="fiz" style="left:' + mm(22) + ';top:' + mm(12) + ';width:' + mm(80) + '">' + logo.replace('<svg', '<svg style="height:30px;width:auto"') +
-        '<div class="tt">Hoja de identificación</div><div class="f">Apellido paterno</div><div class="f">Apellido materno</div><div class="f">Nombres</div>' +
-        '<div class="fila"><div class="f">Aula / Grado</div><div class="f">Fecha</div></div>' +
-        '<div class="f" style="padding-bottom:6px">DNI o código<div class="dni">' + '<i></i>'.repeat(8) + '</div></div>' +
-        '<div class="f">Carrera a la que postula</div><div class="f" style="padding-bottom:6px">Grupo de la carrera<div class="gr"><span>A</span><span>B</span><span>C</span><span>D</span></div></div>' +
-        '<div class="f" style="height:' + mm(20) + '">Firma del postulante</div></div>';
-      h += '<div class="fde" style="left:' + mm(BX.l) + ';top:' + mm(10.5) + ';width:' + mm(BX.w) + '"><h1>Hoja de <em>respuestas</em></h1><div class="sim">' + esc(doc.titulo) + (fichas > 1 ? ' · Ficha ' + (f + 1) + ' de ' + fichas : '') + '</div>' +
-        '<span class="badge"><i></i>Lista para OptiCheck</span>' +
-        '<div class="instr"><div><h4>Instrucciones</h4><ul><li>Usa lápiz 2B. Rellena el círculo completo y una sola alternativa por pregunta.</li><li>Si te equivocas, borra bien y vuelve a marcar.</li><li>No dobles la hoja ni marques sobre los 4 cuadros negros.</li></ul></div>' +
-        '<div><h4>Así se marca</h4><div class="ej"><i class="ok"></i><small>Correcto</small></div><div class="ej"><i style="border-style:dashed"></i><i style="background:linear-gradient(90deg,#000 50%,#fff 50%)"></i><i style="background:radial-gradient(#000 25%,#fff 30%)"></i><small>Incorrecto</small></div></div></div></div>';
+      // Estilo de la hoja de la UNJFSC (líneas celestes) con el logo de Modo Cachimbo
+      var dig = '';
+      for (var dc = 0; dc < 8; dc++) { dig += '<div class="cc"><i class="cw"></i>'; for (var dn = 0; dn < 10; dn++) dig += '<span>' + dn + '</span>'; dig += '</div>'; }
+      h += '<div class="fiz" style="left:' + mm(17) + ';top:' + mm(11) + ';width:' + mm(86) + '">' +
+        '<div class="fcab">' + logo.replace('<svg', '<svg style="height:26px;width:auto"') + '<div><b>Simulacro de admisión</b><small>Preparación UNJFSC</small></div></div>' +
+        '<div class="fbar">Hoja de identificación</div>' +
+        '<div class="fbl"><span class="lb">Bloque</span>' + ['A', 'B', 'C', 'D'].map(function (x) { return '<span class="bo">' + x + '</span>'; }).join('') + '<span class="lb" style="margin-left:auto">Aula</span><i class="au"></i></div>' +
+        '<div class="fcod"><div class="lb">Código del postulante (DNI)</div><div class="cg">' + dig + '</div></div>' +
+        '<div class="fln"><i></i><span>Apellido paterno</span></div><div class="fln"><i></i><span>Apellido materno</span></div><div class="fln"><i></i><span>Nombres</span></div>' +
+        '<div class="ffi"><span>Firma del postulante</span></div></div>';
+      h += '<div class="fde" style="left:' + mm(BX.l) + ';top:' + mm(10) + ';width:' + mm(BX.w) + ';height:' + mm(BX.t - 12) + '">' +
+        '<div class="fdc">' + logo.replace('<svg', '<svg style="height:34px;width:auto"') + '<h1>Simulacro de admisión</h1><div class="un">Modo Cachimbo · Preparación UNJFSC</div>' +
+        '<div class="hr">Hoja de respuestas</div><div class="sim">' + esc(doc.titulo) + (fichas > 1 ? ' · Ficha ' + (f + 1) + ' de ' + fichas : '') + '</div></div>' +
+        '<div class="fdi"><div class="ib"><div class="it">Instrucciones</div><ul><li>Usa solo lápiz 2B, no lapicero.</li><li>Rellena el círculo completo y solo uno por pregunta.</li><li>Si te equivocas, borra bien y vuelve a marcar.</li><li>No dobles la hoja ni marques sobre los 4 cuadros negros.</li></ul></div>' +
+        '<div class="ib"><div class="it">Ejemplos de marca</div><div class="ej"><small>Correcto</small><i class="ok"></i></div><div class="ej"><small>Incorrecto</small><i style="border-style:dashed"></i><i style="background:linear-gradient(90deg,#000 50%,#fff 50%)"></i><i style="background:radial-gradient(#000 25%,#fff 30%)"></i><i class="x">✓</i></div></div>' +
+        '<div class="esc">Escanéala en Modo Cachimbo › Mis simulacros</div></div></div>';
       // La ficha no lleva cabecera ni márgenes: va sobre toda la hoja
       pg.c.style.left = '0'; pg.c.style.top = '0'; pg.c.style.width = '100%'; pg.c.style.height = '100%';
       pg.c.insertAdjacentHTML('beforeend', h);
       // Marca de agua solo en la zona de identificación (no estorba a la lectura de burbujas)
       var wm = pg.el.querySelector('.wm'); wm.style.inset = 'auto'; wm.style.left = mm(-40); wm.style.top = mm(40); wm.style.width = mm(150); wm.style.height = mm(200);
-      var clip = A.D.createElement('div'); clip.style.cssText = 'position:absolute;left:' + mm(18) + ';top:' + mm(58) + ';width:' + mm(88) + ';height:' + mm(132) + ';overflow:hidden;z-index:0';
+      var clip = A.D.createElement('div'); clip.style.cssText = 'position:absolute;left:' + mm(17) + ';top:' + mm(120) + ';width:' + mm(86) + ';height:' + mm(75) + ';overflow:hidden;z-index:0';
       wm.parentNode.insertBefore(clip, wm); clip.appendChild(wm);
       pg.y = [pg.h, pg.h];
     }
@@ -1150,7 +1157,7 @@
       '<div class="datos"><div><small>Preguntas</small><b>' + N + '</b></div><div><small>Tiempo</small><b>' + min + ' min</b></div><div><small>Correcta</small><b>+' + esc(d.ok || '1,00') + '</b></div><div><small>Incorrecta</small><b>−' + esc(d.mal || '0,10') + '</b></div></div>' +
       '<h2>Contenido</h2><table class="cont"><tr class="ar"><td>Área y asignaturas</td><td>Preguntas</td><td>Cantidad</td></tr>' + filas + '</table>' +
       '<h2>Instrucciones</h2><ol class="ins"><li><span>Usa lápiz 2B. Rellena el círculo completo, sin salirte.</span></li><li><span>Una sola alternativa por pregunta; en blanco no suma ni resta.</span></li>' +
-      '<li><span>Marca tus respuestas en la <b>' + (op.ficha ? 'ficha óptica' : 'hoja de respuestas') + '</b>.</span></li><li><span>Califícate con ' + (op.ficha ? '<b>OptiCheck</b> o ' : '') + 'las claves del final.</span></li></ol>' +
+      '<li><span>Marca tus respuestas en la <b>' + (op.ficha ? 'ficha óptica' : 'hoja de respuestas') + '</b>.</span></li><li><span>Califícate ' + (op.ficha ? 'escaneando tu ficha en <b>Mis simulacros</b> o con ' : 'con ') + 'las claves del final.</span></li></ol>' +
       '<div class="alumno"><div>Apellidos y nombres</div><div>Fecha</div></div></div>';
     A.ancho(port, { gap: 0 });
     A.pg = null;
@@ -1603,8 +1610,8 @@
       ['reverso', 'Reverso detrás', 'La respuesta en la hoja siguiente, para imprimir a doble cara', true]];
     var o = [['preguntas', 'Preguntas', qs.length + ' preguntas a dos columnas', true, true],
       ['hoja', 'Hoja de respuestas', 'Burbujas para marcar a mano', doc.formato !== 'simulacro'],
-      ['claves', 'Claves', 'Al final, con la clave para OptiCheck', true]];
-    if (hayMcq && e.ficha !== false) o.push(['ficha', 'Ficha óptica <span class="mcd-tag">OptiCheck</span>', qs.length > 80 ? 'Dos hojas horizontales (80 + ' + (qs.length - 80) + ')' : 'Hoja horizontal para calificar con la app', doc.formato === 'simulacro']);
+      ['claves', 'Claves', 'Al final, con las respuestas correctas', true]];
+    if (hayMcq && e.ficha !== false) o.push(['ficha', 'Ficha óptica', qs.length > 80 ? 'Dos hojas horizontales (80 + ' + (qs.length - 80) + ')' : 'Hoja horizontal para calificar con la app', doc.formato === 'simulacro']);
     return o;
   }
 
