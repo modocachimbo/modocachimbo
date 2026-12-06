@@ -50,7 +50,7 @@
       ['reglas', 'Reglas del duelo', '#crear .reglas'], ['crear', 'Botón Crear duelo', '#btnCrear'], ['codigo', 'Entrar con un código', cercaDe('#codUnirse', '.card')],
       ['mis', 'Mis duelos', cercaDe('#misDuelos', '.card')], ['ranking', 'Top de la semana', cercaDe('#rank', '.card')]],
     repaso: [['inicio', 'Pantalla de inicio', '#startScreen'], ['stats', 'Corazones, preguntas y temas', visible(['#startScreen .rp-stats', '#startScreen .start-info'])],
-      ['temas', 'Temas que entran', '#startScreen .rp-temas'], ['reglas', 'Cómo funciona', '#startScreen .rp-reglas'], ['empezar', 'Botón Empezar', '#btnStart']],
+      ['reglas', 'Cómo funciona', '#startScreen .rp-reglas'], ['empezar', 'Botón Empezar', '#btnStart']],
     fijas: [['inicio', 'Pantalla de inicio', '#startScreen'], ['stats', 'Vidas y preguntas', visible(['#startScreen .rp-stats', '#startScreen .start-info'])],
       ['reglas', 'Cómo funciona', '#startScreen .rp-reglas'], ['empezar', 'Botón Empezar', '#btnStart']],
     simulacro: [['modos', 'Rápido, Personalizado o Libre', '#modos'], ['nombre', 'Nombre del simulacro', '#campoNombre'], ['ciclos', 'Elegir ciclos', '#campoCiclos'],
