@@ -1917,17 +1917,23 @@
     return m[id];
   }
   // Simulacro: al empezar el examen, la página deja window.MC_SIM
-  function registrarSim() {
+  // Mismo orden del PDF y de su ficha óptica (lo usa también el escáner de simulacro.html)
+  function seccionesSim(x) {
+    var secs = x.tipo === 'personalizado'
+      ? porAreaYCurso(x.preguntas, function (q) { return q._curso; })
+      : porAreaYCurso(x.preguntas, function (q) { return q._curso; }, false);
+    secs.forEach(function (s) { if (s.preguntas[0] && conTemas(s.preguntas[0], s.titulo)) s.preguntas = juntarTemas(s.preguntas); });
+    return secs;
+  }
+  // lugar (opcional): dónde va el botón; sin él, junto a Terminar del examen
+  function registrarSim(lugar) {
     if (!window.MC_SIM) return;
     registrar({
       tipo: 'simulacro', area: 'general',
-      lugar: function () { var b = document.getElementById('btnTerminar'); return b && { padre: b.parentNode, antes: b, solo: true, clase: 'btn sec mini', texto: 'PDF' }; },
+      lugar: typeof lugar === 'function' ? lugar : function () { var b = document.getElementById('btnTerminar'); return b && { padre: b.parentNode, antes: b, solo: true, clase: 'btn sec mini', texto: 'PDF' }; },
       datos: function () {
         var x = window.MC_SIM, NOMT = { rapido: 'Simulacro rápido', personalizado: 'Simulacro personalizado', libre: 'Simulacro libre' };
-        var secs = x.tipo === 'personalizado'
-          ? porAreaYCurso(x.preguntas, function (q) { return q._curso; })
-          : porAreaYCurso(x.preguntas, function (q) { return q._curso; }, false);
-        secs.forEach(function (s) { if (s.preguntas[0] && conTemas(s.preguntas[0], s.titulo)) s.preguntas = juntarTemas(s.preguntas); });
+        var secs = seccionesSim(x);
         var nro = dos(numeroSim(x.id));
         return { formato: 'simulacro', tipo: 'simulacro', area: 'general', titulo: x.nombre || 'Simulacro', portada1: 'Simulacro', portada2: '',
           subtitulo: (NOMT[x.tipo] || 'Simulacro') + (x.bloque ? ' · Bloque ' + x.bloque : ''), ciclo: 'Admisión UNJFSC', minutos: x.minutos,
@@ -1937,7 +1943,7 @@
       }
     });
   }
-  document.addEventListener('mc:sim-listo', registrarSim);
+  document.addEventListener('mc:sim-listo', function () { registrarSim(); });
   if (window.MC_SIM) registrarSim();
 
   // Vocabulario: el banco guardado en el teléfono (assets/vocab-banco.js)
@@ -1989,5 +1995,5 @@
     });
   }
 
-  window.MCDescarga = { registrar: registrar, abrir: abrir, generar: generar, cfg: cfg, ESTILO: ESTILO, _porAreaYCurso: porAreaYCurso };
+  window.MCDescarga = { registrar: registrar, abrir: abrir, generar: generar, cfg: cfg, ESTILO: ESTILO, _porAreaYCurso: porAreaYCurso, registrarSim: registrarSim, ordenSim: function (x) { return todas(seccionesSim(x)); } };
 })();

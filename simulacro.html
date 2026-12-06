@@ -476,6 +476,23 @@
     .mis-sim #misSim .mejor { padding: 5px 2px; }
   }
   .ver-sim { width: min(460px, calc(100vw - 24px)); max-height: 80vh; margin: auto; padding: 14px; color: var(--text); background: var(--surface); border: 2px solid var(--borde-g); border-bottom-width: 5px; border-radius: 18px; }
+  .ver-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .ver-pdf:empty { display: none; }
+  .ver-nota { margin: 0 2px 10px; }
+  .etq.pdf { background: var(--oro); color: #1a1400; }
+  .escaner { background: var(--surface-2); border: 2px dashed var(--borde-g); border-radius: 14px; padding: 12px; margin-bottom: 10px; display: grid; gap: 10px; }
+  .esc-paso b { display: block; font-weight: 900; font-size: 15px; } .esc-paso small { color: var(--dim); font-size: 12.5px; font-weight: 700; }
+  .esc-msg { color: var(--warn, #ffb020); font-size: 13px; font-weight: 800; margin: 0; }
+  .esc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 5px; max-height: 260px; overflow-y: auto; scrollbar-width: none; }
+  .esc-grid::-webkit-scrollbar { display: none; }
+  .esc-grid button { display: grid; place-items: center; padding: 4px 0; border-radius: 9px; border: 2px solid var(--borde-g); background: var(--surface); color: var(--text); font-weight: 900; font-size: 14px; line-height: 1.1; }
+  .esc-grid button small { font-size: 10px; color: var(--dim); font-weight: 800; }
+  .esc-grid button.blanco { color: var(--dim); }
+  .esc-grid button.duda { border-color: var(--oro); background: color-mix(in srgb, var(--oro) 18%, var(--surface)); }
+  .esc-fin { display: flex; gap: 8px; justify-content: flex-end; }
+  .esc-res { text-align: center; } .esc-res small { color: var(--dim); font-weight: 800; }
+  .esc-res > b { display: block; font: italic 900 40px/1.1 var(--display); color: var(--accent); } .esc-res > b span { font-size: 18px; color: var(--dim); }
+  .esc-res .vs-cib { justify-content: center; }
   .ver-sim::backdrop { background: rgba(5,3,14,.65); }
   .ver-sim-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
   html body .ver-sim-cab b:not(#z) { font: italic 900 22px/1 var(--display) !important; text-transform: uppercase; }
@@ -1131,7 +1148,12 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
           <h3><i class="h-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></i>Mis simulacros</h3>
           <ul class="lista" id="misSim"><li class="vacia">Cargando…</li></ul>
         </div>
-        <dialog class="ver-sim" id="verSim"><div class="ver-sim-cab"><b id="verSimTit"></b><button type="button" class="sel-x" id="verSimX" aria-label="Cerrar">×</button></div><ul id="verSimL"></ul></dialog>
+        <dialog class="ver-sim" id="verSim"><div class="ver-sim-cab"><b id="verSimTit"></b><button type="button" class="sel-x" id="verSimX" aria-label="Cerrar">×</button></div>
+          <div class="ver-acc"><span id="verSimPdf" class="ver-pdf"></span><button type="button" class="btn sec mini rep" id="verSimEsc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span>Escanear ficha</span></button><a class="btn sec mini rep" id="verSimRep" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/></svg><span>Repetir</span></a></div>
+          <p class="nota ver-nota">Descarga el PDF con su ficha óptica, rinde en papel y luego escanea la ficha: se califica sola y se guarda como un intento (no entra al ranking).</p>
+          <div class="escaner" id="escaner" hidden></div>
+          <ul id="verSimL"></ul></dialog>
+        <input type="file" id="fichaFoto" accept="image/*" capture="environment" hidden>
       </div>
     </div>
     <!-- Top simulacro: igual al del inicio, a todo el ancho al final -->
@@ -1757,19 +1779,122 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   $('verSim').addEventListener('click', e => { if (e.target === $('verSim')) $('verSim').close(); });
   $('misSim').addEventListener('click', e => {
     const b = e.target.closest('[data-ver]'); if (!b) return;
-    $('verSimTit').textContent = b.dataset.nom;
+    abrirVer(b.dataset.ver, b.dataset.nom, b.hasAttribute('data-escanear'));
+  });
+  // Ver un simulacro: sus intentos, su PDF con ficha óptica y el escáner
+  let VER = null;   // { id, sim, preguntas (orden original), orden (orden del PDF) }
+  function abrirVer(id, nom, escanear) {
+    VER = { id };
+    $('verSimTit').textContent = nom;
+    $('verSimRep').href = 'simulacro.html?repetir=' + encodeURIComponent(id);
+    $('verSimPdf').innerHTML = ''; $('escaner').hidden = true; $('escaner').innerHTML = '';
     $('verSimL').innerHTML = '<li class="vacia">Cargando…</li>';
     $('verSim').showModal();
-    cliente().then(c => c.from('simulacro_intentos').select('puntaje,maximo,correctas,incorrectas,blancos,segundos,areas,creado').eq('simulacro', b.dataset.ver).order('creado', { ascending: false }).limit(20))
+    pintarIntentos(id);
+    const listo = cargarVer(id);
+    if (escanear) listo.then(() => empezarEscaner(), () => {});
+  }
+  function pintarIntentos(id) {
+    cliente().then(c => c.from('simulacro_intentos').select('puntaje,maximo,correctas,incorrectas,blancos,segundos,areas,creado').eq('simulacro', id).order('creado', { ascending: false }).limit(20))
       .then(r => {
         if (r.error) throw r.error;
         const L = r.data || [];
-        $('verSimL').innerHTML = !L.length ? '<li class="vacia">Todavía no hay intentos guardados.</li>' : L.map((x, i) => '<li><div class="vs-top"><span class="vs-n">Intento ' + (L.length - i) + '</span><span class="vs-f">' + fecha(x.creado) + ' · ' + Math.round((+x.segundos || 0) / 60) + ' min</span><b class="vs-p">' + num1(+x.puntaje || 0) + '<small>/' + num1(+x.maximo || 0) + '</small></b></div>' +
+        $('verSimL').innerHTML = !L.length ? '<li class="vacia">Todavía no hay intentos guardados.</li>' : L.map((x, i) => '<li><div class="vs-top"><span class="vs-n">Intento ' + (L.length - i) + '</span><span class="vs-f">' + fecha(x.creado) + ' · ' + (x.segundos ? Math.round(x.segundos / 60) + ' min' : 'en papel') + '</span><b class="vs-p">' + num1(+x.puntaje || 0) + '<small>/' + num1(+x.maximo || 0) + '</small></b></div>' +
           '<div class="vs-cib"><span class="g">✓ ' + (x.correctas || 0) + '</span><span class="r">✗ ' + (x.incorrectas || 0) + '</span><span class="n">– ' + (x.blancos || 0) + '</span></div>' +
           (x.areas ? '<div class="vs-areas">' + AREAS.filter(a => x.areas[a.k]).map(a => '<span style="--c:' + a.c + '">' + esc(a.nom) + ' <b>' + num1(+x.areas[a.k].p || 0) + '</b></span>').join('') + '</div>' : '') + '</li>').join('');
       })
       .catch(() => { $('verSimL').innerHTML = '<li class="vacia">No se pudo cargar. Revisa tu conexión.</li>'; });
+  }
+  // Preguntas del simulacro en su orden original (sin mezclar alternativas): así el PDF y el escáner coinciden
+  async function cargarVer(id) {
+    const v = VER;
+    const r = await cliente().then(c => c.from('simulacros').select('id,nombre,ciclos,bloque,carrera,minutos,preguntas,personalizado,libre').eq('id', id).maybeSingle());
+    if (!r || r.error || !r.data) throw new Error('sin datos');
+    const lista = (await cargarRefs(r.data.preguntas || [])).map(q => Object.assign({}, q));
+    if (window.MCPregunta) MCPregunta.rangos(lista);
+    if (VER !== v) return;
+    const tipo = r.data.libre ? 'libre' : r.data.personalizado ? 'personalizado' : 'rapido';
+    v.sim = r.data; v.preguntas = lista; v.tipo = tipo;
+    v.orden = window.MCDescarga && MCDescarga.ordenSim ? MCDescarga.ordenSim({ preguntas: lista, tipo }) : lista;
+    // El PDF en papel lleva su propia referencia: «simulacro/<id>/papel» (así se sabe que se puede escanear)
+    window.MC_SIM = { id: id + '/papel', nombre: r.data.nombre, tipo, bloque: r.data.bloque, carrera: r.data.carrera || '', minutos: r.data.minutos, preguntas: lista };
+    if (window.MCDescarga && MCDescarga.registrarSim) MCDescarga.registrarSim(() => ({ padre: $('verSimPdf'), solo: true, clase: 'btn mini', texto: 'Descargar PDF' }));
+  }
+  $('verSimPdf').addEventListener('click', () => { if (VER) marcarPapel(VER.id); }, true);
+  // Simulacros con PDF descargado desde Ver: en este equipo y, con supabase/183, en la cuenta
+  let PAPEL = {};
+  try { PAPEL = JSON.parse(localStorage.getItem('mc_sim_papel') || '{}') || {}; } catch (e) {}
+  function marcarPapel(id) { PAPEL[id] = 1; try { localStorage.setItem('mc_sim_papel', JSON.stringify(PAPEL)); } catch (e) {} }
+  function traerPapel() { return rpc('sims_en_papel').then(L => { (L || []).forEach(x => { PAPEL[x.simulacro || x] = 1; }); }, () => {}); }
+
+  /* ---------- Escáner de la ficha óptica (assets/ficha-optica.js) ---------- */
+  let ESC = null;   // { resp: [], dudas: {}, ficha, fichas }
+  $('verSimEsc').addEventListener('click', () => { if (VER && VER.orden) empezarEscaner(); else if (VER) $('verSimEsc').disabled = true, cargarVer(VER.id).then(empezarEscaner).finally(() => { $('verSimEsc').disabled = false; }); });
+  function empezarEscaner() {
+    const N = VER.orden.length, fichas = Math.max(1, Math.ceil(N / 80));
+    ESC = { resp: new Array(N).fill(null), dudas: {}, ficha: 0, fichas };
+    pintarEscaner();
+  }
+  function pintarEscaner(msg) {
+    const e = $('escaner'); e.hidden = false;
+    const fx = ESC.fichas > 1 ? ' ' + (ESC.ficha + 1) + ' de ' + ESC.fichas : '';
+    e.innerHTML = '<div class="esc-paso"><b>Escanea tu ficha' + fx + '</b><small>Pon la hoja en una mesa, con buena luz, y que se vean los 4 cuadros negros de las esquinas.</small></div>' +
+      (msg ? '<p class="esc-msg">' + esc(msg) + '</p>' : '') +
+      '<button type="button" class="btn" id="escFoto"><svg class="ico-btn" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Tomar o subir foto</button>';
+    $('escFoto').addEventListener('click', () => $('fichaFoto').click());
+    e.scrollIntoView({ block: 'nearest' });
+  }
+  $('fichaFoto').addEventListener('change', async () => {
+    const f = $('fichaFoto').files[0];
+    if (!f || !ESC) { $('fichaFoto').value = ''; return; }
+    $('escaner').innerHTML = '<p class="esc-msg">Leyendo tu ficha…</p>';
+    try {
+      const img = await MCFicha.abrirFoto(f);
+      const r = MCFicha.leer(img, { ficha: ESC.ficha, total: ESC.resp.length });
+      if (!r.ok) { pintarEscaner(r.mensaje); return; }
+      r.resp.forEach((k, i) => { if (i >= ESC.ficha * 80) ESC.resp[i] = k; });
+      r.dudas.concat(r.dobles).forEach(i => { ESC.dudas[i] = 1; });
+      if (ESC.ficha + 1 < ESC.fichas) { ESC.ficha++; pintarEscaner('Ficha ' + ESC.ficha + ' lista.'); return; }
+      pintarRevisionFicha();
+    } catch (err) { pintarEscaner('No se pudo leer la foto. Prueba con otra.'); }
+    finally { $('fichaFoto').value = ''; }   // se limpia al final: así se puede volver a elegir la misma foto
   });
+  // Revisión: el alumno ve lo leído y puede corregir tocando cada pregunta (A → B → … → E → en blanco)
+  function pintarRevisionFicha() {
+    const n = Object.keys(ESC.dudas).length;
+    $('escaner').innerHTML = '<div class="esc-paso"><b>Revisa tus respuestas</b><small>' + (n ? 'Las amarillas no se leyeron bien: tócalas para corregir.' : 'Toca una pregunta si algo no se leyó bien.') + '</small></div>' +
+      '<div class="esc-grid" id="escGrid">' + ESC.resp.map((k, i) => '<button type="button" data-i="' + i + '" class="' + (ESC.dudas[i] ? 'duda' : '') + (k == null ? ' blanco' : '') + '"><small>' + (i + 1) + '</small>' + (k == null ? '–' : 'ABCDE'[k]) + '</button>').join('') + '</div>' +
+      '<div class="esc-fin"><button type="button" class="btn sec mini" id="escOtra">Otra foto</button><button type="button" class="btn" id="escGuardar">Calificar y guardar</button></div>';
+    $('escOtra').addEventListener('click', empezarEscaner);
+    $('escGuardar').addEventListener('click', guardarEscaneo);
+    $('escGrid').addEventListener('click', e => {
+      const b = e.target.closest('[data-i]'); if (!b) return;
+      const i = +b.dataset.i, k = ESC.resp[i], nk = k == null ? 0 : k >= 4 ? null : k + 1;
+      ESC.resp[i] = nk; delete ESC.dudas[i];
+      b.className = nk == null ? 'blanco' : ''; b.lastChild.textContent = nk == null ? '–' : 'ABCDE'[nk];
+    });
+  }
+  function guardarEscaneo() {
+    const sim = VER.sim, b = BLOQ.filter(x => x.id === sim.bloque)[0] || BLOQ[0], P = b.puntos || {}, areas = {};
+    let total = 0, max = 0, C = 0, I = 0, B = 0;
+    AREAS.forEach(a => { areas[a.k] = { c: 0, i: 0, b: 0, p: 0 }; });
+    VER.orden.forEach((q, i) => {
+      const ar = AREA_DE[q._curso]; if (!ar) return;
+      const a = areas[ar.k], pts = +P[ar.k] || 0, r = ESC.resp[i];
+      max += pts;
+      if (r == null) { a.b++; B++; } else if (r === q.correct) { a.c++; C++; a.p += pts; } else { a.i++; I++; a.p -= PENALIDAD; }
+    });
+    AREAS.forEach(a => { areas[a.k].p = Math.round(areas[a.k].p * 10) / 10; total += areas[a.k].p; });
+    total = Math.round(total * 10) / 10;
+    const btn = $('escGuardar'); btn.disabled = true; btn.textContent = 'Guardando…';
+    rpc('guardar_simulacro', { p: { id: VER.id, nombre: sim.nombre, ciclos: sim.ciclos, bloque: sim.bloque, carrera: sim.carrera, minutos: sim.minutos,
+      puntaje: total, maximo: max, correctas: C, incorrectas: I, blancos: B, segundos: 0, areas, personalizado: !!sim.personalizado, libre: !!sim.libre } })
+      .then(() => {
+        $('escaner').innerHTML = '<div class="esc-res"><small>Tu puntaje</small><b>' + num1(total) + '<span>/' + num1(max) + '</span></b><div class="vs-cib"><span class="g">✓ ' + C + '</span><span class="r">✗ ' + I + '</span><span class="n">– ' + B + '</span></div><p class="nota">Guardado como un intento en papel. No entra al ranking.</p></div>';
+        ESC = null; pintarIntentos(VER.id); pintarMisSimulacros();
+      }, () => { btn.disabled = false; btn.textContent = 'Calificar y guardar'; alertaEsc('No se pudo guardar. Revisa tu conexión e inténtalo otra vez.'); });
+  }
+  function alertaEsc(t) { const p = document.createElement('p'); p.className = 'esc-msg'; p.textContent = t; $('escaner').prepend(p); }
   // Nombre por defecto: Simulacro #1, #2… (cuántos simulacros tiene + 1), si el alumno no lo cambió
   let N_SIM = 0, NOM_AUTO = '';
   function sugerirNombre() {
@@ -1784,6 +1909,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   }
   function pintarMisSimulacros() {
     const caja = $('misSim');
+    if (!pintarMisSimulacros.papel) { pintarMisSimulacros.papel = 1; traerPapel().then(() => pintarMisSimulacros()); return; }
     const leer = (c, cols) => c.from('simulacros').select(cols).order('actualizado', { ascending: false }).limit(30);
     // "libre" existe desde supabase/45-simulacro-libre.sql; sin esa columna se lee como antes
     cliente().then(c => leer(c, 'id,nombre,ciclos,intentos,mejor,actualizado,personalizado,libre')
@@ -1795,10 +1921,11 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
         if (!L.length) { caja.innerHTML = '<li class="vacia">Aquí aparecerán los simulacros que termines, para repetirlos cuando quieras.</li>'; return; }
         const rap = L.filter(x => !x.personalizado).map(x => +x.mejor || 0);
         if (rap.length) { MEJOR = Math.max.apply(null, rap); pintarMejor(); }
-        caja.innerHTML = L.map(s => '<li><span class="mejor"><b>' + num1(+s.mejor || 0) + '</b><small>mejor</small></span><div><b>' + esc(s.nombre) + (s.libre ? '<span class="etq">Libre</span>' : s.personalizado ? '<span class="etq">Personalizado</span>' : '') + '</b><small>' + esc((s.ciclos || []).join(', ')) + ' · ' +
+        caja.innerHTML = L.map(s => '<li><span class="mejor"><b>' + num1(+s.mejor || 0) + '</b><small>mejor</small></span><div><b>' + esc(s.nombre) + (s.libre ? '<span class="etq">Libre</span>' : s.personalizado ? '<span class="etq">Personalizado</span>' : '') + (PAPEL[s.id] ? '<span class="etq pdf">PDF</span>' : '') + '</b><small>' + esc((s.ciclos || []).join(', ')) + ' · ' +
           s.intentos + (s.intentos === 1 ? ' intento' : ' intentos') + ' · ' + fecha(s.actualizado) + '</small></div>' +
           '<button type="button" class="btn sec mini rep ver" data-ver="' + esc(s.id) + '" data-nom="' + esc(s.nombre) + '" aria-label="Ver intentos de ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Ver</span></button>' +
-          '<a class="btn sec mini rep" href="simulacro.html?repetir=' + encodeURIComponent(s.id) + '" aria-label="Repetir ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/></svg><span>Repetir</span></a></li>').join('');
+          (PAPEL[s.id] ? '<button type="button" class="btn sec mini rep esc" data-ver="' + esc(s.id) + '" data-nom="' + esc(s.nombre) + '" data-escanear aria-label="Escanear la ficha de ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span>Escanear</span></button>'
+            : '<a class="btn sec mini rep" href="simulacro.html?repetir=' + encodeURIComponent(s.id) + '" aria-label="Repetir ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/></svg><span>Repetir</span></a>') + '</li>').join('');
       })
       .catch(() => { caja.innerHTML = '<li class="vacia">No se pudo cargar tu lista.</li>'; });
   }
@@ -2725,5 +2852,6 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
 <script src="assets/tutorial.js" defer></script>
 <script src="assets/sonido.js"></script>
 <script src="assets/descarga-pdf.js" defer></script>
+<script src="assets/ficha-optica.js" defer></script>
 </body>
 </html>
