@@ -292,6 +292,24 @@
   .dc-p s { opacity: .6; font-size: 12px; margin-right: 6px; }
   .dc-t, .dc-x2 { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); padding: 3px 10px; border-radius: 99px; font: 900 11px Nunito, sans-serif; white-space: nowrap; background: #2b1d4f; color: #E4CCFF; border: 1px solid #6a3fd0; }
   .dc-x2 { background: linear-gradient(90deg, #FFC800, #FF9600); color: #2a1600; border: 0; font: italic 800 15px/1 'Barlow Condensed', sans-serif; padding: 4px 12px; box-shadow: 0 0 14px rgba(255,200,0,.5); }
+  /* Pestañas: una sección a la vez */
+  .tnav button { padding: 8px 16px; border-radius: 99px; border: 1.5px solid var(--b); background: rgba(21,17,39,.7); font: 800 14px Nunito, sans-serif; color: var(--d); display: inline-flex; align-items: center; gap: 6px; }
+  .tnav button.on { background: var(--l); border-color: var(--l); color: var(--lt); }
+  .tnav button i { font-style: normal; font: italic 800 13px/1 'Barlow Condensed', sans-serif; padding: 3px 6px; border-radius: 99px; background: var(--rosa); color: #2a0414; }
+  .tnav button i:empty { display: none; }
+  body[data-tab="pdf"] #planes, body[data-tab="pdf"] #ofPlanes, body[data-tab="pdf"] #amigos, body[data-tab="pdf"] #detalle, body[data-tab="pdf"] #comparar, body[data-tab="pdf"] #secDia, body[data-tab="pdf"] .periodo,
+  body[data-tab="dia"] #planes, body[data-tab="dia"] #ofPlanes, body[data-tab="dia"] #amigos, body[data-tab="dia"] #detalle, body[data-tab="dia"] #comparar, body[data-tab="dia"] #secExtras, body[data-tab="dia"] .barra,
+  body[data-tab="planes"] #secExtras, body[data-tab="planes"] #secDia { display: none !important; }
+  @media (max-width: 600px) { .tnav { flex-wrap: nowrap; gap: 6px; } .tnav button { padding: 7px 10px; font-size: 12.5px; white-space: nowrap; gap: 4px; } .tnav button i { font-size: 11.5px; padding: 2px 4px; } }
+  /* Menos espacio: héroe más bajo, sin títulos repetidos (ya está la pestaña), sin pasos en Diamantes */
+  .hero { margin-bottom: 10px; padding-top: 4px; } .hero h1 { font-size: 38px; } .hero p { margin-top: 4px; }
+  body[data-tab="pdf"] #secExtras > h3.sec, body[data-tab="dia"] #secDia > h3.sec, body[data-tab="dia"] .pasos { display: none !important; }
+  .barra .sec-of { margin: 0; flex: 0 1 auto; } .barra .sec-of .of-c { flex: 0 1 auto; }
+  .sec-of { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 16px; max-width: 1100px; }
+  .sec-of:empty { display: none; }
+  .sec-of .of-c { flex: 0 1 420px; padding: 9px 12px; }
+  .sec-of .of-ic { width: 34px; height: 34px; }
+  .sec-of .of-pc { font-size: 26px; }
 </style>
 </head>
 <body>
@@ -307,7 +325,7 @@
     <span class="kick">Premium</span>
     <h1>Premium <em>Modo Cachimbo</em></h1>
     <p>Planes, descargas PDF y diamantes en un solo lugar. Lo del ciclo pasado es gratis para siempre.</p>
-    <nav class="tnav" aria-label="Secciones"><a href="#planes">Planes</a><a href="#secExtras" id="navPdf">Descargas PDF</a><a href="#secDia">Diamantes</a></nav>
+    <nav class="tnav" role="tablist" aria-label="Secciones"><button type="button" data-t="planes" class="on">Planes<i id="ofbPlanes"></i></button><button type="button" data-t="pdf" id="navPdf">Descargas PDF<i id="ofbPdf"></i></button><button type="button" data-t="dia">Diamantes<i id="ofbDia"></i></button></nav>
   </section>
 
   <div class="pasos">
@@ -333,6 +351,7 @@
       <button type="submit" id="cuBt">Aplicar</button>
     </form>
     <div class="cupon-msg" id="cuMsg" role="status"></div>
+    <div class="sec-of" id="ofPlanes"></div>
   </div>
 
   <section class="ofertas" id="ofertas" hidden></section>
@@ -342,12 +361,14 @@
   <section id="secExtras" hidden>
   <h3 class="sec">Descargas PDF</h3>
   <p class="sec">Se compran aparte, con cualquier plan. Paquetes de 30 días.</p>
+  <div class="sec-of" id="ofPdf"></div>
   <div class="extras" id="extras"></div>
   </section>
 
   <section id="secDia">
   <h3 class="sec">Diamantes</h3>
   <p class="sec">Para potenciadores, cofres y skins de la Tienda. Se recargan a tu cuenta con Yape.</p>
+  <div class="sec-of" id="ofDia"></div>
   <div class="dias" id="dias"></div>
   </section>
 
@@ -481,17 +502,31 @@
     var d = Math.floor(fin / 864e5), hr = Math.floor(fin % 864e5 / 36e5);
     return d > 0 ? 'Termina en ' + d + ' d ' + hr + ' h' : 'Termina en ' + hr + ' h ' + Math.floor(fin % 36e5 / 6e4) + ' min';
   }
-  function pintarOfertas() {
-    var l = MCPlanes.vigentes(CFG).filter(function (o) { return o.tipo !== 'doble' || DOBLE; });
-    var caja = document.getElementById('ofertas');
-    caja.hidden = !l.length;
-    caja.innerHTML = l.map(function (o) {
-      var q = quedan(o.hasta);
-      return '<div class="of-c of-' + o.tipo + '"><span class="of-ic"><svg viewBox="0 0 24 24">' + OF_IC[o.tipo] + '</svg></span>' +
-        '<span class="of-tx"><small>' + OF_NOM[o.tipo] + '</small><b>' + esc(o.texto || 'Oferta') + '</b>' + (q ? '<i>' + q + '</i>' : '') + '</span>' +
-        '<span class="of-pc">' + (o.tipo === 'doble' ? 'x2' : '-' + o.pct + '%') + '</span></div>';
-    }).join('');
+  function chip(o) {
+    var q = quedan(o.hasta);
+    return '<div class="of-c of-' + o.tipo + '"><span class="of-ic"><svg viewBox="0 0 24 24">' + OF_IC[o.tipo] + '</svg></span>' +
+      '<span class="of-tx"><b>' + esc(o.texto || 'Oferta') + '</b>' + (q ? '<i>' + q + '</i>' : '') + '</span>' +
+      '<span class="of-pc">' + (o.tipo === 'doble' ? 'x2' : '-' + o.pct + '%') + '</span></div>';
   }
+  // Cada oferta sale en su sección (la General en todas); en la pestaña, un puntito si hay oferta
+  function pintarOfertas() {
+    var l = MCPlanes.vigentes(CFG), g = l.filter(function (o) { return o.tipo === 'general'; });
+    function de(t) { var x = l.filter(function (o) { return o.tipo === t; }); var m = x.concat(g).sort(function (a, b) { return b.pct - a.pct; })[0]; return m ? [m] : []; }
+    var dia = de('diamantes').concat(DOBLE ? l.filter(function (o) { return o.tipo === 'doble'; }) : []);
+    [['ofPlanes', 'ofbPlanes', de('planes')], ['ofPdf', 'ofbPdf', de('pdf')], ['ofDia', 'ofbDia', dia]].forEach(function (x) {
+      document.getElementById(x[0]).innerHTML = x[2].map(chip).join('');
+      document.getElementById(x[1]).textContent = x[2].length ? (x[2][0].tipo === 'doble' ? 'x2' : '-' + x[2][0].pct + '%') : '';
+    });
+  }
+  // Pestañas: Planes · Descargas PDF · Diamantes (una a la vez; #pdf o #diamantes en la dirección)
+  var TAB = location.hash === '#pdf' ? 'pdf' : location.hash === '#diamantes' ? 'dia' : 'planes';
+  function verTab(t) {
+    TAB = t; document.body.setAttribute('data-tab', t);
+    document.querySelectorAll('.tnav button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); b.setAttribute('aria-selected', b.dataset.t === t); });
+    try { history.replaceState(null, '', location.pathname + location.search + (t === 'planes' ? '' : t === 'pdf' ? '#pdf' : '#diamantes')); } catch (e) {}
+  }
+  document.querySelectorAll('.tnav button').forEach(function (b) { b.onclick = function () { verTab(b.dataset.t); }; });
+  verTab(TAB);
   // Recargas de diamantes (los mismos paquetes de tienda.html · PAQ). Se pagan en la Tienda de potenciadores.
   var DIAS = [{ n: 50, s: 1, f: 'bandeja' }, { n: 110, s: 2, f: 'bolsa', tag: '+10%' }, { n: 300, s: 5, f: 'saco', tag: 'Popular' },
     { n: 650, s: 10, f: 'cofre', tag: '+30%' }, { n: 1050, s: 15, f: 'carrito', tag: '+40%' }, { n: 2000, s: 25, f: 'mina', tag: 'Mejor precio' }];
@@ -629,7 +664,7 @@
     // precios.html?acc=total&p=ciclo&a=… (candados) → abre la compra de ese plan
     // Sin internet va con Leyenda; Descargas PDF → baja a los paquetes para que elija uno
     if (PEDIDO === 'offline') PEDIDO = 'total';
-    if (PEDIDO === 'descarga') { PEDIDO = null; var se = document.getElementById('secExtras'); if (se && !se.hidden) se.scrollIntoView({ behavior: 'smooth' }); }
+    if (PEDIDO === 'descarga') { PEDIDO = null; verTab('pdf'); }
     if (PEDIDO && /^(area|total)$/.test(PEDIDO)) { var id = PEDIDO; PEDIDO = null; comprar(id); }
   });
 })();
