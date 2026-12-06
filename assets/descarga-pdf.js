@@ -1001,6 +1001,9 @@
     }
     var ab = qs.map(function (q, i) { return esAbierta(q) ? '<div><b>' + (i + 1) + ')</b> ' + esc(respAbierta(q)) + '</div>' : ''; }).filter(Boolean);
     if (ab.length) A.ancho('<div class="abiertas"><div class="tit" style="font-size:15px">Preguntas abiertas (✎)</div>' + ab.join('') + '</div>', { gap: 12 });
+    // Simulacro con ficha óptica: cómo calificarla escaneándola en la app (ya tiene estas claves)
+    if (A.doc.formato === 'simulacro' && A.op && A.op.ficha) A.ancho('<div class="opt"><b>Califica tu ficha óptica escaneándola</b><p style="font-size:11.5px;margin-top:4px">En Modo Cachimbo entra a <span style="font-weight:900;color:#1a1626">Simulacro → Mis simulacros → Ver → Escanear ficha</span> y toma una foto de tu hoja de respuestas con los 4 cuadros negros a la vista. ' +
+      'La app ya tiene estas claves: lee tus marcas, te muestra cuáles acertaste y guarda tu puntaje.</p></div>', { gap: 14 });
     if (op && op.puntaje) {
       var filas = op.puntaje.map(function (r) { return '<tr><td>' + esc(r[0]) + ' <span style="color:#6b7388">(' + r[1] + '–' + r[2] + ')</span></td><td></td><td></td><td></td><td></td></tr>'; }).join('');
       A.ancho('<div class="tit" style="font-size:16px;margin-bottom:6px">Tu puntaje</div><table class="punt"><tr><th>' + esc(op.puntajeCol || 'Área') + '</th><th>Correctas</th><th>Incorrectas</th><th>En blanco</th><th>Puntaje</th></tr>' + filas + '<tr><th>Total</th><th></th><th></th><th></th><th></th></tr></table>', { gap: 10 });
