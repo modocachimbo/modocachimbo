@@ -383,7 +383,7 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
 @media (min-width: 1000px) {
   body { padding: 16px 24px; }
   .elegir.show { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 34px; align-items: start;
-    grid-template-areas: "cab der" "p1 der" "p2 der"; grid-template-rows: auto auto 1fr; }
+    grid-template-areas: "cab der" "p2 der" "p1 der"; grid-template-rows: auto auto 1fr; }
   .elegir.show > .rp-cab { grid-area: cab; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; }
   .rp-cab .rp-hero { grid-row: 1 / span 3; margin: 0 !important; }
   .rp-cab .rp-globo { display: none !important; }
@@ -416,8 +416,6 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
   .rp-der #temas { max-height: calc(100vh - 345px); min-height: 110px; overflow-y: auto; }
   .rp-der > * { flex-shrink: 0; }
   .rp-cab .el-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  /* Ciclo y fuente quedan abajo: el menú se abre hacia arriba */
-  .dd-menu { top: auto; bottom: calc(100% + 6px); }
   /* PC: todos los temas a la vista (sin «+N más») y barra oculta */
   .rp-der .chip.extra { display: inline-flex; }
   .rp-der .chip.mas { display: none; }
@@ -460,28 +458,28 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
       <p class="el-sub">Preguntas de los cursos y temas que elijas, todas mezcladas. Cada pregunta tiene la misma probabilidad de salir.</p>
       </div>
 
-      <div class="paso p-cursos">
-        <div class="paso-lbl">1. Cursos <button type="button" id="cursosTodos">Todos</button></div>
-        <div class="cursos" id="cursos"><p class="state-msg" style="padding:10px 0">Cargando cursos…</p></div>
-        <div class="aviso" id="aviso" hidden></div>
-      </div>
-
       <div class="paso p-ciclo">
-        <div class="paso-lbl">Ciclo y fuente</div>
+        <div class="paso-lbl">1. Ciclo y fuente</div>
         <div class="dds">
           <div class="dd" id="ddCiclo"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false"><small>Ciclo</small><b id="ddCicloTx">—</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd-menu"><div class="filtros" id="ciclos"></div></div></div>
           <div class="dd" id="ddFuente"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false"><small>Fuente</small><b id="ddFuenteTx">—</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd-menu"><div class="filtros" id="fuentes"></div></div></div>
         </div>
       </div>
 
+      <div class="paso p-cursos">
+        <div class="paso-lbl">2. Cursos <button type="button" id="cursosTodos">Todos</button></div>
+        <div class="cursos" id="cursos"><p class="state-msg" style="padding:10px 0">Cargando cursos…</p></div>
+        <div class="aviso" id="aviso" hidden></div>
+      </div>
+
       <div class="rp-der">
       <div class="paso">
-        <div class="paso-lbl">2. Temas <small>Opcional</small></div>
+        <div class="paso-lbl">3. Temas <small>Opcional</small></div>
         <div id="temas"></div>
       </div>
 
       <div class="paso">
-        <div class="paso-lbl">3. Cantidad de preguntas</div>
+        <div class="paso-lbl">4. Cantidad de preguntas</div>
         <div class="cant" id="cant">
           <button type="button" data-n="20" class="on"><span class="rec">Recomendado</span>20<small>preguntas</small></button><button type="button" data-n="40">40<small>preguntas</small></button><button type="button" data-n="60">60<small>preguntas</small></button><button type="button" data-n="0">Todo<small>las disponibles</small></button>
         </div>
