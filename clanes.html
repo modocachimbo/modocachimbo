@@ -2049,5 +2049,14 @@
 })();
 </script>
 <script src="assets/sonido.js"></script>
+<script>
+  // Si llegaste desde el menú de Mi perfil, el botón de volver regresa al Perfil (no al Inicio)
+  (function () {
+    if (new URLSearchParams(location.search).get('de') !== 'perfil') return;
+    var v = document.querySelector('.c-volver'); if (!v || v.getAttribute('href') !== 'index.html') return;
+    v.setAttribute('href', 'perfil.html');
+    var t = v.querySelector('span'); if (t) t.textContent = 'Perfil';
+  })();
+</script>
 </body>
 </html>
