@@ -682,7 +682,7 @@
      Dentro del examen: letra gruesa del Modo estudio de los cursos
      (Nunito 800) y alternativas tipo Duolingo que se hunden al tocarlas.
      ========================================================= */
-  .reloj { font: italic 900 30px/1 var(--display) !important; letter-spacing: .02em; }
+  html body #examen .reloj:not(#z) { font: italic 900 40px/1 var(--display) !important; letter-spacing: .01em; text-transform: uppercase; text-shadow: 0 2px 0 rgba(0,0,0,.45); }
   #contador { font-weight: 800; color: var(--dim); }
   #contador b { font: italic 900 20px/1 var(--display) !important; color: var(--text); letter-spacing: .02em; }
   .preg-tag { font-weight: 900; font-size: 12.5px; }
@@ -727,7 +727,7 @@
     #examen .nav-preg { margin-top: 12px; }
   }
   @media (max-width: 520px) {
-    .reloj { font-size: 26px !important; }
+    html body #examen .reloj:not(#z) { font-size: 34px !important; }
     #contador span { display: none; }
     .preg-txt { font-size: 16.5px; }
     .alts button { font-size: 15px; }
