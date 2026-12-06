@@ -354,15 +354,18 @@
       '.mcpdf .fbox{position:absolute;border:2px solid #1593c9}.mcpdf .fvl{position:absolute;width:0;border-left:1.4px solid #1593c9}.mcpdf .fzb{position:absolute}' +
       '.mcpdf .fnm{position:absolute;text-align:right;font:900 10.5px/15px Nunito,Arial;color:#0d6f9a}.mcpdf .fnm.off{color:#c2c7d2}' +
       '.mcpdf .fbb{position:absolute;border:1.1px solid #3aa9d6;border-radius:50%;font:700 7.4px Nunito,Arial;color:#6cbfe0;display:flex;align-items:center;justify-content:center;background:#fff}.mcpdf .fbb.off{border-color:#d3d8e0;color:#d3d8e0}' +
-      '.mcpdf .fiz{position:absolute;color:#0d6f9a}.mcpdf .fiz .lb{font:900 7.8px Nunito,Arial;letter-spacing:.1em;text-transform:uppercase;color:#0d6f9a}' +
-      '.mcpdf .fcab{display:flex;align-items:center;gap:9px;padding-bottom:6px;border-bottom:1.4px solid #1593c9}.mcpdf .fcab b{display:block;font:800 15px/1 Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1a1626}.mcpdf .fcab small{font:700 8.5px Nunito,Arial;color:#4a5468;letter-spacing:.06em}' +
-      '.mcpdf .fbar{margin:7px 0;background:#1593c9;color:#fff;text-align:center;font:800 13px/22px Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:4px}' +
-      '.mcpdf .fbl{display:flex;align-items:center;gap:6px;border:1.3px solid #1593c9;border-radius:5px;padding:5px 8px;margin-bottom:7px}.mcpdf .fbl .bo{width:16px;height:16px;border:1.1px solid #3aa9d6;border-radius:50%;font:700 7.6px/14px Nunito,Arial;text-align:center;color:#6cbfe0}.mcpdf .fbl .au{width:72px;height:16px;border:1.1px solid #3aa9d6;border-radius:3px}' +
-      '.mcpdf .fcod{border:1.3px solid #1593c9;border-radius:5px;padding:5px 8px 7px;margin-bottom:8px}.mcpdf .fcod .cg{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:5px}' +
-      '.mcpdf .fcod .cc{display:flex;flex-direction:column;align-items:center;gap:2.2px;background:#f0f9fd;border-radius:4px;padding:3px 0}.mcpdf .fcod .cw{width:100%;height:17px;border:1.1px solid #3aa9d6;border-radius:3px;background:#fff;margin-bottom:2px}' +
-      '.mcpdf .fcod .cc span{width:13px;height:13px;border:1px solid #3aa9d6;border-radius:50%;font:700 6.8px/11px Nunito,Arial;text-align:center;color:#6cbfe0;background:#fff}' +
-      '.mcpdf .fln{margin-top:13px}.mcpdf .fln i{display:block;height:15px;border-bottom:1.3px solid #1593c9}.mcpdf .fln span{display:block;text-align:center;font:800 7.4px Nunito,Arial;letter-spacing:.12em;text-transform:uppercase;color:#0d6f9a;margin-top:2px}' +
-      '.mcpdf .ffi{margin-top:12px;height:64px;border:1.3px solid #1593c9;border-radius:5px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font:800 7.4px Nunito,Arial;letter-spacing:.12em;text-transform:uppercase;color:#0d6f9a}' +
+      '.mcpdf .fiz{position:absolute;color:#0d6f9a;font-family:Nunito,Arial}.mcpdf .fiz .hd{text-align:center;font:900 7.4px/13px Nunito,Arial;letter-spacing:.1em;text-transform:uppercase;color:#0d6f9a;border-bottom:1.1px solid #1593c9}' +
+      '.mcpdf .fti{text-align:center}.mcpdf .fti svg{display:block;margin:0 auto 3px}.mcpdf .fti b{display:block;font:800 17px/1 Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#1a1626}' +
+      '.mcpdf .fti small{display:block;font:italic 600 9.5px Georgia,serif;color:#1a1626;margin-top:2px}.mcpdf .fti .hi{font:500 14px/1 Nunito,Arial;letter-spacing:.06em;text-transform:uppercase;color:#1a1626;margin-top:5px}' +
+      '.mcpdf .fau{display:flex;justify-content:center;align-items:center;margin:7px 0}.mcpdf .fau b{font:900 11px Nunito,Arial;color:#1a1626;margin-right:6px}.mcpdf .fau i{width:20px;height:18px;border:1.3px solid #1593c9;margin-left:-1.3px}' +
+      '.mcpdf .fej{border:1.3px solid #1593c9;margin:0 9px 8px}.mcpdf .fej .rw{display:flex;align-items:center;gap:5px;padding:2px 7px;font:900 6.6px Nunito,Arial;letter-spacing:.06em;text-transform:uppercase;color:#1a1626}.mcpdf .fej .rw span{width:86px}' +
+      '.mcpdf .fej i{width:11px;height:11px;border-radius:50%;border:1px solid #3aa9d6;display:inline-block;font:900 7px/9px Arial;text-align:center;font-style:normal;color:#000}.mcpdf .fej i.ok{background:#1a1626;border-color:#1a1626}' +
+      '.mcpdf .fcod{border:1.3px solid #1593c9;margin-bottom:7px}.mcpdf .fcod .cg{display:grid;grid-template-columns:repeat(8,1fr)}.mcpdf .fcod .cw{height:17px;border-right:1.1px solid #1593c9;border-bottom:1.1px solid #1593c9}.mcpdf .fcod .cw:nth-child(8){border-right:0}' +
+      '.mcpdf .fcod .cc{display:flex;flex-direction:column;align-items:center;gap:2.6px;padding:4px 0;border-right:1.1px solid #1593c9}.mcpdf .fcod .cc:last-child{border-right:0}.mcpdf .fcod .cc.sh{background:#cdeaf7}' +
+      '.mcpdf .fcod .cc span{width:12px;height:12px;border:1px solid #3aa9d6;border-radius:50%;font:700 6.6px/10px Nunito,Arial;text-align:center;color:#6cbfe0;background:#fff}' +
+      '.mcpdf .fnb{border:1.3px solid #1593c9;margin-bottom:7px}.mcpdf .fnb>div{height:31px;border-bottom:1.1px solid #1593c9;text-align:center}.mcpdf .fnb>div:last-child{border-bottom:0}.mcpdf .fnb span,.mcpdf .ffi span,.mcpdf .fhu span{font:800 6.6px Nunito,Arial;letter-spacing:.1em;text-transform:uppercase;color:#0d6f9a}' +
+      '.mcpdf .ffi{height:50px;border:1.3px solid #1593c9;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;margin-bottom:7px}' +
+      '.mcpdf .fhu{width:92px;height:86px;margin:0 auto;text-align:center;border:1.3px solid #6b7388;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}.mcpdf .fhu span{color:#4a5468}' +
       '.mcpdf .fde{position:absolute;display:grid;grid-template-columns:1.05fr 1fr;gap:12px;align-items:start}.mcpdf .fdc{text-align:center;padding-top:2px}.mcpdf .fdc svg{display:block;margin:0 auto 5px}' +
       '.mcpdf .fdc h1{font:800 22px/1 Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.06em;margin:0;text-transform:uppercase;color:#1a1626}.mcpdf .fdc .un{font:800 10px Nunito,Arial;letter-spacing:.08em;color:#0d6f9a;text-transform:uppercase;margin-top:3px}' +
       '.mcpdf .fdc .hr{display:inline-block;margin-top:9px;border:1.4px solid #1593c9;border-radius:4px;padding:3px 14px;font:800 14px/1.1 Barlow Condensed,Arial Narrow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0d6f9a}' +
@@ -1033,15 +1036,18 @@
       h += '<div class="fbox" style="left:' + mm(BX.l) + ';top:' + mm(BX.t) + ';width:' + mm(BX.w) + ';height:' + mm(BX.h) + '"></div>';
       P.vlines.slice(1, -1).forEach(function (fx) { h += '<div class="fvl" style="left:' + mm(BX.l + fx * BX.w) + ';top:' + mm(BX.t) + ';height:' + mm(BX.h) + '"></div>'; });
       // Estilo de la hoja de la UNJFSC (líneas celestes) con el logo de Modo Cachimbo
-      var dig = '';
-      for (var dc = 0; dc < 8; dc++) { dig += '<div class="cc"><i class="cw"></i>'; for (var dn = 0; dn < 10; dn++) dig += '<span>' + dn + '</span>'; dig += '</div>'; }
-      h += '<div class="fiz" style="left:' + mm(17) + ';top:' + mm(11) + ';width:' + mm(86) + '">' +
-        '<div class="fcab">' + logo.replace('<svg', '<svg style="height:26px;width:auto"') + '<div><b>Simulacro de admisión</b><small>Preparación UNJFSC</small></div></div>' +
-        '<div class="fbar">Hoja de identificación</div>' +
-        '<div class="fbl"><span class="lb">Bloque</span>' + ['A', 'B', 'C', 'D'].map(function (x) { return '<span class="bo">' + x + '</span>'; }).join('') + '<span class="lb" style="margin-left:auto">Aula</span><i class="au"></i></div>' +
-        '<div class="fcod"><div class="lb">Código del postulante (DNI)</div><div class="cg">' + dig + '</div></div>' +
-        '<div class="fln"><i></i><span>Apellido paterno</span></div><div class="fln"><i></i><span>Apellido materno</span></div><div class="fln"><i></i><span>Nombres</span></div>' +
-        '<div class="ffi"><span>Firma del postulante</span></div></div>';
+      var dig = '<div class="cg">';
+      for (var dc = 0; dc < 8; dc++) dig += '<i class="cw"></i>';
+      for (dc = 0; dc < 8; dc++) { dig += '<div class="cc' + (dc % 2 ? '' : ' sh') + '">'; for (var dn = 0; dn < 10; dn++) dig += '<span>' + dn + '</span>'; dig += '</div>'; }
+      dig += '</div>';
+      h += '<div class="fiz" style="left:' + mm(17) + ';top:' + mm(9) + ';width:' + mm(86) + '">' +
+        '<div class="fti">' + logo.replace('<svg', '<svg style="height:22px;width:auto"') + '<b>Simulacro de admisión</b><small>Modo Cachimbo · Preparación UNJFSC</small><div class="hi">Hoja de identificación</div></div>' +
+        '<div class="fau"><b>Aula</b><i></i><i></i><i></i><i></i></div>' +
+        '<div class="fej"><div class="hd">Ejemplos de marca</div><div class="rw"><span>Marca correcta</span><i class="ok"></i></div><div class="rw"><span>Marcas incorrectas</span><i style="border-style:dashed"></i><i class="x">✕</i><i style="background:radial-gradient(#000 25%,#fff 30%)"></i><i style="background:linear-gradient(180deg,#fff 50%,#000 50%)"></i><i style="background:linear-gradient(90deg,#000 50%,#fff 50%)"></i></div></div>' +
+        '<div class="fcod"><div class="hd">Código del postulante</div>' + dig + '</div>' +
+        '<div class="fnb"><div><span>Apellido paterno</span></div><div><span>Apellido materno</span></div><div><span>Nombres</span></div></div>' +
+        '<div class="ffi"><span>Firma del postulante (dentro del recuadro)</span></div>' +
+        '<div class="fhu"><span>Huella índice derecho</span></div></div>';
       h += '<div class="fde" style="left:' + mm(BX.l) + ';top:' + mm(10) + ';width:' + mm(BX.w) + ';height:' + mm(BX.t - 12) + '">' +
         '<div class="fdc">' + logo.replace('<svg', '<svg style="height:34px;width:auto"') + '<h1>Simulacro de admisión</h1><div class="un">Modo Cachimbo · Preparación UNJFSC</div>' +
         '<div class="hr">Hoja de respuestas</div><div class="sim">' + esc(doc.titulo) + (fichas > 1 ? ' · Ficha ' + (f + 1) + ' de ' + fichas : '') + '</div></div>' +
@@ -1053,7 +1059,7 @@
       pg.c.insertAdjacentHTML('beforeend', h);
       // Marca de agua solo en la zona de identificación (no estorba a la lectura de burbujas)
       var wm = pg.el.querySelector('.wm'); wm.style.inset = 'auto'; wm.style.left = mm(-40); wm.style.top = mm(40); wm.style.width = mm(150); wm.style.height = mm(200);
-      var clip = A.D.createElement('div'); clip.style.cssText = 'position:absolute;left:' + mm(17) + ';top:' + mm(120) + ';width:' + mm(86) + ';height:' + mm(75) + ';overflow:hidden;z-index:0';
+      var clip = A.D.createElement('div'); clip.style.cssText = 'position:absolute;left:' + mm(17) + ';top:' + mm(132) + ';width:' + mm(86) + ';height:' + mm(30) + ';overflow:hidden;z-index:0';
       wm.parentNode.insertBefore(clip, wm); clip.appendChild(wm);
       pg.y = [pg.h, pg.h];
     }
