@@ -708,6 +708,7 @@
   .ex-home { display: none; }
   #examen .barra { padding-bottom: 16px; }
   #examen .ex-mejor { display: none; }
+  #examen #contador { margin-left: 10px; }
   .ex-prog { position: absolute; left: 14px; right: 14px; bottom: 5px; height: 5px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
   .ex-prog b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--com), var(--mat), var(--cta), var(--ccss)); transition: width .3s ease; }
   html body .reloj.critico:not(#z) { color: #ff5a5a !important; animation: relojLate 1s ease-in-out infinite; }
@@ -715,7 +716,7 @@
   @media (prefers-reduced-motion: reduce) { html body .reloj.critico:not(#z) { animation: none; } }
   @media (min-width: 900px) {
     body.sim-ex header.top { display: none; }
-    body.sim-ex .barra { top: 8px; margin-bottom: 12px; padding-top: 8px; }
+    body.sim-ex .barra { top: 14px; margin-top: 6px; margin-bottom: 20px; padding-top: 8px; }
     .ex-home { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .ex-home svg { width: 20px; height: 20px; }
     #examen .ex-mejor:not([hidden]) { display: flex; height: 40px; padding-right: 20px; }
