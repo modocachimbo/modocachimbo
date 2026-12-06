@@ -1785,6 +1785,7 @@
   function IC_HOJA(h) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="' + (h ? 3 : 6) + '" y="' + (h ? 6 : 3) + '" width="' + (h ? 18 : 12) + '" height="' + (h ? 12 : 18) + '" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>'; }
 
   function abrir(reg) {
+    if (document.querySelector('.mcd-ov')) return;   // una sola ventana aunque toquen varias veces
     cssVentana();
     var ac = ESTILO.pantalla[reg.area || areaDePagina()] || ESTILO.pantalla.general;
     var ov = document.createElement('div');
@@ -1795,7 +1796,8 @@
     ov.querySelector('.mcd-x').addEventListener('click', cerrar);
     ov.addEventListener('click', function (e) { if (e.target === ov) cerrar(); });
     document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { cerrar(); document.removeEventListener('keydown', k); } });
-    document.body.appendChild(ov);
+    // Si el botón está dentro de una ventana abierta (<dialog>, p. ej. «Ver» del simulacro), va encima de ella
+    (document.querySelector('dialog[open]') || document.body).appendChild(ov);
     requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.add('ver'); }); });
 
     var cab = function (doc) {

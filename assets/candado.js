@@ -263,7 +263,7 @@
       (op.pagina ? '<a class="mck-luego" href="' + esc(op.volver || '../index.html') + '">Volver</a>' : '<button class="mck-luego" type="button" data-x>Ahora no</button>') +
       '<a class="mck-ayuda" href="' + RAIZ_AYUDA + 'ayuda.html#' + (llena ? 'equipos' : 'codigo') + '">¿Cómo funciona? Ver ayuda</a>' +
       '</div></div>';
-    document.body.appendChild(f);
+    (document.querySelector('dialog[open]') || document.body).appendChild(f);   // encima de una ventana <dialog> abierta
     requestAnimationFrame(function () { f.classList.add('show'); });
     var caja = f.querySelector('#mckHoja'), inp = f.querySelector('#mckCod'), btn = f.querySelector('#mckBtn'), err = f.querySelector('#mckErr');
     // «Verificando tu plan…» solo con sesión y si su plan por ID no se confirmó hace poco: pregunta una vez a Supabase
