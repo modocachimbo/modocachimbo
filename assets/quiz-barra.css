@@ -2,7 +2,7 @@
 #quizHeader .title,.footer{display:none!important}
 .card>.topnav,.card .topnav{margin-bottom:0!important}
 #quizHeader:not([style*="none"]){display:grid!important}
-#quizHeader{grid-template-columns:auto minmax(0,1fr) auto;max-width:100%;box-sizing:border-box;align-items:center;gap:6px 16px;margin:6px 0 10px!important}
+#quizHeader{grid-template-columns:auto minmax(0,1fr) auto;max-width:100%;box-sizing:border-box;align-items:center;gap:6px 16px;margin:6px 0 0!important;padding-bottom:4px!important}
 #quizHeader .topbar{display:contents}
 #quizHeader .lives{grid-column:1;grid-row:1}
 #quizHeader .progress-label{grid-column:2;grid-row:1;text-align:center;margin:0!important;font-size:13px!important;color:#cfc8ea!important}
@@ -18,3 +18,6 @@
 }
 
 #quizHeader .stat,#quizHeader .progress-label{white-space:nowrap}
+#quizBody #topicBadge{margin-top:8px!important}
+#quizBody .navrow{margin-bottom:22px!important}
+@media (max-width:640px){#quizBody .navrow{margin-bottom:16px!important;padding-bottom:4px}}
