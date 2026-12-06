@@ -122,7 +122,7 @@
     if (window.OMR && OMR.CACHIMBO_PROFILE) {
       try {
         var Pc = OMR.CACHIMBO_PROFILE, d = OMR.detect(img, Pc);
-        if (d.mode === 'manual') return { ok: false, mensaje: 'No encontramos los 4 cuadros negros de las esquinas. Toma la foto de frente, con toda la hoja a la vista y buena luz.' };
+        if (d.mode === 'manual') return leerPropio(img, op);   // si OptiCheck no ubica la hoja, se intenta con el lector propio
         var wp = OMR.warp(img, d.corners, 900, Math.round(900 * Pc.aspect)), rd = OMR.read(wp, Pc);
         var ini0 = (op.ficha || 0) * 80, tot0 = op.total || 80, out = { ok: true, resp: [], dudas: [], dobles: [] };
         rd.answers.forEach(function (a, k) {
@@ -130,6 +130,7 @@
           out.resp[qi] = a && a !== '*' ? 'ABCDE'.indexOf(a) : null;
           if (rd.flags[k] === 'multi') out.dobles.push(qi); else if (rd.flags[k] === 'weak') out.dudas.push(qi);
         });
+        out.vista = { wp: wp, C: rd.C, rr: rd.rr, ini: ini0 };   // la ficha enderezada, para mostrarla con las marcas
         return out;
       } catch (e) { /* sigue con el lector propio */ }
     }
@@ -177,7 +178,11 @@
       else if (m1 >= 0.28 && m1 - m2 >= 0.18) { resp[qi] = orden[0]; dudas.push(qi); }
       else resp[qi] = null;
     }
-    return { ok: true, resp: resp, dudas: dudas, dobles: dobles, niveles: niv };
+    // Vista enderezada del recuadro (misma forma que la de OptiCheck)
+    var VW = 900, VH = Math.round(VW * BX.h / BX.w), vg = new Float32Array(VW * VH), C = [];
+    for (var y = 0; y < VH; y++) for (var x = 0; x < VW; x++) vg[y * VW + x] = muestra(G, H(BX.l + x / VW * BX.w, BX.t + y / VH * BX.h));
+    for (var c2 = 0; c2 < P.cols; c2++) for (var r2 = 0; r2 < P.rows; r2++) { var fila = []; for (var o2 = 0; o2 < P.opts; o2++) fila.push([(P.x0 + c2 * P.dcol + o2 * P.dx) * VW, (P.y0 + r2 * P.dy) * VH]); C.push(fila); }
+    return { ok: true, resp: resp, dudas: dudas, dobles: dobles, niveles: niv, vista: { wp: { g: vg, W: VW, H: VH }, C: C, rr: P.r * VW, ini: ini } };
   }
 
   // Abre una imagen (File) como <img> lista para leer
@@ -190,5 +195,22 @@
     });
   }
 
-  window.MCFicha = { leer: leer, abrirFoto: abrirFoto, POR_FICHA: 80, _geo: { P: P, MK: MK, BX: BX } };
+  // Dibuja la ficha enderezada (vista.wp) y encima un círculo por pregunta:
+  // marcas[i] = { k: alternativa marcada o null, clave: alternativa correcta o null, estado: 'leida' | 'ok' | 'mal' | 'blanco' }
+  function dibujar(cv, vista, marcas) {
+    var W = vista.wp.W, H = vista.wp.H, g = vista.wp.g;
+    cv.width = W; cv.height = H;
+    var cx = cv.getContext('2d'), im = cx.createImageData(W, H);
+    for (var i = 0, j = 0; i < g.length; i++, j += 4) { var v = g[i]; im.data[j] = v; im.data[j + 1] = v; im.data[j + 2] = v; im.data[j + 3] = 255; }
+    cx.putImageData(im, 0, 0);
+    var COL = { leida: '#E5B400', ok: '#2EBD59', mal: '#F0443A', blanco: '#8A93A6' };
+    vista.C.forEach(function (fila, k) {
+      var m = marcas[vista.ini + k]; if (!m) return;
+      cx.lineWidth = 3;
+      if (m.k != null) { var p = fila[m.k]; cx.strokeStyle = COL[m.estado] || COL.leida; cx.fillStyle = (COL[m.estado] || COL.leida) + '55'; cx.beginPath(); cx.arc(p[0], p[1], vista.rr * 1.25, 0, 7); cx.fill(); cx.stroke(); }
+      if (m.clave != null && m.estado !== 'ok' && m.estado !== 'leida') { var q = fila[m.clave]; cx.strokeStyle = COL.ok; cx.setLineDash([4, 3]); cx.beginPath(); cx.arc(q[0], q[1], vista.rr * 1.25, 0, 7); cx.stroke(); cx.setLineDash([]); }
+    });
+  }
+
+  window.MCFicha = { dibujar: dibujar, leer: leer, abrirFoto: abrirFoto, POR_FICHA: 80, _geo: { P: P, MK: MK, BX: BX } };
 })();

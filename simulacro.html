@@ -489,6 +489,14 @@
   .esc-grid button small { font-size: 10px; color: var(--dim); font-weight: 800; }
   .esc-grid button.blanco { color: var(--dim); }
   .esc-grid button.duda { border-color: var(--oro); background: color-mix(in srgb, var(--oro) 18%, var(--surface)); }
+  .esc-vistas { display: grid; gap: 8px; }
+  .esc-vista { width: 100%; height: auto; border-radius: 10px; border: 2px solid var(--borde-g); background: #fff; }
+  .esc-grid.final span { display: grid; place-items: center; padding: 4px 0; border-radius: 9px; border: 2px solid var(--borde-g); font-weight: 900; font-size: 14px; line-height: 1.1; }
+  .esc-grid.final span small { font-size: 10px; color: var(--dim); font-weight: 800; }
+  .esc-grid.final span i { font-style: normal; font-size: 10.5px; color: #2EBD59; }
+  .esc-grid.final .ok { border-color: #2EBD59; background: color-mix(in srgb, #2EBD59 16%, var(--surface)); }
+  .esc-grid.final .mal { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--surface)); }
+  .esc-grid.final .blanco { color: var(--dim); }
   .esc-fin { display: flex; gap: 8px; justify-content: flex-end; }
   .esc-res { text-align: center; } .esc-res small { color: var(--dim); font-weight: 800; }
   .esc-res > b { display: block; font: italic 900 40px/1.1 var(--display); color: var(--accent); } .esc-res > b span { font-size: 18px; color: var(--dim); }
@@ -1832,7 +1840,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   $('verSimEsc').addEventListener('click', () => { if (VER && VER.orden) empezarEscaner(); else if (VER) $('verSimEsc').disabled = true, cargarVer(VER.id).then(empezarEscaner).finally(() => { $('verSimEsc').disabled = false; }); });
   function empezarEscaner() {
     const N = VER.orden.length, fichas = Math.max(1, Math.ceil(N / 80));
-    ESC = { resp: new Array(N).fill(null), dudas: {}, ficha: 0, fichas };
+    ESC = { resp: new Array(N).fill(null), dudas: {}, ficha: 0, fichas, vistas: [] };
     pintarEscaner();
   }
   function pintarEscaner(msg) {
@@ -1854,6 +1862,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       if (!r.ok) { pintarEscaner(r.mensaje); return; }
       r.resp.forEach((k, i) => { if (i >= ESC.ficha * 80) ESC.resp[i] = k; });
       r.dudas.concat(r.dobles).forEach(i => { ESC.dudas[i] = 1; });
+      if (r.vista) ESC.vistas[ESC.ficha] = r.vista;
       if (ESC.ficha + 1 < ESC.fichas) { ESC.ficha++; pintarEscaner('Ficha ' + ESC.ficha + ' lista.'); return; }
       pintarRevisionFicha();
     } catch (err) { pintarEscaner('No se pudo leer la foto. Prueba con otra.'); }
@@ -1862,7 +1871,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   // Revisión: el alumno ve lo leído y puede corregir tocando cada pregunta (A → B → … → E → en blanco)
   function pintarRevisionFicha() {
     const n = Object.keys(ESC.dudas).length;
-    $('escaner').innerHTML = '<div class="esc-paso"><b>Revisa tus respuestas</b><small>' + (n ? 'Las amarillas no se leyeron bien: tócalas para corregir.' : 'Toca una pregunta si algo no se leyó bien.') + '</small></div>' +
+    $('escaner').innerHTML = '<div class="esc-paso"><b>Así se leyó tu ficha</b><small>' + (n ? 'Las amarillas no se leyeron bien: tócalas para corregir.' : 'Compara con tu hoja. Toca una pregunta si algo no se leyó bien.') + '</small></div>' +
+      vistasHTML() +
       '<div class="esc-grid" id="escGrid">' + ESC.resp.map((k, i) => '<button type="button" data-i="' + i + '" class="' + (ESC.dudas[i] ? 'duda' : '') + (k == null ? ' blanco' : '') + '"><small>' + (i + 1) + '</small>' + (k == null ? '–' : 'ABCDE'[k]) + '</button>').join('') + '</div>' +
       '<div class="esc-fin"><button type="button" class="btn sec mini" id="escOtra">Otra foto</button><button type="button" class="btn" id="escGuardar">Calificar y guardar</button></div>';
     $('escOtra').addEventListener('click', empezarEscaner);
@@ -1872,7 +1882,19 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       const i = +b.dataset.i, k = ESC.resp[i], nk = k == null ? 0 : k >= 4 ? null : k + 1;
       ESC.resp[i] = nk; delete ESC.dudas[i];
       b.className = nk == null ? 'blanco' : ''; b.lastChild.textContent = nk == null ? '–' : 'ABCDE'[nk];
+      dibujarVistas(null);
     });
+    dibujarVistas(null);
+  }
+  // La ficha enderezada con las marcas (motor de OptiCheck): amarillo = leída; al calificar, verde/rojo y la clave punteada
+  function vistasHTML() { return ESC.vistas.length ? '<div class="esc-vistas">' + ESC.vistas.map((v, f) => v ? '<canvas class="esc-vista" data-f="' + f + '"></canvas>' : '').join('') + '</div>' : ''; }
+  function dibujarVistas(calif) {
+    if (!window.MCFicha || !MCFicha.dibujar) return;
+    const marcas = ESC.resp.map((k, i) => {
+      const cl = VER.orden[i] ? VER.orden[i].correct : null;
+      return { k, clave: calif ? cl : null, estado: !calif ? 'leida' : k == null ? 'blanco' : k === cl ? 'ok' : 'mal' };
+    });
+    document.querySelectorAll('#escaner .esc-vista').forEach(cv => { const v = ESC.vistas[+cv.dataset.f]; if (v) MCFicha.dibujar(cv, v, marcas); });
   }
   function guardarEscaneo() {
     const sim = VER.sim, b = BLOQ.filter(x => x.id === sim.bloque)[0] || BLOQ[0], P = b.puntos || {}, areas = {};
@@ -1890,8 +1912,14 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     rpc('guardar_simulacro', { p: { id: VER.id, nombre: sim.nombre, ciclos: sim.ciclos, bloque: sim.bloque, carrera: sim.carrera, minutos: sim.minutos,
       puntaje: total, maximo: max, correctas: C, incorrectas: I, blancos: B, segundos: 0, areas, personalizado: !!sim.personalizado, libre: !!sim.libre } })
       .then(() => {
-        $('escaner').innerHTML = '<div class="esc-res"><small>Tu puntaje</small><b>' + num1(total) + '<span>/' + num1(max) + '</span></b><div class="vs-cib"><span class="g">✓ ' + C + '</span><span class="r">✗ ' + I + '</span><span class="n">– ' + B + '</span></div><p class="nota">Guardado como un intento en papel. No entra al ranking.</p></div>';
-        ESC = null; pintarIntentos(VER.id); pintarMisSimulacros();
+        $('escaner').innerHTML = '<div class="esc-res"><small>Tu puntaje</small><b>' + num1(total) + '<span>/' + num1(max) + '</span></b><div class="vs-cib"><span class="g">✓ ' + C + '</span><span class="r">✗ ' + I + '</span><span class="n">– ' + B + '</span></div>' +
+          '<div class="vs-areas">' + AREAS.filter(a => areas[a.k].c + areas[a.k].i + areas[a.k].b).map(a => '<span style="--c:' + a.c + '">' + esc(a.nom) + ' <b>' + num1(areas[a.k].p) + '</b></span>').join('') + '</div>' +
+          '<p class="nota">✓ Guardado como un intento en papel. No entra al ranking.</p></div>' + vistasHTML() +
+          '<div class="esc-paso"><b>Pregunta por pregunta</b><small>Verde: correcta · Rojo: incorrecta (abajo, la clave) · Gris: en blanco</small></div>' +
+          '<div class="esc-grid final">' + ESC.resp.map((k, i) => { const cl = VER.orden[i] ? VER.orden[i].correct : null, e = k == null ? 'blanco' : k === cl ? 'ok' : 'mal';
+            return '<span class="' + e + '"><small>' + (i + 1) + '</small>' + (k == null ? '–' : 'ABCDE'[k]) + (e !== 'ok' && cl != null ? '<i>' + 'ABCDE'[cl] + '</i>' : '') + '</span>'; }).join('') + '</div>';
+        dibujarVistas(true);
+        pintarIntentos(VER.id); pintarMisSimulacros();
       }, () => { btn.disabled = false; btn.textContent = 'Calificar y guardar'; alertaEsc('No se pudo guardar. Revisa tu conexión e inténtalo otra vez.'); });
   }
   function alertaEsc(t) { const p = document.createElement('p'); p.className = 'esc-msg'; p.textContent = t; $('escaner').prepend(p); }
