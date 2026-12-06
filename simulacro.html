@@ -965,6 +965,13 @@
   /* Ciclo y fuentes en una fila; lo que no tiene temas, apagado */
   .tf-fila { display: grid; gap: 12px; margin-top: 14px; }
   .cursos-card .tf-fila { margin: 14px 0 6px; }
+  /* Ciclo y fuentes: títulos a la misma altura y cajas del mismo alto */
+  html body .tf-fila #campoCiclos > .lbl:not(#z), html body .temas-card .tf-fila .lbl-t:not(#z), html body .tf-fila .lbl-t:not(#z) { display: flex; align-items: center; gap: 10px; height: 26px; margin: 0 0 8px; color: var(--dim); }
+  .tf-fila #campoCiclos .sel-btn, .tf-fila .fuente { height: 64px; box-sizing: border-box; }
+  html body .tf-fila #campoCiclos > .lbl:not(#z) { margin-bottom: 8px !important; }
+  .tf-fila #campoCiclos .sel-ff { margin-top: 0 !important; }
+  .tf-fila #campoCiclos { gap: 0; }
+  .tf-fila .fuentes { align-items: stretch; }
   .tf-fila #campoCiclos { margin: 0; }
   html body .temas-card .tf-fila .lbl-t:not(#z) { margin: 0 0 8px; }
   .fuente:disabled, .fuente.vacia:not(.on) { opacity: .45; cursor: not-allowed; filter: grayscale(.7); }
@@ -1134,7 +1141,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
         </div>
       </div>
       <div class="tf-fila" id="tfFila"><div class="tf-fuentes">
-      <div class="lbl-t">¿De dónde salen las preguntas?</div>
+      <div class="lbl-t"><i class="li"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14H8a2 2 0 0 0-2 2z"/><path d="M6 21V5"/></svg></i>¿De dónde salen las preguntas?</div>
       <div class="fuentes" id="fuentes">
         <button type="button" class="fuente on" data-f="libros" style="--f:var(--mat)"><span class="f-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h11.5A2.5 2.5 0 0 1 20 5v13H7a2 2 0 0 0-2 2V3.5a1 1 0 0 1 1-1z" fill="currentColor"/><path d="M5 20a2 2 0 0 1 2-2h13v3.5H7A2 2 0 0 1 5 20z" fill="currentColor" opacity=".45"/><path d="M9 7h7M9 10.5h5" stroke="#10131a" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg></span><b>Libros</b><small id="fnLibros"></small></button>
         <button type="button" class="fuente" data-f="banqueo" style="--f:var(--ccss)"><span class="f-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="14" height="15" rx="2.5" fill="currentColor" opacity=".45"/><rect x="3" y="6" width="14" height="15.5" rx="2.5" fill="currentColor"/><path d="M8 11a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.5M10 17.3h.01" stroke="#10131a" stroke-width="2.1" stroke-linecap="round" fill="none" opacity=".6"/></svg></span><b>Banqueo</b><small id="fnBanqueo"></small></button>
