@@ -33,6 +33,14 @@
     ],
     // Descuento para todo lo de Tienda → Accesos (si hay preventa, los planes llevan la preventa)
     descuento: { activa: false, pct: 10, texto: 'Oferta por tiempo limitado' },
+    // Ofertas por separado (Panel → Planes y precios → Ofertas). Si hay General y una por separado, vale la mayor.
+    // hasta: 'AAAA-MM-DD' (vacío = sin fecha). doble: la PRIMERA recarga de diamantes de cada alumno vale el doble.
+    ofertas: {
+      planes: { activa: false, pct: 10, texto: 'Oferta en planes', hasta: '' },
+      pdf: { activa: false, pct: 10, texto: 'Oferta en PDF', hasta: '' },
+      diamantes: { activa: false, pct: 10, texto: 'Recargas con descuento', hasta: '' },
+      doble: { activa: false, texto: 'Tu primera recarga vale el doble', hasta: '' }
+    },
     // Ciclos que se cobran y ciclos que se descargan (assets/acceso.js · cicloAnterior / cicloDescarga)
     ciclos: { modo: 'auto', cobrados: [], descarga: { modo: 'auto', lista: [] } },
     amigos: { activa: true, titulo: 'Trae 2 amigos y te regalamos 1 mes', texto: 'Cuando 2 amigos que agregaste en Modo Cachimbo activen un plan, tu acceso suma 30 días más.' },
@@ -107,6 +115,7 @@
     if (v.comparar) b.comparar = Object.assign(b.comparar, v.comparar);
     if (v.tienda) b.tienda = Object.assign(b.tienda, v.tienda);
     if (v.descuento) b.descuento = Object.assign(b.descuento, v.descuento);
+    if (v.ofertas) Object.keys(b.ofertas).forEach(function (k) { if (v.ofertas[k]) b.ofertas[k] = Object.assign(b.ofertas[k], v.ofertas[k]); });
     if (Array.isArray(v.extras)) b.extras = b.extras.map(function (p) {
       var g = v.extras.filter(function (x) { return x && x.id === p.id; })[0];
       return g ? Object.assign(p, g) : p;
@@ -142,16 +151,43 @@
     var pq = /^p(\d+)$/.exec(periodo || ''), m;
     if (pq) { var q = (p.paquetes || []).filter(function (x) { return +x.n === +pq[1]; })[0]; m = q ? +q.precio || 0 : 0; }
     else m = +p[periodo] || 0;
-    var pv = cfg.preventa || {}, d = cfg.descuento || {};
+    var pv = cfg.preventa || {};
     // Preventa: % en Amatista y Leyenda, redondeado hacia abajo a .90 (igual que supabase/147)
     var pp = +(pv.pct == null ? 20 : pv.pct);
     if ((id === 'total' || id === 'area') && pv.activa && pp >= 1 && pp <= 90 && m > 0) {
       var r = Math.floor(m * (100 - pp) / 100 - 0.9 + 1e-6) + 0.9;
       if (r > 0) return { monto: Math.round(r * 100) / 100, antes: m, preventa: true };
     }
-    if (d.activa && +d.pct > 0 && +d.pct < 91 && m > 0) return { monto: Math.round(m * (100 - +d.pct)) / 100, antes: m, preventa: false };
+    var dp = Math.max(oferta(cfg, 'general'), oferta(cfg, pq ? 'pdf' : 'planes'));
+    if (dp > 0 && m > 0) return { monto: Math.round(m * (100 - dp)) / 100, antes: m, preventa: false };
     return { monto: m, antes: null, preventa: false };
   }
 
-  window.MCPlanes = { base: function () { return copia(BASE); }, mezclar: mezclar, cargar: cargar, precio: precio };
+  // ¿Sigue vigente? (hasta 'AAAA-MM-DD', hora de Lima; vacío = sin fecha)
+  function vigente(o) {
+    if (!o || !o.activa) return false;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(o.hasta || '')) return true;
+    var hoy = new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 10);
+    return hoy <= o.hasta;
+  }
+  // % de una oferta vigente (general = el descuento de siempre), o 0
+  function oferta(cfg, tipo) {
+    var o = tipo === 'general' ? cfg.descuento : (cfg.ofertas || {})[tipo];
+    return vigente(o) && +o.pct >= 1 && +o.pct <= 90 ? +o.pct : 0;
+  }
+  // Precio de una recarga de diamantes en S/ (igual que supabase/185 · yape_paquete)
+  function recarga(cfg, soles) {
+    var dp = Math.max(oferta(cfg, 'general'), oferta(cfg, 'diamantes'));
+    return dp > 0 ? { monto: Math.max(0.5, Math.round(soles * (100 - dp)) / 100), antes: soles, pct: dp } : { monto: soles, antes: null, pct: 0 };
+  }
+  // Ofertas vigentes para el banner: [{tipo, pct, texto, hasta}] (la mayor primero)
+  function vigentes(cfg) {
+    var l = [];
+    if (oferta(cfg, 'general')) l.push({ tipo: 'general', pct: oferta(cfg, 'general'), texto: cfg.descuento.texto, hasta: cfg.descuento.hasta || '' });
+    ['planes', 'pdf', 'diamantes'].forEach(function (t) { var o = cfg.ofertas[t]; if (oferta(cfg, t)) l.push({ tipo: t, pct: +o.pct, texto: o.texto, hasta: o.hasta || '' }); });
+    if (vigente(cfg.ofertas.doble)) l.push({ tipo: 'doble', pct: 0, texto: cfg.ofertas.doble.texto, hasta: cfg.ofertas.doble.hasta || '' });
+    return l.sort(function (a, b) { return b.pct - a.pct; });
+  }
+  window.MCPlanes = { base: function () { return copia(BASE); }, mezclar: mezclar, cargar: cargar, precio: precio,
+    oferta: oferta, vigente: vigente, recarga: recarga, vigentes: vigentes };
 })();
