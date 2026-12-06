@@ -703,6 +703,29 @@
   .celdas button { border-radius: 8px; font-weight: 900; font-size: 11px; }
   .mapa-sec small { font: 800 13px/1 var(--display) !important; letter-spacing: .06em; text-transform: uppercase; }
   .nav-preg .btn { font-size: 15px; }
+
+  /* ===== Examen en una sola pantalla (PC) ===== */
+  .ex-home { display: none; }
+  #examen .barra { padding-bottom: 16px; }
+  #examen .ex-mejor { display: none; }
+  .ex-prog { position: absolute; left: 14px; right: 14px; bottom: 5px; height: 5px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+  .ex-prog b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--com), var(--mat), var(--cta), var(--ccss)); transition: width .3s ease; }
+  html body .reloj.critico:not(#z) { color: #ff5a5a !important; animation: relojLate 1s ease-in-out infinite; }
+  @keyframes relojLate { 50% { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { html body .reloj.critico:not(#z) { animation: none; } }
+  @media (min-width: 900px) {
+    body.sim-ex header.top { display: none; }
+    body.sim-ex .barra { top: 8px; margin-bottom: 12px; padding-top: 8px; }
+    .ex-home { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .ex-home svg { width: 20px; height: 20px; }
+    #examen .ex-mejor:not([hidden]) { display: flex; height: 40px; padding-right: 20px; }
+    html body .ex-mejor b:not(#z) { font-size: 19px !important; }
+    #examen .card { padding-top: 16px; padding-bottom: 16px; }
+    #examen .preg-num { margin: 10px 0 6px; }
+    #examen .preg-txt { font-size: 16px; line-height: 1.5; }
+    #examen .alts button { padding: 8px 12px; font-size: 15px; }
+    #examen .nav-preg { margin-top: 12px; }
+  }
   @media (max-width: 520px) {
     .reloj { font-size: 26px !important; }
     #contador span { display: none; }
@@ -1239,10 +1262,13 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   <!-- 2. Examen -->
   <section id="examen" hidden>
     <div class="barra">
+      <a class="ex-home" href="index.html" title="Ir al inicio" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.9 1.2a1.5 1.5 0 0 1 .2 0l.2.1 9.6 9.6a1.3 1.3 0 0 1-.9 2.2H20v7.4a2.5 2.5 0 0 1-2.5 2.5H15v-5.3a1.2 1.2 0 0 0-1.2-1.2h-3.6A1.2 1.2 0 0 0 9 17.7V23H6.5A2.5 2.5 0 0 1 4 20.5v-7.4h-1a1.3 1.3 0 0 1-.9-2.2l9.6-9.6z"/></svg></a>
       <span class="reloj" id="reloj">2:00:00</span>
       <span class="hint" id="contador">0 de 80 respondidas</span>
       <button class="btn sec mini btn-mapa" type="button" id="btnMapa" aria-controls="mapaCard"><svg class="ico-btn" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Mapa</button>
+      <span class="mejor-top ex-mejor" id="exMejor" hidden></span>
       <button class="btn mini" type="button" id="btnTerminar">Terminar</button>
+      <i class="ex-prog" aria-hidden="true"><b id="exProg"></b></i>
     </div>
     <div class="examen">
       <div class="card">
@@ -1356,7 +1382,9 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   }
   function ver(id) {
     ['cargando', 'lock', 'crear', 'examen', 'resultado'].forEach(x => { $(x).hidden = x !== id; });
-    document.body.classList.toggle('sim-crear', id === 'crear'); // el botón "?" del tutorial solo al crear
+    document.body.classList.toggle('sim-crear', id === 'crear');
+    document.body.classList.toggle('sim-ex', id === 'examen');
+    if (id === 'examen') { const m = $('mejorTop'), x = $('exMejor'); x.innerHTML = m.innerHTML; x.hidden = m.hidden || !m.innerHTML; } // el botón "?" del tutorial solo al crear
     if (id === 'crear') { try { localStorage.setItem('mc_sim_visto', '1'); } catch (e) {} }
     window.scrollTo(0, 0);
   }
@@ -2504,6 +2532,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     const h = Math.floor(seg / 3600), m = Math.floor(seg % 3600 / 60), s = seg % 60;
     $('reloj').textContent = h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
     $('reloj').classList.toggle('poco', seg < 600);
+    $('reloj').classList.toggle('critico', seg < 300);
     if (seg <= 0) terminar(true);
   }
   function guardarEstado() { if (S) ls(S); }
@@ -2536,6 +2565,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       if (celdas) html += '<div class="mapa-sec" style="--c:' + a.c + '"><small>' + a.nom + '</small><div class="celdas">' + celdas + '</div></div>';
     });
     $('mapa').innerHTML = html;
+    $('exProg').style.width = (Object.keys(S.resp).length / PREGS.length * 100) + '%';
     $('contador').innerHTML = '<b>' + Object.keys(S.resp).length + '</b>/' + PREGS.length + '<span> respondidas</span>';
   }
   function irA(i) { S.act = Math.max(0, Math.min(PREGS.length - 1, i)); guardarEstado(); pintarPregunta(); $('pTag').scrollIntoView({ block: 'nearest' }); }
