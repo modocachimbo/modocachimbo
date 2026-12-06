@@ -1996,11 +1996,12 @@ html[data-modo="claro"] select option { background: #F1EFF6 !important; }
   }, function () {});
 </script>
 <script>
-  /* Listas largas: muestran 3 y el resto con «Ver más» */
+  /* Listas largas: muestran 3 y el resto con «Ver más» (las que van en 2 columnas en PC muestran 4) */
   (function () {
-    var N = 3;
+    var NS = { pCursos: 4, accesos: 4 };
     ['simLista', 'pCursos', 'eLista', 'accesos', 'repLista'].forEach(function (id) {
       var l = document.getElementById(id); if (!l) return;
+      var N = NS[id] || 3;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'ver-mas'; b.hidden = true;
       l.parentNode.insertBefore(b, l.nextSibling);
       var abierta = false;
