@@ -15,7 +15,13 @@ const PL = { v: null, cambios: false, cargado: false };
   .pl-card h3 { font-size: 16px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
   .pl-card h3 i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
   .pl-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .pl-of { padding: 10px 0; border-top: 1px solid rgba(255,255,255,.08); } .pl-of .pl-dos { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-top: 6px; }
+  .pl-tabs { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+  .pl-tabs button { padding: 9px 18px; border-radius: 99px; border: 1.5px solid rgba(255,255,255,.12); background: transparent; color: inherit; font: 800 14px Nunito, sans-serif; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  .pl-tabs button.on { background: #C6E000; border-color: #C6E000; color: #151A03; }
+  .pl-tabs button i { font-style: normal; font-size: 12px; padding: 2px 6px; border-radius: 99px; background: #FF6FA8; color: #2a0414; }
+  #plBody[data-pt="planes"] [data-pt]:not([data-pt="planes"]), #plBody[data-pt="pdf"] [data-pt]:not([data-pt="pdf"]), #plBody[data-pt="dia"] [data-pt]:not([data-pt="dia"]) { display: none !important; }
+  .pl-of { padding: 6px 0; } .pl-of + .pl-of { border-top: 1px solid rgba(255,255,255,.08); padding-top: 12px; margin-top: 8px; } .pl-of .pl-dos { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-top: 6px; }
+
   .pl-extra { padding: 10px 0; border-top: 1px solid var(--border, #2a2346); } .pl-extra:first-of-type { border-top: 0; }
   .pl-cuatro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .pl-card .fld { margin-top: 10px; }
@@ -105,12 +111,31 @@ function plChips(marcados, apagado) {
   return todos.map(id => `<label class="pl-chip${apagado ? ' off' : ''}"><input type="checkbox" value="${esc(id)}" ${(marcados || []).includes(id) ? 'checked' : ''} ${apagado ? 'disabled' : ''}> ${esc(id)}</label>`).join('');
 }
 
+// Ofertas (supabase/185): una fila por oferta · % vigente para la pestaña
+function plOfFila(k, t, d) {
+  const v = PL.v, o = k === 'descuento' ? (v.descuento || {}) : ((v.ofertas || {})[k] || {}), at = k === 'descuento' ? 'data-g="descuento"' : `data-o="${k}"`;
+  return `<div class="pl-of">
+    <label class="pl-sw"><input type="checkbox" ${at} data-k="activa" ${o.activa ? 'checked' : ''}> <b>${t}</b> <span class="hint">${d}</span></label>
+    <div class="pl-dos">
+      ${k === 'doble' ? '' : `<div><label class="fld">Descuento (%)</label><input class="inp" type="number" min="1" max="90" step="0.01" ${at} data-k="pct" value="${o.pct || 10}"></div>`}
+      <div><label class="fld">Texto</label><input class="inp" maxlength="50" ${at} data-k="texto" value="${esc(o.texto || '')}"></div>
+      <div><label class="fld">Hasta <span class="hint">vacío = sin fecha</span></label><input class="inp" type="date" ${at} data-k="hasta" value="${esc(o.hasta || '')}"></div>
+    </div></div>`;
+}
+function plOfPct(tab) {
+  const v = PL.v, of = v.ofertas || {}, on = o => o && o.activa && +o.pct > 0 ? +o.pct : 0;
+  const k = tab === 'planes' ? 'planes' : tab === 'pdf' ? 'pdf' : 'diamantes';
+  return Math.max(on(v.descuento), on(of[k]));
+}
 function renderPlanes(errores) {
   const v = PL.v, P = v.preventa, A = v.amigos, C = v.comparar, D = v.detalle;
   const body = $('plBody');
+  PL.tab = PL.tab || 'planes'; body.setAttribute('data-pt', PL.tab);
   body.innerHTML = `
     ${errores && errores.length ? `<div class="perr pf-errs">${errores.map(esc).join('<br>')}</div>` : ''}
-    <div class="pl-grid">${v.planes.map((p, i) => `
+    <div class="pl-tabs" role="tablist">${[['planes', 'Planes'], ['pdf', 'Descargas PDF'], ['dia', 'Diamantes']].map(([k, n]) => `<button type="button" data-ptab="${k}" class="${PL.tab === k ? 'on' : ''}">${n}${plOfPct(k) ? `<i>-${plOfPct(k)}%</i>` : ''}</button>`).join('')}</div>
+    <div class="pcard pl-card pl-sec">${plOfFila('descuento', 'Oferta general', 'en las 3 pestañas: planes, PDF y recargas de diamantes')}</div>
+    <div class="pl-grid" data-pt="planes">${v.planes.map((p, i) => `
       <div class="pcard pl-card">
         <h3><i style="background:${PL_COLOR[p.id] || '#888'}"></i>${p.id === 'gratis' ? 'Plan gratis' : p.id === 'area' ? 'Plan de un área' : 'Plan completo'}</h3>
         <label class="fld">Nombre</label><input class="inp" maxlength="30" data-p="${i}" data-k="nombre" value="${esc(p.nombre)}">
@@ -128,7 +153,7 @@ function renderPlanes(errores) {
       </div>`).join('')}
     </div>
 
-    <div class="pcard pl-card pl-sec">
+    <div class="pcard pl-card pl-sec" data-pt="planes">
       <h3>Ciclos: qué se cobra y qué se descarga</h3>
       <p class="hint" style="margin:0 0 4px">Para Libros, Seminarios y Banqueo. Lo que no se cobra se practica gratis. Repaso, Fijas y Simulacro siempre piden código.</p>
       <div class="pl-dos" style="gap:18px">
@@ -148,14 +173,14 @@ function renderPlanes(errores) {
       <p class="hint" style="margin:10px 0 0">Los exámenes pasados no cambian con esto.</p>
     </div>
 
-    <div class="pcard pl-card pl-sec">
+    <div class="pcard pl-card pl-sec" data-pt="planes">
       <h3>Cómo se venden Amatista y Leyenda</h3>
       <p class="hint" style="margin:0 0 6px">Marca los dos y el alumno elige con el botón Mensual / 3 meses. Si marcas solo uno, el botón se esconde.</p>
       <label class="pl-sw"><input type="checkbox" data-g="periodos" data-k="mes" ${v.periodos.mes !== false ? 'checked' : ''}> Mensual (1 mes)</label>
       <label class="pl-sw"><input type="checkbox" data-g="periodos" data-k="ciclo" ${v.periodos.ciclo !== false ? 'checked' : ''}> Por 3 meses</label>
     </div>
 
-    <div class="pcard pl-card pl-sec">
+    <div class="pcard pl-card pl-sec" data-pt="planes">
       <label class="pl-sw"><input type="checkbox" data-g="preventa" data-k="activa" ${P.activa ? 'checked' : ''}> Preventa: descuento en Amatista y Leyenda (mensual o 3 meses)</label>
       <div class="pl-cuatro">
         <div><label class="fld">Descuento (%) <span class="hint">se redondea a .90</span></label><input class="inp" type="number" min="1" max="90" step="0.01" data-g="preventa" data-k="pct" value="${P.pct == null ? 20 : P.pct}"></div>
@@ -165,7 +190,7 @@ function renderPlanes(errores) {
       </div>
     </div>
 
-    <div class="pcard pl-card pl-sec">
+    <div class="pcard pl-card pl-sec" data-pt="pdf">
       <h3>Extras que se compran aparte <span class="hint">Tienda → Accesos, solo en la web</span></h3>
       ${(v.extras || []).map((x, i) => `<div class="pl-extra">
         <label class="pl-sw"><input type="checkbox" data-x="${i}" data-k="activa" ${x.activa !== false ? 'checked' : ''}> A la venta</label>
@@ -180,29 +205,22 @@ function renderPlanes(errores) {
       </div>`).join('')}
     </div>
 
-    <div class="pcard pl-card pl-sec">
-      <h3>Ofertas <span class="hint">si hay General y una por separado, vale la mayor (no se suman) · la preventa sigue aparte · «Hasta» vacío = sin fecha</span></h3>
-      ${[['descuento', 'General', 'todo: planes, PDF y recargas de diamantes'], ['planes', 'Planes', 'Amatista y Leyenda'], ['pdf', 'Descargas PDF', 'paquetes de PDF'], ['diamantes', 'Diamantes', 'precio en S/ de las recargas'], ['doble', 'Recarga doble', 'la PRIMERA recarga de cada alumno da el doble de diamantes']].map(([k, t, d]) => {
-        const o = k === 'descuento' ? (v.descuento || {}) : ((v.ofertas || {})[k] || {}), at = k === 'descuento' ? 'data-g="descuento"' : `data-o="${k}"`;
-        return `<div class="pl-of">
-        <label class="pl-sw"><input type="checkbox" ${at} data-k="activa" ${o.activa ? 'checked' : ''}> <b>${t}</b> <span class="hint">${d}</span></label>
-        <div class="pl-dos">
-          ${k === 'doble' ? '' : `<div><label class="fld">Descuento (%)</label><input class="inp" type="number" min="1" max="90" step="0.01" ${at} data-k="pct" value="${o.pct || 10}"></div>`}
-          <div><label class="fld">Texto</label><input class="inp" maxlength="50" ${at} data-k="texto" value="${esc(o.texto || '')}"></div>
-          <div><label class="fld">Hasta</label><input class="inp" type="date" ${at} data-k="hasta" value="${esc(o.hasta || '')}"></div>
-        </div></div>`;
-      }).join('')}
+    <div class="pcard pl-card pl-sec" data-pt="planes">${plOfFila('planes', 'Oferta en Planes', 'Amatista y Leyenda · si hay General, vale la mayor')}</div>
+    <div class="pcard pl-card pl-sec" data-pt="pdf">${plOfFila('pdf', 'Oferta en Descargas PDF', 'los paquetes de PDF · si hay General, vale la mayor')}</div>
+    <div class="pcard pl-card pl-sec" data-pt="dia">
+      <h3>Recargas de diamantes <span class="hint">paquetes: 50 · 110 · 300 · 650 · 1 050 · 2 000 por S/ 1 · 2 · 5 · 10 · 15 · 25</span></h3>
+      ${plOfFila('diamantes', 'Oferta en Diamantes', 'baja el precio en S/ de las recargas · si hay General, vale la mayor')}
+      ${plOfFila('doble', 'Recarga doble', 'la PRIMERA recarga de cada alumno da el doble de diamantes')}
     </div>
+    <div class="pcard pl-card pl-sec" data-pt="planes" id="cuCaja"></div>
 
-    <div class="pcard pl-card pl-sec" id="cuCaja"></div>
-
-    <div class="pcard pl-card pl-sec">
+    <div class="pcard pl-card pl-sec" data-pt="planes">
       <label class="pl-sw"><input type="checkbox" data-g="amigos" data-k="activa" ${A.activa ? 'checked' : ''}> Mostrar «Trae amigos»</label>
       <label class="fld">Título</label><input class="inp" maxlength="60" data-g="amigos" data-k="titulo" value="${esc(A.titulo)}">
       <label class="fld">Texto</label><input class="inp" maxlength="160" data-g="amigos" data-k="texto" value="${esc(A.texto)}">
     </div>
 
-    <div class="pcard pl-card pl-sec">
+    <div class="pcard pl-card pl-sec" data-pt="planes">
       <label class="pl-sw"><input type="checkbox" data-g="detalle" data-k="activa" ${D.activa ? 'checked' : ''}> Mostrar la tabla «Qué incluye cada plan»</label>
       <label class="fld">Título</label><input class="inp" maxlength="70" data-g="detalle" data-k="titulo" value="${esc(D.titulo)}">
       <label class="fld">Frase debajo del título</label><input class="inp" maxlength="160" data-g="detalle" data-k="sub" value="${esc(D.sub)}">
@@ -220,7 +238,7 @@ function renderPlanes(errores) {
       <div><button class="btn-ghost" type="button" id="plDetGrupo" style="margin-top:14px">+ Agregar grupo</button></div>
     </div>
 
-    <div class="pcard pl-card pl-sec">
+    <div class="pcard pl-card pl-sec" data-pt="planes">
       <label class="pl-sw"><input type="checkbox" data-g="comparar" data-k="activa" ${C.activa ? 'checked' : ''}> Mostrar la tabla de comparación</label>
       <div class="pl-dos">
         <div><label class="fld">Título</label><input class="inp" maxlength="70" data-g="comparar" data-k="titulo" value="${esc(C.titulo)}"></div>
@@ -252,6 +270,10 @@ function renderPlanes(errores) {
     const [i, j] = el.dataset.pq.split(':').map(Number);
     v.extras[i].paquetes[j][el.dataset.k] = el.value;
     plCambio();
+  }));
+  body.querySelectorAll('[data-ptab]').forEach(b => b.addEventListener('click', () => {
+    PL.tab = b.dataset.ptab; body.setAttribute('data-pt', PL.tab);
+    body.querySelectorAll('[data-ptab]').forEach(x => x.classList.toggle('on', x === b));
   }));
   body.querySelectorAll('[data-o]').forEach(el => el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
     v.ofertas = v.ofertas || {}; v.ofertas[el.dataset.o] = v.ofertas[el.dataset.o] || {};
