@@ -334,7 +334,7 @@
       if (r.status !== 'fulfilled') return;
       // Origen de cada pregunta, para "Repasar mis falladas"
       r.value.forEach((q, i) => { q._ref = 'examenes/control-cpu/data/' + requestedYears[k] + '.json##' + i; q._tit = 'Control CPU ' + requestedYears[k]; });
-      questions = questions.concat(r.value);
+      questions = questions.concat(r.value.filter(q => !(q.sinClave && q.correct == null))); // sin clave aún: no entra a la práctica
     });
 
     if (questions.length === 0) {

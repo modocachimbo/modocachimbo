@@ -315,7 +315,8 @@
   .filebtn { position: relative; overflow: hidden; }
   .filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .meta-grid { display: grid; grid-template-columns: 1.3fr 1fr .6fr 2fr; gap: 10px; }
-  .meta-grid.ex-grid { grid-template-columns: 1fr 1fr; max-width: 520px; }
+  .meta-grid.ex-grid { grid-template-columns: 1fr 1fr auto; max-width: 760px; }
+  .meta-grid.ex-grid:has(#exParteL:not([hidden])) { grid-template-columns: 1fr 1fr 1fr auto; max-width: 980px; }
   .meta-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-faint); font-weight: 700; }
   .inp { background: #110D20; border: 1px solid #2F284E; border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 14px; width: 100%; }
   .inp:focus { outline: none; border-color: var(--accent); }
@@ -524,7 +525,7 @@
   .tu-acc { display: flex; flex-direction: column; gap: 6px; }
   .tu-acc .rbtn:disabled { opacity: .3; }
   @media (max-width: 600px) { .tu-paso { flex-wrap: wrap; } .tu-acc { flex-direction: row; margin-left: 42px; } }
-  @media (max-width: 760px) { .meta-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .meta-grid, .meta-grid.ex-grid, .meta-grid.ex-grid:has(#exParteL:not([hidden])) { grid-template-columns: 1fr 1fr; } .claves-opc { grid-column: 1 / -1; } }
   @media (max-width: 600px) {
     .wrap { padding: 0 16px; }
     .pcard { padding: 18px 16px; }
@@ -682,6 +683,17 @@
     .cd-libre { align-items: flex-start; }
   }
 
+  .meta-grid label.claves-opc, .claves-opc { display:flex; flex-direction:row; align-items:center; gap:10px; cursor:pointer; align-self:end; padding:8px 12px; border:1px solid var(--line, rgba(255,255,255,.12)); border-radius:12px; min-height:42px; }
+  .claves-opc b { display:block; font-size:13px; color:var(--text, #fff); text-transform:none; letter-spacing:0; }
+  .claves-opc small { display:block; font-size:11px; color:var(--text-faint, #9aa); text-transform:none; letter-spacing:0; font-weight:500; }
+  .claves-opc .sw { position:relative; width:38px; height:22px; flex-shrink:0; }
+  .claves-opc .sw input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .claves-opc .sw i { position:absolute; inset:0; border-radius:99px; background:rgba(255,255,255,.18); transition:.2s; pointer-events:none; }
+  .claves-opc .sw i::after { content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:.2s; }
+  .claves-opc .sw input:checked + i { background:#58CC02; }
+  .claves-opc .sw input:checked + i::after { transform:translateX(16px); }
+  .claves-opc .sw input:focus-visible + i { outline:2px solid #fff; outline-offset:2px; }
+  .ppend { display:inline-block; margin-top:6px; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:700; background:rgba(255,179,0,.15); color:#ffc94d; }
   /* Vista previa (Subir tema, Subir examen, Editar): igual que la pregunta que ve el alumno en el quiz */
   .ptext { background: #18132B; border: 2px solid #2C2549; border-bottom-width: 5px; border-radius: 20px; padding: 16px 18px; margin-bottom: 14px;
     font-family: 'Nunito', 'Inter', sans-serif !important; font-weight: 800; font-size: 17px; line-height: 1.55; color: #f2f2f2; }
@@ -981,6 +993,7 @@ E) Alternativa"></textarea>
               <label>Examen<select class="inp" id="exTipo"><option value="">— Elige —</option><option value="ordinario">Ordinario</option><option value="cpu">CPU</option><option value="control-cpu">Examen de control</option></select></label>
               <label>Ciclo<input class="inp" id="exCiclo" placeholder="2027-I"></label>
               <label id="exParteL" hidden>Número<select class="inp" id="exParte"><option value="">— Elige —</option><option value="1">Examen de control I</option><option value="2">Examen de control II</option></select></label>
+              <label class="claves-opc" title="Actívalo si aún no tienes las claves: podrás marcarlas después en Editar"><span class="sw"><input type="checkbox" id="exClavesOpc"><i></i></span><span><b>Claves opcionales</b><small>Publicar aunque falten ✅</small></span></label>
             </div>
             <div id="subMetaTema">
             <div class="meta-grid">
