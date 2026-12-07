@@ -1,0 +1,2420 @@
+[
+  {
+    "num": "1",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2026-III",
+    "text": "Durante una acalorada discusión en un grupo de WhatsApp, un usuario escribe un mensaje íntegramente en letras MAYÚSCULAS y agrega varios emoticonos de caras enojadas. Los demás integrantes del grupo interpretan inmediatamente que el usuario está gritando y se encuentra muy molesto. En este entorno digital, el uso de las mayúsculas y los emoticonos funciona como:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Un código lingüístico oral de tipo secundario."
+      },
+      {
+        "letter": "B",
+        "text": "Una barrera de comunicación denominada ruido semántico."
+      },
+      {
+        "letter": "C",
+        "text": "El canal físico por donde transita la información textual."
+      },
+      {
+        "letter": "D",
+        "text": "Una prueba de que la comunicación digital es exclusivamente no lingüística."
+      },
+      {
+        "letter": "E",
+        "text": "Elementos paralingüísticos que añaden carga emotiva al mensaje."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "2",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2026-III",
+    "text": "En un hospital, una enfermera le dice a un paciente: \"Mañana temprano le realizaremos una tomografía axial computarizada para descartar cualquier anomalía\". Si el paciente no logra comprender el mensaje debido a que desconoce el significado técnico de los términos médicos, el proceso de la comunicación presenta una falla en la:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Descodificación"
+      },
+      {
+        "letter": "B",
+        "text": "Retroalimentación"
+      },
+      {
+        "letter": "C",
+        "text": "Codificación"
+      },
+      {
+        "letter": "D",
+        "text": "Transmisión"
+      },
+      {
+        "letter": "E",
+        "text": "Situación"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "3",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2026-III",
+    "text": "En una charla sobre biología marina en la Universidad de Huacho, un especialista explica: \"Es necesario proteger el hábitat de la ballena macho para asegurar la reproducción de la especie\". Al analizar la frase entrecomillada, el estudiante de lenguaje nota que el sustantivo \"ballena\" no cambia su forma para indicar el sexo del animal, sino que requiere de la palabra \"macho\" o \"hembra\" para diferenciarlo. Este tipo de sustantivo, según el criterio de género, se clasifica como:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Distintivo"
+      },
+      {
+        "letter": "B",
+        "text": "Ambiguo"
+      },
+      {
+        "letter": "C",
+        "text": "Común de dos"
+      },
+      {
+        "letter": "D",
+        "text": "Epiceno"
+      },
+      {
+        "letter": "E",
+        "text": "Heterónimo"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2026-III",
+    "text": "Durante una clase sobre Historia del Perú, un alumno redacta: \"Ramón Castilla abolió la esclavitud; San Martín, la mita\". Al analizar la puntuación de la segunda proposición, se observa el uso de una coma que reemplaza el verbo \"abolió\" para evitar la redundancia. Esta coma recibe el nombre de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Elíptica"
+      },
+      {
+        "letter": "B",
+        "text": "Hiperbática"
+      },
+      {
+        "letter": "C",
+        "text": "Apositiva"
+      },
+      {
+        "letter": "D",
+        "text": "Vocativa"
+      },
+      {
+        "letter": "E",
+        "text": "Conjuntiva"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2026-III",
+    "text": "*A mitad del camino de la vida*\n*en una selva oscura*\n*me encontraba*\n*porque mi ruta*\n*había extraviado…*\n¿Qué representa la selva oscura en los anteriores versos de la Divina Comedia?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La sabiduría"
+      },
+      {
+        "letter": "B",
+        "text": "El amor"
+      },
+      {
+        "letter": "C",
+        "text": "El pecado"
+      },
+      {
+        "letter": "D",
+        "text": "La traición"
+      },
+      {
+        "letter": "E",
+        "text": "El purgatorio"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2026-III",
+    "text": "Con respecto a la verdad o falsedad (V o F) de los siguientes enunciados sobre el argumento de la comedia Ña Catita, de Manuel Ascensio Segura, marque la alternativa que contiene la secuencia correcta:\nI. Doña Rufina y don Jesús quieren casar a su hija con don Alejo.\nII. La alcahueta Ña Catita pretende que el matrimonio se realice.\nIII. Juliana está enamorada de un humilde joven llamado Manuel.\nIV. Al final, Ña Catita es expulsada de la casa familiar por don Juan.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "FVFV"
+      },
+      {
+        "letter": "B",
+        "text": "FFVV"
+      },
+      {
+        "letter": "C",
+        "text": "FVVF"
+      },
+      {
+        "letter": "D",
+        "text": "VFVF"
+      },
+      {
+        "letter": "E",
+        "text": "VFFV"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "El informe presentado resultó lacunar, pues omitía datos fundamentales y dejaba vacíos que impedían comprender cabalmente la magnitud del problema analizado.\nEl antónimo correcto de lacunar es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Incompleto."
+      },
+      {
+        "letter": "B",
+        "text": "Fragmentario."
+      },
+      {
+        "letter": "C",
+        "text": "Parcial."
+      },
+      {
+        "letter": "D",
+        "text": "Exhaustivo."
+      },
+      {
+        "letter": "E",
+        "text": "Deficiente."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "El dirigente asumió una actitud dilatoria, recurriendo a procedimientos formales y argumentos secundarios con el propósito de postergar indefinidamente la resolución del problema.\nEl antónimo correcto de dilatoria es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Retardataria."
+      },
+      {
+        "letter": "B",
+        "text": "Demorosa."
+      },
+      {
+        "letter": "C",
+        "text": "Morosa."
+      },
+      {
+        "letter": "D",
+        "text": "Expeditiva."
+      },
+      {
+        "letter": "E",
+        "text": "Tardía."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "El escultor trabaja pacientemente el mármol, eliminando lo innecesario hasta que la figura emerge con claridad. De modo análogo, el escritor revisa y corrige su producción hasta alcanzar precisión expresiva.\n**ESCULTOR** es a **MÁRMOL** como **ESCRITOR** es a:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Idea."
+      },
+      {
+        "letter": "B",
+        "text": "Lenguaje."
+      },
+      {
+        "letter": "C",
+        "text": "Texto."
+      },
+      {
+        "letter": "D",
+        "text": "Palabra"
+      },
+      {
+        "letter": "E",
+        "text": "Estilo."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "En un estado de derecho, la constitución establece los principios fundamentales que regulan la organización política y jurídica del país.\n**CONSTITUCIÓN** es a **ESTADO** como **REGLAMENTO** es a:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Sociedad."
+      },
+      {
+        "letter": "B",
+        "text": "Empresa."
+      },
+      {
+        "letter": "C",
+        "text": "Institución."
+      },
+      {
+        "letter": "D",
+        "text": "Grupo."
+      },
+      {
+        "letter": "E",
+        "text": "Comunidad."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "11",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "El orador desplegó un discurso ***elaborado, retórico, ampuloso, florido y parco,*** cautivando a una audiencia exigente.\n¿Cuál es el término excluido de la situación anterior?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Florido."
+      },
+      {
+        "letter": "B",
+        "text": "Parco."
+      },
+      {
+        "letter": "C",
+        "text": "Ampuloso."
+      },
+      {
+        "letter": "D",
+        "text": "Retórico."
+      },
+      {
+        "letter": "E",
+        "text": "Elaborado."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "12",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "En la actualidad podemos percatarnos de que la escasez suele generar conflicto social, mientras que la abundancia propicia estabilidad. De manera semejante, la inequidad persistente produce ____ y deteriora la cohesión social.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Legitimidad."
+      },
+      {
+        "letter": "B",
+        "text": "Conformismo."
+      },
+      {
+        "letter": "C",
+        "text": "Prosperidad."
+      },
+      {
+        "letter": "D",
+        "text": "Descontento."
+      },
+      {
+        "letter": "E",
+        "text": "Armonía."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "13",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "En la evaluación clínica se examinó la ***retina***, el ***iris***, la ***córnea*** y el ***cristalino***, pues cualquier alteración en estas estructuras podría afectar gravemente la capacidad visual del paciente. El especialista aclaró que no se trata de órganos independientes, sino de componentes integrados en una unidad anatómica mayor.\n¿Cuál es el término que actúa como holónimo de los elementos resaltados en negrita?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Sistema nervioso."
+      },
+      {
+        "letter": "B",
+        "text": "Visión."
+      },
+      {
+        "letter": "C",
+        "text": "Ojo."
+      },
+      {
+        "letter": "D",
+        "text": "Órgano sensorial."
+      },
+      {
+        "letter": "E",
+        "text": "Aparato óptico."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "14",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "El investigador aseguró que no abandonaría el proyecto ***hasta*** culminar el análisis completo de los manuscritos. No obstante, el símbolo central del estandarte era una antigua ***asta***, tallada con signos que pocos lograban interpretar correctamente.\nLa relación entre los términos resaltados en negrita se clasifica como:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Homografía."
+      },
+      {
+        "letter": "B",
+        "text": "Homofonía."
+      },
+      {
+        "letter": "C",
+        "text": "Paronimia."
+      },
+      {
+        "letter": "D",
+        "text": "Sinonimia."
+      },
+      {
+        "letter": "E",
+        "text": "Polisemia."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "15",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "¿Qué conceptos están incluidos necesariamente en el de EVISCERACIÓN?\nI. Extirpación.\nII. Quirúrgico.\nIII. Víscera.\nIV. Escarpelo.\nV. Anestesia.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I – III"
+      },
+      {
+        "letter": "B",
+        "text": "I – IV – V"
+      },
+      {
+        "letter": "C",
+        "text": "I – II – III"
+      },
+      {
+        "letter": "D",
+        "text": "II – III – IV"
+      },
+      {
+        "letter": "E",
+        "text": "II – IV – V"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "16",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "¿Qué palabra está implicada en las demás?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Muelle."
+      },
+      {
+        "letter": "B",
+        "text": "Puerto."
+      },
+      {
+        "letter": "C",
+        "text": "Barcos."
+      },
+      {
+        "letter": "D",
+        "text": "Pescadores."
+      },
+      {
+        "letter": "E",
+        "text": "Estibadores."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "17",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Compresión de texto",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "[TEXTO 1]\nDejando de lado los motivos, atengámonos a la manera correcta de llorar, entendiendo por esto un llanto que no ingrese en el escándalo, ni que insulte a la sonrisa con su paralela y torpe semejanza. El llanto medio u ordinario consiste en una contracción general del rostro y un sonido espasmódico acompañado de lágrimas y mocos, estos últimos al final, pues el llanto se acaba en el momento en que uno se suena energéticamente. Para llorar, dirija la imaginación hacia usted mismo, y si esto le resulta imposible por haber contraído el hábito de creer en el mundo exterior, piense en un pato cubierto de hormigas o en esos golfos del estrecho de Magallanes en los que no entra nadie, nunca. Llegado el llanto, se tapará con decoro el rostro usando ambas manos con la palma hacia dentro. Los niños llorarán con la manga del saco contra la cara, y de preferencia en el rincón del cuarto. Duración media del llanto, tres minutos.\n[/TEXTO]\nEl texto, es fundamentalmente:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Un repertorio de motivos para el llanto."
+      },
+      {
+        "letter": "B",
+        "text": "Una intermediación entre sonrisa y escándalo."
+      },
+      {
+        "letter": "C",
+        "text": "Definición del llanto desesperado."
+      },
+      {
+        "letter": "D",
+        "text": "Un conjunto de instrucciones para llorar."
+      },
+      {
+        "letter": "E",
+        "text": "Una explicación de las causas de llanto."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "18",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Compresión de texto",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "[TEXTO 1]\nDejando de lado los motivos, atengámonos a la manera correcta de llorar, entendiendo por esto un llanto que no ingrese en el escándalo, ni que insulte a la sonrisa con su paralela y torpe semejanza. El llanto medio u ordinario consiste en una contracción general del rostro y un sonido espasmódico acompañado de lágrimas y mocos, estos últimos al final, pues el llanto se acaba en el momento en que uno se suena energéticamente. Para llorar, dirija la imaginación hacia usted mismo, y si esto le resulta imposible por haber contraído el hábito de creer en el mundo exterior, piense en un pato cubierto de hormigas o en esos golfos del estrecho de Magallanes en los que no entra nadie, nunca. Llegado el llanto, se tapará con decoro el rostro usando ambas manos con la palma hacia dentro. Los niños llorarán con la manga del saco contra la cara, y de preferencia en el rincón del cuarto. Duración media del llanto, tres minutos.\n[/TEXTO]\nSon características del llanto ordinario:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Contracción del rostro, lágrimas y sonido espasmódico."
+      },
+      {
+        "letter": "B",
+        "text": "Mocos, lágrimas, sonrisas y contracción del rostro."
+      },
+      {
+        "letter": "C",
+        "text": "Lágrimas, sonido espasmódico, mocos y escándalo."
+      },
+      {
+        "letter": "D",
+        "text": "Tres minutos de duración, lágrimas y torpe de sonrisa."
+      },
+      {
+        "letter": "E",
+        "text": "Imaginación, corrección, escándalo, mocos y tristeza."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "19",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "**LOS POLÍTICOS**\nI. Los políticos son nuestros fabricantes de miseria por antonomasia.\nII. Es contra quienes primero se alza el dedo acusador de la sociedad.\nIII. La miseria, la crisis, la pobreza extrema suelen ser características en los países subdesarrollados.\nIV. El prestigio es mínimo, el descrédito es enorme.\nV. Las burlas son constantes y la falta de credibilidad resulta casi total.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "V"
+      },
+      {
+        "letter": "B",
+        "text": "III"
+      },
+      {
+        "letter": "C",
+        "text": "I"
+      },
+      {
+        "letter": "D",
+        "text": "II"
+      },
+      {
+        "letter": "E",
+        "text": "IV"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "20",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2026-III",
+    "text": "**LA FAMILIA**\nI. La familia es un conjunto de personas relacionadas entre sí.\nII. Las personas integrantes cambian y, por lo tanto, cambian sus relaciones.\nIII. Los cambios provocan la alteración de la estructura familiar y la alteración de cada uno de los papeles de sus miembros.\nIV. Así, puede verse que el papel de una persona es distinto a los 25, 50 o 75 años.\nV. Pero no puede afirmarse, por ello, que el papel del grupo familiar en la sociedad haya cambiado mucho.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I"
+      },
+      {
+        "letter": "B",
+        "text": "III"
+      },
+      {
+        "letter": "C",
+        "text": "V"
+      },
+      {
+        "letter": "D",
+        "text": "II"
+      },
+      {
+        "letter": "E",
+        "text": "IV"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "21",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2026-III",
+    "text": "Por aniversario de una I.E., los padres de familia de las distintas aulas se organizan para participar de los eventos recreativos programados. Si el aula del primero de primaria obtuvo una cantidad de medallas numéricamente igual a la suma del coeficiente del término lineal del cociente con el residuo de la división:\n$$\\frac{6x^5 + 5x^4 - 4x^3 - 5x^2 - 22x - 5}{2x + 3}$$\nDeterminar cuántas medallas de oro obtuvo el aula de cuarto de primaria que superaron en tres a las que obtuvo primero de primaria.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "8"
+      },
+      {
+        "letter": "B",
+        "text": "7"
+      },
+      {
+        "letter": "C",
+        "text": "5"
+      },
+      {
+        "letter": "D",
+        "text": "9"
+      },
+      {
+        "letter": "E",
+        "text": "6"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "22",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2026-III",
+    "text": "Martín vendió una laptop en $\\overline{(4m)00}$ soles, donde \"m\" es la solución a la ecuación:\n$$\\sqrt{x+6} + \\sqrt{x+1} = 5$$\nHallar la ganancia que le generó a Martín la venta de la laptop, si el precio de costo fue de $\\overline{(4+m)(m+5)0}$ soles.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "380 soles"
+      },
+      {
+        "letter": "B",
+        "text": "520 soles"
+      },
+      {
+        "letter": "C",
+        "text": "280 soles"
+      },
+      {
+        "letter": "D",
+        "text": "420 soles"
+      },
+      {
+        "letter": "E",
+        "text": "240 soles"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "23",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2026-III",
+    "text": "Luis le pregunta a Nikola Tesla ¿Cuántos años tienes? y éste le responde: mi edad es el doble de la cantidad de números enteros que satisfacen la inecuación:\n$$\\frac{71}{67} < \\frac{x^2 + 7}{x^2 + 3} < \\frac{4}{3}$$\n¿Cuál es la edad de Nikola Tesla?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "8 años"
+      },
+      {
+        "letter": "B",
+        "text": "16 años"
+      },
+      {
+        "letter": "C",
+        "text": "12 años"
+      },
+      {
+        "letter": "D",
+        "text": "17 años"
+      },
+      {
+        "letter": "E",
+        "text": "20 años"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "24",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2026-III",
+    "text": "En la siguiente ecuación:\n$$\\frac{\\sqrt{x + 1 - 2\\sqrt{x}}}{\\sqrt{5 + 2\\sqrt{6}}} = \\sqrt{3} - \\sqrt{2}$$\n$(x > 1)$, el valor de \"x\" representa la edad actual de la nieta de Rubén. Hallar la edad del nieto de Rubén, quien es mayor en 3 años que su nieta.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5 años"
+      },
+      {
+        "letter": "B",
+        "text": "10 años"
+      },
+      {
+        "letter": "C",
+        "text": "7 años"
+      },
+      {
+        "letter": "D",
+        "text": "8 años"
+      },
+      {
+        "letter": "E",
+        "text": "9 años"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "25",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2026-III",
+    "text": "Jesús compró para su hijo una consola Play Station 4, para pagarlo en tres meses a una tasa de interés del 2% mensual.\nSi el precio al contado de la consola Play Station 4 fue de $\\overline{(5S)}$ cientos de soles, donde:\n$$S = \\frac{m^3 + n^3}{m^2 + n^2};\\ m + n = 4;\\ mn = 3$$\n¿Cuánto pagó en total Jesús al cabo de tres meses por la compra de la consola Play Station 4?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1474 soles"
+      },
+      {
+        "letter": "B",
+        "text": "1484 soles"
+      },
+      {
+        "letter": "C",
+        "text": "1848 soles"
+      },
+      {
+        "letter": "D",
+        "text": "1744 soles"
+      },
+      {
+        "letter": "E",
+        "text": "1580 soles"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "26",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2026-III",
+    "text": "Calcule el valor de $n$ si al dividir\n$$\\frac{2x^3 + nx^2 + nx + 1}{nx + 2n}$$\nSe obtiene como resto 5.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5"
+      },
+      {
+        "letter": "B",
+        "text": "10"
+      },
+      {
+        "letter": "C",
+        "text": "15"
+      },
+      {
+        "letter": "D",
+        "text": "20"
+      },
+      {
+        "letter": "E",
+        "text": "25"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "27",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2026-III",
+    "text": "Un ingeniero eléctrico diseña un interruptor inteligente representado por la siguiente proposición:\n$$[(p \\to q) \\land p] \\lor \\sim q$$\nDetermine la matriz principal.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "VVVV"
+      },
+      {
+        "letter": "B",
+        "text": "FFFF"
+      },
+      {
+        "letter": "C",
+        "text": "VVFV"
+      },
+      {
+        "letter": "D",
+        "text": "VVVF"
+      },
+      {
+        "letter": "E",
+        "text": "FVVF"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "28",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2026-III",
+    "text": "En un centro de innovación tecnológica hay 40 jóvenes investigadores; se sabe que:\n- 22 dominan el lenguaje de programación Python.\n- 25 dominan el lenguaje C++\n- El número de jóvenes que no dominan ninguno de estos dos lenguajes es la mitad de los que dominan ambos.\n¿Cuántos dominan exclusivamente Python?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "11"
+      },
+      {
+        "letter": "B",
+        "text": "10"
+      },
+      {
+        "letter": "C",
+        "text": "12"
+      },
+      {
+        "letter": "D",
+        "text": "15"
+      },
+      {
+        "letter": "E",
+        "text": "8"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "29",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2026-III",
+    "text": "Un programador desea crear un código de seguridad en base 8.\nPara que el código sea difícil de descifrar, pero corto de almacenar, decide que debe ser el menor número posible cuya suma de cifras sea exactamente 396.\n¿Cuántas cifras tendrá el código de seguridad creado por el programador?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "56"
+      },
+      {
+        "letter": "B",
+        "text": "57"
+      },
+      {
+        "letter": "C",
+        "text": "58"
+      },
+      {
+        "letter": "D",
+        "text": "60"
+      },
+      {
+        "letter": "E",
+        "text": "62"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "30",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2026-III",
+    "text": "Un capital se impone al 40% semestral con capitalización trimestral. ¿Cuánto tiempo se debe dejar el capital para que aumente en 72,8% de su valor?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "6 meses"
+      },
+      {
+        "letter": "B",
+        "text": "8 meses"
+      },
+      {
+        "letter": "C",
+        "text": "9 meses"
+      },
+      {
+        "letter": "D",
+        "text": "10 meses"
+      },
+      {
+        "letter": "E",
+        "text": "1 año"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "31",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2026-III",
+    "text": "En una recta se ubican los puntos consecutivos $A, B, C, D$ y $E$.\nSi $\\dfrac{AD}{CD} + \\dfrac{BE}{DE} = x - \\dfrac{AB}{DE}$\nEntonces determinar el valor de $M$ en términos de \"$x$\", si $D$ es punto medio de $\\overline{CE}$.\n$$M = \\frac{AD}{DE}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$x - 1$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\dfrac{x - 2}{2}$"
+      },
+      {
+        "letter": "C",
+        "text": "$x - 2$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\dfrac{x - 1}{2}$"
+      },
+      {
+        "letter": "E",
+        "text": "$x - 5$"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "32",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2026-III",
+    "text": "En un triángulo $ABC$ isósceles $ABC$ $(AB = BC)$, se ubica el punto $E$ en la prolongación de $\\overline{CB}$. Si se traza una perpendicular desde $E$ hacia $\\overline{AC}$, intersectando $\\overline{AB}$ en $F$, calcule $\\overline{EB}$; si $AF = a$ y $CE = b$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$a - b$"
+      },
+      {
+        "letter": "B",
+        "text": "$a + b$"
+      },
+      {
+        "letter": "C",
+        "text": "$2a$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\dfrac{b - a}{2}$"
+      },
+      {
+        "letter": "E",
+        "text": "$2b$"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "33",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2026-III",
+    "text": "Un carpintero tiene una mesa de segundo uso de madera cuya forma es un triángulo isósceles $ABC$ $(AB = BC)$ como muestra el gráfico. Si para realizar cortes, primero traza líneas de marca con su lápiz. Si $\\overline{AM}$ es una línea mediana y $\\overline{BH}$ es una altura que se intersectan en $F$. Si primero realizara el corte de $B$ a $F$ y luego de $F$ a $M$ y así obtener una pequeña madera triangular $BFM$, determine la longitud de $F$ a $M$; además $BH = 6$ y $AC = 4\\sqrt{78}$\n[IMG:assets/img/examen-cpu/2026-III/t33-efl4xzlg8t.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\sqrt{79}$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\sqrt{83}$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\sqrt{77}$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\sqrt{88}$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\sqrt{89}$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "34",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2026-III",
+    "text": "Calcule el área de un trapecio rectángulo cuyas bases miden 4 y 13, sabiendo que una diagonal es perpendicular a un lado.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$42u^2$"
+      },
+      {
+        "letter": "B",
+        "text": "$51u^2$"
+      },
+      {
+        "letter": "C",
+        "text": "$64u^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$36u^2$"
+      },
+      {
+        "letter": "E",
+        "text": "$60u^2$"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "35",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2026-III",
+    "text": "Calcular:\n$$E = (5\\tan 10° + 10\\cot 80°)\\tan 80°$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10"
+      },
+      {
+        "letter": "B",
+        "text": "12"
+      },
+      {
+        "letter": "C",
+        "text": "13"
+      },
+      {
+        "letter": "D",
+        "text": "14"
+      },
+      {
+        "letter": "E",
+        "text": "15"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "36",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2026-III",
+    "text": "Reducir:\n$$P = \\frac{\\operatorname{sen}(x + y) - \\operatorname{sen} y \\cos x}{\\cos(x + y) + \\operatorname{sen} x \\cdot \\operatorname{sen} y}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\tan x$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\cot x$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\tan y$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\cot y$"
+      },
+      {
+        "letter": "E",
+        "text": "1"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "37",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2026-III",
+    "text": "Las cifras dadas en la tabla adjunta corresponde a miligramos de hidroxiprolina absorbidos por un miligramo de masa intestinal, analizados en distintos pacientes del Hospital Regional de Huacho.\n| Hidroxiprolina (mg) | N° de pacientes |\n|---|---|\n| 821 | 14 |\n| 823 | 40 |\n| 824 | 26 |\n| 826 | 6 |\n| 829 | 14 |\nHallar la varianza.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5,2"
+      },
+      {
+        "letter": "B",
+        "text": "5,3"
+      },
+      {
+        "letter": "C",
+        "text": "5,4"
+      },
+      {
+        "letter": "D",
+        "text": "5,5"
+      },
+      {
+        "letter": "E",
+        "text": "5,6"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "38",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2026-III",
+    "text": "Se registra las edades de los alumnos de la escuela de Ingeniería Ambiental de la UNJFSC y se clasifican en 5 intervalos de un mismo ancho, si la menor edad es 22 años, calcule $D_6 - x_1$\n| Edad | $f_i$ | $h_i$ |\n|---|---|---|\n| [ – > | 124 | 0,31 |\n| [ – > | | 0,14 |\n| [ – > | 42 | |\n| [ – 34 > | 79 | |\n| [ – > | | |",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5,93"
+      },
+      {
+        "letter": "B",
+        "text": "5,95"
+      },
+      {
+        "letter": "C",
+        "text": "5,97"
+      },
+      {
+        "letter": "D",
+        "text": "5,99"
+      },
+      {
+        "letter": "E",
+        "text": "5,91"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "39",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2026-III",
+    "text": "Determine la mediana de los datos para cada uno de los siguientes casos:\na. Del número de hijos de 7 docentes de estadística: 5, 1, 6, 1, 2, 1, 4.\nb. De la cantidad de estudiantes que asistieron a un aula de clases en los últimos 6 días: 26, 20, 21, 30, 25 y 21.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2 y 23"
+      },
+      {
+        "letter": "B",
+        "text": "2 y 21"
+      },
+      {
+        "letter": "C",
+        "text": "1 y 23"
+      },
+      {
+        "letter": "D",
+        "text": "2 y 25"
+      },
+      {
+        "letter": "E",
+        "text": "2 y 26"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "40",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2026-III",
+    "text": "Una bolsa contiene canicas de colores: 5 blancas, 7 negras y 4 rojas, calcule la probabilidad de que al extraer 3 canicas, las 3 sean blancas.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3/4"
+      },
+      {
+        "letter": "B",
+        "text": "3/28"
+      },
+      {
+        "letter": "C",
+        "text": "3/16"
+      },
+      {
+        "letter": "D",
+        "text": "2/25"
+      },
+      {
+        "letter": "E",
+        "text": "1/56"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "41",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2026-III",
+    "text": "Un científico del XIX coloca trozos de carne en frascos abiertos, otros los cubre con una gasa y unos terceros los sella herméticamente. Observa que solo en los frascos abiertos aparecen gusanos, concluyendo que estos no surgen por generación espontánea sino a partir de huevos depositados por moscas.\n¿Qué científico realizó este experimento?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Louis Pasteur"
+      },
+      {
+        "letter": "B",
+        "text": "Francesco Redi"
+      },
+      {
+        "letter": "C",
+        "text": "Alexander Oparin"
+      },
+      {
+        "letter": "D",
+        "text": "Stanley Miller"
+      },
+      {
+        "letter": "E",
+        "text": "Jean – Baptiste Lamarck"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "42",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2026-III",
+    "text": "Durante la clase de biología, se analizan las propiedades y funciones de los lípidos, biomoléculas fundamentales para el almacenamiento de energía y la organización estructural de las membranas celulares. En relación con los lípidos, indique si los siguientes enunciados son verdaderos (V) o falsos (F) y marque la alternativa correcta:\n( ) Están constituidas por C, H y en menor proporción por oxígeno.\n( ) Son solubles en el agua.\n( ) Forman parte de las membranas intracelulares.\n( ) Los esteroides tienen función reguladora, estructural y metabólica.\n( ) Constituyen reserva de energía favorecidos por su menor masa y su insolubilidad.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "VFVVV"
+      },
+      {
+        "letter": "B",
+        "text": "VVVVV"
+      },
+      {
+        "letter": "C",
+        "text": "FVFVV"
+      },
+      {
+        "letter": "D",
+        "text": "VFVFF"
+      },
+      {
+        "letter": "E",
+        "text": "VFFVF"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "43",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2026-III",
+    "text": "Respecto a las proteínas, identifique como verdadero (V) o falso (F) y luego elija la alternativa correcta.\n( ) Las enzimas no se desnaturalizan por el calor y el pH.\n( ) La queratina está presente en cartílagos y tendones.\n( ) Las proteínas de reserva son la ovoalbúmina y la caseína.\n( ) La insulina es una enzima que regula la glucosa en la sangre.\n( ) Sus unidades básicas se denominan aminoácidos.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "VFVFF"
+      },
+      {
+        "letter": "B",
+        "text": "FFVVF"
+      },
+      {
+        "letter": "C",
+        "text": "VVFFV"
+      },
+      {
+        "letter": "D",
+        "text": "FFVFV"
+      },
+      {
+        "letter": "E",
+        "text": "FVFVV"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "44",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2026-III",
+    "text": "Un estudiante observa en el microscopio una célula en división donde los cromosomas se encuentran alineados en el Ecuador, cada uno compuesto por dos cromátidas unidas por el centrómero. ¿Qué etapa de la mitosis está presenciando?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Profase"
+      },
+      {
+        "letter": "B",
+        "text": "Metafase"
+      },
+      {
+        "letter": "C",
+        "text": "Anafase"
+      },
+      {
+        "letter": "D",
+        "text": "Telofase"
+      },
+      {
+        "letter": "E",
+        "text": "Citocinesis"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "45",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2026-III",
+    "text": "Dos hermanos gemelos idénticos poseen la misma constitución genética, pero uno desarrolla una enfermedad de origen genético y el otro no. Se determina que el ambiente modificó la expresión de ciertos genes sin cambiar la secuencia del ADN. ¿A qué concepto se refiere está situación?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Genotipo"
+      },
+      {
+        "letter": "B",
+        "text": "Fenotipo"
+      },
+      {
+        "letter": "C",
+        "text": "Herencia poligénica"
+      },
+      {
+        "letter": "D",
+        "text": "Epigenética"
+      },
+      {
+        "letter": "E",
+        "text": "Mutación somática"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "46",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2026-III",
+    "text": "El único organelo común a las células procariotas y eucariotas es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Membrana plasmática"
+      },
+      {
+        "letter": "B",
+        "text": "Ribosoma"
+      },
+      {
+        "letter": "C",
+        "text": "Pared celular"
+      },
+      {
+        "letter": "D",
+        "text": "Membrana nuclear"
+      },
+      {
+        "letter": "E",
+        "text": "Aparato de Golgi"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "47",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2026-III",
+    "text": "Las especies isoelectrónicas, son átomos, iones o moléculas que poseen el mismo número de electrones. Los iones $X^{+4}$; $Y^{+3}$; $W^{-2}$ son especies isoelectrónicas cuyos números atómicos\nsuman 155. Señale el número atómico de X.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "50"
+      },
+      {
+        "letter": "B",
+        "text": "46"
+      },
+      {
+        "letter": "C",
+        "text": "54"
+      },
+      {
+        "letter": "D",
+        "text": "58"
+      },
+      {
+        "letter": "E",
+        "text": "48"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "48",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2026-III",
+    "text": "Cierto oxácido de fórmula $H_xAs_yO_z$, se deshidrata formando un óxido ácido heptatómico. Determinar la atomicidad del poliácido tipo tri del arsénico, sabiendo que actúa con el mismo número de oxidación que el ácido inicial.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "12"
+      },
+      {
+        "letter": "B",
+        "text": "14"
+      },
+      {
+        "letter": "C",
+        "text": "15"
+      },
+      {
+        "letter": "D",
+        "text": "10"
+      },
+      {
+        "letter": "E",
+        "text": "8"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "49",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2026-III",
+    "text": "Las reacciones químicas, son transformaciones de sustancias mediante un reacomodo de sus átomos, conservando su identidad. John Dalton plantea que el número de átomos al inicio y al final son iguales, basándose en el balance de átomos después de balancear las reacciones químicas de los experimentos realizados en el laboratorio.\nI. $Mg_3N_{2(s)} + H_2O_{(\\ell)} \\to Mg(OH)_{2(s)} + NH_{3(g)}$\nII. $BiCl_{3(s)} + H_2S_{(ac)} \\to Bi_2S_{3(s)} + HCl_{(g)}$\nEl coeficiente estequiométrico del hidróxido en (I) y la sal haloidea del producto en (II) es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3 y 6"
+      },
+      {
+        "letter": "B",
+        "text": "3 y 1"
+      },
+      {
+        "letter": "C",
+        "text": "3 y 2"
+      },
+      {
+        "letter": "D",
+        "text": "2 y 1"
+      },
+      {
+        "letter": "E",
+        "text": "2 y 6"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "50",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2026-III",
+    "text": "El ácido sulfúrico $H_2SO_4$ se encuentra en la batería de los automóviles como conductor eléctrico y también se utiliza para extraer alcaloides o esencias. El ácido bromhídrico y el ácido sulfúrico reaccionan según la ecuación.\n$$H_2SO_4 + HBr \\to SO_2 + Br_2 + H_2O$$\nSi reaccionan 3 moles de $H_2SO_4$, calcular la masa del HBr.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "486 g"
+      },
+      {
+        "letter": "B",
+        "text": "64 g"
+      },
+      {
+        "letter": "C",
+        "text": "162 g"
+      },
+      {
+        "letter": "D",
+        "text": "480 g"
+      },
+      {
+        "letter": "E",
+        "text": "640 g"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "51",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2026-III",
+    "text": "La elevada reactividad del doble enlace en los alquenos los hace importantes intermediarios de la síntesis de una gran variedad de compuestos orgánicos. Probablemente el alqueno de mayor uso industrial sea el etileno, que se utiliza, entre otras cosas, para obtener el plástico polietileno de gran uso doméstico, bolsas y aislantes eléctricos. Determinar el nombre sistemático del siguiente alqueno.\n[IMG:assets/img/examen-cpu/2026-III/t51-efl4x0rry9.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5–bromo–3–propilpentadieno"
+      },
+      {
+        "letter": "B",
+        "text": "5–bromo–3–propilpenta–1,3–dieno"
+      },
+      {
+        "letter": "C",
+        "text": "1–bromo–3–propilpenta–2,4–dieno"
+      },
+      {
+        "letter": "D",
+        "text": "5–bromo–3–propilpenta–1,2,3–trieno"
+      },
+      {
+        "letter": "E",
+        "text": "1–bromo–3–propilpenta–1,3–dieno"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "52",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2026-III",
+    "text": "El ion sulfato $SO_4^{2-}$ es una especie muy estable. ¿Qué puede afirmarse correctamente acerca de esta especie química?\nNúmeros atómicos: O=8; S=16\nI. Es estable debido al gran número de formas resonantes que posee.\nII. Tiene geometría tetraédrica.\nIII. El azufre ha expandido su capa de valencia.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Solo I"
+      },
+      {
+        "letter": "B",
+        "text": "Solo II"
+      },
+      {
+        "letter": "C",
+        "text": "Solo III"
+      },
+      {
+        "letter": "D",
+        "text": "II y III"
+      },
+      {
+        "letter": "E",
+        "text": "I, II y III"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "53",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2026-III",
+    "text": "La ciudad de Naván dista 360 Km de la ciudad de Loreto. Un automóvil se dirige de Naván a Loreto con una velocidad de 120 km/h mientras que al mismo tiempo otro de Loreto a Naván con una velocidad de 60 km/h. Calcular la hora y la distancia de la ciudad de Naván en que se encuentra.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 h 30 min - 100 km"
+      },
+      {
+        "letter": "B",
+        "text": "1h - 180 km"
+      },
+      {
+        "letter": "C",
+        "text": "2h - 240 km"
+      },
+      {
+        "letter": "D",
+        "text": "3h - 300 km"
+      },
+      {
+        "letter": "E",
+        "text": "3h - 180 km"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "54",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2026-III",
+    "text": "Una pelota de béisbol después de haber sido golpeada con el bate sale impulsada tal como se muestra. Determine el tiempo que permanece en vuelo, y el\nalcance máximo hasta que impacta sobre la superficie $(g = 10\\,m/s^2)$\n[IMG:assets/img/examen-cpu/2026-III/t54-efl4xi3dcs.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5,6 (s) ; 117,6 m"
+      },
+      {
+        "letter": "B",
+        "text": "10,2 (s) ; 130,6 m"
+      },
+      {
+        "letter": "C",
+        "text": "7,5 (s) ; 125,3 m"
+      },
+      {
+        "letter": "D",
+        "text": "5,0 (s) ; 110 m"
+      },
+      {
+        "letter": "E",
+        "text": "12 (s) ; 140,5 m"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "55",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2026-III",
+    "text": "¿Qué cantidad de calor se debe extraer de 50 g de vapor de agua a 100°C para obtener agua a 80°C?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "25 kcal"
+      },
+      {
+        "letter": "B",
+        "text": "26 kcal"
+      },
+      {
+        "letter": "C",
+        "text": "27 kcal"
+      },
+      {
+        "letter": "D",
+        "text": "28 kcal"
+      },
+      {
+        "letter": "E",
+        "text": "1 kcal"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "56",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2026-III",
+    "text": "La resistencia eléctrica de un hervidor eléctrico es de 50Ω. Si fluye una corriente de 5 A, determinar la cantidad de calor disipada por la resistencia en el intervalo de 2 minutos.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$5 \\times 10^4$ J"
+      },
+      {
+        "letter": "B",
+        "text": "$3 \\times 10^4$ J"
+      },
+      {
+        "letter": "C",
+        "text": "$15 \\times 10^4$ J"
+      },
+      {
+        "letter": "D",
+        "text": "$8 \\times 10^4$ J"
+      },
+      {
+        "letter": "E",
+        "text": "$9 \\times 10^4$ J"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "57",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2026-III",
+    "text": "Un paciente que reside en una zona tropical es diagnosticado con una parasitosis intestinal por helmintos (gusanos). El médico explica que su sistema inmunológico está reaccionando para neutralizar a los parásitos mediante la liberación de enzimas hidrolíticas desde los gránulos de un tipo específico de leucocito acidófilo, cuyo núcleo es típicamente bilobulado. Indique el nombre de la célula que se encuentra elevada:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Monocito."
+      },
+      {
+        "letter": "B",
+        "text": "Eosinófilo."
+      },
+      {
+        "letter": "C",
+        "text": "Neutrófilo."
+      },
+      {
+        "letter": "D",
+        "text": "Basófilo."
+      },
+      {
+        "letter": "E",
+        "text": "Plasmocito."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "58",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2026-III",
+    "text": "El corazón se encuentra entre los pulmones, en el centro del pecho, detrás y levemente a la izquierda del esternón. Una membrana de dos capas envuelve el corazón como una bolsa, esta membrana recibe el nombre de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Miocardio."
+      },
+      {
+        "letter": "B",
+        "text": "Endocardio."
+      },
+      {
+        "letter": "C",
+        "text": "Epicardio."
+      },
+      {
+        "letter": "D",
+        "text": "Pericardio."
+      },
+      {
+        "letter": "E",
+        "text": "Endotelio."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "59",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2026-III",
+    "text": "Los neumocitos tipo II tienen como función principal la secreción de una sustancia denominada surfactante, cuya finalidad es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Facilitar la difusión de oxígeno."
+      },
+      {
+        "letter": "B",
+        "text": "Destruir microorganismos patógenos."
+      },
+      {
+        "letter": "C",
+        "text": "Evitar colapso alveolar al reducir la tensión superficial."
+      },
+      {
+        "letter": "D",
+        "text": "Transportar $CO_2$ hacia el exterior."
+      },
+      {
+        "letter": "E",
+        "text": "Filtrar las partículas de polvo."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "60",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2026-III",
+    "text": "Pueden elevar las costillas durante la inspiración, aumentando así los diámetros anteroposterior y lateral del tórax. Esta función pertenece al músculo:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Diafragma."
+      },
+      {
+        "letter": "B",
+        "text": "Intercostales externos."
+      },
+      {
+        "letter": "C",
+        "text": "Intercostales internos."
+      },
+      {
+        "letter": "D",
+        "text": "Dorsal ancho."
+      },
+      {
+        "letter": "E",
+        "text": "Redondo menor."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "61",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2026-III",
+    "text": "Al periodizar el desarrollo cultural andino, los especialistas identifican sociedades regionales autónomas durante el Intermedio Temprano. ¿Qué culturas pertenecen a dicho periodo?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Chavín y Paracas."
+      },
+      {
+        "letter": "B",
+        "text": "Moche y Nazca."
+      },
+      {
+        "letter": "C",
+        "text": "Tiahuanaco y Wari."
+      },
+      {
+        "letter": "D",
+        "text": "Inca y Chimú."
+      },
+      {
+        "letter": "E",
+        "text": "Recuay y Chachapoyas."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "62",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2026-III",
+    "text": "La adquisición del monitor Huáscar respondió históricamente a la necesidad peruana de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Enfrentar la escuadra chilena antes de 1879."
+      },
+      {
+        "letter": "B",
+        "text": "Afrontar el conflicto con España de 1866."
+      },
+      {
+        "letter": "C",
+        "text": "Intervenir en conflictos amazónicos."
+      },
+      {
+        "letter": "D",
+        "text": "Consolidar dominio naval sobre Bolivia."
+      },
+      {
+        "letter": "E",
+        "text": "Prevenir guerras limítrofes con Ecuador."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "63",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2026-III",
+    "text": "Uno de los principios de la doctrina luterana es la:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Libre interpretación de la Biblia."
+      },
+      {
+        "letter": "B",
+        "text": "Admisión de la jerarquía de la Iglesia Católica."
+      },
+      {
+        "letter": "C",
+        "text": "Obligación de realizar obras pastorales."
+      },
+      {
+        "letter": "D",
+        "text": "Defensa del celibato eclesiástico."
+      },
+      {
+        "letter": "E",
+        "text": "Aprobación de los siete sacramentos."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "64",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2026-III",
+    "text": "En la historia de la antigua Grecia, la época conocida como Edad Oscura está relacionada con la:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Invasión de los dorios."
+      },
+      {
+        "letter": "B",
+        "text": "Fortificación de las polis."
+      },
+      {
+        "letter": "C",
+        "text": "Crisis en la producción."
+      },
+      {
+        "letter": "D",
+        "text": "Crisis en el comercio."
+      },
+      {
+        "letter": "E",
+        "text": "Invasión de los persas."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "65",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2026-III",
+    "text": "El indicador demográfico que expresa el número promedio de hijos por mujer en edad fértil corresponde:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "A la tasa general de fecundidad"
+      },
+      {
+        "letter": "B",
+        "text": "A la tasa de crecimiento"
+      },
+      {
+        "letter": "C",
+        "text": "A la tasa de natalidad"
+      },
+      {
+        "letter": "D",
+        "text": "Al índice de feminidad"
+      },
+      {
+        "letter": "E",
+        "text": "A la tasa de fertilidad"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "66",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2026-III",
+    "text": "\"Se define como el punto interior del planeta donde se produce el choque o vibración de las placas tectónicas, es decir donde se inicia el movimiento sísmico. Es también conocido con el nombre de foco sísmico\". El enunciado anterior hace referencia:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Al epicentro"
+      },
+      {
+        "letter": "B",
+        "text": "Al hipocentro"
+      },
+      {
+        "letter": "C",
+        "text": "A las ondas sísmicas"
+      },
+      {
+        "letter": "D",
+        "text": "Al corte sísmico"
+      },
+      {
+        "letter": "E",
+        "text": "A la escala de Richter"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "67",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2026-III",
+    "text": "Entre las propiedades de la …, encontramos que esta capa contribuye esencialmente en la reflexión de las ondas de radio emitidas desde la superficie terrestre, lo que posibilita que estas puedan viajar grandes distancias sobre tierra.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tropósfera"
+      },
+      {
+        "letter": "B",
+        "text": "Estratósfera"
+      },
+      {
+        "letter": "C",
+        "text": "Ionósfera"
+      },
+      {
+        "letter": "D",
+        "text": "Ozonósfera"
+      },
+      {
+        "letter": "E",
+        "text": "Exósfera"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "68",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2026-III",
+    "text": "La geografía es una ciencia que tiene como objeto de estudio la:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Masa oceánica y su separación con los continentes"
+      },
+      {
+        "letter": "B",
+        "text": "Interrelación que existe entre el hombre y el medio que lo rodea"
+      },
+      {
+        "letter": "C",
+        "text": "Superficie terrestre y los elementos naturales que ella posee"
+      },
+      {
+        "letter": "D",
+        "text": "Localización de los recursos naturales más rentables de un territorio"
+      },
+      {
+        "letter": "E",
+        "text": "Descripción de los países más extensos"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "69",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2026-III",
+    "text": "Un bombero experimentado le aconseja a un bombero novato, que en un incendio debe cambiar de procedimiento cuando el fuego, pase a tener una tonalidad azulada, como la que hay en la hornilla de una cocina común. La escuela psicológica que permite explicar mejor este ejemplo es la:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Psicoanalista."
+      },
+      {
+        "letter": "B",
+        "text": "Cognitivista."
+      },
+      {
+        "letter": "C",
+        "text": "Gestáltica."
+      },
+      {
+        "letter": "D",
+        "text": "Humanista."
+      },
+      {
+        "letter": "E",
+        "text": "Estructuralista."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "70",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2026-III",
+    "text": "Desde el enfoque psicoanalítico, Sigmund Freud sostuvo que la personalidad se estructura a partir de tres instancias que interactúan de manera dinámica y, en ocasiones, conflictiva. Estas instancias son el ello, el yo y el superyó. De acuerdo con este modelo, el ello se caracteriza principalmente por:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Regular la conducta según normas morales."
+      },
+      {
+        "letter": "B",
+        "text": "Funcionar bajo el principio del placer."
+      },
+      {
+        "letter": "C",
+        "text": "Mediar entre la realidad y los impulsos."
+      },
+      {
+        "letter": "D",
+        "text": "Ajustarse al principio de realidad."
+      },
+      {
+        "letter": "E",
+        "text": "Controlar los impulsos inconscientes."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "71",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2026-III",
+    "text": "Un docente universitario señala que el principal determinante del aprendizaje no es la cantidad de información que se presenta, sino la estructura cognitiva previa del estudiante, ya que esta permite anclar los nuevos contenidos y darles sentido psicológico. Esta afirmación sintetiza uno de los postulados centrales de la teoría del aprendizaje desarrollada por:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Jean Piaget, desde el constructivismo genético."
+      },
+      {
+        "letter": "B",
+        "text": "Jerome Bruner, desde el aprendizaje por descubrimiento."
+      },
+      {
+        "letter": "C",
+        "text": "Lev Vygotsky, desde el enfoque sociocultural."
+      },
+      {
+        "letter": "D",
+        "text": "David Ausubel, desde el aprendizaje significativo."
+      },
+      {
+        "letter": "E",
+        "text": "Albert Bandura, desde el aprendizaje social."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "72",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2026-III",
+    "text": "Un niño ha sido evaluado y obtuvo una edad mental de ocho años y cuatro meses. Si se sabe que su edad cronológica es de siete años y nueve meses, ¿a qué categoría mental pertenece?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Normal superior."
+      },
+      {
+        "letter": "B",
+        "text": "Muy superior."
+      },
+      {
+        "letter": "C",
+        "text": "Normal promedio."
+      },
+      {
+        "letter": "D",
+        "text": "Superior."
+      },
+      {
+        "letter": "E",
+        "text": "Normal inferior."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "73",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2026-III",
+    "text": "Un padre le dice a su hijo: Entre todos los saberes posibles existe al menos uno imprescindible: el de que ciertas cosas nos convienen y otras no. No nos convienen ciertos comportamientos ni ciertas actividades. Me refiero, claro está, a que no nos convienen si queremos actuar correctamente. La alocución del padre a su hijo está relacionada con la disciplina filosófica denominada",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lógica"
+      },
+      {
+        "letter": "B",
+        "text": "Axiología"
+      },
+      {
+        "letter": "C",
+        "text": "Metafísica"
+      },
+      {
+        "letter": "D",
+        "text": "Gnoseología"
+      },
+      {
+        "letter": "E",
+        "text": "Ética"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "74",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2026-III",
+    "text": "Si la mente humana es una tabula rasa como afirma John Locke, se deduce necesariamente que",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Existen ideas morales universales inscritas por Dios en el alma"
+      },
+      {
+        "letter": "B",
+        "text": "La experiencia es la fuente y el límite de todo nuestro conocimiento"
+      },
+      {
+        "letter": "C",
+        "text": "El conocimiento es producto de la reflexión sin datos externos"
+      },
+      {
+        "letter": "D",
+        "text": "La razón puede conocer la esencia de las cosas de forma directa"
+      },
+      {
+        "letter": "E",
+        "text": "La educación es inútil porque el intelecto nace vacío"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "75",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2026-III",
+    "text": "La inflación mide el aumento generalizado del nivel general de precios en una economía. La forma más común de medir la inflación es a través de las variaciones porcentuales ____",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Del Índice de Precios al Productor."
+      },
+      {
+        "letter": "B",
+        "text": "De los créditos bancarios."
+      },
+      {
+        "letter": "C",
+        "text": "Del Producto Bruto Interno."
+      },
+      {
+        "letter": "D",
+        "text": "De la masa monetaria."
+      },
+      {
+        "letter": "E",
+        "text": "Del índice de Precios al consumidor."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "76",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2026-III",
+    "text": "Flor ha formado su empresa y al mes produce 1000 pares de zapatos. Para ello, adquiere factores productivos y los combina para producir bienes finales. Este proceso se relaciona con la etapa del proceso económico denominado",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Circulación."
+      },
+      {
+        "letter": "B",
+        "text": "Producción."
+      },
+      {
+        "letter": "C",
+        "text": "Distribución."
+      },
+      {
+        "letter": "D",
+        "text": "Consumo."
+      },
+      {
+        "letter": "E",
+        "text": "Inversión."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "77",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2026-III",
+    "text": "Un reglamento municipal contraviene lo establecido por una ley y vulnera derechos fundamentales de los ciudadanos. ¿Qué proceso\nconstitucional permite controlar la legalidad de normas infralegales contrarias a la ley o a la Constitución?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acción de amparo."
+      },
+      {
+        "letter": "B",
+        "text": "Acción de cumplimiento."
+      },
+      {
+        "letter": "C",
+        "text": "Acción popular."
+      },
+      {
+        "letter": "D",
+        "text": "Acción de inconstitucionalidad."
+      },
+      {
+        "letter": "E",
+        "text": "Acción competencial."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "78",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2026-III",
+    "text": "Una persona contrae matrimonio y establece una relación jurídica con los parientes de su cónyuge, generándose vínculos familiares específicos.\n¿Cómo se denomina el parentesco que se establece entre una persona y los parientes de su cónyuge?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Parentesco consanguíneo."
+      },
+      {
+        "letter": "B",
+        "text": "Parentesco civil."
+      },
+      {
+        "letter": "C",
+        "text": "Parentesco espiritual."
+      },
+      {
+        "letter": "D",
+        "text": "Parentesco adoptivo."
+      },
+      {
+        "letter": "E",
+        "text": "Parentesco por afinidad."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "79",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2026-III",
+    "text": "La estructura del Estado Peruano es mencionada en el ____ de la Constitución de 1993:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Título I"
+      },
+      {
+        "letter": "B",
+        "text": "Título II"
+      },
+      {
+        "letter": "C",
+        "text": "Título IV"
+      },
+      {
+        "letter": "D",
+        "text": "Título III"
+      },
+      {
+        "letter": "E",
+        "text": "Título V"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "80",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2026-III",
+    "text": "Un gerente municipal incurre en faltas graves establecidas por ley, lo que habilita un procedimiento específico para su separación del cargo.\n¿Qué mecanismo de control ciudadano se aplica en este supuesto?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Revocación."
+      },
+      {
+        "letter": "B",
+        "text": "Referéndum."
+      },
+      {
+        "letter": "C",
+        "text": "Remoción de autoridades."
+      },
+      {
+        "letter": "D",
+        "text": "Iniciativa normativa."
+      },
+      {
+        "letter": "E",
+        "text": "Acción popular."
+      }
+    ],
+    "correct": 2
+  }
+]
