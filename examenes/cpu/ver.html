@@ -323,7 +323,7 @@
           if (COLOR_AREA[q.area]) div.style.setProperty('--c', COLOR_AREA[q.area]);
           let optsHtml = '';
           q.options.forEach((o, i) => {
-            const isCorrect = i === q.correct;
+            const isCorrect = Array.isArray(q.claves) ? q.claves.indexOf(i) >= 0 : i === q.correct;
             optsHtml += `<div class="opt-row ${isCorrect ? 'correct' : ''}">
               <div class="letter">${o.letter}</div>
               <span>${window.MCPregunta ? MCPregunta.formato(o.text) : o.text}</span>

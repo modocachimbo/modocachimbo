@@ -222,7 +222,7 @@
     if (window.MCPregunta && MCPregunta.solucion) { try { var d = document.createElement('div'); d.innerHTML = MCPregunta.solucion(q); return d.textContent.trim(); } catch (e) {} }
     return (q.respuestas || []).join(' / ');
   }
-  function claveDe(q) { return esAbierta(q) || q.correct == null ? '-' : 'ABCDE'.charAt(q.correct) || '-'; }
+  function claveDe(q) { if (Array.isArray(q.claves) && q.claves.length > 1) return q.claves.map(function (k) { return 'ABCDE'.charAt(k); }).join('/'); return esAbierta(q) ? '-' : q.correct == null ? '?' : 'ABCDE'.charAt(q.correct) || '-'; }
   function matematicas(el) {
     if (window.renderMathInElement) {
       try { renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch (e) {}
