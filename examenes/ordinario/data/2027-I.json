@@ -1,194 +1,2420 @@
 [
   {
-    "num": "41",
-    "area": "Ciencia y Tecnología",
-    "asignatura": "Biología",
-    "tema": "Origen de la vida",
-    "topic": "Biología · 2027-I",
-    "text": "Un científico del siglo XIX coloca trozos de carne en frascos abiertos, otros los cubre con una gasa y unos terceros los sella herméticamente. Observa que solo en los frascos abiertos aparecen gusanos, concluyendo que estos no surgen por generación espontánea sino a partir de huevos depositados por moscas.\n¿Qué científico realizó este experimento?",
+    "num": "1",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje Audiovisual",
+    "topic": "Lenguaje · 2027-I",
+    "text": "Las plataformas virtuales de aprendizaje también son conocidas como LMS o EVA, iniciales de:",
     "options": [
       {
         "letter": "A",
-        "text": "Louis Pasteur."
+        "text": "Learning Moodle System - Sistemas de plataformas de Aprendizaje o Entornos Viables para el Aprendizaje."
       },
       {
         "letter": "B",
-        "text": "Francesco Redi."
+        "text": "Learning Management System - Sistemas de Gestión de Aprendizaje o Entorno Virtual de Aprendizaje."
       },
       {
         "letter": "C",
-        "text": "Alexander Oparin."
+        "text": "Learning Middle System - Sistemas Mediadores del Aprendizaje o Entorno Virtual de Almacenamiento y Aprendizaje."
       },
       {
         "letter": "D",
-        "text": "Stanley Miller."
+        "text": "Learning Modern System - Sistemas modernos de Aprendizaje o Entorno Virtual de Aprendizaje."
       },
       {
         "letter": "E",
-        "text": "Jean-Baptiste Lamarck."
+        "text": "Learning Management System - Sistema de Gestión de los Aprendizajes o Entornos Variados para el Aprendizaje."
       }
     ],
-    "correct": 1,
-    "solution_html": "<p style=\"margin:0; line-height:1.7;\">Francesco Redi demostró experimentalmente que los gusanos no surgían por generación espontánea, sino que provenían de los huevos depositados por las moscas sobre la carne, refutando esta antigua teoría.</p>"
+    "correct": 1
+  },
+  {
+    "num": "2",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje Audiovisual",
+    "topic": "Lenguaje · 2027-I",
+    "text": "En la calle, Juana lee un afiche que refiere al inicio de la tarde taurina en el marco de la celebración de El Señor de los Milagros. Aquí se produce un tipo de comunicación:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lingüística - bidireccional - inmediata."
+      },
+      {
+        "letter": "B",
+        "text": "Intrapersonal - bidireccional - de la difusión."
+      },
+      {
+        "letter": "C",
+        "text": "Lingüística - direccional - de masas."
+      },
+      {
+        "letter": "D",
+        "text": "Bidireccional - directa - no lingüística."
+      },
+      {
+        "letter": "E",
+        "text": "Indirecta - de difusión - lingüística."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "3",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y Ortografía",
+    "topic": "Lenguaje · 2027-I",
+    "text": "Mi madre nos ordenó limpiar la casa.\nJuan lavó los platos.\nYo barrí las habitaciones.\nLos juguetes fueron recogidos por Lucía mi hermana de seis años.\n¿Qué oración en el texto está expresada en voz pasiva?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Los juguetes fueron recogidos por Lucía mi hermana de seis años."
+      },
+      {
+        "letter": "B",
+        "text": "Yo barrí las habitaciones."
+      },
+      {
+        "letter": "C",
+        "text": "Mi hermana de seis años."
+      },
+      {
+        "letter": "D",
+        "text": "Mi madre nos ordenó limpiar la casa."
+      },
+      {
+        "letter": "E",
+        "text": "Juan lavó los platos."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y Ortografía",
+    "topic": "Lenguaje · 2027-I",
+    "text": "¿Cuántas comas deberían de tener el siguiente texto?\nMuchacha de 18 años serrana ojos grandes y negros y empurpuradas mejillas candorosas la había traído de Colca como querida un apuntador de las minas junto a sus hermanas Teresa y Albina.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "ocho"
+      },
+      {
+        "letter": "B",
+        "text": "cuatro"
+      },
+      {
+        "letter": "C",
+        "text": "seis"
+      },
+      {
+        "letter": "D",
+        "text": "siete"
+      },
+      {
+        "letter": "E",
+        "text": "diez"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2027-I",
+    "text": "La novela *Madame Bovary* cuestiona:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La educación en la mujer y sus consecuencias."
+      },
+      {
+        "letter": "B",
+        "text": "La liberación femenina."
+      },
+      {
+        "letter": "C",
+        "text": "La búsqueda incansable del amor."
+      },
+      {
+        "letter": "D",
+        "text": "La lucha de clases sociales."
+      },
+      {
+        "letter": "E",
+        "text": "La falsa moral e hipocresía burguesa."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2027-I",
+    "text": "Obra de estilo evocador, irreverentemente criollo. Con una estructura narrativa de 453 relatos ambientados en territorio nacional.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Don Dimas de la tijereta."
+      },
+      {
+        "letter": "B",
+        "text": "La bohemia de mi tiempo."
+      },
+      {
+        "letter": "C",
+        "text": "La hermana de Verdugo Rodil."
+      },
+      {
+        "letter": "D",
+        "text": "La lucha de clases sociales."
+      },
+      {
+        "letter": "E",
+        "text": "Las tradiciones Peruanas."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Lucubración:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Especulación"
+      },
+      {
+        "letter": "B",
+        "text": "Relación"
+      },
+      {
+        "letter": "C",
+        "text": "Acción"
+      },
+      {
+        "letter": "D",
+        "text": "Reflexión"
+      },
+      {
+        "letter": "E",
+        "text": "Realidad"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Impeler:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Frenar"
+      },
+      {
+        "letter": "B",
+        "text": "Imponer"
+      },
+      {
+        "letter": "C",
+        "text": "Impulsar"
+      },
+      {
+        "letter": "D",
+        "text": "Repeler"
+      },
+      {
+        "letter": "E",
+        "text": "Sugerir"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Enfermedad : Cólera ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Malestar : Iracundia"
+      },
+      {
+        "letter": "B",
+        "text": "Cirujano : Médico"
+      },
+      {
+        "letter": "C",
+        "text": "Egoísmo : Envidia"
+      },
+      {
+        "letter": "D",
+        "text": "Planeta : Marte"
+      },
+      {
+        "letter": "E",
+        "text": "Aborto : Feto"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Aedo : Décima ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Carpintero : Mueble"
+      },
+      {
+        "letter": "B",
+        "text": "Escritor : Novela"
+      },
+      {
+        "letter": "C",
+        "text": "Investigador : Ciencia"
+      },
+      {
+        "letter": "D",
+        "text": "Cantante : Canción"
+      },
+      {
+        "letter": "E",
+        "text": "Pintor : Cuadro"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "11",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Termino Excluido",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Infausto",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Malhadado"
+      },
+      {
+        "letter": "B",
+        "text": "Infeliz"
+      },
+      {
+        "letter": "C",
+        "text": "Aciago"
+      },
+      {
+        "letter": "D",
+        "text": "Nefasto"
+      },
+      {
+        "letter": "E",
+        "text": "Prelado"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "12",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Termino Excluido",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Ciudad",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Calzada"
+      },
+      {
+        "letter": "B",
+        "text": "Parque"
+      },
+      {
+        "letter": "C",
+        "text": "Colegio"
+      },
+      {
+        "letter": "D",
+        "text": "Cosecha"
+      },
+      {
+        "letter": "E",
+        "text": "Banco"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "13",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Sólido, Fuerte, Cómputo, ....",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ajustado"
+      },
+      {
+        "letter": "B",
+        "text": "Resistente"
+      },
+      {
+        "letter": "C",
+        "text": "Duradero"
+      },
+      {
+        "letter": "D",
+        "text": "Vigente"
+      },
+      {
+        "letter": "E",
+        "text": "Renovado"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "14",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Aromático, Hediondo, Atractivo, Repulsivo, Apacible",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Detestable"
+      },
+      {
+        "letter": "B",
+        "text": "Irascible"
+      },
+      {
+        "letter": "C",
+        "text": "Castrense"
+      },
+      {
+        "letter": "D",
+        "text": "Inestable"
+      },
+      {
+        "letter": "E",
+        "text": "Despiadado"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "15",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e Implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Qué palabra incluye a los demás por su concepto:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Neolítico"
+      },
+      {
+        "letter": "B",
+        "text": "Flamante"
+      },
+      {
+        "letter": "C",
+        "text": "Estreno"
+      },
+      {
+        "letter": "D",
+        "text": "Novedad"
+      },
+      {
+        "letter": "E",
+        "text": "Nuevo"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "16",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e Implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Qué palabra incluye a los demás por su concepto:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lanzar"
+      },
+      {
+        "letter": "B",
+        "text": "Evacuar"
+      },
+      {
+        "letter": "C",
+        "text": "Semen"
+      },
+      {
+        "letter": "D",
+        "text": "Secretado"
+      },
+      {
+        "letter": "E",
+        "text": "Testículos"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "17",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "[TEXTO 01]\nLo fatal\n\nDichoso el árbol que es apenas sensitivo/ y más la piedra dura, porque esa ya no se siente;/ pues no hay dolor más grande que el dolor de ser vivo/, ni mayor pesadumbre que la vida consciente.\n\nSer, y no saber nada, y ser sin rumbo cierto,/ y el temor de haber sido y un futuro terror.../ Y el espanto seguro de estar mañana muerto,/ y sufrir por la vida y por la sombra y por/ Lo que no conocemos y apenas sospechamos,/ y la carne que tienta con sus frescos racimos,/ y la tumba que aguardaba con sus fúnebres ramos,/ ¡y no saber a dónde vamos,/ ni de dónde venimos!\nRubén Darío\n[/TEXTO]\nEl verso: \"ser y no saber nada, y ser sin rumbo cierto\" dentro de la arquitectura textual del poema refiere que:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Nadie conoce el mundo ni sabe qué le depara el destino."
+      },
+      {
+        "letter": "B",
+        "text": "El ser humano desconoce todo, mas no su destino."
+      },
+      {
+        "letter": "C",
+        "text": "La vida humana es un completo juego del azar."
+      },
+      {
+        "letter": "D",
+        "text": "El destino no tiene rumbo fijo."
+      },
+      {
+        "letter": "E",
+        "text": "Existe una relación con el pensamiento del filósofo Platón."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "18",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "[TEXTO 01]\nLo fatal\n\nDichoso el árbol que es apenas sensitivo/ y más la piedra dura, porque esa ya no se siente;/ pues no hay dolor más grande que el dolor de ser vivo/, ni mayor pesadumbre que la vida consciente.\n\nSer, y no saber nada, y ser sin rumbo cierto,/ y el temor de haber sido y un futuro terror.../ Y el espanto seguro de estar mañana muerto,/ y sufrir por la vida y por la sombra y por/ Lo que no conocemos y apenas sospechamos,/ y la carne que tienta con sus frescos racimos,/ y la tumba que aguardaba con sus fúnebres ramos,/ ¡y no saber a dónde vamos,/ ni de dónde venimos!\nRubén Darío\n[/TEXTO]\nLa idea que contradice esencialmente la tesis de \"*Lo fatal*\" se halla en la alternativa:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La vida inconsciente salva el dolor humano del sufrimiento."
+      },
+      {
+        "letter": "B",
+        "text": "Si fuéramos hechura de piedra no sentiríamos tanto dolor ni preocupación alguna."
+      },
+      {
+        "letter": "C",
+        "text": "La muerte súbita del ser quitaría la preocupación por la vida y el mundo."
+      },
+      {
+        "letter": "D",
+        "text": "Todos somos conscientes de todo; sin embargo, no sabemos de nuestro origen ni donde terminamos."
+      },
+      {
+        "letter": "E",
+        "text": "Los seres humanos podemos conocer lo desconocido y dejar de sentir dolor por la vida y la muerte."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "19",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "I. Los huevos eran tan grandes que sus cáscaras podían contener hasta dos galones de agua.\nII. Por largo tiempo los paleontólogos se preguntaban si los dinosaurios ponían huevos, y este descubrimiento demostró que sí lo hacían.\nIII. No hace mucho se encontró en Mondeque un nido con grandes huevos fosilizados.\nIV. El nido era similar al que construyen en la actualidad los cocodrilos y tortugas.\nV. Tanto los reptiles como las aves modernas colocan muchos huevos con cáscara.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "II"
+      },
+      {
+        "letter": "B",
+        "text": "V"
+      },
+      {
+        "letter": "C",
+        "text": "I"
+      },
+      {
+        "letter": "D",
+        "text": "IV"
+      },
+      {
+        "letter": "E",
+        "text": "III"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "20",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "I. La literatura peruana es una totalidad contradictoria.\nII. La literatura peruana tiene su producción en varias lenguas que enriquecen idiomáticamente el producto.\nIII. Hay tres sistemas: el de la literatura \"ilustrada\" escrito en castellano, el de las literaturas aborígenes y el de la literatura popular en castellano.\nIV. Antonio Cornejo Polar planteó la categoría de totalidad contradictoria y luego ganó mucha credibilidad.\nV. La literatura peruana indígena es de una vasta riqueza temática ligada a la vida laboral. ✅",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I"
+      },
+      {
+        "letter": "B",
+        "text": "II"
+      },
+      {
+        "letter": "C",
+        "text": "III"
+      },
+      {
+        "letter": "D",
+        "text": "IV"
+      },
+      {
+        "letter": "E",
+        "text": "V"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "21",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2027-I",
+    "text": "Si: $(\\frac{7^{15}-7^n}{7^{n-4}-7^3})^{1/8}=7$\nDetermine la suma de cifras de \"$n$\".",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10"
+      },
+      {
+        "letter": "B",
+        "text": "3"
+      },
+      {
+        "letter": "C",
+        "text": "2"
+      },
+      {
+        "letter": "D",
+        "text": "6"
+      },
+      {
+        "letter": "E",
+        "text": "8"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "22",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2027-I",
+    "text": "Al dividir:\n$\\frac{4x^4-2x^3+x-2}{2x^2-x-1}$\nSe obtiene como resto:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$2x-1$"
+      },
+      {
+        "letter": "B",
+        "text": "$x^2+x+1$"
+      },
+      {
+        "letter": "C",
+        "text": "$x^2+1$"
+      },
+      {
+        "letter": "D",
+        "text": "$x^2-2$"
+      },
+      {
+        "letter": "E",
+        "text": "$2x^2+1$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "23",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2027-I",
+    "text": "Indique un factor primo de:\n$P(x,y)=x^2y^3(x^2+2xy+y^2)$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$x+y$"
+      },
+      {
+        "letter": "B",
+        "text": "$y^3$"
+      },
+      {
+        "letter": "C",
+        "text": "$x^2+2xy+y^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$xy$"
+      },
+      {
+        "letter": "E",
+        "text": "$x^2$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "24",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2027-I",
+    "text": "Si: $P=49x^6+42x^5-61x^4-16x^3-5$\nHallar $\\sqrt{P}$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$7x^3+3x^2+5x-1$"
+      },
+      {
+        "letter": "B",
+        "text": "$7x^3+3x^2-5x+1$"
+      },
+      {
+        "letter": "C",
+        "text": "$7x^3-3x^2+5x-1$"
+      },
+      {
+        "letter": "D",
+        "text": "$7x^3-3x^2-5x+1$"
+      },
+      {
+        "letter": "E",
+        "text": "$7x^3+3x^2+5x+1$"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "25",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2027-I",
+    "text": "Si $n=8k$ y $k \\in \\mathbb{Z}^+$ calcule el valor de $R$:\n$R=(\\frac{1}{\\sqrt{2}}+\\frac{1}{\\sqrt{2}}i)^n+(-\\frac{1}{\\sqrt{2}}+\\frac{1}{\\sqrt{2}}i)^n$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "-1"
+      },
+      {
+        "letter": "C",
+        "text": "0"
+      },
+      {
+        "letter": "D",
+        "text": "3"
+      },
+      {
+        "letter": "E",
+        "text": "4"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "26",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2027-I",
+    "text": "Si $x$ es un número real que verifica\n$\\frac{4x-1}{x+3}-2 \\geq \\frac{9}{x+3}$\nEste número pertenece al conjunto.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\langle -\\infty; -3\\rangle \\cup \\langle 8; +\\infty\\rangle$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\langle -\\infty; -3] \\cup [8; +\\infty\\rangle$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\langle -\\infty; -3] \\cup \\langle 8; +\\infty\\rangle$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\langle -\\infty; +\\infty\\rangle$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\langle -\\infty; -3\\rangle \\cup [8; +\\infty\\rangle$"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "27",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2027-I",
+    "text": "Simplifique el siguiente circuito:\n[IMG:assets/img/examen-ordinario/2027-I/t27-a6qgrpouqu.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$p$"
+      },
+      {
+        "letter": "B",
+        "text": "$p \\vee q$"
+      },
+      {
+        "letter": "C",
+        "text": "$q$"
+      },
+      {
+        "letter": "D",
+        "text": "$r \\wedge q$"
+      },
+      {
+        "letter": "E",
+        "text": "$p \\wedge q$"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "28",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2027-I",
+    "text": "Sea $N=\\underbrace{11...1_{(2)}}_{\\text{\"n\" dígitos}}$\nDetermine la suma de los dígitos de $N \\times N$ en base 2, donde $n \\geq 2$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$n$"
+      },
+      {
+        "letter": "B",
+        "text": "$n-1$"
+      },
+      {
+        "letter": "C",
+        "text": "$n-2$"
+      },
+      {
+        "letter": "D",
+        "text": "$n+1$"
+      },
+      {
+        "letter": "E",
+        "text": "$n+2$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "29",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2027-I",
+    "text": "En cierto país se contabiliza en el sistema quinario. Si un comerciante vende un artículo en $\\overline{abcabcabc}_{(5)}$ y se observa que está ganando lo mismo que le costó que fue $\\overline{cbacbacba}_{(5)}$, calcule $a+b+c$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "6"
+      },
+      {
+        "letter": "B",
+        "text": "7"
+      },
+      {
+        "letter": "C",
+        "text": "10"
+      },
+      {
+        "letter": "D",
+        "text": "9"
+      },
+      {
+        "letter": "E",
+        "text": "8"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "30",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2027-I",
+    "text": "Dado el siguiente esquema de la raíz cuadrada donde cada $*$ representa una cifra:\n[IMG:assets/img/examen-ordinario/2027-I/t30-a6qgrzqqal.webp]\nLa suma de las cifras desconocidas del radicando es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "16"
+      },
+      {
+        "letter": "B",
+        "text": "4"
+      },
+      {
+        "letter": "C",
+        "text": "7"
+      },
+      {
+        "letter": "D",
+        "text": "14"
+      },
+      {
+        "letter": "E",
+        "text": "9"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "31",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2027-I",
+    "text": "Calcula la ecuación de la circunferencia: Si $OB = 13$, $BC = 15$ y $OC = 14$.\n[IMG:assets/img/examen-ordinario/2027-I/t31-a6qgrent4p.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$(x-6)^2+(y-4)^2=16$"
+      },
+      {
+        "letter": "B",
+        "text": "$(x-6)^2+(y-4)^2=36$"
+      },
+      {
+        "letter": "C",
+        "text": "$(x-4)^2+(y-6)^2=9$"
+      },
+      {
+        "letter": "D",
+        "text": "$(x-6)^2+(y-4)^2=25$"
+      },
+      {
+        "letter": "E",
+        "text": "$(x+6)^2+(y+4)^2=16$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "32",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2027-I",
+    "text": "En la figura, calcular el valor de $x$, si $\\overleftrightarrow{L_1} // \\overleftrightarrow{L_2}$\n[IMG:assets/img/examen-ordinario/2027-I/t32-a6qgrli43a.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$16^\\circ$"
+      },
+      {
+        "letter": "B",
+        "text": "$17^\\circ$"
+      },
+      {
+        "letter": "C",
+        "text": "$18^\\circ$"
+      },
+      {
+        "letter": "D",
+        "text": "$19^\\circ$"
+      },
+      {
+        "letter": "E",
+        "text": "$20^\\circ$"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "33",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2027-I",
+    "text": "Si $PQ = 6\\ \\text{m}$, calcular el área de la región sombreada ($O'$ y $O''$ que son centros)\n[IMG:assets/img/examen-ordinario/2027-I/t33-a6qgr7izvv.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$4\\pi\\ \\text{m}^2$"
+      },
+      {
+        "letter": "B",
+        "text": "$12\\pi\\ \\text{m}^2$"
+      },
+      {
+        "letter": "C",
+        "text": "$18\\pi\\ \\text{m}^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$36\\pi\\ \\text{m}^2$"
+      },
+      {
+        "letter": "E",
+        "text": "$9\\pi\\ \\text{m}^2$"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "34",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2027-I",
+    "text": "En el gráfico, se muestra dos prismas regulares. Calcule la razón de los volúmenes.\n[IMG:assets/img/examen-ordinario/2027-I/t34-a6qgr02uv2.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\frac{3}{4}$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\frac{2}{3}$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\frac{1}{2}$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\frac{1}{3}$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\frac{2}{5}$"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "35",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2027-I",
+    "text": "Si $\\text{sen}(2x)=0{,}6$\n$0 < 2x < \\pi$\nCalcular:\n$P=\\tan x\\sqrt{\\frac{1-\\cos x}{1+\\cos x}}+\\cot x\\sqrt{\\frac{1+\\text{sen}\\,x}{1-\\text{sen}\\,x}}$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\frac{4}{3}\\sqrt{10}$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\frac{2}{3}\\sqrt{10}$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\sqrt{10}$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\frac{1}{2}\\sqrt{10}$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\frac{3}{4}\\sqrt{10}$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "36",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2027-I",
+    "text": "Si $(x+y) \\in [0; \\pi/2\\rangle$ Entonces al resolver el sistema de ecuaciones.\n$\\begin{cases} \\cos^2 x + \\cos^2 y = \\frac{5}{4} \\\\ x - y = \\frac{\\pi}{3} \\end{cases}$\nSe obtiene:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$x=\\frac{\\pi}{3}$ y $y=\\frac{\\pi}{3}$"
+      },
+      {
+        "letter": "B",
+        "text": "$x=\\frac{\\pi}{3}$ y $y=\\frac{2\\pi}{3}$"
+      },
+      {
+        "letter": "C",
+        "text": "$x=0$ y $y=\\frac{\\pi}{3}$"
+      },
+      {
+        "letter": "D",
+        "text": "$x=\\frac{\\pi}{3}$ y $y=0$"
+      },
+      {
+        "letter": "E",
+        "text": "$x=\\frac{2\\pi}{3}$ y $y=\\frac{\\pi}{3}$"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "37",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2027-I",
+    "text": "Indique la veracidad (V) o falsedad (F) de las siguientes proposiciones:\nI. El procedimiento llamado censo, equivale a un muestreo.\nII. La medida descriptiva que resume una característica de la muestra se llama estadígrafo.\nIII. La variable cuantitativa, tiempo, peso, etc., son variables discretas.\nIV. La variable cuantitativa, número de hijos es una variable continua.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "FVFF"
+      },
+      {
+        "letter": "B",
+        "text": "FFFF"
+      },
+      {
+        "letter": "C",
+        "text": "VFVV"
+      },
+      {
+        "letter": "D",
+        "text": "VVVV"
+      },
+      {
+        "letter": "E",
+        "text": "VFVF"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "38",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2027-I",
+    "text": "Dado el siguiente histograma de frecuencias absolutas, se toma de una muestra de tamaño 40, hallar: \"$f_1 + f_4 + f_5$\"\n[GRÁFICO: histograma]\neje x: I_i\neje y: f_i\nx: 0, 2, 4, 6, 8, 10, 12\nalturas: 5x=10, 4x=8, 7, 1, x=3, 2\n[/GRÁFICO]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "16"
+      },
+      {
+        "letter": "B",
+        "text": "20"
+      },
+      {
+        "letter": "C",
+        "text": "17"
+      },
+      {
+        "letter": "D",
+        "text": "19"
+      },
+      {
+        "letter": "E",
+        "text": "21"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "39",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2027-I",
+    "text": "Un teléfono celular recibió 70 llamadas de menos de 3 minutos de duración con promedio de 2,3 minutos, 40 llamadas de menos de 10 minutos, pero no menos de 3 minutos, con promedio de 6,4 minutos, y 10 llamadas de al menos 10 minutos, con promedio de 15 minutos. Calcule la duración promedio global por llamada que recibió el celular.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "4,725 minutos"
+      },
+      {
+        "letter": "B",
+        "text": "4,025 minutos"
+      },
+      {
+        "letter": "C",
+        "text": "4,075 minutos"
+      },
+      {
+        "letter": "D",
+        "text": "4,527 minutos"
+      },
+      {
+        "letter": "E",
+        "text": "4,752 minutos"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "40",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2027-I",
+    "text": "El polígono de frecuencias corresponde a la distribución de salarios de 40 empleados de cierta compañía, los intervalos de clase poseen un ancho común.\n[GRÁFICO: función]\nx: 170, 385\ny: 0, 28\n(200; 3), (280; 25), (320; 3), (360; 7)\npuntos: (200; 3), (262,6; 20), (280; 25), (320; 3), (360; 7)\nguías: sí\nmarcas x: 200, 320\nmarcas y: 7, 20, 25\ncuadrícula: no\n[/GRÁFICO]\nEl salario es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "S/. 300"
+      },
+      {
+        "letter": "B",
+        "text": "S/. 280"
+      },
+      {
+        "letter": "C",
+        "text": "S/. 320"
+      },
+      {
+        "letter": "D",
+        "text": "S/. 250"
+      },
+      {
+        "letter": "E",
+        "text": "S/. 235"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "41",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2027-I",
+    "text": "De los siguientes gases: $CH_4$, $H_2$, $CO_2$, $H_2O$. ¿Qué molécula falta de la reacción de Miller-Urey, que las sometió a descargas eléctricas de 60 000 voltios?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$NH_2$"
+      },
+      {
+        "letter": "B",
+        "text": "$H-CH(NH_2)-COOH$"
+      },
+      {
+        "letter": "C",
+        "text": "$CH_3$"
+      },
+      {
+        "letter": "D",
+        "text": "$H_3O$"
+      },
+      {
+        "letter": "E",
+        "text": "$NH_3$"
+      }
+    ],
+    "correct": 4
   },
   {
     "num": "42",
     "area": "Ciencia y Tecnología",
     "asignatura": "Biología",
-    "tema": "Lípidos",
     "topic": "Biología · 2027-I",
-    "text": "Durante la clase de Biología, se analizan las propiedades y funciones de los lípidos, biomoléculas fundamentales para el almacenamiento de energía y la organización estructural de las membranas celulares. En relación con los lípidos, indique si los siguientes enunciados son verdaderos (V) o falsos (F) y marque la alternativa correcta:\n( ) Están constituidos por C, H y en menor proporción por oxígeno.\n( ) Son solubles en el agua.\n( ) Forman parte de las membranas intracelulares.\n( ) Los esteroides tienen función reguladora, estructural y metabólica.\n( ) Constituyen reserva de energía favorecidos por su menor masa y su insolubilidad.",
+    "text": "Los triglicéridos sirven como reserva de energía para el organismo. Es así que sus cadenas hidrocarbonadas liberan gran cantidad de energía cuando son ...................., casi el .................... de la que liberan los carbohidratos.",
     "options": [
       {
         "letter": "A",
-        "text": "VFVVV."
+        "text": "Reducidas - doble"
       },
       {
         "letter": "B",
-        "text": "VVVVV."
+        "text": "Hidrolizadas - quíntuple"
       },
       {
         "letter": "C",
-        "text": "FVFVV."
+        "text": "Hidrolizadas - triple"
       },
       {
         "letter": "D",
-        "text": "VFVFF."
+        "text": "Oxidadas - doble"
       },
       {
         "letter": "E",
-        "text": "VFFVF."
+        "text": "Fosforiladas - quíntuple"
       }
     ],
-    "correct": 0,
-    "solution_html": "<p style=\"margin:0; line-height:1.7;\">Los lípidos están formados principalmente por carbono, hidrógeno y poco oxígeno; son insolubles en agua; forman parte de las membranas celulares mediante los fosfolípidos; los esteroides cumplen funciones reguladoras y estructurales; además, constituyen la principal reserva energética por su alta densidad energética y su insolubilidad.</p>"
+    "correct": 3
   },
   {
     "num": "43",
     "area": "Ciencia y Tecnología",
     "asignatura": "Biología",
-    "tema": "Proteínas",
     "topic": "Biología · 2027-I",
-    "text": "Respecto a las proteínas, identifique como verdadero (V) o falso (F) y luego elija la alternativa correcta.\n( ) Las enzimas no se desnaturalizan por el calor y el pH.\n( ) La queratina está presente en cartílagos y tendones.\n( ) Las proteínas de reserva son la ovoalbúmina y la caseína.\n( ) La insulina es una enzima que regula la glucosa en la sangre.\n( ) Sus unidades básicas se denominan aminoácidos.",
+    "text": "Un estudiante pregunta respecto a una conferencia, ¿Cómo se produce la respiración celular en las mitocondrias?",
     "options": [
       {
         "letter": "A",
-        "text": "VFVFF."
+        "text": "FTN"
       },
       {
         "letter": "B",
-        "text": "FFVVF."
+        "text": "FDN"
       },
       {
         "letter": "C",
-        "text": "VVFFV."
+        "text": "ATP"
       },
       {
         "letter": "D",
-        "text": "FFVFV."
+        "text": "FTM"
       },
       {
         "letter": "E",
-        "text": "FVFVV."
+        "text": "FMN"
       }
     ],
-    "correct": 3,
-    "solution_html": "<p style=\"margin:0; line-height:1.7;\">Las enzimas sí pueden desnaturalizarse por cambios de temperatura y pH (F); la queratina se encuentra en piel, cabello y uñas, mientras que cartílagos y tendones contienen principalmente colágeno (F); la ovoalbúmina y la caseína son proteínas de reserva (V); la insulina es una hormona, no una enzima (F); y las proteínas están constituidas por aminoácidos (V).</p>"
+    "correct": 2
   },
   {
     "num": "44",
     "area": "Ciencia y Tecnología",
     "asignatura": "Biología",
-    "tema": "Ciclo celular",
     "topic": "Biología · 2027-I",
-    "text": "Un estudiante observa en el microscopio una célula en división donde los cromosomas se encuentran alineados en el ecuador, cada uno compuesto por dos cromátidas unidas por el centrómero. ¿Qué etapa de la mitosis está presenciando?",
+    "text": "Cuál es el evento de la meiosis donde se produce el apareamiento de los cromosomas homólogos entre los cuales se forma el complejo sinaptonémico:",
     "options": [
       {
         "letter": "A",
-        "text": "Profase."
+        "text": "diacinesis"
       },
       {
         "letter": "B",
-        "text": "Metafase."
+        "text": "paquinema"
       },
       {
         "letter": "C",
-        "text": "Anafase."
+        "text": "prometafase I"
       },
       {
         "letter": "D",
-        "text": "Telofase."
+        "text": "preleptonema"
       },
       {
         "letter": "E",
-        "text": "Citocinesis."
+        "text": "cigonema"
       }
     ],
-    "correct": 1,
-    "solution_html": "<p style=\"margin:0; line-height:1.7;\">Durante la metafase, los cromosomas duplicados se alinean sobre la placa ecuatorial de la célula, unidos al huso mitótico mediante sus centrómeros, preparándose para la separación de las cromátidas hermanas.</p>"
+    "correct": 4
   },
   {
     "num": "45",
     "area": "Ciencia y Tecnología",
     "asignatura": "Biología",
-    "tema": "Genética",
     "topic": "Biología · 2027-I",
-    "text": "Dos hermanos gemelos idénticos poseen la misma constitución genética, pero uno desarrolla una enfermedad de origen genético y el otro no. Se determina que el ambiente modificó la expresión de ciertos genes sin cambiar la secuencia del ADN. ¿A qué concepto se refiere esta situación?",
+    "text": "Los cromosomas somáticos acrocéntricos son",
     "options": [
       {
         "letter": "A",
-        "text": "Genotipo."
+        "text": "4, 8 y 12"
       },
       {
         "letter": "B",
-        "text": "Fenotipo."
+        "text": "13, 14, 15, 21 y 22"
       },
       {
         "letter": "C",
-        "text": "Herencia poligénica."
+        "text": "12"
       },
       {
         "letter": "D",
-        "text": "Epigenética."
+        "text": "8, 9, 10, 12, 16 y 20"
       },
       {
         "letter": "E",
-        "text": "Mutación somática."
+        "text": "10, 11, 12 y 16"
       }
     ],
-    "correct": 3,
-    "solution_html": "<p style=\"margin:0; line-height:1.7;\">La epigenética estudia los cambios heredables en la expresión de los genes que no implican modificaciones en la secuencia del ADN. Estos cambios pueden ser inducidos por factores ambientales como la alimentación, el estrés o la exposición a sustancias químicas.</p>"
+    "correct": 1
   },
   {
     "num": "46",
     "area": "Ciencia y Tecnología",
     "asignatura": "Biología",
-    "tema": "Célula procariota",
     "topic": "Biología · 2027-I",
-    "text": "El único organelo común a las células procariotas y eucariotas es:",
+    "text": "El hábitat marino presenta organismos:",
     "options": [
       {
         "letter": "A",
-        "text": "Membrana plasmática."
+        "text": "bentos, plancton y necton"
       },
       {
         "letter": "B",
-        "text": "Ribosoma."
+        "text": "bentos y necton"
       },
       {
         "letter": "C",
-        "text": "Pared celular."
+        "text": "biocenosis"
       },
       {
         "letter": "D",
-        "text": "Membrana nuclear."
+        "text": "bioma"
       },
       {
         "letter": "E",
-        "text": "Aparato de Golgi."
+        "text": "bentos"
       }
     ],
-    "correct": 1,
-    "solution_html": "<p style=\"margin:0; line-height:1.7;\">Los ribosomas son los únicos orgánulos presentes tanto en células procariotas como eucariotas y son los responsables de la síntesis de proteínas. Las procariotas carecen de orgánulos membranosos como el aparato de Golgi y la membrana nuclear.</p>"
+    "correct": 0
+  },
+  {
+    "num": "47",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2027-I",
+    "text": "Un clavo de Hierro de masa 40 g. Se cae a un recipiente que contiene 59,5 g de $H_2SO_4$ hirviendo. ¿Qué porcentaje de clavo no reacciona?\n$Fe + H_2SO_4 \\rightarrow FeSO_4 + H_2$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "20%"
+      },
+      {
+        "letter": "B",
+        "text": "15%"
+      },
+      {
+        "letter": "C",
+        "text": "18%"
+      },
+      {
+        "letter": "D",
+        "text": "30%"
+      },
+      {
+        "letter": "E",
+        "text": "35%"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "48",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2027-I",
+    "text": "Dados los siguientes valores de potenciales estándares de reducción a $25^\\circ\\text{C}$\n$Cu^+_{(ac)} + e^- \\rightarrow Cu_{(s)} \\qquad 0{,}52\\ \\text{V}$\n$Cu^{2+}_{(ac)} + 2e^- \\rightarrow Cu_{(s)} \\qquad 0{,}34\\ \\text{V}$\nIndique cuáles de las siguientes proposiciones son verdaderas:\nI. El $Cu^+$ se oxida con mayor facilidad que el $Cu^{2+}$.\nII. La reacción: $2Cu^+_{(ac)} \\rightarrow Cu^{2+}_{(ac)} + Cu_{(ac)}$ es espontánea a $25^\\circ\\text{C}$.\nIII. El potencial estándar de la reacción $2Cu^+_{(ac)} + 2e^- \\rightarrow 2Cu_{(ac)}$ es $0{,}52\\ \\text{V}$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I y II"
+      },
+      {
+        "letter": "B",
+        "text": "I y III"
+      },
+      {
+        "letter": "C",
+        "text": "Solo III"
+      },
+      {
+        "letter": "D",
+        "text": "Solo II"
+      },
+      {
+        "letter": "E",
+        "text": "II y III"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "49",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2027-I",
+    "text": "El ozono de la atmósfera protege a la tierra de la radiación ultravioleta que podría ser peligrosa, absorbiéndolo, y emitiendo de nuevo la energía con una longitud de onda diferente. Este ozono viene disminuyendo a medida que aumenta el uso de aerosoles y también por la acción del $NO_{(g)}$, producido por la emisión de gases de los aviones; según:\n$NO + O_3 \\rightarrow NO_2 + O_2$\n$NO_2 \\rightarrow NO + O_2$\nEn este esquema el $NO_{(g)}$ es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "un productor de la reacción total"
+      },
+      {
+        "letter": "B",
+        "text": "un inhibidor"
+      },
+      {
+        "letter": "C",
+        "text": "un reactivo de la reacción total"
+      },
+      {
+        "letter": "D",
+        "text": "un catalizador positivo"
+      },
+      {
+        "letter": "E",
+        "text": "un reactante inerte"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "50",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2027-I",
+    "text": "¿Cuál o cuáles de las siguientes afirmaciones es(son) correcta(s)?\nI. Un ácido de Brønsted y Lowry necesariamente debe ser capaz de ceder por lo menos un protón.\nII. En la autoprotólisis del agua se forman iones oxhidrilo.\nIII. Los indicadores ácido-base solo cambian de coloración en medio ácido ($pH < 7$).",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I"
+      },
+      {
+        "letter": "B",
+        "text": "II"
+      },
+      {
+        "letter": "C",
+        "text": "III"
+      },
+      {
+        "letter": "D",
+        "text": "I y III"
+      },
+      {
+        "letter": "E",
+        "text": "I y II"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "51",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2027-I",
+    "text": "Nombre de la alternativa falsa:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Glicerina $\\rightarrow CH_2OH-CHOH-CH_2OH$"
+      },
+      {
+        "letter": "B",
+        "text": "Esteárico $\\rightarrow CH_3-(CH_2)_8-COOH$"
+      },
+      {
+        "letter": "C",
+        "text": "Acetona $\\rightarrow CH_3-CO-CH_3$"
+      },
+      {
+        "letter": "D",
+        "text": "Etanol $\\rightarrow CH_3-CH_2OH$"
+      },
+      {
+        "letter": "E",
+        "text": "Butírico $\\rightarrow CH_3-(CH_2)_2-COOH$"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "52",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2027-I",
+    "text": "La urea es:\n$NH_2-CO-NH_2$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "un aminoácido"
+      },
+      {
+        "letter": "B",
+        "text": "una amina"
+      },
+      {
+        "letter": "C",
+        "text": "una imina"
+      },
+      {
+        "letter": "D",
+        "text": "un nitrilo"
+      },
+      {
+        "letter": "E",
+        "text": "una amida"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "53",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2027-I",
+    "text": "Un automóvil de masa 1000 kg circula con una velocidad $V = 10\\ \\text{m/s}$ por un puente que tiene la forma de un arco circular vertical de radio 50 m. Entonces, el valor de la fuerza de reacción del puente sobre el automóvil en el punto más alto de la trayectoria circular es:\n[IMG:assets/img/examen-ordinario/2027-I/t53-a6qgr0723v.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "800 N"
+      },
+      {
+        "letter": "B",
+        "text": "$8 \\times 10^3\\ \\text{N}$"
+      },
+      {
+        "letter": "C",
+        "text": "1200 N"
+      },
+      {
+        "letter": "D",
+        "text": "900 N"
+      },
+      {
+        "letter": "E",
+        "text": "1000 N"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "54",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2027-I",
+    "text": "En el sistema óptico mostrado, el rayo luminoso incide con un ángulo $53^\\circ$ respecto a la normal. Determinar el ángulo de refracción \"$\\theta$\".\n[IMG:assets/img/examen-ordinario/2027-I/t54-a6qgrgp9tv.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$35^\\circ$"
+      },
+      {
+        "letter": "B",
+        "text": "$38^\\circ$"
+      },
+      {
+        "letter": "C",
+        "text": "$36^\\circ$"
+      },
+      {
+        "letter": "D",
+        "text": "$26^\\circ$"
+      },
+      {
+        "letter": "E",
+        "text": "$37^\\circ$"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "55",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2027-I",
+    "text": "Se tiene un cuerpo conductor de capacidad 5 mF. ¿Qué cantidad de carga se le debe entregar al cuerpo tal que su potencial eléctrico en la superficie sea de 200 voltios?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$10^{-2}\\ \\text{C}$"
+      },
+      {
+        "letter": "B",
+        "text": "$10^{-4}\\ \\text{C}$"
+      },
+      {
+        "letter": "C",
+        "text": "$10^{-3}\\ \\text{C}$"
+      },
+      {
+        "letter": "D",
+        "text": "$10^{-5}\\ \\text{C}$"
+      },
+      {
+        "letter": "E",
+        "text": "$10^{-6}\\ \\text{C}$"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "56",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2027-I",
+    "text": "Se muestra un conductor que lleva corriente eléctrica de $I = 2\\ \\text{A}$ y está sometido a la acción de un campo magnético uniforme de intensidad $B = 50\\ \\text{T}$. Determine el módulo de la fuerza magnética que está sobre el conductor donde $NP = 30\\ \\text{cm}$, $PM = 40\\ \\text{cm}$.\n[IMG:assets/img/examen-ordinario/2027-I/t56-a6qgrkc6jb.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "50 N"
+      },
+      {
+        "letter": "B",
+        "text": "40 N"
+      },
+      {
+        "letter": "C",
+        "text": "30 N"
+      },
+      {
+        "letter": "D",
+        "text": "60 N"
+      },
+      {
+        "letter": "E",
+        "text": "70 N"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "57",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2027-I",
+    "text": "La válvula cardiaca que presenta el nódulo de Morgagni, es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bicúspide"
+      },
+      {
+        "letter": "B",
+        "text": "Tricúspide"
+      },
+      {
+        "letter": "C",
+        "text": "Sigmoidea pulmonar"
+      },
+      {
+        "letter": "D",
+        "text": "Sigmoidea aórtica"
+      },
+      {
+        "letter": "E",
+        "text": "Mitral"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "58",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2027-I",
+    "text": "Las cuatro eminencias redondas situadas en la región postero-superior del mesencéfalo, se denominan:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Colículos"
+      },
+      {
+        "letter": "B",
+        "text": "Pedúnculos cerebrales"
+      },
+      {
+        "letter": "C",
+        "text": "Protuberancias del Silvio"
+      },
+      {
+        "letter": "D",
+        "text": "Hemisferios encefálicos"
+      },
+      {
+        "letter": "E",
+        "text": "Núcleos basales"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "59",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2027-I",
+    "text": "A nivel tisular, la presión parcial del oxígeno en la respiración interna, es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "105 mmHg"
+      },
+      {
+        "letter": "B",
+        "text": "45 mmHg"
+      },
+      {
+        "letter": "C",
+        "text": "95 mmHg"
+      },
+      {
+        "letter": "D",
+        "text": "40 mmHg"
+      },
+      {
+        "letter": "E",
+        "text": "104 mmHg"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "60",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2027-I",
+    "text": "La fase de menor duración del ciclo uterino, caracterizada por la disminución brusca principalmente de progesterona, se denomina:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Fase Proliferativa"
+      },
+      {
+        "letter": "B",
+        "text": "Fase Secretora"
+      },
+      {
+        "letter": "C",
+        "text": "Fase Menstrual"
+      },
+      {
+        "letter": "D",
+        "text": "Fase Luteínica"
+      },
+      {
+        "letter": "E",
+        "text": "Fase Isquémica"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "61",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2027-I",
+    "text": "El desarrollo de la agricultura y ganadería se produce durante el neolítico. ¿Qué país actual no es considerado un centro originario de producción?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Egipto"
+      },
+      {
+        "letter": "B",
+        "text": "China"
+      },
+      {
+        "letter": "C",
+        "text": "México"
+      },
+      {
+        "letter": "D",
+        "text": "Canadá"
+      },
+      {
+        "letter": "E",
+        "text": "España"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "62",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2027-I",
+    "text": "La caída del muro de Berlín simboliza para el mundo:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Desintegración de la URSS"
+      },
+      {
+        "letter": "B",
+        "text": "El momento más crítico de la Guerra Fría"
+      },
+      {
+        "letter": "C",
+        "text": "El inicio de la Globalización"
+      },
+      {
+        "letter": "D",
+        "text": "Socialismo"
+      },
+      {
+        "letter": "E",
+        "text": "El fin de la Guerra Fría"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "63",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2027-I",
+    "text": "Factores que intervinieron en la producción agrícola Inca:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ayllu - Tierra"
+      },
+      {
+        "letter": "B",
+        "text": "Trabajo - Obligación"
+      },
+      {
+        "letter": "C",
+        "text": "Tierra - Trabajo"
+      },
+      {
+        "letter": "D",
+        "text": "Ayllu - Trabajo"
+      },
+      {
+        "letter": "E",
+        "text": "Alternabilidad - Obligatoriedad"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "64",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2027-I",
+    "text": "El gobierno de Augusto B. Leguía intentó modernizar la agricultura, para tal efecto propuso:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Expropiar la tierra de los hacendados"
+      },
+      {
+        "letter": "B",
+        "text": "Organizar empresas agrícolas"
+      },
+      {
+        "letter": "C",
+        "text": "Construir carreteras y ferrocarriles"
+      },
+      {
+        "letter": "D",
+        "text": "Impulsar irrigaciones y colonizaciones"
+      },
+      {
+        "letter": "E",
+        "text": "Conseguir préstamos de capitales extranjeros"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "65",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2027-I",
+    "text": "¿En qué río se forman los meandros?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Río Locumba"
+      },
+      {
+        "letter": "B",
+        "text": "Río Caplina"
+      },
+      {
+        "letter": "C",
+        "text": "Río Coata"
+      },
+      {
+        "letter": "D",
+        "text": "Río Santa Eulalia"
+      },
+      {
+        "letter": "E",
+        "text": "Río Chillón"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "66",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2027-I",
+    "text": "Señale la Región Política donde se encuentran ubicadas las provincias de Jaén y Cutervo.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cajamarca"
+      },
+      {
+        "letter": "B",
+        "text": "Cusco"
+      },
+      {
+        "letter": "C",
+        "text": "Áncash"
+      },
+      {
+        "letter": "D",
+        "text": "Arequipa"
+      },
+      {
+        "letter": "E",
+        "text": "Lima"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "67",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2027-I",
+    "text": "Se desplaza de Norte a Sur en el mar peruano:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Corriente Oceánica del Perú"
+      },
+      {
+        "letter": "B",
+        "text": "Corriente Peruana"
+      },
+      {
+        "letter": "C",
+        "text": "Afloramiento"
+      },
+      {
+        "letter": "D",
+        "text": "Corriente de Kuroshivo"
+      },
+      {
+        "letter": "E",
+        "text": "Corriente del Niño"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "68",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2027-I",
+    "text": "Señale la alternativa que contiene actividades que se encargan de extraer los recursos naturales:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "tala, pesca y minería"
+      },
+      {
+        "letter": "B",
+        "text": "agricultura, pesca y ganadería"
+      },
+      {
+        "letter": "C",
+        "text": "industria, pesca y ganadería"
+      },
+      {
+        "letter": "D",
+        "text": "agricultura, pesca y minería"
+      },
+      {
+        "letter": "E",
+        "text": "construcción, pesca y tala"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "69",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2027-I",
+    "text": "El avance de la Psicología durante los últimos 50 años ha devenido en profundos estudios del cerebro; actualmente los procesos psíquicos encuentran sustento científico, en:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La Psicología Positivista"
+      },
+      {
+        "letter": "B",
+        "text": "La Psicometría"
+      },
+      {
+        "letter": "C",
+        "text": "La Psicología Cognitiva"
+      },
+      {
+        "letter": "D",
+        "text": "La Psicofisiología"
+      },
+      {
+        "letter": "E",
+        "text": "La Neurociencia"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "70",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2027-I",
+    "text": "Al producirse la concepción, el óvulo fecundado inicia su descenso al útero, aquí permanece aproximadamente una semana, esta fase se conoce como:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ectodérmica"
+      },
+      {
+        "letter": "B",
+        "text": "Germinal"
+      },
+      {
+        "letter": "C",
+        "text": "Fetal"
+      },
+      {
+        "letter": "D",
+        "text": "Ovular"
+      },
+      {
+        "letter": "E",
+        "text": "Mesodérmica"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "71",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2027-I",
+    "text": "El síndrome depresivo, generalmente está caracterizado porque el sujeto se muestra:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "extravertido"
+      },
+      {
+        "letter": "B",
+        "text": "excitado"
+      },
+      {
+        "letter": "C",
+        "text": "conducta difusa"
+      },
+      {
+        "letter": "D",
+        "text": "irritado"
+      },
+      {
+        "letter": "E",
+        "text": "abatido"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "72",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2027-I",
+    "text": "La Psicología de Gestalt, es una teoría, también conocida como Psicología de la Forma, ella conceptúa que las imágenes son percibidas como una estructura. Su autor es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Skinner"
+      },
+      {
+        "letter": "B",
+        "text": "Watson"
+      },
+      {
+        "letter": "C",
+        "text": "Piaget"
+      },
+      {
+        "letter": "D",
+        "text": "Freud"
+      },
+      {
+        "letter": "E",
+        "text": "Kurt Koffka"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "73",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2027-I",
+    "text": "Entre los filósofos que a continuación se mencionan, uno de ellos no pertenece a la moderna escuela de filosofía:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Voltaire"
+      },
+      {
+        "letter": "B",
+        "text": "Montesquieu"
+      },
+      {
+        "letter": "C",
+        "text": "Kant"
+      },
+      {
+        "letter": "D",
+        "text": "Rousseau"
+      },
+      {
+        "letter": "E",
+        "text": "Epicuro"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "74",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2027-I",
+    "text": "China y Vietnam, son estados que han optado por el modelo comunista bajo la dirección política de sus respectivos partidos. Se diferencian de los países occidentales, porque las relaciones sociales de los comunistas están determinadas por la producción de bienes materiales, lo que satisface su forma de subsistencia. El autor de esta teoría es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Carl Marx"
+      },
+      {
+        "letter": "B",
+        "text": "Federico Nietzsche"
+      },
+      {
+        "letter": "C",
+        "text": "Jean Paul Sartre"
+      },
+      {
+        "letter": "D",
+        "text": "Carl Darwin"
+      },
+      {
+        "letter": "E",
+        "text": "Wilhelm Dilthey"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "75",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2027-I",
+    "text": "David Ricardo para poder plantear su principio sobre la ventaja comparativa utilizó como ejemplo el comercio que realizaban en el siglo XIX.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Inglaterra y Portugal"
+      },
+      {
+        "letter": "B",
+        "text": "Inglaterra y España"
+      },
+      {
+        "letter": "C",
+        "text": "España y Portugal"
+      },
+      {
+        "letter": "D",
+        "text": "Inglaterra e India"
+      },
+      {
+        "letter": "E",
+        "text": "España y América"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "76",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2027-I",
+    "text": "La primera forma de dinero que el hombre ha empleado para transacciones mercantiles recibe el nombre de dinero:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "metal"
+      },
+      {
+        "letter": "B",
+        "text": "mercancía"
+      },
+      {
+        "letter": "C",
+        "text": "papel"
+      },
+      {
+        "letter": "D",
+        "text": "convertible"
+      },
+      {
+        "letter": "E",
+        "text": "fiduciario"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "77",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2027-I",
+    "text": "El sistema constitucional peruano reconoce la supremacía normativa de la constitución frente a cualquier otra norma del ordenamiento jurídico. Según la Jurisprudencia del Tribunal Constitucional, ¿Qué efecto produce una norma legal que contradice la constitución?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Se aplica de manera preferente"
+      },
+      {
+        "letter": "B",
+        "text": "Se interpreta extensivamente"
+      },
+      {
+        "letter": "C",
+        "text": "Se suspende temporalmente"
+      },
+      {
+        "letter": "D",
+        "text": "Se corrige automáticamente"
+      },
+      {
+        "letter": "E",
+        "text": "Es declarado inaplicable o inconstitucional"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "78",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2027-I",
+    "text": "Es un concepto genérico que comprende al Estado de sitio y Estado de Emergencia:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Estado Burocrático"
+      },
+      {
+        "letter": "B",
+        "text": "Estado de Excepción"
+      },
+      {
+        "letter": "C",
+        "text": "Estado de Derecho"
+      },
+      {
+        "letter": "D",
+        "text": "Estado Gendarme"
+      },
+      {
+        "letter": "E",
+        "text": "Estado Administrativo"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "79",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2027-I",
+    "text": "Cahuachi es un centro Arqueológico de la cultura Nazca, considerado como el principal centro urbano. La ciudadela está construida en adobe con pirámides ceremoniales. ¿A qué categoría de patrimonio cultural del Perú hace referencia el texto?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Material Inmueble"
+      },
+      {
+        "letter": "B",
+        "text": "Material mueble"
+      },
+      {
+        "letter": "C",
+        "text": "Histórico inmueble"
+      },
+      {
+        "letter": "D",
+        "text": "Prehispánico inmueble"
+      },
+      {
+        "letter": "E",
+        "text": "Cultural mueble"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "80",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2027-I",
+    "text": "El Jefe supremo de las Fuerzas Armadas y de la Policía Nacional es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El Presidente del Poder Judicial."
+      },
+      {
+        "letter": "B",
+        "text": "El Presidente del Congreso."
+      },
+      {
+        "letter": "C",
+        "text": "El Presidente de la República."
+      },
+      {
+        "letter": "D",
+        "text": "El Alcalde Distrital."
+      },
+      {
+        "letter": "E",
+        "text": "El Presidente Regional."
+      }
+    ],
+    "correct": 2
   }
 ]
