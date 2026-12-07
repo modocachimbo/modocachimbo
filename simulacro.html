@@ -1382,6 +1382,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   let PREGS = [];            // preguntas del examen en curso
   let reloj = null;
 
+  // Clave: una (q.correct) o varias (q.claves, exámenes con dos respuestas válidas)
+  const esClave = (q, k) => k != null && q != null && (Array.isArray(q.claves) ? q.claves.indexOf(k) >= 0 : k === q.correct);
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const num1 = n => (Math.round(n * 10) / 10).toFixed(1).replace('.', ',');
   const fmtNum = n => (Math.round(n * 10) / 10 % 1 === 0 ? String(Math.round(n)) : num1(n));
@@ -2005,7 +2007,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     if (!window.MCFicha || !MCFicha.dibujar) return;
     const marcas = ESC.resp.map((k, i) => {
       const cl = VER.orden[i] ? VER.orden[i].correct : null;
-      return { k, clave: calif ? cl : null, estado: !calif ? 'leida' : k == null ? 'blanco' : k === cl ? 'ok' : 'mal' };
+      return { k, clave: calif ? cl : null, estado: !calif ? 'leida' : k == null ? 'blanco' : esClave(VER.orden[i], k) ? 'ok' : 'mal' };
     });
     document.querySelectorAll('#escaner .esc-vista').forEach(cv => { const v = ESC.vistas[+cv.dataset.f]; if (v) MCFicha.dibujar(cv, v, marcas); });
   }
@@ -2017,7 +2019,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       const ar = AREA_DE[q._curso]; if (!ar) return;
       const a = areas[ar.k], pts = +P[ar.k] || 0, r = ESC.resp[i];
       max += pts;
-      if (r == null) { a.b++; B++; } else if (r === q.correct) { a.c++; C++; a.p += pts; } else { a.i++; I++; a.p -= PENALIDAD; }
+      if (r == null) { a.b++; B++; } else if (esClave(q, r)) { a.c++; C++; a.p += pts; } else { a.i++; I++; a.p -= PENALIDAD; }
     });
     AREAS.forEach(a => { areas[a.k].p = Math.round(areas[a.k].p * 10) / 10; total += areas[a.k].p; });
     total = Math.round(total * 10) / 10;
@@ -2029,7 +2031,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
           '<div class="vs-areas">' + AREAS.filter(a => areas[a.k].c + areas[a.k].i + areas[a.k].b).map(a => '<span style="--c:' + a.c + '">' + esc(a.nom) + ' <b>' + num1(areas[a.k].p) + '</b></span>').join('') + '</div>' +
           '<p class="nota">✓ Guardado como un intento en papel. No entra al ranking.</p></div>' + vistasHTML() +
           '<div class="esc-paso"><b>Pregunta por pregunta</b><small>Verde: correcta · Rojo: incorrecta (abajo, la clave) · Gris: en blanco</small></div>' +
-          '<div class="esc-grid final">' + ESC.resp.map((k, i) => { const cl = VER.orden[i] ? VER.orden[i].correct : null, e = k == null ? 'blanco' : k === cl ? 'ok' : 'mal';
+          '<div class="esc-grid final">' + ESC.resp.map((k, i) => { const cl = VER.orden[i] ? VER.orden[i].correct : null, e = k == null ? 'blanco' : esClave(VER.orden[i], k) ? 'ok' : 'mal';
             return '<span class="' + e + '"><small>' + (i + 1) + '</small>' + (k == null ? '–' : 'ABCDE'[k]) + (e !== 'ok' && cl != null ? '<i>' + 'ABCDE'[cl] + '</i>' : '') + '</span>'; }).join('') + '</div>';
         dibujarVistas(true);
         pintarIntentos(VER.id); pintarMisSimulacros();
@@ -2642,7 +2644,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       const a = areas[AREA_DE[q._curso].k], pts = +P[AREA_DE[q._curso].k] || 0, r = S.resp[i];
       max += pts;
       if (r == null) { a.b++; B++; }
-      else if (r === q.correct) { a.c++; C++; a.p += pts; }
+      else if (esClave(q, r)) { a.c++; C++; a.p += pts; }
       else { a.i++; I++; a.p -= PENALIDAD; }
     });
     AREAS.forEach(a => { areas[a.k].p = Math.round(areas[a.k].p * 10) / 10; total += areas[a.k].p; });
@@ -2698,7 +2700,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     PREGS.forEach((q, i) => {
       const k = q._curso + '|' + (q._tit || '');
       if (!T[k]) { T[k] = { q, c: 0, n: 0 }; orden.push(k); }
-      T[k].n++; if (S.resp[i] === q.correct) T[k].c++;
+      T[k].n++; if (esClave(q, S.resp[i])) T[k].c++;
     });
     $('rTemas').innerHTML = '<h3>Cómo te fue en cada tema</h3><p class="hint" style="font-size:12.5px;margin-bottom:12px">' + (S.libre ? 'Simulacro libre' : 'Simulacro personalizado') + ': no entra al ranking.</p><ul class="por-tema">' + orden.map(k => {
       const x = T[k], a = AREA_DE[x.q._curso], pct = Math.round(x.c / x.n * 100);
@@ -2783,7 +2785,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
         AREAS.forEach(a => { const p = (ant && ant.areas && ant.areas[a.k]) ? +ant.areas[a.k].p : null; delta[a.k] = p == null ? null : Math.round((R.areas[a.k].p - p) * 10) / 10; });
         const peor = AREAS.slice().sort((x, y) => (delta[x.k] == null || delta[y.k] == null) ? R.areas[x.k].p - R.areas[y.k].p : delta[x.k] - delta[y.k])[0];
         const malas = {};
-        PREGS.forEach((q, i) => { if (AREA_DE[q._curso] === peor && S.resp[i] != null && S.resp[i] !== q.correct) malas[q._curso] = (malas[q._curso] || 0) + 1; });
+        PREGS.forEach((q, i) => { if (AREA_DE[q._curso] === peor && S.resp[i] != null && !esClave(q, S.resp[i])) malas[q._curso] = (malas[q._curso] || 0) + 1; });
         const curso = Object.keys(malas).sort((x, y) => malas[y] - malas[x])[0];
         // Cuánto subió o bajó cada área frente al anterior: va en su ficha de "Por área"
         AREAS.forEach(a => {
@@ -2912,13 +2914,13 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   function pintarRevision() {
     const caja = $('revLista'); let html = '';
     PREGS.forEach((q, i) => {
-      const r = S.resp[i], est = r == null ? 'blanco' : r === q.correct ? 'ok' : 'mal';
+      const r = S.resp[i], est = r == null ? 'blanco' : esClave(q, r) ? 'ok' : 'mal';
       if (filtro !== 'todas' && filtro !== est) return;
       const a = AREA_DE[q._curso], m = MCPregunta.armar(q.text, { lecPos: q.lecPos });
       html += '<div class="rev-item" data-i="' + i + '"><span class="preg-tag' + (temaDe(q) ? ' con-t' : '') + '" style="--c:' + a.c + '">' + tagHtml(a, q) + '</span>' +
         '<div class="preg-num">Pregunta ' + (i + 1) + '<span class="rev-est ' + est + '">' + { ok: ICO.ok + 'Correcta', mal: ICO.mal + 'Incorrecta', blanco: ICO.bl + 'En blanco' }[est] + '</span></div>' +
         '<div class="preg-txt">' + m.html + '</div>' + (q.graphic ? '<div class="preg-graf">' + grafico(q.graphic) + '</div>' : '') +
-        '<ul class="alts ver">' + q.options.map((o, k) => '<li><button type="button" tabindex="-1" class="' + (k === q.correct ? 'ok' : k === r ? 'mal' : '') + '"><i>' + esc(o.letter || 'ABCDE'[k]) + '</i><span>' + MCPregunta.formato(o.text) + '</span></button></li>').join('') + '</ul></div>';
+        '<ul class="alts ver">' + q.options.map((o, k) => '<li><button type="button" tabindex="-1" class="' + (esClave(q, k) ? 'ok' : k === r ? 'mal' : '') + '"><i>' + esc(o.letter || 'ABCDE'[k]) + '</i><span>' + MCPregunta.formato(o.text) + '</span></button></li>').join('') + '</ul></div>';
     });
     caja.innerHTML = html || '<p class="vacia">No hay preguntas en este grupo.</p>';
     caja.querySelectorAll('.rev-item').forEach(el => {

@@ -1122,6 +1122,7 @@
     var c = Object.assign({}, q);
     c.options = orden.map(function (k, i) { return Object.assign({}, q.options[k], { letter: q.options[i].letter }); });
     c.correct = orden.indexOf(q.correct);
+    if (Array.isArray(q.claves)) c.claves = q.claves.map(function (k) { return orden.indexOf(k); });
     c._orden = orden.slice();
     return c;
   }

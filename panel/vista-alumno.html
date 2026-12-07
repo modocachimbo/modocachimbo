@@ -101,7 +101,7 @@
     else {
       var cortas = !r.derecha && MCPregunta.cortas(q.options);
       ops = '<div class="opts ' + (cortas ? 'mcq-cortas' : '') + '" style="' + (cortas ? 'gap:8px;' : '') + '">' + (q.options || []).map(function (o, i) {
-        var ok = i === q.correct;
+        var ok = Array.isArray(q.claves) ? q.claves.indexOf(i) >= 0 : i === q.correct;
         return '<div class="opt-row ' + (ok ? 'correct' : '') + '"><div class="letter">' + o.letter + '</div><span class="opt-text">' + formatQText(o.text) + '</span>' + (ok ? CHECK : '') + '</div>';
       }).join('') + '</div>';
       if (r.derecha) ops = '<div class="mcq-con-der">' + ops + '<div class="mcq-der ' + (/mcq-graf/.test(r.derecha) ? 'mcq-der-graf' : 'mcq-der-img') + '" style="margin:0;">' + r.derecha + '</div></div>';

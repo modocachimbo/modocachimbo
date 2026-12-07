@@ -296,7 +296,7 @@ function parsearTexto(raw) {
       else if (q.marcas.length && !q.marcas.includes(idx)) q.errores.push('La ✅ y la CLAVE no coinciden');
       else q.correct = idx;
     } else if (q.marcas.length === 1) q.correct = q.marcas[0];
-    else if (q.marcas.length > 1) q.errores.push('Tiene más de una ✅');
+    else if (q.marcas.length > 1) q.errores.push(VARIAS_CLAVES_TXT);
     if (!q.text) q.errores.push('Falta el enunciado');
     if (!q.abierta && q.options.length < 2) q.errores.push(q.options.length ? 'Tiene menos de 2 alternativas' : 'No tiene alternativas. Si es de respuesta abierta, escribe debajo RESPUESTA: y la respuesta (o usa otro tipo: completar, V o F, relacionar, ORDEN)');
     q.options.forEach(o => { if (!o.text) q.errores.push('La alternativa ' + o.letter + ' está vacía'); });
@@ -319,6 +319,9 @@ function parsearTexto(raw) {
 }
 
 const FALTA_CLAVE_TXT = 'Falta marcar la clave con ✅';
+const VARIAS_CLAVES_TXT = 'Tiene más de una ✅';
+// Clave: una (q.correct) o varias (q.claves, solo en exámenes)
+const esClaveP = (q, k) => Array.isArray(q.claves) ? q.claves.includes(k) : k === q.correct;
 
 /* ---------- Vista previa (igual que la web del alumno) ---------- */
 // Búho tutor: los niveles que tiene la pregunta, plegados (se abren para revisarlos)
@@ -425,7 +428,7 @@ function revisarTexto() {
     .concat(r.preguntas.map((q, i) => q.num && q.num !== ini + i + 1 ? 'La PREGUNTA ' + q.num + ' quedará como la ' + (ini + i + 1) + ' del tema' : null).filter(Boolean));
   const errores = r.preguntas.filter(q => q.errores.length).length;
   $('subAvisos').innerHTML =
-    (errores ? `<div class="banner warn"><div><b>${errores} pregunta${errores > 1 ? 's tienen' : ' tiene'} errores.</b> Corrígelas en el texto y vuelve a revisar.</div></div>` : '') +
+    (errores ? `<div class="banner warn"><div><b>${ex ? 'Revisa la' + (errores > 1 ? 's preguntas ' : ' pregunta ') + esc(listaNums(r.preguntas.filter(q => q.errores.length).map(q => q.num))) : errores + ' pregunta' + (errores > 1 ? 's tienen' : ' tiene') + ' errores'}.</b> Corrígelas en el texto y vuelve a revisar.</div></div>` : '') +
     (r.avisos.length ? `<div class="banner info"><div>${r.avisos.slice(0, 6).map(esc).join('<br>')}${r.avisos.length > 6 ? '<br>…' : ''}</div></div>` : '');
 
   // Vista previa: un recuadro por cada [IMAGEN]; sin marcas, uno debajo del enunciado (como antes)
@@ -444,7 +447,7 @@ function revisarTexto() {
       ? `<div class="popt ok pab ptipo"><span class="l">R</span><div>${q.tipo === 'tocar' ? `<div class="pimg" data-z="${i}|t"></div><div class="ptoc-ayuda hint">Pega la imagen y luego tócala donde está la respuesta.</div>` : MCPregunta.solucion(q)}</div></div><div class="hint">${esc(MCPregunta.nombreTipo(q))}: ${AYUDA_TIPO[q.tipo]}</div>`
       : q.abierta
       ? `<div class="popt ok pab"><span class="l">R</span><span>${q.respuestas.map(formatQText).join('<i class="pab-o"> o </i>')}</span><span class="chk">✓</span></div><div class="hint">Respuesta abierta: el alumno la escribe. No importan tildes ni mayúsculas.</div>`
-      : q.options.map((o, k) => `<div class="popt ${k === q.correct ? 'ok' : ''}"><span class="l">${esc(o.letter)}</span><span class="text">${formatQText(o.text)}</span>${k === q.correct ? '<span class="chk">✓</span>' : ''}</div>`).join('') + (q.sinClave ? '<span class="ppend">Clave pendiente</span>' : '');
+      : q.options.map((o, k) => `<div class="popt ${esClaveP(q, k) ? 'ok' : ''}"><span class="l">${esc(o.letter)}</span><span class="text">${formatQText(o.text)}</span>${esClaveP(q, k) ? '<span class="chk">✓</span>' : ''}</div>`).join('') + (q.sinClave ? '<span class="ppend">Clave pendiente</span>' : '');
     return `
     <article class="pcard ${q.errores.length ? 'bad' : ''} ${k ? 'en-texto' : ''} ${sigue ? 'sigue' : ''}">
       ${lec}
@@ -587,6 +590,7 @@ function armarConImagenes(ruta, base) {
     });
     const out = Object.assign(base(q), { text: q.lectura + text + (q.etiqueta ? '\n[ETIQUETA: ' + q.etiqueta + ']' : ''), options: q.options.map(o => ({ letter: o.letter, text: o.text })), correct: q.correct });
     if (q.sinClave) Object.assign(out, { correct: null, sinClave: true });
+    if (Array.isArray(q.claves)) Object.assign(out, { correct: q.claves[0], claves: q.claves.slice() });
     if (q.abierta) Object.assign(out, { abierta: true, respuestas: q.respuestas.slice(), options: [], correct: 0 });
     if (q.tipo) out.tipo = q.tipo;
     if (q.res) out.res = Object.assign({}, q.res);

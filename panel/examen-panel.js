@@ -77,19 +77,29 @@ function parsearExamen(raw) {
       preguntas.push(q);
     });
   });
+  // Exámenes: una pregunta puede tener dos (o más) claves válidas → se marcan todas con ✅
+  preguntas.forEach(q => {
+    const i = q.errores.indexOf(VARIAS_CLAVES_TXT);
+    if (i < 0 || q.clave) return;
+    q.errores.splice(i, 1); q.claves = q.marcas.slice().sort((a, b) => a - b); q.correct = q.claves[0];
+  });
+  const dobles = preguntas.filter(q => q.claves).length;
+  if (dobles) avisos.unshift('Más de una clave (vale cualquiera de las marcadas): pregunta' + (dobles > 1 ? 's ' : ' ') + listaNums(preguntas.filter(q => q.claves).map(q => q.num)) + '.');
   // Interruptor «Claves opcionales»: deja publicar preguntas sin ✅ (la clave se marca después en Editar)
   if (clavesOpcionales()) {
-    const sin = preguntas.filter(q => {
+    const sinQ = preguntas.filter(q => {
       const i = q.errores.indexOf(FALTA_CLAVE);
       if (i < 0) return false;
       q.errores.splice(i, 1); q.sinClave = true; q.correct = null; return true;
-    }).length;
-    if (sin) avisos.unshift(sin + ' pregunta' + (sin > 1 ? 's van' : ' va') + ' sin clave. Los alumnos la' + (sin > 1 ? 's' : '') + ' verán en «Ver examen» con «Clave pendiente»; no salen en la práctica ni en simulacros hasta que marques la clave en Editar.');
+    }), sin = sinQ.length;
+    if (sin) avisos.unshift('Sin clave: pregunta' + (sin > 1 ? 's ' : ' ') + listaNums(sinQ.map(q => q.num)) + '. Los alumnos la' + (sin > 1 ? 's' : '') + ' verán en «Ver examen» con «Clave pendiente»; no salen en la práctica ni en simulacros hasta que marques la clave en Editar.');
   }
   return { meta, preguntas, avisos };
 }
 
 const FALTA_CLAVE = FALTA_CLAVE_TXT;
+// 3, 7 y 12
+function listaNums(ns) { ns = ns.map(String); return ns.length > 1 ? ns.slice(0, -1).join(', ') + ' y ' + ns[ns.length - 1] : ns[0] || ''; }
 function clavesOpcionales() { return localStorage.getItem('mc_panel_claves_opc') === '1'; }
 // Interruptor en «Subir examen»: al cambiarlo se vuelve a revisar el texto (las imágenes pegadas se conservan)
 function initClavesOpcionales() {
@@ -110,8 +120,8 @@ function validarMetaExamen() {
   if (!TIPOS_EXAMEN[tipo]) errs.push('elige el examen');
   if (tipo === 'control-cpu' && !parte) errs.push('elige si es el Examen de control I o II');
   if (!/^\d{4}-(I|II|III)$/.test(ciclo)) errs.push('el ciclo debe ser como 2027-I');
-  const malas = SUB.parse.preguntas.filter(q => q.errores.length).length;
-  if (malas) errs.push('corrige ' + malas + ' pregunta' + (malas > 1 ? 's' : ''));
+  const malas = SUB.parse.preguntas.filter(q => q.errores.length).map(q => q.num);
+  if (malas.length) errs.push('corrige la' + (malas.length > 1 ? 's preguntas ' : ' pregunta ') + listaNums(malas));
   const sinImg = Object.keys(SUB.zonas).filter(k => !/\|g$/.test(k) && SUB.zonas[k].estado().cambio !== 'nueva').length;
   if (sinImg) errs.push('pega ' + (sinImg === 1 ? 'la imagen que falta' : 'las ' + sinImg + ' imágenes que faltan'));
   const n = SUB.parse.preguntas.length;
