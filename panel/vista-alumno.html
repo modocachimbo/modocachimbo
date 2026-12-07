@@ -57,6 +57,15 @@
   function estilos(m, carpeta) {
     var url = m === 'examen' ? '../examenes/cpu/ver.html' : '../' + (carpeta || 'geometria') + '/libros/tema.html';
     modo = m;
+    // Exámenes: mismos estilos que Ver examen (número inclinado con color del área, curso con ícono)
+    var lk = $('cssExamen');
+    if (m === 'examen') {
+      document.documentElement.setAttribute('data-examen', 'cpu');
+      if (!lk) { lk = document.createElement('link'); lk.id = 'cssExamen'; lk.rel = 'stylesheet'; lk.href = '../assets/examenes.css'; document.head.insertBefore(lk, $('estiloBase')); }
+    } else {
+      document.documentElement.removeAttribute('data-examen');
+      if (lk) lk.remove();
+    }
     if (url === fuente) return; fuente = url;
     fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).catch(function () { return fetch('../geometria/libros/tema.html').then(function (r) { return r.text(); }); }).then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html');
@@ -66,6 +75,9 @@
       doc.querySelectorAll('style').forEach(function (st) { var s = document.createElement('style'); s.className = 'copiado'; s.textContent = st.textContent; document.head.insertBefore(s, $('estiloBase')); });
     }).catch(function () {});
   }
+  var COLOR_AREA = { 'Ciencia y Tecnología': 'var(--a-cyt)', 'Matemática': 'var(--a-mat)', 'Comunicación': 'var(--a-com)', 'Ciencias Sociales': 'var(--a-soc)' };
+  var ALIAS = { 'Raz. Verbal': 'Razonamiento Verbal', 'Geografía': 'Espacio Geográfico' }, iconos = {};
+  fetch('../assets/cursos.json').then(function (r) { return r.json(); }).then(function (d) { (d.cursos || []).forEach(function (c) { if (c.icono) iconos[c.nombre] = '../' + c.icono; }); if (datos.preguntas.length) pintar(false); }).catch(function () {});
   function formatQText(str) {
     var esc = String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     for (var k = 0; k < 3; k++) esc = esc.replace(/&lt;(u|i|b|em|strong|sub|sup)&gt;([\s\S]*?)&lt;\/\1&gt;/gi, function (x, t, d) { return '<' + t.toLowerCase() + '>' + d + '</' + t.toLowerCase() + '>'; });
@@ -94,8 +106,14 @@
       }).join('') + '</div>';
       if (r.derecha) ops = '<div class="mcq-con-der">' + ops + '<div class="mcq-der ' + (/mcq-graf/.test(r.derecha) ? 'mcq-der-graf' : 'mcq-der-img') + '" style="margin:0;">' + r.derecha + '</div></div>';
     }
-    var tag = modo === 'examen' && q.asignatura ? (q.tema ? '<div class="qtema con-t"><span class="qtema-x"><span>' + q.asignatura + '</span><small class="qtema-t">' + q.tema + '</small></span></div>' : '<div class="qtema">' + q.asignatura + '</div>') : '';
-    div.innerHTML = tag + '<div class="qnum">' + (q.num || idx + 1) + '</div><div class="qtext">' + r.html + '</div>' + (graf ? '<div class="q-graphic">' + graf + '</div>' : '') + ops;
+    var tag = '', ex = modo === 'examen';
+    if (ex && q.asignatura) {
+      var conT = q.tema && q.tema !== q.asignatura, ico = iconos[ALIAS[q.asignatura] || q.asignatura];
+      tag = '<div class="qtema' + (conT ? ' con-t' : '') + '">' + (ico ? '<i class="ic-m" style="-webkit-mask-image:url(' + ico + ');mask-image:url(' + ico + ')"></i>' : '') + (conT ? '<span class="qtema-x"><span>' + q.asignatura + '</span><small class="qtema-t">' + q.tema + '</small></span>' : q.asignatura) + '</div>';
+    }
+    if (ex && COLOR_AREA[q.area]) div.style.setProperty('--c', COLOR_AREA[q.area]);
+    if (ex && q.correct == null && !q.abierta && !q.tipo) ops += '<div style="margin-top:8px;font-size:12px;font-weight:800;color:#ffc94d;">Clave pendiente</div>';
+    div.innerHTML = (ex ? '<div class="qnum-row"><div class="qnum">' + (q.num || idx + 1) + '</div>' + tag + '</div>' : '<div class="qnum">' + (q.num || idx + 1) + '</div>') + '<div class="qtext">' + r.html + '</div>' + (graf ? '<div class="q-graphic">' + graf + '</div>' : '') + ops;
     var op = div.querySelector('.opts'); if (op) try { MCPregunta.analogias(op, q); } catch (e) {}
     try { MCPregunta.llenarHuecos(div.querySelector('.qtext'), q); } catch (e) {}
     return div;
