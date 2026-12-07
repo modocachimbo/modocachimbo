@@ -77,7 +77,30 @@ function parsearExamen(raw) {
       preguntas.push(q);
     });
   });
+  // Interruptor «Claves opcionales»: deja publicar preguntas sin ✅ (la clave se marca después en Editar)
+  if (clavesOpcionales()) {
+    const sin = preguntas.filter(q => {
+      const i = q.errores.indexOf(FALTA_CLAVE);
+      if (i < 0) return false;
+      q.errores.splice(i, 1); q.sinClave = true; q.correct = null; return true;
+    }).length;
+    if (sin) avisos.unshift(sin + ' pregunta' + (sin > 1 ? 's van' : ' va') + ' sin clave. Los alumnos la' + (sin > 1 ? 's' : '') + ' verán en «Ver examen» con «Clave pendiente»; no salen en la práctica ni en simulacros hasta que marques la clave en Editar.');
+  }
   return { meta, preguntas, avisos };
+}
+
+const FALTA_CLAVE = FALTA_CLAVE_TXT;
+function clavesOpcionales() { return localStorage.getItem('mc_panel_claves_opc') === '1'; }
+// Interruptor en «Subir examen»: al cambiarlo se vuelve a revisar el texto (las imágenes pegadas se conservan)
+function initClavesOpcionales() {
+  const c = $('exClavesOpc');
+  if (!c || c.dataset.listo) return;
+  c.dataset.listo = '1';
+  c.checked = clavesOpcionales();
+  c.addEventListener('change', () => {
+    localStorage.setItem('mc_panel_claves_opc', c.checked ? '1' : '0');
+    if (SUB.parse && SUB.modo === 'examen') revisarTexto();
+  });
 }
 
 function validarMetaExamen() {

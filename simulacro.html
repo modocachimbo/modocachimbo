@@ -1552,7 +1552,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       .then(qs => {
         const out = [];
         (Array.isArray(qs) ? qs : []).forEach((q, i) => {
-          if (!q || !Array.isArray(q.options) || q.options.length !== 5) return;
+          if (!q || !Array.isArray(q.options) || q.options.length !== 5 || q.correct == null) return; // sin clave aún: no entra
           const a = norm(q.asignatura), curso = Object.keys(ASIG_EXA).filter(c => ASIG_EXA[c].test(a))[0];
           if (!curso) return;
           out.push(Object.assign({}, q, { _ref: 'examenes/' + tipo + '/data/' + id + '.json##' + i, _tit: q.tema || '', _id: ['examen', tipo, id, i].join('|'), _curso: curso, _f: 'examen' }));

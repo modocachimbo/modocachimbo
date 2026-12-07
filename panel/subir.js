@@ -312,11 +312,13 @@ function parsearTexto(raw) {
     if (marcas.filter(x => x === '[IMAGEN DERECHA]').length > 1) q.errores.push('Solo puede haber una [IMAGEN DERECHA]');
     if (marcas.length > MAX_IMG) q.errores.push('Máximo ' + MAX_IMG + ' imágenes por pregunta');
     if (q.text && !q.text.replace(/^\[IMAGEN( DERECHA)?\]$/gm, '').trim()) q.errores.push('Falta el enunciado');
-    if (q.correct == null && !q.errores.length) q.errores.push('Falta marcar la clave con ✅');
+    if (q.correct == null && !q.errores.length) q.errores.push(FALTA_CLAVE_TXT);
     if (q.num !== i + 1) avisos.push('La PREGUNTA ' + q.num + ' está en la posición ' + (i + 1) + ' (se numerará como ' + (i + 1) + ')');
   });
   return { meta, preguntas, avisos };
 }
+
+const FALTA_CLAVE_TXT = 'Falta marcar la clave con ✅';
 
 /* ---------- Vista previa (igual que la web del alumno) ---------- */
 // Búho tutor: los niveles que tiene la pregunta, plegados (se abren para revisarlos)
@@ -365,7 +367,8 @@ function initSubir(modo) {
   $('exAyuda').hidden = !ex; $('temaEncabezado').hidden = ex;
   $('temaAyudaTit').textContent = ex ? 'Formato de las preguntas (lecturas, tablas, imágenes, fórmulas)' : 'Cómo escribir las preguntas (formato y trucos)';
   if ($('subNovAviso')) $('subNovAviso').style.display = ex ? 'none' : '';
-  $('subMetaExamen').hidden = !ex; $('subMetaTema').hidden = ex;
+  $('subMetaExamen').hidden = !ex;
+  if (ex && window.initClavesOpcionales) initClavesOpcionales(); $('subMetaTema').hidden = ex;
   $('subPublicar').textContent = ex ? 'Publicar examen' : 'Publicar tema';
   if (!ta.dataset.listo) {
     ta.dataset.listo = '1';
@@ -441,7 +444,7 @@ function revisarTexto() {
       ? `<div class="popt ok pab ptipo"><span class="l">R</span><div>${q.tipo === 'tocar' ? `<div class="pimg" data-z="${i}|t"></div><div class="ptoc-ayuda hint">Pega la imagen y luego tócala donde está la respuesta.</div>` : MCPregunta.solucion(q)}</div></div><div class="hint">${esc(MCPregunta.nombreTipo(q))}: ${AYUDA_TIPO[q.tipo]}</div>`
       : q.abierta
       ? `<div class="popt ok pab"><span class="l">R</span><span>${q.respuestas.map(formatQText).join('<i class="pab-o"> o </i>')}</span><span class="chk">✓</span></div><div class="hint">Respuesta abierta: el alumno la escribe. No importan tildes ni mayúsculas.</div>`
-      : q.options.map((o, k) => `<div class="popt ${k === q.correct ? 'ok' : ''}"><span class="l">${esc(o.letter)}</span><span class="text">${formatQText(o.text)}</span>${k === q.correct ? '<span class="chk">✓</span>' : ''}</div>`).join('');
+      : q.options.map((o, k) => `<div class="popt ${k === q.correct ? 'ok' : ''}"><span class="l">${esc(o.letter)}</span><span class="text">${formatQText(o.text)}</span>${k === q.correct ? '<span class="chk">✓</span>' : ''}</div>`).join('') + (q.sinClave ? '<span class="ppend">Clave pendiente</span>' : '');
     return `
     <article class="pcard ${q.errores.length ? 'bad' : ''} ${k ? 'en-texto' : ''} ${sigue ? 'sigue' : ''}">
       ${lec}
@@ -583,6 +586,7 @@ function armarConImagenes(ruta, base) {
       return st && st.cambio === 'nueva' ? '[IMG' + (der ? '-DER' : '') + ':' + subir(q, st) + ']' : '';
     });
     const out = Object.assign(base(q), { text: q.lectura + text + (q.etiqueta ? '\n[ETIQUETA: ' + q.etiqueta + ']' : ''), options: q.options.map(o => ({ letter: o.letter, text: o.text })), correct: q.correct });
+    if (q.sinClave) Object.assign(out, { correct: null, sinClave: true });
     if (q.abierta) Object.assign(out, { abierta: true, respuestas: q.respuestas.slice(), options: [], correct: 0 });
     if (q.tipo) out.tipo = q.tipo;
     if (q.res) out.res = Object.assign({}, q.res);
