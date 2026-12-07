@@ -41,7 +41,7 @@
     var out = {
       text: (q.lectura || '') + q.text + (q.etiqueta ? '\n[ETIQUETA: ' + q.etiqueta + ']' : ''),
       options: (q.options || []).map(function (o) { return { letter: o.letter, text: o.text }; }),
-      correct: q.correct, topic: topic, asignatura: q.asignatura, tema: q.tema, num: q.num, _imgs: {}
+      correct: q.correct, topic: topic, asignatura: q.asignatura, area: q.area, tema: q.tema, num: q.num, _imgs: {}
     };
     if (q.abierta) Object.assign(out, { abierta: true, respuestas: (q.respuestas || []).slice(), options: [], correct: 0 });
     ['tipo', 'huecos', 'afirmaciones', 'pares', 'orden'].forEach(function (k) { if (q[k] != null) out[k] = q[k]; });
