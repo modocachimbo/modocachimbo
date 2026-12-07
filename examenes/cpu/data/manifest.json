@@ -9,5 +9,16 @@
         "count": 80
       }
     ]
+  },
+  {
+    "id": "2026-III",
+    "label": "2026-III",
+    "exams": [
+      {
+        "id": "2026-III",
+        "label": "Examen",
+        "count": 80
+      }
+    ]
   }
 ]
