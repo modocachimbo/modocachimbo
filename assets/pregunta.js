@@ -1455,7 +1455,19 @@
     if (noCabe(lista)) { lista.classList.remove('mcq-c2'); lista.classList.add('mcq-c1'); }
   }
   var vistas = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { ajustarCols(e.target); }); }) : null;
+  // Gráficos escritos como texto: recorta el espacio vacío de arriba y de abajo (solo achica, nunca agranda)
+  function recortarGraf(sv) {
+    if (sv._mcqRec) return;
+    try {
+      var vb = sv.viewBox && sv.viewBox.baseVal, bb = sv.getBBox(); if (!vb || !vb.height || !bb.height) return;
+      sv._mcqRec = true;
+      var pad = 6, y0 = Math.max(vb.y, bb.y - pad), y1 = Math.min(vb.y + vb.height, bb.y + bb.height + pad);
+      if (y1 - y0 < vb.height - 4) sv.setAttribute('viewBox', vb.x + ' ' + Math.floor(y0) + ' ' + vb.width + ' ' + Math.ceil(y1 - Math.floor(y0)));
+    } catch (e) {}
+  }
   function revisar(raiz) {
+    var gs = raiz.matches && raiz.matches('.mcq-graf svg') ? [raiz] : (raiz.querySelectorAll ? raiz.querySelectorAll('.mcq-graf svg') : []);
+    [].forEach.call(gs, recortarGraf);
     var ls = raiz.classList && raiz.classList.contains('mcq-cortas') ? [raiz] : (raiz.querySelectorAll ? raiz.querySelectorAll('.mcq-cortas') : []);
     [].forEach.call(ls, function (l) { if (!l._mcqVista) { l._mcqVista = true; if (vistas) vistas.observe(l); } ajustarCols(l); });
   }
