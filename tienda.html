@@ -73,7 +73,8 @@
   h2 small { font: 800 13px var(--cuerpo); color: var(--text-faint); text-transform: none; }
 
   /* ---------- Tarjetas (diseño v5). Todo se mide en --u = 1/214 del ancho ---------- */
-  .lay { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 14px; }
+  .lay { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 34px; align-items: start; margin-top: 6px; }
+  .rail .r { overflow: hidden; } .rail .r .tx small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rail { position: sticky; top: 16px; display: grid; gap: 10px; }
   .rail .r { position: relative; display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 9px 14px; border-radius: 10px; cursor: pointer; width: 100%; text-align: left;
     background: linear-gradient(180deg, #1f1938, #15112a); border: 2px solid #2f2852; border-bottom-width: 5px; color: #d9d3ef; font: italic 900 21px/1 var(--display); text-transform: uppercase; -webkit-tap-highlight-color: transparent; }
@@ -134,6 +135,7 @@
 
   /* ---------- Tarjetas estilo C: el dibujo sale del marco ---------- */
   .g { row-gap: 64px; padding-top: 50px; }
+  @media (min-width: 900px) { .g { row-gap: 58px; padding-top: 46px; column-gap: 22px; } }
   .tc { --c: #C6E000; position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; border-radius: 18px; padding: 86px 14px 14px; text-align: center; cursor: pointer; color: #fff; -webkit-tap-highlight-color: transparent;
     background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 16%, transparent) 0 14px, transparent 14px 28px), linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, #161130), #120e26);
     border: 2px solid var(--c); box-shadow: 0 0 0 4px rgba(0,0,0,.35), 0 0 24px color-mix(in srgb, var(--c) 35%, transparent); transition: transform .15s; }
@@ -503,7 +505,7 @@
     var l = (T.items || []).filter(function (it) { return INFO[it.id] && INFO[it.id].g === cat; });
     var nInv = 0, inv = T.inv || {}; for (var k in inv) nInv += +inv[k] || 0;
     var nAct = (T.infinito_hasta ? 1 : 0) + (T.doble_xp_hasta ? 1 : 0) + (T.fortuna_hasta ? 1 : 0) + (+T.escudos ? 1 : 0);
-    h += '<div class="lay"><nav class="rail" aria-label="Secciones de la tienda"><button type="button" class="r mis' + (cat === 'mis' ? ' on' : '') + '" data-cat="mis">' + SVM + '<span class="tx"><span>Mis compras</span><small>' + (nAct ? nAct + (nAct === 1 ? ' activa' : ' activas') : 'Actívalas cuando quieras') + '</small></span>' + (nInv ? '<i class="n">' + nInv + '</i>' : '') + '</button>' + (ACC_ON ? '<button type="button" class="r acc" data-acc-abrir>' + SV_ACC + '<span class="tx"><span>Premium</span><small>Planes, PDF y diamantes con Yape</small></span></button>' : '') + GRUPOS.filter(function (g) { return cnt(g[0]); }).map(function (g) {
+    h += '<div class="lay"><nav class="rail" aria-label="Secciones de la tienda"><button type="button" class="r mis' + (cat === 'mis' ? ' on' : '') + '" data-cat="mis">' + SVM + '<span class="tx"><span>Mis compras</span><small>' + (nAct ? nAct + (nAct === 1 ? ' activa' : ' activas') : 'Actívalas cuando quieras') + '</small></span>' + (nInv ? '<i class="n">' + nInv + '</i>' : '') + '</button>' + (ACC_ON ? '<button type="button" class="r acc" data-acc-abrir>' + SV_ACC + '<span class="tx"><span>Premium</span><small>Planes, PDF y diamantes</small></span></button>' : '') + GRUPOS.filter(function (g) { return cnt(g[0]); }).map(function (g) {
         return '<button type="button" class="r' + (g[0] === cat ? ' on' : '') + '" data-cat="' + g[0] + '">' + g[3] + '<span class="tx"><span>' + g[1] + '</span><small>' + g[2] + '</small></span><i class="n">' + cnt(g[0]) + '</i></button>';
       }).join('') + '</nav><div>' + (cat === 'mis' ? misVista() : cat === 'skin' ? skinsVista() : '<div class="g">' + l.map(function (it, i) { return tarjeta(it, i); }).join('') + '</div>') + '</div></div>';
     app.innerHTML = h;
