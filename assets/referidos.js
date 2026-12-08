@@ -68,23 +68,27 @@
   function pintarPanel(el, d) {
     if (!d) { el.innerHTML = '<p class="rf-dim">Inicia sesión para ver tu código.</p>'; return; }
     if (!d.activo) { el.innerHTML = '<div class="rf-c"><p class="rf-dim">Las invitaciones están en pausa por ahora.</p></div>'; return; }
-    var inv = d.invitados || [];
+    var todos = d.invitados || [], ord = { valido: 0, pendiente: 1, tope: 2, anulado: 3 };
+    todos = todos.slice().sort(function (a, b) { return (ord[a.estado] || 0) - (ord[b.estado] || 0); });
+    var inv = todos.slice(0, d.maximo || 5), resto = todos.length - inv.length;
     el.innerHTML = '<div class="rf-grid">' +
       '<div class="rf-c rf-gift"><div class="rf-top"><div class="rf-big">' + d.validos + '/' + d.maximo + '</div><div><div class="rf-t">Invita a 5 y gana Leyenda <em class="rf-beta">BETA</em></div>' +
       '<div class="rf-dim">Ciclo ' + esc(d.ciclo) + ' · tu escuadrón se reinicia cada ciclo</div></div></div>' + barra(d) +
       '<div class="rf-dim">' + (d.dias ? 'Ya ganaste <b>' + d.dias + ' días de Leyenda</b>. ' : '') + falta(d) + '</div>' +
       '<div class="rf-code"><b>' + esc(d.codigo) + '</b><button type="button" class="rf-btn rf-lk" data-rf="link">Copiar enlace</button></div>' +
       '<button type="button" class="rf-btn rf-wa" data-rf="wa">Invitar por WhatsApp</button>' +
-      '<div class="rf-dim rf-c2">Tu amigo gana <b>+' + d.dias_amigo + ' días extra</b> en su primer plan</div>' +
-      (d.puedo_usar ? '<form class="rf-usar" data-rf="usar"><input maxlength="8" placeholder="¿Te invitó un amigo? MC-…" aria-label="Código de tu amigo"><button type="submit" class="rf-btn">Usar</button></form><p class="rf-msg"></p>'
-        : d.me_invito ? '<div class="rf-dim rf-c2">Te invitó ' + esc(d.me_invito) + '</div>' : '') +
+      '<div class="rf-dim rf-c2" style="margin:8px 0 10px">Tu amigo gana <b>+' + d.dias_amigo + ' días extra</b> en su primer plan</div>' +
+      '<div class="rf-amigo"><b>¿Te invitó un amigo?</b>' +
+      (d.puedo_usar ? '<form class="rf-usar" data-rf="usar"><input maxlength="8" placeholder="Escribe su código: MC-12345" aria-label="Código de tu amigo"><button type="submit" class="rf-btn rf-lk">Usar código</button></form><p class="rf-msg"></p>'
+        : d.me_invito ? '<p class="rf-dim">✓ Usaste el código de <b>' + esc(d.me_invito) + '</b>. Ganas +' + d.dias_amigo + ' días extra en tu primer plan.</p>'
+        : '<p class="rf-dim">El código de un amigo solo vale si nunca pagaste un plan.</p>') + '</div>' +
       '</div>' +
-      '<div class="rf-c"><div class="rf-t rf-t2">Tus invitados</div>' + (inv.length ? inv.map(fila).join('') : '<p class="rf-dim" style="padding:10px 0">Aún no invitas a nadie. ¡Mándale tu enlace a un amigo!</p>') + '</div>' +
+      '<div class="rf-col"><div class="rf-c"><div class="rf-t rf-t2">Tus invitados</div>' + (inv.length ? inv.map(fila).join('') + (resto > 0 ? '<p class="rf-dim rf-mas">+' + resto + ' más esperando pagar</p>' : '') : '<p class="rf-dim" style="padding:10px 0">Aún no invitas a nadie. ¡Mándale tu enlace a un amigo!</p>') + '</div>' +
       '<div class="rf-c"><div class="rf-t rf-t2">Reglas</div><ul class="rf-ul">' +
       '<li>Cuenta cuando tu amigo paga su plan (no basta registrarse).</li>' +
-      '<li>Solo cuentas nuevas que usan tu código antes de su primer plan.</li>' +
+      '<li>Vale para amigos que nunca pagaron un plan. Cualquier plan cuenta igual.</li>' +
       '<li>Si un pago se anula, se quitan los días de ese amigo.</li>' +
-      '<li>Máximo ' + d.maximo + ' amigos por ciclo. Los días no se cambian por plata.</li></ul></div></div>';
+      '<li>Máximo ' + d.maximo + ' amigos por ciclo. Los días no se cambian por plata.</li></ul></div></div></div>';
     eventos(el, d);
   }
   function pintarFranja(el, d, ir) {
@@ -94,7 +98,8 @@
       '<div class="rf-dim">' + falta(d) + ' Tu amigo gana +' + d.dias_amigo + ' días extra.</div>' +
       '<div class="rf-bar rf-bar2"><i style="width:' + Math.min(100, d.validos / d.maximo * 100) + '%"></i></div></div>' +
       '<button type="button" class="rf-btn rf-wa" data-rf="wa">Invitar por WhatsApp</button>' +
-      '<a class="rf-btn rf-ver" href="' + esc(ir) + '">Ver mis invitados →</a></div>';
+      '<a class="rf-btn rf-ver" href="' + esc(ir) + '">Ver mis invitados →</a></div>' +
+      (d.puedo_usar ? '<a class="rf-tengo" href="' + esc(ir) + '">¿Te invitó un amigo? Escribe su código aquí →</a>' : '');
     eventos(el, d);
   }
   function eventos(el, d) {
@@ -116,32 +121,32 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.rf-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;text-align:left;align-items:start}' +
-    '.rf-c{background:#151127;border:2px solid #2C2549;border-bottom-width:5px;border-radius:16px;padding:18px}' +
-    '.rf-gift{background:linear-gradient(135deg,#2A1650,#151127);border-color:#8A36E0;grid-row:span 2}' +
-    '.rf-t{font:italic 900 26px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}.rf-t2{font-size:20px;margin-bottom:6px}' +
+    '.rf-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;text-align:left;align-items:stretch}' +
+    '.rf-c{background:#151127;border:2px solid #2C2549;border-bottom-width:5px;border-radius:16px;padding:14px 16px}' +
+    '.rf-gift{background:linear-gradient(135deg,#2A1650,#151127);border-color:#8A36E0;display:flex;flex-direction:column}.rf-col{display:flex;flex-direction:column;gap:16px}.rf-col>.rf-c:last-child{flex:1}' +
+    '.rf-t{font:italic 900 24px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}.rf-t2{font-size:19px;margin-bottom:2px}' +
     '.rf-beta{font:900 11px/1 Nunito,sans-serif;font-style:normal;letter-spacing:1px;padding:3px 7px;border-radius:99px;background:#F59E0B;color:#2a1600;vertical-align:4px;margin-left:4px}' +
-    '.rf-dim{color:#A99FC8;font-size:13.5px;font-weight:700}.rf-dim b{color:#fff}.rf-c2{margin-top:10px;text-align:center}' +
-    '.rf-top{display:flex;gap:14px;align-items:center}.rf-big{font:italic 900 60px/1 "Barlow Condensed",sans-serif;color:#C084FC}' +
-    '.rf-bar{position:relative;height:16px;background:#2C2549;border-radius:9px;margin:30px 14px 40px}' +
+    '.rf-dim{color:#A99FC8;font-size:13.5px;font-weight:700}.rf-dim b{color:#fff}.rf-c2{text-align:center}' +
+    '.rf-top{display:flex;gap:14px;align-items:center}.rf-big{font:italic 900 52px/1 "Barlow Condensed",sans-serif;color:#C084FC}' +
+    '.rf-bar{position:relative;height:16px;background:#2C2549;border-radius:9px;margin:18px 14px 30px}' +
     '.rf-bar>i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8A36E0,#C084FC);border-radius:9px}' +
     '.rf-bar2{height:10px;margin:8px 0 0;max-width:460px}' +
     '.rf-m{position:absolute;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#2C2549;border:3px solid #1a1330;display:grid;place-items:center;font:900 13px Nunito,sans-serif;color:#fff}' +
     '.rf-m.ok{background:#22C55E}.rf-m span{position:absolute;top:34px;white-space:nowrap;font:800 13px Nunito,sans-serif;color:#A99FC8}.rf-m span.fin{right:-10px}.rf-m.ok span{color:#86EFAC}' +
-    '.rf-code{display:flex;gap:10px;margin-top:16px}.rf-code b{flex:1;white-space:nowrap;background:#0D0A1C;border:2px dashed #8A36E0;border-radius:12px;padding:12px;text-align:center;font:900 22px Nunito,sans-serif;letter-spacing:3px;color:#fff}' +
+    '.rf-code{display:flex;gap:10px;margin-top:12px}.rf-code b{flex:1;white-space:nowrap;background:#0D0A1C;border:2px dashed #8A36E0;border-radius:12px;padding:8px;text-align:center;font:900 22px Nunito,sans-serif;letter-spacing:3px;color:#fff}' +
     '.rf-btn{flex:none;border:0;border-bottom:4px solid rgba(0,0,0,.35);border-radius:12px;background:#3B2F6B;color:#fff;font:900 15px Nunito,sans-serif;padding:0 18px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}' +
-    '.rf-wa{background:#22C55E}.rf-lk{background:#3B82F6}.rf-gift>.rf-wa{width:100%;margin-top:10px;height:50px}' +
+    '.rf-wa{background:#22C55E}.rf-lk{background:#3B82F6}.rf-gift>.rf-wa{width:100%;margin-top:8px;height:46px}' +
     '.rf-ver{background:transparent;border:2px solid #8A36E0}' +
-    '.rf-f{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #2C2549;font:800 14px Nunito,sans-serif;color:#fff}.rf-t2+.rf-f{border:0}' +
-    '.rf-av{width:32px;height:32px;border-radius:50%;background:#3B2F6B;display:grid;place-items:center;font-weight:900}' +
+    '.rf-f{display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid #2C2549;font:800 14px Nunito,sans-serif;color:#fff}.rf-t2+.rf-f{border:0}' +
+    '.rf-av{width:28px;height:28px;font-size:13px;border-radius:50%;background:#3B2F6B;display:grid;place-items:center;font-weight:900}' +
     '.rf-st{margin-left:auto;font-size:12px;padding:4px 8px;border-radius:8px;font-weight:900}.rf-st.ok{background:#14532D;color:#86EFAC}.rf-st.pe{background:#422006;color:#FCD34D}.rf-st.no{background:#3f1d2b;color:#fda4af}' +
-    '.rf-ul{padding-left:18px;margin:4px 0 0;color:#A99FC8;font:700 13px/1.6 Nunito,sans-serif}' +
-    '.rf-usar{display:flex;gap:8px;margin-top:14px}.rf-usar input{flex:1;min-width:0;background:#0D0A1C;border:2px solid #2C2549;border-radius:12px;padding:0 12px;color:#fff;font:800 14px Nunito,sans-serif}' +
+    '.rf-ul{padding-left:18px;margin:2px 0 0;color:#A99FC8;font:700 12.5px/1.5 Nunito,sans-serif}.rf-mas{padding-top:6px;border-top:1px solid #2C2549}' +
+    '.rf-amigo{margin-top:auto;padding-top:12px;border-top:1px dashed #3B2F6B}.rf-amigo>b{display:block;font:900 14px Nunito,sans-serif;color:#fff;margin-bottom:5px}.rf-usar{display:flex;gap:8px}.rf-usar input{flex:1;min-width:0;min-height:42px;background:#0D0A1C;border:2px solid #2C2549;border-radius:12px;padding:0 12px;color:#fff;font:800 14px Nunito,sans-serif}' +
     '.rf-msg{min-height:16px;margin-top:6px;font:800 12.5px Nunito,sans-serif;color:#A99FC8}.rf-msg.ok{color:#86EFAC}.rf-msg.no{color:#fda4af}' +
     '.rf-franja{margin-bottom:16px;display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#2A1650,#151127);border:2px solid #8A36E0;border-bottom-width:5px;text-align:left}' +
     '.rf-franja .rf-big{font-size:52px}.rf-franja .rf-t{font-size:24px}.rf-fx{flex:1;min-width:0}.rf-fx .rf-dim{margin-top:4px}' +
-    '.rf-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#14532D;color:#fff;font:800 14px Nunito,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}' +
-    '@media (max-width:820px){.rf-grid{grid-template-columns:1fr}.rf-gift{grid-row:auto}.rf-franja{flex-wrap:wrap}.rf-franja .rf-btn{flex:1}}';
+    '.rf-tengo{display:block;margin:-8px 0 16px;text-align:right;color:#C084FC;font:800 13px Nunito,sans-serif;text-decoration:none}.rf-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#14532D;color:#fff;font:800 14px Nunito,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}' +
+    '@media (max-width:820px){.rf-grid{grid-template-columns:1fr}.rf-franja{flex-wrap:wrap}.rf-franja .rf-btn{flex:1}}';
   document.head.appendChild(css);
 
   window.MCRef = {

@@ -257,8 +257,9 @@
   .plan.p-area .btn2 { background: color-mix(in srgb, var(--c) 18%, transparent); border-color: color-mix(in srgb, var(--c) 60%, transparent); color: #fff; }
   .plan.p-gratis .btn2 { color: var(--d); }
   .extra .fila2 b { font: 800 30px/1 'Barlow Condensed', sans-serif; }
-  .ayuda-pie { display: block; margin: 26px auto 0; max-width: 560px; padding: 14px 18px; border-radius: 16px; background: #151127; border: 2px solid #2A2346; color: #A99FC8; text-align: center; text-decoration: none; font-weight: 700; font-size: 14.5px; }
+  .ayuda-pie { display: block; margin: 26px auto 0; width: max-content; max-width: 100%; white-space: nowrap; padding: 12px 22px; border-radius: 16px; background: #151127; border: 2px solid #2A2346; color: #A99FC8; text-align: center; text-decoration: none; font-weight: 700; font-size: 14.5px; }
   .ayuda-pie b { color: #C6E000; }
+  @media (max-width: 600px) { .ayuda-pie { white-space: normal; width: auto; } }
   /* ---------- Tienda: ofertas, secciones y diamantes (2026-12-06) ---------- */
   .tnav { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
   .tnav a { padding: 7px 14px; border-radius: 99px; border: 1.5px solid var(--b); background: rgba(21,17,39,.7); font: 800 13px Nunito, sans-serif; color: var(--d); transition: border-color .15s, color .15s; }
@@ -297,11 +298,21 @@
   .tnav button.on { background: var(--l); border-color: var(--l); color: var(--lt); }
   .tnav button i { font-style: normal; font: italic 800 13px/1 'Barlow Condensed', sans-serif; padding: 3px 6px; border-radius: 99px; background: var(--rosa); color: #2a0414; }
   .tnav button i:empty { display: none; }
+  .tnav button.tinv { position: relative; overflow: hidden; color: #fff; border-color: #8A36E0; background: linear-gradient(90deg, #5B21B6, #8A36E0, #C026D3, #8A36E0, #5B21B6); background-size: 300% 100%; animation: tinvFondo 5s linear infinite, tinvLatido 2.4s ease-in-out infinite; }
+  .tnav button.tinv b { color: #FDE047; font-weight: 900; }
+  .tnav button.tinv::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); animation: tinvBrillo 3s ease-in-out infinite; }
+  .tnav button.tinv .ivi { width: 17px; height: 17px; fill: none; stroke: #FDE047; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: tinvRegalo 2.4s ease-in-out infinite; transform-origin: 50% 80%; }
+  .tnav button.tinv.on { background: var(--l); border-color: var(--l); color: var(--lt); animation: none; } .tnav button.tinv.on b { color: inherit; } .tnav button.tinv.on .ivi { stroke: currentColor; } .tnav button.tinv.on::after { display: none; }
+  @keyframes tinvFondo { to { background-position: 300% 0; } }
+  @keyframes tinvLatido { 0%, 100% { box-shadow: 0 0 0 0 rgba(192,38,211,.55); } 50% { box-shadow: 0 0 0 7px rgba(192,38,211,0); } }
+  @keyframes tinvBrillo { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  @keyframes tinvRegalo { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-14deg) scale(1.15); } 84% { transform: rotate(12deg) scale(1.15); } 92% { transform: rotate(-6deg); } }
+  @media (prefers-reduced-motion: reduce) { .tnav button.tinv, .tnav button.tinv::after, .tnav button.tinv .ivi { animation: none; } }
   body[data-tab="pdf"] #planes, body[data-tab="pdf"] #amigos, body[data-tab="pdf"] #detalle, body[data-tab="pdf"] #comparar, body[data-tab="pdf"] #secDia, body[data-tab="pdf"] .periodo,
   body[data-tab="dia"] #planes, body[data-tab="dia"] #amigos, body[data-tab="dia"] #detalle, body[data-tab="dia"] #comparar, body[data-tab="dia"] #secExtras, body[data-tab="dia"] .barra .cupon, body[data-tab="dia"] #cuMsg, body[data-tab="dia"] .periodo,
   body[data-tab="planes"] #secExtras, body[data-tab="planes"] #secDia { display: none !important; }
   body:not([data-tab="inv"]) #secInv, body[data-tab="inv"] main > :is(.barra, #planes, #amigos, #detalle, #comparar, #secExtras, #secDia, .pasos) { display: none !important; }
-  #secInv { margin: 6px 0 18px; } .tnav button i.beta { background: #F59E0B; color: #2a1600; font: 900 10px/1 Nunito, sans-serif; letter-spacing: .5px; padding: 3px 6px; }
+  #secInv { margin: 4px 0 18px; } body[data-tab="inv"] .hero > p { display: none; } .tnav button i.beta { background: #F59E0B; color: #2a1600; font: 900 10px/1 Nunito, sans-serif; letter-spacing: .5px; padding: 3px 6px; }
   @media (max-width: 600px) { .tnav { flex-wrap: nowrap; gap: 6px; } .tnav button { padding: 7px 10px; font-size: 12.5px; white-space: nowrap; gap: 4px; } .tnav button i { font-size: 11.5px; padding: 2px 4px; } }
   /* Menos espacio: héroe más bajo, sin títulos repetidos (ya está la pestaña), sin pasos en Diamantes */
   .hero { margin-bottom: 10px; padding-top: 4px; } .hero h1 { font-size: 38px; } .hero p { margin-top: 4px; }
@@ -327,7 +338,7 @@
     <span class="kick">Premium</span>
     <h1>Premium <em>Modo Cachimbo</em></h1>
     <p>Planes, descargas PDF y diamantes en un solo lugar. Lo del ciclo pasado es gratis para siempre.</p>
-    <nav class="tnav" role="tablist" aria-label="Secciones"><button type="button" data-t="planes" class="on">Planes<i id="ofbPlanes"></i></button><button type="button" data-t="pdf" id="navPdf">Descargas PDF<i id="ofbPdf"></i></button><button type="button" data-t="dia">Diamantes<i id="ofbDia"></i></button><button type="button" data-t="inv">Invita a 5<i class="beta">BETA</i></button></nav>
+    <nav class="tnav" role="tablist" aria-label="Secciones"><button type="button" data-t="planes" class="on">Planes<i id="ofbPlanes"></i></button><button type="button" data-t="pdf" id="navPdf">Descargas PDF<i id="ofbPdf"></i></button><button type="button" data-t="dia">Diamantes<i id="ofbDia"></i></button><button type="button" data-t="inv" class="tinv"><svg class="ivi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/></svg><span>Invita amigos y gana <b>Leyenda gratis</b></span><i class="beta">BETA</i></button></nav>
   </section>
 
   <div class="pasos">
@@ -404,7 +415,7 @@
 <script src="assets/pago-medio.js"></script>
 <script src="assets/vip-grupo.js?v=1"></script>
 <script src="assets/yape-plan.js?v=13"></script>
-<script src="assets/referidos.js?v=1"></script>
+<script src="assets/referidos.js?v=2"></script>
 <script>if (window.MCRef) MCRef.panel(document.getElementById('secInv'));</script>
 <script>
 (function () {
