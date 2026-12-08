@@ -1860,7 +1860,7 @@ E) Alternativa"></textarea>
   const VIGENCIA = 5 * 60 * 1000;
   const traido = {};
   const CARGAR = {
-    cursos: f => { cargarCursos(); cargarPractica(); }, perfil: f => cargarPerfilCfg(), frases: f => cargarFrases(), temasfijos: f => cargarTemasFijos(), teoria: f => cargarTeoria(f), planes: f => cargarPlanes(), vocab: f => cargarVocabulario(),
+    cursos: f => { cargarCursos(); cargarPractica(); }, perfil: f => cargarPerfilCfg(), temasfijos: f => cargarTemasFijos(), teoria: f => cargarTeoria(f), planes: f => cargarPlanes(), vocab: f => cargarVocabulario(),
     ciclos: f => cargarCiclos(f), alumnos: f => cargarAlumnos(f), porvencer: f => cargarPorVencer(f), codigos: () => cargarCodigos(), simulacro: () => cargarTopSimulacro(), topxp: () => cargarTopXp(), clanes: () => cargarClanes(),
     agenda: () => cargarAgenda(), tematicas: () => cargarTematicas(), recursos: () => cargarRecursos(), biblioteca: () => cargarBiblioteca(), regalos: () => cargarRegalos(), influencers: () => cargarInfluencers(), referidos: () => cargarReferidos(), musica: () => cargarMusica(), descargas: () => cargarDescargas(), resenas: () => cargarResenas(), yape: () => cargarYape(), alertas: () => cargarAlertas(), anuncios: () => cargarAnuncios(), notif: () => cargarNotificaciones(), corr: () => cargarCorrecciones(),
     pausa: () => cargarPausa(), equipo: () => cargarEquipo(), historial: () => cargarHistorial(), avance: () => cargarAvance(), verif: f => cargarVerificar(f)
@@ -1879,10 +1879,10 @@ E) Alternativa"></textarea>
     window.scrollTo(0, 0);
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
     const pestana = t.dataset.tab === 'examen' ? 'subir' : t.dataset.tab; // "Subir examen" usa la misma pantalla que "Subir tema"
-    ['reportes', 'subir', 'editar', 'cursos', 'ciclos', 'teoria', 'temasfijos', 'vocab', 'perfil', 'frases', 'alertas', 'tutorial', 'codigos', 'alumnos', 'porvencer', 'corr', 'simulacro', 'topxp', 'clanes', 'agenda', 'tematicas', 'recursos', 'biblioteca', 'regalos', 'influencers', 'referidos', 'descargas', 'resenas', 'yape', 'equipo', 'historial', 'avance', 'verif', 'anuncios', 'notif', 'planes', 'pausa', 'musica'].forEach(id => { $('tab-' + id).hidden = id !== pestana; });
+    ['reportes', 'subir', 'editar', 'cursos', 'ciclos', 'teoria', 'temasfijos', 'vocab', 'perfil', 'alertas', 'tutorial', 'codigos', 'alumnos', 'porvencer', 'corr', 'simulacro', 'topxp', 'clanes', 'agenda', 'tematicas', 'recursos', 'biblioteca', 'regalos', 'influencers', 'referidos', 'descargas', 'resenas', 'yape', 'equipo', 'historial', 'avance', 'verif', 'anuncios', 'notif', 'planes', 'pausa', 'musica'].forEach(id => { const el = $('tab-' + id); if (el) el.hidden = id !== pestana; });
     if (t.dataset.tab === 'tutorial' && !TU.datos) cargarTutorial();
     // Las que tienen textos por guardar (Perfil, Frases, Vocabulario) no se recargan solas al tocarlas otra vez
-    cargarSeccion(t.dataset.tab, yaEstaba && !['perfil', 'frases', 'vocab', 'planes', 'temasfijos', 'teoria'].includes(t.dataset.tab));
+    cargarSeccion(t.dataset.tab, yaEstaba && !['perfil', 'vocab', 'planes', 'temasfijos', 'teoria'].includes(t.dataset.tab));
     if (t.dataset.tab === 'subir' || t.dataset.tab === 'examen') initSubir(t.dataset.tab === 'examen' ? 'examen' : 'tema');
     if (t.dataset.tab === 'editar') renderPicker();
   }));
