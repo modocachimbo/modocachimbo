@@ -372,6 +372,7 @@
 <script src="assets/tienda-iconos.js?v=3"></script>
 <script src="assets/pago-medio.js"></script>
 <script src="assets/planes.js?v=11"></script>
+<script src="assets/yape-plan.js?v=12"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -854,6 +855,11 @@
   }
   function pagarYa(i) {
     var p = PAQ[i], archivo = null;
+    // Igual que en Premium: la misma ventana de pago (assets/yape-plan.js) con los mismos precios y ofertas
+    if (window.MCYapePlan) {
+      [].forEach.call(document.querySelectorAll('.ov'), function (x) { x.remove(); });
+      return MCYapePlan.abrir({ paquete: i, nombre: nf(DOBLE ? p.n * 2 : p.n) + ' diamantes', precio: p.s, color: '#C07BFF', img: 'assets/diamantes/' + p.f + '.webp' });
+    }
     var o = ventana('<div class="yq"><div class="yq-top"><img src="assets/diamantes/' + p.f + '.webp" alt=""><div><b>' + nf(DOBLE ? p.n * 2 : p.n) + '</b><span>diamantes' + (DOBLE ? ' (x2 primera recarga)' : '') + '</span></div><span class="yq-precio">S/ ' + fS(p.s) + '</span></div>' +
       '<div class="yq-paso" id="yqP1"><span class="yq-n">1</span><div class="yq-c"><h4 id="yqH1">Yapea S/ ' + fS(p.s) + '</h4><div class="yq-num"><div><b>' + YAPE + '</b><small>A nombre de ' + YAPE_NOMBRE + '</small></div><button type="button" class="yp-b" data-copiar>Copiar</button></div><div class="pm-nota" id="yqNota"></div></div></div>' +
       '<div class="yq-paso" id="yqP2"><span class="yq-n">2</span><div class="yq-c"><h4>Sube tu captura</h4><label class="yq-sube" id="yqSube">' + IC_SUBE + '<span>Elegir captura</span><input type="file" accept="image/*" id="yqFile"></label></div></div>' +
