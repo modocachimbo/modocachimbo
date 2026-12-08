@@ -222,13 +222,13 @@
       '<div class="ypl-precio"><span>Total a pagar</span><span><s id="yplAntes"></s><b id="yplPrecio">' + sol(precio) + '</b></span></div>' +
       (cupon ? '<div class="ypl-cu" id="yplCu">' + IC.cupon + '<span>Cupón <b>' + esc(cupon) + '</b> aplicado</span></div>' : '') +
       '<div class="ypl-paso" id="yplP1"><span class="ypl-n">1</span><div class="ypl-c"><h4 id="yplH1">Yapea <span data-monto>' + sol(precio) + '</span></h4><div class="ypl-num"><div><b>' + YAPE + '</b><small>A nombre de ' + YAPE_NOMBRE + '</small></div><button type="button" data-copiar>Copiar</button></div><div class="pm-nota" id="yplNota"></div></div></div>' +
-      '<div class="ypl-nota">' + IC.escudo + '<span>Revisamos cada pago. Si la captura no corresponde a un Yape real, el acceso se quita.</span></div>' +
+      '<div class="ypl-nota">' + IC.escudo + '<span>Revisamos cada pago. Si la captura no corresponde a un Yape real, ' + (DIA ? 'los diamantes se quitan' : 'el acceso se quita') + '.</span></div>' +
       '</div><div class="ypl-der">' +
       '<div class="ypl-paso" id="yplP2"><span class="ypl-n">2</span><div class="ypl-c"><h4>Sube tu captura</h4><label class="ypl-sube" id="yplSube">' + IC.sube + '<span>Elegir captura</span><input type="file" accept="image/*" id="yplFile"></label></div></div>' +
       '<div class="ypl-paso" id="yplP3"><span class="ypl-n">3</span><div class="ypl-c"><h4 id="yplH3">Código de seguridad</h4><div class="ypl-cod"><input inputmode="numeric" maxlength="1" aria-label="Primer número"><input inputmode="numeric" maxlength="1" aria-label="Segundo número"><input inputmode="numeric" maxlength="1" aria-label="Tercer número"></div>' +
         '<div class="ypl-ej"><i><span>?</span><span>?</span><span>?</span></i><span id="yplEj">Los 3 números que salen en <b>tu</b> captura, junto a «Código de seguridad».</span></div></div></div>' +
       '<button type="button" class="ypl-bt" id="yplEnviar" disabled>' + (DIA ? 'Enviar y recargar' : 'Enviar y activar') + '</button>' +
-      '<div class="ypl-nota">' + IC.escudo + '<span>Revisamos cada pago. Si la captura no corresponde a un Yape real, el acceso se quita.</span></div>' +
+      '<div class="ypl-nota">' + IC.escudo + '<span>Revisamos cada pago. Si la captura no corresponde a un Yape real, ' + (DIA ? 'los diamantes se quitan' : 'el acceso se quita') + '.</span></div>' +
       '<small class="ypl-ayuda">¿Problemas? <a href="#" data-wsp>Escríbenos por WhatsApp</a></small>' +
       '</div></div>', P.color, 'ancha');
 
