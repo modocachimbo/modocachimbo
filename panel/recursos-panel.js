@@ -644,7 +644,7 @@ async function recAccionLista(ev) {
   const c = await MCAuth.listo;
   if (b.dataset.venta) {
     const x = buscar(b.dataset.venta), antes = (REC.precios || {})[x.id];
-    const t = prompt(`Precio de «${x.nom}» en diamantes en la Tienda (Personajes y skins).\nDéjalo vacío para quitarlo de la Tienda.`, antes || '');
+    const t = prompt(`Precio de «${x.nom}» en diamantes en la Tienda (sección Skins).\nDéjalo vacío para quitarlo de la Tienda.`, antes || '');
     if (t === null) return;
     const n = String(t).trim() === '' ? null : parseInt(t, 10);
     if (n !== null && !(n >= 1 && n <= 100000)) { toast('Escribe un número de 1 a 100000', true); return; }
