@@ -166,15 +166,13 @@
   .tc.sk.ya .ic { filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
   .sk-int { margin: 0 0 34px; font: 800 14px var(--cuerpo); color: #cfc6ee; }
   .sk-int b { color: #fff; }
-  .skps { display: flex; flex-wrap: wrap; gap: 10px; margin: -18px 0 26px; }
+  .skps { display: flex; flex-wrap: wrap; gap: 10px; margin: -22px 0 78px; }
   .skp { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 2px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); color: #e9e4ff; font: 800 14px var(--cuerpo); cursor: pointer; }
   .skp img, .skp svg { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: top; background: rgba(255,255,255,.08); }
   .skp svg { padding: 8px; fill: currentColor; box-sizing: border-box; }
   .skp i { font-style: normal; font-size: 12px; min-width: 22px; padding: 2px 6px; border-radius: 999px; background: rgba(255,255,255,.12); text-align: center; }
   .skp.on { border-color: var(--accent); background: rgba(255,255,255,.12); color: #fff; }
   .skp.on i { background: var(--accent); color: #1a1033; }
-  .skh { margin: 4px 0 74px; }
-  .sk-g + .skh { margin-top: 40px; }
   @media (max-width: 560px) { .skps { flex-wrap: nowrap; overflow-x: auto; margin-right: -16px; padding-bottom: 4px; scrollbar-width: none; } .skp { flex: none; } }
   a.bt { text-decoration: none; }
   .gi.sk-gi img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -578,7 +576,7 @@
   function skTarjeta(x, i) {
     var rz = RZ_SK[x.rareza] || 'comun', r = RZ[rz];
     return '<button type="button" class="tc sk' + (x.tengo ? ' ya' : saldo < x.precio ? ' falta' : '') + (x.espacio === 'buho' ? ' pj' : ' ob') + '" data-skin="' + esc(x.id) + '" style="--c:' + COL_SK[rz] + ';--r:' + r[1] + ';--d:' + (i * .5 % 3).toFixed(1) + 's" aria-label="' + esc(x.nom + ', ' + x.precio + ' diamantes') + '">' +
-      '<span class="ic">' + skImg(x) + '</span><span class="du">' + esc(ESP_SK[x.espacio] || 'Skin') + '</span>' +
+      '<span class="ic">' + skImg(x) + '</span>' + (x.espacio === 'buho' ? '' : '<span class="du">' + esc(ESP_SK[x.espacio] || 'Skin') + '</span>') +
       '<span class="rzc">' + r[0] + '</span><b>' + esc(x.nom || x.id) + '</b><small>' + esc(x.descr || 'Para tu colección.') + '</small>' +
       (x.tengo ? '<span class="pr ya">Ya es tuyo</span>' : '<span class="pr">' + DIA + '<span>' + nf(x.precio) + '</span></span>') + '</button>';
   }
@@ -591,10 +589,8 @@
     if (!SK.length) return '<p class="estado">Muy pronto llegan las skins de Nova y Astra.</p>';
     var h = '<p class="sk-int">Skins de cada personaje para <b>Mi colección</b>. Son tuyas para siempre.</p>';
     h += '<div class="skps" role="tablist" aria-label="Personajes">' + chip('todos', 'Todos', '', SK.length) + orden.map(function (p) { return chip(p, p, (G[p][0] || {}).espacio === 'buho' ? G[p][0].img : '', G[p].length); }).join('') + '</div>';
-    var i = 0;
-    orden.filter(function (p) { return skPj === 'todos' || skPj === p; }).forEach(function (p) {
-      h += '<h2 class="skh">' + esc(p === 'Otros' ? 'Más para tu colección' : p) + ' <small>' + G[p].length + (G[p].length === 1 ? ' skin' : ' skins') + '</small></h2><div class="g sk-g">' + G[p].map(function (x) { return skTarjeta(x, i++); }).join('') + '</div>';
-    });
+    var i = 0, ver = orden.filter(function (p) { return skPj === 'todos' || skPj === p; });
+    h += '<div class="g sk-g">' + ver.map(function (p) { return G[p].map(function (x) { return skTarjeta(x, i++); }).join(''); }).join('') + '</div>';
     return h;
   }
   function confirmarSkin(id) {
