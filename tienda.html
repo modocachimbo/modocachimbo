@@ -166,6 +166,16 @@
   .tc.sk.ya .ic { filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
   .sk-int { margin: 0 0 34px; font: 800 14px var(--cuerpo); color: #cfc6ee; }
   .sk-int b { color: #fff; }
+  .skps { display: flex; flex-wrap: wrap; gap: 10px; margin: -18px 0 26px; }
+  .skp { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 2px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); color: #e9e4ff; font: 800 14px var(--cuerpo); cursor: pointer; }
+  .skp img, .skp svg { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: top; background: rgba(255,255,255,.08); }
+  .skp svg { padding: 8px; fill: currentColor; box-sizing: border-box; }
+  .skp i { font-style: normal; font-size: 12px; min-width: 22px; padding: 2px 6px; border-radius: 999px; background: rgba(255,255,255,.12); text-align: center; }
+  .skp.on { border-color: var(--accent); background: rgba(255,255,255,.12); color: #fff; }
+  .skp.on i { background: var(--accent); color: #1a1033; }
+  .skh { margin: 4px 0 74px; }
+  .sk-g + .skh { margin-top: 40px; }
+  @media (max-width: 560px) { .skps { flex-wrap: nowrap; overflow-x: auto; margin-right: -16px; padding-bottom: 4px; scrollbar-width: none; } .skp { flex: none; } }
   a.bt { text-decoration: none; }
   .gi.sk-gi img { max-width: 100%; max-height: 100%; object-fit: contain; }
   @media (max-width: 560px) { .tc.sk.pj .ic { width: 116px; height: 116px; margin-left: -58px; top: -56px; } }
@@ -419,7 +429,7 @@
   };
   var GRUPOS = [
     // Personajes y skins: objetos de Mi colección a la venta (supabase/170-tienda-skins.sql · precio en Panel → Recursos)
-    ['skin', 'Personajes', 'Skins para tu colección', '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9zM5 15l.7 1.6 1.6.7-1.6.7L5 19.6l-.7-1.6-1.6-.7 1.6-.7z"/></svg>'],
+    ['skin', 'Skins', 'Por personaje', '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9zM5 15l.7 1.6 1.6.7-1.6.7L5 19.6l-.7-1.6-1.6-.7 1.6-.7z"/></svg>'],
     ['vid', 'Potenciadores', 'Vidas, Doble XP y energía', '<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.2C1.6 7.3 3.7 4 7.1 4c2 0 3.6 1.1 4.9 2.9C13.3 5.1 14.9 4 16.9 4c3.4 0 5.5 3.3 4.3 6.8C19.5 15.4 12 20 12 20z"/></svg>'],
     ['rac', 'Racha', 'Protege y revive', '<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5 0 2.5 1 3.5 2 3.5-1-3.5 0-6.5 1-9z"/></svg>'],
     ['clan', 'Clan', 'Fortuna, salas y cupos', '<svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>'],
@@ -548,7 +558,7 @@
   }
   function cargar() {
     // Personajes y skins: aparte (si aún no está supabase/170, la sección no sale)
-    var sk = rpc('tienda_skins').then(function (d) { SK = d || []; }, function () { SK = []; });
+    var sk = rpc('tienda_skins').then(function (d) { SK = (d || []).filter(function (x) { return !NO_SK.test(x.id); }); }, function () { SK = []; });
     return Promise.all([rpc('tienda_ver'), sk]).then(function (r) { T = r[0] || { items: [] }; ponerSaldo(T.diamantes); pintar();
         // tienda.html?paq=N (desde Premium): abre esa recarga
         var pq = QS.get('paq'); if (pq !== null && PAQ[+pq] && !cargar.paq) { cargar.paq = true; setTimeout(function () { pagar(+pq); }, 300); } },
@@ -560,14 +570,31 @@
   var ESP_SK = { buho: 'Personaje', racha: 'Banner', avatar: 'Foto de perfil', marco: 'Marco', pines: 'Pin', cuadro: 'Cuadro de racha', titulo: 'Título', escena: 'Escenario' };
   var COL_SK = { comun: '#7BD84A', raro: '#3FB4FF', epico: '#C07BFF', leg: '#FFC93C' };
   function skImg(x) { return x.img ? '<img src="' + esc(String(x.img).replace(/^\//, '')) + '" alt="" loading="lazy">' : '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/></svg>'; }
+  // Skins agrupadas por personaje: el personaje es la primera palabra del nombre («Nova Urbano» → Nova)
+  var skPj = 'todos';
+  // Rosa, Nova Verde y los de Navidad son regalos de antes (ya los tiene quien se registró entonces): nunca salen en la Tienda
+  var NO_SK = /^buho-(rosa|nova-verde|antigu)|navidad/;
+  function pjDe(x) { return x.espacio === 'buho' ? String(x.nom || x.id.replace(/^buho-/, '')).trim().split(/[\s-]+/)[0].replace(/^./, function (c) { return c.toUpperCase(); }) : ''; }
+  function skTarjeta(x, i) {
+    var rz = RZ_SK[x.rareza] || 'comun', r = RZ[rz];
+    return '<button type="button" class="tc sk' + (x.tengo ? ' ya' : saldo < x.precio ? ' falta' : '') + (x.espacio === 'buho' ? ' pj' : ' ob') + '" data-skin="' + esc(x.id) + '" style="--c:' + COL_SK[rz] + ';--r:' + r[1] + ';--d:' + (i * .5 % 3).toFixed(1) + 's" aria-label="' + esc(x.nom + ', ' + x.precio + ' diamantes') + '">' +
+      '<span class="ic">' + skImg(x) + '</span><span class="du">' + esc(ESP_SK[x.espacio] || 'Skin') + '</span>' +
+      '<span class="rzc">' + r[0] + '</span><b>' + esc(x.nom || x.id) + '</b><small>' + esc(x.descr || 'Para tu colección.') + '</small>' +
+      (x.tengo ? '<span class="pr ya">Ya es tuyo</span>' : '<span class="pr">' + DIA + '<span>' + nf(x.precio) + '</span></span>') + '</button>';
+  }
   function skinsVista() {
-    return '<p class="sk-int">Personajes y aspectos para <b>Mi colección</b>. Son tuyos para siempre.</p><div class="g sk-g">' + SK.map(function (x, i) {
-      var rz = RZ_SK[x.rareza] || 'comun', r = RZ[rz];
-      return '<button type="button" class="tc sk' + (x.tengo ? ' ya' : saldo < x.precio ? ' falta' : '') + (x.espacio === 'buho' ? ' pj' : ' ob') + '" data-skin="' + esc(x.id) + '" style="--c:' + COL_SK[rz] + ';--r:' + r[1] + ';--d:' + (i * .5 % 3).toFixed(1) + 's" aria-label="' + esc(x.nom + ', ' + x.precio + ' diamantes') + '">' +
-        '<span class="ic">' + skImg(x) + '</span><span class="du">' + esc(ESP_SK[x.espacio] || 'Skin') + '</span>' +
-        '<span class="rzc">' + r[0] + '</span><b>' + esc(x.nom || x.id) + '</b><small>' + esc(x.descr || 'Para tu colección.') + '</small>' +
-        (x.tengo ? '<span class="pr ya">Ya es tuyo</span>' : '<span class="pr">' + DIA + '<span>' + nf(x.precio) + '</span></span>') + '</button>';
-    }).join('') + '</div>';
+    var G = {}, orden = [];
+    SK.forEach(function (x) { var p = pjDe(x) || 'Otros'; if (!G[p]) { G[p] = []; orden.push(p); } G[p].push(x); });
+    orden.sort(function (a, b) { return a === 'Otros' ? 1 : b === 'Otros' ? -1 : a.localeCompare(b, 'es'); });
+    if (skPj !== 'todos' && !G[skPj]) skPj = 'todos';
+    var chip = function (k, t, img, n) { return '<button type="button" class="skp' + (skPj === k ? ' on' : '') + '" data-skpj="' + esc(k) + '">' + (img ? '<img src="' + esc(String(img).replace(/^\//, '')) + '" alt="">' : '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>') + '<span>' + esc(t) + '</span><i>' + n + '</i></button>'; };
+    var h = '<p class="sk-int">Skins de cada personaje para <b>Mi colección</b>. Son tuyas para siempre.</p>';
+    h += '<div class="skps" role="tablist" aria-label="Personajes">' + chip('todos', 'Todos', '', SK.length) + orden.map(function (p) { return chip(p, p, (G[p][0] || {}).espacio === 'buho' ? G[p][0].img : '', G[p].length); }).join('') + '</div>';
+    var i = 0;
+    orden.filter(function (p) { return skPj === 'todos' || skPj === p; }).forEach(function (p) {
+      h += '<h2 class="skh">' + esc(p === 'Otros' ? 'Más para tu colección' : p) + ' <small>' + G[p].length + (G[p].length === 1 ? ' skin' : ' skins') + '</small></h2><div class="g sk-g">' + G[p].map(function (x) { return skTarjeta(x, i++); }).join('') + '</div>';
+    });
+    return h;
   }
   function confirmarSkin(id) {
     var x = SK.filter(function (k) { return k.id === id; })[0]; if (!x) return;
@@ -586,7 +613,7 @@
       var b = e.target.closest('[data-si]'); if (!b || ocupado) return;
       ocupado = true; b.disabled = true; b.innerHTML = 'Comprando…';
       rpc('tienda_comprar_skin', { p_item: id }).then(function (d) {
-        ocupado = false; o.remove(); SK = d.skins || SK; ponerSaldo(d.diamantes, true); if (T) T.diamantes = d.diamantes; pintar();
+        ocupado = false; o.remove(); SK = (d.skins || SK).filter(function (x) { return !NO_SK.test(x.id); }); ponerSaldo(d.diamantes, true); if (T) T.diamantes = d.diamantes; pintar();
         // Mi colección vuelve a pedir lo que tienes
         try { localStorage.removeItem('mc_coleccion'); localStorage.removeItem('mc_coleccion_t2'); } catch (er) {}
         var ch = ''; for (var i = 0; i < 14; i++) { var a = i / 14 * Math.PI * 2, r = 110 + (i % 3) * 30; ch += '<i style="--x:' + Math.round(Math.cos(a) * r) + 'px;--y:' + Math.round(Math.sin(a) * r) + 'px;--t:' + (.15 + (i % 4) * .06) + 's"></i>'; }
@@ -986,7 +1013,7 @@
       return;
     }
     if (e.target.closest('[data-acc-abrir]')) { e.preventDefault(); abrirPlanes(''); return; }
-    var cb = e.target.closest('[data-cat]'); if (cb) { cat = cb.dataset.cat; try { localStorage.setItem('mc_tienda_cat', cat); } catch (er) {} pintar(); return; } var sk = e.target.closest('[data-skin]'); if (sk) { confirmarSkin(sk.dataset.skin); return; } var c = e.target.closest('[data-item]'); if (c && T && !T.error) { if (sinClan(c.dataset.item)) { toast('Únete a un clan para comprar esto.'); return; } confirmar(c.dataset.item); } });
+    var cb = e.target.closest('[data-cat]'); if (cb) { cat = cb.dataset.cat; try { localStorage.setItem('mc_tienda_cat', cat); } catch (er) {} pintar(); return; } var sp = e.target.closest('[data-skpj]'); if (sp) { skPj = sp.dataset.skpj; pintar(); return; } var sk = e.target.closest('[data-skin]'); if (sk) { confirmarSkin(sk.dataset.skin); return; } var c = e.target.closest('[data-item]'); if (c && T && !T.error) { if (sinClan(c.dataset.item)) { toast('Únete a un clan para comprar esto.'); return; } confirmar(c.dataset.item); } });
   recB.addEventListener('click', function () { if (T && !T.error) ganar(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var o = document.querySelector('.ov'); if (o) o.remove(); } });
   cargar();
