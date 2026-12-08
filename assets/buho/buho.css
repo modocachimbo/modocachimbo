@@ -181,4 +181,3 @@
 .mcb-dormido.mcb-pj-nova-navideno .mcb-l-cerrados{animation:mcb-nnCabeza 6s ease-in-out infinite;opacity:1}
 @keyframes mcb-nnBob{0%,100%{translate:0 0}50%{translate:0 -.7%}}
 @keyframes mcb-nnCabeza{0%,100%{rotate:0deg}25%{rotate:-3deg}55%{rotate:.5deg}78%{rotate:2.5deg}}
-@media (prefers-reduced-motion:reduce){.mcb-fn b{animation:none;opacity:1}}
