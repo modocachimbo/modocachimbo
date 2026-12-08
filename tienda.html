@@ -571,14 +571,14 @@
   // Skins agrupadas por personaje: el personaje es la primera palabra del nombre («Nova Urbano» → Nova)
   var skPj = 'todos';
   // Rosa, Nova Verde y los de Navidad son regalos de antes (ya los tiene quien se registró entonces): nunca salen en la Tienda
-  var NO_SK = /^buho-(rosa|nova-verde|antigu)|navidad/;
+  var NO_SK = /^buho-(rosa-|nova-verde|antigu)/;
   function pjDe(x) { return x.espacio === 'buho' ? String(x.nom || x.id.replace(/^buho-/, '')).trim().split(/[\s-]+/)[0].replace(/^./, function (c) { return c.toUpperCase(); }) : ''; }
   function skTarjeta(x, i) {
     var rz = RZ_SK[x.rareza] || 'comun', r = RZ[rz];
     return '<button type="button" class="tc sk' + (x.tengo ? ' ya' : saldo < x.precio ? ' falta' : '') + (x.espacio === 'buho' ? ' pj' : ' ob') + '" data-skin="' + esc(x.id) + '" style="--c:' + COL_SK[rz] + ';--r:' + r[1] + ';--d:' + (i * .5 % 3).toFixed(1) + 's" aria-label="' + esc(x.nom + ', ' + x.precio + ' diamantes') + '">' +
       '<span class="ic">' + skImg(x) + '</span>' + (x.espacio === 'buho' ? '' : '<span class="du">' + esc(ESP_SK[x.espacio] || 'Skin') + '</span>') +
       '<span class="rzc">' + r[0] + '</span><b>' + esc(x.nom || x.id) + '</b><small>' + esc(x.descr || 'Para tu colección.') + '</small>' +
-      (x.tengo ? '<span class="pr ya">Ya es tuyo</span>' : '<span class="pr">' + DIA + '<span>' + nf(x.precio) + '</span></span>') + '</button>';
+      (x.tengo ? '<span class="pr ya">Ya es tuyo</span>' : !+x.precio ? '<span class="pr"><span>Gratis</span></span>' : '<span class="pr">' + DIA + '<span>' + nf(x.precio) + '</span></span>') + '</button>';
   }
   function skinsVista() {
     var G = {}, orden = [];
@@ -601,9 +601,9 @@
       return;
     }
     var falta = x.precio - saldo;
-    var o = ventana('<div class="gi sk-gi">' + skImg(x) + '</div><h3>' + esc(x.nom) + ' <em>' + esc(ESP_SK[x.espacio] || 'Skin') + '</em></h3><p>' + esc(x.descr || 'Llega a tu colección para siempre.') + '</p>' +
-      (falta > 0 ? '<button type="button" class="bt gris" data-ganar>Te faltan ' + nf(falta) + ' ' + DIA + '</button><button type="button" class="lnk" data-ganar>¿Cómo consigo diamantes?</button>'
-        : '<button type="button" class="bt" data-si>Comprar ' + DIA + '<span>' + nf(x.precio) + '</span></button><p style="font-size:12.5px">Te quedan <b>' + nf(saldo - x.precio) + '</b> diamantes.</p>') +
+    var o = ventana('<div class="gi sk-gi">' + skImg(x) + '</div><h3>' + esc(x.nom) + (x.espacio === 'buho' ? '' : ' <em>' + esc(ESP_SK[x.espacio] || 'Skin') + '</em>') + '</h3><p>' + esc(x.descr || 'Llega a tu colección para siempre.') + '</p>' +
+      (!+x.precio ? '<button type="button" class="bt" data-si>Reclamar gratis</button><p style="font-size:12.5px">Regalo de Modo Cachimbo: no gasta diamantes.</p>' : (falta > 0 ? '<button type="button" class="bt gris" data-ganar>Te faltan ' + nf(falta) + ' ' + DIA + '</button><button type="button" class="lnk" data-ganar>¿Cómo consigo diamantes?</button>'
+        : '<button type="button" class="bt" data-si>Comprar ' + DIA + '<span>' + nf(x.precio) + '</span></button><p style="font-size:12.5px">Te quedan <b>' + nf(saldo - x.precio) + '</b> diamantes.</p>')) +
       '<div class="err" hidden></div>', '', col);
     o.addEventListener('click', function (e) {
       if (e.target.closest('[data-ganar]')) { o.remove(); ganar(); return; }
@@ -617,7 +617,7 @@
         ventana('<div class="ry"></div><div class="chs">' + ch + '</div><small class="tg">¡Es tuyo!</small><div class="gi sk-gi">' + skImg(x) + '</div><h3>' + esc(x.nom) + '</h3><p>Ya está en tu colección. ¿Te lo pones?</p>' +
           '<a class="bt" href="coleccion.html">Ponérmelo</a>', 'ok-v', col);
       }, function (e) {
-        ocupado = false; b.disabled = false; b.innerHTML = 'Comprar ' + DIA + '<span>' + nf(x.precio) + '</span>';
+        ocupado = false; b.disabled = false; b.innerHTML = !+x.precio ? 'Reclamar gratis' : 'Comprar ' + DIA + '<span>' + nf(x.precio) + '</span>';
         var er = o.querySelector('.err'); er.hidden = false; er.textContent = errTxt(e);
       });
     });

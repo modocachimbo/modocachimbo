@@ -58,7 +58,9 @@
     // Amigos del Búho (pj = personaje animado por capas, assets/buho/astra-datos.js). Solo de regalo (panel → Regalos)
     { id: 'buho-rosa', espacio: 'buho', nom: 'Astra', rareza: 'epico', regla: { tipo: 'gratis' }, pj: 'astra', foto: 'astra', desc: 'La mejor amiga de Nova. Mirada brillante, plumas magenta y siempre lista para celebrar.' },
     // Aspectos de Nova animados por capas (assets/buho/nova-urbano-datos.js). De regalo (panel → Regalos)
-    { id: 'buho-nova-urbano', espacio: 'buho', nom: 'Nova Urbano', rareza: 'epico', regla: { tipo: 'regalo' }, pj: 'nova-urbano', foto: 'nova-urbano', desc: 'Nova con su sudadera negra y lima, guantes y zapatillas. Listo para la calle y para el examen.' },
+    // tienda: se consigue en Tienda → Skins; si no lo tienes, no sale en Mi colección
+    { id: 'buho-nova-urbano', espacio: 'buho', nom: 'Nova Urbano', rareza: 'epico', regla: { tipo: 'regalo' }, tienda: true, pj: 'nova-urbano', foto: 'nova-urbano', desc: 'Nova con su sudadera negra y lima, guantes y zapatillas. Listo para la calle y para el examen.' },
+    { id: 'buho-nova-navideno', espacio: 'buho', nom: 'Nova Navideño', rareza: 'evento', regla: { tipo: 'regalo' }, tienda: true, pj: 'nova-navideno', foto: 'nova-navideno', desc: 'Gorro de Papá Noel, bufanda a rayas y chompa navideña. Regalo de Navidad para todos en la Tienda.' },
     { id: 'buho-nova-verde', espacio: 'buho', nom: 'Búho Verde', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, pj: 'nova-verde', foto: 'nova-verde', desc: 'El búho verde de siempre, el que acompañó a Modo Cachimbo desde el inicio.' },
     // Aspectos de Astra (assets/buho/astra-navidad-datos.js). De regalo (panel → Regalos)
     { id: 'buho-rosa-antigua', espacio: 'buho', nom: 'Rosa Antigua', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, pj: 'rosa', foto: 'rosa', desc: 'La Búha Rosa de antes, con su flor. Siempre saluda con alegría.' },
@@ -226,7 +228,7 @@
   };
   // Por ahora salen solo estos (los pines, todos). Los demás quedan guardados para más adelante:
   // si alguien llevaba uno de ellos, vuelve a lo de siempre.
-  var VISIBLES = ['buho-clasico', 'buho-antiguo', 'buho-rosa', 'buho-nova-urbano', 'buho-nova-verde', 'buho-rosa-antigua', 'buho-rosa-navidad', 'avatar-buho', 'avatar-foto', 'escena-galaxia', 'escena-nube',
+  var VISIBLES = ['buho-clasico', 'buho-antiguo', 'buho-rosa', 'buho-nova-urbano', 'buho-nova-navideno', 'buho-nova-verde', 'buho-rosa-antigua', 'buho-rosa-navidad', 'avatar-buho', 'avatar-foto', 'escena-galaxia', 'escena-nube',
     'racha-galaxia', 'racha-cielo', 'cuadro-galaxia', 'cuadro-cielo', 'marco-ninguno', 'marco-lima', 'titulo-cachimbo', 'titulo-constante'];
   // Guerra de clanes: emblemas de cada temporada (supabase/134-guerra-clanes.sql). Solo hasta la temporada en curso.
   (function () {
@@ -795,7 +797,7 @@
     catalogo: CATALOGO, espacios: ESPACIOS, rareza: RAREZA, defecto: DEFECTO,
     item: function (id) { return POR_ID[id]; },
     // Lo de influencers solo lo ven los influencers (al resto ni le sale bloqueado)
-    items: function (esp) { return CATALOGO.filter(function (x) { return (!esp || x.espacio === esp) && (x.regla.tipo !== 'grupo' || tiene(x.id)); }); },
+    items: function (esp) { return CATALOGO.filter(function (x) { return (!esp || x.espacio === esp) && (x.regla.tipo !== 'grupo' || tiene(x.id)) && (!x.tienda || tiene(x.id)); }); },
     estado: function () { return E; },
     cargar: cargar, tiene: tiene, avance: avance, como: como, puesto: puesto, poner: poner, corona: coronaAhora, fijos: FIJOS, ocultos: function () { return OCULTOS.slice(); },
     alCambiar: function (fn) { oyentes.push(fn); },
