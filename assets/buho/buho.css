@@ -174,10 +174,13 @@
 @keyframes mcb-nuBrazoI{0%,100%{transform:none}50%{transform:rotate(1.5deg)}}
 @keyframes mcb-nuBrazoD{0%,100%{transform:none}50%{transform:rotate(-1.5deg)}}
 /* Nova Navideño: se mueve la cabeza (no se estira todo el dibujo), el cuerpo sube y baja apenas */
-.mcb-pj-nova-navideno .mcb-r{animation:none!important}
-.mcb-pj-nova-navideno .mcb-j{animation:mcb-nnBob 3.2s ease-in-out infinite!important}
-.mcb-pj-nova-navideno .mcb-l-cabeza{animation:mcb-nnCabeza 6s ease-in-out infinite}
-.mcb-pj-nova-navideno .mcb-l-cerrados{animation:mcb-cerrar 4.2s steps(1,end) infinite,mcb-nnCabeza 6s ease-in-out infinite}
-.mcb-dormido.mcb-pj-nova-navideno .mcb-l-cerrados{animation:mcb-nnCabeza 6s ease-in-out infinite;opacity:1}
+.mcb-pj-nova-navideno .mcb-r,.mcb-pj-astra-navidena .mcb-r{animation:none!important}
+.mcb-pj-nova-navideno .mcb-j,.mcb-pj-astra-navidena .mcb-j{animation:mcb-nnBob 3.2s ease-in-out infinite!important}
+.mcb-pj-nova-navideno .mcb-l-cabeza,.mcb-pj-astra-navidena .mcb-l-cabeza{animation:mcb-nnCabeza 6s ease-in-out infinite}
+.mcb-pj-nova-navideno .mcb-l-cerrados,.mcb-pj-astra-navidena .mcb-l-cerrados{animation:mcb-cerrar 4.2s steps(1,end) infinite,mcb-nnCabeza 6s ease-in-out infinite}
+.mcb-dormido.mcb-pj-nova-navideno .mcb-l-cerrados,.mcb-dormido.mcb-pj-astra-navidena .mcb-l-cerrados{animation:mcb-nnCabeza 6s ease-in-out infinite;opacity:1}
+/* Astra Navideña: el brazo libre se balancea un poquito desde el hombro (capa «brazoI», detrás de la capa) */
+.mcb-pj-astra-navidena .mcb-l-brazoI{animation:mcb-anBrazo 3.4s ease-in-out infinite}
+@keyframes mcb-anBrazo{0%,100%{rotate:0deg}35%{rotate:5deg}70%{rotate:-1.5deg}}
 @keyframes mcb-nnBob{0%,100%{translate:0 0}50%{translate:0 -.7%}}
 @keyframes mcb-nnCabeza{0%,100%{rotate:0deg}25%{rotate:-3deg}55%{rotate:.5deg}78%{rotate:2.5deg}}

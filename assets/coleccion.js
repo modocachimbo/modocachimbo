@@ -64,6 +64,7 @@
     { id: 'buho-nova-verde', espacio: 'buho', nom: 'Búho Verde', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, pj: 'nova-verde', foto: 'nova-verde', desc: 'El búho verde de siempre, el que acompañó a Modo Cachimbo desde el inicio.' },
     // Aspectos de Astra (assets/buho/astra-navidad-datos.js). De regalo (panel → Regalos)
     { id: 'buho-rosa-antigua', espacio: 'buho', nom: 'Rosa Antigua', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, pj: 'rosa', foto: 'rosa', desc: 'La Búha Rosa de antes, con su flor. Siempre saluda con alegría.' },
+    { id: 'buho-astra-navidena', espacio: 'buho', nom: 'Astra Navideña', rareza: 'evento', regla: { tipo: 'regalo' }, pj: 'astra-navidena', foto: 'astra-navidena', desc: 'Gorro con pompón, capa roja, regalo en mano y botas de duende. Regalo del evento de Navidad.' },
     { id: 'buho-rosa-navidad', espacio: 'buho', nom: 'Rosa Navidad', rareza: 'evento', regla: { tipo: 'regalo' }, pj: 'rosa-navidad', foto: 'rosa-navidad', desc: 'Gorro de Papá Noel, bufanda y capa roja.' },
     { id: 'buho-birrete', espacio: 'buho', nom: 'Birrete de ingresante', rareza: 'legendario', regla: { tipo: 'regalo' }, desc: 'Para quien ya ingresó a la universidad. Te lo entregamos cuando nos cuentes que ingresaste.' },
 
@@ -228,7 +229,7 @@
   };
   // Por ahora salen solo estos (los pines, todos). Los demás quedan guardados para más adelante:
   // si alguien llevaba uno de ellos, vuelve a lo de siempre.
-  var VISIBLES = ['buho-clasico', 'buho-antiguo', 'buho-rosa', 'buho-nova-urbano', 'buho-nova-navideno', 'buho-nova-verde', 'buho-rosa-antigua', 'buho-rosa-navidad', 'avatar-buho', 'avatar-foto', 'escena-galaxia', 'escena-nube',
+  var VISIBLES = ['buho-clasico', 'buho-antiguo', 'buho-rosa', 'buho-nova-urbano', 'buho-nova-navideno', 'buho-astra-navidena', 'buho-nova-verde', 'buho-rosa-antigua', 'buho-rosa-navidad', 'avatar-buho', 'avatar-foto', 'escena-galaxia', 'escena-nube',
     'racha-galaxia', 'racha-cielo', 'cuadro-galaxia', 'cuadro-cielo', 'marco-ninguno', 'marco-lima', 'titulo-cachimbo', 'titulo-constante'];
   // Guerra de clanes: emblemas de cada temporada (supabase/134-guerra-clanes.sql). Solo hasta la temporada en curso.
   (function () {
