@@ -179,5 +179,8 @@
 .mcb-pj-nova-navideno .mcb-l-cabeza,.mcb-pj-astra-navidena .mcb-l-cabeza{animation:mcb-nnCabeza 6s ease-in-out infinite}
 .mcb-pj-nova-navideno .mcb-l-cerrados,.mcb-pj-astra-navidena .mcb-l-cerrados{animation:mcb-cerrar 4.2s steps(1,end) infinite,mcb-nnCabeza 6s ease-in-out infinite}
 .mcb-dormido.mcb-pj-nova-navideno .mcb-l-cerrados,.mcb-dormido.mcb-pj-astra-navidena .mcb-l-cerrados{animation:mcb-nnCabeza 6s ease-in-out infinite;opacity:1}
+/* Astra Navideña: la mano libre se balancea (capa «manoI», detrás del puño de la manga) */
+.mcb-pj-astra-navidena .mcb-l-manoI{animation:mcb-anMano 2.6s ease-in-out infinite}
+@keyframes mcb-anMano{0%,100%{rotate:0deg}30%{rotate:12deg}60%{rotate:-4deg}80%{rotate:6deg}}
 @keyframes mcb-nnBob{0%,100%{translate:0 0}50%{translate:0 -.7%}}
 @keyframes mcb-nnCabeza{0%,100%{rotate:0deg}25%{rotate:-3deg}55%{rotate:.5deg}78%{rotate:2.5deg}}
