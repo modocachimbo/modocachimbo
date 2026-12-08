@@ -511,13 +511,13 @@
     if (T.error) { app.innerHTML = '<p class="estado">' + esc(T.error) + '</p>' + (ACC_ON ? '<p class="estado"><a href="#" data-acc-abrir style="color:var(--accent)">Ver Premium</a></p>' : ''); return; }
     var h = '';
     var cnt = function (g) { return g === 'skin' ? SK.length : (T.items || []).filter(function (it) { return INFO[it.id] && INFO[it.id].g === g; }).length; };
-    if (cat !== 'mis' && !cnt(cat)) cat = 'vid';
+    if (cat !== 'mis' && cat !== 'skin' && !cnt(cat)) cat = 'vid';
     var G = GRUPOS.filter(function (g) { return g[0] === cat; })[0];
     var l = (T.items || []).filter(function (it) { return INFO[it.id] && INFO[it.id].g === cat; });
     var nInv = 0, inv = T.inv || {}; for (var k in inv) nInv += +inv[k] || 0;
     var nAct = (T.infinito_hasta ? 1 : 0) + (T.doble_xp_hasta ? 1 : 0) + (T.fortuna_hasta ? 1 : 0) + (+T.escudos ? 1 : 0);
-    h += '<div class="lay"><nav class="rail" aria-label="Secciones de la tienda"><button type="button" class="r mis' + (cat === 'mis' ? ' on' : '') + '" data-cat="mis">' + SVM + '<span class="tx"><span>Mis compras</span><small>' + (nAct ? nAct + (nAct === 1 ? ' activa' : ' activas') : 'Actívalas cuando quieras') + '</small></span>' + (nInv ? '<i class="n">' + nInv + '</i>' : '') + '</button>' + (ACC_ON ? '<button type="button" class="r acc" data-acc-abrir>' + SV_ACC + '<span class="tx"><span>Premium</span><small>Planes, PDF y diamantes</small></span></button>' : '') + GRUPOS.filter(function (g) { return cnt(g[0]); }).map(function (g) {
-        return '<button type="button" class="r' + (g[0] === cat ? ' on' : '') + '" data-cat="' + g[0] + '">' + g[3] + '<span class="tx"><span>' + g[1] + '</span><small>' + g[2] + '</small></span><i class="n">' + cnt(g[0]) + '</i></button>';
+    h += '<div class="lay"><nav class="rail" aria-label="Secciones de la tienda"><button type="button" class="r mis' + (cat === 'mis' ? ' on' : '') + '" data-cat="mis">' + SVM + '<span class="tx"><span>Mis compras</span><small>' + (nAct ? nAct + (nAct === 1 ? ' activa' : ' activas') : 'Actívalas cuando quieras') + '</small></span>' + (nInv ? '<i class="n">' + nInv + '</i>' : '') + '</button>' + (ACC_ON ? '<button type="button" class="r acc" data-acc-abrir>' + SV_ACC + '<span class="tx"><span>Premium</span><small>Planes, PDF y diamantes</small></span></button>' : '') + GRUPOS.filter(function (g) { return g[0] === 'skin' || cnt(g[0]); }).map(function (g) {
+        return '<button type="button" class="r' + (g[0] === cat ? ' on' : '') + '" data-cat="' + g[0] + '">' + g[3] + '<span class="tx"><span>' + g[1] + '</span><small>' + g[2] + '</small></span>' + (cnt(g[0]) ? '<i class="n">' + cnt(g[0]) + '</i>' : '') + '</button>';
       }).join('') + '</nav><div>' + (cat === 'mis' ? misVista() : cat === 'skin' ? skinsVista() : '<div class="g">' + l.map(function (it, i) { return tarjeta(it, i); }).join('') + '</div>') + '</div></div>';
     app.innerHTML = h;
   }
@@ -588,6 +588,7 @@
     orden.sort(function (a, b) { return a === 'Otros' ? 1 : b === 'Otros' ? -1 : a.localeCompare(b, 'es'); });
     if (skPj !== 'todos' && !G[skPj]) skPj = 'todos';
     var chip = function (k, t, img, n) { return '<button type="button" class="skp' + (skPj === k ? ' on' : '') + '" data-skpj="' + esc(k) + '">' + (img ? '<img src="' + esc(String(img).replace(/^\//, '')) + '" alt="">' : '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>') + '<span>' + esc(t) + '</span><i>' + n + '</i></button>'; };
+    if (!SK.length) return '<p class="estado">Muy pronto llegan las skins de Nova y Astra.</p>';
     var h = '<p class="sk-int">Skins de cada personaje para <b>Mi colección</b>. Son tuyas para siempre.</p>';
     h += '<div class="skps" role="tablist" aria-label="Personajes">' + chip('todos', 'Todos', '', SK.length) + orden.map(function (p) { return chip(p, p, (G[p][0] || {}).espacio === 'buho' ? G[p][0].img : '', G[p].length); }).join('') + '</div>';
     var i = 0;
