@@ -1,0 +1,171 @@
+# MAPA del código — Modo Cachimbo
+
+Índice corto para no abrir archivos a ciegas. Web estática (GitHub Pages) + Supabase.
+Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
+
+## Páginas (raíz)
+- index.html — Inicio (lógica en assets/inicio.js)
+- perfil.html — Mi perfil · amigos.html — Amigos · coleccion.html — Mi colección
+- tienda.html — Tienda (diamantes, skins) · precios.html — Planes Premium · yape.html — Recarga Yape
+- descargas.html — Descargas PDF · biblioteca.html — Biblioteca
+- duelo.html — Duelos (crear, unirse, cartas) · simulacro.html — Simulacro (ranking, escáner de ficha)
+- clanes.html — Clanes · sala-clan.html — Sala de clan · guerra.html — Guerra de clanes
+- arcade.html — Arcade (mapa de niveles) · arcade-retos.html — Retos de un nivel
+- repaso-mixto.html — Repaso mixto por ciclos · falladas.html — Repasar mis falladas
+- tarjetas.html — Flashcards · vocabulario.html — Vocabulario · teoria.html — Teoría interactiva
+- ordinario.html — Modo Ordinario (beta) · tema-ord.html — Tema Ordinario · temas-fijos.html — Temas fijos
+- vocacional.html — Test vocacional · ayuda.html — Ayuda · privacidad.html · offline.html — Sin conexión
+- laboratorio.html — Catálogo del Laboratorio; lab-*.html — un simulador cada uno: atomo, balanceo,
+  celula, circuito, funciones, mitosis, mru, optica, parabolico, plano-inclinado, punnett, tabla, triangulos, trigo
+- sw.js — Service worker (app instalable, caché)
+
+## Cursos y áreas (generados desde plantilla)
+- assets/plantilla/ — PLANTILLA de cada curso ({{AREA}}, {{NOMBRE}}). Un cambio de curso va aquí y en cada <curso>/.
+- <curso>/ (algebra, anatomia, aritmetica, biologia, ciudadania, economia, estadistica, filosofia, fisica,
+  geografia, geometria, historia-peru, historia-universal, lenguaje, literatura, psicologia, quimica,
+  raz-verbal, trigonometria) — copia de la plantilla con nombre/área ya puestos; data/ = preguntas:
+  - index.html (portada curso) · repaso.html / repaso-ord.html · fijas.html / fijas-ord.html · ordinario.html
+  - libros/ seminarios/ banqueo/ banqueo-ord/ prospecto/ → index.html, temario.html, tema.html, quiz.html
+- areas/ — ciencia-tecnologia, ciencias-sociales, comunicacion, matematica (.html): página de cada área
+- examenes/ordinario|cpu|control-cpu/ — index.html (lista), quiz.html (resolver), ver.html (ver examen)
+
+## JS / CSS (assets/)
+- assets/acceso.js — Acceso con código (Repaso y Fijas)
+- assets/accesos-perfil.js — "Mis accesos" en el perfil
+- assets/agenda-perfil.js — "Mi agenda" en el perfil
+- assets/agenda.js — Agenda del alumno
+- assets/alertas.js — Alertas (se administran desde el panel)
+- assets/amigos.css — Amigos y perfil estilo juego
+- assets/amigos.js — Amigos (lo usan amigos.html y perfil.html)
+- assets/anuncios.js — Anuncios flotantes (solo en el inicio)
+- assets/app.js — App instalable
+- assets/arcade-beta.js — Arcade en beta (supabase/80-arcade-beta.sql)
+- assets/arcade-islas.js — Arcade · Mapa de niveles en islas flotantes (hecho con cód
+- assets/arcade-mundo.js — Arcade · Mapa de niveles de un mundo (hecho con código)
+- assets/arcade-retos.css — Arcade · Retos (minijuegos de un nivel)
+- assets/arcade-retos.js — Arcade · Retos (minijuegos dentro de un nivel)
+- assets/arcade-sonido.js — Arcade · Sonido (todo hecho con código, sin archivos)
+- assets/arcade-valle.js — Arcade · Mapa de niveles sobre un fondo pintado ("valle")
+- assets/area-ordinario.js — Página del área en modo Ordinario (beta): areas/<area>.html?mod=ordinario
+- assets/areas.css — estilos de la página (ver nombre)
+- assets/auth.js — Cuentas de alumnos (Supabase)
+- assets/avance.js — Avance del temario (Libros)
+- assets/candado.js — Candados de los paquetes
+- assets/carreras.js — Carreras de la UNJFSC por bloque
+- assets/ciclo-etiqueta.js — Etiqueta «Gratis» / «Con código» en los ciclos
+- assets/ciclos.js — Ciclos académicos visibles
+- assets/clanes-inicio.js — Clanes en el inicio
+- assets/clanes.js — Clanes: escudos dibujados en código y llamadas
+- assets/claro.css — ===== Modo claro (mc-modo = claro, se elige en el inicio) ===== 
+- assets/claves-verificadas.js — Sello "Clave verificada" en los exámenes (Ordinario, CPU, Control)
+- assets/coleccion.js — Mi colección (lo que tienes y te pones)
+- assets/corazones.js — Corazones, misiones del día y XP
+- assets/cursos.js — Registro de cursos (assets/cursos.json)
+- assets/datos-nuevo.js — «Completa tus datos» (solo en el inicio)
+- assets/descarga-pdf-anterior.js — RESPALDO del formato anterior del PDF (antes del 01/12/2026). No se carga en nin
+- assets/descarga-pdf.js — Descarga en PDF (con marca de agua y N.º único)
+- assets/duelo-invita.js — Invitaciones a duelos de tus amigos
+- assets/errores.js — Botón de errores de hoy
+- assets/examenes.css — estilos de la página (ver nombre)
+- assets/ficha-optica.js — Lector de la ficha óptica (foto → respuestas)
+- assets/frases.js — Frase del día en el saludo del inicio
+- assets/guardia.js — Páginas solo para alumnos con sesión
+- assets/guerra-emblema.js — Emblema de la Guerra de clanes (dibujo propio)
+- assets/inicio.js — Inicio (index.html)
+- assets/lab-catalogo.js — Catálogo del Laboratorio
+- assets/lab-mate.css — Laboratorio · Simuladores de Matemática (lab-funciones, lab-trigo, lab-triangu
+- assets/lab-plano.js — Laboratorio · Plano cartesiano en SVG
+- assets/lab-rayos.js — Rayos del Laboratorio (supabase/97-laboratorio-rayos.sql)
+- assets/lab-reto.js — Laboratorio · Modo Reto (simuladores de Matemática)
+- assets/lab-sonido.js — Laboratorio · Sonidos cortos hechos con código (0 KB de audio).
+- assets/mantenimiento.js — Web en mantenimiento o actualización
+- assets/mc-config.js — Configuración compartida
+- assets/musica.js — Música para estudiar (DEMO)
+- assets/nav-rapida.js — Ojo «Navegación rápida» (páginas de área)
+- assets/novedades.js — Avisos de temas y cursos nuevos
+- assets/ojo-claves.js — Ojo de claves (Modo estudio)
+- assets/opticheck-omr.js — Motor OMR de OptiCheck (github.com/opticheck16-a11y/opticheck, index.html)
+- assets/pago-medio.js — ¿Con qué pagaste? (Yape · Plin · Lemon · B. Nación)
+- assets/paquetes.js — Paquetes de descarga (descargas.html)
+- assets/partida.js — Partida a medias (Repaso y Fijas)
+- assets/pase.js — El sobre del acceso («¡Acceso activado!»)
+- assets/planes.js — Planes y precios (página precios.html)
+- assets/poder.js — «Poder» de estudio: la estrella de 5 puntas (0 a 100 cada una).
+- assets/populares.js — Cursos populares de la semana (solo en el inicio)
+- assets/pregunta.js — Cómo se ve el enunciado de una pregunta
+- assets/progreso.js — Progreso del estudiante
+- assets/prospecto-teoria.js — Temas con teoría del Prospecto (Ordinario, beta): en <curso>/prospecto/temario.
+- assets/push.js — Notificaciones push
+- assets/quiz-ancho.js — Práctica a lo ancho: en tablet y PC la tarjeta del quiz usa casi toda la pantal
+- assets/quiz-barra.css — Barra única del quiz (Práctica, Repaso, Fijas): sin título grande ni pie; cor
+- assets/racha.js — Racha de estudio
+- assets/rango.js — Rangos de la semana
+- assets/ranking.js — Ranking semanal del Simulacro
+- assets/referidos.js — «Invita a 5» (BETA) · SQL 191
+- assets/repaso-dia.js — Tu repaso de hoy (solo en el inicio)
+- assets/reportes.js — Reporte de errores en claves
+- assets/resenas.css — Reseñas (assets/resenas.js)
+- assets/resenas.js — Reseñas de la app
+- assets/siguiente-tema.js — «Siguiente tema» al terminar una práctica
+- assets/sobre.js — El sobre de regalo
+- assets/sonido.js — Sonidos (hechos con código, sin archivos de audio)
+- assets/suspension.js — Cuenta suspendida
+- assets/tarjeta-jugador.css — Tarjeta de jugador (grande) y fotos de alumnos
+- assets/tarjeta-perfil.js — Tarjeta de jugador (estilo juego)
+- assets/tarjetas.css — estilos de la página (ver nombre)
+- assets/tema-nav.js — «Siguiente tema» en el modo estudio
+- assets/tema.js — Temáticas por fechas (Halloween, …)
+- assets/teoria-barra.js — Barra «Teoría» en el tema de CPU (<curso>/libros/tema.htm
+- assets/teoria.js — Teoría interactiva: formato de texto → partes
+- assets/tienda-iconos.js — Dibujos de las tarjetas de la Tienda (generados; ver tienda.html) 
+- assets/tutorial.js — Tutorial de primera visita
+- assets/vip-grupo.js — «Únete al grupo VIP Leyenda» (WhatsApp)
+- assets/voc-tests.js — Los 3 tests vocacionales (vocacional.html?t=…)
+- assets/vocab-banco.js — Banco de Vocabulario guardado en el teléfono
+- assets/vocacional-ilus.js — Test vocacional: una ilustración por pregunta (mismo orden que
+- assets/vocacional.js — Test vocacional (modelo RIASEC de Holland)
+- assets/yape-plan.js — Comprar un plan con Yape (solo web)
+- assets/buho/ — mascota animada: buho-vivo.js (motor), escena.js/.css (pantallas inicio/final),
+  buho.css (generado), *-datos.js = capas de cada skin (Nova, Astra y sus aspectos)
+- assets/laboratorio/ — datos: celula-animal.js, celula-vegetal.js, tabla-datos.js (118 elementos)
+- assets/temas/halloween.js — temática Halloween · assets/temas-fijos/datos.js — Temas fijos (beta)
+
+## Panel (panel/)
+- panel/index.html — Panel admin (menú y permisos) · panel/vista-alumno.html — vista previa del alumno
+- agenda-panel.js: Agenda (Alumnos) · alertas-panel.js: Alertas · alumnos-panel.js: Alumnos (cuentas de Supabase)
+- anuncios-panel.js: Anuncios flotantes (Web) · avance-panel.js: Avance del ciclo (Contenido) · biblioteca-panel.js: Biblioteca
+- ciclos-panel.js: Ciclos académicos (Contenido) · clanes-panel.js: Clanes (solo administradores) · codigos-panel.js: Códigos de acceso
+- cursos-panel.js: Cursos (crear, editar, ordenar, ocultar, años, Repaso y Fijas) · descargas-panel.js: Descargas PDF · equipo-panel.js: Ayudantes e Historial (solo el administrador)
+- examen-panel.js: Subir examen (Ordinario, CPU, Examen de control) · fecha-panel.js: Calendario propio para los campos de fecha · ficha-panel.js: Ficha del alumno y Por vencer (Alumnos)
+- fijas-panel.js: Cursos → "Orden de tarjetas" y "Armar Fijas" · formato-barra.js: Botones de formato: Negrita, Cursiva, Subrayado · frases-panel.js: Frases del día (Sitio)
+- imagenes.js: Imágenes de preguntas · influencers-panel.js: Influencers · mantenimiento.js: Revisar archivos subidos a mano
+- musica-panel.js: Subir música · notificaciones-panel.js: Notificaciones push (Web) · novedades-panel.js: Avisos de temas y cursos nuevos
+- ojo-claves-panel.js: Editar preguntas: caja «Ojo de claves (Modo estudio)» · pausa-panel.js: Mantenimiento de la web · perfil-panel.js: Perfil del alumno
+- planes-panel.js: Planes y precios (Web) — solo admin · practica-panel.js: Ajustes de la práctica (Cursos) · prompt-ia.js: "Copiar prompt para IA"
+- recursos-panel.js: Recursos · referidos-panel.js: Referidos («Invita a 5», BETA) · regalos-panel.js: Regalos
+- reporte-descarga.js: Reportes: descargar la lista filtrada (todo o por curso) en PDF o en P · reportes-alumno.js: Estado de los reportes en "Mi perfil" del alumno · resenas-panel.js: Reseñas
+- simulacro-panel.js: Top 10 semanal del Simulacro (Alumnos) · subir.js: Subir tema · tarjetas-panel.js: Flashcards del profesor (Editar → tema → Tarjetas)
+- temas-fijos-panel.js: Temas fijos · tematicas-panel.js: Temáticas · teoria-panel.js: Teoría interactiva (CPU)
+- topxp-panel.js: Top de la semana (Alumnos) · tutorial-panel.js: Tutorial de primera visita · verificar-panel.js: Verificar claves (exámenes Ordinario, CPU, Control)
+- vista-alumno-panel.js: Vista del alumno al subir temas y exámenes · vocabulario-panel.js: Vocabulario (Razonamiento Verbal) · yape-panel.js: Recargas Yape
+
+## Supabase (supabase/)
+SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva usa el siguiente número.
+- 01–20: base — perfiles, racha, novedades, progreso, populares, reportes, simulacros(09), duelos(10),
+  práctica, tarjetas, vocabulario, equipo(14), códigos(15), corazones, meta-racha, ciclos, top-xp, misiones
+- 21–60: agenda, duelos-v2, simulacro (comparar/personalizado/libre/ranking), temáticas, colección,
+  escenarios, tarjeta-jugador, XP (reglas y topes 39,49,50,52,58,59,60), recursos, biblioteca, reseñas,
+  descargas PDF (53–56), verificar-top10
+- 61–99: coronas/pines, regalos, influencers, acceso por id y dispositivos (70,76–78), amigos(71),
+  arcade(80), avance-ciclo(82), claves-verificadas(83), anuncios(84–85), ficha(86), clanes(88–91),
+  notificaciones(92–93), grupo VIP(93), rangos-premios(96), laboratorio(97–99)
+- 100–140: simulacro, clanes (sala, cofres, niveles, guerra 134–138), temporadas(109–110),
+  duelos v3/6 jugadores/comodines(111–118), tienda(127–133), xp-sin-internet(139)
+- 141–159: Yape (recargas, semiauto, telegram, planes, panel, IA, operación), diamantes-códigos(144),
+  planes y paquetes PDF(146–149), partida-en-cuenta(148)
+- 160–198: temporadas T3–T5, skins/aspectos (163–165,170,195–198), cupones(169), equipos(171,176),
+  yape(168,172–173,178), códigos en supabase(177), música(179–180), devolver-descarga(181),
+  duelo(175,182), simulacro(174,183), diamantes gratis(184), ofertas/precios(185–189),
+  referidos(191–193), permisos-ayudantes(194)
+- revisar-funciones.sql — consulta para revisar funciones existentes
+- funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
