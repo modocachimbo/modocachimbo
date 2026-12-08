@@ -439,7 +439,7 @@
   // Vino de la Tienda → «Volver» regresa a la Tienda
   if (QS.get('de') === 'tienda') { var vb = document.querySelector('.top .x'); if (vb) vb.href = 'tienda.html'; }
   var PERTX = { quince: 'por 2 semanas', mes: 'mensual', ciclo: 'por 3 meses' };
-  var periodo = /^(quince|mes|ciclo)$/.test(QS.get('p') || '') ? QS.get('p') : 'mes', area = QS.get('a') || 'matematica', PEDIDO = QS.get('acc');
+  var periodo = /^(quince|mes|ciclo)$/.test(QS.get('p') || '') ? QS.get('p') : 'quince', area = QS.get('a') || 'matematica', PEDIDO = QS.get('acc');
   if (!AREAS.some(function (a) { return a[0] === area; })) area = 'matematica';
   var COLOR_X = { descarga: '#FF9600', laboratorio: '#58CC02', offline: '#CE82FF' };
   var ICO_X = {
@@ -654,7 +654,7 @@
     // Panel → Planes y precios: qué formas de venta se muestran (2 semanas, mensual, 3 meses)
     var PER = CFG.periodos || {}, ok = { quince: PER.quince !== false, mes: PER.mes !== false, ciclo: PER.ciclo === true };
     if (!ok.quince && !ok.mes && !ok.ciclo) ok.mes = true;
-    if (!ok[periodo]) periodo = ok.mes ? 'mes' : ok.quince ? 'quince' : 'ciclo';
+    if (!ok[periodo]) periodo = ok.quince ? 'quince' : ok.mes ? 'mes' : 'ciclo';
     var nOk = 0;
     document.querySelectorAll('.periodo button').forEach(function (b) { b.hidden = !ok[b.dataset.p]; if (ok[b.dataset.p]) nOk++; });
     document.querySelector('.periodo').hidden = nOk < 2;
