@@ -158,7 +158,7 @@
       var r = Math.floor(m * (100 - pp) / 100 - 0.9 + 1e-6) + 0.9;
       if (r > 0) return { monto: Math.round(r * 100) / 100, antes: m, preventa: true };
     }
-    var dp = Math.max(oferta(cfg, 'general'), oferta(cfg, pq ? 'pdf' : 'planes'));
+    var dp = Math.max(oferta(cfg, 'general'), pq ? oferta(cfg, 'pdf') : ofertaPlan(cfg, id, periodo));
     if (dp > 0 && m > 0) return { monto: Math.round(m * (100 - dp)) / 100, antes: m, preventa: false };
     return { monto: m, antes: null, preventa: false };
   }
@@ -175,6 +175,14 @@
     var o = tipo === 'general' ? cfg.descuento : (cfg.ofertas || {})[tipo];
     return vigente(o) && +o.pct >= 1 && +o.pct <= 90 ? +o.pct : 0;
   }
+  // Oferta en Planes solo para ciertos planes y/o duraciones (ofertas.planes.solo: { planes: [...], periodos: [...] }, vacío = todos)
+  function aplica(cfg, id, periodo) {
+    var s = ((cfg.ofertas || {}).planes || {}).solo || {};
+    var okP = !Array.isArray(s.planes) || !s.planes.length || s.planes.indexOf(id) >= 0;
+    var okD = !Array.isArray(s.periodos) || !s.periodos.length || !periodo || s.periodos.indexOf(periodo) >= 0;
+    return okP && okD;
+  }
+  function ofertaPlan(cfg, id, periodo) { return aplica(cfg, id, periodo) ? oferta(cfg, 'planes') : 0; }
   // Precio de una recarga de diamantes en S/ (igual que supabase/185 · yape_paquete)
   function recarga(cfg, soles) {
     var dp = Math.max(oferta(cfg, 'general'), oferta(cfg, 'diamantes'));
@@ -189,5 +197,5 @@
     return l.sort(function (a, b) { return b.pct - a.pct; });
   }
   window.MCPlanes = { base: function () { return copia(BASE); }, mezclar: mezclar, cargar: cargar, precio: precio,
-    oferta: oferta, vigente: vigente, recarga: recarga, vigentes: vigentes };
+    oferta: oferta, ofertaPlan: ofertaPlan, aplica: aplica, vigente: vigente, recarga: recarga, vigentes: vigentes };
 })();

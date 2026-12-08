@@ -29,6 +29,7 @@ const PL = { v: null, cambios: false, cargado: false };
   .pl-sec { margin-top: 16px; }
   .pl-sw { display: flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; }
   .pl-sw input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .pl-solo { margin-top: 10px; } .pl-fila { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0; } .pl-chk { font-weight: 600; }
   .pl-fila { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) 34px; gap: 8px; margin-top: 8px; }
   .pl-fila6 { grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)) 58px 34px; }
   .pl-fila6 .pl-beta { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: var(--text-faint); }
@@ -120,7 +121,14 @@ function plOfFila(k, t, d) {
       ${k === 'doble' ? '' : `<div><label class="fld">Descuento (%)</label><input class="inp" type="number" min="1" max="90" step="0.01" ${at} data-k="pct" value="${o.pct || 10}"></div>`}
       <div><label class="fld">Texto</label><input class="inp" maxlength="50" ${at} data-k="texto" value="${esc(o.texto || '')}"></div>
       <div><label class="fld">Hasta <span class="hint">vacío = sin fecha</span></label><input class="inp" type="date" ${at} data-k="hasta" value="${esc(o.hasta || '')}"></div>
-    </div></div>`;
+    </div>${k === 'planes' ? plOfSolo(o.solo || {}) : ''}</div>`;
+}
+// Oferta en Planes solo para algunos planes / duraciones (nada marcado = todos)
+function plOfSolo(s) {
+  const ck = (g, val, txt) => `<label class="pl-sw pl-chk"><input type="checkbox" data-os="${g}" value="${val}" ${(s[g] || []).includes(val) ? 'checked' : ''}> ${txt}</label>`;
+  return `<div class="pl-solo"><label class="fld">Solo para <span class="hint">nada marcado = todos</span></label>
+    <div class="pl-fila">${ck('planes', 'area', 'Amatista')}${ck('planes', 'total', 'Leyenda')}</div>
+    <div class="pl-fila">${ck('periodos', 'quince', '2 semanas')}${ck('periodos', 'mes', 'Mensual')}${ck('periodos', 'ciclo', '3 meses')}</div></div>`;
 }
 function plOfPct(tab) {
   const v = PL.v, of = v.ofertas || {}, on = o => o && o.activa && +o.pct > 0 ? +o.pct : 0;
@@ -282,6 +290,11 @@ function renderPlanes(errores) {
     v.ofertas[el.dataset.o][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
     plCambio();
   }));
+  body.querySelectorAll('[data-os]').forEach(el => el.addEventListener('change', () => {
+    v.ofertas = v.ofertas || {}; const o = v.ofertas.planes = v.ofertas.planes || {}, g = el.dataset.os;
+    o.solo = o.solo || {}; o.solo[g] = [...body.querySelectorAll(`[data-os="${g}"]:checked`)].map(x => x.value);
+    plCambio();
+  }));
   body.querySelectorAll('[data-g]').forEach(el => el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
     v[el.dataset.g][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
     plCambio();
@@ -352,6 +365,7 @@ async function guardarPlanes() {
   Object.keys(v.ofertas || {}).forEach(k => {
     const o = v.ofertas[k]; o.activa = !!o.activa; o.texto = String(o.texto || '').trim();
     o.hasta = /^\d{4}-\d{2}-\d{2}$/.test(o.hasta || '') ? o.hasta : '';
+    if (k === 'planes') { const so = o.solo || {}; o.solo = { planes: (so.planes || []).filter(x => ['area', 'total'].includes(x)), periodos: (so.periodos || []).filter(x => ['quince', 'mes', 'ciclo'].includes(x)) }; }
     if (k === 'doble') delete o.pct; else o.pct = Math.max(1, Math.min(90, Math.round((parseFloat(String(o.pct).replace(',', '.')) || 10) * 100) / 100));
   });
   v.descuento.pct = Math.max(1, Math.min(90, Math.round((parseFloat(String(v.descuento.pct).replace(',', '.')) || 10) * 100) / 100)); v.descuento.texto = String(v.descuento.texto || '').trim();
