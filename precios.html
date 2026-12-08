@@ -396,7 +396,7 @@
 
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js"></script>
-<script src="assets/planes.js?v=12"></script>
+<script src="assets/planes.js?v=13"></script>
 <script src="assets/pago-medio.js"></script>
 <script src="assets/vip-grupo.js?v=1"></script>
 <script src="assets/yape-plan.js?v=13"></script>
@@ -432,7 +432,7 @@
   function sol(n) { return 'S/ ' + (+n).toFixed(2); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // Precio que se cobra (preventa o descuento ya aplicados) · assets/planes.js
-  function pctOf(id) { return Math.max(MCPlanes.oferta(CFG, 'general'), MCPlanes.oferta(CFG, id === 'descarga' ? 'pdf' : 'planes')); }
+  function pctOf(id) { return Math.max(MCPlanes.oferta(CFG, 'general'), (id === 'descarga' ? MCPlanes.oferta(CFG, 'pdf') : MCPlanes.ofertaPlan(CFG, id, periodo))); }
   function pr(id) { return cupo(id, MCPlanes.precio(CFG, id, periodo) || { monto: 0, antes: null, preventa: false }); }
   // Cupón de descuento (supabase/169-cupones.sql · cupon_ver): se aplica encima de la oferta. El servidor cobra lo mismo.
   var CUP = null;
