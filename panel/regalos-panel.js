@@ -25,9 +25,15 @@ const RG_TIPOS = {
   ticket: { nom: 'Ticket de sala', c: '#C6E000', ops: [[1, '+1'], [3, '+3'], [5, '+5'], [10, '+10']], min: 1, max: 50, uni: 'tickets' },
   diamantes: { nom: 'Diamantes', c: '#C64DF0', ops: [[50, '+50'], [100, '+100'], [300, '+300'], [500, '+500']], min: 1, max: 10000, uni: 'diamantes' },
   item: { nom: 'Ítem de colección', c: '#1CB0F6' },
+  // Skins y Personajes: también son ítems de Mi colección (búhos), separados para encontrarlos rápido
+  skin: { nom: 'Skins', c: '#FF7AC8' },
+  personaje: { nom: 'Personajes', c: '#7BD84A' },
   // Solo a un alumno (supabase/117-devolver-racha.sql)
   racha: { nom: 'Recuperar racha', c: '#FF9600', solo: 'uno' }
 };
+// Ítems de colección: «Skins» = búhos con nombre de dos palabras (Nova Urbano, Nova Navideño…); «Personajes» = Nova, Astra…
+function rgEsItem() { return RG.tipo === 'item' || RG.tipo === 'skin' || RG.tipo === 'personaje'; }
+function rgDeTipo(i) { const b = i.espacio === 'buho', sk = b && /\s/.test(String(i.nom || '').trim()); return RG.tipo === 'skin' ? sk : RG.tipo === 'personaje' ? b && !sk : !b; }
 const RG_ESP = { racha: 'Banner', avatar: 'Foto de perfil', pines: 'Pin', marco: 'Marco', cuadro: 'Cuadro de racha', titulo: 'Título', buho: 'Búho', escena: 'Escenario' };
 
 (function estilosRegalos() {
@@ -123,6 +129,8 @@ const RG_IC = {
   inf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
   quitar: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   racha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6.5 0 2.5 1 3.5 2 3.5-1-3.5 0-6.5 1-9z"/></svg>',
+  skin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M8 3l4 2 4-2 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg>',
+  personaje: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 4l3 3h8l3-3v9a7 7 0 0 1-14 0z"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><path d="M11 15l1 1.5 1-1.5z"/></svg>',
   item: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zm0 0h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>'
 };
 
@@ -136,7 +144,7 @@ function rgSelTexto(sel) {
 // manda(ítem) hace el RPC; para regalos que no son ítems se llama una vez con null.
 // Devuelve { data, error, saltados } (data = la respuesta del último que salió bien)
 async function rgEnviar(manda, sel) {
-  const lista = RG.tipo === 'item' ? (sel || RG.sel).slice() : [null];
+  const lista = rgEsItem() ? (sel || RG.sel).slice() : [null];
   let data = null, sal = 0, hechos = 0;
   for (const it of lista) {
     const r = await manda(it);
@@ -280,8 +288,8 @@ function rgOpciones() {
     caja.innerHTML = `<div class="rg-aviso" style="margin:4px 0 14px;--c:#FF9600">Busca el último corte de su racha (hasta 21 días seguidos sin estudiar) y esos días cuentan como cumplidos. Si ya empezó otra racha, se juntan. Le llega el sobre <b>«Racha recuperada»</b>.<br><small>Úsalo como excepción: esos días le salen en sus estadísticas con su meta diaria. No le da XP.</small></div>`;
     rgResumen(); return;
   }
-  if (RG.tipo === 'item') {
-    const lista = RG.items.filter(i => i.visible !== false || (i.regla || {}).tipo === 'regalo');
+  if (rgEsItem()) {
+    const lista = RG.items.filter(i => (i.visible !== false || (i.regla || {}).tipo === 'regalo') && rgDeTipo(i));
     RG.sel = RG.sel.filter(id => lista.some(i => i.id === id));
     caja.innerHTML = `<label>Elige uno o varios ítems <small class="rg-n-sel">${RG.sel.length ? '· ' + RG.sel.length + (RG.sel.length === 1 ? ' elegido' : ' elegidos') : ''}</small></label>${lista.length ? `<div class="rg-items">${lista.map(i => `<button class="rg-it${RG.sel.includes(i.id) ? ' on' : ''}" type="button" data-rgi="${esc(i.id)}"><i${i.img ? ` style="background-image:url('${esc(/^https:/.test(i.img) ? i.img : '../' + i.img.replace(/^\//, ''))}')"` : ''}></i><b>${esc(i.nom)}</b><small>${esc(RG_ESP[i.espacio] || i.espacio)}${(i.regla || {}).tipo === 'regalo' ? ' · solo regalo' : ''}</small></button>`).join('')}</div>`
       : '<p class="hint">Aún no hay ítems subidos en Recursos.</p>'}`;
@@ -310,7 +318,7 @@ function rgResumen() {
   const a = RG.alumno, t = RG_TIPOS[RG.tipo];
   let ok = !!a, txt = '';
   if (RG.tipo === 'racha') txt = 'Recuperar su racha';
-  else if (RG.tipo === 'item') { ok = ok && RG.sel.length > 0; txt = rgSelTexto(); }
+  else if (rgEsItem()) { ok = ok && RG.sel.length > 0; txt = rgSelTexto(); }
   else if (t.max && !(RG.cant >= t.min && RG.cant <= t.max)) { ok = false; txt = 'Elige de ' + t.min + ' a ' + t.max.toLocaleString('es-PE') + ' ' + t.uni; }
   else txt = rgTexto({ tipo: RG.tipo, cantidad: RG.cant });
   $('rgDar').disabled = !ok || RG.enviando;
@@ -340,8 +348,8 @@ async function rgDar() {
   RG.enviando = true; rgResumen();
   const btn = $('rgDar'); btn.textContent = RG.tipo === 'racha' ? 'Recuperando…' : 'Regalando…';
   if (RG.tipo === 'racha') { await rgRacha(a); return; }
-  const c = await MCAuth.listo, nota = $('rgNota').value.trim() || null, txt = RG.tipo === 'item' ? rgSelTexto() : rgTexto({ tipo: RG.tipo, cantidad: RG.cant });
-  const r = await rgEnviar(it => c.rpc('regalar', { p_codigo: a.codigo, p_tipo: RG.tipo, p_cantidad: RG.tipo === 'item' ? null : RG.cant, p_item: it, p_nota: nota }));
+  const c = await MCAuth.listo, nota = $('rgNota').value.trim() || null, txt = rgEsItem() ? rgSelTexto() : rgTexto({ tipo: RG.tipo, cantidad: RG.cant });
+  const r = await rgEnviar(it => c.rpc('regalar', { p_codigo: a.codigo, p_tipo: rgEsItem() ? 'item' : RG.tipo, p_cantidad: rgEsItem() ? null : RG.cant, p_item: it, p_nota: nota }));
   RG.enviando = false;
   if (r.error) { btn.textContent = 'Regalar'; if (r.data) RG.alumno = r.data; rgResumen(); toast(rgFaltaSql(r.error) || r.error.message || 'No se pudo regalar'); return; }
   toast(txt + ' para ' + (a.apodo || 'ID ' + a.codigo));
@@ -540,7 +548,7 @@ async function rgVipGuardar() {
 function rgVipResumen() {
   const t = RG_TIPOS[RG.tipo], n = RG.grupo ? RG.grupo.miembros.length : 0;
   let ok = n > 0 && !rgVipCambios(), txt = '';
-  if (RG.tipo === 'item') { ok = ok && RG.sel.length > 0; txt = rgSelTexto(); }
+  if (rgEsItem()) { ok = ok && RG.sel.length > 0; txt = rgSelTexto(); }
   else if (t.max && !(RG.cant >= t.min && RG.cant <= t.max)) { ok = false; txt = 'Elige de ' + t.min + ' a ' + t.max.toLocaleString('es-PE') + ' ' + t.uni; }
   else txt = rgTexto({ tipo: RG.tipo, cantidad: RG.cant });
   const btn = $('rgDar'); if (!btn) return;
@@ -560,8 +568,8 @@ async function rgVipDar() {
   }
   clearTimeout(RG.confT); RG.confirmar = false;
   RG.enviando = true; rgVipResumen(); btn.textContent = 'Regalando…';
-  const c = await MCAuth.listo, nota = $('rgNota').value.trim() || null, txt = RG.tipo === 'item' ? rgSelTexto() : rgTexto({ tipo: RG.tipo, cantidad: RG.cant });
-  const r = await rgEnviar(it => c.rpc('grupo_regalo_dar', { p_grupo: RG_GRUPO, p_tipo: RG.tipo, p_cantidad: RG.tipo === 'item' ? null : RG.cant, p_item: it, p_nota: nota }));
+  const c = await MCAuth.listo, nota = $('rgNota').value.trim() || null, txt = rgEsItem() ? rgSelTexto() : rgTexto({ tipo: RG.tipo, cantidad: RG.cant });
+  const r = await rgEnviar(it => c.rpc('grupo_regalo_dar', { p_grupo: RG_GRUPO, p_tipo: rgEsItem() ? 'item' : RG.tipo, p_cantidad: rgEsItem() ? null : RG.cant, p_item: it, p_nota: nota }));
   RG.enviando = false;
   if (r.error) { if (r.data) rgVipTomar(r.data); rgVipResumen(); toast(rgFaltaSql(r.error) || rgVipError(r.error)); return; }
   toast(txt + ' para ' + r.data.recibieron + (r.data.recibieron === 1 ? ' alumno' : ' alumnos') + (r.saltados ? ' · ' + r.saltados + ' ya lo tenían' : ''));
@@ -610,7 +618,7 @@ function pintarTodos() {
 function rgTodosResumen() {
   const t = RG_TIPOS[RG.tipo], n = RG.todos ? +RG.todos.alumnos : 0;
   let ok = n > 0, txt = '';
-  if (RG.tipo === 'item') { ok = ok && RG.sel.length > 0; txt = rgSelTexto(); }
+  if (rgEsItem()) { ok = ok && RG.sel.length > 0; txt = rgSelTexto(); }
   else if (t.max && !(RG.cant >= t.min && RG.cant <= t.max)) { ok = false; txt = 'Elige de ' + t.min + ' a ' + t.max.toLocaleString('es-PE') + ' ' + t.uni; }
   else txt = rgTexto({ tipo: RG.tipo, cantidad: RG.cant });
   const btn = $('rgDar'); if (!btn) return;
@@ -621,7 +629,7 @@ function rgTodosResumen() {
 // Llega a todos y no se deshace: una ventana que dice qué y a cuántos antes de darlo
 function rgTodosConfirmar() {
   if (RG.enviando) return;
-  const n = +RG.todos.alumnos, tipo = RG.tipo, cant = RG.cant, item = RG.sel.slice(), nota = $('rgNota').value.trim();
+  const n = +RG.todos.alumnos, tipo = rgEsItem() ? 'item' : RG.tipo, cant = RG.cant, item = RG.sel.slice(), nota = $('rgNota').value.trim();
   const txt = tipo === 'item' ? rgSelTexto() : rgTexto({ tipo, cantidad: cant });
   const o = document.createElement('div');
   o.className = 'ov';
@@ -694,7 +702,7 @@ function pintarInf() {
 function rgInfResumen() {
   const t = RG_TIPOS[RG.tipo], n = RG.inf ? RG.inf.miembros.length : 0;
   let ok = n > 0, txt = '';
-  if (RG.tipo === 'item') { ok = ok && RG.sel.length > 0; txt = rgSelTexto(); }
+  if (rgEsItem()) { ok = ok && RG.sel.length > 0; txt = rgSelTexto(); }
   else if (t.max && !(RG.cant >= t.min && RG.cant <= t.max)) { ok = false; txt = 'Elige de ' + t.min + ' a ' + t.max.toLocaleString('es-PE') + ' ' + t.uni; }
   else txt = rgTexto({ tipo: RG.tipo, cantidad: RG.cant });
   const btn = $('rgDar'); if (!btn) return;
@@ -713,8 +721,8 @@ async function rgInfDar() {
   }
   clearTimeout(RG.confT); RG.confirmar = false;
   RG.enviando = true; rgInfResumen(); btn.textContent = 'Regalando…';
-  const c = await MCAuth.listo, nota = $('rgNota').value.trim() || null, txt = RG.tipo === 'item' ? rgSelTexto() : rgTexto({ tipo: RG.tipo, cantidad: RG.cant });
-  const r = await rgEnviar(it => c.rpc('grupo_regalo_dar', { p_grupo: 'influencer', p_tipo: RG.tipo, p_cantidad: RG.tipo === 'item' ? null : RG.cant, p_item: it, p_nota: nota }));
+  const c = await MCAuth.listo, nota = $('rgNota').value.trim() || null, txt = rgEsItem() ? rgSelTexto() : rgTexto({ tipo: RG.tipo, cantidad: RG.cant });
+  const r = await rgEnviar(it => c.rpc('grupo_regalo_dar', { p_grupo: 'influencer', p_tipo: rgEsItem() ? 'item' : RG.tipo, p_cantidad: rgEsItem() ? null : RG.cant, p_item: it, p_nota: nota }));
   RG.enviando = false;
   const err = r.error && (/vacío/i.test(r.error.message || '') ? 'Aún no hay influencers.' : /regalo_grupo_de|function|does not exist|schema cache/i.test(r.error.message || '') ? 'Falta correr supabase/107-regalos-influencers.sql en Supabase.' : r.error.message);
   if (r.data) RG.inf = { miembros: r.data.miembros || [], envios: r.data.envios || [] };
