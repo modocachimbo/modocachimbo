@@ -724,6 +724,8 @@
   var IC_CAP = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4C9.4 4 4 8.9 4 15c0 2.4.8 4.6 2.3 6.4L5 28l6.4-2.3c1.4.5 3 .8 4.6.8 6.6 0 12-4.9 12-11S22.6 4 16 4z" fill="none" stroke="#14101f" stroke-width="2.4" stroke-linejoin="round"/><rect x="11" y="10" width="10" height="10" rx="2" fill="none" stroke="#14101f" stroke-width="2.2"/><path d="M13 18l2.5-3 2 2 1.5-2" fill="none" stroke="#14101f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function paqIco(i) { return '<span class="pq-i"><i class="pq-s a"></i><i class="pq-s b"></i><i class="pq-s c"></i><img src="assets/diamantes/' + PAQ[i].f + '.webp" alt="" loading="lazy"></span>'; }
   function ganar() {
+    // En la web el «+» lleva directo a Premium → Diamantes (un solo lugar para recargar). En la app de Play se queda aquí.
+    if (!window.MCEnApp) { location.href = 'precios.html#diamantes'; return; }
     var img = function (f) { return '<img src="assets/cofres/' + f + '-cerrado.webp" alt="">'; };
     var his = (T && T.historial || []).slice(0, 6);
     var o = ventana('<div class="gi" style="width:110px;height:110px">' + DIA + '</div><h3>Consigue <em>diamantes</em></h3>' +
