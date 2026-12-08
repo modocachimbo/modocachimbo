@@ -143,6 +143,7 @@
       if (t.querySelector('img, table, svg, .katex-display, .mcq-base-ancha')) ok = false;
       else if ((t.textContent || '').replace(/\s+/g, ' ').trim().length > CORTA) ok = false;
     }
+    quieto(box);
     box.classList.remove('op-2');   // las claves se ven igual que en el panel (sin columnas extra)
     var padre = box.parentElement;
     if (padre && padre.querySelector(':scope > .question')) {
@@ -151,6 +152,27 @@
       dosColumnas(padre, function (h) { return h === box; });
     }
   }
+  // Pregunta nueva: la clave que queda bajo el mouse (o el dedo, en pantallas táctiles) no debe
+  // verse «marcada» hasta que se mueva el mouse. Se fija el color normal de las claves mientras tanto.
+  function quieto(box) {
+    var prim = box.querySelector('.option');
+    if (!prim || box._qaPrim === prim) return;
+    box._qaPrim = prim;
+    var ops = box.querySelectorAll('.option'), base = null;
+    for (var i = 0; i < ops.length && !base; i++) if (!ops[i].matches(':hover')) base = ops[i];
+    if (!base) base = prim;
+    var cs = getComputedStyle(base);
+    box.style.setProperty('--qa-q-bc', cs.borderTopColor);
+    box.style.setProperty('--qa-q-bb', cs.borderBottomColor);
+    box.style.setProperty('--qa-q-bg', cs.backgroundColor);
+    box.classList.add('qa-quieto');
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || (!e.movementX && !e.movementY)) return;
+    var qs = document.querySelectorAll('.options.qa-quieto');
+    for (var i = 0; i < qs.length; i++) qs[i].classList.remove('qa-quieto');
+  }, true);
+  st.textContent += '.options.qa-quieto>.option:hover:not(.locked):not(.correct):not(.wrong){border-color:var(--qa-q-bc)!important;border-bottom-color:var(--qa-q-bb)!important;background:var(--qa-q-bg)!important}';
   function vigilar(box) {
     if (box._qa) return;
     box._qa = true;
