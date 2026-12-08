@@ -221,6 +221,7 @@
       caja.classList.toggle('qa-ap3', !larga && mx > 14 && mx <= 40);
       caja.classList.toggle('qa-ap2', !larga && mx > 40 && mx <= 110 && ops.length >= 4);
       caja.classList.toggle('qa-ap1', larga || mx > 110 || (mx > 40 && ops.length < 4));
+      medirCols(caja, ops);
       if (der && q && izq && !ap && !conGraf && ECHADA && ECHADA.matches) {
         var dy = q.getBoundingClientRect().top - izq.getBoundingClientRect().top;
         if (dy > 0) der.style.marginTop = Math.round(dy) + 'px';
@@ -233,6 +234,36 @@
     caja._qaClave = clave; caja._qaAp = ap;
     aplicar(ap);
   }
+  // Además del largo en letras, se MIDE: si alguna clave se sale de su botón (palabra cortada)
+  // o una fórmula se parte en dos líneas, baja a menos columnas (5 → 3 → 2 → 1). Se decide una
+  // vez por pregunta y ancho: al elegir (sale ✓/✗, cambia el borde) no se recalcula ni se mueve.
+  var NIVELES = ['qa-ap5', 'qa-ap3', 'qa-ap2', 'qa-ap1'];
+  function noCabe(op) {
+    var t = op.querySelector('.text') || op;
+    if (op.scrollWidth > op.clientWidth + 1 || t.scrollWidth > t.clientWidth + 1) return true;
+    var bs = t.querySelectorAll('.katex .base');
+    if (bs.length > 1 && Math.abs(bs[bs.length - 1].getBoundingClientRect().top - bs[0].getBoundingClientRect().top) > 4) return true;
+    return false;
+  }
+  function medirCols(caja, ops) {
+    if (!ops.length || !ECHADA || !ECHADA.matches) return;
+    var lista = ops[0].parentNode, clave = caja.clientWidth + '|' + ops.length + '|';
+    for (var i = 0; i < ops.length; i++) { var t = ops[i].querySelector('.text'); clave += (t ? t.textContent : '') + '|'; }
+    var k = -1;
+    for (var j = 0; j < NIVELES.length; j++) if (caja.classList.contains(NIVELES[j])) { k = j; break; }
+    if (k < 0) return;
+    if (caja._qaColClave === clave) k = caja._qaColNivel;
+    else {
+      while (k < NIVELES.length - 1 && [].some.call(ops, noCabe)) {
+        caja.classList.remove(NIVELES[k]); k++; caja.classList.add(NIVELES[k]);
+      }
+      caja._qaColClave = clave; caja._qaColNivel = k;
+    }
+    NIVELES.forEach(function (n, j) { caja.classList.toggle(n, j === k); });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+    var c = document.querySelector('.qa-split'); if (c) { c._qaColClave = ''; altoGrafico(); }
+  });
   function altoGrafico() {
     imagenDerecha();
     var fig = document.querySelector('.qa-split .qa-fig');               // [IMG-DER]: al lado de las claves
