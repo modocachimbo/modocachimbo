@@ -163,6 +163,8 @@
   /* ---------- Saludo ---------- */
   function pintarSaludo(u, p) {
     var m = u.user_metadata || {};
+    // Mientras llega tu perfil se usa el último que se vio aquí (tu apodo), no el nombre de Google
+    if (!p && MCAuth.perfilVisto) p = MCAuth.perfilVisto();
     nombreAlumno = ((p && (p.apodo || p.nombre)) || m.full_name || m.name || (u.email || '').split('@')[0] || '').split(' ')[0];
     var h = $('salNombre');
     h.textContent = '¡Hola' + (nombreAlumno ? ', ' : '');
@@ -403,9 +405,20 @@
     else if (x.tipo === 'examen' && EXAMENES[x.carpeta]) { href = 'examenes/' + x.carpeta + '/index.html'; nombre = 'Examen ' + EXAMENES[x.carpeta]; }
     else if (/^[a-z0-9-]+$/.test(x.carpeta)) { href = x.carpeta + '/index.html'; nombre = cursos[x.carpeta] || ''; }
     if (!href) return;
+    ponerSeguir(href, nombre);
+    try { var u = MCAuth.usuario(); localStorage.setItem('mc_seguir', JSON.stringify({ u: u ? u.id : '', href: href, nombre: nombre })); } catch (e) {}
+  }
+  function ponerSeguir(href, nombre) {
     practicar.href = href;
     if (nombre) { $('modoLbl').textContent = 'Seguir con'; $('modoNom').textContent = nombre; }
   }
+  // Lo último que practicaste en este equipo sale al toque (no «Práctica libre» por un segundo)
+  MCAuth.listo.then(function () {
+    try {
+      var g = JSON.parse(localStorage.getItem('mc_seguir') || 'null'), u = MCAuth.usuario();
+      if (g && u && g.u === u.id && practicar.getAttribute('href') === '#cursos') ponerSeguir(g.href, g.nombre);
+    } catch (e) {}
+  }, function () {});
   (function esperarProgreso(i) {
     if (window.MCProgreso) Promise.all([MCProgreso.cargar(), cursosJson]).then(function (d) { pintarSeguir(d[0].practicas, d[1]); }).catch(function () {});
     else if (i < 100) setTimeout(function () { esperarProgreso(i + 1); }, 150);

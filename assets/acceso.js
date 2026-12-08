@@ -438,7 +438,9 @@
       if (antes.lleno && !antes.permitido && (antes.lista || []).length) {
         var u0 = window.MCAuth && MCAuth.usuario ? MCAuth.usuario() : null;
         if (!u0 || !antes.uid || u0.id === antes.uid) {
-          if (document.body) avisoLleno(antes); else document.addEventListener('DOMContentLoaded', function () { avisoLleno(antes); });
+          // Se espera a que el inicio termine de pintarse: no sale sobre la página a medio cargar
+          var mostrar = function () { setTimeout(function () { var c2 = cacheID(); if (c2.lleno && !c2.permitido) avisoLleno(c2); }, 1200); };
+          if (document.readyState === 'complete') mostrar(); else window.addEventListener('load', mostrar);
         }
       }
       return Promise.resolve();

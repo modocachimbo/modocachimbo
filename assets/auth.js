@@ -567,6 +567,7 @@
     listo: listo,
     usuario: usuario,
     perfil: perfil,
+    perfilVisto: perfilVisto,
     guardarPerfil: guardarPerfil,
     entrarGoogle: entrarGoogle,
     entrarCorreo: entrarCorreo,
