@@ -173,3 +173,17 @@
 .mcb-pj-nova-urbano .mcb-l-alaD{animation:mcb-nuBrazoD 4s ease-in-out infinite!important}
 @keyframes mcb-nuBrazoI{0%,100%{transform:none}50%{transform:rotate(1.5deg)}}
 @keyframes mcb-nuBrazoD{0%,100%{transform:none}50%{transform:rotate(-1.5deg)}}
+/* Nova Navideño: se mueve la cabeza (no se estira todo el dibujo), el cuerpo sube y baja apenas, y letras de luces */
+.mcb-pj-nova-navideno{container-type:inline-size}
+.mcb-pj-nova-navideno .mcb-r{animation:none!important}
+.mcb-pj-nova-navideno .mcb-j{animation:mcb-nnBob 3.2s ease-in-out infinite!important}
+.mcb-pj-nova-navideno .mcb-l-cabeza{animation:mcb-nnCabeza 6s ease-in-out infinite}
+.mcb-pj-nova-navideno .mcb-l-cerrados{animation:mcb-cerrar 4.2s steps(1,end) infinite,mcb-nnCabeza 6s ease-in-out infinite}
+.mcb-dormido.mcb-pj-nova-navideno .mcb-l-cerrados{animation:mcb-nnCabeza 6s ease-in-out infinite;opacity:1}
+@keyframes mcb-nnBob{0%,100%{translate:0 0}50%{translate:0 -.7%}}
+@keyframes mcb-nnCabeza{0%,100%{rotate:0deg}25%{rotate:-3deg}55%{rotate:.5deg}78%{rotate:2.5deg}}
+.mcb-fn{position:absolute;left:50%;top:-11%;translate:-50% 0;white-space:nowrap;font:italic 900 10.5cqw/1 'Arial Black',system-ui,sans-serif;letter-spacing:.02em;pointer-events:none}
+.mcb-fn b{display:inline-block;color:#ff4d5e;text-shadow:0 0 .12em currentColor,0 0 .4em currentColor,0 0 .8em currentColor;animation:mcb-nnLuz 1.8s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.37s)}
+.mcb-fn b:nth-child(3n+2){color:#ffd23f}.mcb-fn b:nth-child(3n){color:#8dff5a}
+@keyframes mcb-nnLuz{0%,30%{opacity:.65;filter:brightness(.9)}70%,100%{opacity:1;filter:brightness(1.35)}}
+@media (prefers-reduced-motion:reduce){.mcb-fn b{animation:none;opacity:1}}

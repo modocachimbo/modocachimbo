@@ -64,6 +64,12 @@
       });
     }
     jump.append(rig);
+    // Navidad: letras de luces arriba (Nova Navideño)
+    if (am && am.deco === 'navidad') {
+      var fn = document.createElement('div'); fn.className = 'mcb-fn'; fn.setAttribute('aria-hidden', 'true');
+      fn.innerHTML = '¡Feliz Navidad!'.split('').map(function (c, i) { return c === ' ' ? '<i> </i>' : '<b style="--i:' + i + '">' + c + '</b>'; }).join('');
+      el.append(fn);
+    }
     d.L.filter(function (l) { return ['feet', 'wings', 'body', 'brow', 'mouth'].indexOf(l.k) < 0; }).forEach(function (l, i) {
       var im = mk(l); if (l.k === 'star') im.style.animationDelay = (i * 0.17) + 's'; jump.append(im);
     });
