@@ -571,7 +571,7 @@
   // Skins agrupadas por personaje: el personaje es la primera palabra del nombre («Nova Urbano» → Nova)
   var skPj = 'todos';
   // Rosa, Nova Verde y los de Navidad son regalos de antes (ya los tiene quien se registró entonces): nunca salen en la Tienda
-  var NO_SK = /^buho-(rosa-|nova-verde|antigu)/;
+  var NO_SK = /^buho-(rosa-|nova-verde|antigu|nova-navideno)/;
   function pjDe(x) { return x.espacio === 'buho' ? String(x.nom || x.id.replace(/^buho-/, '')).trim().split(/[\s-]+/)[0].replace(/^./, function (c) { return c.toUpperCase(); }) : ''; }
   function skTarjeta(x, i) {
     var rz = RZ_SK[x.rareza] || 'comun', r = RZ[rz];

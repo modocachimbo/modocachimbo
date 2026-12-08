@@ -1,13 +1,13 @@
 -- =========================================================
--- Modo Cachimbo · Nova Navideño (regalo de Navidad para todos en Tienda → Skins)
+-- Modo Cachimbo · Nova Navideño (regalo del evento de Navidad para todos; NO sale en la Tienda)
 -- Cómo usarlo: Supabase → SQL Editor → New query → pega todo
 -- este archivo → Run. Se puede volver a correr sin problema.
 -- Necesita 170 (Tienda: personajes y skins).
 --
---   · Precio 0 = gratis: en la Tienda sale «Gratis» y cada alumno lo
---     reclama con un toque (no descuenta diamantes). Llega a Mi colección.
+--   · Nova Navideño: todos lo tienen en Mi colección mientras dure el evento
+--     (regla «gratis», sin precio = no sale en la Tienda).
 --   · Nova Urbano queda a 50 diamantes.
---   · Para quitarlo de la Tienda: Panel → Recursos → «Vender» → vacío.
+--   · Precio 0 = gratis en la Tienda (para futuros regalos con «Reclamar gratis»).
 -- =========================================================
 
 -- El precio ahora puede ser 0 (gratis)
@@ -15,8 +15,8 @@ alter table public.coleccion_item drop constraint if exists coleccion_item_preci
 alter table public.coleccion_item add constraint coleccion_item_precio_chk check (precio is null or precio between 0 and 100000);
 
 insert into public.coleccion_item (id, espacio, regla, visible, recurso, nom, rareza, img, descr, precio) values
-  ('buho-nova-navideno', 'buho', '{"tipo":"regalo"}', true, false, 'Nova Navideño', 'evento', 'assets/buho/nova-navideno.webp',
-   'Gorro de Papá Noel, bufanda a rayas y chompa navideña. Regalo de Navidad para todos.', 0)
+  ('buho-nova-navideno', 'buho', '{"tipo":"gratis"}', true, false, 'Nova Navideño', 'evento', 'assets/buho/nova-navideno.webp',
+   'Gorro de Papá Noel, bufanda a rayas y chompa navideña. Regalo del evento de Navidad para todos.', null)
 on conflict (id) do update set
   espacio = excluded.espacio, regla = excluded.regla, visible = true, recurso = false,
   nom = excluded.nom, rareza = excluded.rareza, img = excluded.img, descr = excluded.descr, precio = excluded.precio;

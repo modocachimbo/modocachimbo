@@ -60,7 +60,7 @@
     // Aspectos de Nova animados por capas (assets/buho/nova-urbano-datos.js). De regalo (panel → Regalos)
     // tienda: se consigue en Tienda → Skins; si no lo tienes, no sale en Mi colección
     { id: 'buho-nova-urbano', espacio: 'buho', nom: 'Nova Urbano', rareza: 'epico', regla: { tipo: 'regalo' }, tienda: true, pj: 'nova-urbano', foto: 'nova-urbano', desc: 'Nova con su sudadera negra y lima, guantes y zapatillas. Listo para la calle y para el examen.' },
-    { id: 'buho-nova-navideno', espacio: 'buho', nom: 'Nova Navideño', rareza: 'evento', regla: { tipo: 'regalo' }, tienda: true, pj: 'nova-navideno', foto: 'nova-navideno', desc: 'Gorro de Papá Noel, bufanda a rayas y chompa navideña. Regalo de Navidad para todos en la Tienda.' },
+    { id: 'buho-nova-navideno', espacio: 'buho', nom: 'Nova Navideño', rareza: 'evento', regla: { tipo: 'gratis' }, pj: 'nova-navideno', foto: 'nova-navideno', desc: 'Gorro de Papá Noel, bufanda a rayas y chompa navideña. Regalo del evento de Navidad para todos.' },
     { id: 'buho-nova-verde', espacio: 'buho', nom: 'Búho Verde', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, pj: 'nova-verde', foto: 'nova-verde', desc: 'El búho verde de siempre, el que acompañó a Modo Cachimbo desde el inicio.' },
     // Aspectos de Astra (assets/buho/astra-navidad-datos.js). De regalo (panel → Regalos)
     { id: 'buho-rosa-antigua', espacio: 'buho', nom: 'Rosa Antigua', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, pj: 'rosa', foto: 'rosa', desc: 'La Búha Rosa de antes, con su flor. Siempre saluda con alegría.' },
