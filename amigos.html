@@ -81,6 +81,7 @@
       <h1 id="titulo">Amigos</h1>
       <div class="top-tarj" data-mc-auth data-mc-tarjeta="sola"></div>
     </header>
+    <div id="rfFranja"></div>
     <div id="app"><p class="estado">Cargando…</p></div>
   </div>
 
@@ -410,6 +411,8 @@
   MCAuth.listo.then(function () { empezar(MCAuth.usuario()); MCAuth.alCambiar(empezar); }, fallo);
 })();
 </script>
+<script src="assets/referidos.js?v=1"></script>
+<script>if (window.MCRef) MCRef.franja(document.getElementById('rfFranja'));</script>
 <script src="assets/sonido.js"></script>
 <script src="assets/duelo-invita.js" defer></script>
 <script>
