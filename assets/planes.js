@@ -127,6 +127,12 @@
     return b;
   }
 
+  // Lo último guardado en el equipo (para pintar al instante sin los precios de fábrica); null si no hay
+  function guardado() {
+    var g = null; try { g = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) {}
+    return g ? mezclar(g) : null;
+  }
+
   // Lo guardado en Supabase (con lo último guardado en el equipo si tarda o falla)
   function cargar() {
     var guardado = null; try { guardado = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) {}
@@ -197,6 +203,6 @@
     if (vigente(cfg.ofertas.doble)) l.push({ tipo: 'doble', pct: 0, texto: cfg.ofertas.doble.texto, hasta: cfg.ofertas.doble.hasta || '' });
     return l.sort(function (a, b) { return b.pct - a.pct; });
   }
-  window.MCPlanes = { base: function () { return copia(BASE); }, mezclar: mezclar, cargar: cargar, precio: precio,
+  window.MCPlanes = { base: function () { return copia(BASE); }, mezclar: mezclar, cargar: cargar, guardado: guardado, precio: precio,
     oferta: oferta, ofertaPlan: ofertaPlan, aplica: aplica, vigente: vigente, recarga: recarga, vigentes: vigentes };
 })();
