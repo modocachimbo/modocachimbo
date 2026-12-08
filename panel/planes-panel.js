@@ -280,6 +280,7 @@ function renderPlanes(errores) {
   body.querySelectorAll('[data-o]').forEach(el => el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
     v.ofertas = v.ofertas || {}; v.ofertas[el.dataset.o] = v.ofertas[el.dataset.o] || {};
     v.ofertas[el.dataset.o][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
+    plCambio();
   }));
   body.querySelectorAll('[data-g]').forEach(el => el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
     v[el.dataset.g][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
