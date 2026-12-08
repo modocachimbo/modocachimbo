@@ -237,7 +237,8 @@ async function cargarRecursos(soloLista) {
 
 // Lo que ya viene en la web (búhos, escenarios, pines como las coronas…): sale en la lista para regalarlo.
 // Se dibuja con assets/coleccion.js, que se carga la primera vez.
-const REC_EXTRA = { buho: { nom: 'Búho', plural: 'Búhos' }, escena: { nom: 'Escenario', plural: 'Escenarios' } };
+// Los búhos se ven en dos filtros: Personajes (Nova, Astra…) y Skins (nombre de dos palabras: Nova Urbano, Nova Navideño…)
+const REC_EXTRA = { buho: { nom: 'Búho', plural: 'Búhos' }, pj: { nom: 'Personaje', plural: 'Personajes' }, skin: { nom: 'Skin', plural: 'Skins' }, escena: { nom: 'Escenario', plural: 'Escenarios' } };
 const recTipoDe = k => REC_TIPOS[k] || REC_EXTRA[k] || { nom: k, plural: k };
 // Lo eliminado de la web (supabase/66-eliminar-de-la-web.sql) sale apagado, con «Restaurar».
 async function recFijos() {
@@ -495,16 +496,18 @@ function pintarRecursos() {
   $('recGuardar').addEventListener('click', guardarRecurso);
   if ($('recCancelar')) $('recCancelar').addEventListener('click', () => { REC.editando = null; REC.img = null; REC.colores = null; REC.regla = 'gratis'; pintarRecursos(); });
 }
+function recEsSkin(x) { return x.espacio === 'buho' && /\s/.test(String(x.nom || '').trim()); }
+function recEnFiltro(x, f) { return !f || (f === 'pj' ? x.espacio === 'buho' && !recEsSkin(x) : f === 'skin' ? recEsSkin(x) : x.espacio === f); }
 function recPintarLista() {
-  const tipos = Object.keys(REC_TIPOS).concat(Object.keys(REC_EXTRA).filter(k => !REC_TIPOS[k])).filter(k => REC.lista.some(x => x.espacio === k));
+  const tipos = Object.keys(REC_TIPOS).concat(Object.keys(REC_EXTRA).filter(k => !REC_TIPOS[k] && k !== 'buho')).filter(k => REC.lista.some(x => recEnFiltro(x, k)));
   if (REC.filtro && !tipos.includes(REC.filtro)) REC.filtro = '';
   const f = $('recFiltro');
   if (f) {
     f.hidden = tipos.length < 2;
     f.innerHTML = `<button type="button" class="agp-op${REC.filtro ? '' : ' on'}" data-f="">Todos ${REC.lista.length}</button>` +
-      tipos.map(k => `<button type="button" class="agp-op${REC.filtro === k ? ' on' : ''}" data-f="${k}">${recTipoDe(k).plural} ${REC.lista.filter(x => x.espacio === k).length}</button>`).join('');
+      tipos.map(k => `<button type="button" class="agp-op${REC.filtro === k ? ' on' : ''}" data-f="${k}">${recTipoDe(k).plural} ${REC.lista.filter(x => recEnFiltro(x, k)).length}</button>`).join('');
   }
-  const lista = REC.lista.filter(x => !REC.filtro || x.espacio === REC.filtro);
+  const lista = REC.lista.filter(x => recEnFiltro(x, REC.filtro));
   REC.sel = REC.sel.filter(id => REC.lista.some(x => x.id === id));
   const subidos = lista.filter(x => !x.fijo), fijos = lista.filter(x => x.fijo);
   $('recListaC').innerHTML = lista.length ? recRegaloHtml(lista) + `<div class="rec-lista">${subidos.map(recItemHtml).join('')}${fijos.length ? `<div class="rec-sep">De la web · ${fijos.length}<small>Vienen con la página. No se editan aquí; los que no son «para todos» se pueden regalar y cualquiera (menos lo que viene por defecto) se puede eliminar.</small></div>` + fijos.map(recItemHtml).join('') : ''}</div>`
@@ -513,7 +516,7 @@ function recPintarLista() {
   if (t) t.value = REC.rgTxt || '';
 }
 function recFijoHtml(x) {
-  const R = REC_RAREZA[x.rareza] || REC_RAREZA.comun, T = recTipoDe(x.espacio), C = window.MCColeccion;
+  const R = REC_RAREZA[x.rareza] || REC_RAREZA.comun, T = recTipoDe(x.espacio === 'buho' ? (recEsSkin(x) ? 'skin' : 'pj') : x.espacio), C = window.MCColeccion;
   const rc = { comun: '169,159,200', raro: '28,176,246', epico: '206,130,255', legendario: '255,200,0', evento: '255,75,75' }[x.rareza] || '169,159,200';
   const it = C && (C.item(x.id) || (C.fijos || []).find(f => f.id === x.id));
   const dib = it ? '<span class="mcc-dib">' + C.dibujo(it) + '</span>' : '';
@@ -637,7 +640,7 @@ async function recAccionLista(ev) {
   if ($('recRgPara')) REC.rgTxt = $('recRgPara').value;
   if ($('recRgMsj')) REC.rgMsj = $('recRgMsj').value;
   if (b.dataset.rg) { REC.sel = [b.dataset.rg]; REC.regalar = true; REC.borrar = null; recPintarLista(); return; }
-  if (b.dataset.rgtodo) { REC.sel = REC.lista.filter(x => (!REC.filtro || x.espacio === REC.filtro) && recRegalable(x)).map(x => x.id); recPintarLista(); return; }
+  if (b.dataset.rgtodo) { REC.sel = REC.lista.filter(x => recEnFiltro(x, REC.filtro) && recRegalable(x)).map(x => x.id); recPintarLista(); return; }
   if (b.dataset.rgnada) { REC.sel = []; REC.regalar = false; recPintarLista(); return; }
   if (b.dataset.rgabrir) { REC.regalar = !REC.regalar; recPintarLista(); return; }
   if (b.dataset.rgp) { REC.rgPara = b.dataset.rgp; recPintarLista(); return; }
