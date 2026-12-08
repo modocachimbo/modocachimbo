@@ -1,6 +1,7 @@
 /* =========================================================
    Modo Cachimbo · Comprar un plan con Yape (solo web)
    MCYapePlan.abrir({ plan: 'area'|'total', periodo: 'mes'|'ciclo', area, nombre, precio, color, cupon })
+   MCYapePlan.abrir({ paquete: 0..5, nombre: '300 diamantes', precio, color, img })  → recarga de diamantes (yape_pedir)
    cupon: código de descuento ya revisado en precios.html (supabase/169-cupones.sql)
    1. Yapea  2. Sube tu captura  3. Código de seguridad  → yape_pedir_plan
    · Monto bajo: el plan se activa solo por su ID.
@@ -197,9 +198,12 @@
   }
   function abrirYa(P) {
     P = P || {};
-    var nombre = P.nombre || (P.plan === 'total' ? 'Plan Leyenda' : 'Plan'), per = P.periodo === 'mes' ? '30 días' : /^p\d+$/.test(P.periodo || '') ? P.periodo.slice(1) + ' PDF al día · 30 días' : '3 meses · 90 días';
+    // Recarga de diamantes (P.paquete = 0..5, como tienda.html · PAQ): misma ventana, se pide con yape_pedir
+    var DIA = P.paquete != null;
+    var nombre = DIA ? (P.nombre || 'Diamantes') : P.nombre || (P.plan === 'total' ? 'Plan Leyenda' : 'Plan'), per = DIA ? 'se recargan a tu cuenta' : P.periodo === 'mes' ? '30 días' : /^p\d+$/.test(P.periodo || '') ? P.periodo.slice(1) + ' PDF al día · 30 días' : '3 meses · 90 días';
     var precio = +P.precio || 0, miId = null, cupon = P.cupon || null;
     function msgWsp(extra) {
+      if (DIA) return 'Hola Modo Cachimbo, quiero recargar ' + nombre + ' por ' + sol(precio) + '.' + (extra || '');
       return 'Hola Modo Cachimbo, quiero el ' + nombre + ' (' + (P.periodo === 'mes' ? 'mensual' : /^p\d+$/.test(P.periodo || '') ? '30 días' : 'por 3 meses') + ') por ' + sol(precio) + (cupon ? ' con el cupón ' + cupon : '') + '.\nMi ID: ' + (miId || '(sin ID)') + (extra || '');
     }
 
@@ -214,7 +218,7 @@
     var archivo = null;
     var o = ventana(
       '<div class="ypl-dos"><div class="ypl-izq">' +
-      '<div class="ypl-top"><span class="ic">' + (P.plan === 'total' ? IC.total : IC.area) + '</span><span><b>' + esc(nombre) + '</b><small>' + per + ' · se activa en tu cuenta</small></span></div>' +
+      '<div class="ypl-top"><span class="ic">' + (DIA && P.img ? '<img src="' + esc(P.img) + '" alt="" style="width:100%;height:100%;object-fit:contain">' : P.plan === 'total' ? IC.total : IC.area) + '</span><span><b>' + esc(nombre) + '</b><small>' + per + (DIA ? '' : ' · se activa en tu cuenta') + '</small></span></div>' +
       '<div class="ypl-precio"><span>Total a pagar</span><span><s id="yplAntes"></s><b id="yplPrecio">' + sol(precio) + '</b></span></div>' +
       (cupon ? '<div class="ypl-cu" id="yplCu">' + IC.cupon + '<span>Cupón <b>' + esc(cupon) + '</b> aplicado</span></div>' : '') +
       '<div class="ypl-paso" id="yplP1"><span class="ypl-n">1</span><div class="ypl-c"><h4 id="yplH1">Yapea <span data-monto>' + sol(precio) + '</span></h4><div class="ypl-num"><div><b>' + YAPE + '</b><small>A nombre de ' + YAPE_NOMBRE + '</small></div><button type="button" data-copiar>Copiar</button></div><div class="pm-nota" id="yplNota"></div></div></div>' +
@@ -223,7 +227,7 @@
       '<div class="ypl-paso" id="yplP2"><span class="ypl-n">2</span><div class="ypl-c"><h4>Sube tu captura</h4><label class="ypl-sube" id="yplSube">' + IC.sube + '<span>Elegir captura</span><input type="file" accept="image/*" id="yplFile"></label></div></div>' +
       '<div class="ypl-paso" id="yplP3"><span class="ypl-n">3</span><div class="ypl-c"><h4 id="yplH3">Código de seguridad</h4><div class="ypl-cod"><input inputmode="numeric" maxlength="1" aria-label="Primer número"><input inputmode="numeric" maxlength="1" aria-label="Segundo número"><input inputmode="numeric" maxlength="1" aria-label="Tercer número"></div>' +
         '<div class="ypl-ej"><i><span>?</span><span>?</span><span>?</span></i><span id="yplEj">Los 3 números que salen en <b>tu</b> captura, junto a «Código de seguridad».</span></div></div></div>' +
-      '<button type="button" class="ypl-bt" id="yplEnviar" disabled>Enviar y activar</button>' +
+      '<button type="button" class="ypl-bt" id="yplEnviar" disabled>' + (DIA ? 'Enviar y recargar' : 'Enviar y activar') + '</button>' +
       '<div class="ypl-nota">' + IC.escudo + '<span>Revisamos cada pago. Si la captura no corresponde a un Yape real, el acceso se quita.</span></div>' +
       '<small class="ypl-ayuda">¿Problemas? <a href="#" data-wsp>Escríbenos por WhatsApp</a></small>' +
       '</div></div>', P.color, 'ancha');
@@ -241,7 +245,7 @@
     // El precio de verdad lo da el servidor
     var verArgs = { p_plan: P.plan, p_periodo: P.periodo, p_area: P.area || null };
     if (cupon) verArgs.p_cupon = cupon;   // solo si hay cupón: así sirve aunque falte supabase/169
-    rpc('yape_plan_ver', verArgs).then(function (d) {
+    (DIA ? Promise.resolve(null) : rpc('yape_plan_ver', verArgs)).then(function (d) {
       if (!d) return;
       miId = d.id || null;
       if (cupon && d.cupon_error) {
@@ -301,12 +305,13 @@
         return MCAuth.listo.then(function (c) { return c.storage.from('yape').upload(ruta, blob, { contentType: blob.type || 'image/jpeg', upsert: false }); });
       }).then(function (r) {
         if (r && r.error) throw r.error;
+        if (DIA) return rpc('yape_pedir', { p_paquete: +P.paquete, p_codigo: codigo(), p_captura: ruta, p_medio: medio() });
         var a = { p_plan: P.plan, p_periodo: P.periodo, p_area: P.area || null, p_codigo: codigo(), p_captura: ruta, p_medio: medio() };
         if (cupon) a.p_cupon = cupon;
         return rpc('yape_pedir_plan', a);
       }).then(function (d) { (d && d.leer ? leerCaptura(o, d) : Promise.resolve(d)).then(function (x) { resultado(o, x); }); }, function (e) {
         var m = String(e && (e.message || e) || '');
-        env.disabled = false; env.textContent = 'Enviar y activar';
+        env.disabled = false; env.textContent = DIA ? 'Enviar y recargar' : 'Enviar y activar';
         if (/yape_codigo/.test(m)) return toast(medio() === 'yape' ? 'Escribe los 3 números del código de seguridad.' : 'Escribe los últimos 3 números de la operación.');
         if (/yape_ejemplo/.test(m)) return toast('Escribe el código que sale en TU captura de Yape.');
         if (/yape_muchas/.test(m)) return toast('Ya tienes pagos en revisión. Espera a que terminen.');
@@ -336,7 +341,13 @@
       var caja = o.querySelector('.ypl-in'), h;
       o.querySelector('.ypl').classList.remove('ancha');   // el resultado va en la ventana angosta
       d = d || {};
-      if (d.estado === 'aprobada') {
+      if (DIA && d.estado === 'aprobada') {
+        h = '<div class="ypl-est"><div class="ic">' + IC.check + '</div><h3>¡Diamantes <em>recargados</em>!</h3><p>Tus <b>' + esc(nombre) + '</b> ya están en tu cuenta.</p>' +
+          '<a class="ypl-bt" href="tienda.html">Ir a la Tienda</a></div>';
+      } else if (DIA && d.estado !== 'rechazada') {
+        h = '<div class="ypl-est"><div class="ic oro">' + IC.reloj + '</div><h3>Pago en <em>revisión</em></h3><p>Estamos revisando tu Yape de <b>' + sol(d.monto || precio) + '</b>. Tus diamantes llegan apenas lo confirmemos.</p>' +
+          '<button type="button" class="ypl-bt" data-cerrar>Entendido</button></div>';
+      } else if (d.estado === 'aprobada') {
         h = '<div class="ypl-est"><div class="ic">' + IC.check + '</div><h3>¡Plan <em>activado</em>!</h3><p>Tu <b>' + esc(d.detalle || nombre) + '</b> ya está en tu cuenta.</p>' +
           (d.vence ? '<span class="ypl-chip">' + IC.cal + 'Hasta el ' + fecha(d.vence) + '</span>' : '') +
           '<a class="ypl-bt" href="index.html">Empezar a estudiar</a></div>';
@@ -352,7 +363,7 @@
       }
       caja.innerHTML = h;
       // Grupo VIP Leyenda (assets/vip-grupo.js): al que ya pagó o está en revisión
-      if (d.estado !== 'rechazada' && window.MCVipGrupo) { var est = caja.querySelector('.ypl-est'), bt = est && est.querySelector('.ypl-bt'); if (est) est.insertBefore(MCVipGrupo.tarjeta(), bt); }
+      if (!DIA && d.estado !== 'rechazada' && window.MCVipGrupo) { var est = caja.querySelector('.ypl-est'), bt = est && est.querySelector('.ypl-bt'); if (est) est.insertBefore(MCVipGrupo.tarjeta(), bt); }
       var w = caja.querySelector('[data-wsp2]'); if (w) w.addEventListener('click', function () { wsp(msgWsp('\nMi compra no se activó.')); });
     }
   }

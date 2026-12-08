@@ -398,7 +398,7 @@
 <script src="assets/planes.js?v=11"></script>
 <script src="assets/pago-medio.js"></script>
 <script src="assets/vip-grupo.js?v=1"></script>
-<script src="assets/yape-plan.js?v=11"></script>
+<script src="assets/yape-plan.js?v=12"></script>
 <script>
 (function () {
   // Precios y textos: Panel → Web → Planes y precios (assets/planes.js)
@@ -532,7 +532,7 @@
   }
   document.querySelectorAll('.tnav button').forEach(function (b) { b.onclick = function () { verTab(b.dataset.t); }; });
   verTab(TAB);
-  // Recargas de diamantes (los mismos paquetes de tienda.html · PAQ). Se pagan en la Tienda de potenciadores.
+  // Recargas de diamantes (los mismos paquetes de tienda.html · PAQ). Se pagan aquí mismo (yape-plan.js).
   var DIAS = [{ n: 50, s: 1, f: 'bandeja' }, { n: 110, s: 2, f: 'bolsa', tag: '+10%' }, { n: 300, s: 5, f: 'saco', tag: 'Popular' },
     { n: 650, s: 10, f: 'cofre', tag: '+30%' }, { n: 1050, s: 15, f: 'carrito', tag: '+40%' }, { n: 2000, s: 25, f: 'mina', tag: 'Mejor precio' }];
   function pintarDias() {
@@ -545,10 +545,12 @@
         '<span class="dc-p">' + (r.antes ? '<s>' + sol(r.antes) + '</s>' : '') + sol(r.monto) + '</span></a>';
     }).join('');
   }
-  // Dentro de la Tienda de potenciadores (embed): abre la recarga ahí mismo
+  // Recarga ahí mismo: la misma ventana de pago de planes/PDF (Yape, captura, código)
   document.getElementById('dias').addEventListener('click', function (e) {
-    var a = e.target.closest('[data-paq]'); if (!a || window.top === window) return;
-    e.preventDefault(); window.top.location.href = 'tienda.html?paq=' + a.dataset.paq;
+    var a = e.target.closest('[data-paq]'); if (!a || !window.MCYapePlan) return;
+    e.preventDefault();
+    var i = +a.dataset.paq, p = DIAS[i], r = MCPlanes.recarga(CFG, p.s);
+    MCYapePlan.abrir({ paquete: i, nombre: (DOBLE ? p.n * 2 : p.n).toLocaleString('en-US') + ' diamantes', precio: r.monto, color: '#C07BFF', img: 'assets/diamantes/' + p.f + '.webp' });
   });
   if (window.MCAuth) MCAuth.listo.then(function (c) { return c.rpc('recarga_doble_mia'); }).then(function (r) {
     if (r && !r.error && r.data === true && !DOBLE) { DOBLE = true; pintarOfertas(); pintarDias(); }
