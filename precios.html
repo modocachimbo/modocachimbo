@@ -307,6 +307,7 @@
   @keyframes tinvLatido { 0%, 100% { box-shadow: 0 0 0 0 rgba(192,38,211,.55); } 50% { box-shadow: 0 0 0 7px rgba(192,38,211,0); } }
   @keyframes tinvBrillo { 0%, 55% { left: -60%; } 100% { left: 130%; } }
   @keyframes tinvRegalo { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-14deg) scale(1.15); } 84% { transform: rotate(12deg) scale(1.15); } 92% { transform: rotate(-6deg); } }
+  @media (max-width: 600px) { .tnav { flex-wrap: wrap !important; justify-content: center; } .tnav button.tinv { flex: 1 1 100%; justify-content: center; padding: 9px 12px; font-size: 13.5px; } }
   @media (prefers-reduced-motion: reduce) { .tnav button.tinv, .tnav button.tinv::after, .tnav button.tinv .ivi { animation: none; } }
   body[data-tab="pdf"] #planes, body[data-tab="pdf"] #amigos, body[data-tab="pdf"] #detalle, body[data-tab="pdf"] #comparar, body[data-tab="pdf"] #secDia, body[data-tab="pdf"] .periodo,
   body[data-tab="dia"] #planes, body[data-tab="dia"] #amigos, body[data-tab="dia"] #detalle, body[data-tab="dia"] #comparar, body[data-tab="dia"] #secExtras, body[data-tab="dia"] .barra .cupon, body[data-tab="dia"] #cuMsg, body[data-tab="dia"] .periodo,
@@ -415,7 +416,7 @@
 <script src="assets/pago-medio.js"></script>
 <script src="assets/vip-grupo.js?v=1"></script>
 <script src="assets/yape-plan.js?v=13"></script>
-<script src="assets/referidos.js?v=2"></script>
+<script src="assets/referidos.js?v=3"></script>
 <script>if (window.MCRef) MCRef.panel(document.getElementById('secInv'));</script>
 <script>
 (function () {
