@@ -1764,8 +1764,9 @@ E) Alternativa"></textarea>
 
   /* ---------- ayudantes: solo ven sus pestañas ---------- */
   const TAB_PERMISO = { reportes: 'reportes', corr: 'corr', alumnos: 'alumnos', porvencer: 'alumnos', simulacro: 'simulacro', topxp: 'topxp', agenda: 'agenda', tematicas: 'tematicas', codigos: 'codigos', subir: 'subir', examen: 'examen', avance: 'subir', teoria: 'subir',
-    editar: 'editar', vocab: 'vocab', cursos: 'cursos', ciclos: 'ciclos', perfil: 'perfil', alertas: 'alertas', frases: 'frases', tutorial: 'tutorial',
-    recursos: 'recursos', biblioteca: 'biblioteca', regalos: 'regalos', influencers: 'regalos', resenas: 'resenas', descargas: 'descargas', verif: 'verificar' };
+    editar: 'editar', vocab: 'vocab', cursos: 'cursos', ciclos: 'ciclos', perfil: 'perfil', alertas: 'alertas', tutorial: 'tutorial',
+    recursos: 'recursos', biblioteca: 'biblioteca', regalos: 'regalos', influencers: 'regalos', resenas: 'resenas', descargas: 'descargas', verif: 'verificar',
+    yape: 'yape', referidos: 'referidos', clanes: 'clanes', musica: 'musica', temasfijos: 'temasfijos', anuncios: 'anuncios', planes: 'planes', pausa: 'pausa' };
   function puedeTab(t) { return ROL.admin || (!!TAB_PERMISO[t] && ROL.permisos.includes(TAB_PERMISO[t])); }
   function aplicarPermisos() {
     document.body.classList.toggle('es-ayudante', !ROL.admin);
