@@ -47,7 +47,7 @@
   function txtDias(n) { return n % 7 === 0 ? (n / 7 === 1 ? '+1 semana' : '+' + n / 7 + ' semanas') : '+' + n + ' días'; }
   function falta(d) {
     var m = metas(d).filter(function (x) { return x > d.validos; })[0];
-    return m ? 'Te faltan ' + (m - d.validos) + ' amigo' + (m - d.validos > 1 ? 's' : '') + ' para <b>' + txtDias(d.premios[m]) + '</b> de Leyenda.' : '<b>¡Escuadrón completo!</b> Vuelve a empezar el próximo ciclo.';
+    return m ? 'Te falta' + (m - d.validos > 1 ? 'n ' : ' ') + (m - d.validos) + ' amigo' + (m - d.validos > 1 ? 's' : '') + ' para <b>' + txtDias(d.premios[m]) + '</b> de Leyenda.' : '<b>¡Escuadrón completo!</b> Vuelve a empezar el próximo ciclo.';
   }
   function barra(d) {
     var pct = Math.min(100, d.validos / d.maximo * 100);
@@ -79,7 +79,7 @@
       '<button type="button" class="rf-btn rf-wa" data-rf="wa">Invitar por WhatsApp</button>' +
       '<div class="rf-dim rf-c2" style="margin:8px 0 10px">Tu amigo gana <b>+' + d.dias_amigo + ' días extra</b> en su primer plan</div>' +
       '<div class="rf-amigo"><b>¿Te invitó un amigo?</b>' +
-      (d.puedo_usar ? '<form class="rf-usar" data-rf="usar"><input maxlength="8" placeholder="Escribe su código: MC-12345" aria-label="Código de tu amigo"><button type="submit" class="rf-btn rf-lk">Usar código</button></form><p class="rf-msg"></p>'
+      (d.puedo_usar ? '<form class="rf-usar" data-rf="usar"><input maxlength="8" placeholder="Ej: MC-12345" aria-label="Código de tu amigo"><button type="submit" class="rf-btn rf-lk">Usar código</button></form><p class="rf-msg"></p>'
         : d.me_invito ? '<p class="rf-dim">✓ Usaste el código de <b>' + esc(d.me_invito) + '</b>. Ganas +' + d.dias_amigo + ' días extra en tu primer plan.</p>'
         : '<p class="rf-dim">El código de un amigo solo vale si nunca pagaste un plan.</p>') + '</div>' +
       '</div>' +
@@ -146,7 +146,8 @@
     '.rf-franja{margin-bottom:16px;display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#2A1650,#151127);border:2px solid #8A36E0;border-bottom-width:5px;text-align:left}' +
     '.rf-franja .rf-big{font-size:52px}.rf-franja .rf-t{font-size:24px}.rf-fx{flex:1;min-width:0}.rf-fx .rf-dim{margin-top:4px}' +
     '.rf-tengo{display:block;margin:-8px 0 16px;text-align:right;color:#C084FC;font:800 13px Nunito,sans-serif;text-decoration:none}.rf-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#14532D;color:#fff;font:800 14px Nunito,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}' +
-    '@media (max-width:820px){.rf-grid{grid-template-columns:1fr}.rf-franja{flex-wrap:wrap}.rf-franja .rf-btn{flex:1}}';
+    '@media (max-width:600px){.rf-big{font-size:44px}.rf-t{font-size:21px}.rf-top{gap:10px}.rf-code b{font-size:19px;letter-spacing:2px}.rf-bar{margin:18px 22px 30px 14px}}' +
+    '@media (max-width:820px){.rf-grid{grid-template-columns:1fr}.rf-franja{flex-wrap:wrap;gap:10px 14px;padding:14px 16px}.rf-franja .rf-big{font-size:44px}.rf-franja .rf-t{font-size:21px}.rf-fx{flex:1 1 calc(100% - 80px)}.rf-bar2{max-width:none}.rf-franja .rf-btn{flex:1 1 40%;min-height:44px;font-size:13px;padding:0 6px;white-space:nowrap}.rf-tengo{text-align:center;margin-top:-6px}}';
   document.head.appendChild(css);
 
   window.MCRef = {
