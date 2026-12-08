@@ -63,13 +63,14 @@
   // Candado de la sesión con tope de 4 s. Supabase pide la sesión con un candado del navegador antes de
   // CADA consulta; en algunos celulares (iPhone al volver de segundo plano, la app y el navegador a la vez)
   // ese candado se queda tomado por una renovación colgada y TODAS las consultas esperan para siempre
-  // («Cargando…» sin fin, duelos congelados). Si en 4 s no se libera, se sigue sin esperarlo.
+  // («Cargando…» sin fin, duelos congelados).
+  // Candado propio de esta pestaña (sin navigator.locks): las pestañas ya no se hacen esperar entre sí.
+  // Si algo se queda colgado más de 1 s, se sigue sin esperarlo.
+  var colaSesion = Promise.resolve();
   function candadoSesion(nombre, espera, fn) {
-    var L = typeof navigator !== 'undefined' && navigator.locks;
-    if (!L || !L.request || typeof AbortController === 'undefined') return Promise.resolve().then(fn);
-    var ctrl = new AbortController(), tomado = false, t = setTimeout(function () { if (!tomado) ctrl.abort(); }, 4000);
-    return L.request(nombre, { mode: 'exclusive', signal: ctrl.signal }, function () { tomado = true; clearTimeout(t); return fn(); })
-      .catch(function (e) { clearTimeout(t); if (!tomado && e && e.name === 'AbortError') return fn(); throw e; });
+    var ahora = colaSesion.then(function () { return fn(); });
+    colaSesion = Promise.race([ahora.catch(function () {}), new Promise(function (r) { setTimeout(r, 1000); })]);
+    return ahora;
   }
   function fetchConRenovar(url, init) {
     var u = String(url && url.url || url);
