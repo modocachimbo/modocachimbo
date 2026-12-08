@@ -1,5 +1,5 @@
 -- =========================================================
--- Modo Cachimbo · 190 · «Invita a 5» (referidos, BETA)
+-- Modo Cachimbo · 191 · «Invita a 5» (referidos, BETA)
 -- Cómo usarlo: Supabase → SQL Editor → New query → pega todo
 -- este archivo → Run. Se puede volver a correr sin problema.
 -- Necesita 146 (planes con Yape) y 168 ya corridos.

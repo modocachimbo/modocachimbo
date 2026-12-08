@@ -1,5 +1,5 @@
 /* =========================================================
-   Modo Cachimbo · «Invita a 5» (BETA) · SQL 190
+   Modo Cachimbo · «Invita a 5» (BETA) · SQL 191
    - Guarda el código de ?ref=MC-12345 y lo usa al tener sesión.
    - MCRef.panel(el): todo (Premium → Invita a 5).
    - MCRef.franja(el, enlace): franja corta (Amigos).
