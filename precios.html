@@ -337,7 +337,7 @@
   <div class="barra">
     <div class="periodo"><div role="tablist">
       <button type="button" data-p="quince">2 semanas</button>
-      <button type="button" data-p="mes" class="on">Mensual</button>
+      <button type="button" data-p="mes" class="on">Mensual <span id="mesAhorra" hidden>AHORRA</span></button>
       <button type="button" data-p="ciclo">3 meses <span>AHORRA</span></button>
     </div></div>
     <div class="preventa" id="preventa">
@@ -450,10 +450,12 @@
 
   function plan(p) {
     var x = pr(p.id), precio = p.id === 'gratis' ? 0 : x.monto;
-    var ahorro = '';
+    var ahorro = '', q2;
     var PER = CFG.periodos || {};
     if (p.mes && periodo === 'ciclo') ahorro = 'Equivale a ' + sol(precio / 3) + ' al mes' + (PER.mes !== false ? ' · <em>ahorras ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'mes')).monto * 3 - precio) + '</em>' : '');
     else if (p.quince && periodo === 'quince' && PER.mes !== false && p.mes) ahorro = 'O ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'mes')).monto) + ' el mes completo';
+    else if (p.mes && periodo === 'mes' && p.quince && PER.quince !== false && (q2 = cupo(p.id, MCPlanes.precio(CFG, p.id, 'quince')).monto * 2) > precio + 0.004)
+      ahorro = '2 × 2 semanas = ' + sol(q2) + ' · <em>ahorras ' + sol(q2 - precio) + '</em>';
     else if (p.mes && periodo === 'mes' && PER.ciclo === true) ahorro = 'O ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'ciclo')).monto) + ' por 3 meses';
     return '<article class="plan p-' + esc(p.id) + (p.top ? ' top-plan' : '') + '" style="--c:' + COLOR[p.id] + '">' +
       (p.top ? '<span class="tag">' + (x.preventa ? 'Preventa' : 'El más completo') + '</span>' : '') +
@@ -639,6 +641,8 @@
     var nOk = 0;
     document.querySelectorAll('.periodo button').forEach(function (b) { b.hidden = !ok[b.dataset.p]; if (ok[b.dataset.p]) nOk++; });
     document.querySelector('.periodo').hidden = nOk < 2;
+    // «AHORRA» en Mensual si el mes sale más barato que 2 × 2 semanas en algún plan
+    document.getElementById('mesAhorra').hidden = !(ok.quince && ok.mes && CFG.planes.some(function (p) { return p.quince && p.mes && MCPlanes.precio(CFG, p.id, 'quince').monto * 2 > MCPlanes.precio(CFG, p.id, 'mes').monto + 0.004; }));
     var P = CFG.preventa, tot = CFG.planes.filter(function (p) { return p.id === 'total'; })[0];
     var pct = +(P.pct == null ? 20 : P.pct) || 0;
     document.getElementById('preventa').hidden = !(P.activa && pct);
