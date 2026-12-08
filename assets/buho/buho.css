@@ -168,3 +168,8 @@
 @keyframes mcb-aleteoImg{0%{opacity:0}50%{opacity:1}}
 .mcb-logro .mcb-l-arriba{animation:mcb-aleteoImg2 .36s steps(1,end) infinite}
 @keyframes mcb-aleteoImg2{0%{opacity:1}50%{opacity:0}}
+/* Nova Urbano: sus brazos van pegados a la sudadera; los aleteos grandes de Nova dejaban ver el corte del hombro. Solo un vaivén suave. */
+.mcb-pj-nova-urbano .mcb-l-alaI{animation:mcb-nuBrazoI 4s ease-in-out infinite!important}
+.mcb-pj-nova-urbano .mcb-l-alaD{animation:mcb-nuBrazoD 4s ease-in-out infinite!important}
+@keyframes mcb-nuBrazoI{0%,100%{transform:none}50%{transform:rotate(1.5deg)}}
+@keyframes mcb-nuBrazoD{0%,100%{transform:none}50%{transform:rotate(-1.5deg)}}
