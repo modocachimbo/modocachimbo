@@ -798,7 +798,7 @@
     catalogo: CATALOGO, espacios: ESPACIOS, rareza: RAREZA, defecto: DEFECTO,
     item: function (id) { return POR_ID[id]; },
     // Lo de influencers solo lo ven los influencers (al resto ni le sale bloqueado)
-    items: function (esp) { return CATALOGO.filter(function (x) { return (!esp || x.espacio === esp) && (x.regla.tipo !== 'grupo' || tiene(x.id)) && (!x.tienda || tiene(x.id)); }); },
+    items: function (esp) { return CATALOGO.filter(function (x) { return (!esp || x.espacio === esp) && (x.regla.tipo !== 'grupo' || tiene(x.id)) && (!x.tienda || tiene(x.id)) && (x.espacio !== 'buho' || tiene(x.id)); }); },
     estado: function () { return E; },
     cargar: cargar, tiene: tiene, avance: avance, como: como, puesto: puesto, poner: poner, corona: coronaAhora, fijos: FIJOS, ocultos: function () { return OCULTOS.slice(); },
     alCambiar: function (fn) { oyentes.push(fn); },
