@@ -325,6 +325,7 @@
   .sec-of .of-c { flex: 0 1 420px; padding: 9px 12px; }
   .sec-of .of-ic { width: 34px; height: 34px; }
   .sec-of .of-pc { font-size: 26px; }
+  html.pl-cargando .planes, html.pl-cargando .barra, html.pl-cargando .dias, html.pl-cargando #dias { visibility: hidden; }
 </style>
 </head>
 <body>
@@ -413,7 +414,7 @@
 
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js"></script>
-<script src="assets/planes.js?v=15"></script>
+<script src="assets/planes.js?v=16"></script>
 <script src="assets/pago-medio.js"></script>
 <script src="assets/vip-grupo.js?v=1"></script>
 <script src="assets/yape-plan.js?v=13"></script>
@@ -422,7 +423,9 @@
 <script>
 (function () {
   // Precios y textos: Panel → Web → Planes y precios (assets/planes.js)
-  var CFG = MCPlanes.base();
+  // Al recargar: lo último guardado (no los precios de fábrica). Sin nada guardado, se espera a Supabase.
+  var CFG = (MCPlanes.guardado && MCPlanes.guardado()) || MCPlanes.base(), SIN_CFG = !(MCPlanes.guardado && MCPlanes.guardado());
+  if (SIN_CFG) document.documentElement.classList.add('pl-cargando');
   var COLOR = { gratis: '#E8A878', area: '#D79BFF', total: 'var(--l)' };
   var WA = (window.MC_CONFIG && MC_CONFIG.WHATSAPP) || '51917797543';
   var AREAS = [['matematica', 'Matemática'], ['ciencia-tecnologia', 'Ciencia y Tecnología'], ['comunicacion', 'Comunicación'], ['ciencias-sociales', 'Ciencias Sociales']];
@@ -693,7 +696,7 @@
   }
   todo();
   MCPlanes.cargar().then(function (v) {
-    CFG = v; todo();
+    CFG = v; todo(); document.documentElement.classList.remove('pl-cargando');
     // precios.html?acc=total&p=ciclo&a=… (candados) → abre la compra de ese plan
     // Sin internet va con Leyenda; Descargas PDF → baja a los paquetes para que elija uno
     if (PEDIDO === 'offline') PEDIDO = 'total';
