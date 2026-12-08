@@ -18,10 +18,10 @@
       { id: 'gratis', rango: 'Bronce', nombre: 'Gratis', sub: 'Para conocer la app y repasar lo del ciclo pasado.', quince: 0, mes: 0, ciclo: 0,
         si: ['Leer los Libros y practicar ciclos pasados', 'Exámenes pasados y Temas fijos', 'Ranking, racha, amigos y clanes', 'Laboratorio completo y test vocacional'],
         no: ['Material del ciclo actual', 'Flashcards y Búho tutor', 'Simulacro y duelos', 'Descargas PDF (paquete aparte)'] },
-      { id: 'area', rango: 'Amatista', nombre: 'Un área', sub: 'Refuerza solo el área que más te cuesta.', quince: 7.90, mes: 12.90, ciclo: 34.90, vidas: 0,
+      { id: 'area', rango: 'Amatista', nombre: 'Un área', sub: 'Refuerza solo el área que más te cuesta.', quince: 7.90, mes: 12.90, ciclo: 29.90, vidas: 0,
         si: ['Todo lo gratis', 'Material nuevo de los cursos del área', 'Repaso, Fijas y Flashcards del área', 'Biblioteca'],
         no: ['Búho tutor', 'Simulacro y duelos', 'Descargas PDF (paquete aparte)'] },
-      { id: 'total', rango: 'Leyenda', nombre: 'Total', sub: 'Las 4 áreas y todo lo que tiene Modo Cachimbo.', quince: 11.90, mes: 19.90, ciclo: 49.90, vidas: 2,
+      { id: 'total', rango: 'Leyenda', nombre: 'Total', sub: 'Las 4 áreas y todo lo que tiene Modo Cachimbo.', quince: 14.90, mes: 24.90, ciclo: 62.90, vidas: 2,
         si: ['Las 4 áreas con todo el material nuevo', 'Repaso, Fijas, Flashcards y Banqueo', 'Búho tutor: resolución paso a paso (beta)', 'Simulacro de 80 preguntas con puntaje por bloque', 'Duelos con amigos', 'Seminarios, Vocabulario y Biblioteca', 'Descargas sin internet'],
         no: ['Descargas PDF (paquete aparte)'] }
     ],
@@ -159,7 +159,8 @@
       if (r > 0) return { monto: Math.round(r * 100) / 100, antes: m, preventa: true };
     }
     var dp = Math.max(oferta(cfg, 'general'), pq ? oferta(cfg, 'pdf') : ofertaPlan(cfg, id, periodo));
-    if (dp > 0 && m > 0) return { monto: Math.round(m * (100 - dp)) / 100, antes: m, preventa: false };
+    // Con oferta se redondea hacia abajo a .90 (10.32 → 9.90), igual que supabase/188
+    if (dp > 0 && m > 0) { var o = Math.floor(m * (100 - dp) / 100 - 0.9 + 1e-6) + 0.9; if (o <= 0) o = m * (100 - dp) / 100; return { monto: Math.round(o * 100) / 100, antes: m, preventa: false }; }
     return { monto: m, antes: null, preventa: false };
   }
 
