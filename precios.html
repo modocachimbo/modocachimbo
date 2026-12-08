@@ -300,6 +300,8 @@
   body[data-tab="pdf"] #planes, body[data-tab="pdf"] #amigos, body[data-tab="pdf"] #detalle, body[data-tab="pdf"] #comparar, body[data-tab="pdf"] #secDia, body[data-tab="pdf"] .periodo,
   body[data-tab="dia"] #planes, body[data-tab="dia"] #amigos, body[data-tab="dia"] #detalle, body[data-tab="dia"] #comparar, body[data-tab="dia"] #secExtras, body[data-tab="dia"] .barra .cupon, body[data-tab="dia"] #cuMsg, body[data-tab="dia"] .periodo,
   body[data-tab="planes"] #secExtras, body[data-tab="planes"] #secDia { display: none !important; }
+  body:not([data-tab="inv"]) #secInv, body[data-tab="inv"] main > :is(.barra, #planes, #amigos, #detalle, #comparar, #secExtras, #secDia, .pasos) { display: none !important; }
+  #secInv { margin: 6px 0 18px; } .tnav button i.beta { background: #F59E0B; color: #2a1600; font: 900 10px/1 Nunito, sans-serif; letter-spacing: .5px; padding: 3px 6px; }
   @media (max-width: 600px) { .tnav { flex-wrap: nowrap; gap: 6px; } .tnav button { padding: 7px 10px; font-size: 12.5px; white-space: nowrap; gap: 4px; } .tnav button i { font-size: 11.5px; padding: 2px 4px; } }
   /* Menos espacio: héroe más bajo, sin títulos repetidos (ya está la pestaña), sin pasos en Diamantes */
   .hero { margin-bottom: 10px; padding-top: 4px; } .hero h1 { font-size: 38px; } .hero p { margin-top: 4px; }
@@ -325,7 +327,7 @@
     <span class="kick">Premium</span>
     <h1>Premium <em>Modo Cachimbo</em></h1>
     <p>Planes, descargas PDF y diamantes en un solo lugar. Lo del ciclo pasado es gratis para siempre.</p>
-    <nav class="tnav" role="tablist" aria-label="Secciones"><button type="button" data-t="planes" class="on">Planes<i id="ofbPlanes"></i></button><button type="button" data-t="pdf" id="navPdf">Descargas PDF<i id="ofbPdf"></i></button><button type="button" data-t="dia">Diamantes<i id="ofbDia"></i></button></nav>
+    <nav class="tnav" role="tablist" aria-label="Secciones"><button type="button" data-t="planes" class="on">Planes<i id="ofbPlanes"></i></button><button type="button" data-t="pdf" id="navPdf">Descargas PDF<i id="ofbPdf"></i></button><button type="button" data-t="dia">Diamantes<i id="ofbDia"></i></button><button type="button" data-t="inv">Invita a 5<i class="beta">BETA</i></button></nav>
   </section>
 
   <div class="pasos">
@@ -373,6 +375,8 @@
   <div class="dias" id="dias"></div>
   </section>
 
+  <section id="secInv"></section>
+
   <div class="amigos" id="amigos">
     <span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 010 6"/><path d="M18 14c2 .6 3.5 2.8 3.5 6"/></svg></span>
     <span><b id="amTit"></b><p id="amTxt"></p></span>
@@ -400,6 +404,8 @@
 <script src="assets/pago-medio.js"></script>
 <script src="assets/vip-grupo.js?v=1"></script>
 <script src="assets/yape-plan.js?v=13"></script>
+<script src="assets/referidos.js?v=1"></script>
+<script>if (window.MCRef) MCRef.panel(document.getElementById('secInv'));</script>
 <script>
 (function () {
   // Precios y textos: Panel → Web → Planes y precios (assets/planes.js)
@@ -528,12 +534,12 @@
     document.getElementById('ofPlanes').innerHTML = (OFS[TAB] || []).map(chip).join('');
   }
   // Pestañas: Planes · Descargas PDF · Diamantes (una a la vez; #pdf o #diamantes en la dirección)
-  var TAB = location.hash === '#pdf' ? 'pdf' : location.hash === '#diamantes' ? 'dia' : 'planes';
+  var TAB = location.hash === '#pdf' ? 'pdf' : location.hash === '#diamantes' ? 'dia' : location.hash === '#invita' ? 'inv' : 'planes';
   function verTab(t) {
     TAB = t; document.body.setAttribute('data-tab', t);
     var ob = document.getElementById('ofPlanes'); if (ob) ob.innerHTML = (OFS[t] || []).map(chip).join('');
     document.querySelectorAll('.tnav button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); b.setAttribute('aria-selected', b.dataset.t === t); });
-    try { history.replaceState(null, '', location.pathname + location.search + (t === 'planes' ? '' : t === 'pdf' ? '#pdf' : '#diamantes')); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search + (t === 'planes' ? '' : t === 'pdf' ? '#pdf' : t === 'inv' ? '#invita' : '#diamantes')); } catch (e) {}
   }
   document.querySelectorAll('.tnav button').forEach(function (b) { b.onclick = function () { verTab(b.dataset.t); }; });
   verTab(TAB);
