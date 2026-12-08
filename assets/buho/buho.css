@@ -179,6 +179,10 @@
 .mcb-pj-nova-navideno .mcb-l-cabeza,.mcb-pj-astra-navidena .mcb-l-cabeza,.mcb-pj-astra-urbano .mcb-l-cabeza{animation:mcb-nnCabeza 6s ease-in-out infinite}
 .mcb-pj-nova-navideno .mcb-l-cerrados,.mcb-pj-astra-navidena .mcb-l-cerrados,.mcb-pj-astra-urbano .mcb-l-cerrados{animation:mcb-cerrar 4.2s steps(1,end) infinite,mcb-nnCabeza 6s ease-in-out infinite}
 .mcb-dormido.mcb-pj-nova-navideno .mcb-l-cerrados,.mcb-dormido.mcb-pj-astra-navidena .mcb-l-cerrados,.mcb-dormido.mcb-pj-astra-urbano .mcb-l-cerrados{animation:mcb-nnCabeza 6s ease-in-out infinite;opacity:1}
+
+/* Astra Urbana: pico cerrado; lo abre cuando está feliz (saluda, logro, sorprendida) */
+.mcb-pj-astra-urbano .mcb-l-picoC{animation:mcb-nnCabeza 6s ease-in-out infinite}
+.mcb-saludando.mcb-pj-astra-urbano .mcb-l-picoC,.mcb-logro.mcb-pj-astra-urbano .mcb-l-picoC,.mcb-sorprendido.mcb-pj-astra-urbano .mcb-l-picoC{display:none}
 /* Astra Navideña: el brazo libre se balancea un poquito desde el hombro (capa «brazoI», detrás de la capa) */
 .mcb-pj-astra-navidena .mcb-l-brazoI{animation:mcb-anBrazo 3.4s ease-in-out infinite}
 @keyframes mcb-anBrazo{0%,100%{rotate:0deg}35%{rotate:5deg}70%{rotate:-1.5deg}}
