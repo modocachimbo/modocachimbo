@@ -159,7 +159,8 @@
       if (r > 0) return { monto: Math.round(r * 100) / 100, antes: m, preventa: true };
     }
     var dp = Math.max(oferta(cfg, 'general'), pq ? oferta(cfg, 'pdf') : ofertaPlan(cfg, id, periodo));
-    if (dp > 0 && m > 0) return { monto: Math.round(m * (100 - dp)) / 100, antes: m, preventa: false };
+    // Con oferta se redondea hacia abajo a .90 (10.32 → 9.90), igual que supabase/188
+    if (dp > 0 && m > 0) { var o = Math.floor(m * (100 - dp) / 100 - 0.9 + 1e-6) + 0.9; if (o <= 0) o = m * (100 - dp) / 100; return { monto: Math.round(o * 100) / 100, antes: m, preventa: false }; }
     return { monto: m, antes: null, preventa: false };
   }
 
