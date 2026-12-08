@@ -14,7 +14,7 @@ const PL = { v: null, cambios: false, cargado: false };
   .pl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .pl-card h3 { font-size: 16px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
   .pl-card h3 i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .pl-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pl-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pl-dos:has(> :nth-child(3)) { grid-template-columns: 1fr 1fr 1fr; }
   .pl-tabs { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
   .pl-tabs button { padding: 9px 18px; border-radius: 99px; border: 1.5px solid rgba(255,255,255,.12); background: transparent; color: inherit; font: 800 14px Nunito, sans-serif; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
   .pl-tabs button.on { background: #C6E000; border-color: #C6E000; color: #151A03; }
@@ -141,6 +141,7 @@ function renderPlanes(errores) {
         <label class="fld">Nombre</label><input class="inp" maxlength="30" data-p="${i}" data-k="nombre" value="${esc(p.nombre)}">
         <label class="fld">Frase corta</label><input class="inp" maxlength="90" data-p="${i}" data-k="sub" value="${esc(p.sub)}">
         ${p.id === 'gratis' ? '' : `<div class="pl-dos">
+          <div><label class="fld">2 semanas (S/)</label><input class="inp" type="number" min="0" step="0.10" data-p="${i}" data-k="quince" value="${p.quince || ''}"></div>
           <div><label class="fld">Mensual (S/)</label><input class="inp" type="number" min="0" step="0.10" data-p="${i}" data-k="mes" value="${p.mes}"></div>
           <div><label class="fld">3 meses (S/)</label><input class="inp" type="number" min="0" step="0.10" data-p="${i}" data-k="ciclo" value="${p.ciclo}"></div>
         </div>
@@ -175,9 +176,10 @@ function renderPlanes(errores) {
 
     <div class="pcard pl-card pl-sec" data-pt="planes">
       <h3>Cómo se venden Amatista y Leyenda</h3>
-      <p class="hint" style="margin:0 0 6px">Marca los dos y el alumno elige con el botón Mensual / 3 meses. Si marcas solo uno, el botón se esconde.</p>
+      <p class="hint" style="margin:0 0 6px">Lo normal: 2 semanas y Mensual. Marca «Por 3 meses» solo cuando quieras ofrecerlo (rara vez). Si marcas solo uno, el botón se esconde.</p>
+      <label class="pl-sw"><input type="checkbox" data-g="periodos" data-k="quince" ${v.periodos.quince !== false ? 'checked' : ''}> 2 semanas (14 días)</label>
       <label class="pl-sw"><input type="checkbox" data-g="periodos" data-k="mes" ${v.periodos.mes !== false ? 'checked' : ''}> Mensual (1 mes)</label>
-      <label class="pl-sw"><input type="checkbox" data-g="periodos" data-k="ciclo" ${v.periodos.ciclo !== false ? 'checked' : ''}> Por 3 meses</label>
+      <label class="pl-sw"><input type="checkbox" data-g="periodos" data-k="ciclo" ${v.periodos.ciclo === true ? 'checked' : ''}> Por 3 meses</label>
     </div>
 
     <div class="pcard pl-card pl-sec" data-pt="planes">
@@ -259,7 +261,7 @@ function renderPlanes(errores) {
 
   body.querySelectorAll('[data-p]').forEach(el => el.addEventListener('input', () => {
     const p = v.planes[+el.dataset.p], k = el.dataset.k;
-    p[k] = (k === 'si' || k === 'no') ? el.value.split('\n') : (k === 'mes' || k === 'ciclo') ? el.value : el.value;
+    p[k] = (k === 'si' || k === 'no') ? el.value.split('\n') : (k === 'quince' || k === 'mes' || k === 'ciclo') ? el.value : el.value;
     plCambio();
   }));
   body.querySelectorAll('[data-x]').forEach(el => el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
@@ -330,17 +332,18 @@ async function guardarPlanes() {
   if (!PL.v) return;
   const v = PL.v, err = [];
   const num = x => Math.round((parseFloat(String(x).replace(',', '.')) || 0) * 100) / 100;
+  v.periodos = { quince: v.periodos.quince !== false, mes: v.periodos.mes !== false, ciclo: v.periodos.ciclo === true };
   v.planes.forEach(p => {
     p.nombre = String(p.nombre || '').trim(); p.sub = String(p.sub || '').trim();
-    p.mes = p.id === 'gratis' ? 0 : num(p.mes); p.ciclo = p.id === 'gratis' ? 0 : num(p.ciclo);
+    p.quince = p.id === 'gratis' ? 0 : num(p.quince); p.mes = p.id === 'gratis' ? 0 : num(p.mes); p.ciclo = p.id === 'gratis' ? 0 : num(p.ciclo);
     if (p.id === 'gratis') delete p.vidas; else p.vidas = Math.max(0, Math.min(52, parseInt(p.vidas, 10) || 0));
     p.si = plLineas(Array.isArray(p.si) ? p.si.join('\n') : p.si); p.no = plLineas(Array.isArray(p.no) ? p.no.join('\n') : p.no);
     if (!p.nombre) err.push('Falta el nombre de un plan.');
-    if (p.id !== 'gratis' && ((v.periodos.mes !== false && !p.mes) || (v.periodos.ciclo !== false && !p.ciclo))) err.push(`${p.nombre || 'Un plan'}: pon el precio mensual y el de 3 meses.`);
+    if (p.id !== 'gratis' && ((v.periodos.quince && !p.quince) || (v.periodos.mes && !p.mes) || (v.periodos.ciclo && !p.ciclo))) err.push(`${p.nombre || 'Un plan'}: pon el precio de cada forma de venta marcada.`);
   });
   (v.extras || []).forEach(x => {
     x.nombre = String(x.nombre || '').trim(); x.sub = String(x.sub || '').trim(); x.activa = x.activa !== false;
-    delete x.mes; delete x.ciclo;
+    delete x.quince; delete x.mes; delete x.ciclo;
     x.paquetes = (x.paquetes || []).map(q => ({ n: parseInt(q.n, 10) || 0, precio: num(q.precio), tag: String(q.tag || '').trim() }));
     if (x.activa && x.paquetes.some(q => q.n < 1 || q.n > 500 || !q.precio)) err.push(`${x.nombre || 'Descargas PDF'}: cada paquete necesita PDF al día (1 a 500) y precio.`);
   });
@@ -353,8 +356,7 @@ async function guardarPlanes() {
   v.descuento.pct = Math.max(1, Math.min(90, Math.round((parseFloat(String(v.descuento.pct).replace(',', '.')) || 10) * 100) / 100)); v.descuento.texto = String(v.descuento.texto || '').trim();
   v.preventa.pct = Math.round((parseFloat(String(v.preventa.pct).replace(',', '.')) || 0) * 100) / 100; delete v.preventa.precio; v.preventa.cupos = Math.max(0, parseInt(v.preventa.cupos, 10) || 0);
   if (v.preventa.activa && (v.preventa.pct < 1 || v.preventa.pct > 90)) err.push('Preventa: pon el descuento (1 a 90 %).');
-  v.periodos = { mes: v.periodos.mes !== false, ciclo: v.periodos.ciclo !== false };
-  if (!v.periodos.mes && !v.periodos.ciclo) err.push('Marca al menos una forma de venta: Mensual o Por 3 meses.');
+  if (!v.periodos.quince && !v.periodos.mes && !v.periodos.ciclo) err.push('Marca al menos una forma de venta: 2 semanas, Mensual o Por 3 meses.');
   if (v.ciclos.modo === 'lista' && !v.ciclos.cobrados.length) err.push('Ciclos: marca al menos un ciclo que se cobra, o elige Automático.');
   v.detalle.titulo = String(v.detalle.titulo || '').trim(); v.detalle.sub = String(v.detalle.sub || '').trim();
   v.detalle.grupos = (v.detalle.grupos || []).map(g => ({ nombre: String(g.nombre || '').trim(),

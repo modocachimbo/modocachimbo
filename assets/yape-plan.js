@@ -1,6 +1,6 @@
 /* =========================================================
    Modo Cachimbo · Comprar un plan con Yape (solo web)
-   MCYapePlan.abrir({ plan: 'area'|'total', periodo: 'mes'|'ciclo', area, nombre, precio, color, cupon })
+   MCYapePlan.abrir({ plan: 'area'|'total', periodo: 'quince'|'mes'|'ciclo', area, nombre, precio, color, cupon })
    MCYapePlan.abrir({ paquete: 0..5, nombre: '300 diamantes', precio, color, img })  → recarga de diamantes (yape_pedir)
    cupon: código de descuento ya revisado en precios.html (supabase/169-cupones.sql)
    1. Yapea  2. Sube tu captura  3. Código de seguridad  → yape_pedir_plan
@@ -200,11 +200,11 @@
     P = P || {};
     // Recarga de diamantes (P.paquete = 0..5, como tienda.html · PAQ): misma ventana, se pide con yape_pedir
     var DIA = P.paquete != null;
-    var nombre = DIA ? (P.nombre || 'Diamantes') : P.nombre || (P.plan === 'total' ? 'Plan Leyenda' : 'Plan'), per = DIA ? 'se recargan a tu cuenta' : P.periodo === 'mes' ? '30 días' : /^p\d+$/.test(P.periodo || '') ? P.periodo.slice(1) + ' PDF al día · 30 días' : '3 meses · 90 días';
+    var nombre = DIA ? (P.nombre || 'Diamantes') : P.nombre || (P.plan === 'total' ? 'Plan Leyenda' : 'Plan'), per = DIA ? 'se recargan a tu cuenta' : P.periodo === 'quince' ? '2 semanas · 14 días' : P.periodo === 'mes' ? '30 días' : /^p\d+$/.test(P.periodo || '') ? P.periodo.slice(1) + ' PDF al día · 30 días' : '3 meses · 90 días';
     var precio = +P.precio || 0, miId = null, cupon = P.cupon || null;
     function msgWsp(extra) {
       if (DIA) return 'Hola Modo Cachimbo, quiero recargar ' + nombre + ' por ' + sol(precio) + '.' + (extra || '');
-      return 'Hola Modo Cachimbo, quiero el ' + nombre + ' (' + (P.periodo === 'mes' ? 'mensual' : /^p\d+$/.test(P.periodo || '') ? '30 días' : 'por 3 meses') + ') por ' + sol(precio) + (cupon ? ' con el cupón ' + cupon : '') + '.\nMi ID: ' + (miId || '(sin ID)') + (extra || '');
+      return 'Hola Modo Cachimbo, quiero el ' + nombre + ' (' + (P.periodo === 'quince' ? 'por 2 semanas' : P.periodo === 'mes' ? 'mensual' : /^p\d+$/.test(P.periodo || '') ? '30 días' : 'por 3 meses') + ') por ' + sol(precio) + (cupon ? ' con el cupón ' + cupon : '') + '.\nMi ID: ' + (miId || '(sin ID)') + (extra || '');
     }
 
     // App de Play Store: no se cobra por fuera de Google Play
