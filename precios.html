@@ -336,8 +336,9 @@
 
   <div class="barra">
     <div class="periodo"><div role="tablist">
-      <button type="button" data-p="mes">Mensual</button>
-      <button type="button" data-p="ciclo" class="on">3 meses <span>AHORRA</span></button>
+      <button type="button" data-p="quince">2 semanas</button>
+      <button type="button" data-p="mes" class="on">Mensual</button>
+      <button type="button" data-p="ciclo">3 meses <span>AHORRA</span></button>
     </div></div>
     <div class="preventa" id="preventa">
       <span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
@@ -395,10 +396,10 @@
 
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js"></script>
-<script src="assets/planes.js?v=11"></script>
+<script src="assets/planes.js?v=12"></script>
 <script src="assets/pago-medio.js"></script>
 <script src="assets/vip-grupo.js?v=1"></script>
-<script src="assets/yape-plan.js?v=12"></script>
+<script src="assets/yape-plan.js?v=13"></script>
 <script>
 (function () {
   // Precios y textos: Panel → Web → Planes y precios (assets/planes.js)
@@ -418,7 +419,8 @@
   var QS = new URLSearchParams(location.search);
   // Vino de la Tienda → «Volver» regresa a la Tienda
   if (QS.get('de') === 'tienda') { var vb = document.querySelector('.top .x'); if (vb) vb.href = 'tienda.html'; }
-  var periodo = QS.get('p') === 'mes' ? 'mes' : 'ciclo', area = QS.get('a') || 'matematica', PEDIDO = QS.get('acc');
+  var PERTX = { quince: 'por 2 semanas', mes: 'mensual', ciclo: 'por 3 meses' };
+  var periodo = /^(quince|mes|ciclo)$/.test(QS.get('p') || '') ? QS.get('p') : 'mes', area = QS.get('a') || 'matematica', PEDIDO = QS.get('acc');
   if (!AREAS.some(function (a) { return a[0] === area; })) area = 'matematica';
   var COLOR_X = { descarga: '#FF9600', laboratorio: '#58CC02', offline: '#CE82FF' };
   var ICO_X = {
@@ -443,7 +445,7 @@
   function wa(p, n) {
     var t = (p.rango ? 'el plan ' + p.rango + ' - ' : '') + (p.id === 'area' ? 'Un área (' + AREAS.filter(function (a) { return a[0] === area; })[0][1] + ')' : p.nombre);
     var x = n ? cupo(p.id, MCPlanes.precio(CFG, p.id, 'p' + n)) : pr(p.id);
-    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola! Quiero ' + t + ' de Modo Cachimbo, ' + (n ? n + ' PDF al día por 30 días' : periodo === 'mes' ? 'mensual' : 'por 3 meses') + (x.preventa ? ' en preventa' : '') + ': ' + sol(x.monto));
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola! Quiero ' + t + ' de Modo Cachimbo, ' + (n ? n + ' PDF al día por 30 días' : PERTX[periodo]) + (x.preventa ? ' en preventa' : '') + ': ' + sol(x.monto));
   }
 
   function plan(p) {
@@ -451,12 +453,13 @@
     var ahorro = '';
     var PER = CFG.periodos || {};
     if (p.mes && periodo === 'ciclo') ahorro = 'Equivale a ' + sol(precio / 3) + ' al mes' + (PER.mes !== false ? ' · <em>ahorras ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'mes')).monto * 3 - precio) + '</em>' : '');
-    else if (p.mes && PER.ciclo !== false) ahorro = 'O ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'ciclo')).monto) + ' por 3 meses';
+    else if (p.quince && periodo === 'quince' && PER.mes !== false && p.mes) ahorro = 'O ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'mes')).monto) + ' el mes completo';
+    else if (p.mes && periodo === 'mes' && PER.ciclo === true) ahorro = 'O ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'ciclo')).monto) + ' por 3 meses';
     return '<article class="plan p-' + esc(p.id) + (p.top ? ' top-plan' : '') + '" style="--c:' + COLOR[p.id] + '">' +
       (p.top ? '<span class="tag">' + (x.preventa ? 'Preventa' : 'El más completo') + '</span>' : '') +
       '<div class="cab"><span class="ic"><svg class="i" viewBox="0 0 24 24">' + ICO[p.id] + '</svg></span><span class="nom"><h2>' + esc(p.rango || p.nombre) + '</h2>' + (p.rango ? '<small>' + esc(p.nombre) + '</small>' : '') + '</span></div>' +
       '<p class="sub">' + esc(p.sub) + '</p>' +
-      '<div class="precio">' + (precio && x.antes ? '<s>' + sol(x.antes) + '</s>' : '') + '<b>' + (precio ? sol(precio) : 'S/ 0') + '</b><span>' + (precio ? (periodo === 'mes' ? '/ mes' : '/ 3 meses') : 'para siempre') + '</span></div>' +
+      '<div class="precio">' + (precio && x.antes ? '<s>' + sol(x.antes) + '</s>' : '') + '<b>' + (precio ? sol(precio) : 'S/ 0') + '</b><span>' + (precio ? ({ quince: '/ 2 semanas', mes: '/ mes', ciclo: '/ 3 meses' })[periodo] : 'para siempre') + '</span></div>' +
       (precio ? '<div class="chips">' + (x.preventa ? '<i class="of">Preventa -' + esc(+CFG.preventa.pct || 20) + '%</i>' : (x.oferta !== false && x.antes && pctOf(p.id) ? '<i class="of">Oferta -' + pctOf(p.id) + '%</i>' : '')) +
         (x.cupon ? '<i class="cu">Cupón ' + esc(x.cupon) + ' -' + esc(+CUP.pct) + '%</i>' : '') + '</div>' : '') +
       '<div class="ahorro">' + ahorro + '</div>' +
@@ -628,12 +631,14 @@
   })();
 
   function todo() {
-    CFG.planes.forEach(function (p) { p.top = p.id === 'total'; p.mes = +p.mes || 0; p.ciclo = +p.ciclo || 0; p.si = p.si || []; p.no = p.no || []; });
-    // Panel → Planes y precios: solo mensual, solo 3 meses o los dos
-    var PER = CFG.periodos || {}, okMes = PER.mes !== false, okCiclo = PER.ciclo !== false || !okMes;
-    if (periodo === 'mes' && !okMes) periodo = 'ciclo';
-    if (periodo === 'ciclo' && !okCiclo) periodo = 'mes';
-    document.querySelector('.periodo').hidden = !(okMes && okCiclo);
+    CFG.planes.forEach(function (p) { p.top = p.id === 'total'; p.quince = +p.quince || 0; p.mes = +p.mes || 0; p.ciclo = +p.ciclo || 0; p.si = p.si || []; p.no = p.no || []; });
+    // Panel → Planes y precios: qué formas de venta se muestran (2 semanas, mensual, 3 meses)
+    var PER = CFG.periodos || {}, ok = { quince: PER.quince !== false, mes: PER.mes !== false, ciclo: PER.ciclo === true };
+    if (!ok.quince && !ok.mes && !ok.ciclo) ok.mes = true;
+    if (!ok[periodo]) periodo = ok.mes ? 'mes' : ok.quince ? 'quince' : 'ciclo';
+    var nOk = 0;
+    document.querySelectorAll('.periodo button').forEach(function (b) { b.hidden = !ok[b.dataset.p]; if (ok[b.dataset.p]) nOk++; });
+    document.querySelector('.periodo').hidden = nOk < 2;
     var P = CFG.preventa, tot = CFG.planes.filter(function (p) { return p.id === 'total'; })[0];
     var pct = +(P.pct == null ? 20 : P.pct) || 0;
     document.getElementById('preventa').hidden = !(P.activa && pct);

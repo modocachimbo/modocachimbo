@@ -569,6 +569,7 @@ async function ypTelegram(btn) {
 
 // ---------- Registrar una compra a mano (el alumno te mandó la captura por WhatsApp) · supabase/158 ----------
 const YP_QUE = [
+  ['total:quince', 'Plan Leyenda · 2 semanas'], ['area:quince', 'Plan Amatista · 2 semanas'],
   ['total:mes', 'Plan Leyenda · 1 mes'], ['total:ciclo', 'Plan Leyenda · 3 meses'],
   ['area:mes', 'Plan Amatista · 1 mes'], ['area:ciclo', 'Plan Amatista · 3 meses'],
   ['descarga:p3', 'Descargas PDF · 3 al día'], ['descarga:p7', 'Descargas PDF · 7 al día'], ['descarga:p12', 'Descargas PDF · 12 al día'],
