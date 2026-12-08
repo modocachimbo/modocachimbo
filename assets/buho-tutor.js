@@ -54,7 +54,7 @@
     return a && /^(matematica|ciencia-tecnologia|comunicacion|ciencias-sociales)$/.test(a) ? a : 'clasico';
   }
   function buho(tam) {
-    return '<img src="' + RAIZ + 'assets/buho/tutor/' + areaActual() + '.webp" width="' + tam + '" height="' + tam + '" alt="" decoding="async">';
+    return '<img src="' + (window.MCMascota ? MCMascota(1) : RAIZ + 'assets/buho/poses/nova-1.webp') + '" width="' + tam + '" height="' + tam + '" style="object-fit:contain" alt="" decoding="async">';
   }
 
   var CSS =

@@ -666,7 +666,7 @@
     var primera = pend[0] ? BASE + mision(pend[0]).link : BASE + 'simulacro.html';
     // El búho triste disfrazado del área del curso (assets/buho/disfraces), con un globo de ánimo
     var area = areas[PAG.curso] || document.documentElement.getAttribute('data-area');
-    var buho = area ? '<img src="' + esc(BASE + 'assets/buho/disfraces/' + area + '-triste.webp') + '" alt="Búho de Modo Cachimbo triste">' : window.MCBuho ? MCBuho.svg('triste', 110) : '';
+    var buho = '<img src="' + esc(window.MCMascota ? MCMascota(1) : BASE + 'assets/buho/poses/nova-1.webp') + '" alt="" style="object-fit:contain">';
     var animo = ['¡Tranqui! <b>Hasta los mejores</b> se quedan sin corazones.', 'Equivocarse también es aprender. <b>Recupéralos</b> con una misión.', 'Respira y vuelve más fuerte. <b>¡Yo te espero!</b>'];
     capa.innerHTML = '<div class="mcz-sin-in">' +
       '<div class="mcz-buho">' + buho + '<div class="mcz-globo">' + animo[Math.floor(Math.random() * animo.length)] + '</div></div>' +

@@ -289,13 +289,17 @@
   }
   function recordarPerfil(p) {
     try { if (p) sessionStorage.setItem('mc_perfil', JSON.stringify({ t: Date.now(), d: p })); else sessionStorage.removeItem('mc_perfil'); } catch (e) {}
-    try { if (p) localStorage.setItem('mc_perfil_visto', JSON.stringify({ id: p.id, apodo: p.apodo, nombre: p.nombre, foto_url: p.foto_url })); else localStorage.removeItem('mc_perfil_visto'); } catch (e) {}
+    try { if (p) localStorage.setItem('mc_perfil_visto', JSON.stringify({ id: p.id, apodo: p.apodo, nombre: p.nombre, foto_url: p.foto_url, sexo: p.sexo || '' })); else localStorage.removeItem('mc_perfil_visto'); } catch (e) {}
   }
   // Lo último que se vio de tu perfil (nombre y foto): el chip de arriba sale con tu apodo al toque
   // y no con el nombre de Google por un segundo mientras llega tu perfil
   function perfilVisto() {
     try { var v = JSON.parse(localStorage.getItem('mc_perfil_visto') || 'null'); return v && usuario() && v.id === usuario().id ? v : null; } catch (e) { return null; }
   }
+  // La mascota del alumno: Astra si es mujer, Nova si es varón (o no lo dijo).
+  // MCMascota(n): su ilustración (assets/buho/poses): 1 de pie · 2 alas abiertas · 3 alas arriba
+  function mascota() { var v = perfilCache || perfilVisto(); return v && v.sexo === 'mujer' ? 'astra' : 'nova'; }
+  window.MCMascota = function (n) { return BASE + 'assets/buho/poses/' + mascota() + '-' + (n || 1) + '.webp'; };
   function perfil(forzar) {
     if (!usuario()) return Promise.resolve(null);
     if (perfilCache && !forzar) return Promise.resolve(perfilCache);
@@ -568,6 +572,7 @@
     usuario: usuario,
     perfil: perfil,
     perfilVisto: perfilVisto,
+    mascota: mascota,
     guardarPerfil: guardarPerfil,
     entrarGoogle: entrarGoogle,
     entrarCorreo: entrarCorreo,
