@@ -169,5 +169,6 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
   yape(168,172–173,178), códigos en supabase(177), música(179–180), devolver-descarga(181),
   duelo(175,182), simulacro(174,183,199 respuestas para Ver errores), diamantes gratis(184), ofertas/precios(185–189),
   referidos(191–193), permisos-ayudantes(194)
+- 200: volver a bajar gratis un simulacro ya descargado (pedir_descarga + descarga_repetible)
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
