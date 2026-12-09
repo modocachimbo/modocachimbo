@@ -11,6 +11,17 @@
     ]
   },
   {
+    "id": "2025-I",
+    "label": "2025-I",
+    "exams": [
+      {
+        "id": "2025-I",
+        "label": "Examen",
+        "count": 80
+      }
+    ]
+  },
+  {
     "id": "2025-II",
     "label": "2025-II",
     "exams": [
