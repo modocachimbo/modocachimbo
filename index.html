@@ -1658,6 +1658,13 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 :root[data-modo="claro"] .mc-rd-tm { background: #FFF8D6; border-color: #FFE27A; color: #13322C; }
 :root[data-modo="claro"] .mc-rd-tm * { color: #13322C; }
 :root[data-modo="claro"] .mc-rd-btn { background: #FFCD00; color: #13322C; box-shadow: 0 3px 0 #D9A800; }
+/* Claro: enlaces de cabecera («Todos ›», «Dar simulacro ›») en pastilla amarilla y tarjetas de Cursos populares con tinte del área */
+:root[data-modo="claro"] .sec-cab > button.disp, :root[data-modo="claro"] .sec-cab > a.disp { background: #FFCD00; color: #13322C; font-style: normal; padding: 6px 12px; border-radius: 8px; border: 0; }
+:root[data-modo="claro"] .pop { background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 10%, #fff), #fff 65%); border: 1px solid color-mix(in srgb, var(--ac) 22%, #fff); border-bottom: 4px solid var(--ac); box-shadow: 0 3px 10px color-mix(in srgb, var(--ac) 12%, transparent); }
+:root[data-modo="claro"] .pop .pop-ico { background: var(--ac); box-shadow: 0 3px 0 color-mix(in srgb, var(--ac) 70%, #000); }
+:root[data-modo="claro"] .pop .pop-ico i { background: #FFFFFF; }
+:root[data-modo="claro"] .pop .pop-txt b { color: #13322C; }
+:root[data-modo="claro"] .pop .pop-txt small { color: color-mix(in srgb, var(--ac) 85%, #000); font-weight: 700; }
 :root[data-modo="claro"] .sal-cod { background: rgba(10, 110, 180, .08); color: #0A6EB4; border-color: rgba(10, 110, 180, .35); }
 :root[data-modo="claro"] .liga .xp { color: #1A1626; font-weight: 900; font-size: 14px; }
 :root[data-modo="claro"] .liga .xp small { color: #6B6485; font-weight: 800; }
