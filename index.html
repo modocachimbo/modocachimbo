@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>/* ?volver=perfil: se guarda para después de entrar y la dirección queda limpia (modocachimbo.com) */(function(){try{var q=new URLSearchParams(location.search),v=q.get('volver');if(v){sessionStorage.setItem('mc-volver',v);q.delete('volver');var r=q.toString();history.replaceState(history.state,'',location.pathname+(r?'?'+r:'')+location.hash);}}catch(e){}})();</script>
-<style>/* Mientras carga: todo negro (sin flash blanco ni marcos) */html,body{background:#0B0818}</style>
+<style>/* Mientras carga: todo negro (sin flash blanco ni marcos); en modo claro (beta) gris claro */html,body{background:#0B0818}html[data-modo="claro"],html[data-modo="claro"] body{background:#F4F5F6}</style>
 <script>/* Dirección limpia: modocachimbo.com/perfil (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* Vuelve de un área ("← Mis cursos"): la hoja se ve desde el primer momento, sin mostrar antes el inicio */ if (location.hash === '#mis-cursos' || location.hash === '#examenes' || location.hash === '#flashcards') document.documentElement.classList.add('mc-abre-cursos');</script>
