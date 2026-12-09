@@ -1439,10 +1439,22 @@
   var st2 = document.createElement('style');
   // La letra ya es gruesa (800): la negrita usa el peso más grueso de Nunito (1000) y blanco puro para que se note
   st2.textContent = '.qtext :is(strong,b),.question :is(strong,b),.option :is(strong,b),.opt-row :is(strong,b),.mcq-p :is(strong,b),.cara :is(strong,b){font-weight:1000;color:#fff}' +
-    '.mcq-cortas.mcq-c2{grid-template-columns:repeat(2,minmax(0,1fr))}.mcq-cortas.mcq-c1{grid-template-columns:minmax(0,1fr)}';
+    '.mcq-cortas.mcq-c4{grid-template-columns:repeat(4,minmax(0,1fr))}.mcq-cortas.mcq-c5{grid-template-columns:repeat(5,minmax(0,1fr))}.mcq-cortas.mcq-c2{grid-template-columns:repeat(2,minmax(0,1fr))}.mcq-cortas.mcq-c1{grid-template-columns:minmax(0,1fr)}';
   document.head.appendChild(st2);
+  // ¿El texto de la alternativa se partió en dos líneas? (KaTeX baja de línea sin desbordar)
+  function partida(h) {
+    var cs = [], fs = parseFloat(getComputedStyle(h).fontSize) || 16;
+    var add = function (r) { if (r.width && r.height) cs.push(r.top + r.height / 2); };
+    [].forEach.call(h.querySelectorAll('.katex-html > .base'), function (b) { add(b.getBoundingClientRect()); });
+    var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null), n, rg = document.createRange();
+    while ((n = w.nextNode())) {
+      if (!n.nodeValue.trim() || (n.parentElement && n.parentElement.closest('.katex'))) continue;
+      rg.selectNodeContents(n); [].forEach.call(rg.getClientRects(), add);
+    }
+    return cs.length > 1 && Math.max.apply(null, cs) - Math.min.apply(null, cs) > fs * 0.8;
+  }
   function noCabe(lista) {
-    return [].some.call(lista.children, function (h) { return h.scrollWidth > h.clientWidth + 1; });
+    return [].some.call(lista.children, function (h) { return h.scrollWidth > h.clientWidth + 1 || partida(h); });
   }
   // Las columnas se deciden una vez por pregunta y ancho: al tocar una alternativa
   // (cambia el alto) o al marcar (sale ✓/✗) NO se recalculan, así no se mueven las claves
@@ -1451,8 +1463,14 @@
     var ancho = lista.clientWidth, txt = lista.textContent, prim = lista.firstElementChild;
     if (!forzar && lista._mcqAncho === ancho && lista._mcqTxt === txt && lista._mcqPrim === prim) return;
     lista._mcqAncho = ancho; lista._mcqTxt = txt; lista._mcqPrim = prim;
-    lista.classList.remove('mcq-c2', 'mcq-c1');
+    lista.classList.remove('mcq-c5', 'mcq-c4', 'mcq-c2', 'mcq-c1');
     var tres = getComputedStyle(lista).gridTemplateColumns.split(' ').length >= 3;
+    // Muy cortas: todas en una fila (4 o 5 columnas) si entran sin partirse; si no, quedan en 3
+    var n = [].filter.call(lista.children, function (h) { return !h.classList.contains('ppend'); }).length;
+    if (tres && (n === 4 || n === 5)) {
+      lista.classList.add('mcq-c' + n);
+      if (noCabe(lista)) lista.classList.remove('mcq-c' + n); else return;
+    }
     if (tres && noCabe(lista)) lista.classList.add('mcq-c2');
     if (noCabe(lista)) { lista.classList.remove('mcq-c2'); lista.classList.add('mcq-c1'); }
   }
