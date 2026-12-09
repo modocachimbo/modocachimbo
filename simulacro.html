@@ -521,6 +521,18 @@
   .vs-cib, .vs-areas { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; font-weight: 800; }
   .vs-cib .g { color: var(--good, #58cc02); } .vs-cib .r { color: var(--bad); } .vs-cib .n { color: var(--dim); }
   .vs-areas span { color: var(--dim); } .vs-areas b { color: var(--c); }
+  #verSimL[hidden], #verRev [hidden] { display: none !important; }
+  .ver-sim.ancho { width: min(760px, calc(100vw - 24px)); max-height: 88vh; }
+  .vs-err, .ver-volver { justify-self: start; display: inline-flex; align-items: center; gap: 6px; background: none; border: 1.5px solid var(--border); border-radius: 100px; padding: 5px 12px; color: var(--text); font: 800 12.5px/1 inherit; font-family: inherit; cursor: pointer; }
+  .vs-err { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+  .vs-err:hover { background: color-mix(in srgb, var(--bad) 12%, transparent); }
+  .vs-err svg, .ver-volver svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .vr-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-top: 10px; }
+  .vr-cab b { font-weight: 900; }
+  #verRev .filtros { margin: 10px 0 4px; gap: 6px; }
+  #verRev .filtros button { padding: 6px 11px; font-size: 12.5px; }
+  .ver-sim.ancho .ver-nota { display: none; }
+  #verRevL .vacia { color: var(--dim); font-size: 13.5px; padding: 14px 0; }
   .rank li { border-radius: 14px; font-weight: 800; }
 
   /* ===== Toque Free Fire del inicio (letra cuadrada, fichas con degradé, etiquetas inclinadas,
@@ -1258,7 +1270,18 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
           <div class="ver-acc"><span id="verSimPdf" class="ver-pdf"></span><button type="button" class="btn sec mini rep" id="verSimEsc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span>Escanear ficha</span></button><a class="btn sec mini rep" id="verSimRep" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/></svg><span>Repetir</span></a></div>
           <p class="nota ver-nota">Descarga el PDF con su ficha óptica, rinde en papel y luego escanea la ficha: se califica sola y se guarda como un intento (no entra al ranking).</p>
           <div class="escaner" id="escaner" hidden></div>
-          <ul id="verSimL"></ul></dialog>
+          <ul id="verSimL"></ul>
+          <div id="verRev" hidden>
+            <button type="button" class="ver-volver" id="verRevVolver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Intentos</button>
+            <div class="vr-cab"><b id="verRevTit"></b><span class="vs-cib" id="verRevCib"></span></div>
+            <div class="filtros" id="verRevF">
+              <button type="button" data-f="mal" class="on">Incorrectas</button>
+              <button type="button" data-f="blanco">En blanco</button>
+              <button type="button" data-f="ok">Correctas</button>
+              <button type="button" data-f="todas">Todas</button>
+            </div>
+            <div id="verRevL"></div>
+          </div></dialog>
         <input type="file" id="fichaFoto" accept="image/*" capture="environment" hidden>
       </div>
     </div>
@@ -1897,6 +1920,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   let VER = null;   // { id, sim, preguntas (orden original), orden (orden del PDF) }
   function abrirVer(id, nom, escanear) {
     VER = { id };
+    $('verRev').hidden = true; $('verSimL').hidden = false; $('verSim').classList.remove('ancho');
     $('verSimTit').textContent = nom;
     $('verSimRep').href = 'simulacro.html?repetir=' + encodeURIComponent(id);
     $('verSimRep').hidden = !!PAPEL[id];
@@ -1904,20 +1928,65 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     $('verSimL').innerHTML = '<li class="vacia">Cargando…</li>';
     $('verSim').showModal();
     pintarIntentos(id);
-    const listo = cargarVer(id);
+    const listo = VER.listo = cargarVer(id);
     activarVer(escanear ? $('verSimEsc') : null);
     if (escanear) listo.then(() => empezarEscaner(), () => {});
   }
   function pintarIntentos(id) {
-    cliente().then(c => c.from('simulacro_intentos').select('puntaje,maximo,correctas,incorrectas,blancos,segundos,areas,creado').eq('simulacro', id).order('creado', { ascending: false }).limit(20))
+    const v = VER;
+    // «respuestas» existe desde supabase/199-simulacro-respuestas.sql; sin esa columna se lee como antes
+    const leer = (c, cols) => c.from('simulacro_intentos').select(cols).eq('simulacro', id).order('creado', { ascending: false }).limit(20);
+    const cols = 'puntaje,maximo,correctas,incorrectas,blancos,segundos,areas,creado';
+    return cliente().then(c => leer(c, cols + ',respuestas').then(r => r.error ? leer(c, cols) : r))
       .then(r => {
         if (r.error) throw r.error;
         const L = r.data || [];
+        if (VER !== v) return L;
+        v.ints = L;
         $('verSimL').innerHTML = !L.length ? '<li class="vacia">Todavía no hay intentos guardados.</li>' : L.map((x, i) => '<li><div class="vs-top"><span class="vs-n">Intento ' + (L.length - i) + '</span><span class="vs-f">' + fecha(x.creado) + ' · ' + (x.segundos ? Math.round(x.segundos / 60) + ' min' : 'en papel') + '</span><b class="vs-p">' + num1(+x.puntaje || 0) + '<small>/' + num1(+x.maximo || 0) + '</small></b></div>' +
           '<div class="vs-cib"><span class="g">✓ ' + (x.correctas || 0) + '</span><span class="r">✗ ' + (x.incorrectas || 0) + '</span><span class="n">– ' + (x.blancos || 0) + '</span></div>' +
-          (x.areas ? '<div class="vs-areas">' + AREAS.filter(a => x.areas[a.k]).map(a => '<span style="--c:' + a.c + '">' + esc(a.nom) + ' <b>' + num1(+x.areas[a.k].p || 0) + '</b></span>').join('') + '</div>' : '') + '</li>').join('');
+          (x.areas ? '<div class="vs-areas">' + AREAS.filter(a => x.areas[a.k]).map(a => '<span style="--c:' + a.c + '">' + esc(a.nom) + ' <b>' + num1(+x.areas[a.k].p || 0) + '</b></span>').join('') + '</div>' : '') +
+          (Array.isArray(x.respuestas) ? '<button type="button" class="vs-err" data-int="' + i + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>Ver errores</button>' : '') + '</li>').join('');
+        return L;
       })
-      .catch(() => { $('verSimL').innerHTML = '<li class="vacia">No se pudo cargar. Revisa tu conexión.</li>'; });
+      .catch(e => { $('verSimL').innerHTML = '<li class="vacia">No se pudo cargar. Revisa tu conexión.</li>'; throw e; });
+  }
+  // «Ver errores» de un intento: sus preguntas con la que marcaste y la correcta
+  let filtroVer = 'mal';
+  $('verSimL').addEventListener('click', e => { const b = e.target.closest('[data-int]'); if (b && VER && VER.ints) verErrores(+b.dataset.int, VER.ints); });
+  $('verRevVolver').addEventListener('click', () => { $('verRev').hidden = true; $('verSimL').hidden = false; $('verSim').classList.remove('ancho'); });
+  $('verRevF').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !VER || VER.rev == null) return;
+    filtroVer = b.dataset.f; pintarVerRev();
+  });
+  function verErrores(n, L) {
+    const v = VER, x = L[n];
+    $('verSimL').hidden = true; $('verRev').hidden = false; $('verSim').classList.add('ancho');
+    $('verRevTit').textContent = x ? 'Intento ' + (L.length - n) + ' · ' + fecha(x.creado) : '';
+    $('verRevCib').innerHTML = x ? '<span class="g">✓ ' + (x.correctas || 0) + '</span><span class="r">✗ ' + (x.incorrectas || 0) + '</span><span class="n">– ' + (x.blancos || 0) + '</span>' : '';
+    $('verRevF').hidden = !x;
+    if (!x) { $('verRevL').innerHTML = '<p class="vacia">Tus intentos anteriores no guardaron tus respuestas. Desde ahora, cada simulacro que termines o escanees las guarda y las verás aquí.</p>'; return; }
+    $('verRevL').innerHTML = '<p class="vacia">Cargando preguntas…</p>';
+    filtroVer = x.incorrectas ? 'mal' : x.blancos ? 'blanco' : 'todas';
+    (v.listo || cargarVer(v.id)).then(() => {
+      if (VER !== v) return;
+      // Las marcas van en el orden de simulacros.preguntas (si falta alguna pregunta, se alinea por su referencia)
+      const refs = (v.sim.preguntas || []).map(r => String(r).split('@')[0]), porRef = {};
+      refs.forEach((r, i) => { porRef[r] = x.respuestas[i]; });
+      v.rev = v.preguntas.map((q, i) => refs.length === v.preguntas.length ? x.respuestas[i] : porRef[q._id]);
+      v.rev = v.rev.map(r => typeof r === 'number' ? r : null);
+      pintarVerRev();
+    }, () => { $('verRevL').innerHTML = '<p class="vacia">No se pudieron cargar las preguntas.</p>'; });
+  }
+  function pintarVerRev() {
+    $('verRevF').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.f === filtroVer));
+    pintarRev($('verRevL'), VER.preguntas, VER.rev, filtroVer);
+  }
+  // La alternativa marcada, sin la mezcla del examen (así se puede revisar en el orden original)
+  function respOriginal(q, r) { return typeof r !== 'number' ? null : q && Array.isArray(q._orden) ? q._orden[r] : r; }
+  // Del escáner (orden del PDF) al orden de simulacros.preguntas
+  function respDeFicha() {
+    return VER.preguntas.map(q => { let i = VER.orden.indexOf(q); if (i < 0) i = VER.orden.findIndex(o => o._id === q._id); return i < 0 ? null : respOriginal(VER.orden[i], ESC.resp[i]); });
   }
   // Preguntas del simulacro en su orden original (sin mezclar alternativas): así el PDF y el escáner coinciden
   async function cargarVer(id) {
@@ -2025,7 +2094,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     total = Math.round(total * 10) / 10;
     const btn = $('escGuardar'); btn.disabled = true; btn.textContent = 'Guardando…';
     rpc('guardar_simulacro', { p: { id: VER.id, nombre: sim.nombre, ciclos: sim.ciclos, bloque: sim.bloque, carrera: sim.carrera, minutos: sim.minutos,
-      puntaje: total, maximo: max, correctas: C, incorrectas: I, blancos: B, segundos: 0, areas, personalizado: !!sim.personalizado, libre: !!sim.libre } })
+      puntaje: total, maximo: max, correctas: C, incorrectas: I, blancos: B, segundos: 0, areas, personalizado: !!sim.personalizado, libre: !!sim.libre,
+      respuestas: respDeFicha() } })
       .then(() => {
         $('escaner').innerHTML = '<div class="esc-res"><small>Tu puntaje</small><b>' + num1(total) + '<span>/' + num1(max) + '</span></b><div class="vs-cib"><span class="g">✓ ' + C + '</span><span class="r">✗ ' + I + '</span><span class="n">– ' + B + '</span></div>' +
           '<div class="vs-areas">' + AREAS.filter(a => areas[a.k].c + areas[a.k].i + areas[a.k].b).map(a => '<span style="--c:' + a.c + '">' + esc(a.nom) + ' <b>' + num1(areas[a.k].p) + '</b></span>').join('') + '</div>' +
@@ -2067,8 +2137,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
         caja.innerHTML = L.map(s => '<li><span class="mejor"><b>' + num1(+s.mejor || 0) + '</b><small>mejor</small></span><div><b>' + esc(s.nombre) + (s.libre ? '<span class="etq">Libre</span>' : s.personalizado ? '<span class="etq">Personalizado</span>' : '') + (PAPEL[s.id] ? '<span class="etq pdf">PDF</span>' : '') + '</b><small>' + esc((s.ciclos || []).join(', ')) + ' · ' +
           s.intentos + (s.intentos === 1 ? ' intento' : ' intentos') + ' · ' + fecha(s.actualizado) + '</small></div>' +
           '<button type="button" class="btn sec mini rep ver" data-ver="' + esc(s.id) + '" data-nom="' + esc(s.nombre) + '" aria-label="Ver intentos de ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Ver</span></button>' +
-          (PAPEL[s.id] ? '<button type="button" class="btn sec mini rep esc" data-ver="' + esc(s.id) + '" data-nom="' + esc(s.nombre) + '" data-escanear aria-label="Escanear la ficha de ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span>Escanear</span></button>'
-            : '<a class="btn sec mini rep" href="simulacro.html?repetir=' + encodeURIComponent(s.id) + '" aria-label="Repetir ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/></svg><span>Repetir</span></a>') + '</li>').join('');
+          // Repetir, Escanear y Ver errores van dentro del ojo
+          '</li>').join('');
       })
       .catch(() => { caja.innerHTML = '<li class="vacia">No se pudo cargar tu lista.</li>'; });
   }
@@ -2713,7 +2783,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     const p = {
       id: S.simId, nombre: S.nombre, ciclos: S.ciclos, bloque: S.bloque, carrera: S.carrera, minutos: S.minutos,
       preguntas: PREGS.map(q => q._id), puntaje: R.total, maximo: R.max, correctas: R.C, incorrectas: R.I, blancos: R.B,
-      segundos: S.segundos, areas: R.areas, personalizado: !!S.pers, libre: !!S.libre
+      segundos: S.segundos, areas: R.areas, personalizado: !!S.pers, libre: !!S.libre,
+      respuestas: PREGS.map((q, i) => respOriginal(q, S.resp[i]))
     };
     const clavePend = String(S.pdfId || S.inicio);
     const yaGuardado = S.guardado ? Promise.resolve(S.guardado) : rpc('guardar_simulacro', { p: p });
@@ -2911,12 +2982,14 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     const t = temaDe(q);
     return '<span>' + esc(a.nom + ' · ' + (NOMBRE[q._curso] || q._curso)) + '</span>' + (t ? '<small class="pt-t">' + esc(t) + '</small>' : '');
   }
-  function pintarRevision() {
-    const caja = $('revLista'); let html = '';
-    PREGS.forEach((q, i) => {
-      const r = S.resp[i], est = r == null ? 'blanco' : esClave(q, r) ? 'ok' : 'mal';
-      if (filtro !== 'todas' && filtro !== est) return;
-      const a = AREA_DE[q._curso], m = MCPregunta.armar(q.text, { lecPos: q.lecPos });
+  function pintarRevision() { pintarRev($('revLista'), PREGS, S.resp, filtro); }
+  // Lista de preguntas con la marcada y la correcta (al terminar y en «Ver errores» de Mis simulacros)
+  function pintarRev(caja, lista, resp, f) {
+    let html = '';
+    lista.forEach((q, i) => {
+      const r = resp[i], est = r == null ? 'blanco' : esClave(q, r) ? 'ok' : 'mal';
+      if (f !== 'todas' && f !== est) return;
+      const a = AREA_DE[q._curso] || { nom: '', c: 'var(--accent)' }, m = MCPregunta.armar(q.text, { lecPos: q.lecPos });
       html += '<div class="rev-item" data-i="' + i + '"><span class="preg-tag' + (temaDe(q) ? ' con-t' : '') + '" style="--c:' + a.c + '">' + tagHtml(a, q) + '</span>' +
         '<div class="preg-num">Pregunta ' + (i + 1) + '<span class="rev-est ' + est + '">' + { ok: ICO.ok + 'Correcta', mal: ICO.mal + 'Incorrecta', blanco: ICO.bl + 'En blanco' }[est] + '</span></div>' +
         '<div class="preg-txt">' + m.html + '</div>' + (q.graphic ? '<div class="preg-graf">' + grafico(q.graphic) + '</div>' : '') +
@@ -2924,7 +2997,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     });
     caja.innerHTML = html || '<p class="vacia">No hay preguntas en este grupo.</p>';
     caja.querySelectorAll('.rev-item').forEach(el => {
-      const q = PREGS[+el.dataset.i];
+      const q = lista[+el.dataset.i];
       MCPregunta.alternativas(el.querySelector('.alts'), q, MCPregunta.armar(q.text, {}));
     });
     renderMath(caja);
