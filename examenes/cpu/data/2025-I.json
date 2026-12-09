@@ -1,0 +1,2424 @@
+[
+  {
+    "num": "1",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2025-I",
+    "text": "Tipo de historieta que cuenta relatos detectivescos en los que se esconde la autoría de un crimen.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cómico o satírico"
+      },
+      {
+        "letter": "B",
+        "text": "De aventuras"
+      },
+      {
+        "letter": "C",
+        "text": "Policial"
+      },
+      {
+        "letter": "D",
+        "text": "Terror"
+      },
+      {
+        "letter": "E",
+        "text": "Infantil"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "2",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2025-I",
+    "text": "Organizador que grafica los departamentos de una organización, según su nivel de jerarquía, de esta manera evidencia la estructura y el modo de trabajar que tiene dicha organización.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Mapa conceptual"
+      },
+      {
+        "letter": "B",
+        "text": "Línea de tiempo"
+      },
+      {
+        "letter": "C",
+        "text": "Mapa mental"
+      },
+      {
+        "letter": "D",
+        "text": "Organigrama"
+      },
+      {
+        "letter": "E",
+        "text": "El peine"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "3",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2025-I",
+    "text": "Deben llevar tilde.\nI. Felizmente\nII. Estupidamente\nIII. Dificilmente\nIV. Sigilosamente\nV. Velozmente",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I, III"
+      },
+      {
+        "letter": "B",
+        "text": "I, II, V"
+      },
+      {
+        "letter": "C",
+        "text": "II, III"
+      },
+      {
+        "letter": "D",
+        "text": "IV, V"
+      },
+      {
+        "letter": "E",
+        "text": "I, II"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2025-I",
+    "text": "Señale la palabra que debe llevar tilde en la oración: Dijo que fue a Catacaos, mas no se si creerle.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "se"
+      },
+      {
+        "letter": "B",
+        "text": "fue"
+      },
+      {
+        "letter": "C",
+        "text": "que"
+      },
+      {
+        "letter": "D",
+        "text": "mas"
+      },
+      {
+        "letter": "E",
+        "text": "si"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2025-I",
+    "text": "Son representantes de la generación del 98.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Azorín – Gerardo Diego"
+      },
+      {
+        "letter": "B",
+        "text": "Federico García Lorca – Tomás Iriarte"
+      },
+      {
+        "letter": "C",
+        "text": "Antonio Machado – Pío Baroja"
+      },
+      {
+        "letter": "D",
+        "text": "Vicente Aleixandre – Pedro Salinas"
+      },
+      {
+        "letter": "E",
+        "text": "José Zorrilla – Jacinto Benavente"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2025-I",
+    "text": "La novela realista se inicia como una reacción a:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Los enciclopedistas franceses"
+      },
+      {
+        "letter": "B",
+        "text": "La literatura romántica"
+      },
+      {
+        "letter": "C",
+        "text": "Los cuentos moralistas"
+      },
+      {
+        "letter": "D",
+        "text": "La obra de los neoclásicos"
+      },
+      {
+        "letter": "E",
+        "text": "La literatura renacentista"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "BOHÍO",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Chabola"
+      },
+      {
+        "letter": "B",
+        "text": "Aduar"
+      },
+      {
+        "letter": "C",
+        "text": "Mansión"
+      },
+      {
+        "letter": "D",
+        "text": "Tártaro"
+      },
+      {
+        "letter": "E",
+        "text": "Gayola"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "DENOSTAR",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Injuriar"
+      },
+      {
+        "letter": "B",
+        "text": "Demandar"
+      },
+      {
+        "letter": "C",
+        "text": "Denuesto"
+      },
+      {
+        "letter": "D",
+        "text": "Honrar"
+      },
+      {
+        "letter": "E",
+        "text": "Densidad"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "SUPRESIÓN : APÓCOPE ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "ADICIÓN : HIPÉRBOLE"
+      },
+      {
+        "letter": "B",
+        "text": "ALTERACIÓN : HIPÉRBATON"
+      },
+      {
+        "letter": "C",
+        "text": "SIMPLIFICACIÓN : PLEONASMO"
+      },
+      {
+        "letter": "D",
+        "text": "ANÁLISIS : SÍNTESIS"
+      },
+      {
+        "letter": "E",
+        "text": "RESUMEN : PERÍFRASIS"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "CERA : LUSTRADORA ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "DENTÍFRICO : CEPILLO"
+      },
+      {
+        "letter": "B",
+        "text": "TIZA : MOTA"
+      },
+      {
+        "letter": "C",
+        "text": "RECOGEDOR : ESCOBA"
+      },
+      {
+        "letter": "D",
+        "text": "INHALAR : HILVANAR"
+      },
+      {
+        "letter": "E",
+        "text": "INTUIR : MENCIONAR"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "11",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "¿Qué alternativa continúa en la siguiente serie?\nZeus, Hera, Afrodita, Cronos, ______, Juno, Venus, ______.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Júpiter - Neptuno"
+      },
+      {
+        "letter": "B",
+        "text": "Júpiter - Plutón"
+      },
+      {
+        "letter": "C",
+        "text": "Neptuno - Júpiter"
+      },
+      {
+        "letter": "D",
+        "text": "Júpiter - Saturno"
+      },
+      {
+        "letter": "E",
+        "text": "Vulcano - Saturno"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "12",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "Determine la serie verbal compuesta solamente por SINÓNIMOS.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "eterno, duradero, perecedero, inmortal"
+      },
+      {
+        "letter": "B",
+        "text": "encomio, elogio, alabanza, vejación"
+      },
+      {
+        "letter": "C",
+        "text": "discurso, alocución, epítome, perorata"
+      },
+      {
+        "letter": "D",
+        "text": "ofrenta, injuria, baldón, vilipendio"
+      },
+      {
+        "letter": "E",
+        "text": "ostracismo, destierro, exilio, proscripción."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "13",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "Seleccione la alternativa en la que hay solo cohipónimos.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Papa, camote, palta, melón."
+      },
+      {
+        "letter": "B",
+        "text": "Martillo, alicate, moto, punzón."
+      },
+      {
+        "letter": "C",
+        "text": "Sofá, silla, taburete, sillón."
+      },
+      {
+        "letter": "D",
+        "text": "Trigo, arroz, vinagre, cebada."
+      },
+      {
+        "letter": "E",
+        "text": "Bota, mocasín, sandalia, toga."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "14",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "Determinar el tipo de palabras en el caso siguiente:\nI. Acético : Ascético\nII. Erecto : Erguido\nIII. Garrafal : Pequeño",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I. Homófonas, II. Antónimas, III. Sinónimas."
+      },
+      {
+        "letter": "B",
+        "text": "I. Parónimas, II. Sinónimas, III. Antónimas."
+      },
+      {
+        "letter": "C",
+        "text": "I. Homónimas, II. Antónimas, III. Sinónimas."
+      },
+      {
+        "letter": "D",
+        "text": "I. Homófonas, II. Sinónimas, III. Antónimas."
+      },
+      {
+        "letter": "E",
+        "text": "I. Homógrafas, II. Sinónimas, III. Antónimas."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "15",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "¿Qué concepto incluye en su definición a los demás conceptos?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "río"
+      },
+      {
+        "letter": "B",
+        "text": "agua"
+      },
+      {
+        "letter": "C",
+        "text": "cauce"
+      },
+      {
+        "letter": "D",
+        "text": "caudal"
+      },
+      {
+        "letter": "E",
+        "text": "corriente"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "16",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "Marca el concepto que está implicado en el resto de conceptos:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "hipotermia"
+      },
+      {
+        "letter": "B",
+        "text": "chompa"
+      },
+      {
+        "letter": "C",
+        "text": "ártico"
+      },
+      {
+        "letter": "D",
+        "text": "hielo"
+      },
+      {
+        "letter": "E",
+        "text": "frío"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "17",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "[TEXTO 1]\nMuchas personas bailan muy poco porque piensan que no saben. Ese miedo, no obstante, es infundado: la capacidad de seguir el ritmo es innata en los humanos. Moverse al son de la música ayuda a regenerar y mantener en forma el cuerpo y la mente. Bailar eleva el estado anímico y reduce el estrés, mejora la concentración y la memoria. Los bailarines aficionados afirman que después de danzar se sienten contentos, eufóricos, llenos de energía y, al mismo tiempo, relajados. El efecto antidepresivo se debe, al parecer, a que cuando bailamos se segrega una mayor cantidad de oxitocina, la hormona del apego y la felicidad, mientras que el nivel de cortisol, hormona del estrés, disminuye. Para el cerebro, bailar es como una especie de droga y actúa como tal en el sistema de recompensa cerebral. Bailar estimula el metabolismo, entrena el miocardio, aumenta la fuerza muscular a largo plazo, refuerza el sistema inmunitario y fomenta el bienestar psíquico. En suma, bailar es beneficioso para la salud física y psicológica.\n[/TEXTO]\nEl texto leído según la ubicación de la IDEA PRINCIPAL es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Sintetizante"
+      },
+      {
+        "letter": "B",
+        "text": "Encuadrado"
+      },
+      {
+        "letter": "C",
+        "text": "Paralelo"
+      },
+      {
+        "letter": "D",
+        "text": "Analizante"
+      },
+      {
+        "letter": "E",
+        "text": "Sintetizante-analizante"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "18",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "[TEXTO 1]\nMuchas personas bailan muy poco porque piensan que no saben. Ese miedo, no obstante, es infundado: la capacidad de seguir el ritmo es innata en los humanos. Moverse al son de la música ayuda a regenerar y mantener en forma el cuerpo y la mente. Bailar eleva el estado anímico y reduce el estrés, mejora la concentración y la memoria. Los bailarines aficionados afirman que después de danzar se sienten contentos, eufóricos, llenos de energía y, al mismo tiempo, relajados. El efecto antidepresivo se debe, al parecer, a que cuando bailamos se segrega una mayor cantidad de oxitocina, la hormona del apego y la felicidad, mientras que el nivel de cortisol, hormona del estrés, disminuye. Para el cerebro, bailar es como una especie de droga y actúa como tal en el sistema de recompensa cerebral. Bailar estimula el metabolismo, entrena el miocardio, aumenta la fuerza muscular a largo plazo, refuerza el sistema inmunitario y fomenta el bienestar psíquico. En suma, bailar es beneficioso para la salud física y psicológica.\n[/TEXTO]\nEn el texto se desarrolla principalmente el tema de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "los beneficios del baile"
+      },
+      {
+        "letter": "B",
+        "text": "la reducción del estrés"
+      },
+      {
+        "letter": "C",
+        "text": "la recompensa cerebral"
+      },
+      {
+        "letter": "D",
+        "text": "la hormona de la felicidad"
+      },
+      {
+        "letter": "E",
+        "text": "la reducción del baile"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "19",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "LA MITA\nI. El virrey Toledo tiene el ingrato privilegio histórico de haber organizado la mita.\nII. La mita constituyó la mayor forma de explotación del hombre.\nIII. Comprendía a los indígenas de 18 a 50 años, conocidos como mitimayos.\nIV. Estaban obligados a concurrir a los lugares señalados para prestar sus servicios personales.\nV. A cambio, percibían un mísero salario.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "II"
+      },
+      {
+        "letter": "B",
+        "text": "IV"
+      },
+      {
+        "letter": "C",
+        "text": "I"
+      },
+      {
+        "letter": "D",
+        "text": "V"
+      },
+      {
+        "letter": "E",
+        "text": "III"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "20",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "EL JUEGO\nI. El juego es más que un medio primigenio de expresión del niño.\nII. No es invención, sino imitación de lo que hay en su entorno de su realidad exterior.\nIII. El juego de papá y mamá refleja lo anterior.\nIV. Regularmente el niño posee caprichos y habitualmente los padres caen en el yerro de satisfacer dichos antojos.\nV. Por ello, el maestro debe buscar que el juego subsista en todas las formas de enseñanza, es decir, no buscar eliminarlo por ser relativamente distrayente.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "IV"
+      },
+      {
+        "letter": "B",
+        "text": "III"
+      },
+      {
+        "letter": "C",
+        "text": "I"
+      },
+      {
+        "letter": "D",
+        "text": "V"
+      },
+      {
+        "letter": "E",
+        "text": "II"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "21",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2025-I",
+    "text": "Si: $[a-1;\\,b+5\\rangle$ es un intervalo del C.S. de la expresión:\n$$\\sqrt{x^2-x-2}<5-x$$\nHallar: $2a^2+3b$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10"
+      },
+      {
+        "letter": "B",
+        "text": "$-1$"
+      },
+      {
+        "letter": "C",
+        "text": "5"
+      },
+      {
+        "letter": "D",
+        "text": "12"
+      },
+      {
+        "letter": "E",
+        "text": "11"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "22",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2025-I",
+    "text": "Determinar el valor \"m\" para que la suma de raíces de la ecuación:\n$$(m-5)x^2+(4-4m)x+m^2=0$$\nsea 5.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "21"
+      },
+      {
+        "letter": "B",
+        "text": "22"
+      },
+      {
+        "letter": "C",
+        "text": "20"
+      },
+      {
+        "letter": "D",
+        "text": "23"
+      },
+      {
+        "letter": "E",
+        "text": "24"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "23",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2025-I",
+    "text": "Si: $(a+b+c+d)^2=4(a+b)(c+d)$\nHallar: $\\sqrt[3(a+b)]{27^{c+d}}$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "2"
+      },
+      {
+        "letter": "C",
+        "text": "$\\sqrt[3]{3}$"
+      },
+      {
+        "letter": "D",
+        "text": "3"
+      },
+      {
+        "letter": "E",
+        "text": "$\\sqrt[3]{2}$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "24",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2025-I",
+    "text": "Reducir:\n$$\\sqrt[2x-6]{\\dfrac{\\sqrt[6]{2^{4x}}\\cdot\\sqrt[6]{2^{2x}}\\cdot2^{x}}{64}}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "$\\sqrt6$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\sqrt2$"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "2"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "25",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2025-I",
+    "text": "Si el conjunto $A=\\{x\\in\\mathbb{R}\\,/\\,|x|\\leq1\\}$ es el dominio de $f(x)=x^2-2x-1$.\nHalle el Ran $(f)$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$[-2;\\,2]$"
+      },
+      {
+        "letter": "B",
+        "text": "$[-1;\\,1]$"
+      },
+      {
+        "letter": "C",
+        "text": "$[-2;\\,0]$"
+      },
+      {
+        "letter": "D",
+        "text": "$[0;\\,2]$"
+      },
+      {
+        "letter": "E",
+        "text": "$[-1;\\,1\\rangle$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "26",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2025-I",
+    "text": "Hallar el valor real de\n$$J=\\sqrt[3]{20+14\\sqrt2}+\\sqrt[3]{20-14\\sqrt2}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "4"
+      },
+      {
+        "letter": "C",
+        "text": "9"
+      },
+      {
+        "letter": "D",
+        "text": "8"
+      },
+      {
+        "letter": "E",
+        "text": "10"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "27",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2025-I",
+    "text": "Si \"p\" y \"q\" son proposiciones falsas y verdaderas respectivamente. Señale los valores de verdad de:\nI. $\\sim[\\sim p\\vee\\sim q]\\rightarrow(r\\rightarrow\\sim t)$\nII. $\\sim[\\sim q\\rightarrow\\sim p]\\wedge[q\\rightarrow\\sim(p\\rightarrow r)]$\nIII. $(p\\vee q)\\,\\Delta\\,p$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "VVV"
+      },
+      {
+        "letter": "B",
+        "text": "VFV"
+      },
+      {
+        "letter": "C",
+        "text": "VFF"
+      },
+      {
+        "letter": "D",
+        "text": "VVF"
+      },
+      {
+        "letter": "E",
+        "text": "FFV"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "28",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2025-I",
+    "text": "La proposición: \"Si el conocimiento es hipotético, se prueba; y si se prueba, entonces es eficaz. Luego, es eficaz cuando es hipotético\", simbólicamente es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$[(p\\rightarrow q)\\wedge(q\\rightarrow r)]\\wedge(r\\rightarrow q)$"
+      },
+      {
+        "letter": "B",
+        "text": "$[(p\\rightarrow q)\\wedge(q\\rightarrow r)]\\rightarrow(p\\rightarrow r)$"
+      },
+      {
+        "letter": "C",
+        "text": "$[(p\\rightarrow q)\\wedge(q\\rightarrow r)]\\rightarrow(r\\rightarrow p)$"
+      },
+      {
+        "letter": "D",
+        "text": "$[(p\\wedge q)\\wedge(q\\rightarrow r)]\\rightarrow(r\\rightarrow p)$"
+      },
+      {
+        "letter": "E",
+        "text": "$[(p\\rightarrow q)\\wedge(q\\rightarrow r)]\\vee(p\\rightarrow r)$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "29",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2025-I",
+    "text": "Se coloca 10 000 dólares al 5 % con capitalización continua; en dos años, el interés obtenido en dólares es $(e^{0,1}=1,105)$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "720"
+      },
+      {
+        "letter": "B",
+        "text": "730"
+      },
+      {
+        "letter": "C",
+        "text": "1050"
+      },
+      {
+        "letter": "D",
+        "text": "975"
+      },
+      {
+        "letter": "E",
+        "text": "1052"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "30",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2025-I",
+    "text": "Calcule la cantidad de divisores comunes que tienen 2160, 5400 y 7560.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "16"
+      },
+      {
+        "letter": "B",
+        "text": "24"
+      },
+      {
+        "letter": "C",
+        "text": "32"
+      },
+      {
+        "letter": "D",
+        "text": "30"
+      },
+      {
+        "letter": "E",
+        "text": "48"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "31",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2025-I",
+    "text": "En la figura mostrada calcular \"X\".\n[IMG:assets/img/examen-cpu/2025-I/t31-qplsveik1e.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "50°"
+      },
+      {
+        "letter": "B",
+        "text": "55°"
+      },
+      {
+        "letter": "C",
+        "text": "60°"
+      },
+      {
+        "letter": "D",
+        "text": "65°"
+      },
+      {
+        "letter": "E",
+        "text": "70°"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "32",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2025-I",
+    "text": "En el gráfico mostrado: $AP=6$; $BQ=1$ y $PQ=3$. Hallar $PC$.\n[IMG-DER:assets/img/examen-cpu/2025-I/t32-qplsvrwnmx.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$2\\sqrt5$"
+      },
+      {
+        "letter": "B",
+        "text": "$2\\sqrt3$"
+      },
+      {
+        "letter": "C",
+        "text": "3"
+      },
+      {
+        "letter": "D",
+        "text": "$2\\sqrt2$"
+      },
+      {
+        "letter": "E",
+        "text": "$3\\sqrt2$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "33",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2025-I",
+    "text": "Calcular el área de la región sombreada:\n[IMG-DER:assets/img/examen-cpu/2025-I/t33-qplsv77l29.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$2\\pi ab$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\pi ab$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\pi ab/2$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\pi ab/4$"
+      },
+      {
+        "letter": "E",
+        "text": "$4\\pi ab$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "34",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2025-I",
+    "text": "Hallar la ecuación de la circunferencia.\n[IMG-DER:assets/img/examen-cpu/2025-I/t34-qplsvf61m7.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$(x-2)^2+(y-4)^2=25$"
+      },
+      {
+        "letter": "B",
+        "text": "$(x-4)^2+(y-3)^2=25$"
+      },
+      {
+        "letter": "C",
+        "text": "$(x-1)^2+(y-1)^2=1$"
+      },
+      {
+        "letter": "D",
+        "text": "$(x+1)^2+(y+1)^2=1$"
+      },
+      {
+        "letter": "E",
+        "text": "$(x+4)^2+(y+3)^2=16$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "35",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2025-I",
+    "text": "Siendo: $\\text{sen}\\,x+\\cos x=n$\nHallar $C=\\tan x+\\cot x$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\dfrac{2}{n^2-1}$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\dfrac{1}{n^2-1}$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\dfrac{2}{n^2+1}$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\dfrac{2}{n^2+1}$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\dfrac{2n}{n^2+1}$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "36",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2025-I",
+    "text": "En la figura, $CB=3\\sqrt7$, $m\\angle CAB=120°$.\nCalcular $\\left(\\dfrac{b+c}{3}\\right)$; si $b^2+c^2=45$\n[IMG:assets/img/examen-cpu/2025-I/t36-qplsv5ooym.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "2"
+      },
+      {
+        "letter": "C",
+        "text": "3"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "5"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "37",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2025-I",
+    "text": "Dada la siguiente tabla de frecuencias con ancho de clase constante. ¿Cuántos valores están comprendidos entre 16 y 20?\n| Iᵢ | fᵢ | Fᵢ |\n|---|---|---|\n| [ $28\\cos60°$ – > | $x+3$ |   |\n| [  –  > | $x-2$ |   |\n| [  –  > | $x+8$ | 45 |\n| [  –  > | $x-1$ |   |\n| [  – $40\\,\\text{sen}\\,37°$ > | $x+9$ |   |",
+    "options": [
+      {
+        "letter": "A",
+        "text": "26"
+      },
+      {
+        "letter": "B",
+        "text": "27"
+      },
+      {
+        "letter": "C",
+        "text": "28"
+      },
+      {
+        "letter": "D",
+        "text": "29"
+      },
+      {
+        "letter": "E",
+        "text": "30"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "38",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2025-I",
+    "text": "En el gráfico se indica los resultados obtenidos en una encuesta realizada a un grupo de aficionados del fútbol peruano con la finalidad de determinar las edades de dichos aficionados que alientan a los equipos que intervienen en el torneo apertura 2024.\n[GRÁFICO: histograma]\nx: 16, 18, 20, 22, 24\nalturas: 30, 45, 20, 5\neje x: Edades\neje y: fᵢ\n[/GRÁFICO]\nSe desea determinar el valor de la varianza de los pesos de los aficionados.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2,6"
+      },
+      {
+        "letter": "B",
+        "text": "2,7"
+      },
+      {
+        "letter": "C",
+        "text": "2,8"
+      },
+      {
+        "letter": "D",
+        "text": "2,9"
+      },
+      {
+        "letter": "E",
+        "text": "3,0"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "39",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2025-I",
+    "text": "Si la siguiente distribución de frecuencias es simétrica. Calcule la media aritmética.\n| Iᵢ | fᵢ | Fᵢ | hᵢ |\n|---|---|---|---|\n| [12 – 18> | 12 |   |   |\n| [18 – 24> |   |   |   |\n| [24 – 30> |   |   | 0,20 |\n| [30 – 36> | 8 |   |   |\n| [36 – 42> |   | 50 |   |",
+    "options": [
+      {
+        "letter": "A",
+        "text": "18"
+      },
+      {
+        "letter": "B",
+        "text": "27"
+      },
+      {
+        "letter": "C",
+        "text": "34"
+      },
+      {
+        "letter": "D",
+        "text": "32"
+      },
+      {
+        "letter": "E",
+        "text": "26"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "40",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2025-I",
+    "text": "En una caja hay 3 corbatas americanas, 4 corbatas inglesas y 5 corbatas nacionales. Determinar de cuántas maneras diferentes puede elegirse 3 corbatas de modo que haya una de cada tipo: americana, inglesa y nacional.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "12!"
+      },
+      {
+        "letter": "B",
+        "text": "5!"
+      },
+      {
+        "letter": "C",
+        "text": "4!"
+      },
+      {
+        "letter": "D",
+        "text": "$\\dfrac{5!}{2}$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\dfrac{12!}{2}$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "41",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2025-I",
+    "text": "Son factores, condiciones o características de la Tierra primitiva prebiótica.\n1. Atmósfera reductora sin oxígeno.\n2. Altas temperaturas, rayos UV e intensa actividad eléctrica.\n3. Presencia de metano, hidrógeno y amoniaco.\n4. Presencia de vapores de agua.\nSon ciertas:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 y 2"
+      },
+      {
+        "letter": "B",
+        "text": "2 y 4"
+      },
+      {
+        "letter": "C",
+        "text": "Solo 1"
+      },
+      {
+        "letter": "D",
+        "text": "Todas"
+      },
+      {
+        "letter": "E",
+        "text": "1, 2 y 3"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "42",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2025-I",
+    "text": "Las enzimas, mayoría de hormonas y muchos componentes estructurales de la célula son:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Proteínas"
+      },
+      {
+        "letter": "B",
+        "text": "Grasas"
+      },
+      {
+        "letter": "C",
+        "text": "Lípidos"
+      },
+      {
+        "letter": "D",
+        "text": "Ácidos nucleicos"
+      },
+      {
+        "letter": "E",
+        "text": "Esteroides"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "43",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2025-I",
+    "text": "Sobre los virus es verdadero, excepto:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Los ribovirus tienen RNA"
+      },
+      {
+        "letter": "B",
+        "text": "Los desoxirribovirus tienen DNA"
+      },
+      {
+        "letter": "C",
+        "text": "Presentan cápside formada por capsómeros"
+      },
+      {
+        "letter": "D",
+        "text": "En el lítico hay replicación viral"
+      },
+      {
+        "letter": "E",
+        "text": "Presentan como genoma al RNA y DNA juntos"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "44",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2025-I",
+    "text": "Los organismos que usan como fuente de alimento a los herbívoros, son llamados:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Consumidores primarios"
+      },
+      {
+        "letter": "B",
+        "text": "Consumidores secundarios"
+      },
+      {
+        "letter": "C",
+        "text": "Desintegradores"
+      },
+      {
+        "letter": "D",
+        "text": "Productores"
+      },
+      {
+        "letter": "E",
+        "text": "Consumidores terciarios"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "45",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2025-I",
+    "text": "Son características de la membrana celular, excepto:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Autosellado"
+      },
+      {
+        "letter": "B",
+        "text": "Asimetría"
+      },
+      {
+        "letter": "C",
+        "text": "Sinéresis"
+      },
+      {
+        "letter": "D",
+        "text": "Semipermeabilidad"
+      },
+      {
+        "letter": "E",
+        "text": "Fluidez"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "46",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2025-I",
+    "text": "Las fibras vegetales son importantes porque mejoran la motilidad gastrointestinal y están compuestas principalmente de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Celulosa"
+      },
+      {
+        "letter": "B",
+        "text": "Glucógeno"
+      },
+      {
+        "letter": "C",
+        "text": "Almidón"
+      },
+      {
+        "letter": "D",
+        "text": "Quitina"
+      },
+      {
+        "letter": "E",
+        "text": "Amilopectina"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "47",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2025-I",
+    "text": "Dar el número de electrones que se encuentran en el tercer nivel (n = 3) para un elemento que tiene 25 electrones.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "13"
+      },
+      {
+        "letter": "B",
+        "text": "11"
+      },
+      {
+        "letter": "C",
+        "text": "9"
+      },
+      {
+        "letter": "D",
+        "text": "15"
+      },
+      {
+        "letter": "E",
+        "text": "17"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "48",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2025-I",
+    "text": "Indique el hidróxido mal nombrado.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Co(OH)₃ : Hidróxido de cobalto (III)"
+      },
+      {
+        "letter": "B",
+        "text": "Ba(OH)₂ : Hidróxido de bario"
+      },
+      {
+        "letter": "C",
+        "text": "LiOH : Hidróxido de litio"
+      },
+      {
+        "letter": "D",
+        "text": "Cr(OH)₃ : Hidróxido cromoso"
+      },
+      {
+        "letter": "E",
+        "text": "Fe(OH)₃ : Hidróxido férrico"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "49",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2025-I",
+    "text": "Si 650 gramos de zinc$_{(s)}$ se disuelven en 365 gramos de ácido clorhídrico se produce la reacción:\n$$\\text{Zn}_{(s)}+2\\text{HCl}_{(ac)}\\rightarrow\\text{ZnCl}_{2(ac)}+\\text{H}_{2(g)}$$\n¿Cuántos moles de ZnCl₂ se obtiene?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "2"
+      },
+      {
+        "letter": "C",
+        "text": "3"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "5"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "50",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2025-I",
+    "text": "Indique el nombre correcto del siguiente alcano:\n[IMG:assets/img/examen-cpu/2025-I/t50-qplsvul2kg.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3-metil-4-etilhexano"
+      },
+      {
+        "letter": "B",
+        "text": "4-etil-3-metilhexano"
+      },
+      {
+        "letter": "C",
+        "text": "4-metil-3-etilhexano"
+      },
+      {
+        "letter": "D",
+        "text": "3-etil-4-metilhexano"
+      },
+      {
+        "letter": "E",
+        "text": "2-etil-4-metilhexano"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "51",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2025-I",
+    "text": "¿Cuánto volumen (mL) de solución de alcohol al 0,2 % se puede preparar con 2 gotas de alcohol?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "50 mL"
+      },
+      {
+        "letter": "B",
+        "text": "100 mL"
+      },
+      {
+        "letter": "C",
+        "text": "70 mL"
+      },
+      {
+        "letter": "D",
+        "text": "75 mL"
+      },
+      {
+        "letter": "E",
+        "text": "90 mL"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "52",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2025-I",
+    "text": "Para obtener una cetona cíclica es necesario oxidar:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Un alcohol secundario"
+      },
+      {
+        "letter": "B",
+        "text": "Un alcohol primario"
+      },
+      {
+        "letter": "C",
+        "text": "Un alcohol terciario"
+      },
+      {
+        "letter": "D",
+        "text": "Un alcohol secundario cíclico"
+      },
+      {
+        "letter": "E",
+        "text": "Un alcohol terciario cíclico"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "53",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2025-I",
+    "text": "En el sistema vectorial mostrado, la resultante es nula. Halle la medida del ángulo $\\theta$ y el módulo del vector $\\vec{F}$.\n[IMG-DER:assets/img/examen-cpu/2025-I/t53-qplsvcmm1f.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "30° y 15"
+      },
+      {
+        "letter": "B",
+        "text": "37° y 15"
+      },
+      {
+        "letter": "C",
+        "text": "37° y 20"
+      },
+      {
+        "letter": "D",
+        "text": "37° y 25"
+      },
+      {
+        "letter": "E",
+        "text": "53° y 15"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "54",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2025-I",
+    "text": "A partir del siguiente gráfico determina:\n• La máxima altura alcanzada.\n• El tiempo que demora para lograr esa altura.\nDesprecie la resistencia del aire.\n[IMG:assets/img/examen-cpu/2025-I/t54-qplsvgjtn7.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "300 m y 5 s"
+      },
+      {
+        "letter": "B",
+        "text": "300 m y 8 s"
+      },
+      {
+        "letter": "C",
+        "text": "320 m y 6 s"
+      },
+      {
+        "letter": "D",
+        "text": "320 m y 8 s"
+      },
+      {
+        "letter": "E",
+        "text": "400 m y 5 s"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "55",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2025-I",
+    "text": "Si el sistema mostrado es dejado en libertad, ¿luego de cuántos segundos el bloque de 4 kg llega al piso? $(g=10\\ m/s^2)$\n[IMG-DER:assets/img/examen-cpu/2025-I/t55-qplsver7qy.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 s"
+      },
+      {
+        "letter": "B",
+        "text": "2 s"
+      },
+      {
+        "letter": "C",
+        "text": "3 s"
+      },
+      {
+        "letter": "D",
+        "text": "4 s"
+      },
+      {
+        "letter": "E",
+        "text": "5 s"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "56",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2025-I",
+    "text": "En la figura el diámetro del tubo de la sección (1) y (2) es de 4 cm y 8 cm respectivamente. Si por la sección (1) fluye el agua a razón de 8 m/s, calcule la rapidez por la sección (2).\n[IMG:assets/img/examen-cpu/2025-I/t56-qplsvkwf81.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$2\\ m/s$"
+      },
+      {
+        "letter": "B",
+        "text": "$3\\ m/s$"
+      },
+      {
+        "letter": "C",
+        "text": "$5\\ m/s$"
+      },
+      {
+        "letter": "D",
+        "text": "$4\\ m/s$"
+      },
+      {
+        "letter": "E",
+        "text": "$6\\ m/s$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "57",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2025-I",
+    "text": "Son los menos abundantes de todos los leucocitos.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Neutrófilos"
+      },
+      {
+        "letter": "B",
+        "text": "Basófilos"
+      },
+      {
+        "letter": "C",
+        "text": "Eosinófilos"
+      },
+      {
+        "letter": "D",
+        "text": "Linfocitos"
+      },
+      {
+        "letter": "E",
+        "text": "Monocitos"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "58",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2025-I",
+    "text": "Ante un sangrado, la primera respuesta del organismo es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Agregabilidad plaquetaria"
+      },
+      {
+        "letter": "B",
+        "text": "Activación de los factores de coagulación"
+      },
+      {
+        "letter": "C",
+        "text": "Vasoespasmo"
+      },
+      {
+        "letter": "D",
+        "text": "Fibrinólisis"
+      },
+      {
+        "letter": "E",
+        "text": "Vasodilatación"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "59",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2025-I",
+    "text": "Las arterias son vasos sanguíneos que nacen en el corazón específicamente en el (las):",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ventrículo izquierdo"
+      },
+      {
+        "letter": "B",
+        "text": "Ventrículo derecho"
+      },
+      {
+        "letter": "C",
+        "text": "Aurículas derecha"
+      },
+      {
+        "letter": "D",
+        "text": "A y B"
+      },
+      {
+        "letter": "E",
+        "text": "A y C"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "60",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2025-I",
+    "text": "Recibir y drenar orina hacia los uréteres es la función que cumple la siguiente vía urinaria:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Uretra"
+      },
+      {
+        "letter": "B",
+        "text": "Cálices"
+      },
+      {
+        "letter": "C",
+        "text": "Túbulo renal"
+      },
+      {
+        "letter": "D",
+        "text": "Vejiga urinaria"
+      },
+      {
+        "letter": "E",
+        "text": "Pelvis renal"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "61",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2025-I",
+    "text": "Sus investigaciones permitieron fechar a Bandurria como un sitio correspondiente al periodo arcaico tardío.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Alfredo Torero"
+      },
+      {
+        "letter": "B",
+        "text": "Ruth Shady"
+      },
+      {
+        "letter": "C",
+        "text": "Rosa Fung"
+      },
+      {
+        "letter": "D",
+        "text": "Domingo Torero"
+      },
+      {
+        "letter": "E",
+        "text": "Alejandro Chu Barrera"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "62",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2025-I",
+    "text": "Las características militaristas de Moche y Nazca la podemos observar en:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Templos y palacios"
+      },
+      {
+        "letter": "B",
+        "text": "Murales y canales"
+      },
+      {
+        "letter": "C",
+        "text": "Acueductos y canales"
+      },
+      {
+        "letter": "D",
+        "text": "Murales y cabezas de trofeo"
+      },
+      {
+        "letter": "E",
+        "text": "Templos y líneas de Nazca"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "63",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2025-I",
+    "text": "El concepto de civilización y con ello de vida civilizada, toma como referencia de desarrollo a:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La división de clases"
+      },
+      {
+        "letter": "B",
+        "text": "El Estado"
+      },
+      {
+        "letter": "C",
+        "text": "La alta cultura"
+      },
+      {
+        "letter": "D",
+        "text": "La ciudad"
+      },
+      {
+        "letter": "E",
+        "text": "Las reglas sociales"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "64",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2025-I",
+    "text": "La base principal de las actuales teorías sobre el origen de la vida la encontramos en los trabajos del investigador soviético:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Miller"
+      },
+      {
+        "letter": "B",
+        "text": "Darwin"
+      },
+      {
+        "letter": "C",
+        "text": "Oparin"
+      },
+      {
+        "letter": "D",
+        "text": "Wallace"
+      },
+      {
+        "letter": "E",
+        "text": "Lamarck"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "65",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2025-I",
+    "text": "Este principio establece que los hechos o fenómenos geográficos guardan permanente relación para su ocurrencia. Con este principio se puede establecer que los fenómenos geográficos deben ser observados sistemáticamente.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Actividad - conexión"
+      },
+      {
+        "letter": "B",
+        "text": "Conexión - relación"
+      },
+      {
+        "letter": "C",
+        "text": "Comparación"
+      },
+      {
+        "letter": "D",
+        "text": "Localización"
+      },
+      {
+        "letter": "E",
+        "text": "Descripción"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "66",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2025-I",
+    "text": "Escribió el \"Libro Memorias Geográficas y Medidas de la Tierra\" cuando midió la circunferencia de la Tierra:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hiparco"
+      },
+      {
+        "letter": "B",
+        "text": "Pompilio"
+      },
+      {
+        "letter": "C",
+        "text": "Sócrates"
+      },
+      {
+        "letter": "D",
+        "text": "Ptolomeo"
+      },
+      {
+        "letter": "E",
+        "text": "Eratóstenes"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "67",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2025-I",
+    "text": "Los planetoides se encuentran entre:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Marte - Venus"
+      },
+      {
+        "letter": "B",
+        "text": "Saturno - Urano"
+      },
+      {
+        "letter": "C",
+        "text": "Neptuno - Urano"
+      },
+      {
+        "letter": "D",
+        "text": "Marte - Júpiter"
+      },
+      {
+        "letter": "E",
+        "text": "Tierra - Venus"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "68",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2025-I",
+    "text": "El límite entre los planetas interiores y exteriores, lo establecen los:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Meteoritos y meteoroides"
+      },
+      {
+        "letter": "B",
+        "text": "Asteroides y planetoides"
+      },
+      {
+        "letter": "C",
+        "text": "Planetas y satélites"
+      },
+      {
+        "letter": "D",
+        "text": "Satélites y cometas"
+      },
+      {
+        "letter": "E",
+        "text": "Planetoides y ceres"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "69",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2025-I",
+    "text": "Ernst Kretschmer desarrolló una teoría de personalidad que:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Explica la forma de ser por la contextura física y las patologías mentales."
+      },
+      {
+        "letter": "B",
+        "text": "Define la personalidad por las patologías infantiles y los estudios mentales."
+      },
+      {
+        "letter": "C",
+        "text": "Fundamenta nuestra forma de ser por la forma corporal y nuestra inteligencia."
+      },
+      {
+        "letter": "D",
+        "text": "Detalla los elementos internos de la personalidad según cada biotipo."
+      },
+      {
+        "letter": "E",
+        "text": "Analiza la personalidad en tres componentes según la forma corporal."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "70",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2025-I",
+    "text": "Marque la alternativa que representa un término que no se relaciona con los tipos de aprendizaje.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Motor"
+      },
+      {
+        "letter": "B",
+        "text": "Cognitivo"
+      },
+      {
+        "letter": "C",
+        "text": "Afectivo"
+      },
+      {
+        "letter": "D",
+        "text": "Perceptivo"
+      },
+      {
+        "letter": "E",
+        "text": "Social"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "71",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2025-I",
+    "text": "Es una característica de la senectud:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Progresa profesionalmente"
+      },
+      {
+        "letter": "B",
+        "text": "Aprende a convivir con su cónyuge"
+      },
+      {
+        "letter": "C",
+        "text": "Disminuye su memoria a corto plazo"
+      },
+      {
+        "letter": "D",
+        "text": "Se preocupa por su futuro."
+      },
+      {
+        "letter": "E",
+        "text": "Alcanza su máximo vigor físico"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "72",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2025-I",
+    "text": "El alumno Juanito tiene dificultades para memorizar el contenido tratado en clase, pero Juanito también sustenta que el maestro no se deja entender en su explicación. Frente a este hecho, ¿qué rama de la Psicología debe dar solución?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Psicología clínica"
+      },
+      {
+        "letter": "B",
+        "text": "Psicología organizacional"
+      },
+      {
+        "letter": "C",
+        "text": "Psicología laboral"
+      },
+      {
+        "letter": "D",
+        "text": "Psicología educativa"
+      },
+      {
+        "letter": "E",
+        "text": "Psicología familiar"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "73",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2025-I",
+    "text": "Se encarga de estudiar la naturaleza del hombre, el origen y el sentido de la existencia del hombre en el mundo, es estudiado por la disciplina filosófica:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Epistemología"
+      },
+      {
+        "letter": "B",
+        "text": "Antropología"
+      },
+      {
+        "letter": "C",
+        "text": "Gnoseología"
+      },
+      {
+        "letter": "D",
+        "text": "Ética"
+      },
+      {
+        "letter": "E",
+        "text": "Axiología"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "74",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2025-I",
+    "text": "Autor de la obra \"El Leviatán\":",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Descartes"
+      },
+      {
+        "letter": "B",
+        "text": "Hume"
+      },
+      {
+        "letter": "C",
+        "text": "Spinoza"
+      },
+      {
+        "letter": "D",
+        "text": "Leibniz"
+      },
+      {
+        "letter": "E",
+        "text": "Hobbes"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "75",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2025-I",
+    "text": "La teoría económica se divide en:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Economía positiva y economía normativa."
+      },
+      {
+        "letter": "B",
+        "text": "Economía descriptiva y economía normativa."
+      },
+      {
+        "letter": "C",
+        "text": "Microeconomía y macroeconomía."
+      },
+      {
+        "letter": "D",
+        "text": "Economía normativa y política económica."
+      },
+      {
+        "letter": "E",
+        "text": "Teoría de los precios y teoría de la demanda."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "76",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2025-I",
+    "text": "La situación del mercado donde existen pocos productores de un servicio y muchos consumidores se llaman:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Monopolio."
+      },
+      {
+        "letter": "B",
+        "text": "Monopsonio."
+      },
+      {
+        "letter": "C",
+        "text": "Duopolio."
+      },
+      {
+        "letter": "D",
+        "text": "Oligopsonio."
+      },
+      {
+        "letter": "E",
+        "text": "Oligopolio."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "77",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2025-I",
+    "text": "Los derechos económicos, sociales y culturales son de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Primera generación"
+      },
+      {
+        "letter": "B",
+        "text": "Segunda generación"
+      },
+      {
+        "letter": "C",
+        "text": "Tercera generación"
+      },
+      {
+        "letter": "D",
+        "text": "Cuarta generación"
+      },
+      {
+        "letter": "E",
+        "text": "Ciberespacio"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "78",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2025-I",
+    "text": "La Declaración Universal de los Derechos Humanos fue aprobada y proclamada por la Asamblea General de las Naciones Unidas el 10 de diciembre de ……. en la ciudad de ………",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1945 – Ginebra"
+      },
+      {
+        "letter": "B",
+        "text": "1948 – París"
+      },
+      {
+        "letter": "C",
+        "text": "1914 – Washington"
+      },
+      {
+        "letter": "D",
+        "text": "1945 – Nueva York"
+      },
+      {
+        "letter": "E",
+        "text": "1999 – París"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "79",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2025-I",
+    "text": "No es requisito para la celebración de un matrimonio:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Dos testigos cada uno, que lo conozcan como mínimo desde 3 años."
+      },
+      {
+        "letter": "B",
+        "text": "Copia certificada de las partidas de nacimiento."
+      },
+      {
+        "letter": "C",
+        "text": "Prueba domiciliaria"
+      },
+      {
+        "letter": "D",
+        "text": "Certificado médico no anterior a treinta días."
+      },
+      {
+        "letter": "E",
+        "text": "Tener como mínimo 16 años."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "80",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2025-I",
+    "text": "El derecho de conceder indultos y conmutar penas le corresponde al:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Presidente del INEI"
+      },
+      {
+        "letter": "B",
+        "text": "Presidente de la República"
+      },
+      {
+        "letter": "C",
+        "text": "Fiscal de la Nación"
+      },
+      {
+        "letter": "D",
+        "text": "Ministro de Justicia"
+      },
+      {
+        "letter": "E",
+        "text": "Premier"
+      }
+    ],
+    "correct": null
+  }
+]
