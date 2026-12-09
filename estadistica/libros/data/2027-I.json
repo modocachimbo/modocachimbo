@@ -523,7 +523,7 @@
         "correct": 3
       },
       {
-        "text": "En el siguiente histograma de ancho de clase común, se muestra los resultados de una encuesta. Se pide estimar la cantidad de personas que hay en el intervalo $\\left[\\frac{2a+b}{3},\\ \\frac{2c+d}{3}\\right]$ si la población es de 9000 personas.\n[GRÁFICO DERECHA: histograma]\neje x: Sueldo\neje y: N° de personas\nx: a, b, c, d, e, f\nalturas: n, 7n, 15n, 4n, 3n\n[/GRÁFICO]",
+        "text": "En el siguiente histograma de ancho de clase común, se muestra los resultados de una encuesta. Se pide estimar la cantidad de personas que hay en el intervalo $\\left[\\frac{2a+b}{3},\\ \\frac{2c+d}{3}\\right]$ si la población es de 9000 personas.\n[GRÁFICO: histograma]\neje x: Sueldo\neje y: N° de personas\nx: a, b, c, d, e, f\nalturas: n, 7n, 15n, 4n, 3n\n[/GRÁFICO]",
         "topic": "Estadística · Gráficos estadísticos",
         "options": [
           {
