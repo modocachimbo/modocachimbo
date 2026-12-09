@@ -179,7 +179,11 @@
   function sigCancion(paso) {
     var p = pista(); if (!p) return;
     var cs = p.l.canciones, i = cs.indexOf(p.c), j = (i + paso + cs.length) % cs.length;
-    if (E.rep === 'azar' && cs.length > 1) do { j = Math.floor(Math.random() * cs.length); } while (j === i);
+    if (E.rep === 'azar') {
+      // Al azar mezcla TODO: Mis MP3 y todos los álbumes
+      var todo = []; todas().forEach(function (l) { todo = todo.concat(l.canciones); });
+      if (todo.length > 1) { var k; do { k = todo[Math.floor(Math.random() * todo.length)]; } while (k.id === p.c.id); E.can = k.id; E.pos = 0; guardar(); tocar(); return; }
+    }
     E.can = cs[j].id; E.pos = 0; guardar(); tocar();
   }
   function medios(x) {
