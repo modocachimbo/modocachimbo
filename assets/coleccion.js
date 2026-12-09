@@ -144,13 +144,6 @@
     // La V de verificado: solo para influencers (supabase/67-verificado-influencers.sql)
     { id: 'pin-verificado', espacio: 'pines', nom: 'Verificado', rareza: 'legendario', regla: { tipo: 'grupo', g: 'influencer' }, img: BASE + 'assets/pines/verificado-v2.webp', suelto: true, pin: ['', '#1a2206', '#E4FF3A'], desc: 'La V de verificado de Modo Cachimbo.' }
   ];
-  // El búho clásico lleva el nombre del personaje del alumno: Nova (varón o sin dato) o Astra (mujer)
-  function esAstra() { return !!(window.MCAuth && MCAuth.mascota && MCAuth.mascota() === 'astra'); }
-  (function () {
-    var c = CATALOGO.filter(function (x) { return x.id === 'buho-clasico'; })[0]; if (!c) return;
-    Object.defineProperty(c, 'nom', { get: function () { return esAstra() ? 'Astra' : 'Nova'; } });
-    Object.defineProperty(c, 'desc', { get: function () { return (esAstra() ? 'Astra' : 'Nova') + ', la mascota de Modo Cachimbo.'; } });
-  })();
   // Temporadas de premios por rango: una por semana. Si en esa semana llegas a un rango, ganas su
   // foto de perfil, su banner y su marco de esa temporada (regla rango con sem = lunes de esa semana).
   // Imágenes: assets/temporadas/<t>/<rango>-foto|banner|marco.webp (el marco es un dibujo con alas o corona
@@ -517,7 +510,6 @@
     // El antiguo: el búho del logo (assets/buho.js)
     if (x.id === 'buho-antiguo' && window.MCBuho) return '<span class="mcc-antiguo">' + MCBuho.svg(animo === 'triste' ? 'triste' : 'feliz', 160) + '</span>';
     // El clásico es el mismo búho animado del inicio (si la página trae assets/buho/buho-vivo.js)
-    if (x.id === 'buho-clasico' && esAstra()) return '<img src="' + esc(BASE + 'assets/buho/astra.webp') + '" alt="" loading="lazy">';
     if (x.id === 'buho-clasico' && window.MCBuhoVivo && window.MCBuhoDatos) return MCBuhoVivo.crear(animo === 'triste' ? 'triste' : 'vivo').outerHTML;
     if (window.MCBuho) return MCBuho.svg(animo === 'triste' ? 'triste' : 'feliz', 160);
     return '<img src="' + esc(BASE + 'assets/app/icono-192.png') + '" alt="">';
