@@ -28,7 +28,7 @@
         "text": "LinkedIn"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "2",
@@ -59,7 +59,7 @@
         "text": "Mapa conceptual"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "3",
@@ -90,7 +90,7 @@
         "text": "Tu opinión es importante, ¿es tú idea?"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "4",
@@ -121,7 +121,7 @@
         "text": "El cráter del volcán majestuoso y sereno, emanaba un sutil vapor."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "5",
@@ -151,7 +151,7 @@
         "text": "Afrodita y Hera."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "6",
@@ -181,7 +181,7 @@
         "text": "Doña Rosita la soltera"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "7",
@@ -212,7 +212,7 @@
         "text": "Severo"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "8",
@@ -243,7 +243,7 @@
         "text": "Blanquear"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "9",
@@ -274,7 +274,7 @@
         "text": "PERRO : FIDELIDAD"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "10",
@@ -305,7 +305,7 @@
         "text": "INUNDACIÓN : RÍO"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "11",
@@ -336,7 +336,7 @@
         "text": "Mordaza"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "12",
@@ -367,7 +367,7 @@
         "text": "Veneración."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "13",
@@ -398,7 +398,7 @@
         "text": "Estática : extática"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "14",
@@ -429,7 +429,7 @@
         "text": "Antónimas"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "15",
@@ -460,7 +460,7 @@
         "text": "Pasajeros"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "16",
@@ -491,7 +491,7 @@
         "text": "Esquila"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "17",
@@ -522,7 +522,7 @@
         "text": "Fomentan el autoaprendizaje."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "18",
@@ -553,7 +553,7 @@
         "text": "Fomentar de manera decidida hábitos de trabajo, orden y responsabilidad en los niños."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "19",
@@ -584,7 +584,7 @@
         "text": "IV"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "20",
@@ -615,7 +615,7 @@
         "text": "III"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "21",
@@ -645,7 +645,7 @@
         "text": "13"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "22",
@@ -675,7 +675,7 @@
         "text": "2"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "23",
@@ -705,7 +705,7 @@
         "text": "$\\sqrt[4]{2}/2$"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "24",
@@ -735,7 +735,7 @@
         "text": "$a-b$"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "25",
@@ -765,7 +765,7 @@
         "text": "24"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "26",
@@ -795,7 +795,7 @@
         "text": "$(2x^5+1)(x^5-2x-1)$"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "27",
@@ -825,7 +825,7 @@
         "text": "$p\\rightarrow\\sim q$"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "28",
@@ -855,7 +855,7 @@
         "text": "10"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "29",
@@ -885,7 +885,7 @@
         "text": "23"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "30",
@@ -915,7 +915,7 @@
         "text": "24"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "31",
@@ -945,7 +945,7 @@
         "text": "6 m"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "32",
@@ -975,7 +975,7 @@
         "text": "1,5"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "33",
@@ -1005,7 +1005,7 @@
         "text": "4,65"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "34",
@@ -1035,7 +1035,7 @@
         "text": "$(x+4)^2+(y+3)^2=16$"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "35",
@@ -1065,7 +1065,7 @@
         "text": "$2\\sqrt5/5$"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "36",
@@ -1095,7 +1095,7 @@
         "text": "$\\text{Sen}(x)$"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "37",
@@ -1125,7 +1125,7 @@
         "text": "9,30"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "38",
@@ -1155,7 +1155,7 @@
         "text": "135"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "39",
@@ -1185,7 +1185,7 @@
         "text": "12,61"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "40",
@@ -1215,7 +1215,7 @@
         "text": "$9/17$"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "41",
@@ -1245,7 +1245,7 @@
         "text": "3, 4 y 5"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "42",
@@ -1275,7 +1275,7 @@
         "text": "Difusión."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "43",
@@ -1305,7 +1305,7 @@
         "text": "Ecosistema."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "44",
@@ -1335,7 +1335,7 @@
         "text": "Nucleósidos."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "45",
@@ -1365,7 +1365,7 @@
         "text": "A, B, C y D."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "46",
@@ -1395,7 +1395,7 @@
         "text": "3, 4 y 5."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "47",
@@ -1425,7 +1425,7 @@
         "text": "FFV"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "48",
@@ -1455,7 +1455,7 @@
         "text": "1 mol"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "49",
@@ -1485,7 +1485,7 @@
         "text": "3"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "50",
@@ -1515,7 +1515,7 @@
         "text": "5"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "51",
@@ -1545,7 +1545,7 @@
         "text": "1,4-dimetil-3-etilhexa-1,5 diino"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "52",
@@ -1575,7 +1575,7 @@
         "text": "FFF"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "53",
@@ -1605,7 +1605,7 @@
         "text": "53°"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "54",
@@ -1635,7 +1635,7 @@
         "text": "3,5"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "55",
@@ -1665,7 +1665,7 @@
         "text": "$3\\ m/s$"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "56",
@@ -1695,7 +1695,7 @@
         "text": "72 m"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "57",
@@ -1725,7 +1725,7 @@
         "text": "Intercambio de gases a nivel tisular."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "58",
@@ -1755,7 +1755,7 @@
         "text": "Mastocitos"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "59",
@@ -1785,7 +1785,7 @@
         "text": "Realizar el intercambio gaseoso."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "60",
@@ -1815,7 +1815,7 @@
         "text": "Solo I y III."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "61",
@@ -1845,7 +1845,7 @@
         "text": "La exportación de materias primas como actividad vital."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "62",
@@ -1875,7 +1875,7 @@
         "text": "La Contraloría General de la República."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "63",
@@ -1905,7 +1905,7 @@
         "text": "El surgimiento de las ciudades."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "64",
@@ -1935,7 +1935,7 @@
         "text": "la sedentarización – aldeas – estatuas"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "65",
@@ -1966,7 +1966,7 @@
         "text": "ionósfera - 10 243 km"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "66",
@@ -1997,7 +1997,7 @@
         "text": "Leplace."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "67",
@@ -2028,7 +2028,7 @@
         "text": "Las telecomunicaciones."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "68",
@@ -2059,7 +2059,7 @@
         "text": "Suches - natural"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "69",
@@ -2089,7 +2089,7 @@
         "text": "clínico – la observación."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "70",
@@ -2119,7 +2119,7 @@
         "text": "educativo – controlar"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "71",
@@ -2149,7 +2149,7 @@
         "text": "Skinner"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "72",
@@ -2179,7 +2179,7 @@
         "text": "Thorndike – Galton"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "73",
@@ -2209,7 +2209,7 @@
         "text": "⚠ FALTA (el PDF está cortado)"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "74",
@@ -2239,7 +2239,7 @@
         "text": "El evolucionismo"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "75",
@@ -2269,7 +2269,7 @@
         "text": "Mercantilismo."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "76",
@@ -2299,7 +2299,7 @@
         "text": "Economía mixta."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "77",
@@ -2329,6 +2329,6 @@
         "text": "A la igualdad y a no ser discriminado."
       }
     ],
-    "correct": 0
+    "correct": null
   }
 ]
