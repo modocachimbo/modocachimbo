@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script>/* ?volver=perfil: se guarda para después de entrar y la dirección queda limpia (modocachimbo.com) */(function(){try{var q=new URLSearchParams(location.search),v=q.get('volver');if(v){sessionStorage.setItem('mc-volver',v);q.delete('volver');var r=q.toString();history.replaceState(history.state,'',location.pathname+(r?'?'+r:'')+location.hash);}}catch(e){}})();</script>
 <style>/* Mientras carga: todo negro (sin flash blanco ni marcos) */html,body{background:#0B0818}</style>
 <script>/* Dirección limpia: modocachimbo.com/perfil (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1919,9 +1920,9 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <script src="assets/buho/rosa-antigua-datos.js"></script>
 <script src="assets/buho/buho-vivo.js"></script>
 <script src="assets/buho.js"></script>
-<script src="assets/inicio.js?v=216"></script>
+<script src="assets/inicio.js?v=217"></script>
 <script src="assets/clanes.js?v=8"></script>
-<script src="assets/clanes-inicio.js?v=3"></script>
+<script src="assets/clanes-inicio.js?v=217"></script>
 <script>
   // Burbuja roja de Amigos: cuántas solicitudes tienes (llega con mi_tarjeta, sin llamadas nuevas)
   if (window.MCTarjeta) MCTarjeta.alJugador(function (y) {

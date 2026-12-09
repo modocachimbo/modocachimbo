@@ -73,10 +73,12 @@
   // Solo rutas internas del sitio (evita mandar a otra web)
   function destino() {
     var v = new URLSearchParams(location.search).get('volver') || '';
+    try { v = v || sessionStorage.getItem('mc-volver') || ''; } catch (e) {}
     return /^[a-z0-9][a-z0-9\-\/._]*(\.html)?(\?[a-z0-9=&%._\-]*)?$/i.test(v) && v.indexOf('..') < 0 ? v : '';
   }
   function seguir() {
     var d = destino();
+    try { sessionStorage.removeItem('mc-volver'); } catch (e) {}
     if (d) location.replace(d);
     else if (location.search) history.replaceState(null, '', location.pathname);
   }
