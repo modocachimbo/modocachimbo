@@ -90,10 +90,12 @@
   // grande: la imagen es ancha (el búho ocupa poco) y se dibuja más grande para que el búho mida lo mismo
   // Es la mascota del alumno: Nova si es varón, Astra si es mujer (assets/buho/simulacro/<mascota>-<n>.webp, 9 de cada una).
   // grande: cuánto más ancha es la imagen, para que el búho mida lo mismo
+  // baja: mm más abajo en la portada oscura (para que no tape «EXAMEN PASADO»)
+  var BAJA = { nova: [0, 16, 0, 0, 0, 0, 0, 0, 0], astra: [0, 16, 12, 0, 0, 0, 0, 0, 0] };
   var GRANDE = { nova: [1.0, 1.45, 1.09, 1.21, 1.28, 1, 1.19, 1.13, 1.35], astra: [1.34, 1.0, 1.41, 1.07, 1.23, 1.1, 1.4, 1.26, 1.35] };
   function mascota() { return window.MCAuth && MCAuth.mascota ? MCAuth.mascota() : 'nova'; }
   var BUHOS = { length: 9 };
-  for (var bi = 0; bi < 9; bi++) (function (k) { Object.defineProperty(BUHOS, k, { get: function () { var m = mascota(), g = GRANDE[m][k]; return { m: m, n: k + 1, grande: 0 }; } }); })(bi);
+  for (var bi = 0; bi < 9; bi++) (function (k) { Object.defineProperty(BUHOS, k, { get: function () { var m = mascota(), g = GRANDE[m][k]; return { m: m, n: k + 1, grande: 0, baja: BAJA[m][k] }; } }); })(bi);
   function srcBuho(bu) { return RAIZ + 'assets/buho/simulacro/' + bu.m + '-' + bu.n + '.webp'; }
 
   /* ---------- Utilidades ---------- */
@@ -496,6 +498,9 @@
       '.mcpdf .q2 .ops>div>b{flex:none;width:18px;height:18px;margin-top:1.5px;border-radius:50%;background:var(--c);color:#fff;font:900 9px/18px Nunito,Arial;text-align:center}' +
       /* Portadas (toda la hoja, en mm) */
       '.mcpdf .pc{position:absolute;left:0;top:0;width:210mm;height:297mm;overflow:hidden;color:' + t + '}' +
+      '.mcpdf .pc.rosa .vert em,.mcpdf .pc.rosa .blq .l,.mcpdf .pc2.rosa .num small,.mcpdf .pc2.rosa .num b,.mcpdf .pc2.rosa .dt b.l{color:#FF4FA3}' +
+      '.mcpdf .pc1.rosa .hero{background:linear-gradient(150deg,#E8F1FB 0%,#FDE8F3 100%)}.mcpdf .pc1.rosa .hero .o2{background:rgba(255,79,163,.28)}.mcpdf .pc1.rosa .chip{background:#FF4FA3;color:#fff}' +
+      '.mcpdf .pc2.rosa .ban1{background:#FFC9E4}.mcpdf .pc2.rosa .top span{color:#FF4FA3;border-color:#FF4FA3}' +
       '.mcpdf .pc .bc{font-family:' + BC + '}.mcpdf .pc img.bu{position:absolute;z-index:3}' +
       '.mcpdf .pc .dt{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}.mcpdf .pc .dt div{border-radius:4mm;padding:3mm 4mm}' +
       '.mcpdf .pc .dt small,.mcpdf .pc .nb small{display:block;font:900 6.5pt Nunito,Arial;letter-spacing:.16em;text-transform:uppercase}' +
@@ -1112,7 +1117,7 @@
     pg.c.style.left = '0'; pg.c.style.top = '0'; pg.c.style.width = '100%'; pg.c.style.height = '100%';
     var bu = BUHOS[Math.floor(Math.random() * BUHOS.length)], g = bu.grande || 1;
     var buho = '<img class="bu" src="' + esc(srcBuho(bu)) + '" alt="" style="' +
-      (M === 1 ? 'right:7mm;bottom:-2mm;width:' + (74 * g).toFixed(1) + 'mm' : 'right:8mm;top:' + (104 + (g > 1 ? 14 : 0)) + 'mm;width:' + (80 * g).toFixed(1) + 'mm') + '">';
+      (M === 1 ? 'right:7mm;bottom:-2mm;width:' + (74 * g).toFixed(1) + 'mm' : 'right:8mm;top:' + (104 + (g > 1 ? 14 : 0) + (bu.baja || 0)) + 'mm;width:' + (80 * g).toFixed(1) + 'mm') + '">';
     var titulo = d.portada1 || 'Simulacro', nro = String(d.nro || ''), etq = d.nroEtq != null ? d.nroEtq : 'N.º';
     var tipo = d.tipoNom || d.subtitulo || '', ciclo = d.ciclo || 'Admisión UNJFSC';
     var ok = '+' + esc(d.ok || '1,00'), mal = '−' + esc(d.mal || '0,10');
@@ -1127,14 +1132,14 @@
       var bl = window.MCCarreras && d.bloque ? (MCCarreras.bloques || []).filter(function (b) { return b.id === d.bloque; })[0] : null;
       var bloque = d.bloque ? '<div class="blq"><div class="l"><small>BLOQUE</small>' + esc(d.bloque) + '</div><div><h3>' + (bl ? esc(bl.nombre) : 'Bloque ' + esc(d.bloque)) + '</h3><p>' +
         (d.carrera ? 'Postulas a <b>' + esc(d.carrera) + '</b>' + (bl ? ' · ' : '') : '') + (bl ? esc(bl.carreras.length + ' carreras: ' + bl.carreras.slice(0, d.carrera ? 4 : 7).join(' · ') + (bl.carreras.length > (d.carrera ? 4 : 7) ? ' y más' : '')) : '') + '</p></div></div>' : '';
-      h = '<div class="pc pc1"><div class="lomo"></div><div class="vert"><span>' + esc(d.lomo1 || 'Simulacro de').replace(/ /g, '&nbsp;') + '&nbsp;<em>' + esc(d.lomo2 || 'admisión') + '</em>&nbsp;·&nbsp;UNJFSC</span></div>' +
+      h = '<div class="pc pc1' + (bu.m === 'astra' ? ' rosa' : '') + '"><div class="lomo"></div><div class="vert"><span>' + esc(d.lomo1 || 'Simulacro de').replace(/ /g, '&nbsp;') + '&nbsp;<em>' + esc(d.lomo2 || 'admisión') + '</em>&nbsp;·&nbsp;UNJFSC</span></div>' +
         '<div class="zona"><div class="top"><span class="placa">' + LOGO_OSC + '</span><span>' + esc(ciclo) + '</span></div>' +
         '<div class="hero"><i class="o1"></i><i class="o2"></i><div class="tx"><small>Modo Cachimbo presenta</small><h1 style="font-size:' + largo(titulo, 64, 9).toFixed(1) + 'pt">' + esc(titulo) + '</h1>' +
         (nro ? '<div class="nro">' + (etq ? '<span>' + esc(etq) + '</span>' : '') + '<b style="font-size:' + largo(nro, 46, 3).toFixed(1) + 'pt">' + esc(nro) + '</b></div>' : '') +
         '<span class="tipo">' + esc(tipo) + '</span><span class="chip">Prueba de conocimientos</span></div>' + buho + '</div>' +
         bloque + datos + areas + nombre + '</div></div>';
     } else {
-      h = '<div class="pc pc2"><i class="anillo"></i><i class="ban1"></i><i class="ban2"></i>' +
+      h = '<div class="pc pc2' + (bu.m === 'astra' ? ' rosa' : '') + '"><i class="anillo"></i><i class="ban1"></i><i class="ban2"></i>' +
         '<div class="top">' + LOGO_OSC + '<span>' + esc(ciclo) + '</span></div>' +
         '<div class="tit"><small>Examen de admisión</small><h1 style="font-size:' + largo(titulo, 84, 9).toFixed(1) + 'pt">' + esc(titulo) + '</h1></div>' +
         '<div class="num">' + (nro ? '<div>' + (etq ? '<small>' + esc(etq) + '</small>' : '') + '<b style="font-size:' + largo(nro, 128, 2).toFixed(1) + 'pt">' + esc(nro) + '</b></div>' : '') + '<em>' + esc(tipo) + '</em></div>' +
