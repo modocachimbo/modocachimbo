@@ -89,6 +89,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/paquetes.js — Paquetes de descarga (descargas.html)
 - assets/partida.js — Partida a medias (Repaso y Fijas)
 - assets/pase.js — El sobre del acceso («¡Acceso activado!»)
+- assets/aviso-plan.js — Aviso en el Inicio (1 vez al día) si el plan vence en 3 días o menos; lleva a Tienda → Mis compras
 - assets/planes.js — Planes y precios (página precios.html)
 - assets/poder.js — «Poder» de estudio: la estrella de 5 puntas (0 a 100 cada una).
 - assets/populares.js — Cursos populares de la semana (solo en el inicio)
