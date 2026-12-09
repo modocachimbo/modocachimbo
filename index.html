@@ -1606,6 +1606,25 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 .acceso, .ver-mas, .sec-cab button { text-transform: uppercase; letter-spacing: .06em; }
 .podio .sim-vacio { grid-column: 1 / -1; padding: 20px 16px 34px; }
 :root[data-modo="claro"] .rg small { filter: brightness(.6) saturate(1.4); }
+/* Modo claro (beta) · paleta nueva: barra lateral y Top de la semana */
+:root[data-modo="claro"] {
+  --lima-tx: #5C6B00; --amarillo-tx: #8F6200;
+  --correcto: #287A00; --error: #D42F2F; --info: #0A6EB4; --racha: #A65400;
+  --a-cyt: #5C6B00; --a-mat: #0A6EB4; --a-com: #7B3FBF; --a-soc: #A65400;
+}
+:root[data-modo="claro"] aside.lado { background: #FFFFFF; box-shadow: 1px 0 0 #DCD8E8, 4px 0 16px rgba(26, 22, 38, .04); }
+:root[data-modo="claro"] .lado .nav > a, :root[data-modo="claro"] .lado .nav > button { color: #1A1626; }
+:root[data-modo="claro"] .lado .nav > a:not(.on):not([aria-current]):hover, :root[data-modo="claro"] .lado .nav > button:hover { background: #F1EFF6; }
+:root[data-modo="claro"] .top { background: #FFFFFF; border-color: #DCD8E8; box-shadow: 0 1px 2px rgba(26, 22, 38, .05), 0 6px 18px rgba(26, 22, 38, .05); }
+:root[data-modo="claro"] .top-cab { background: #F6F5FA; border-bottom: 1px solid #DCD8E8; }
+:root[data-modo="claro"] .cl-tabs button:not(.on) { background: #FFFFFF; color: #6B6485; border-color: #DCD8E8; }
+:root[data-modo="claro"] .cl-tabs button.on { color: #1A1626; box-shadow: 0 3px 0 #8FA300; }
+:root[data-modo="claro"] .liga li.extra { background: #F6F5FA; border-color: #E6E2F0; }
+:root[data-modo="claro"] .liga .xp, :root[data-modo="claro"] .liga .pos { color: #8F6200; }
+:root[data-modo="claro"] .liga .p3 { color: #A65400; }
+:root[data-modo="claro"] .liga .num { color: #6B6485; font-weight: 900; }
+:root[data-modo="claro"] .cl-ver, :root[data-modo="claro"] .ver-mas { color: #8F6200; }
+:root[data-modo="claro"] .sal-cod { background: rgba(10, 110, 180, .08); color: #0A6EB4; border-color: rgba(10, 110, 180, .35); }
 
 /* Modos de estudio y cursos populares: esquinas suaves, mismo estilo (borde de color abajo, chips y #puesto) */
 .juego { border-radius: 16px; }
