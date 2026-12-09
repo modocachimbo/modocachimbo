@@ -37,9 +37,9 @@
       '.avp .x svg{width:16px;height:16px;stroke:#fff;stroke-width:3;stroke-linecap:round}' +
       '.avp .ic{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:rgba(255,150,0,.18)}' +
       '.avp .ic svg{width:36px;height:36px;fill:none;stroke:#FFB443;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}' +
-      '.avp h3{margin:4px 0 6px;font:italic 900 26px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}.avp h3 b{color:#FFB443}' +
-      '.avp p{margin:0 0 16px;font:700 14px/1.4 inherit;color:#e6dfff}' +
-      '.avp .ir{display:block;width:100%;border:0;border-radius:14px;padding:12px;cursor:pointer;font:italic 900 21px "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#14101f;background:linear-gradient(180deg,#E3FF3A,#C6E000);box-shadow:0 4px 0 #7d8f00}' +
+      '.avp h3{margin:4px 0 8px;font:italic 900 30px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}.avp h3 b{color:#FFB443}' +
+      '.avp p{margin:0 0 16px;font:800 15px/1.4 "Nunito",system-ui,sans-serif;color:#e6dfff}' +
+      '.avp .ir{display:block;width:100%;border:0;border-radius:14px;padding:12px;cursor:pointer;font:italic 900 23px "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#14101f;background:linear-gradient(180deg,#E3FF3A,#C6E000);box-shadow:0 4px 0 #7d8f00}' +
       '.avp .ir:active{transform:translateY(2px);box-shadow:none}</style>' +
       '<div class="avp" role="dialog" aria-modal="true" aria-label="Tu plan está por vencer"><button type="button" class="x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
       '<div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>' +
