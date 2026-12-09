@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>/* ?volver=perfil: se guarda para después de entrar y la dirección queda limpia (modocachimbo.com) */(function(){try{var q=new URLSearchParams(location.search),v=q.get('volver');if(v){sessionStorage.setItem('mc-volver',v);q.delete('volver');var r=q.toString();history.replaceState(history.state,'',location.pathname+(r?'?'+r:'')+location.hash);}}catch(e){}})();</script>
-<style>/* Mientras carga: todo negro (sin flash blanco ni marcos); en modo claro (beta) gris claro */html,body{background:#0B0818}html[data-modo="claro"],html[data-modo="claro"] body{background:#F4F5F6}</style>
+<style>/* Mientras carga: todo negro (sin flash blanco ni marcos); en modo claro (beta) gris claro */html,body{background:#0B0818}html[data-modo="claro"],html[data-modo="claro"] body{background:#FFFFFF}</style>
 <script>/* Dirección limpia: modocachimbo.com/perfil (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* Vuelve de un área ("← Mis cursos"): la hoja se ve desde el primer momento, sin mostrar antes el inicio */ if (location.hash === '#mis-cursos' || location.hash === '#examenes' || location.hash === '#flashcards') document.documentElement.classList.add('mc-abre-cursos');</script>
@@ -1644,8 +1644,8 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 :root[data-modo="claro"] .j-lab { background: linear-gradient(120deg, #1DB935, #12862A 60%, #0B5A1C); }
 :root[data-modo="claro"] .j-lab .ic { color: #FFFFFF; }
 :root[data-modo="claro"] .mx-fab { background: #16A82B !important; color: #FFFFFF !important; }
-@media (min-width: 1024px) { :root[data-modo="claro"] .col-der { background: #FFFFFF; box-shadow: 0 0 0 13px #FFFFFF, -1px 0 0 13px #E2E4E8, 40px 0 0 13px #FFFFFF; } }
-:root[data-modo="claro"] { --fondo: #F4F5F6; --tarjeta2: #F0F1F3; --borde: #E2E4E8; }
+:root[data-modo="claro"] aside.lado { border-right: 1px solid #E2E4E8; }
+:root[data-modo="claro"] { --fondo: #FFFFFF; --tarjeta2: #F3F4F6; --borde: #E2E4E8; }
 :root[data-modo="claro"] .liga .xp { color: #13322C; }
 
 /* Modos de estudio y cursos populares: esquinas suaves, mismo estilo (borde de color abajo, chips y #puesto) */
