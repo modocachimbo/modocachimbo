@@ -487,6 +487,7 @@
   .ver-sim { width: min(460px, calc(100vw - 24px)); max-height: 80vh; margin: auto; padding: 14px; color: var(--text); background: var(--surface); border: 2px solid var(--borde-g); border-bottom-width: 5px; border-radius: 18px; }
   .ver-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
   .ver-acc [hidden] { display: none !important; }
+  .ver-acc .btn:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.6); }
   #escFoto { position: relative; overflow: hidden; color: #fff; background: linear-gradient(135deg, #7c3aed, #a855f7 55%, #6d28d9); border-color: #4c1d95; box-shadow: 0 4px 0 #4c1d95, 0 0 0 0 rgba(168,85,247,.55); animation: fotoLatido 1.8s ease-in-out infinite; }
   #escFoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); background-size: 250% 100%; animation: fotoBrillo 2.6s linear infinite; pointer-events: none; }
   #escFoto svg { stroke: #fff; }
@@ -1934,6 +1935,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     $('verSimTit').textContent = nom;
     $('verSimRep').href = 'simulacro.html?repetir=' + encodeURIComponent(id);
     $('verSimRep').hidden = !!PAPEL[id];
+    escanearListo(!!PAPEL[id]);
     $('verSimPdf').innerHTML = ''; $('escaner').hidden = true; $('escaner').innerHTML = '';
     $('verSimL').innerHTML = '<li class="vacia">Cargando…</li>';
     $('verSim').showModal();
@@ -2013,6 +2015,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     window.MC_SIM = { id: id + '/papel', nombre: r.data.nombre, tipo, bloque: r.data.bloque, carrera: r.data.carrera || '', minutos: r.data.minutos, preguntas: lista };
     if (window.MCDescarga && MCDescarga.registrarSim) MCDescarga.registrarSim(() => ({ padre: $('verSimPdf'), solo: true, texto: 'Descargar PDF', clase: 'btn sec mini rep' }));
   }
+  // Escanear se activa solo cuando ya bajaste el PDF (la ficha sale de ahí)
+  function escanearListo(si) { const b = $('verSimEsc'); b.disabled = !si; b.title = si ? '' : 'Primero descarga el PDF con su ficha óptica'; }
   // En Ver ningún botón va en verde al abrir: se pone verde el que el alumno toca
   function activarVer(b) { document.querySelectorAll('.ver-acc .btn').forEach(x => x.classList.toggle('sec', x !== b)); }
   document.querySelector('.ver-acc').addEventListener('click', e => { const b = e.target.closest('.btn'); if (b) activarVer(b); }, true);
@@ -2020,7 +2024,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   $('verSimPdf').addEventListener('click', () => {
     if (!VER) return;
     const nuevo = !PAPEL[VER.id];
-    marcarPapel(VER.id); $('verSimRep').hidden = true;
+    marcarPapel(VER.id); $('verSimRep').hidden = true; escanearListo(true);
     if (nuevo) pintarMisSimulacros();
   }, true);
   // Simulacros con PDF descargado desde Ver: en este equipo y, con supabase/183, en la cuenta
