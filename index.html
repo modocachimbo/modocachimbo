@@ -236,6 +236,39 @@
     .bv-emblemas img:last-child { width: 52px; height: 52px; }
   }
 
+
+  /* ===== Bienvenida en una sola pantalla (PC/tablet): logo y «adentro» a la izquierda, ingreso a la derecha ===== */
+  .bienvenida { padding: 20px 16px 16px; }
+  .bv-card { max-width: 1160px; grid-template-columns: 1.15fr 1fr; grid-template-areas: "arte form" "dentro form"; }
+  .bv-arte { grid-area: arte; padding: 30px 32px 8px; gap: 12px; border-right: 1px solid var(--border); }
+  .bv-arte img { max-width: 200px; }
+  .bv-arte::after { width: 300px; height: 300px; }
+  .bv-form { grid-area: form; padding: 40px 48px; }
+  .bv-form h1 { font-size: clamp(28px, 3.4vw, 40px); }
+  .bv-dentro { grid-area: dentro; max-width: none; margin: 0; padding: 14px 28px 26px; background: #0D0A1B; border-right: 1px solid var(--border); }
+  .bv-dentro > h2 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-dim); text-align: center; }
+  .bv-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .bv-mod { flex-direction: row; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: linear-gradient(135deg, var(--c-soft), rgba(255,255,255,.02)); border-color: rgba(255,255,255,.06); border-left: 3px solid var(--c); }
+  .bv-mod .bv-ico { width: 42px; height: 42px; border-radius: 12px; margin: 0; flex: none; }
+  .bv-mod .bv-ico svg { width: 22px; height: 22px; }
+  .bv-mod .bv-ico img { width: 50px; height: 50px; margin-top: -8px; }
+  .bv-mod b { font-size: 14px; }
+  .bv-mod p { font-size: 12px; line-height: 1.4; margin-top: 2px; }
+  .bv-tx { min-width: 0; } .bv-tx b, .bv-tx p { display: block; }
+  .bv-rangos { margin-top: 8px; padding: 10px 14px; gap: 12px; border-radius: 16px; background: linear-gradient(90deg, rgba(255,200,0,.08), rgba(206,130,255,.08)); }
+  .bv-rangos-tx b { font-size: 14px; }
+  .bv-rangos-tx span { font-size: 12px; line-height: 1.4; }
+  .bv-emblemas img { width: 38px; height: 38px; }
+  .bv-emblemas img:last-child { width: 46px; height: 46px; }
+  @media (max-width: 760px) {
+    .bv-card { grid-template-columns: 1fr; grid-template-areas: "arte" "form" "dentro"; }
+    .bv-arte { padding: 28px 22px 22px; border-right: 0; }
+    .bv-arte img { max-width: 170px; }
+    .bv-form { padding: 26px 22px; }
+    .bv-dentro { border-right: 0; border-top: 1px solid var(--border); padding: 18px 14px 20px; }
+    .bv-mods { grid-template-columns: 1fr; }
+  }
+
   /* ===== Código al primer ingreso ===== */
   /* Activar código: mismo diseño que la hoja de candado de los cursos */
   .cod-fondo { position: fixed; inset: 0; z-index: 210; display: none; align-items: flex-end; justify-content: center; background: rgba(5,3,14,.72); backdrop-filter: blur(3px); }
@@ -1600,29 +1633,24 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
           <button type="submit" id="bvCorreoBtn">Entrar</button>
         </form>
         <div class="bv-msg" id="bvMsg" role="status"></div>
-        <ul class="bv-lista">
-          <li><span><b>Libros y exámenes</b> pasados de la UNJFSC, gratis.</span></li>
-          <li><span><b>Repasos, fijas y práctica</b> con tu código de alumno.</span></li>
-          <li><span><b>Tu perfil</b> con cuenta regresiva para tu examen.</span></li>
-        </ul>
         <p class="bv-ayuda">¿Problemas para entrar? <a id="bvWhatsapp" href="#" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a></p>
       </div>
-    </div>
-    <section class="bv-dentro" aria-label="Lo que hay adentro">
-      <h2>Lo que te espera <span>adentro</span></h2>
-      <div class="bv-mods">
-        <div class="bv-mod" style="--c:#C6E000;--c-soft:rgba(198,224,0,.12)"><span class="bv-ico"><img src="assets/buho/poses/nova-1.webp" style="object-fit:contain" alt="" width="64" height="64" loading="lazy"></span><b>Tu búho</b><p>Te acompaña en cada curso, cambia de traje y reacciona a tus respuestas.</p></div>
-        <div class="bv-mod" style="--c:#FF4B4B;--c-soft:rgba(255,75,75,.13)"><span class="bv-ico"><svg viewBox="0 0 24 24"><path d="M3 3h3l9 9-3 3-9-9z"/><path d="M21 3h-3l-9 9 3 3 9-9z"/><path d="M16 16l4 4M8 16l-4 4"/></svg></span><b>Duelos en vivo</b><p>Reta hasta a 3 amigos con las mismas preguntas y al mismo tiempo.</p></div>
-        <div class="bv-mod" style="--c:#1CB0F6;--c-soft:rgba(28,176,246,.13)"><span class="bv-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg></span><b>Simulacro</b><p>Como el examen real, con tiempo y un top de la semana.</p></div>
-        <div class="bv-mod" style="--c:#FF9600;--c-soft:rgba(255,150,0,.13)"><span class="bv-ico"><svg viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/></svg></span><b>Libros y exámenes</b><p>Ordinario, CPU y Control de la UNJFSC, con sus respuestas.</p></div>
-      </div>
-      <div class="bv-rangos">
-        <div class="bv-rangos-tx"><b>Sube de Bronce a Leyenda</b><span>Cada pregunta te da XP. Compite en la liga de la semana y desbloquea marcos y banners para tu tarjeta.</span></div>
-        <div class="bv-emblemas" aria-hidden="true">
-          <img src="assets/rangos/bronce-1.webp" alt="" loading="lazy"><img src="assets/rangos/plata-1.webp" alt="" loading="lazy"><img src="assets/rangos/esmeralda-1.webp" alt="" loading="lazy"><img src="assets/rangos/zafiro-1.webp" alt="" loading="lazy"><img src="assets/rangos/amatista-1.webp" alt="" loading="lazy"><img src="assets/rangos/leyenda-1.webp" alt="" loading="lazy"><img src="assets/rangos/mitico-1.webp" alt="" loading="lazy">
+      <section class="bv-dentro" aria-label="Lo que hay adentro">
+        <h2>Lo que te espera <span>adentro</span></h2>
+        <div class="bv-mods">
+          <div class="bv-mod" style="--c:#C6E000;--c-soft:rgba(198,224,0,.12)"><span class="bv-ico"><img src="assets/buho/poses/nova-1.webp" style="object-fit:contain" alt="" width="64" height="64" loading="lazy"></span><span class="bv-tx"><b>Tu búho</b><p>Te acompaña en cada curso, cambia de traje y reacciona a tus respuestas.</p></span></div>
+          <div class="bv-mod" style="--c:#FF4B4B;--c-soft:rgba(255,75,75,.13)"><span class="bv-ico"><svg viewBox="0 0 24 24"><path d="M3 3h3l9 9-3 3-9-9z"/><path d="M21 3h-3l-9 9 3 3 9-9z"/><path d="M16 16l4 4M8 16l-4 4"/></svg></span><span class="bv-tx"><b>Duelos en vivo</b><p>Reta hasta a 5 amigos con las mismas preguntas, al mismo tiempo.</p></span></div>
+          <div class="bv-mod" style="--c:#1CB0F6;--c-soft:rgba(28,176,246,.13)"><span class="bv-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg></span><span class="bv-tx"><b>Simulacro</b><p>Como el examen real, con tiempo y un top de la semana.</p></span></div>
+          <div class="bv-mod" style="--c:#FF9600;--c-soft:rgba(255,150,0,.13)"><span class="bv-ico"><svg viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/></svg></span><span class="bv-tx"><b>Libros y exámenes</b><p>Ordinario, CPU y Control de la UNJFSC, con sus respuestas.</p></span></div>
         </div>
-      </div>
-    </section>
+        <div class="bv-rangos">
+          <div class="bv-rangos-tx"><b>Sube de Bronce a Leyenda</b><span>Cada pregunta te da XP. Compite en la liga de la semana y desbloquea marcos y banners para tu tarjeta.</span></div>
+          <div class="bv-emblemas" aria-hidden="true">
+            <img src="assets/rangos/bronce-1.webp" alt="" loading="lazy"><img src="assets/rangos/plata-1.webp" alt="" loading="lazy"><img src="assets/rangos/esmeralda-1.webp" alt="" loading="lazy"><img src="assets/rangos/zafiro-1.webp" alt="" loading="lazy"><img src="assets/rangos/amatista-1.webp" alt="" loading="lazy"><img src="assets/rangos/leyenda-1.webp" alt="" loading="lazy"><img src="assets/rangos/mitico-1.webp" alt="" loading="lazy">
+          </div>
+        </div>
+      </section>
+    </div>
     <section class="rs" id="resenasBv" hidden aria-label="Reseñas de alumnos">
       <div class="rs-cab"><h2>Lo que dicen los <span>cachimbos</span></h2><span class="rs-prom"></span></div>
       <div class="rs-cuerpo"></div>
