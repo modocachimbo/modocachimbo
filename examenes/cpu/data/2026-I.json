@@ -1,0 +1,2334 @@
+[
+  {
+    "num": "1",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2026-I",
+    "text": "Una persona busca empleo en el sector tecnológico y desea establecer contactos profesionales, mostrar su experiencia laboral, destacar sus habilidades y buscar oportunidades laborales específicas en su área. ¿Qué red social le ofrecerá las mejores herramientas y el entorno más propicio para alcanzar estos objetivos?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Facebook"
+      },
+      {
+        "letter": "B",
+        "text": "Instagram"
+      },
+      {
+        "letter": "C",
+        "text": "Pinterest"
+      },
+      {
+        "letter": "D",
+        "text": "BeReal"
+      },
+      {
+        "letter": "E",
+        "text": "LinkedIn"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "2",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2026-I",
+    "text": "Un estudiante desea sintetizar la información de un capítulo sobre la “Historia de la revolución industrial” destacando las etapas claves, las invenciones principales asociadas a cada etapa y el impacto socioeconómico en cada fase. Necesita un organizador visual que le permita ver la progresión temporal de los eventos y las relaciones causa – efecto entre ellos. ¿Cuál de los siguientes organizadores visuales sería el más apropiado para este propósito?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Mapa mental"
+      },
+      {
+        "letter": "B",
+        "text": "Diagrama de flujo"
+      },
+      {
+        "letter": "C",
+        "text": "Cuadro sinóptico"
+      },
+      {
+        "letter": "D",
+        "text": "Línea de tiempo"
+      },
+      {
+        "letter": "E",
+        "text": "Mapa conceptual"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "3",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2026-I",
+    "text": "Considerando la tildación diacrítica, ¿en cuál de las siguientes oraciones el uso del acento gráfico es correcto para diferenciar la función gramatical de las palabras destacadas?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Sí vienes mañana, sí estaré aquí."
+      },
+      {
+        "letter": "B",
+        "text": "Me gusta el té, pero no él café."
+      },
+      {
+        "letter": "C",
+        "text": "El libro es de él."
+      },
+      {
+        "letter": "D",
+        "text": "Sé honesto, más no imprudente."
+      },
+      {
+        "letter": "E",
+        "text": "Tu opinión es importante, ¿es tú idea?"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2026-I",
+    "text": "Identifique la oración que presenta una correcta aplicación de las reglas de tildación general en todas sus palabras.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El exámen fue difícil, más aún el de matemáticas."
+      },
+      {
+        "letter": "B",
+        "text": "Aquel joven, ágil y perspicaz, resolvió el enigma con fluidez."
+      },
+      {
+        "letter": "C",
+        "text": "Compró una álbum de música clásica y lo escuchó tranquilamente."
+      },
+      {
+        "letter": "D",
+        "text": "Lá cometa voló sobre el tejado, llevándose el cordel consigo."
+      },
+      {
+        "letter": "E",
+        "text": "El cráter del volcán majestuoso y sereno, emanaba un sutil vapor."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2026-I",
+    "text": "Madre de Orestes y Edipo, respectivamente:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Clitemnestra y Yocasta."
+      },
+      {
+        "letter": "B",
+        "text": "Helena y Briseida."
+      },
+      {
+        "letter": "C",
+        "text": "Clitemnestra y Juno."
+      },
+      {
+        "letter": "D",
+        "text": "Yocasta y Penélope."
+      },
+      {
+        "letter": "E",
+        "text": "Afrodita y Hera."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2026-I",
+    "text": "“Bodas de sangre” es la primera tragedia de una trilogía, ¿cuál es la segunda?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La casa de Bernarda Alba"
+      },
+      {
+        "letter": "B",
+        "text": "Mariana Pineda"
+      },
+      {
+        "letter": "C",
+        "text": "Yerma"
+      },
+      {
+        "letter": "D",
+        "text": "La zapatera prodigiosa"
+      },
+      {
+        "letter": "E",
+        "text": "Doña Rosita la soltera"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "Indique y marque el antónimo de la palabra: AUSTERO.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Dilapidador"
+      },
+      {
+        "letter": "B",
+        "text": "Rico"
+      },
+      {
+        "letter": "C",
+        "text": "Dispendioso"
+      },
+      {
+        "letter": "D",
+        "text": "Oneroso"
+      },
+      {
+        "letter": "E",
+        "text": "Severo"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "Indique y marque el antónimo de la palabra: DENIGRAR.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ascender"
+      },
+      {
+        "letter": "B",
+        "text": "Alabar"
+      },
+      {
+        "letter": "C",
+        "text": "Conocer"
+      },
+      {
+        "letter": "D",
+        "text": "Respetar"
+      },
+      {
+        "letter": "E",
+        "text": "Blanquear"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "BÚHO : SABIDURÍA ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "BALANZA : JUSTICIA"
+      },
+      {
+        "letter": "B",
+        "text": "ZORRO : ASTUCIA"
+      },
+      {
+        "letter": "C",
+        "text": "PALOMA : PAZ"
+      },
+      {
+        "letter": "D",
+        "text": "ANTORCHA : LIBERTAD"
+      },
+      {
+        "letter": "E",
+        "text": "PERRO : FIDELIDAD"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "DESTRUCCIÓN : TORNADO ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "CORROSIÓN : HUMEDAD"
+      },
+      {
+        "letter": "B",
+        "text": "ENFERMEDAD : VENENO"
+      },
+      {
+        "letter": "C",
+        "text": "FRUTO : FLOR"
+      },
+      {
+        "letter": "D",
+        "text": "MUERTE : CASCABEL"
+      },
+      {
+        "letter": "E",
+        "text": "INUNDACIÓN : RÍO"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "11",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "¿Qué palabra no corresponde a la serie verbal?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Zurra"
+      },
+      {
+        "letter": "B",
+        "text": "Tunda"
+      },
+      {
+        "letter": "C",
+        "text": "Paliza"
+      },
+      {
+        "letter": "D",
+        "text": "Golpiza"
+      },
+      {
+        "letter": "E",
+        "text": "Mordaza"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "12",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "Con respecto al vocablo CULTO, excluya dentro de las opciones el término o concepto impertinente:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Adoración."
+      },
+      {
+        "letter": "B",
+        "text": "Ermita."
+      },
+      {
+        "letter": "C",
+        "text": "Devoción."
+      },
+      {
+        "letter": "D",
+        "text": "Liturgia."
+      },
+      {
+        "letter": "E",
+        "text": "Veneración."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "13",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "¿En qué alternativa encontramos palabras parónimas?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Olla : hoya"
+      },
+      {
+        "letter": "B",
+        "text": "Artículo : articulo"
+      },
+      {
+        "letter": "C",
+        "text": "Recular : retroceder"
+      },
+      {
+        "letter": "D",
+        "text": "Bazo : vaso"
+      },
+      {
+        "letter": "E",
+        "text": "Estática : extática"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "14",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "El término ABRASA y ABRAZA son:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Homófonas"
+      },
+      {
+        "letter": "B",
+        "text": "Sinónimas"
+      },
+      {
+        "letter": "C",
+        "text": "Parónimas"
+      },
+      {
+        "letter": "D",
+        "text": "Homógrafas"
+      },
+      {
+        "letter": "E",
+        "text": "Antónimas"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "15",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "¿Qué concepto incluye en su definición a los demás conceptos?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ómnibus"
+      },
+      {
+        "letter": "B",
+        "text": "Vehículo"
+      },
+      {
+        "letter": "C",
+        "text": "Transporte"
+      },
+      {
+        "letter": "D",
+        "text": "Interprovincial"
+      },
+      {
+        "letter": "E",
+        "text": "Pasajeros"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "16",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "Marca el concepto que está implicado en el resto de conceptos.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ovillo"
+      },
+      {
+        "letter": "B",
+        "text": "Lana"
+      },
+      {
+        "letter": "C",
+        "text": "Carnero"
+      },
+      {
+        "letter": "D",
+        "text": "Chompa"
+      },
+      {
+        "letter": "E",
+        "text": "Esquila"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "17",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "[TEXTO 1]\nCon frecuencia somos testigos de la recargada labor de los niños en sus hogares para realizar su aprendizaje, el cual consiste en la mayoría de casos, en el copiado de páginas de un libro de texto o de Internet. Esta práctica contradice la finalidad de la educación, proceso en el que los niños, ayudados por el maestro, dirigen su propio desarrollo. Posiblemente algunos maestros, olvidando su cometido, les imponen un trabajo superior a sus fuerzas, lo que no guarda relación con la educación moderna, con la evolución mental del niño, ni con la forma de poner al educando en la situación de aprender por sí mismo. Por esta razón, urge que los docentes planifiquen adecuadamente las tareas escolares, programando estrategias que contribuyan positivamente al logro de los indicadores previstos. Estas tareas, debidamente programadas por el docente, además de reforzar las destrezas básicas, permiten al niño formar su personalidad, desarrollar su autonomía y su capacidad de concentración; asimismo, contribuyen a formar hábitos de trabajo, orden y responsabilidad.\n[/TEXTO]\nSe infiere que las tareas escolares establecidas correctamente por el docente:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Son muy fáciles de resolver."
+      },
+      {
+        "letter": "B",
+        "text": "Prescinden de los libros."
+      },
+      {
+        "letter": "C",
+        "text": "Algunas veces son agobiantes."
+      },
+      {
+        "letter": "D",
+        "text": "No requieren de gran esfuerzo."
+      },
+      {
+        "letter": "E",
+        "text": "Fomentan el autoaprendizaje."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "18",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "[TEXTO 1]\nCon frecuencia somos testigos de la recargada labor de los niños en sus hogares para realizar su aprendizaje, el cual consiste en la mayoría de casos, en el copiado de páginas de un libro de texto o de Internet. Esta práctica contradice la finalidad de la educación, proceso en el que los niños, ayudados por el maestro, dirigen su propio desarrollo. Posiblemente algunos maestros, olvidando su cometido, les imponen un trabajo superior a sus fuerzas, lo que no guarda relación con la educación moderna, con la evolución mental del niño, ni con la forma de poner al educando en la situación de aprender por sí mismo. Por esta razón, urge que los docentes planifiquen adecuadamente las tareas escolares, programando estrategias que contribuyan positivamente al logro de los indicadores previstos. Estas tareas, debidamente programadas por el docente, además de reforzar las destrezas básicas, permiten al niño formar su personalidad, desarrollar su autonomía y su capacidad de concentración; asimismo, contribuyen a formar hábitos de trabajo, orden y responsabilidad.\n[/TEXTO]\nSegún lo leído, contradice la finalidad de la educación:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Brindar al niño estrategias de aprendizaje que lo lleven a dirigir su propio desarrollo."
+      },
+      {
+        "letter": "B",
+        "text": "La labor responsable de los niños en sus hogares para desarrollar sus tareas escolares."
+      },
+      {
+        "letter": "C",
+        "text": "Exigir tareas más complejas a los estudiantes que carecen de aptitudes para realizarlas."
+      },
+      {
+        "letter": "D",
+        "text": "El interés del docente en programar actividades de acuerdo a las aptitudes de los niños."
+      },
+      {
+        "letter": "E",
+        "text": "Fomentar de manera decidida hábitos de trabajo, orden y responsabilidad en los niños."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "19",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "Reconoce la oración impertinente.\nBUENOS CONSEJOS\nI. Antes de trazarme una meta debo tener en cuenta muchos consejos.\nII. Primero, los de mi mamá, no confiar ciegamente.\nIII. Segundo, los de mis maestros, luchar hasta el final.\nIV. Casi siempre lo tomo en cuenta en toda mi vida.\nV. Y por último, el de la vida, ir con pasos lentos pero seguros.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "III"
+      },
+      {
+        "letter": "B",
+        "text": "V"
+      },
+      {
+        "letter": "C",
+        "text": "I"
+      },
+      {
+        "letter": "D",
+        "text": "II"
+      },
+      {
+        "letter": "E",
+        "text": "IV"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "20",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2026-I",
+    "text": "Aplicando el criterio de supresión, elimina una oración.\nLOS MENSAJES PUBLICITARIOS\nI. Los mensajes publicitarios pasan por varios procesos antes de su emisión.\nII. Los mensajes publicitarios eran comunes en la antigüedad.\nIII. Esto se demuestra con los hallazgos de Pompeya.\nIV. Pero en sentido moderno, la publicidad se afianzó con las grandes transformaciones económicas.\nV. Para este desarrollo, tuvo mucho que ver la intervención de las técnicas de impresión rápidas.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I"
+      },
+      {
+        "letter": "B",
+        "text": "II"
+      },
+      {
+        "letter": "C",
+        "text": "V"
+      },
+      {
+        "letter": "D",
+        "text": "IV"
+      },
+      {
+        "letter": "E",
+        "text": "III"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "21",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2026-I",
+    "text": "Resolver la expresión:\n$$\\dfrac{7}{x+3}+\\dfrac{7-1\\frac{1}{2}}{x}=1$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "11"
+      },
+      {
+        "letter": "B",
+        "text": "15"
+      },
+      {
+        "letter": "C",
+        "text": "14"
+      },
+      {
+        "letter": "D",
+        "text": "12"
+      },
+      {
+        "letter": "E",
+        "text": "13"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "22",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2026-I",
+    "text": "Hallar cuál es el mayor número entero “$x$” que verifica:\n$$\\dfrac{5x-1}{4}-\\dfrac{3x-13}{10}>\\dfrac{5x+1}{3}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$-2$"
+      },
+      {
+        "letter": "B",
+        "text": "$-1$"
+      },
+      {
+        "letter": "C",
+        "text": "1"
+      },
+      {
+        "letter": "D",
+        "text": "0"
+      },
+      {
+        "letter": "E",
+        "text": "2"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "23",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2026-I",
+    "text": "Racionalizar la expresión:\n$$\\dfrac{\\sqrt[4]{8}}{\\sqrt{2}}-\\dfrac{1}{\\sqrt[4]{8}}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\sqrt[4]{2}$"
+      },
+      {
+        "letter": "B",
+        "text": "$2\\sqrt[4]{2}$"
+      },
+      {
+        "letter": "C",
+        "text": "$4\\sqrt[4]{2}$"
+      },
+      {
+        "letter": "D",
+        "text": "2"
+      },
+      {
+        "letter": "E",
+        "text": "$\\sqrt[4]{2}/2$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "24",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2026-I",
+    "text": "Reducir:\n$$\\dfrac{a+bx}{a+b}-\\dfrac{a-bx}{a-b}=\\dfrac{abx}{a^2-b^2}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "2"
+      },
+      {
+        "letter": "C",
+        "text": "$ab$"
+      },
+      {
+        "letter": "D",
+        "text": "$a+b$"
+      },
+      {
+        "letter": "E",
+        "text": "$a-b$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "25",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2026-I",
+    "text": "Hallar el valor positivo que cumple:\n$$\\dfrac{1}{x+10}+\\dfrac{1}{x}=\\dfrac{1}{12}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "20"
+      },
+      {
+        "letter": "B",
+        "text": "6"
+      },
+      {
+        "letter": "C",
+        "text": "16"
+      },
+      {
+        "letter": "D",
+        "text": "8"
+      },
+      {
+        "letter": "E",
+        "text": "24"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "26",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2026-I",
+    "text": "Descomponer en dos factores:\n$$x^{10}+2x^6+x^2-1$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$(x^5+x+1)(x^5-x-1)$"
+      },
+      {
+        "letter": "B",
+        "text": "$(x^5+x-1)(2x)$"
+      },
+      {
+        "letter": "C",
+        "text": "$(x^5+1)(x^5+2x+1)$"
+      },
+      {
+        "letter": "D",
+        "text": "$(x^5+x+1)(x^5+x-1)$"
+      },
+      {
+        "letter": "E",
+        "text": "$(2x^5+1)(x^5-2x-1)$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "27",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2026-I",
+    "text": "Simplifique la fórmula lógica:\n$$[(\\sim p\\vee q)\\rightarrow(p\\wedge q)]\\vee(\\sim p\\wedge\\sim q)$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$p\\rightarrow q$"
+      },
+      {
+        "letter": "B",
+        "text": "$p\\wedge\\sim q$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\sim p\\rightarrow\\sim q$"
+      },
+      {
+        "letter": "D",
+        "text": "$p\\vee q$"
+      },
+      {
+        "letter": "E",
+        "text": "$p\\rightarrow\\sim q$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "28",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2026-I",
+    "text": "Sabiendo que:\n$$1200_{a}=\\overline{(a+2)8}_{\\overline{6b}}+40_{a}$$\nHalle: $(a+b)$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "8"
+      },
+      {
+        "letter": "B",
+        "text": "7"
+      },
+      {
+        "letter": "C",
+        "text": "9"
+      },
+      {
+        "letter": "D",
+        "text": "12"
+      },
+      {
+        "letter": "E",
+        "text": "10"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "29",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2026-I",
+    "text": "Sabiendo que $\\overline{aaa}$ tiene 8 divisores, indique la suma de todos los posibles valores de $a$:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "7"
+      },
+      {
+        "letter": "C",
+        "text": "14"
+      },
+      {
+        "letter": "D",
+        "text": "12"
+      },
+      {
+        "letter": "E",
+        "text": "23"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "30",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2026-I",
+    "text": "Hallar el mayor número de 4 cifras, que sea múltiplo de 35 y dé resto 17. Dar como respuesta la suma de sus cifras del número.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "29"
+      },
+      {
+        "letter": "B",
+        "text": "16"
+      },
+      {
+        "letter": "C",
+        "text": "18"
+      },
+      {
+        "letter": "D",
+        "text": "20"
+      },
+      {
+        "letter": "E",
+        "text": "24"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "31",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2026-I",
+    "text": "Sobre una recta se ubican los puntos $A, B, C$ y $D$ donde \"M\", \"N\" y \"Q\" son puntos medios de $AB$, $BC$ y $CD$.\nSi $\\dfrac{AB}{1,5}=\\dfrac{BC}{2}=\\dfrac{CD}{3,5}$ y $NQ-MN=0,5\\ m$\nHallar $AD$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "6,5 m"
+      },
+      {
+        "letter": "B",
+        "text": "5 m"
+      },
+      {
+        "letter": "C",
+        "text": "5,5 m"
+      },
+      {
+        "letter": "D",
+        "text": "4,5 m"
+      },
+      {
+        "letter": "E",
+        "text": "6 m"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "32",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2026-I",
+    "text": "Hallar ED. Si BD = 2(CD) y AB = 10\n[IMG-DER:assets/img/examen-cpu/2026-I/t32-n9d4fs6ele.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3"
+      },
+      {
+        "letter": "B",
+        "text": "2"
+      },
+      {
+        "letter": "C",
+        "text": "6"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "1,5"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "33",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2026-I",
+    "text": "En la gráfica RS // AC; y BR = CS; Hallar RS\n[IMG-DER:assets/img/examen-cpu/2026-I/t33-n9d4fku01b.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "4"
+      },
+      {
+        "letter": "B",
+        "text": "3,07"
+      },
+      {
+        "letter": "C",
+        "text": "3,63"
+      },
+      {
+        "letter": "D",
+        "text": "4,32"
+      },
+      {
+        "letter": "E",
+        "text": "4,65"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "34",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2026-I",
+    "text": "Hallar la ecuación de la circunferencia de la figura mostrada.\n[IMG:assets/img/examen-cpu/2026-I/t34-n9d4fspis0.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$(x-2)^2+(y-4)^2=25$"
+      },
+      {
+        "letter": "B",
+        "text": "$(x-4)^2+(y-3)^2=25$"
+      },
+      {
+        "letter": "C",
+        "text": "$(x+1)^2+(y+1)^2=1$"
+      },
+      {
+        "letter": "D",
+        "text": "$(x-1)^2+(y-1)^2=1$"
+      },
+      {
+        "letter": "E",
+        "text": "$(x+4)^2+(y+3)^2=16$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "35",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2026-I",
+    "text": "Si $5(AD)=CD$, halle el $\\cos\\theta$ en el gráfico:\n[IMG:assets/img/examen-cpu/2026-I/t35-n9d4fhk5mw.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\sqrt5/5$"
+      },
+      {
+        "letter": "B",
+        "text": "$1/2$"
+      },
+      {
+        "letter": "C",
+        "text": "$3/4$"
+      },
+      {
+        "letter": "D",
+        "text": "$3\\sqrt5/8$"
+      },
+      {
+        "letter": "E",
+        "text": "$2\\sqrt5/5$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "36",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2026-I",
+    "text": "Simplificar:\n$$E=\\dfrac{\\text{Sen}(3x)+\\text{Sen}^3x}{\\text{Cos}^3x-\\text{Cos}(3x)}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\text{Sec}(x)$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\text{Cot}(x)$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\text{Csc}(x)$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\text{Tan}(x)$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\text{Sen}(x)$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "37",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2026-I",
+    "text": "En el siguiente cuadro estadístico, calcule \"$a+b+m+n$\".\n| xi | fi | hi |\n|---|---|---|\n| 5 | 2 | 0,10 |\n| 10 | 4 | m |\n| 15 | 3 | 0,15 |\n| 20 | a | 0,15 |\n| 25 | 2 | n |\n| 30 | b | 0,30 |",
+    "options": [
+      {
+        "letter": "A",
+        "text": "6,20"
+      },
+      {
+        "letter": "B",
+        "text": "5,20"
+      },
+      {
+        "letter": "C",
+        "text": "5,30"
+      },
+      {
+        "letter": "D",
+        "text": "4,10"
+      },
+      {
+        "letter": "E",
+        "text": "9,30"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "38",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2026-I",
+    "text": "Se hizo una encuesta sobre el número de personas aficionadas a las matemáticas y se las clasifica por edades. Luego se hizo el siguiente histograma.\n[GRÁFICO: histograma]\nx: 10, 20, 30, 40, 50, 60, 70\nalturas: 10, 20, 30, 35, 25, 15\neje x: Edad\neje y: fi\n[/GRÁFICO]\nDeterminar la cantidad de personas que tienen entre 32 y 62 años.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "60"
+      },
+      {
+        "letter": "B",
+        "text": "70"
+      },
+      {
+        "letter": "C",
+        "text": "130"
+      },
+      {
+        "letter": "D",
+        "text": "87"
+      },
+      {
+        "letter": "E",
+        "text": "135"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "39",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2026-I",
+    "text": "Se tiene 4 cantidades cuya moda es 7, su mediana es 9 y su media es 10. Calcular la media armónica de las dos cantidades mayores.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "12,67"
+      },
+      {
+        "letter": "B",
+        "text": "12,65"
+      },
+      {
+        "letter": "C",
+        "text": "12,69"
+      },
+      {
+        "letter": "D",
+        "text": "12,63"
+      },
+      {
+        "letter": "E",
+        "text": "12,61"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "40",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2026-I",
+    "text": "De 120 personas que están reunidas en el Casino de la Policía por el aniversario de Huacho, 54 compran tamales, 45 compran chicharrones y 30 no compran ninguno. Seleccionada una persona al azar, resulta que compra tamales. Calcular la probabilidad de que no haya comprado chicharrones.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$5/6$"
+      },
+      {
+        "letter": "B",
+        "text": "$5/14$"
+      },
+      {
+        "letter": "C",
+        "text": "$11/23$"
+      },
+      {
+        "letter": "D",
+        "text": "$12/35$"
+      },
+      {
+        "letter": "E",
+        "text": "$9/17$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "41",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2026-I",
+    "text": "Son ejemplos de oligoelementos:\n1. Calcio.\n2. Magnesio.\n3. Cobalto.\n4. Cromo.\n5. Molibdeno.\nSon ciertas:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1, 2 y 3"
+      },
+      {
+        "letter": "B",
+        "text": "1, 4 y 5"
+      },
+      {
+        "letter": "C",
+        "text": "2, 3 y 5"
+      },
+      {
+        "letter": "D",
+        "text": "2, 4 y 5"
+      },
+      {
+        "letter": "E",
+        "text": "3, 4 y 5"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "42",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2026-I",
+    "text": "Los cilios, que son proyecciones del citoesqueleto y están compuestos por un centro organizado de microtúbulos dispuestos en paralelos, tiene como función:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Transporte."
+      },
+      {
+        "letter": "B",
+        "text": "Absorción."
+      },
+      {
+        "letter": "C",
+        "text": "Ósmosis."
+      },
+      {
+        "letter": "D",
+        "text": "Nutrición."
+      },
+      {
+        "letter": "E",
+        "text": "Difusión."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "43",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2026-I",
+    "text": "Es la unidad de estudio de la ecología, que consiste en una red interrelacionada entre la biocenosis y el biotopo:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Comunidad."
+      },
+      {
+        "letter": "B",
+        "text": "Población."
+      },
+      {
+        "letter": "C",
+        "text": "Nicho ecológico."
+      },
+      {
+        "letter": "D",
+        "text": "Sistema orgánico."
+      },
+      {
+        "letter": "E",
+        "text": "Ecosistema."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "44",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2026-I",
+    "text": "La adenosina es la molécula monomérica orgánica glusosilamida que resulta de la unión covalente entre una base nitrogenada con una pentosa. ¿Cuál de las siguientes opciones se considera como las unidades básicas que constituyen el ADN?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Purinas."
+      },
+      {
+        "letter": "B",
+        "text": "Nucleótidos."
+      },
+      {
+        "letter": "C",
+        "text": "Bases."
+      },
+      {
+        "letter": "D",
+        "text": "Azúcares."
+      },
+      {
+        "letter": "E",
+        "text": "Nucleósidos."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "45",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2026-I",
+    "text": "La capa de ozono de la atmósfera sirve a la tierra para:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Reducir la cantidad de rayos ultravioletas que provienen del sol."
+      },
+      {
+        "letter": "B",
+        "text": "Evitar la eutrofización."
+      },
+      {
+        "letter": "C",
+        "text": "Reducir el calentamiento global."
+      },
+      {
+        "letter": "D",
+        "text": "Aumentar el efecto invernadero."
+      },
+      {
+        "letter": "E",
+        "text": "A, B, C y D."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "46",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2026-I",
+    "text": "Con respecto a las sales minerales y su importancia biológica.\nI) El Cl⁻ es el anión extracelular menos abundante.\nII) El Fe⁺ forma parte del pigmento hemoglobina.\nIII) El Na⁺ es el principal catión del líquido extracelular.\nIV) El K⁺ es el principal catión del líquido intracelular.\nV) El Mn²⁺ forma parte del pigmento clorofila.\nSon ciertas:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1, 2 y 3."
+      },
+      {
+        "letter": "B",
+        "text": "1, 3 y 4."
+      },
+      {
+        "letter": "C",
+        "text": "2, 3 y 5."
+      },
+      {
+        "letter": "D",
+        "text": "2, 3 y 4"
+      },
+      {
+        "letter": "E",
+        "text": "3, 4 y 5."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "47",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2026-I",
+    "text": "Se entiende como materia a todo aquello que ocupa un lugar en el espacio y posee masa; por ejemplo: el aire, las rocas, el agua, etc. Con respecto a la materia, identifique la secuencia correcta de verdadero (V) o falso (F) según corresponda.\nI. El agua pura se puede separar en sus componentes por métodos físicos.\nII. La masa de una roca es variable, mientras que el peso no lo es.\nIII. El aire es una mezcla homogénea.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "FVV"
+      },
+      {
+        "letter": "B",
+        "text": "FVF"
+      },
+      {
+        "letter": "C",
+        "text": "FFF"
+      },
+      {
+        "letter": "D",
+        "text": "VVV"
+      },
+      {
+        "letter": "E",
+        "text": "FFV"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "48",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2026-I",
+    "text": "¿Cuántos mol de gas existen en 80 L a 624 mmHg y 127 °C?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "4 mol"
+      },
+      {
+        "letter": "B",
+        "text": "2 mol"
+      },
+      {
+        "letter": "C",
+        "text": "8 mol"
+      },
+      {
+        "letter": "D",
+        "text": "3 mol"
+      },
+      {
+        "letter": "E",
+        "text": "1 mol"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "49",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2026-I",
+    "text": "Balancear la siguiente ecuación:\n$$\\text{P}+\\text{HNO}_3+\\text{H}_2\\text{O}\\rightarrow\\text{H}_3\\text{PO}_4+\\text{NO}$$\nDar el coeficiente del agua.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "6"
+      },
+      {
+        "letter": "C",
+        "text": "5"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "3"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "50",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2026-I",
+    "text": "¿Cuántos moles de nitrógeno se necesitan para preparar 4 mol de amoniaco?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "1"
+      },
+      {
+        "letter": "C",
+        "text": "3"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "5"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "51",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2026-I",
+    "text": "Indicar el nombre correcto para la siguiente estructura:\n[IMG:assets/img/examen-cpu/2026-I/t51-n9d4f81lq5.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "4-etil-5-metil-1,5 heptadino"
+      },
+      {
+        "letter": "B",
+        "text": "3-metil-4-etilhepta-1,5 dieno"
+      },
+      {
+        "letter": "C",
+        "text": "3,4-dimetil-1,5-heptadiino"
+      },
+      {
+        "letter": "D",
+        "text": "4-etil-3-metil-1,5-heptadiino"
+      },
+      {
+        "letter": "E",
+        "text": "1,4-dimetil-3-etilhexa-1,5 diino"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "52",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2026-I",
+    "text": "Indicar verdadero (V) o falso (F) según corresponda:\nI. El átomo es la partícula más pequeña.\nII. El número atómico permite identificar a un elemento químico.\nIII. La masa del átomo está concentrada en el núcleo atómico.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "VVV"
+      },
+      {
+        "letter": "B",
+        "text": "FVV"
+      },
+      {
+        "letter": "C",
+        "text": "FFV"
+      },
+      {
+        "letter": "D",
+        "text": "FVF"
+      },
+      {
+        "letter": "E",
+        "text": "FFF"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "53",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2026-I",
+    "text": "El módulo de la resultante de dos vectores de igual módulo, es dos veces el módulo de la diferencia. Determine el ángulo que forman los vectores.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "18,5°"
+      },
+      {
+        "letter": "B",
+        "text": "26,5°"
+      },
+      {
+        "letter": "C",
+        "text": "30°"
+      },
+      {
+        "letter": "D",
+        "text": "37°"
+      },
+      {
+        "letter": "E",
+        "text": "53°"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "54",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2026-I",
+    "text": "Para el circuito mostrado en la figura determine la relación entre $I_1$ y $I_2$ $(I_1/I_2)$.\n[IMG:assets/img/examen-cpu/2026-I/t54-n9d4fxdqmc.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "2,5"
+      },
+      {
+        "letter": "C",
+        "text": "1,5"
+      },
+      {
+        "letter": "D",
+        "text": "3"
+      },
+      {
+        "letter": "E",
+        "text": "3,5"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "55",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2026-I",
+    "text": "A continuación, se muestra la gráfica posición $x$ vs. tiempo $t$ correspondiente a dos móviles con MRU. Si la rapidez del móvil A es de $1\\ m/s$, halle la rapidez del móvil B.\n[IMG:assets/img/examen-cpu/2026-I/t55-n9d4fu90c2.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$1\\ m/s$"
+      },
+      {
+        "letter": "B",
+        "text": "$1,5\\ m/s$"
+      },
+      {
+        "letter": "C",
+        "text": "$2\\ m/s$"
+      },
+      {
+        "letter": "D",
+        "text": "$2,5\\ m/s$"
+      },
+      {
+        "letter": "E",
+        "text": "$3\\ m/s$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "56",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2026-I",
+    "text": "De la figura, las partículas de masa $m_1$ y $m_2$ están separadas 160 m, donde $m_2=16m_1$. Calcule a qué distancia de la partícula de menor masa, la fuerza gravitacional neta sobre una tercera partícula de masa \"m\" es nula.\n[IMG:assets/img/examen-cpu/2026-I/t56-n9d4fa4rwu.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "56 m"
+      },
+      {
+        "letter": "B",
+        "text": "18 m"
+      },
+      {
+        "letter": "C",
+        "text": "60 m"
+      },
+      {
+        "letter": "D",
+        "text": "32 m"
+      },
+      {
+        "letter": "E",
+        "text": "72 m"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "57",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2026-I",
+    "text": "¿Cuál es la función principal del sistema cardiovascular?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Producción de hormonas para la regulación metabólica."
+      },
+      {
+        "letter": "B",
+        "text": "Filtración de desechos metabólicos en los riñones."
+      },
+      {
+        "letter": "C",
+        "text": "Transporte de oxígeno, nutrientes y desechos a través del cuerpo."
+      },
+      {
+        "letter": "D",
+        "text": "Generación de impulsos nerviosos para la concentración muscular."
+      },
+      {
+        "letter": "E",
+        "text": "Intercambio de gases a nivel tisular."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "58",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2026-I",
+    "text": "¿Cuál es el componente principal de la fracción líquida de la sangre?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Glóbulos rojos"
+      },
+      {
+        "letter": "B",
+        "text": "Plaquetas"
+      },
+      {
+        "letter": "C",
+        "text": "Leucocitos"
+      },
+      {
+        "letter": "D",
+        "text": "Plasma"
+      },
+      {
+        "letter": "E",
+        "text": "Mastocitos"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "59",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2026-I",
+    "text": "Son funciones de las vías respiratorias, excepto:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Conducir el aire."
+      },
+      {
+        "letter": "B",
+        "text": "Limpiar de impurezas el aire."
+      },
+      {
+        "letter": "C",
+        "text": "Humedecer el aire."
+      },
+      {
+        "letter": "D",
+        "text": "Atemperar el aire."
+      },
+      {
+        "letter": "E",
+        "text": "Realizar el intercambio gaseoso."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "60",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2026-I",
+    "text": "El páncreas exocrino está formado por acinos pancreáticos, que secretan enzimas digestivas hacia el duodeno a través de conductos. Esta porción representa la mayor parte del órgano y tiene una estructura lobulada. En su función endocrina, el páncreas contiene islotes de Langerhans, dispersos entre el tejido exocrino, que liberan hormonas al torrente sanguíneo.\nSobre las funciones del páncreas endocrino, se afirman:\nI. Produce insulina y glucagón.\nII. La insulina se produce en las células alfa.\nIII. El glucagón eleva la glucosa.\nIV. Es una glándula mixta.\n¿Cuáles son las correctas?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Solo I, III y IV."
+      },
+      {
+        "letter": "B",
+        "text": "Solo I y II."
+      },
+      {
+        "letter": "C",
+        "text": "Solo II y III."
+      },
+      {
+        "letter": "D",
+        "text": "Todas."
+      },
+      {
+        "letter": "E",
+        "text": "Solo I y III."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "61",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2026-I",
+    "text": "La República Oligárquica o República Aristocrática (1899 – 1919) fue un periodo marcado por la influencia del partido civil. En el ámbito económico, una de las principales características fue:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El apogeo de la pesca industrial basada en la anchoveta."
+      },
+      {
+        "letter": "B",
+        "text": "El enorme crecimiento de las empresas productivas estatales."
+      },
+      {
+        "letter": "C",
+        "text": "El uso forzado de la mano de obra indígena en obras viales."
+      },
+      {
+        "letter": "D",
+        "text": "El control de precios, los subsidios y la inflación."
+      },
+      {
+        "letter": "E",
+        "text": "La exportación de materias primas como actividad vital."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "62",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2026-I",
+    "text": "Identifique la institución a la que se refiere el ex presidente Fujimori en su discurso del 5 de abril de 1992:\n\"Disolver temporalmente ________ hasta la aprobación de una nueva estructura orgánica del Poder Legislativo, la que se aprobará mediante un plebiscito nacional\"",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El Consejo Nacional de la Magistratura."
+      },
+      {
+        "letter": "B",
+        "text": "La Corte Suprema de Justicia."
+      },
+      {
+        "letter": "C",
+        "text": "El Ministerio Público."
+      },
+      {
+        "letter": "D",
+        "text": "El Congreso de la República."
+      },
+      {
+        "letter": "E",
+        "text": "La Contraloría General de la República."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "63",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2026-I",
+    "text": "La domesticación de plantas y animales así como el perfeccionamiento de los instrumentos de trabajo hechos de piedra durante el Neolítico trajeron como consecuencia:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El surgimiento de la propiedad privada."
+      },
+      {
+        "letter": "B",
+        "text": "La aparición de la escritura alfabética."
+      },
+      {
+        "letter": "C",
+        "text": "La organización social en bandas."
+      },
+      {
+        "letter": "D",
+        "text": "El inicio del nomadismo intensivo."
+      },
+      {
+        "letter": "E",
+        "text": "El surgimiento de las ciudades."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "64",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2026-I",
+    "text": "El Neolítico es el periodo de la Revolución Agropecuaria; es decir, el acelerado desarrollo de la agricultura y la ganadería. Esto posibilitó ______ de los grupos humanos, el surgimiento de las ______ y la construcción de las primeras ______. Predominaron los instrumentos de piedra pulimentada.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "el incremento – bandas – aldeas"
+      },
+      {
+        "letter": "B",
+        "text": "la sedentarización – clases sociales – ciudades"
+      },
+      {
+        "letter": "C",
+        "text": "la multiplicación – ciudades – pirámides"
+      },
+      {
+        "letter": "D",
+        "text": "el crecimiento – religiones – ciudades"
+      },
+      {
+        "letter": "E",
+        "text": "la sedentarización – aldeas – estatuas"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "65",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2026-I",
+    "text": "La parte sólida de la tierra se denomina ______ y tiene un radio promedio de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "geósfera - 6 371 km"
+      },
+      {
+        "letter": "B",
+        "text": "litósfera - 12 756 km"
+      },
+      {
+        "letter": "C",
+        "text": "biósfera - 11 033 km"
+      },
+      {
+        "letter": "D",
+        "text": "ecósfera - 6 371 km"
+      },
+      {
+        "letter": "E",
+        "text": "ionósfera - 10 243 km"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "66",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2026-I",
+    "text": "La teoría sobre la deriva continental fue desarrollada por:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "H. Hess."
+      },
+      {
+        "letter": "B",
+        "text": "Taylor."
+      },
+      {
+        "letter": "C",
+        "text": "A. Wegener."
+      },
+      {
+        "letter": "D",
+        "text": "E. Suess."
+      },
+      {
+        "letter": "E",
+        "text": "Leplace."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "67",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2026-I",
+    "text": "Las capas KENELLY – APLETON hacen posible:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Los rayos ultravioletas."
+      },
+      {
+        "letter": "B",
+        "text": "La respiración y combustión."
+      },
+      {
+        "letter": "C",
+        "text": "Posibilitan el vuelo de las aves y los aviones."
+      },
+      {
+        "letter": "D",
+        "text": "La gravedad terrestre."
+      },
+      {
+        "letter": "E",
+        "text": "Las telecomunicaciones."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "68",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2026-I",
+    "text": "El tratado que definió la frontera con Colombia considera en gran parte de su extensión al curso del río ______ constituyendo un límite de tipo ______.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Yavarí - geodésica"
+      },
+      {
+        "letter": "B",
+        "text": "Putumayo - natural"
+      },
+      {
+        "letter": "C",
+        "text": "Zarumilla - divisoria"
+      },
+      {
+        "letter": "D",
+        "text": "Amazonas - artificial"
+      },
+      {
+        "letter": "E",
+        "text": "Suches - natural"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "69",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2026-I",
+    "text": "La empresa Antamina decide contratar nuevos empleados, por lo tanto debería contar con los servicios de un psicólogo ______, el cual debe hacer uso de ______.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "educativo – orientación."
+      },
+      {
+        "letter": "B",
+        "text": "organizacional – experimentos."
+      },
+      {
+        "letter": "C",
+        "text": "organizacional – la entrevista."
+      },
+      {
+        "letter": "D",
+        "text": "industrial – consejería."
+      },
+      {
+        "letter": "E",
+        "text": "clínico – la observación."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "70",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2026-I",
+    "text": "Una de las finalidades de la psicología es describir el comportamiento, lo que implica aplicar el conocimiento psicológico para modificar o mejorar conductas en situaciones específicas. La rama educativa de la psicología se enfoca en los procesos de enseñanza – aprendizaje, así como en las condiciones emocionales y cognitivas que influyen en el rendimiento académico. Por ejemplo, un psicólogo educativo puede intervenir para enseñar técnicas de relajación a un estudiante con ansiedad, con el fin de mejorar su concentración y desempeño escolar. Cuando un psicólogo afirma que un estudiante puede mejorar su rendimiento escolar si aprende a controlar su ansiedad, está proponiendo una acción basada en el conocimiento psicológico para lograr un cambio en la conducta del estudiante.\nUn psicólogo ______ al decir que un estudiante aumentaría su rendimiento si aprende a controlar su ansiedad, cumple con la finalidad de ______:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "educativo – predecir"
+      },
+      {
+        "letter": "B",
+        "text": "clínico – aplicar"
+      },
+      {
+        "letter": "C",
+        "text": "social – describir"
+      },
+      {
+        "letter": "D",
+        "text": "evolutivo – predecir"
+      },
+      {
+        "letter": "E",
+        "text": "educativo – controlar"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "71",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2026-I",
+    "text": "Sería siempre recordado por colocar palomas en una cámara especialmente diseñada por él, empleando recompensas y castigos para enseñarles ciertos tipos de comportamientos:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Piaget"
+      },
+      {
+        "letter": "B",
+        "text": "Bandura"
+      },
+      {
+        "letter": "C",
+        "text": "May"
+      },
+      {
+        "letter": "D",
+        "text": "Jung"
+      },
+      {
+        "letter": "E",
+        "text": "Skinner"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "72",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2026-I",
+    "text": "Durante una sesión de orientación vocacional, el psicólogo explica que existen teorías que consideran la inteligencia como una capacidad compuesta por múltiples habilidades, entre ellas la fluida y la cristalizada. Asimismo, menciona que algunos teóricos propusieron factores mentales primarios como base de la inteligencia humana. ¿A qué teóricos se atribuye este enfoque?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Gardner – Stern"
+      },
+      {
+        "letter": "B",
+        "text": "Cattell – Thurstone"
+      },
+      {
+        "letter": "C",
+        "text": "Spearman – Stern"
+      },
+      {
+        "letter": "D",
+        "text": "Piaget – Guilford"
+      },
+      {
+        "letter": "E",
+        "text": "Thorndike – Galton"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "73",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2026-I",
+    "text": "¿Qué obra de José Carlos Mariátegui es fundamental para entender el problema del indígena y la tierra en el Perú?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "\"La ciudad y los perros\""
+      },
+      {
+        "letter": "B",
+        "text": "\"Los ríos profundos\""
+      },
+      {
+        "letter": "C",
+        "text": "\"El mundo es ancho y ajeno\""
+      },
+      {
+        "letter": "D",
+        "text": "\"Peruanicemos el Perú\""
+      },
+      {
+        "letter": "E",
+        "text": "⚠ FALTA (el PDF está cortado)"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "74",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2026-I",
+    "text": "El mundo percibido por los sentidos es la única realidad a la cual debe reducirse todo lo demás. Esta afirmación la sostiene:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La dialéctica"
+      },
+      {
+        "letter": "B",
+        "text": "El materialismo"
+      },
+      {
+        "letter": "C",
+        "text": "El idealismo"
+      },
+      {
+        "letter": "D",
+        "text": "El empirismo sensualista"
+      },
+      {
+        "letter": "E",
+        "text": "El evolucionismo"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "75",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2026-I",
+    "text": "En una economía de libre mercado, el precio de los bienes se determina por el juego de la oferta y la demanda, sin intervención del estado. Este sistema se denomina:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Economía de mercado."
+      },
+      {
+        "letter": "B",
+        "text": "Economía mixta."
+      },
+      {
+        "letter": "C",
+        "text": "Socialismo de mercado."
+      },
+      {
+        "letter": "D",
+        "text": "Economía centralmente planificada."
+      },
+      {
+        "letter": "E",
+        "text": "Mercantilismo."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "76",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2026-I",
+    "text": "Cuando una persona ahorra parte de su sueldo en lugar de gastarlo todo, está tomando decisiones racionales de consumo futuro. Esta conducta es analizada por una rama de la economía que estudia el comportamiento individual de consumidores y empresas, conocida como:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Macroeconomía."
+      },
+      {
+        "letter": "B",
+        "text": "Microeconomía."
+      },
+      {
+        "letter": "C",
+        "text": "Contabilidad Nacional."
+      },
+      {
+        "letter": "D",
+        "text": "Economía normativa."
+      },
+      {
+        "letter": "E",
+        "text": "Economía mixta."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "77",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2026-I",
+    "text": "A un grupo de personas se le impide el acceso a una playa exclusiva de Lima, ello según los vigilantes de la zona por sus rasgos andinos. En el presente caso se evidencia que se está vulnerando su derecho a:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "B y D son correctas."
+      },
+      {
+        "letter": "B",
+        "text": "A la paz."
+      },
+      {
+        "letter": "C",
+        "text": "A la libertad de tránsito."
+      },
+      {
+        "letter": "D",
+        "text": "A la libertad de opinión y religión."
+      },
+      {
+        "letter": "E",
+        "text": "A la igualdad y a no ser discriminado."
+      }
+    ],
+    "correct": 0
+  }
+]
