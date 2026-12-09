@@ -57,7 +57,7 @@
   var EST = [
     { id: 'lofi', t: 'Lofi Cachimbo', s: 'Beats tranquilos', ic: 'buho', img: 'avatar/clasico.webp', c: '#C6E000', g: 'linear-gradient(150deg,#C6E000,#5b6b00)', tinte: '#3a4410' },
     { id: 'piano', t: 'Piano tranquilo', s: 'Notas suaves, sin letra', ic: 'piano', img: 'astra.webp', c: '#CE82FF', g: 'linear-gradient(150deg,#CE82FF,#3b1d63)', tinte: '#35215a' },
-    { id: 'amb', t: 'Ambiental', s: 'Sonidos largos y calmos', ic: 'ola', img: 'avatar/ciencia-tecnologia.webp', c: '#1CB0F6', g: 'linear-gradient(150deg,#1CB0F6,#0d3a63)', tinte: '#0f3550' },
+    { id: 'amb', t: 'Ambiental', s: 'Sonidos largos y calmos', ic: 'ola', img: 'tutor/nova-ciencia-tecnologia.webp', c: '#1CB0F6', g: 'linear-gradient(150deg,#1CB0F6,#0d3a63)', tinte: '#0f3550' },
     { id: 'foco', t: 'Foco profundo', s: 'Ruido marrón y un tono grave', ic: 'ruido', img: 'poses/nova-2.webp', c: '#FF9600', g: 'linear-gradient(150deg,#FF9600,#6b2a00)', tinte: '#4a2608' }
   ];
   var AMB = [['lluvia', 'Lluvia', 'amb'], ['olas', 'Olas', 'ola'], ['fogata', 'Fogata', 'fuego'], ['cafe', 'Café', 'cafe'], ['bosque', 'Bosque', 'hoja'], ['ruido', 'Ruido', 'ruido']];
@@ -68,10 +68,10 @@
   var BUHOS = [
     ['avatar/clasico.webp', 'linear-gradient(150deg,#C6E000,#5b6b00)', '#3a4410'],
     ['astra.webp', 'linear-gradient(150deg,#CE82FF,#3b1d63)', '#35215a'],
-    ['avatar/ciencia-tecnologia.webp', 'linear-gradient(150deg,#1CB0F6,#0d3a63)', '#0f3550'],
+    ['tutor/nova-ciencia-tecnologia.webp', 'linear-gradient(150deg,#1CB0F6,#0d3a63)', '#0f3550'],
     ['poses/nova-2.webp', 'linear-gradient(150deg,#FF9600,#6b2a00)', '#4a2608'],
-    ['avatar/comunicacion.webp', 'linear-gradient(150deg,#FF4B4B,#5c1020)', '#4a1020'],
-    ['avatar/matematica.webp', 'linear-gradient(150deg,#FFC800,#6b4b00)', '#4a3a08']
+    ['tutor/astra-comunicacion.webp', 'linear-gradient(150deg,#FF4B4B,#5c1020)', '#4a1020'],
+    ['tutor/nova-matematica.webp', 'linear-gradient(150deg,#FFC800,#6b4b00)', '#4a3a08']
   ];
   function portada(p) {
     var m = /^buho:(\d+)$/.exec(p || '');
