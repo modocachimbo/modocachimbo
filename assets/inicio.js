@@ -692,10 +692,10 @@
       d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.mundo[data-modo]'); if (b) { d.open = false; cursosDe(b.getAttribute('data-modo')); } });
       document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
     }
-    d.innerHTML = '<summary aria-label="Modalidad">' + (modo === 'cpu' ? icoCPU(++nIcoMod) : icoORD(++nIcoMod)) + '<b>' + (modo === 'cpu' ? 'CPU' : 'Ordinario') + '</b><svg class="dd-fl" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>' +
+    d.innerHTML = '<summary aria-label="Modalidad"><b>' + (modo === 'cpu' ? 'CPU' : 'Ordinario') + '</b><svg class="dd-fl" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>' +
       '<div class="mod-dd-menu">' +
-      '<button type="button" class="mundo' + (modo === 'cpu' ? ' on' : '') + '" data-modo="cpu">' + icoCPU(++nIcoMod) + '<span><b>CPU</b><small>Libros del ciclo</small></span></button>' +
-      '<button type="button" class="mundo' + (modo === 'ordinario' ? ' on' : '') + '" data-modo="ordinario">' + icoORD(++nIcoMod) + '<span><b>Ordinario</b><small>Temas del prospecto</small></span><i class="nv-b">BETA</i></button></div>';
+      '<button type="button" class="mundo' + (modo === 'cpu' ? ' on' : '') + '" data-modo="cpu"><span><b>CPU</b><small>Libros del ciclo</small></span></button>' +
+      '<button type="button" class="mundo' + (modo === 'ordinario' ? ' on' : '') + '" data-modo="ordinario"><span><b>Ordinario</b><small>Temas del prospecto</small></span><i class="nv-b">BETA</i></button></div>';
   }
   function cursosDe(modo, callado) {
     modoCursos = modo;

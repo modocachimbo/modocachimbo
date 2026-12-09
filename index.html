@@ -651,15 +651,15 @@ html.desc-off .nav .desc, html.desc-off .desc-acc { display: none !important; }
 .mundo.on { background: var(--lima); color: var(--sobre-lima); }
 .mundo .nv-b { margin-left: 2px; padding: 3px 6px; border-radius: 6px; background: #FF5FA2; color: #fff; font: 800 10px/1 var(--display); letter-spacing: .06em; }
 /* CPU | Ordinario como desplegable junto al título de Mis cursos (assets/inicio.js · ddModo) */
-.mod-dd { position: relative; margin-right: auto; align-self: center; z-index: 5; }
-.mod-dd > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 8px; border-radius: 12px; background: var(--lima); color: var(--sobre-lima); cursor: pointer; user-select: none; }
+.mod-dd { position: relative; margin: 0 auto 0 18px; align-self: center; z-index: 5; }
+.mod-dd > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 14px; border-radius: 10px; background: var(--lima); color: var(--sobre-lima); cursor: pointer; user-select: none; }
 .mod-dd > summary::-webkit-details-marker { display: none; }
 #modDD > summary b { color: inherit; font: 800 18px/1 var(--display); letter-spacing: .03em; text-transform: uppercase; font-style: normal; }
 .mod-dd > summary svg.ico3d { width: 26px; height: 26px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.25)); }
 .mod-dd .dd-fl { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
 .mod-dd[open] .dd-fl { transform: rotate(180deg); }
 .mod-dd-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 250px; display: grid; gap: 4px; padding: 5px; border-radius: 16px; background: var(--tarjeta); border: 1px solid var(--borde); box-shadow: 0 12px 30px rgba(0,0,0,.25); }
-.mod-dd-menu .mundo { justify-content: flex-start; text-align: left; }
+.mod-dd-menu .mundo { justify-content: flex-start; text-align: left; padding: 9px 12px; }
 #modDD .mod-dd-menu .mundo b { color: inherit; font: 800 18px/1.1 var(--display); font-style: normal; }
 #modDD .mod-dd-menu .mundo small { display: block; }
 :root[data-modo="claro"] .mod-dd > summary, :root[data-modo="claro"] .mod-dd-menu .mundo.on { background: #16A82B; color: #FFFFFF; box-shadow: 0 3px 0 #0F7A1F; }
