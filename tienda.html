@@ -544,7 +544,7 @@
   }
   var SVM = '<svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13zM9 8V6a3 3 0 0 1 6 0v2"/></svg>';
   var EFE = { infinito: ['vida1', 'Vidas ilimitadas', '#FF4B6E'], doblexp: ['doblexp', 'Doble XP', '#FFC800'], fortuna: ['fortuna', 'Fortuna', '#58CC02'] };
-  function dur(s) { s = +s || 0; if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min'; if (s < 172800) { var hh = Math.floor(s / 3600), mm = Math.round(s % 3600 / 60); return hh + ' h' + (mm ? ' ' + mm + ' min' : ''); } return Math.round(s / 86400) + ' días'; }
+  function dur(s) { s = +s || 0; if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min'; if (s < 172800) { var tm = Math.round(s / 60), hh = Math.floor(tm / 60), mm = tm % 60; return hh + ' h' + (mm ? ' ' + mm + ' min' : ''); } return Math.round(s / 86400) + ' días'; }
   function fila(ico, col, tit, sub, est, bt) {
     return '<div class="tc mc" style="--c:' + col + '"><span class="ic">' + ico + '</span>' + (est ? '<span class="du">' + est + '</span>' : '') + '<b>' + tit + '</b><small>' + sub + '</small>' + bt + '</div>';
   }
