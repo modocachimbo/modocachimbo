@@ -2137,8 +2137,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
         caja.innerHTML = L.map(s => '<li><span class="mejor"><b>' + num1(+s.mejor || 0) + '</b><small>mejor</small></span><div><b>' + esc(s.nombre) + (s.libre ? '<span class="etq">Libre</span>' : s.personalizado ? '<span class="etq">Personalizado</span>' : '') + (PAPEL[s.id] ? '<span class="etq pdf">PDF</span>' : '') + '</b><small>' + esc((s.ciclos || []).join(', ')) + ' · ' +
           s.intentos + (s.intentos === 1 ? ' intento' : ' intentos') + ' · ' + fecha(s.actualizado) + '</small></div>' +
           '<button type="button" class="btn sec mini rep ver" data-ver="' + esc(s.id) + '" data-nom="' + esc(s.nombre) + '" aria-label="Ver intentos de ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Ver</span></button>' +
-          (PAPEL[s.id] ? '<button type="button" class="btn sec mini rep esc" data-ver="' + esc(s.id) + '" data-nom="' + esc(s.nombre) + '" data-escanear aria-label="Escanear la ficha de ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span>Escanear</span></button>'
-            : '<a class="btn sec mini rep" href="simulacro.html?repetir=' + encodeURIComponent(s.id) + '" aria-label="Repetir ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/></svg><span>Repetir</span></a>') + '</li>').join('');
+          // Repetir, Escanear y Ver errores van dentro del ojo
+          '</li>').join('');
       })
       .catch(() => { caja.innerHTML = '<li class="vacia">No se pudo cargar tu lista.</li>'; });
   }
