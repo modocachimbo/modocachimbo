@@ -298,8 +298,21 @@
   }
   // La mascota del alumno: Astra si es mujer, Nova si es varón (o no lo dijo).
   // MCMascota(n): su ilustración (assets/buho/poses): 1 de pie · 2 alas abiertas · 3 alas arriba
-  function mascota() { var v = perfilCache || perfilVisto(); return v && v.sexo === 'mujer' ? 'astra' : 'nova'; }
+  // Se lee también de la sesión guardada: el búho se dibuja antes de que Supabase termine de cargar
+  function mascota() {
+    var v = perfilCache || perfilVisto();
+    if (!v) { try { var g = sesionGuardada(), w = JSON.parse(localStorage.getItem('mc_perfil_visto') || 'null'); if (g && w && w.id === g.user.id) v = w; } catch (e) {} }
+    return v && v.sexo === 'mujer' ? 'astra' : 'nova';
+  }
   window.MCMascota = function (n) { return BASE + 'assets/buho/poses/' + mascota() + '-' + (n || 1) + '.webp'; };
+  // Cuando llega tu perfil: si los búhos ya dibujados son de la otra mascota, se cambian (Nova ↔ Astra)
+  function arreglarMascota() {
+    var m = mascota(), otra = m === 'astra' ? 'nova' : 'astra';
+    var re = new RegExp('(/buho/(?:disfraces|tutor|simulacro|poses)/)' + otra + '-');
+    Array.prototype.forEach.call(document.querySelectorAll('img[src*="/buho/"]'), function (i) {
+      var s = i.getAttribute('src'); if (re.test(s)) i.setAttribute('src', s.replace(re, '$1' + m + '-'));
+    });
+  }
   function perfil(forzar) {
     if (!usuario()) return Promise.resolve(null);
     if (perfilCache && !forzar) return Promise.resolve(perfilCache);
@@ -583,4 +596,7 @@
     token: function () { return sesion ? sesion.access_token : ''; },
     base: BASE
   };
+  // Nova o Astra según el sexo de tu perfil: se pide el perfil (o se usa el guardado) y se corrigen los búhos ya dibujados
+  listo.then(function () { if (usuario()) perfil().then(arreglarMascota, function () {}); }, function () {});
+
 })();
