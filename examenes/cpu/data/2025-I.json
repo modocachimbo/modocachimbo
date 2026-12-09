@@ -4,39 +4,39 @@
     "area": "Comunicación",
     "asignatura": "Lenguaje",
     "tema": "Lenguaje audiovisual",
-    "topic": "Lenguaje · Lenguaje audiovisual",
-    "text": "Relacione el organizador visual con su respectivo caso:\n1. Organigrama.\n2. Mapa mental.\n3. Línea temporal.\n4. Uve Heurística.\n5. Diagrama de Venn.\n\nA. La relación jerárquica de una empresa.\nB. La clasificación de los reinos de los seres vivos según la Biología.\nC. La evolución del hombre.\nD. Una investigación científica.\nE. La intersección de dos conjuntos.\n\nLa relación es:",
+    "topic": "Lenguaje · 2025-I",
+    "text": "Relacione el organizador visual con su respectivo caso:\n1. Organigrama.\n2. Mapa mental.\n3. Línea temporal.\n4. Uve heurística.\n5. Diagrama de Venn.\nA. La relación jerárquica de una empresa.\nB. La clasificación de los reinos de los seres vivos según la Biología.\nC. La evolución del hombre.\nD. Una investigación científica.\nE. La intersección de dos conjuntos.\nLa relación es:",
     "options": [
       {
         "letter": "A",
-        "text": "1B,2E,3C,4D,5A"
+        "text": "1B, 2E, 3C, 4D, 5A"
       },
       {
         "letter": "B",
-        "text": "1B,2E,3D,4A,5C"
+        "text": "1B, 2E, 3D, 4A, 5C"
       },
       {
         "letter": "C",
-        "text": "1A,2B,3E,4D,5C"
+        "text": "1A, 2B, 3E, 4D, 5C"
       },
       {
         "letter": "D",
-        "text": "1B,2E,3D,4C,5A"
+        "text": "1B, 2E, 3D, 4C, 5A"
       },
       {
         "letter": "E",
-        "text": "1A,2B,3C,4D,5E"
+        "text": "1A, 2B, 3C, 4D, 5E"
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "2",
     "area": "Comunicación",
     "asignatura": "Lenguaje",
     "tema": "Lenguaje audiovisual",
-    "topic": "Lenguaje · Lenguaje audiovisual",
-    "text": "La imagen de un candidato con el slogan \"honesto y trabajador\", durante la contienda electoral, pegada en las paredes, cumple el rol de:",
+    "topic": "Lenguaje · 2025-I",
+    "text": "La imagen de un candidato con el slogan “honesto y trabajador”, durante la contienda electoral, pegada en las paredes, cumple el rol de:",
     "options": [
       {
         "letter": "A",
@@ -59,14 +59,14 @@
         "text": "Intrigar a los adversarios para dividirlos y confundirlos."
       }
     ],
-    "correct": 2
+    "correct": null
   },
   {
     "num": "3",
     "area": "Comunicación",
     "asignatura": "Lenguaje",
     "tema": "Gramática y ortografía",
-    "topic": "Lenguaje · Gramática y ortografía",
+    "topic": "Lenguaje · 2025-I",
     "text": "El concepto de diptongo asume la secuencia de dos vocales en una sola sílaba. Señale la alternativa que contiene solo diptongos.",
     "options": [
       {
@@ -90,15 +90,14 @@
         "text": "Fiesta de cumpleaños."
       }
     ],
-    "correct": 2,
-    "nota_revision": "Revisar: podría discutirse entre C y otras según criterio de hiatos."
+    "correct": null
   },
   {
     "num": "4",
     "area": "Comunicación",
     "asignatura": "Lenguaje",
     "tema": "Gramática y ortografía",
-    "topic": "Lenguaje · Gramática y ortografía",
+    "topic": "Lenguaje · 2025-I",
     "text": "Una de las siguientes oraciones tiene una palabra que debe llevar acento gráfico. Diga cuál es:",
     "options": [
       {
@@ -122,14 +121,13 @@
         "text": "El fluido es racionado."
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "5",
     "area": "Comunicación",
     "asignatura": "Literatura",
-    "tema": "Figuras literarias",
-    "topic": "Literatura · Figuras literarias",
+    "topic": "Literatura · 2025-I",
     "text": "Figura literaria que consiste en la exageración de cualidades o hechos.",
     "options": [
       {
@@ -153,15 +151,14 @@
         "text": "Hipérbole."
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "6",
     "area": "Comunicación",
     "asignatura": "Literatura",
-    "tema": "Cronistas",
-    "topic": "Literatura · Cronistas",
-    "text": "Felipe y Guamán Poma de Ayala es un cronista:",
+    "topic": "Literatura · 2025-I",
+    "text": "Felipe Guamán Poma de Ayala es un cronista:",
     "options": [
       {
         "letter": "A",
@@ -184,15 +181,15 @@
         "text": "Cura."
       }
     ],
-    "correct": 3
+    "correct": null
   },
   {
     "num": "7",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Antonimia",
-    "topic": "Raz. Verbal · Antonimia",
-    "text": "¿Qué alternativa tiene el opuesto de significado de HIRSUTO?",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "¿Qué alternativa tiene el significado opuesto de HIRSUTO?",
     "options": [
       {
         "letter": "A",
@@ -215,14 +212,14 @@
         "text": "Lacio."
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "8",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Antonimia",
-    "topic": "Raz. Verbal · Antonimia",
+    "topic": "Razonamiento Verbal · 2025-I",
     "text": "Marca la alternativa que exprese el antónimo de ENCOMIAR.",
     "options": [
       {
@@ -246,77 +243,77 @@
         "text": "Macular."
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "9",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Analogías",
-    "topic": "Raz. Verbal · Analogías",
+    "topic": "Razonamiento Verbal · 2025-I",
     "text": "ABRAZO : AFECTO ::",
     "options": [
       {
         "letter": "A",
-        "text": "Castigo : cárcel."
+        "text": "CASTIGO : CÁRCEL"
       },
       {
         "letter": "B",
-        "text": "Beso : ternura."
+        "text": "BESO : TERNURA"
       },
       {
         "letter": "C",
-        "text": "Golpe : caída."
+        "text": "GOLPE : CAÍDA"
       },
       {
         "letter": "D",
-        "text": "Insulto : odio."
+        "text": "INSULTO : ODIO"
       },
       {
         "letter": "E",
-        "text": "Saludo : hola."
+        "text": "SALUDO : HOLA"
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "10",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Analogías",
-    "topic": "Raz. Verbal · Analogías",
+    "topic": "Razonamiento Verbal · 2025-I",
     "text": "GOTA : AGUA ::",
     "options": [
       {
         "letter": "A",
-        "text": "Segundo : tiempo."
+        "text": "SEGUNDO : TIEMPO"
       },
       {
         "letter": "B",
-        "text": "Célula : tejido."
+        "text": "CÉLULA : TEJIDO"
       },
       {
         "letter": "C",
-        "text": "Arenal : desierto."
+        "text": "ARENAL : DESIERTO"
       },
       {
         "letter": "D",
-        "text": "Radio : diámetro."
+        "text": "RADIO : DIÁMETRO"
       },
       {
         "letter": "E",
-        "text": "Letra : alfabeto."
+        "text": "LETRA : ALFABETO"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "11",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Series verbales y término excluido",
-    "topic": "Raz. Verbal · Series verbales y término excluido",
-    "text": "¿Qué alternativa continúa la siguiente serie? Colofón, postrimería, final, epílogo, ____________.",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "¿Qué alternativa continúa la siguiente serie?\nColofón, postrimería, final, epílogo, ……",
     "options": [
       {
         "letter": "A",
@@ -339,15 +336,15 @@
         "text": "Exordio."
       }
     ],
-    "correct": 3
+    "correct": null
   },
   {
     "num": "12",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Series verbales y término excluido",
-    "topic": "Raz. Verbal · Series verbales y término excluido",
-    "text": "¿Qué alternativa continúa la siguiente serie? Llama, vicuña, alpaca, ______________.",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "¿Qué alternativa continúa la siguiente serie?\nLlama, vicuña, alpaca, ……",
     "options": [
       {
         "letter": "A",
@@ -370,14 +367,14 @@
         "text": "Venado."
       }
     ],
-    "correct": 3
+    "correct": null
   },
   {
     "num": "13",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Relaciones semánticas y formales",
-    "topic": "Raz. Verbal · Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2025-I",
     "text": "¿Qué relación formal hay entre los vocablos PÚLPITO y PULPITO?",
     "options": [
       {
@@ -401,15 +398,14 @@
         "text": "Parónimas."
       }
     ],
-    "correct": 2,
-    "nota_revision": "Baja confianza: interpretación de la palabra según tilde diacrítica."
+    "correct": null
   },
   {
     "num": "14",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Relaciones semánticas y formales",
-    "topic": "Raz. Verbal · Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2025-I",
     "text": "No son HOMÓFONAS:",
     "options": [
       {
@@ -433,14 +429,14 @@
         "text": "Haz - has."
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "15",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Inclusión e implicancia de conceptos",
-    "topic": "Raz. Verbal · Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2025-I",
     "text": "¿Qué alternativa incluye a las restantes en su definición?",
     "options": [
       {
@@ -464,15 +460,14 @@
         "text": "Educación."
       }
     ],
-    "correct": 1,
-    "nota_revision": "Confianza baja: enunciado con posible pérdida de contexto en el PDF de origen."
+    "correct": null
   },
   {
     "num": "16",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Inclusión e implicancia de conceptos",
-    "topic": "Raz. Verbal · Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2025-I",
     "text": "¿Qué alternativa está implicada en la definición de las demás?",
     "options": [
       {
@@ -496,15 +491,15 @@
         "text": "Pediatra."
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "17",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Comprensión de texto",
-    "topic": "Raz. Verbal · Comprensión de texto",
-    "text": "Los primeros sonidos que emite el bebé no constituyen en sí mismos elementos de comunicación, ya que el pequeño no puede ser considerado capaz de intencionalidad comunicativa. Las \"lalaciones\" (repeticiones de la sílaba la) se producen durante los períodos de quietud y de saciedad, justo en el momento en que la criatura no tiene necesidad de nada ni de nadie.\n\nNo es quizá absurdo imaginar que esta repetición de sonidos sea una fuente de placer a nivel de los labios, de la boca y de la laringe, y probablemente igual en la esfera auditiva. Además, las \"lalaciones\" constituyen un \"indicio espontáneo\" para los padres, indicador de que el pequeño no duerme ni se halla en ninguna fase de necesidad. Para una madre \"suficientemente buena\", ello quiere decir que la criatura está tranquila y en la mejor de las disposiciones.\n\nCuando el adulto escucha los sonidos repetidos del bebé, tiende a contestar al recién nacido como si este estuviese hablando realmente y al hacerlo imitando la melodía de las \"lalaciones\".\n\nEsta ecolalia (repetición de sílabas) particular tiene una importancia nada desdeñable, ya que constituye una prolongación externa de una actividad probablemente placentera y aumenta considerablemente el interés del niño gracias a todo lo que le aportan estas señales auditivas.\n\nLa respuesta del adulto a las \"lalaciones\" infantiles:",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "[TEXTO 1]\nLos primeros sonidos que emite el bebé no constituyen en sí mismos elementos de comunicación, ya que el pequeño no puede ser considerado capaz de intencionalidad comunicativa. Las “lalaciones” (repeticiones de la sílaba la) se producen durante los períodos de quietud y de saciedad, justo en el momento en que la criatura no tiene necesidad de nada ni de nadie.\nNo es quizá absurdo imaginar que esta repetición de sonidos sea una fuente de placer a nivel de los labios, de la boca y de la laringe, y probablemente igual en la esfera auditiva. Además, las “lalaciones” constituyen un “indicio espontáneo” para los padres, indicador de que el pequeño no duerme ni se halla en ninguna fase de necesidad. Para una madre “suficientemente buena”, ello quiere decir que la criatura está tranquila y en la mejor de las disposiciones.\nCuando el adulto escucha los sonidos repetidos del bebé, tiende a contestar al recién nacido como si este estuviese hablando realmente y al hacerlo imitando la melodía de las “lalaciones”.\nEsta ecolalia (repetición de sílabas) particular tiene una importancia nada desdeñable, ya que constituye una prolongación externa de una actividad probablemente placentera y aumenta considerablemente el interés del niño gracias a todo lo que aportan estas señales auditivas.\n[/TEXTO]\nLa respuesta del adulto a las “lalaciones” infantiles:",
     "options": [
       {
         "letter": "A",
@@ -527,15 +522,15 @@
         "text": "Genera una reacción molesta en el bebé."
       }
     ],
-    "correct": 3
+    "correct": null
   },
   {
     "num": "18",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Comprensión de texto",
-    "topic": "Raz. Verbal · Comprensión de texto",
-    "text": "Los primeros sonidos que emite el bebé no constituyen en sí mismos elementos de comunicación, ya que el pequeño no puede ser considerado capaz de intencionalidad comunicativa. Las \"lalaciones\" (repeticiones de la sílaba la) se producen durante los períodos de quietud y de saciedad, justo en el momento en que la criatura no tiene necesidad de nada ni de nadie.\n\nNo es quizá absurdo imaginar que esta repetición de sonidos sea una fuente de placer a nivel de los labios, de la boca y de la laringe, y probablemente igual en la esfera auditiva. Además, las \"lalaciones\" constituyen un \"indicio espontáneo\" para los padres, indicador de que el pequeño no duerme ni se halla en ninguna fase de necesidad. Para una madre \"suficientemente buena\", ello quiere decir que la criatura está tranquila y en la mejor de las disposiciones.\n\nCuando el adulto escucha los sonidos repetidos del bebé, tiende a contestar al recién nacido como si este estuviese hablando realmente y al hacerlo imitando la melodía de las \"lalaciones\".\n\nEsta ecolalia (repetición de sílabas) particular tiene una importancia nada desdeñable, ya que constituye una prolongación externa de una actividad probablemente placentera y aumenta considerablemente el interés del niño gracias a todo lo que le aportan estas señales auditivas.\n\nSe puede inferir de la lectura que la ecolalia:",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "[TEXTO 1]\nLos primeros sonidos que emite el bebé no constituyen en sí mismos elementos de comunicación, ya que el pequeño no puede ser considerado capaz de intencionalidad comunicativa. Las “lalaciones” (repeticiones de la sílaba la) se producen durante los períodos de quietud y de saciedad, justo en el momento en que la criatura no tiene necesidad de nada ni de nadie.\nNo es quizá absurdo imaginar que esta repetición de sonidos sea una fuente de placer a nivel de los labios, de la boca y de la laringe, y probablemente igual en la esfera auditiva. Además, las “lalaciones” constituyen un “indicio espontáneo” para los padres, indicador de que el pequeño no duerme ni se halla en ninguna fase de necesidad. Para una madre “suficientemente buena”, ello quiere decir que la criatura está tranquila y en la mejor de las disposiciones.\nCuando el adulto escucha los sonidos repetidos del bebé, tiende a contestar al recién nacido como si este estuviese hablando realmente y al hacerlo imitando la melodía de las “lalaciones”.\nEsta ecolalia (repetición de sílabas) particular tiene una importancia nada desdeñable, ya que constituye una prolongación externa de una actividad probablemente placentera y aumenta considerablemente el interés del niño gracias a todo lo que aportan estas señales auditivas.\n[/TEXTO]\nSe puede inferir de la lectura que la ecolalia:",
     "options": [
       {
         "letter": "A",
@@ -558,15 +553,15 @@
         "text": "Revela el desarrollo normal del cerebro."
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "19",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Oraciones eliminadas",
-    "topic": "Raz. Verbal · Oraciones eliminadas",
-    "text": "LAS FUNCIONES DEL CEREBRO:\nI. El cerebro controla las funciones del cuerpo a través del bulbo raquídeo, la médula espinal y el resto del sistema nervioso.\nII. El encéfalo es el organismo más complejo del cuerpo humano con sus diez billones de células nerviosas.\nIII. El cerebro, además, es el lugar donde radican la conciencia, la memoria y la capacidad de aprendizaje.\nIV. El cerebro controla la digestión y las funciones vitales de los pulmones y el corazón.\nV. El cerebro, en este sentido, controla las actividades de muchos órganos de nuestro cuerpo.",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "LAS FUNCIONES DEL CEREBRO\nI. El cerebro controla las funciones del cuerpo a través del bulbo raquídeo, la médula espinal y el resto del sistema nervioso.\nII. El encéfalo es el organismo más complejo del cuerpo humano con sus diez billones de células nerviosas.\nIII. El cerebro, además, es el lugar donde radican la conciencia, la memoria y la capacidad de aprendizaje.\nIV. El cerebro controla la digestión y las funciones vitales de los pulmones y el corazón.\nV. El cerebro, en este sentido, controla las actividades de muchos órganos de nuestro cuerpo.",
     "options": [
       {
         "letter": "A",
@@ -589,15 +584,15 @@
         "text": "V"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "20",
     "area": "Comunicación",
-    "asignatura": "Raz. Verbal",
+    "asignatura": "Razonamiento Verbal",
     "tema": "Oraciones eliminadas",
-    "topic": "Raz. Verbal · Oraciones eliminadas",
-    "text": "MANIPULACIÓN Y VERDAD EN LA TELEVISIÓN:\nI. El testimonio de la televisión aparece como una \"verdad\" para los telespectadores.\nII. El prestigio televisivo tiene para el telespectador una gran fuerza probatoria.\nIII. Los telespectadores saben que hay muchas formas de manipularlo.\nIV. La eliminación magnificación de imagen, por ejemplo, llevan a la direccionalidad del público.\nV. Los programas de gran audiencia reportan grandes ganancias a las televisoras.",
+    "topic": "Razonamiento Verbal · 2025-I",
+    "text": "MANIPULACIÓN Y VERDAD EN LA TELEVISIÓN\nI. El testimonio de la televisión aparece como una “verdad” para los telespectadores.\nII. El prestigio televisivo tiene para el telespectador una gran fuerza probatoria.\nIII. Los telespectadores no saben que hay muchas formas de manipularlo.\nIV. La eliminación y magnificación de imagen, por ejemplo, llevan a la direccionalidad del público.\nV. Los programas de gran audiencia reportan grandes ganancias a las televisoras.",
     "options": [
       {
         "letter": "A",
@@ -620,16 +615,14 @@
         "text": "V"
       }
     ],
-    "correct": 4,
-    "nota_revision": "Confianza media entre III y V como oración eliminada."
+    "correct": null
   },
   {
     "num": "21",
     "area": "Matemática",
     "asignatura": "Álgebra",
-    "tema": "Radicación",
-    "topic": "Álgebra · Radicación",
-    "text": "Simplificar la expresión: $\\sqrt[n]{\\left(\\dfrac{x}{y}\\right)^{-n} + \\left(\\dfrac{y}{x}\\right)^{-n}}\\Big/\\left(x^{2n}+y^{2n}\\right)^{1/n}$; $n\\in\\mathbb{N}$ y $n\\ge 2$",
+    "topic": "Álgebra · 2025-I",
+    "text": "Simplificar la expresión:\n$$\\dfrac{\\sqrt[n]{\\left(\\dfrac{x}{y}\\right)^{-n}+\\left(\\dfrac{y}{x}\\right)^{-n}}}{\\left(x^{2n}+y^{2n}\\right)^{1/n}};\\ n\\in\\mathbb{N}\\ \\text{y}\\ n\\geq2$$",
     "options": [
       {
         "letter": "A",
@@ -637,101 +630,97 @@
       },
       {
         "letter": "B",
-        "text": "xy"
+        "text": "$xy$"
       },
       {
         "letter": "C",
-        "text": "(xy)⁻¹"
+        "text": "$(xy)^{-1}$"
       },
       {
         "letter": "D",
-        "text": "y"
+        "text": "$y$"
       },
       {
         "letter": "E",
-        "text": "x"
+        "text": "$x$"
       }
     ],
-    "correct": 2
+    "correct": null
   },
   {
     "num": "22",
     "area": "Matemática",
     "asignatura": "Álgebra",
-    "tema": "Funciones",
-    "topic": "Álgebra · Funciones",
-    "text": "Se tiene que: $P(x) + 2P\\!\\left(\\dfrac{1}{x}\\right) = x^2$, hallar: $P(2)$",
+    "topic": "Álgebra · 2025-I",
+    "text": "Si se tiene que: $P(x)+2P(1/x)=x^2$, hallar: $P(2)$",
     "options": [
       {
         "letter": "A",
-        "text": "3/2"
+        "text": "$3/2$"
       },
       {
         "letter": "B",
-        "text": "-3/7"
+        "text": "$-3/7$"
       },
       {
         "letter": "C",
-        "text": "-7/6"
+        "text": "$-7/6$"
       },
       {
         "letter": "D",
-        "text": "-5/2"
+        "text": "$-5/2$"
       },
       {
         "letter": "E",
-        "text": "-7/2"
+        "text": "$-7/2$"
       }
     ],
-    "correct": 2
+    "correct": null
   },
   {
     "num": "23",
     "area": "Matemática",
     "asignatura": "Álgebra",
-    "tema": "Productos notables",
-    "topic": "Álgebra · Productos notables",
-    "text": "Simplificar la expresión: $Q=\\sqrt{(a+b)^2(a^2+b^2)(a^4+b^4)+b^8}$\nSi: $(a-b)^2-2(a-b)+1=0$",
+    "topic": "Álgebra · 2025-I",
+    "text": "Simplificar la expresión:\n$$Q=\\sqrt{(a+b)(a^2+b^2)(a^4+b^4)+b^8}$$\nSi: $(a-b)^2-2(a-b)+1=0$",
     "options": [
       {
         "letter": "A",
-        "text": "a²"
+        "text": "$a^2$"
       },
       {
         "letter": "B",
-        "text": "a⁴"
+        "text": "$a^4$"
       },
       {
         "letter": "C",
-        "text": "b⁴"
+        "text": "$b^4$"
       },
       {
         "letter": "D",
-        "text": "a⁴ - b⁴"
+        "text": "$a^4-b^4$"
       },
       {
         "letter": "E",
-        "text": "a² - b²"
+        "text": "$a^2-b^2$"
       }
     ],
-    "correct": 3,
-    "nota_revision": "Confianza media-baja: fórmula ya en LaTeX, pero verificar contra el PDF si el signo dentro del radical es realmente \"+b⁸\" y no otra variante, ya que la respuesta no cerró limpiamente en mi resolución."
+    "correct": null
   },
   {
     "num": "24",
     "area": "Matemática",
     "asignatura": "Álgebra",
-    "tema": "Exponentes",
-    "topic": "Álgebra · Exponentes",
-    "text": "Reducir la siguiente expresión: $E=\\dfrac{5^{2n-3}+5^{n+3}-125}{5^{2n-2}+5^{n-2}-5^{-2}}$",
+    "topic": "Álgebra · 2025-I",
+    "text": "Reducir la siguiente expresión:\n$$E=\\dfrac{5^{2n+3}+5^{n+3}-125}{5^{2n-2}+5^{n-2}-5^{-2}}$$",
     "options": [
       {
         "letter": "A",
-        "text": "5³"
+        "text": "$5^3$"
       },
       {
         "letter": "B",
-        "text": "5⁻¹"
+        "text": "$5^{-1}$"
       },
       {
         "letter": "C",
@@ -739,23 +728,21 @@
       },
       {
         "letter": "D",
-        "text": "5⁵"
+        "text": "$5^5$"
       },
       {
         "letter": "E",
-        "text": "5⁻⁵"
+        "text": "$5^{-5}$"
       }
     ],
-    "correct": 2,
-    "nota_revision": "Confianza baja: revisar los exponentes contra el PDF original, mi resultado no cerró en una potencia exacta de 5 al verificar numéricamente."
+    "correct": null
   },
   {
     "num": "25",
     "area": "Matemática",
     "asignatura": "Álgebra",
-    "tema": "División de polinomios",
-    "topic": "Álgebra · División de polinomios",
-    "text": "Hallar la suma de coeficientes del cociente de la siguiente división: $\\dfrac{3x^5-2x^4+2x^3-x^2+5x+4}{x+1}$",
+    "topic": "Álgebra · 2025-I",
+    "text": "Hallar la suma de coeficientes del cociente de la siguiente división.\n$$\\dfrac{3x^5-2x^4+2x^3-x^2+5x+4}{x+1}$$",
     "options": [
       {
         "letter": "A",
@@ -778,19 +765,18 @@
         "text": "8"
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "26",
     "area": "Matemática",
     "asignatura": "Álgebra",
-    "tema": "Inecuaciones",
-    "topic": "Álgebra · Inecuaciones",
-    "text": "Calcular la mayor solución entera de la siguiente inecuación: $\\dfrac{x+3}{3}+\\dfrac{x+2}{2}>2+x$",
+    "topic": "Álgebra · 2025-I",
+    "text": "Calcular la mayor solución entera de la siguiente inecuación:\n$$\\dfrac{x+3}{3}+\\dfrac{x+2}{2}>2+x$$",
     "options": [
       {
         "letter": "A",
-        "text": "-1"
+        "text": "$-1$"
       },
       {
         "letter": "B",
@@ -802,22 +788,21 @@
       },
       {
         "letter": "D",
-        "text": "-2"
+        "text": "$-2$"
       },
       {
         "letter": "E",
         "text": "2"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "27",
     "area": "Matemática",
     "asignatura": "Aritmética",
-    "tema": "Regla de tres / reparto proporcional",
-    "topic": "Aritmética · Regla de tres / reparto proporcional",
-    "text": "Una cuadrilla de 24 albañiles puede hacer una obra en 45 días, trabajando 8 horas diarias. Si se desea realizar la misma obra, pero que tiene el triple de dificultad que la anterior, con 20 albañiles de esa cuadrilla y 17 nuevos albañiles doblemente hábiles que los anteriores, trabajando todas 10 horas diarias; ¿En cuántos días harán esta nueva obra?",
+    "topic": "Aritmética · 2025-I",
+    "text": "Una cuadrilla de 24 albañiles puede hacer una obra en 45 días, trabajando 8 horas diarias. Si se desea realizar la misma obra, pero que tiene el triple de dificultad que la anterior, con 20 albañiles de esa cuadrilla y 17 nuevos albañiles doblemente hábiles que los anteriores, trabajando todos 10 horas diarias; ¿en cuántos días harán esta nueva obra?",
     "options": [
       {
         "letter": "A",
@@ -840,15 +825,14 @@
         "text": "48"
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "28",
     "area": "Matemática",
     "asignatura": "Aritmética",
-    "tema": "Interés compuesto",
-    "topic": "Aritmética · Interés compuesto",
-    "text": "Se impone un capital de S/.4000 capitalizable semestralmente al 20% anual y al cabo de cierto tiempo retiro un monto de S/.4840. Hallar dicho tiempo.",
+    "topic": "Aritmética · 2025-I",
+    "text": "Se impone un capital de S/ 4000 capitalizable semestralmente al 20% anual y al cabo de cierto tiempo retiró un monto de S/ 4840. Hallar dicho tiempo.",
     "options": [
       {
         "letter": "A",
@@ -871,15 +855,14 @@
         "text": "18 meses"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "29",
     "area": "Matemática",
     "asignatura": "Aritmética",
-    "tema": "Razones y proporciones",
-    "topic": "Aritmética · Razones y proporciones",
-    "text": "Sabiendo que: $\\dfrac{a}{b}=\\dfrac{c}{d}$ y $a^2+b^2+c^2+d^2=221$. Hallar: $a+b+c+d$",
+    "topic": "Aritmética · 2025-I",
+    "text": "Sabiendo que:\n$\\dfrac{a}{b}=\\dfrac{c}{d}$ y $a^2+b^2+c^2+d^2=221$\nHallar: $a+b+c+d$",
     "options": [
       {
         "letter": "A",
@@ -902,15 +885,14 @@
         "text": "25"
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "30",
     "area": "Matemática",
     "asignatura": "Aritmética",
-    "tema": "Números primos",
-    "topic": "Aritmética · Números primos",
-    "text": "Al sumar las inversas de los n primeros números primos, se encuentra un número decimal que posee m cifras no periódicas. Si m + n = 11, calcule la suma de cifras del último número primo considerado.",
+    "topic": "Aritmética · 2025-I",
+    "text": "Al sumar las inversas de los $n$ primeros números primos, se encuentra un número decimal que posee $m$ cifras no periódicas.\nSi $m+n=11$, calcule la suma de cifras del último número primo considerado.",
     "options": [
       {
         "letter": "A",
@@ -933,15 +915,14 @@
         "text": "12"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "31",
     "area": "Matemática",
     "asignatura": "Geometría",
-    "tema": "Líneas notables / proporcionalidad",
-    "topic": "Geometría · Líneas notables / proporcionalidad",
-    "text": "En el gráfico L₁ // L₂ // L₃. Calcule 2x.",
+    "topic": "Geometría · 2025-I",
+    "text": "En el gráfico $L_1 \\parallel L_2 \\parallel L_3$. Calcule $2x$.\n[IMG:assets/img/examen-cpu/2025-I/t31-oubqovldia.webp]",
     "options": [
       {
         "letter": "A",
@@ -964,17 +945,14 @@
         "text": "7"
       }
     ],
-    "correct": 3,
-    "graphic": "<svg viewBox=\"0 0 260 160\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">  <line x1=\"20\" y1=\"30\" x2=\"240\" y2=\"30\" stroke=\"#222\" stroke-width=\"2\"/>  <line x1=\"20\" y1=\"80\" x2=\"240\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/>  <line x1=\"20\" y1=\"130\" x2=\"240\" y2=\"130\" stroke=\"#222\" stroke-width=\"2\"/>  <text x=\"245\" y=\"34\" font-size=\"13\">L1</text>  <text x=\"245\" y=\"84\" font-size=\"13\">L2</text>  <text x=\"245\" y=\"134\" font-size=\"13\">L3</text>  <line x1=\"60\" y1=\"10\" x2=\"180\" y2=\"150\" stroke=\"#0b5fa5\" stroke-width=\"2\"/>  <line x1=\"150\" y1=\"10\" x2=\"70\" y2=\"150\" stroke=\"#0b5fa5\" stroke-width=\"2\"/>  <text x=\"95\" y=\"22\" font-size=\"13\" fill=\"#0b5fa5\">x</text>  <text x=\"150\" y=\"22\" font-size=\"13\" fill=\"#0b5fa5\">x+1</text>  <text x=\"35\" y=\"72\" font-size=\"13\" fill=\"#0b5fa5\">x-1</text>  <text x=\"185\" y=\"72\" font-size=\"13\" fill=\"#0b5fa5\">x-1/4</text></svg>",
-    "nota_revision": "Gráfico reconstruido a partir de los valores del texto; verificar que la relación entre segmentos sea la correcta."
+    "correct": null
   },
   {
     "num": "32",
     "area": "Matemática",
     "asignatura": "Geometría",
-    "tema": "Triángulos",
-    "topic": "Geometría · Triángulos",
-    "text": "Si en el gráfico se cumple que: AC = AB + DC; Calcular x.",
+    "topic": "Geometría · 2025-I",
+    "text": "Si en el gráfico se cumple que: AC = AB + DC. Calcular: X\n[IMG:assets/img/examen-cpu/2025-I/t32-oubqow6xlh.webp]",
     "options": [
       {
         "letter": "A",
@@ -997,17 +975,14 @@
         "text": "20°"
       }
     ],
-    "correct": 4,
-    "graphic": "<svg viewBox=\"0 0 260 170\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">  <polygon points=\"40,150 230,150 130,20\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/>  <line x1=\"40\" y1=\"150\" x2=\"150\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/>  <text x=\"126\" y=\"16\" font-size=\"14\">B</text>  <text x=\"140\" y=\"82\" font-size=\"14\">D</text>  <text x=\"25\" y=\"160\" font-size=\"14\">A</text>  <text x=\"235\" y=\"160\" font-size=\"14\">C</text>  <text x=\"52\" y=\"142\" font-size=\"12\" fill=\"#0b5fa5\">3x</text>  <text x=\"75\" y=\"142\" font-size=\"12\" fill=\"#0b5fa5\">x</text>  <text x=\"195\" y=\"142\" font-size=\"12\" fill=\"#0b5fa5\">2x</text></svg>",
-    "nota_revision": "Gráfico reconstruido; confianza media en el valor de x (problema clásico de este tipo suele resolver en 20°)."
+    "correct": null
   },
   {
     "num": "33",
     "area": "Matemática",
     "asignatura": "Geometría",
-    "tema": "Circunferencia",
-    "topic": "Geometría · Circunferencia",
-    "text": "Dada la ecuación de la circunferencia: $G:(x-4)^2+(y+1)^2=49$\nDetermina su centro.",
+    "topic": "Geometría · 2025-I",
+    "text": "Dada la ecuación de la circunferencia:\n$C:(x-4)^2+(y+1)^2=49$\nDetermine su centro.",
     "options": [
       {
         "letter": "A",
@@ -1019,7 +994,7 @@
       },
       {
         "letter": "C",
-        "text": "(4;1)"
+        "text": "(4; 1)"
       },
       {
         "letter": "D",
@@ -1030,27 +1005,26 @@
         "text": "(-4; 1)"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "34",
     "area": "Matemática",
     "asignatura": "Geometría",
-    "tema": "Cilindro",
-    "topic": "Geometría · Cilindro",
-    "text": "La razón entre el área total y el área lateral de un cilindro circular recto es 2. Si la altura mide 1m, hallar el área lateral.",
+    "topic": "Geometría · 2025-I",
+    "text": "La razón entre el área total y el área lateral de un cilindro circular recto es 2. Si la altura mide 1 m, hallar el área lateral.",
     "options": [
       {
         "letter": "A",
-        "text": "$3\\pi/5$"
+        "text": "$\\dfrac{3\\pi}{5}$"
       },
       {
         "letter": "B",
-        "text": "$5\\pi/4$"
+        "text": "$\\dfrac{5\\pi}{4}$"
       },
       {
         "letter": "C",
-        "text": "$4\\pi/5$"
+        "text": "$\\dfrac{4\\pi}{5}$"
       },
       {
         "letter": "D",
@@ -1061,15 +1035,14 @@
         "text": "$2\\pi$"
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "35",
     "area": "Matemática",
     "asignatura": "Trigonometría",
-    "tema": "Identidades",
-    "topic": "Trigonometría · Identidades",
-    "text": "Si: $\\operatorname{Sen}x+\\operatorname{Sen}^2x=1$, calcular: $M=1+\\operatorname{Cos}^2x+\\operatorname{Cos}^4x$",
+    "topic": "Trigonometría · 2025-I",
+    "text": "Si: $\\text{sen}\\,x+\\text{sen}^2x=1$, calcular: $M=1+\\cos^2x+\\cos^4x$",
     "options": [
       {
         "letter": "A",
@@ -1081,38 +1054,37 @@
       },
       {
         "letter": "C",
-        "text": "$\\operatorname{Sen}^2x$"
+        "text": "$\\text{sen}^2x$"
       },
       {
         "letter": "D",
-        "text": "$2+\\operatorname{Sen}^2x$"
+        "text": "$2+\\text{sen}^2x$"
       },
       {
         "letter": "E",
-        "text": "$\\operatorname{Cos}^2x$"
+        "text": "$\\cos^2x$"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "36",
     "area": "Matemática",
     "asignatura": "Trigonometría",
-    "tema": "Funciones trigonométricas",
-    "topic": "Trigonometría · Funciones trigonométricas",
-    "text": "Si: $\\left(\\dfrac{\\pi}{4};\\,2n+\\dfrac{\\sqrt{2}}{4}\\right)$ pertenece a la gráfica de la función $y=\\operatorname{Cos}x$, hallar \"n\"",
+    "topic": "Trigonometría · 2025-I",
+    "text": "Si: $\\left(\\dfrac{\\pi}{4};\\,2n+\\dfrac{\\sqrt2}{4}\\right)$ pertenece a la gráfica de la función: $y=\\cos x$, hallar “n”.",
     "options": [
       {
         "letter": "A",
-        "text": "$\\sqrt{2}/8$"
+        "text": "$\\dfrac{\\sqrt2}{8}$"
       },
       {
         "letter": "B",
-        "text": "$\\sqrt{2}/4$"
+        "text": "$\\dfrac{\\sqrt2}{4}$"
       },
       {
         "letter": "C",
-        "text": "$\\sqrt{2}/2$"
+        "text": "$\\dfrac{\\sqrt2}{2}$"
       },
       {
         "letter": "D",
@@ -1120,18 +1092,17 @@
       },
       {
         "letter": "E",
-        "text": "$\\sqrt{2}/16$"
+        "text": "$\\dfrac{\\sqrt2}{16}$"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "37",
     "area": "Matemática",
     "asignatura": "Estadística",
-    "tema": "Distribución de frecuencias",
-    "topic": "Estadística · Distribución de frecuencias",
-    "text": "El cuadro estadístico representa alumnos de un colegio según sus edades (tabla de intervalos, frecuencia absoluta fi, frecuencia acumulada Fi y frecuencia relativa hi). Hallar: c + d + F₃",
+    "topic": "Estadística · 2025-I",
+    "text": "El cuadro estadístico representa alumnos de un colegio según sus edades.\n| Iᵢ | xᵢ | fᵢ | Fᵢ | hᵢ |\n|---|---|---|---|---|\n| [12 – 6> |   |   | 10 |   |\n| [  –  > |   |   |   | 0,10 |\n| [  –  > |   | 2k |   |   |\n| [  – c> |   | 3k |   |   |\n| [  –  > | d | 50 |   |   |\nHallar: $c+d+F_3$",
     "options": [
       {
         "letter": "A",
@@ -1154,16 +1125,14 @@
         "text": "139"
       }
     ],
-    "correct": 2,
-    "nota_revision": "ADVERTENCIA: la tabla de frecuencias del PDF llegó incompleta en la extracción de texto (varios valores no se distinguen). Revisar esta pregunta directamente contra el PDF original antes de confiar en la clave."
+    "correct": null
   },
   {
     "num": "38",
     "area": "Matemática",
     "asignatura": "Estadística",
-    "tema": "Gráfico de sectores",
-    "topic": "Estadística · Gráfico de sectores",
-    "text": "Se hizo una encuesta entre los alumnos del primer año, en la facultad de la UNI, para conocer cuál de los siguientes cursos: Matemática (M), física (F), Química (Q), Dibujo (D) les agrada más. Cada uno señaló solo uno de los cursos mencionados, formándose el siguiente gráfico de sectores.\n\nSi 132 gustan de dibujo, ¿Cuántos eligieron química ó Matemática?",
+    "topic": "Estadística · 2025-I",
+    "text": "Se hizo una encuesta entre los alumnos del primer año, en la facultad de la UNI, para conocer cuál de los siguientes cursos: Matemática (M), Física (F), Química (Q), Dibujo (D) les agrada más. Cada uno señaló solo uno de los cursos mencionados, formándose el siguiente gráfico de sectores:\n[GRÁFICO: circular 3d]\nQ: 68°\nM: 82°\nF: 40%\nD: resto\n[/GRÁFICO]\nSi 132 gustan de dibujo. ¿Cuántos eligieron Química o Matemática?",
     "options": [
       {
         "letter": "A",
@@ -1186,17 +1155,14 @@
         "text": "310"
       }
     ],
-    "correct": 3,
-    "graphic": "<svg viewBox=\"0 0 220 220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">  <circle cx=\"110\" cy=\"110\" r=\"90\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/>  <line x1=\"110\" y1=\"110\" x2=\"110\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.5\"/>  <line x1=\"110\" y1=\"110\" x2=\"197\" y2=\"86\" stroke=\"#222\" stroke-width=\"1.5\"/>  <line x1=\"110\" y1=\"110\" x2=\"185\" y2=\"150\" stroke=\"#222\" stroke-width=\"1.5\"/>  <line x1=\"110\" y1=\"110\" x2=\"20\" y2=\"110\" stroke=\"#222\" stroke-width=\"1.5\"/>  <text x=\"103\" y=\"16\" font-size=\"14\">D</text>  <text x=\"200\" y=\"80\" font-size=\"12\">M</text>  <text x=\"188\" y=\"160\" font-size=\"12\">F</text>  <text x=\"8\" y=\"115\" font-size=\"14\">Q</text>  <text x=\"120\" y=\"55\" font-size=\"11\">68°</text>  <text x=\"140\" y=\"95\" font-size=\"11\">82°</text>  <text x=\"95\" y=\"125\" font-size=\"11\">40%</text></svg>",
-    "nota_revision": "Gráfico reconstruido interpretando F=40% del total; verificar contra el original."
+    "correct": null
   },
   {
     "num": "39",
     "area": "Matemática",
     "asignatura": "Estadística",
-    "tema": "Gráfico de sectores",
-    "topic": "Estadística · Gráfico de sectores",
-    "text": "Una muestra mineral contiene Plata, Azufre y Oxígeno, se examinó y se expresó mediante la gráfica.\n\nSi la cantidad de Plata en la muestra es 30 gramos, luego la masa de dicha muestra es:",
+    "topic": "Estadística · 2025-I",
+    "text": "Una muestra mineral contiene plata, azufre y oxígeno, se examinó y se expresó mediante la gráfica:\n[GRÁFICO: circular]\nAg: resto\nS: 144°\nO: 162°\n[/GRÁFICO]\nSi la cantidad de plata en la muestra es 30 gramos, luego la masa de dicha muestra es:",
     "options": [
       {
         "letter": "A",
@@ -1219,17 +1185,14 @@
         "text": "200"
       }
     ],
-    "correct": 4,
-    "graphic": "<svg viewBox=\"0 0 220 200\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">  <circle cx=\"110\" cy=\"100\" r=\"80\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/>  <line x1=\"110\" y1=\"100\" x2=\"110\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.5\"/>  <line x1=\"110\" y1=\"100\" x2=\"188\" y2=\"70\" stroke=\"#222\" stroke-width=\"1.5\"/>  <line x1=\"110\" y1=\"100\" x2=\"178\" y2=\"150\" stroke=\"#222\" stroke-width=\"1.5\"/>  <text x=\"103\" y=\"16\" font-size=\"14\">Ag</text>  <text x=\"150\" y=\"55\" font-size=\"11\">144°</text>  <text x=\"140\" y=\"115\" font-size=\"11\">162°</text>  <text x=\"190\" y=\"72\" font-size=\"14\">S</text>  <text x=\"178\" y=\"165\" font-size=\"14\">O</text></svg>",
-    "nota_revision": "Gráfico reconstruido asumiendo que el sector de Plata (Ag) es el ángulo restante (54°); verificar contra el original."
+    "correct": null
   },
   {
     "num": "40",
     "area": "Matemática",
     "asignatura": "Estadística",
-    "tema": "Probabilidad",
-    "topic": "Estadística · Probabilidad",
-    "text": "De una bolsa que contiene 6 bolas blancas, 4 negras y 2 rojas, se extrae al azar una bola. Calcule la probabilidad, de que sea una bola blanca.",
+    "topic": "Estadística · 2025-I",
+    "text": "De una bolsa que contiene 6 bolas blancas, 4 negras y 2 rojas, se extrae al azar una bola. Calcule la probabilidad de que sea una bola blanca.",
     "options": [
       {
         "letter": "A",
@@ -1252,15 +1215,14 @@
         "text": "0,1"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "41",
     "area": "Ciencia y Tecnología",
     "asignatura": "Biología",
-    "tema": "Célula procariota",
-    "topic": "Biología · Célula procariota",
-    "text": "Constituye características de la célula procariota:\n1. Pared celular conformada por mureína.\n2. Presencia de envoltura nuclear.\n3. Presencia de Ribosomas.\n4. Poseen ADN desnudo.\n5. Pared celular formada por quitina.\nSon ciertas:",
+    "topic": "Biología · 2025-I",
+    "text": "Constituye características de la célula procariota:\n1. Pared celular conformada por mureína.\n2. Presencia de envoltura nuclear.\n3. Presencia de ribosomas.\n4. Poseen ADN desnudo.\n5. Pared celular formada por quitina.\nSon ciertas:",
     "options": [
       {
         "letter": "A",
@@ -1283,14 +1245,13 @@
         "text": "3, 4 y 5"
       }
     ],
-    "correct": 2
+    "correct": null
   },
   {
     "num": "42",
     "area": "Ciencia y Tecnología",
     "asignatura": "Biología",
-    "tema": "Botánica",
-    "topic": "Biología · Botánica",
+    "topic": "Biología · 2025-I",
     "text": "Especie vegetal en peligro de extinción que se encuentra en nuestro escudo nacional.",
     "options": [
       {
@@ -1314,14 +1275,13 @@
         "text": "Molle"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "43",
     "area": "Ciencia y Tecnología",
     "asignatura": "Biología",
-    "tema": "Bioelementos y biomoléculas",
-    "topic": "Biología · Bioelementos y biomoléculas",
+    "topic": "Biología · 2025-I",
     "text": "El agua en los seres vivos es importante porque:\n1. Participa en la respiración.\n2. Interviene en el proceso fotosintético.\n3. No interviene en la forma celular.\n4. Participa como solvente para las sales.\n5. Produce plasmólisis en las células.\nSon ciertas:",
     "options": [
       {
@@ -1345,15 +1305,14 @@
         "text": "3, 4 y 5"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "44",
     "area": "Ciencia y Tecnología",
     "asignatura": "Biología",
-    "tema": "Bioelementos y biomoléculas",
-    "topic": "Biología · Bioelementos y biomoléculas",
-    "text": "La estructura de la izquierda corresponde a un _____________ y la estructura de la derecha es un _______________.",
+    "topic": "Biología · 2025-I",
+    "text": "La estructura de la izquierda corresponde a un ______ y la estructura de la derecha es un ______.\n[IMG:assets/img/examen-cpu/2025-I/t44-oubqobi500.webp]",
     "options": [
       {
         "letter": "A",
@@ -1376,17 +1335,14 @@
         "text": "Glúcido, aminoácido"
       }
     ],
-    "correct": 4,
-    "graphic": "<svg viewBox=\"0 0 380 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"serif\" font-size=\"12\">  <g stroke=\"#222\" stroke-width=\"1.3\" fill=\"none\">    <polygon points=\"40,70 70,50 110,50 140,70 110,90 70,90\" />    <polygon points=\"160,70 190,50 230,50 260,70 230,90 190,90\" />    <line x1=\"140\" y1=\"70\" x2=\"160\" y2=\"70\"/>  </g>  <text x=\"75\" y=\"30\" fill=\"#222\">CH-OH</text>  <text x=\"195\" y=\"30\" fill=\"#222\">CH-OH</text>  <text x=\"55\" y=\"46\" fill=\"#222\">O</text>  <text x=\"175\" y=\"46\" fill=\"#222\">O</text>  <text x=\"55\" y=\"105\" fill=\"#222\">HO</text>  <text x=\"120\" y=\"66\" fill=\"#222\">H</text>  <g stroke=\"#222\" stroke-width=\"1.3\" fill=\"none\">    <line x1=\"290\" y1=\"90\" x2=\"310\" y2=\"75\"/>    <line x1=\"310\" y1=\"75\" x2=\"330\" y2=\"90\"/>    <line x1=\"330\" y1=\"90\" x2=\"350\" y2=\"75\"/>    <line x1=\"330\" y1=\"90\" x2=\"330\" y2=\"115\"/>  </g>  <text x=\"270\" y=\"70\" fill=\"#222\">H₃C-S</text>  <text x=\"352\" y=\"70\" fill=\"#222\">O</text>  <text x=\"352\" y=\"82\" fill=\"#222\">‖</text>  <text x=\"345\" y=\"100\" fill=\"#222\">OH</text>  <text x=\"318\" y=\"132\" fill=\"#222\">NH₂</text></svg>",
-    "nota_revision": "Estructuras químicas reconstruidas de forma esquemática a partir de la descripción del PDF; no son una copia exacta del dibujo original."
+    "correct": null
   },
   {
     "num": "45",
     "area": "Ciencia y Tecnología",
     "asignatura": "Biología",
-    "tema": "Célula eucariota",
-    "topic": "Biología · Célula eucariota",
-    "text": "La concentración de qué ión es fundamental en la regulación de apertura y cierre de las estomas.",
+    "topic": "Biología · 2025-I",
+    "text": "¿La concentración de qué ion es fundamental en la regulación de apertura y cierre de los estomas?",
     "options": [
       {
         "letter": "A",
@@ -1409,15 +1365,14 @@
         "text": "Fe²⁺"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "46",
     "area": "Ciencia y Tecnología",
     "asignatura": "Biología",
-    "tema": "Taxonomía",
-    "topic": "Biología · Taxonomía",
-    "text": "Uno de los criterios de clasificación de los animales es por su simetría. Los siguientes ejemplos presentan simetría radial:\n1. \"anémonas\"\n2. \"esponjas\"\n3. \"bonito\"\n4. \"estrella de mar\"\n5. \"cobayo\"\n6. \"abejas\"\nSon ciertas:",
+    "topic": "Biología · 2025-I",
+    "text": "Uno de los criterios de clasificación de los animales es por su simetría. Los siguientes ejemplos presentan simetría radial:\n1. “anémonas”\n2. “esponjas”\n3. “bonito”\n4. “estrella de mar”\n5. “cobayo”\n6. “abejas”\nSon ciertas:",
     "options": [
       {
         "letter": "A",
@@ -1440,19 +1395,18 @@
         "text": "1 y 4"
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "47",
     "area": "Ciencia y Tecnología",
     "asignatura": "Química",
-    "tema": "Gases",
-    "topic": "Química · Gases",
+    "topic": "Química · 2025-I",
     "text": "Cierta masa de gas ideal presenta 10 litros de volumen, ejerciendo una presión de 760 mmHg a 27 °C. Si al quintuplicar la presión, el volumen disminuye a la décima parte del valor inicial, ¿qué sucede con la temperatura?",
     "options": [
       {
         "letter": "A",
-        "text": "Disminuye 300°C"
+        "text": "Disminuye 300 °C"
       },
       {
         "letter": "B",
@@ -1460,26 +1414,25 @@
       },
       {
         "letter": "C",
-        "text": "Disminuye 150°C"
+        "text": "Disminuye 150 °C"
       },
       {
         "letter": "D",
-        "text": "Aumenta 300°C"
+        "text": "Aumenta 300 °C"
       },
       {
         "letter": "E",
-        "text": "Aumenta 150°C"
+        "text": "Aumenta 150 °C"
       }
     ],
-    "correct": 2
+    "correct": null
   },
   {
     "num": "48",
     "area": "Ciencia y Tecnología",
     "asignatura": "Química",
-    "tema": "Estequiometría",
-    "topic": "Química · Estequiometría",
-    "text": "Los convertidores catalíticos de los automóviles están diseñados para acelerar la conversión de CO a CO₂, según: CO(g) + O₂(g) → CO₂(g)\nSi se someten 1000 L de CO, ¿cuál es el volumen de CO₂ formado a las mismas condiciones de presión y temperatura?",
+    "topic": "Química · 2025-I",
+    "text": "Los convertidores catalíticos de los automóviles están diseñados para acelerar la conversión de CO a CO₂, según:\n$$\\text{CO}_{(g)}+\\text{O}_{2(g)}\\rightarrow\\text{CO}_{2(g)}$$\nSi se someten 1000 L de CO, ¿cuál es el volumen de CO₂ formado a las mismas condiciones de presión y temperatura?",
     "options": [
       {
         "letter": "A",
@@ -1502,46 +1455,44 @@
         "text": "200"
       }
     ],
-    "correct": 2
+    "correct": null
   },
   {
     "num": "49",
     "area": "Ciencia y Tecnología",
     "asignatura": "Química",
-    "tema": "Estequiometría",
-    "topic": "Química · Estequiometría",
-    "text": "Se combina 20 g de hidrógeno y 56 g de nitrógeno según la reacción: N₂ + H₂ → NH₃\nSi se obtienen 17 g de amoniaco, ¿cuál es el porcentaje de rendimiento de la reacción?",
+    "topic": "Química · 2025-I",
+    "text": "Se combinan 20 g de hidrógeno y 56 g de nitrógeno según la reacción:\n$$\\text{N}_2+\\text{H}_2\\rightarrow\\text{NH}_3$$\nSi se obtienen 17 g de amoniaco, ¿cuál es el porcentaje de rendimiento de la reacción?",
     "options": [
       {
         "letter": "A",
-        "text": "13,7 %"
+        "text": "13,7"
       },
       {
         "letter": "B",
-        "text": "32 %"
+        "text": "32"
       },
       {
         "letter": "C",
-        "text": "25 %"
+        "text": "25"
       },
       {
         "letter": "D",
-        "text": "67 %"
+        "text": "67"
       },
       {
         "letter": "E",
-        "text": "52 %"
+        "text": "52"
       }
     ],
-    "correct": 2
+    "correct": null
   },
   {
     "num": "50",
     "area": "Ciencia y Tecnología",
     "asignatura": "Química",
-    "tema": "Reacciones químicas",
-    "topic": "Química · Reacciones químicas",
-    "text": "En las reacciones que se muestran son de doble desplazamiento:\nHCl + ZnS → ________ + ________\nH₂SO₄ + Al(OH)₃ → _______ + _______\n¿Qué sustancia no se formaría?",
+    "topic": "Química · 2025-I",
+    "text": "En las reacciones que se muestran son de doble desplazamiento:\n$\\text{HCl}+\\text{ZnS}\\rightarrow\\ \\ldots\\ +\\ \\ldots$\n$\\text{H}_2\\text{SO}_4+\\text{Al(OH)}_3\\rightarrow\\ \\ldots\\ +\\ \\ldots$\n¿Qué sustancia no se formaría?",
     "options": [
       {
         "letter": "A",
@@ -1564,15 +1515,14 @@
         "text": "H₂S"
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "51",
     "area": "Ciencia y Tecnología",
     "asignatura": "Química",
-    "tema": "Redox",
-    "topic": "Química · Redox",
-    "text": "Luego de balancear la ecuación:\nNH₃ + H₂SO₄ → S + HNO₃ + H₂O\nDetermine la suma del A.O. y F.R.",
+    "topic": "Química · 2025-I",
+    "text": "Luego de balancear la ecuación:\n$$\\text{NH}_3+\\text{H}_2\\text{SO}_4\\rightarrow\\text{S}+\\text{HNO}_3+\\text{H}_2\\text{O}$$\nDetermine la suma del A.O. y F.R.",
     "options": [
       {
         "letter": "A",
@@ -1595,16 +1545,14 @@
         "text": "3"
       }
     ],
-    "correct": 3,
-    "nota_revision": "Confianza media: se interpretó \"A.O. y F.R.\" como los coeficientes del agente oxidante y del agente reductor balanceados (4 y 3)."
+    "correct": null
   },
   {
     "num": "52",
     "area": "Ciencia y Tecnología",
     "asignatura": "Química",
-    "tema": "Estructura atómica",
-    "topic": "Química · Estructura atómica",
-    "text": "En un átomo neutro el número de protones es al número de neutrones como 3 es a 7. Si su número de masa es 80. Determine su número atómico.",
+    "topic": "Química · 2025-I",
+    "text": "En un átomo neutro el número de protones es al número de neutrones como 3 es a 7. Si su número de masa es 80, determine su número atómico.",
     "options": [
       {
         "letter": "A",
@@ -1627,15 +1575,14 @@
         "text": "24"
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "53",
     "area": "Ciencia y Tecnología",
     "asignatura": "Física",
-    "tema": "MRU",
-    "topic": "Física · MRU",
-    "text": "Dos canicas experimentan MRU, determina luego de cuánto tiempo chocan en P, si: x + y = 20 m",
+    "topic": "Física · 2025-I",
+    "text": "Dos canicas experimentan MRU, determine luego de cuánto tiempo chocan en P, si: $x+y=20\\ m$.\n[IMG:assets/img/examen-cpu/2025-I/t53-oubqobuxay.webp]",
     "options": [
       {
         "letter": "A",
@@ -1658,49 +1605,44 @@
         "text": "5 s"
       }
     ],
-    "correct": 2,
-    "graphic": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"13\">  <polyline points=\"20,130 130,30 240,130\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/>  <circle cx=\"35\" cy=\"118\" r=\"6\" fill=\"#0b5fa5\"/>  <circle cx=\"225\" cy=\"118\" r=\"6\" fill=\"#0b5fa5\"/>  <text x=\"128\" y=\"20\" fill=\"#222\">P</text>  <text x=\"45\" y=\"105\" fill=\"#0b5fa5\">2 m/s</text>  <text x=\"175\" y=\"105\" fill=\"#0b5fa5\">3 m/s</text></svg>"
+    "correct": null
   },
   {
     "num": "54",
     "area": "Ciencia y Tecnología",
     "asignatura": "Física",
-    "tema": "Dinámica",
-    "topic": "Física · Dinámica",
-    "text": "Hallar la aceleración de los bloques. (g = 10 m/s²)",
+    "topic": "Física · 2025-I",
+    "text": "Hallar la aceleración de los bloques. $(g=10\\ m/s^2)$\n[IMG:assets/img/examen-cpu/2025-I/t54-oubqo9ow1u.webp]",
     "options": [
       {
         "letter": "A",
-        "text": "1/5 m/s²"
+        "text": "$1/5\\ m/s^2$"
       },
       {
         "letter": "B",
-        "text": "1/6 m/s²"
+        "text": "$1/6\\ m/s^2$"
       },
       {
         "letter": "C",
-        "text": "1/4 m/s²"
+        "text": "$1/4\\ m/s^2$"
       },
       {
         "letter": "D",
-        "text": "1/7 m/s²"
+        "text": "$1/7\\ m/s^2$"
       },
       {
         "letter": "E",
-        "text": "1/8 m/s²"
+        "text": "$1/8\\ m/s^2$"
       }
     ],
-    "correct": 4,
-    "graphic": "<svg viewBox=\"0 0 280 170\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"13\">  <polyline points=\"20,150 120,50 220,150\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\"/>  <line x1=\"120\" y1=\"50\" x2=\"120\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.5\"/>  <rect x=\"55\" y=\"88\" width=\"26\" height=\"20\" fill=\"#cfd8dc\" stroke=\"#222\" transform=\"rotate(-38 68 98)\"/>  <rect x=\"175\" y=\"98\" width=\"26\" height=\"20\" fill=\"#cfd8dc\" stroke=\"#222\" transform=\"rotate(30 188 108)\"/>  <text x=\"60\" y=\"80\" fill=\"#222\">30 Kg</text>  <text x=\"180\" y=\"90\" fill=\"#222\">50 Kg</text>  <text x=\"45\" y=\"145\" fill=\"#222\">53°</text>  <text x=\"185\" y=\"145\" fill=\"#222\">30°</text></svg>",
-    "nota_revision": "Verificar signo/dirección neta de la aceleración según el sentido de movimiento asumido."
+    "correct": null
   },
   {
     "num": "55",
     "area": "Ciencia y Tecnología",
     "asignatura": "Física",
-    "tema": "Electrostática",
-    "topic": "Física · Electrostática",
-    "text": "Si la intensidad de campo eléctrico en \"A\" es 10 KN/C, determine la cantidad de carga eléctrica Q.",
+    "topic": "Física · 2025-I",
+    "text": "Si la intensidad de campo eléctrico en “A” es 10 kN/C, determine la cantidad de carga eléctrica Q.\n[IMG:assets/img/examen-cpu/2025-I/t55-oubqoxg767.webp]",
     "options": [
       {
         "letter": "A",
@@ -1712,28 +1654,25 @@
       },
       {
         "letter": "C",
-        "text": "-0,6 μC"
+        "text": "−0,6 μC"
       },
       {
         "letter": "D",
-        "text": "-0,4 μC"
+        "text": "−0,4 μC"
       },
       {
         "letter": "E",
         "text": "0,6 μC"
       }
     ],
-    "correct": 3,
-    "graphic": "<svg viewBox=\"0 0 260 100\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"13\">  <circle cx=\"40\" cy=\"50\" r=\"10\" fill=\"#222\"/>  <line x1=\"55\" y1=\"50\" x2=\"215\" y2=\"50\" stroke=\"#222\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>  <line x1=\"215\" y1=\"50\" x2=\"180\" y2=\"50\" stroke=\"#0b5fa5\" stroke-width=\"2\" marker-end=\"url(#arrowQ55)\"/>  <circle cx=\"220\" cy=\"50\" r=\"4\" fill=\"#222\"/>  <text x=\"210\" y=\"45\" fill=\"#222\">A</text>  <text x=\"185\" y=\"35\" fill=\"#0b5fa5\">E</text>  <text x=\"110\" y=\"72\" fill=\"#222\">60 cm</text>  <defs>    <marker id=\"arrowQ55\" markerWidth=\"8\" markerHeight=\"8\" refX=\"4\" refY=\"4\" orient=\"auto\">      <path d=\"M0,0 L8,4 L0,8 Z\" fill=\"#0b5fa5\"/>    </marker>  </defs></svg>",
-    "nota_revision": "Confianza media en el signo de la carga (depende del sentido del campo en el gráfico original); la magnitud 0,4 µC sí está verificada por cálculo."
+    "correct": null
   },
   {
     "num": "56",
     "area": "Ciencia y Tecnología",
     "asignatura": "Física",
-    "tema": "MRU",
-    "topic": "Física · MRU",
-    "text": "De un punto \"X\" sale un móvil hacia un punto \"Y\" con una velocidad \"M+1\" veces la de otro móvil que parte simultáneamente de \"Y\" hacia \"X\". ¿A qué distancia de \"Y\" se encontrarán, si la distancia entre los puntos es \"D\"?",
+    "topic": "Física · 2025-I",
+    "text": "De un punto “X” sale un móvil hacia un punto “Y” con una velocidad “M+1” veces la de otro móvil que parte simultáneamente de “Y” hacia “X”. ¿A qué distancia de “Y” se encontrarán, si la distancia entre los puntos es “D”?",
     "options": [
       {
         "letter": "A",
@@ -1756,14 +1695,13 @@
         "text": "$\\dfrac{D}{M+2}$"
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "57",
     "area": "Ciencia y Tecnología",
     "asignatura": "Anatomía",
-    "tema": "Sistema circulatorio / inmunológico",
-    "topic": "Anatomía · Sistema circulatorio / inmunológico",
+    "topic": "Anatomía · 2025-I",
     "text": "El VIH tiene un periodo de incubación asintomática de 8 a 10 años, luego de eso atacan los LTCD4, esto le corresponde ¿a qué función de la sangre?",
     "options": [
       {
@@ -1787,15 +1725,14 @@
         "text": "Inmunológica."
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "58",
     "area": "Ciencia y Tecnología",
     "asignatura": "Anatomía",
-    "tema": "Sistema respiratorio",
-    "topic": "Anatomía · Sistema respiratorio",
-    "text": "¿Cuál de las siguientes estructuras, es responsable del intercambio de gases en los pulmones?",
+    "topic": "Anatomía · 2025-I",
+    "text": "¿Cuál de las siguientes estructuras es responsable del intercambio de gases en los pulmones?",
     "options": [
       {
         "letter": "A",
@@ -1818,14 +1755,13 @@
         "text": "Bronquiolos."
       }
     ],
-    "correct": 2
+    "correct": null
   },
   {
     "num": "59",
     "area": "Ciencia y Tecnología",
     "asignatura": "Anatomía",
-    "tema": "Sistema circulatorio",
-    "topic": "Anatomía · Sistema circulatorio",
+    "topic": "Anatomía · 2025-I",
     "text": "La presión arterial es el resultado de dos componentes principales. ¿Cuáles son estos componentes y cómo se relacionan?",
     "options": [
       {
@@ -1838,25 +1774,24 @@
       },
       {
         "letter": "C",
-        "text": "La presión de pulso y la presión venosa central relacionadas por la frecuencia cardiaca."
+        "text": "La presión de pulso y la presión venosa central, relacionadas por la frecuencia cardiaca."
       },
       {
         "letter": "D",
-        "text": "La presión diastólica y la presión de pulso relacionadas, por la contractilidad cardiaca."
+        "text": "La presión diastólica y la presión de pulso, relacionadas por la contractilidad cardiaca."
       },
       {
         "letter": "E",
         "text": "La presión arterial promedio y la presión de pulso, relacionadas por el volumen sistólico."
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "60",
     "area": "Ciencia y Tecnología",
     "asignatura": "Anatomía",
-    "tema": "Sistema circulatorio",
-    "topic": "Anatomía · Sistema circulatorio",
+    "topic": "Anatomía · 2025-I",
     "text": "Son células de la sangre que llegan al tejido conectivo con el objeto de combatir una inflamación:",
     "options": [
       {
@@ -1880,15 +1815,14 @@
         "text": "Pericitos."
       }
     ],
-    "correct": 3
+    "correct": null
   },
   {
     "num": "61",
     "area": "Ciencias Sociales",
     "asignatura": "Historia del Perú",
-    "tema": "Economía incaica",
-    "topic": "Historia del Perú · Economía incaica",
-    "text": "Completar correctamente, teniendo en cuenta el respectivo orden:\n• Eran el trabajo obligatorio y por turnos que se realizaba en faenas muy pesadas.\n• Trabajo colectivo, que se efectuaba en las tierras del Sol y del Inca o en obras de bien público.\n• Trabajo de ayuda mutua que se ejecutaba en el centro del ayllu.",
+    "topic": "Historia del Perú · 2025-I",
+    "text": "Completar correctamente, teniendo en cuenta el respectivo orden:\n• Eran el trabajo obligatorio y por turnos que se realizaba en faenas muy pesadas.\n• Trabajo colectivo, que se efectuaba en las tierras del Sol y del Inca o en obras de bien público.\n• Trabajo de ayuda mutua que se ejecutaba dentro del ayllu.",
     "options": [
       {
         "letter": "A",
@@ -1911,15 +1845,14 @@
         "text": "Ninguno"
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "62",
     "area": "Ciencias Sociales",
     "asignatura": "Historia del Perú",
-    "tema": "Cultura incaica",
-    "topic": "Historia del Perú · Cultura incaica",
-    "text": "Cerámica característica de los Incas, se usaba para servir la chicha en las fiestas importantes, la base cónica descansaba en un hoyo hecho en el suelo.",
+    "topic": "Historia del Perú · 2025-I",
+    "text": "Cerámica característica de los incas, se usaba para servir la chicha en las fiestas importantes, la base cónica descansaba en un hoyo hecho en el suelo.",
     "options": [
       {
         "letter": "A",
@@ -1942,14 +1875,13 @@
         "text": "Aríbalo"
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "63",
     "area": "Ciencias Sociales",
     "asignatura": "Historia Universal",
-    "tema": "Revolución Francesa",
-    "topic": "Historia Universal · Revolución Francesa",
+    "topic": "Historia Universal · 2025-I",
     "text": "La causa política de la Revolución Francesa fue:",
     "options": [
       {
@@ -1973,14 +1905,13 @@
         "text": "El decadente sistema absolutista."
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "64",
     "area": "Ciencias Sociales",
     "asignatura": "Historia Universal",
-    "tema": "Grecia antigua",
-    "topic": "Historia Universal · Grecia antigua",
+    "topic": "Historia Universal · 2025-I",
     "text": "En el desarrollo político de Atenas se desarrollaron hasta 4 formas de gobierno. Mencione Ud. en cuál de ellas se dieron las siguientes reformas: Desarrollo de Censo para determinar una división social según fortuna e ingresos económicos, conociéndose a los Hippeis y Tetes. Abolió esclavitud por deudas. Creación del Bule.",
     "options": [
       {
@@ -2004,16 +1935,15 @@
         "text": "Democracia"
       }
     ],
-    "correct": 3,
-    "nota_revision": "En el PDF original esta pregunta aparece mal numerada como \"Nº 63\" repetida; se corrigió aquí a Nº 64 para mantener la secuencia 1-80."
+    "correct": null
   },
   {
     "num": "65",
     "area": "Ciencias Sociales",
-    "asignatura": "Geografía",
-    "tema": "Atmósfera",
-    "topic": "Geografía · Atmósfera",
-    "text": "La calma de la Estratosfera permite el vuelo de los aviones:",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2025-I",
+    "text": "La calma de la Estratósfera permite el vuelo de los aviones:",
     "options": [
       {
         "letter": "A",
@@ -2036,15 +1966,15 @@
         "text": "Pequeños"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "66",
     "area": "Ciencias Sociales",
-    "asignatura": "Geografía",
-    "tema": "Ubicación del Perú",
-    "topic": "Geografía · Ubicación del Perú",
-    "text": "Perú se ubica en el hemisferio __________ con respecto al Ecuador:",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2025-I",
+    "text": "Perú se ubica en el Hemisferio …………… con respecto al Ecuador:",
     "options": [
       {
         "letter": "A",
@@ -2067,15 +1997,15 @@
         "text": "Oriental"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "67",
     "area": "Ciencias Sociales",
-    "asignatura": "Geografía",
-    "tema": "Regiones naturales",
-    "topic": "Geografía · Regiones naturales",
-    "text": "En ésta región, el clima dominante es el templado, considerado el clima más saludable del mundo, mencione a qué región natural pertenece:",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2025-I",
+    "text": "En esta región, el clima dominante es el templado, más considerado el clima más saludable del mundo, mencione a qué región natural pertenece:",
     "options": [
       {
         "letter": "A",
@@ -2098,14 +2028,14 @@
         "text": "Costa"
       }
     ],
-    "correct": 2
+    "correct": null
   },
   {
     "num": "68",
     "area": "Ciencias Sociales",
-    "asignatura": "Geografía",
-    "tema": "Clima del Perú",
-    "topic": "Geografía · Clima del Perú",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2025-I",
     "text": "El departamento más caluroso del país es:",
     "options": [
       {
@@ -2129,14 +2059,13 @@
         "text": "Piura"
       }
     ],
-    "correct": 4
+    "correct": null
   },
   {
     "num": "69",
     "area": "Ciencias Sociales",
     "asignatura": "Psicología",
-    "tema": "Métodos de la psicología",
-    "topic": "Psicología · Métodos de la psicología",
+    "topic": "Psicología · 2025-I",
     "text": "Método científico de la psicología por el cual es posible el uso del sentido común, la objetividad y la predicción.",
     "options": [
       {
@@ -2153,21 +2082,20 @@
       },
       {
         "letter": "D",
-        "text": "La Observación"
+        "text": "La observación"
       },
       {
         "letter": "E",
         "text": "Correlación"
       }
     ],
-    "correct": 3
+    "correct": null
   },
   {
     "num": "70",
     "area": "Ciencias Sociales",
     "asignatura": "Psicología",
-    "tema": "Aprendizaje",
-    "topic": "Psicología · Aprendizaje",
+    "topic": "Psicología · 2025-I",
     "text": "Para A. Bandura, el aprendizaje se da por:",
     "options": [
       {
@@ -2191,14 +2119,13 @@
         "text": "Insight."
       }
     ],
-    "correct": 3
+    "correct": null
   },
   {
     "num": "71",
     "area": "Ciencias Sociales",
     "asignatura": "Psicología",
-    "tema": "Procesos afectivos",
-    "topic": "Psicología · Procesos afectivos",
+    "topic": "Psicología · 2025-I",
     "text": "Los procesos afectivos aprendidos por medio de la experiencia social y del aprendizaje se denomina:",
     "options": [
       {
@@ -2222,15 +2149,14 @@
         "text": "Pasión"
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "72",
     "area": "Ciencias Sociales",
     "asignatura": "Psicología",
-    "tema": "Personalidad",
-    "topic": "Psicología · Personalidad",
-    "text": "Según Edward Spranger, las personas que se orientan por un gran deseo de servicio y amor al prójimo son del tipo:",
+    "topic": "Psicología · 2025-I",
+    "text": "Según Edwar Spranger, las personas que se orientan por un gran deseo de servicio y amor al prójimo son del tipo:",
     "options": [
       {
         "letter": "A",
@@ -2253,14 +2179,13 @@
         "text": "Político"
       }
     ],
-    "correct": 3
+    "correct": null
   },
   {
     "num": "73",
     "area": "Ciencias Sociales",
     "asignatura": "Filosofía",
-    "tema": "Filosofía peruana",
-    "topic": "Filosofía · Filosofía peruana",
+    "topic": "Filosofía · 2025-I",
     "text": "José Carlos Mariátegui propone analizar el Perú con el método del:",
     "options": [
       {
@@ -2284,14 +2209,13 @@
         "text": "Voluntarismo histórico"
       }
     ],
-    "correct": 2
+    "correct": null
   },
   {
     "num": "74",
     "area": "Ciencias Sociales",
     "asignatura": "Filosofía",
-    "tema": "Filosofía griega",
-    "topic": "Filosofía · Filosofía griega",
+    "topic": "Filosofía · 2025-I",
     "text": "Para Aristóteles, la finalidad del hombre en el mundo es:",
     "options": [
       {
@@ -2315,14 +2239,13 @@
         "text": "Filosofar"
       }
     ],
-    "correct": 3
+    "correct": null
   },
   {
     "num": "75",
     "area": "Ciencias Sociales",
     "asignatura": "Economía",
-    "tema": "El dinero",
-    "topic": "Economía · El dinero",
+    "topic": "Economía · 2025-I",
     "text": "¿Cuál de las siguientes funciones del dinero se refiere a su capacidad de ser utilizado para realizar transacciones y compras?",
     "options": [
       {
@@ -2346,15 +2269,14 @@
         "text": "Patrón de valor"
       }
     ],
-    "correct": 0
+    "correct": null
   },
   {
     "num": "76",
     "area": "Ciencias Sociales",
     "asignatura": "Economía",
-    "tema": "Distribución de la riqueza",
-    "topic": "Economía · Distribución de la riqueza",
-    "text": "De acuerdo con la distribución de la riqueza, al trabajo y al capital se les retribuye con __________ y ______________ respectivamente.",
+    "topic": "Economía · 2025-I",
+    "text": "De acuerdo con la distribución de la riqueza, al trabajo y al capital se les retribuye con ……… y ………, respectivamente.",
     "options": [
       {
         "letter": "A",
@@ -2377,14 +2299,13 @@
         "text": "Salarios y rentas"
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "77",
     "area": "Ciencias Sociales",
     "asignatura": "Ciudadanía",
-    "tema": "Derecho de familia",
-    "topic": "Ciudadanía · Derecho de familia",
+    "topic": "Ciudadanía · 2025-I",
     "text": "¿Qué papel tiene el juez en el proceso de nulidad matrimonial?",
     "options": [
       {
@@ -2393,7 +2314,7 @@
       },
       {
         "letter": "B",
-        "text": "Declarar la nulidad del matrimonio después de un juicio."
+        "text": "Declarar la nulidad de matrimonio después de un juicio."
       },
       {
         "letter": "C",
@@ -2408,15 +2329,14 @@
         "text": "Cambiar el régimen patrimonial del matrimonio."
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "78",
     "area": "Ciencias Sociales",
     "asignatura": "Ciudadanía",
-    "tema": "Organismos internacionales",
-    "topic": "Ciudadanía · Organismos internacionales",
-    "text": "La protección y promoción de los derechos humanos es función de la __________ lo que se refiere al bienestar social y económico de los trabajadores.",
+    "topic": "Ciudadanía · 2025-I",
+    "text": "La protección y promoción de los derechos humanos es función de la __________, lo que se refiere al bienestar social y económico de los trabajadores.",
     "options": [
       {
         "letter": "A",
@@ -2439,45 +2359,43 @@
         "text": "UNESCO"
       }
     ],
-    "correct": 1
+    "correct": null
   },
   {
     "num": "79",
     "area": "Ciencias Sociales",
     "asignatura": "Ciudadanía",
-    "tema": "Derecho civil",
-    "topic": "Ciudadanía · Derecho civil",
+    "topic": "Ciudadanía · 2025-I",
     "text": "Los hermanos son considerados como parientes consanguíneos en línea colateral de:",
     "options": [
       {
         "letter": "A",
-        "text": "4to grado"
+        "text": "4.º grado"
       },
       {
         "letter": "B",
-        "text": "3er grado"
+        "text": "3.er grado"
       },
       {
         "letter": "C",
-        "text": "5to grado"
+        "text": "5.º grado"
       },
       {
         "letter": "D",
-        "text": "2do grado"
+        "text": "2.º grado"
       },
       {
         "letter": "E",
-        "text": "1er grado"
+        "text": "1.er grado"
       }
     ],
-    "correct": 3
+    "correct": null
   },
   {
     "num": "80",
     "area": "Ciencias Sociales",
     "asignatura": "Ciudadanía",
-    "tema": "Regímenes de excepción",
-    "topic": "Ciudadanía · Regímenes de excepción",
+    "topic": "Ciudadanía · 2025-I",
     "text": "Es un concepto genérico que comprende al Estado de Sitio y Estado de Emergencia:",
     "options": [
       {
@@ -2501,6 +2419,6 @@
         "text": "Estado de excepción"
       }
     ],
-    "correct": 4
+    "correct": null
   }
 ]
