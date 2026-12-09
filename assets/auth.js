@@ -179,7 +179,7 @@
     document.head.appendChild(n);
     // Corazones, misiones del día y XP (assets/corazones.js) y el búho que usa
     var cz = document.createElement('script');
-    cz.src = BASE + 'assets/corazones.js?v=24';
+    cz.src = BASE + 'assets/corazones.js?v=25';
     document.head.appendChild(cz);
     // Pantalla echada (PC, tablet o celular en horizontal): la misma tarjeta del inicio (búho, marco,
     // banner y rango), en chiquito, en todas las páginas que tienen el botón de la cuenta.
@@ -306,7 +306,10 @@
   }
   window.MCMascota = function (n) { return BASE + 'assets/buho/poses/' + mascota() + '-' + (n || 1) + '.webp'; };
   // Cuando llega tu perfil: si los búhos ya dibujados son de la otra mascota, se cambian (Nova ↔ Astra)
+  // Clase en <html> (mc-nova / mc-astra): los globos de texto toman su color (verde Nova, magenta Astra)
+  function marcarMascota() { var h = document.documentElement, m = mascota(); h.classList.toggle('mc-astra', m === 'astra'); h.classList.toggle('mc-nova', m !== 'astra'); }
   function arreglarMascota() {
+    marcarMascota();
     var m = mascota(), otra = m === 'astra' ? 'nova' : 'astra';
     var re = new RegExp('(/buho/(?:disfraces|tutor|simulacro|poses)/)' + otra + '-');
     Array.prototype.forEach.call(document.querySelectorAll('img[src*="/buho/"]'), function (i) {
@@ -596,6 +599,7 @@
     token: function () { return sesion ? sesion.access_token : ''; },
     base: BASE
   };
+  try { marcarMascota(); } catch (e) {}
   // Nova o Astra según el sexo de tu perfil: se pide el perfil (o se usa el guardado) y se corrigen los búhos ya dibujados
   listo.then(function () { if (usuario()) perfil().then(arreglarMascota, function () {}); }, function () {});
 
