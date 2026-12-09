@@ -785,6 +785,10 @@
     abrirHoja(hojaVuelta);
   }
   hFondo.addEventListener('click', function (e) { if (e.target === hFondo) cerrarHoja(); });
+  // Al irse a otra página (Perfil, un curso…) la hoja se cierra: si el navegador guarda el inicio en memoria
+  // (atrás/adelante) o el usuario recarga, «Mis cursos» no reaparece encima del inicio. «← Mis cursos» usa #mis-cursos.
+  window.addEventListener('pagehide', function () { if (!hFondo.hidden) cerrarHoja(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && !/^#(mis-cursos|examenes|flashcards)$/.test(location.hash) && !hFondo.hidden) cerrarHoja(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !hFondo.hidden) cerrarHoja(); });
   // Sin novedades, el regalo igual responde
   $('novBtn').addEventListener('click', function () {
