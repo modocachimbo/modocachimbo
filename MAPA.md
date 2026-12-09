@@ -80,7 +80,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/lab-sonido.js — Laboratorio · Sonidos cortos hechos con código (0 KB de audio).
 - assets/mantenimiento.js — Web en mantenimiento o actualización
 - assets/mc-config.js — Configuración compartida
-- assets/musica.js — Música para estudiar (DEMO)
+- assets/musica.js — Música para estudiar (DEMO): estaciones, canciones, Mis MP3 locales (IndexedDB), Pomodoro configurable, repetir/azar
 - assets/nav-rapida.js — Ojo «Navegación rápida» (páginas de área)
 - assets/novedades.js — Avisos de temas y cursos nuevos
 - assets/ojo-claves.js — Ojo de claves (Modo estudio)
