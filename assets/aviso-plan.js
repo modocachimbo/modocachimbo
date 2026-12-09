@@ -40,7 +40,18 @@
       '.avp h3{margin:4px 0 8px;font:italic 900 30px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}.avp h3 b{color:#FFB443}' +
       '.avp p{margin:0 0 16px;font:800 15px/1.4 "Nunito",system-ui,sans-serif;color:#e6dfff}' +
       '.avp .ir{display:block;width:100%;border:0;border-radius:14px;padding:12px;cursor:pointer;font:italic 900 23px "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;color:#14101f;background:linear-gradient(180deg,#E3FF3A,#C6E000);box-shadow:0 4px 0 #7d8f00}' +
-      '.avp .ir:active{transform:translateY(2px);box-shadow:none}</style>' +
+      '.avp .ir:active{transform:translateY(2px);box-shadow:none}' +
+      // Animaciones: reloj que suena, aro que late, borde que brilla y brillo que cruza el botón
+      '.avp{animation:avpIn .3s cubic-bezier(.2,1.4,.4,1),avpBrillo 2s ease-in-out .3s infinite}' +
+      '@keyframes avpBrillo{50%{box-shadow:0 0 28px rgba(255,150,0,.55)}}' +
+      '.avp .ic{position:relative}.avp .ic:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #FF9600;animation:avpAro 1.6s ease-out infinite}' +
+      '@keyframes avpAro{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}' +
+      '.avp .ic svg{animation:avpSuena 1.6s ease-in-out infinite;transform-origin:50% 60%}' +
+      '@keyframes avpSuena{0%,50%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-14deg)}10%,20%,30%{transform:rotate(14deg)}35%{transform:rotate(0)}}' +
+      '.avp h3 b{display:inline-block;animation:avpLate 1.6s ease-in-out infinite}@keyframes avpLate{50%{transform:scale(1.08)}}' +
+      '.avp .ir{position:relative;overflow:hidden}.avp .ir:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:avpLuz 2.4s ease-in-out infinite}' +
+      '@keyframes avpLuz{0%,55%{left:-60%}100%{left:130%}}' +
+      '@media (prefers-reduced-motion:reduce){.avp,.avp *,.avp :after{animation:none!important}}</style>' +
       '<div class="avp" role="dialog" aria-modal="true" aria-label="Tu plan está por vencer"><button type="button" class="x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
       '<div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>' +
       '<h3>Tu plan <b>' + x.n + '</b> ' + cuando + '</h3><p>Renueva tu suscripción para seguir estudiando sin perder tu acceso.</p>' +
