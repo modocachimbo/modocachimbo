@@ -453,6 +453,15 @@
   .lista .rep.ver + .rep { margin-left: 0; }
   #misSim { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
   #misSim::-webkit-scrollbar { display: none; }
+  /* Repetir: sin Mis simulacros, así las dos columnas quedan alineadas */
+  .crear.repite .mis-sim { display: none !important; }
+  .crear.repite > .col > .card:first-child { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .crear.repite #dist { flex: 1 1 auto; grid-auto-rows: 1fr; align-content: stretch; gap: 16px; }
+  html body .crear.repite #dist .area:not(#z) { height: 100%; align-items: center; padding-top: 8px; padding-bottom: 8px; }
+  .sim-volver { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 6px 14px 6px 10px; border: 1.5px solid var(--border); border-radius: 100px; color: var(--text); font-weight: 800; font-size: 13.5px; text-decoration: none; }
+  .sim-volver:hover { border-color: var(--accent); color: var(--accent); }
+  .sim-volver svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .sim-volver[hidden] { display: none; }
   @media (min-width: 821px) {
     .crear { align-items: stretch; }
     .crear > .col { display: flex; flex-direction: column; height: 0; min-height: 100%; }
@@ -1163,6 +1172,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
 
   <!-- 1. Crear -->
   <section id="crear" hidden>
+    <a class="sim-volver" id="crearVolver" href="simulacro.html" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a simulacros</a>
     <h1 class="sim-tit" id="crearTit">Crea tu simulacro</h1>
     <p class="sim-sub" id="crearSub">80 preguntas al azar de cada curso, repartidas como en el examen de admisión: 80% de los libros y 20% de banqueo, seminarios y Vocabulario.</p>
     <div class="modos" id="modos" role="radiogroup" aria-label="Tipo de simulacro">
@@ -2231,6 +2241,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       $('crearTit').textContent = 'Repetir: ' + REPETIR.nombre;
       $('crearSub').textContent = 'Las mismas ' + (REPETIR.preguntas || []).length + ' preguntas, en el mismo orden. Tu puntaje se suma a este simulacro.';
       $('campoNombre').hidden = true; $('campoCiclos').hidden = true; $('modos').hidden = true;
+      document.querySelector('.crear').classList.add('repite'); $('crearVolver').hidden = false;
       llenarBloques(REPETIR.bloque || (bAuto && bAuto.id), REPETIR.carrera || MCCarreras.oficial(perfil.carrera));
       minutos = Math.min(LIM_MIN[1], Math.max(LIM_MIN[0], REPETIR.minutos || 120));
       if (REPETIR.personalizado || TIEMPOS_RAPIDO.indexOf(minutos) < 0) { MODO = 'pers'; pintarTiempos(); MODO = 'rapido'; }
