@@ -114,8 +114,8 @@
   .mct-capa { position: fixed; inset: 0; z-index: 149; }
   .mct-burbuja { position: fixed; z-index: 151; width: min(360px, calc(100vw - 24px)); background: #1E1935; color: #f2f2f2;
     border: 1px solid #302950; border-radius: 18px; padding: 18px 18px 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    font-family: 'Inter', system-ui, sans-serif; animation: mctIn .25s ease; transition: top .3s ease, left .3s ease; }
-  .mct-burbuja::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 18px 18px 0 0; background: linear-gradient(90deg, #FBBF24, #C6E000); }
+    font-family: 'Inter', system-ui, sans-serif; animation: mctIn .25s ease; transition: top .3s ease, left .3s ease; overflow: hidden; }
+  .mct-burbuja::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #FBBF24, #C6E000); }
   .mct-paso { font-size: 10.5px; letter-spacing: 2.5px; text-transform: uppercase; color: #C6E000; font-weight: 700; margin-bottom: 6px; }
   .mct-burbuja h4 { font-family: 'Sora', 'Inter', sans-serif; font-size: 18px; font-weight: 800; margin: 0 0 6px; line-height: 1.25; }
   .mct-burbuja p { font-size: 14px; line-height: 1.6; color: #b5b5b5; margin: 0; }
