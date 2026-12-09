@@ -11,6 +11,17 @@
     ]
   },
   {
+    "id": "2026-I",
+    "label": "2026-I",
+    "exams": [
+      {
+        "id": "2026-I",
+        "label": "Examen",
+        "count": 77
+      }
+    ]
+  },
+  {
     "id": "2026-III",
     "label": "2026-III",
     "exams": [
