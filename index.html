@@ -269,6 +269,24 @@
     .bv-mods { grid-template-columns: 1fr; }
   }
 
+
+  /* Bienvenida animada: título que entra, «cachimbo» con brillo, logo que flota, tarjetas que aparecen y rangos que saltan */
+  @keyframes bvEntra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes bvBrillo { to { background-position: -200% 0; } }
+  @keyframes bvFlota { 50% { transform: translateY(-8px); } }
+  @keyframes bvSalta { 0%, 70%, 100% { transform: translateY(0) scale(1); } 80% { transform: translateY(-10px) scale(1.12); } 90% { transform: translateY(0) scale(.96); } }
+  .bv-arte img { animation: bvFlota 4s ease-in-out infinite; }
+  .bv-form h1 { animation: bvEntra .6s ease-out both; }
+  .bv-form h1 .accent { background: linear-gradient(90deg, #C6E000 0%, #C6E000 40%, #F4FF9A 50%, #C6E000 60%, #C6E000 100%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bvBrillo 3s linear infinite; }
+  .bv-form > p, .bv-google, .bv-otro, .bv-ayuda { animation: bvEntra .6s ease-out both; }
+  .bv-form > p { animation-delay: .12s; } .bv-google { animation-delay: .22s; } .bv-otro { animation-delay: .3s; } .bv-ayuda { animation-delay: .38s; }
+  .bv-mod, .bv-rangos { animation: bvEntra .5s ease-out both; }
+  .bv-mod:nth-child(1) { animation-delay: .2s; } .bv-mod:nth-child(2) { animation-delay: .3s; } .bv-mod:nth-child(3) { animation-delay: .4s; } .bv-mod:nth-child(4) { animation-delay: .5s; } .bv-rangos { animation-delay: .6s; }
+  .bv-emblemas img { animation: bvSalta 3.5s ease-in-out infinite; }
+  .bv-emblemas img:nth-child(2) { animation-delay: .15s; } .bv-emblemas img:nth-child(3) { animation-delay: .3s; } .bv-emblemas img:nth-child(4) { animation-delay: .45s; }
+  .bv-emblemas img:nth-child(5) { animation-delay: .6s; } .bv-emblemas img:nth-child(6) { animation-delay: .75s; } .bv-emblemas img:nth-child(7) { animation-delay: .9s; }
+  @media (prefers-reduced-motion: reduce) { .bienvenida *, .bienvenida *::before, .bienvenida *::after { animation: none !important; } }
+
   /* ===== Código al primer ingreso ===== */
   /* Activar código: mismo diseño que la hoja de candado de los cursos */
   .cod-fondo { position: fixed; inset: 0; z-index: 210; display: none; align-items: flex-end; justify-content: center; background: rgba(5,3,14,.72); backdrop-filter: blur(3px); }
