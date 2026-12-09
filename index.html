@@ -51,7 +51,7 @@
     --surface-2: #1D1834;
     --border: #2A2346;
     --accent: #C6E000;
-    --accent-soft: rgba(198,224,0,0.1);
+    --accent-soft: color-mix(in srgb, var(--lima) 10%, transparent);
     --text: #EEEAF7;
     --text-dim: #A99FC8;
     --text-faint: #6F6690;
@@ -144,8 +144,8 @@
     min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 32px 16px 20px;
     background:
-      radial-gradient(900px 500px at 15% 20%, rgba(198,224,0,0.07), transparent 60%),
-      radial-gradient(700px 500px at 90% 90%, rgba(198,224,0,0.05), transparent 60%),
+      radial-gradient(900px 500px at 15% 20%, color-mix(in srgb, var(--lima) 7%, transparent), transparent 60%),
+      radial-gradient(700px 500px at 90% 90%, color-mix(in srgb, var(--lima) 5%, transparent), transparent 60%),
       var(--bg);
   }
   .bv-card {
@@ -159,14 +159,14 @@
   }
   .bv-arte::before {
     content: ""; position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(198,224,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(198,224,0,0.05) 1px, transparent 1px);
+    background-image: linear-gradient(color-mix(in srgb, var(--lima) 5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--lima) 5%, transparent) 1px, transparent 1px);
     background-size: 34px 34px;
     -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
             mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
   }
   .bv-arte::after {
     content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(198,224,0,0.16), transparent 65%); top: 50%; left: 50%; transform: translate(-50%, -58%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--lima) 16%, transparent), transparent 65%); top: 50%; left: 50%; transform: translate(-50%, -58%);
   }
   .bv-arte img { position: relative; z-index: 1; width: 100%; max-width: 320px; height: auto; display: block; }
   .bv-lema {
@@ -194,8 +194,8 @@
   .bv-ayuda { margin-top: 22px; font-size: 12.5px; color: var(--text-faint); }
   .bv-ayuda a { color: var(--text-dim); }
   .bv-ayuda a:hover { color: var(--accent); }
-  .bv-otro { margin-top: 12px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 16px; border-radius: 999px; border: 2px solid rgba(198,224,0,.55); background: rgba(198,224,0,.08); color: var(--accent); font: 800 15px Nunito, system-ui, sans-serif; cursor: pointer; transition: background .15s, transform .15s; }
-  .bv-otro:hover { background: rgba(198,224,0,.16); transform: translateY(-1px); }
+  .bv-otro { margin-top: 12px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 16px; border-radius: 999px; border: 2px solid color-mix(in srgb, var(--lima) 55%, transparent); background: color-mix(in srgb, var(--lima) 8%, transparent); color: var(--accent); font: 800 15px Nunito, system-ui, sans-serif; cursor: pointer; transition: background .15s, transform .15s; }
+  .bv-otro:hover { background: color-mix(in srgb, var(--lima) 16%, transparent); transform: translateY(-1px); }
   .bv-otro svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .bv-correo { display: grid; gap: 8px; margin-top: 12px; }
   .bv-correo[hidden] { display: none; }
@@ -279,7 +279,7 @@
   @keyframes bvSalta { 0%, 70%, 100% { transform: translateY(0) scale(1); } 80% { transform: translateY(-10px) scale(1.12); } 90% { transform: translateY(0) scale(.96); } }
   .bv-arte img { animation: bvFlota 4s ease-in-out infinite; }
   .bv-form h1 { animation: bvEntra .6s ease-out both; }
-  .bv-form h1 .accent { background: linear-gradient(90deg, #C6E000 0%, #C6E000 40%, #F4FF9A 50%, #C6E000 60%, #C6E000 100%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bvBrillo 3s linear infinite; }
+  .bv-form h1 .accent { background: linear-gradient(90deg, var(--lima) 0%, var(--lima) 40%, #F4FF9A 50%, var(--lima) 60%, var(--lima) 100%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bvBrillo 3s linear infinite; }
   .bv-form > p, .bv-google, .bv-otro, .bv-ayuda { animation: bvEntra .6s ease-out both; }
   .bv-form > p { animation-delay: .12s; } .bv-google { animation-delay: .22s; } .bv-otro { animation-delay: .3s; } .bv-ayuda { animation-delay: .38s; }
   .bv-mod, .bv-rangos { animation: bvEntra .5s ease-out both; }
@@ -528,12 +528,12 @@ html.mc-astra { --globo-em: #FF4FA3; } html[data-modo="claro"].mc-astra { --glob
 .acceso svg { font-size: 26px; }
 .acceso span { font-size: 11px; letter-spacing: .06em; }
 /* Tienda (antes en Clanes → Resumen): su ícono de color con el toldo que se mueve */
-.acceso.tnd { border-color: rgba(198,224,0,.45); }
+.acceso.tnd { border-color: color-mix(in srgb, var(--lima) 45%, transparent); }
 .acceso svg.tnd-ic { width: 1.45em; height: 1.45em; display: block; overflow: visible; margin: -3px 0; }
 .tnd-ic .a-tol { transform-box: fill-box; transform-origin: 50% 0; animation: tndTol 3s ease-in-out infinite; }
 @keyframes tndTol { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.08); } }
 @media (prefers-reduced-motion: reduce) { .tnd-ic .a-tol { animation: none; } }
-.acceso.desc-acc { color: var(--lima); border-color: rgba(198,224,0,.45); }
+.acceso.desc-acc { color: var(--lima); border-color: color-mix(in srgb, var(--lima) 45%, transparent); }
 .acceso.desc-acc span { font-size: 8.5px; letter-spacing: 0; }
 /* Activar código: a la vista junto al búho en PC y tablet horizontal (abre la misma ventana que el botón de la llave) */
 .acceso.cod-acc { color: #1CB0F6; border-color: rgba(28,176,246,.6); background: linear-gradient(180deg, rgba(28,176,246,.16), rgba(28,176,246,.05)), var(--tarjeta); animation: codAccBrillo 2.6s ease-in-out infinite; }
@@ -608,7 +608,7 @@ html.desc-off .nav .desc, html.desc-off .desc-acc { display: none !important; }
 .j-bib .lomos { position: absolute; right: 18px; bottom: 12px; display: flex; align-items: flex-end; gap: 3px; height: 58px; }
 .j-bib .lomos i { width: 13px; border-radius: 3px; box-shadow: inset -3px 0 0 rgba(0,0,0,.18); }
 .j-bib .lomos i:nth-child(1) { height: 46px; background: #1CB0F6; }
-.j-bib .lomos i:nth-child(2) { height: 58px; background: #C6E000; }
+.j-bib .lomos i:nth-child(2) { height: 58px; background: var(--lima); }
 .j-bib .lomos i:nth-child(3) { height: 42px; background: #CE82FF; transform: rotate(-8deg); }
 .j-bib .lomos i:nth-child(4) { height: 52px; background: #FF9600; transform: rotate(10deg) translateX(4px); }
 
@@ -626,7 +626,7 @@ html.desc-off .nav .desc, html.desc-off .desc-acc { display: none !important; }
 .top li b { display: block; font: 700 18px/1.15 var(--cuerpo); }
 .top li small { font: 800 14px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
 .top li .xp { font: 800 19px/1 var(--display); color: var(--lima-tx); }
-.top li.tu { background: linear-gradient(90deg, rgba(198, 224, 0, .14), transparent); box-shadow: inset 4px 0 var(--lima); }
+.top li.tu { background: linear-gradient(90deg, color-mix(in srgb, var(--lima) 14%, transparent), transparent); box-shadow: inset 4px 0 var(--lima); }
 .letra { width: 36px; height: 36px; display: grid; place-items: center; font: 800 20px/1 var(--display); color: #1a1400; }
 
 .podio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 14px; padding: 26px 18px 0; }
@@ -761,7 +761,7 @@ html.desc-off .nav .desc, html.desc-off .desc-acc { display: none !important; }
 .perfil { position: relative; overflow: hidden; color: #fff; padding: 6px 34px 6px 8px;
   background: radial-gradient(1.5px 1.5px at 20% 30%, #fff 50%, transparent), radial-gradient(1px 1px at 62% 20%, #fff 50%, transparent), radial-gradient(1.5px 1.5px at 80% 70%, #fff 50%, transparent), radial-gradient(1px 1px at 45% 80%, #fff 50%, transparent),
     radial-gradient(120% 140% at 85% 0%, #5b34b8, #241452 55%, #120a2c); }
-.perfil small { color: #C6E000; }
+.perfil small { color: var(--lima); }
 .marco { position: relative; display: grid; place-items: center; width: 54px; height: 54px; padding: 3px; flex: none;
   background: conic-gradient(from 210deg, #FFF3B0, #FFC800, #B38600, #FFC800, #FFF3B0, #FFC800, #B38600, #FFF3B0); clip-path: polygon(14% 0, 86% 0, 100% 14%, 100% 86%, 86% 100%, 14% 100%, 0 86%, 0 14%); filter: drop-shadow(0 0 6px rgba(255, 200, 0, .6)); }
 .marco .avatar { width: 100%; height: 100%; border: 0; clip-path: inherit; font: 900 24px/1 var(--cuerpo); }
@@ -802,7 +802,7 @@ html.desc-off .nav .desc, html.desc-off .desc-acc { display: none !important; }
 .liga li.bronce { background: linear-gradient(90deg, rgba(229, 138, 69, .18), var(--tarjeta2) 70%); box-shadow: inset 3px 0 #E58A45; }
 
 .liga li.bronce + li { margin-top: 6px; }
-.liga li.tu { background: linear-gradient(90deg, rgba(198, 224, 0, .16), var(--tarjeta2) 80%); box-shadow: inset 3px 0 var(--lima); }
+.liga li.tu { background: linear-gradient(90deg, color-mix(in srgb, var(--lima) 16%, transparent), var(--tarjeta2) 80%); box-shadow: inset 3px 0 var(--lima); }
 .liga li.tu .xp { color: var(--lima-tx); }
 /* Top 3 con fondo animado premium (destello que pasa y chispas), como en el Ranking del perfil */
 .liga li.oro { --rk: #FFC800; } .liga li.plata { --rk: #C9D1DC; } .liga li.bronce { --rk: #E0995E; }
@@ -861,7 +861,7 @@ html.desc-off .nav .desc, html.desc-off .desc-acc { display: none !important; }
 .sim-lista li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--borde); font: 800 16px/1.2 var(--cuerpo); }
 .sim-lista .num { font: italic 900 20px/1 var(--display); color: var(--suave); text-align: center; }
 .sim-lista b { font-weight: 900; color: var(--amarillo-tx); }
-.sim-lista li.tu { background: linear-gradient(90deg, rgba(198, 224, 0, .16), transparent 80%); box-shadow: inset 3px 0 var(--lima); }
+.sim-lista li.tu { background: linear-gradient(90deg, color-mix(in srgb, var(--lima) 16%, transparent), transparent 80%); box-shadow: inset 3px 0 var(--lima); }
 .sim-lista li.tu b { color: var(--lima-tx); }
 .ver-mas { border-top: 0; }
 
