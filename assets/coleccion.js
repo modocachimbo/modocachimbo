@@ -306,11 +306,13 @@
   var CLAVE = 'mc_coleccion', CLAVE_T = 'mc_coleccion_t2';   // _t: cuándo se pidió cada cosa { u, col, rgo }
 
   // Estado: lo que tienes (mias), lo que llevas (puesto) y los datos para las reglas
-  var E = { mias: {}, puesto: copiar(DEFECTO), mejorRacha: 0, maxXp: 0, xpSem: {}, xpAhora: 0, tops: {}, grupos: [], sql: false, listo: false, rachaOk: false };
+  var E = { mias: {}, puesto: mezclar(null), mejorRacha: 0, maxXp: 0, xpSem: {}, xpAhora: 0, tops: {}, grupos: [], sql: false, listo: false, rachaOk: false };
   var cache = leer(CLAVE);
   if (cache) { E.mias = cache.mias || {}; E.puesto = mezclar(cache.puesto); E.mejorRacha = cache.mejorRacha || 0; E.maxXp = +cache.maxXp || 0; E.xpSem = cache.xpSem || {}; E.tops = cache.tops || {}; E.grupos = cache.grupos || []; E.sql = !!cache.sql; }
   function copiar(o) { return JSON.parse(JSON.stringify(o)); }
-  function mezclar(p) { var r = copiar(DEFECTO); Object.keys(p || {}).forEach(function (k) { if (k in r) r[k] = p[k]; }); if (!Array.isArray(r.pines)) r.pines = []; return r; }
+  // Personaje de entrada según el sexo: Astra (mujer) o Nova; luego cada uno elige libremente
+  function buhoInicial() { return window.MCAuth && MCAuth.mascota && MCAuth.mascota() === 'astra' ? 'buho-rosa' : 'buho-clasico'; }
+  function mezclar(p) { var r = copiar(DEFECTO); Object.keys(p || {}).forEach(function (k) { if (k in r) r[k] = p[k]; }); if (!p || !p.buho) r.buho = buhoInicial(); if (!Array.isArray(r.pines)) r.pines = []; return r; }
   var oyentes = [];
   function avisar() {
     guardar(CLAVE, { mias: E.mias, puesto: E.puesto, mejorRacha: E.mejorRacha, maxXp: E.maxXp, xpSem: E.xpSem, tops: E.tops, grupos: E.grupos, sql: E.sql });
@@ -385,7 +387,7 @@
       var c = coronaAhora(), l = (p || []).filter(function (id) { return id !== c && tiene(id); });
       return c ? [c].concat(l).slice(0, 3) : l;
     }
-    return p && tiene(p) ? p : DEFECTO[esp];
+    return p && tiene(p) ? p : esp === 'buho' ? buhoInicial() : DEFECTO[esp];
   }
 
   /* ---------- Carga: SQL de la colección, racha y rangos ---------- */

@@ -269,8 +269,8 @@
   function compa() {
     var C = window.MCColeccion, b = C && C.item(C.puesto('buho'));
     if (b && b.pj && window.MCBuhoAmigos && MCBuhoAmigos[b.pj]) return b.pj;
-    // Con el búho de siempre: Astra si eres mujer, Nova si eres varón
-    return (!b || b.id === 'buho-clasico') && MCAuth.mascota && MCAuth.mascota() === 'astra' && window.MCBuhoAmigos && MCBuhoAmigos.astra ? 'astra' : '';
+    // Sin búho todavía: el de entrada según el sexo (Astra mujer, Nova varón); si eligió uno, ese
+    return !b && MCAuth.mascota && MCAuth.mascota() === 'astra' && window.MCBuhoAmigos && MCBuhoAmigos.astra ? 'astra' : '';
   }
   function crearBuho(p) {
     var pj = compa(); if (pj) return MCBuhoVivo.crear(p, pj);
