@@ -1,0 +1,2424 @@
+[
+  {
+    "num": "1",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2024-II",
+    "text": "Actualmente, ha cambiado su nombre a \"X\".",
+    "options": [
+      {
+        "letter": "A",
+        "text": "WhatsApp"
+      },
+      {
+        "letter": "B",
+        "text": "Twitter"
+      },
+      {
+        "letter": "C",
+        "text": "Instagram"
+      },
+      {
+        "letter": "D",
+        "text": "Facebook"
+      },
+      {
+        "letter": "E",
+        "text": "MySpace"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "2",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2024-II",
+    "text": "Se creó, originalmente, con la utilidad de ser una agenda inteligente, de ahí que se vincule con la agenda de contactos de nuestro terminal móvil.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "WhatsApp"
+      },
+      {
+        "letter": "B",
+        "text": "Twitter"
+      },
+      {
+        "letter": "C",
+        "text": "Facebook"
+      },
+      {
+        "letter": "D",
+        "text": "YouTube"
+      },
+      {
+        "letter": "E",
+        "text": "Instagram"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "3",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2024-II",
+    "text": "En la oración \"Manuel y Patricia se amaron intensamente\", el verbo es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Impersonal"
+      },
+      {
+        "letter": "B",
+        "text": "Reflexivo"
+      },
+      {
+        "letter": "C",
+        "text": "Recíproco"
+      },
+      {
+        "letter": "D",
+        "text": "Copulativo"
+      },
+      {
+        "letter": "E",
+        "text": "Intransitivo"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2024-II",
+    "text": "En el enunciado \"Entre los matorrales y la arena, se camuflaban muchos reptiles durante la noche para cazar\", el núcleo del sujeto es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Matorrales"
+      },
+      {
+        "letter": "B",
+        "text": "Noche"
+      },
+      {
+        "letter": "C",
+        "text": "Arena"
+      },
+      {
+        "letter": "D",
+        "text": "Reptiles"
+      },
+      {
+        "letter": "E",
+        "text": "Cazar"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2024-II",
+    "text": "El realismo toma como base ________ y, literariamente, consolidó ________.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El positivismo – la novela"
+      },
+      {
+        "letter": "B",
+        "text": "El humanismo – la lírica"
+      },
+      {
+        "letter": "C",
+        "text": "La ilustración – el teatro"
+      },
+      {
+        "letter": "D",
+        "text": "El naturalismo – la comedia"
+      },
+      {
+        "letter": "E",
+        "text": "El simbolismo – el ensayo"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2024-II",
+    "text": "Poeta colonial que dedica su obra a Cristo:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Amarilis"
+      },
+      {
+        "letter": "B",
+        "text": "Clorinda"
+      },
+      {
+        "letter": "C",
+        "text": "Juan de Espinosa Medrano"
+      },
+      {
+        "letter": "D",
+        "text": "Juan del Valle y Caviedes"
+      },
+      {
+        "letter": "E",
+        "text": "Fray Diego de Hojeda"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "Según el contexto oracional, marque el antónimo de la palabra subrayada y en negrita: Celebraron su HIMENEO con una pomposa fiesta.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Necedad"
+      },
+      {
+        "letter": "B",
+        "text": "Divorcio"
+      },
+      {
+        "letter": "C",
+        "text": "Escisión"
+      },
+      {
+        "letter": "D",
+        "text": "Connubio"
+      },
+      {
+        "letter": "E",
+        "text": "Despedida"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "Indica o señala y marque el antónimo de la palabra:\nAFRENTAR",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Reseñar"
+      },
+      {
+        "letter": "B",
+        "text": "Contradecir"
+      },
+      {
+        "letter": "C",
+        "text": "Hablar"
+      },
+      {
+        "letter": "D",
+        "text": "Alabar"
+      },
+      {
+        "letter": "E",
+        "text": "Conjeturar"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "ACIDEZ : LIMÓN ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "SEQUEDAD : DESIERTO"
+      },
+      {
+        "letter": "B",
+        "text": "MORTALIDAD : BOA"
+      },
+      {
+        "letter": "C",
+        "text": "ROJO : AJÍ"
+      },
+      {
+        "letter": "D",
+        "text": "CANINO : LOBO"
+      },
+      {
+        "letter": "E",
+        "text": "FORTUNA : RICO"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "GALLINERO : GALLO ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "PECERA : BAGRE"
+      },
+      {
+        "letter": "B",
+        "text": "CERDO : CHIQUERO"
+      },
+      {
+        "letter": "C",
+        "text": "ESTABLO : GANADO"
+      },
+      {
+        "letter": "D",
+        "text": "AIRE : PALOMA"
+      },
+      {
+        "letter": "E",
+        "text": "COLMENA : ABEJA"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "11",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "¿Qué palabra no corresponde a la serie verbal?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Zurra"
+      },
+      {
+        "letter": "B",
+        "text": "Mordaza"
+      },
+      {
+        "letter": "C",
+        "text": "Paliza"
+      },
+      {
+        "letter": "D",
+        "text": "Golpiza"
+      },
+      {
+        "letter": "E",
+        "text": "Tunda"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "12",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Término excluido",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "Con respecto al vocablo PETULANTE excluya dentro de las opciones el término o concepto impertinente.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Arrogante"
+      },
+      {
+        "letter": "B",
+        "text": "Soberbio"
+      },
+      {
+        "letter": "C",
+        "text": "Obstinado"
+      },
+      {
+        "letter": "D",
+        "text": "Ufano"
+      },
+      {
+        "letter": "E",
+        "text": "Presuntuoso"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "13",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "Las palabras ESOTÉRICO y EXOTÉRICO son semántica y formalmente a la vez:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Antónimas y parónimas"
+      },
+      {
+        "letter": "B",
+        "text": "Sinónimas"
+      },
+      {
+        "letter": "C",
+        "text": "Parónimas y sinónimas"
+      },
+      {
+        "letter": "D",
+        "text": "Homónimas"
+      },
+      {
+        "letter": "E",
+        "text": "Homófonas"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "14",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "Las palabras CEGAR y SEGAR son formalmente:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Homógrafas"
+      },
+      {
+        "letter": "B",
+        "text": "Sinónimas"
+      },
+      {
+        "letter": "C",
+        "text": "Antónimas"
+      },
+      {
+        "letter": "D",
+        "text": "Homófonas"
+      },
+      {
+        "letter": "E",
+        "text": "Homónimas"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "15",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Etimología",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "Animal de doble vida que vive en la tierra y el agua:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Androide"
+      },
+      {
+        "letter": "B",
+        "text": "Quelonio"
+      },
+      {
+        "letter": "C",
+        "text": "Anacoreta"
+      },
+      {
+        "letter": "D",
+        "text": "Lagarto"
+      },
+      {
+        "letter": "E",
+        "text": "Anfibio"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "16",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Sinonimia",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "¿Cuál es el sinónimo de CICATERO?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Vanidoso"
+      },
+      {
+        "letter": "B",
+        "text": "Tacaño"
+      },
+      {
+        "letter": "C",
+        "text": "Soterrado"
+      },
+      {
+        "letter": "D",
+        "text": "Ingenuo"
+      },
+      {
+        "letter": "E",
+        "text": "Humilde"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "17",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "[TEXTO 1]\nCon frecuencia somos testigos de la recargada labor de los niños en sus hogares para realizar su aprendizaje, el cual consiste, en la mayoría de casos, en el copiado de páginas de un libro de texto o de Internet. Esta práctica contradice la finalidad de la educación, proceso en el que los niños, ayudados por el maestro, dirigen su propio desarrollo. Posiblemente algunos maestros, olvidando su cometido, les imponen un trabajo superior a sus fuerzas, lo que no guarda relación con la educación moderna, con la evolución mental del niño, ni con la forma de poner al educando en la situación de aprender por sí mismo. Por esta razón, urge que los docentes planifiquen adecuadamente las tareas escolares, programando estrategias que contribuyan positivamente al logro de los indicadores previstos. Estas tareas, debidamente programadas por el docente, además de reforzar las destrezas básicas, permiten al niño formar su personalidad, desarrollar su autonomía y su capacidad de concentración; asimismo, contribuyen a formar hábitos de trabajo, orden y responsabilidad.\n[/TEXTO]\nEn el texto, el sentido del término COMETIDO es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Interés."
+      },
+      {
+        "letter": "B",
+        "text": "Meta."
+      },
+      {
+        "letter": "C",
+        "text": "Papel."
+      },
+      {
+        "letter": "D",
+        "text": "Principio."
+      },
+      {
+        "letter": "E",
+        "text": "Aspiración."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "18",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "[TEXTO 1]\nCon frecuencia somos testigos de la recargada labor de los niños en sus hogares para realizar su aprendizaje, el cual consiste, en la mayoría de casos, en el copiado de páginas de un libro de texto o de Internet. Esta práctica contradice la finalidad de la educación, proceso en el que los niños, ayudados por el maestro, dirigen su propio desarrollo. Posiblemente algunos maestros, olvidando su cometido, les imponen un trabajo superior a sus fuerzas, lo que no guarda relación con la educación moderna, con la evolución mental del niño, ni con la forma de poner al educando en la situación de aprender por sí mismo. Por esta razón, urge que los docentes planifiquen adecuadamente las tareas escolares, programando estrategias que contribuyan positivamente al logro de los indicadores previstos. Estas tareas, debidamente programadas por el docente, además de reforzar las destrezas básicas, permiten al niño formar su personalidad, desarrollar su autonomía y su capacidad de concentración; asimismo, contribuyen a formar hábitos de trabajo, orden y responsabilidad.\n[/TEXTO]\nSegún lo leído, contradice la finalidad de la educación:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Exigir tareas más complejas a los estudiantes que carecen de aptitudes para realizarlas."
+      },
+      {
+        "letter": "B",
+        "text": "La labor responsable de los niños en sus hogares para desarrollar sus tareas escolares."
+      },
+      {
+        "letter": "C",
+        "text": "El interés del docente en programar actividades de acuerdo con las aptitudes de los niños."
+      },
+      {
+        "letter": "D",
+        "text": "Fomentar de manera decidida hábitos de trabajo, orden y responsabilidad en los niños."
+      },
+      {
+        "letter": "E",
+        "text": "Brindar al niño estrategias de aprendizaje que lo lleven a dirigir su propio desarrollo."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "19",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "EL PERÚ\nI. El Perú desde muy remotos tiempos fue el núcleo de civilizaciones evolucionadas.\nII. El Perú se halla en la parte central y occidental de América del Sur.\nIII. Es el tercer país de esta región en tamaño.\nIV. El territorio peruano presenta tres regiones definidas.\nV. Estos son la costa, sierra o región andina y la selva o amazonía.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "III"
+      },
+      {
+        "letter": "B",
+        "text": "I"
+      },
+      {
+        "letter": "C",
+        "text": "V"
+      },
+      {
+        "letter": "D",
+        "text": "II"
+      },
+      {
+        "letter": "E",
+        "text": "IV"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "20",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2024-II",
+    "text": "EL QUIJOTE Y DULCINEA\nI. Dulcinea del Toboso es una campesina llamada en realidad Aldonza Lorenzo.\nII. Solo don Quijote la ve como una dama.\nIII. Quizá Cervantes estaba tratando de explicar cómo funciona el amor.\nIV. Con frecuencia imaginamos a una pareja extraordinaria cuando en realidad es una persona elemental y hasta vulgar.\nV. Esto nos demuestra que la percepción de la realidad es más fuerte que la ilusión.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "IV"
+      },
+      {
+        "letter": "B",
+        "text": "I"
+      },
+      {
+        "letter": "C",
+        "text": "III"
+      },
+      {
+        "letter": "D",
+        "text": "V"
+      },
+      {
+        "letter": "E",
+        "text": "II"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "21",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2024-II",
+    "text": "Hallar \"$x$\"; si: $\\sqrt[\\frac{2}{x}]{\\dfrac{x}{2}}=\\sqrt[-4]{2}$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "8"
+      },
+      {
+        "letter": "C",
+        "text": "7"
+      },
+      {
+        "letter": "D",
+        "text": "$1/9$"
+      },
+      {
+        "letter": "E",
+        "text": "$1/8$"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "22",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2024-II",
+    "text": "Si: $P(x)=\\dfrac{3x+4}{2x-3}$, hallar: $P(P(x))$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$2x$"
+      },
+      {
+        "letter": "B",
+        "text": "$4x+6$"
+      },
+      {
+        "letter": "C",
+        "text": "$x-2$"
+      },
+      {
+        "letter": "D",
+        "text": "$2x-4$"
+      },
+      {
+        "letter": "E",
+        "text": "$x$"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "23",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2024-II",
+    "text": "Si: $a+b+c=0$, hallar el valor de la expresión:\n$$\\dfrac{a^3+b^3+c^3}{abc}\\cdot\\dfrac{(a+b)^2+(a+c)^2+(b+c)^2}{ab+bc+ac}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$-4$"
+      },
+      {
+        "letter": "B",
+        "text": "4"
+      },
+      {
+        "letter": "C",
+        "text": "$-6$"
+      },
+      {
+        "letter": "D",
+        "text": "9"
+      },
+      {
+        "letter": "E",
+        "text": "12"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "24",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2024-II",
+    "text": "Si al dividir la expresión: $(6x^5+7x^4-18x^3+10x^2+7x-9)$ entre $(3x^3-x^2+2)$; se obtiene un resto equivalente al polinomio: $Ax^2+Bx+C$, hallar: $A^3+B^3+C^3$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3"
+      },
+      {
+        "letter": "B",
+        "text": "1"
+      },
+      {
+        "letter": "C",
+        "text": "36"
+      },
+      {
+        "letter": "D",
+        "text": "81"
+      },
+      {
+        "letter": "E",
+        "text": "0"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "25",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2024-II",
+    "text": "Descomponer en dos factores:\n$$x^{10}+2x^6+x^2-1$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$(x^5+x+1)(x^5+x-1)$"
+      },
+      {
+        "letter": "B",
+        "text": "$(x^5+x+1)(x^5-x-1)$"
+      },
+      {
+        "letter": "C",
+        "text": "$(x^5+x-1)(2x)$"
+      },
+      {
+        "letter": "D",
+        "text": "$(x^5+1)(x^5+2x+1)$"
+      },
+      {
+        "letter": "E",
+        "text": "$(2x^5+1)(x^5-2x-1)$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "26",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2024-II",
+    "text": "Hallar el valor positivo que cumple:\n$$\\dfrac{1}{x+10}+\\dfrac{1}{x}=\\dfrac{1}{12}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "6"
+      },
+      {
+        "letter": "B",
+        "text": "16"
+      },
+      {
+        "letter": "C",
+        "text": "8"
+      },
+      {
+        "letter": "D",
+        "text": "20"
+      },
+      {
+        "letter": "E",
+        "text": "24"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "27",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2024-II",
+    "text": "Calcular \"k\" si se sabe que en la base 12 existen 6480 numerales de \"k\" cifras, siendo todas sus cifras números pares.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3"
+      },
+      {
+        "letter": "B",
+        "text": "5"
+      },
+      {
+        "letter": "C",
+        "text": "216"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "217"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "28",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2024-II",
+    "text": "¿Cuántos números primos se representan con 3 cifras en el sistema de base 4?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "8"
+      },
+      {
+        "letter": "B",
+        "text": "10"
+      },
+      {
+        "letter": "C",
+        "text": "11"
+      },
+      {
+        "letter": "D",
+        "text": "13"
+      },
+      {
+        "letter": "E",
+        "text": "12"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "29",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2024-II",
+    "text": "Repartir 480 en 3 partes DP a 3; 4 y 5; e IP a 6; 12 y 18. Hallar la mayor de las 3 partes.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "120"
+      },
+      {
+        "letter": "B",
+        "text": "144"
+      },
+      {
+        "letter": "C",
+        "text": "216"
+      },
+      {
+        "letter": "D",
+        "text": "240"
+      },
+      {
+        "letter": "E",
+        "text": "288"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "30",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2024-II",
+    "text": "Se sabe que 25 obreros hacen $5/8$ de una obra en 10 días. A partir de ese momento se contrata \"n\" obreros más cada día, terminando 2 días antes de la fecha en que terminarían los 25 obreros si hubieran continuado la obra solos. ¿Qué parte de la obra se realizó el último día?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$3/40$"
+      },
+      {
+        "letter": "B",
+        "text": "$1/10$"
+      },
+      {
+        "letter": "C",
+        "text": "$9/40$"
+      },
+      {
+        "letter": "D",
+        "text": "$7/20$"
+      },
+      {
+        "letter": "E",
+        "text": "$9/80$"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "31",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2024-II",
+    "text": "Interiormente a un triángulo equilátero $ABC$ se toma el punto \"$P$\" y luego se construye el triángulo equilátero $PQC$, tal que \"$Q$\" está más cerca a $B$. Si $m\\angle APC=124°$, hallar $m\\angle BQP$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "64°"
+      },
+      {
+        "letter": "B",
+        "text": "54°"
+      },
+      {
+        "letter": "C",
+        "text": "44°"
+      },
+      {
+        "letter": "D",
+        "text": "34°"
+      },
+      {
+        "letter": "E",
+        "text": "56°"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "32",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2024-II",
+    "text": "Según el gráfico, \"I\" es incentro y \"E\" es el excentro relativo al lado $\\overline{DR}$ del triángulo $ARD$. Calcular \"θ\", si $m\\angle ARD=140°$.\n[IMG-DER:assets/img/examen-cpu/2024-II/t32-pshwus4kdj.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "50°"
+      },
+      {
+        "letter": "B",
+        "text": "70°"
+      },
+      {
+        "letter": "C",
+        "text": "60°"
+      },
+      {
+        "letter": "D",
+        "text": "65°"
+      },
+      {
+        "letter": "E",
+        "text": "55°"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "33",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2024-II",
+    "text": "Calcule el área máxima (en $u^2$) de un trapecio circular, sabiendo que su perímetro es 8 $u$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "3"
+      },
+      {
+        "letter": "C",
+        "text": "5"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "8"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "34",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2024-II",
+    "text": "Por el punto de intersección M de dos segmentos de rectas perpendiculares $\\overline{AB}$ y $\\overline{CD}$ se traza la perpendicular $\\overline{MN}$ al plano que los contiene.\nSi $MN=MD$ y $AM=\\dfrac{\\sqrt6}{2}MD$, entonces la medida del ángulo diedro que determinan los planos $AND$ y $MND$ es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "60°"
+      },
+      {
+        "letter": "B",
+        "text": "30°"
+      },
+      {
+        "letter": "C",
+        "text": "45°"
+      },
+      {
+        "letter": "D",
+        "text": "75°"
+      },
+      {
+        "letter": "E",
+        "text": "37°"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "35",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2024-II",
+    "text": "Simplificar:\n$$E=\\sqrt{2+\\sqrt{2+2\\cos40°}}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$2\\,\\text{sen}\\,10°$"
+      },
+      {
+        "letter": "B",
+        "text": "$2\\cos40°$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\sqrt2\\cos20°$"
+      },
+      {
+        "letter": "D",
+        "text": "$2\\cos10°$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\sqrt2\\cos10°$"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "36",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2024-II",
+    "text": "Si $x\\in\\left\\langle 7\\dfrac{\\pi}{3};\\,3\\pi\\right\\rangle$, reducir: $\\dfrac{1+\\text{sen}\\,x-\\cos x}{\\sqrt{1+\\text{sen}\\,x}}$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$-2\\,\\text{sen}\\dfrac{x}{2}$"
+      },
+      {
+        "letter": "B",
+        "text": "$-\\text{sen}\\dfrac{x}{2}$"
+      },
+      {
+        "letter": "C",
+        "text": "$2\\cos\\dfrac{x}{2}$"
+      },
+      {
+        "letter": "D",
+        "text": "$-\\cos\\dfrac{x}{2}$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\text{sen}\\dfrac{x}{2}$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "37",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2024-II",
+    "text": "Dado el siguiente cuadro de frecuencias, respecto a la nota de 50 alumnos, se observa que al completarlo el ancho de clase es constante e igual a 2. ¿Qué tanto por ciento de alumnos desaprobados hay, si se sabe que la nota mínima aprobatoria es 10?\n| Iᵢ | xᵢ | fᵢ |\n|---|---|---|\n| [  –  > |   | a - 5 |\n| [  –  > |   | w |\n| [  – 8 > |   | c |\n| [  –  > | w | w |\n| [  –  > | a | a - 5 |",
+    "options": [
+      {
+        "letter": "A",
+        "text": "42%"
+      },
+      {
+        "letter": "B",
+        "text": "58%"
+      },
+      {
+        "letter": "C",
+        "text": "62%"
+      },
+      {
+        "letter": "D",
+        "text": "88%"
+      },
+      {
+        "letter": "E",
+        "text": "45%"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "38",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2024-II",
+    "text": "En la siguiente tabla de distribución de frecuencias, se presentan los minutos de las tardanzas de 400 empleados de ESSALUD, a lo largo del año 2023, además, se sabe que el ancho de clase es común. Calcular la media.\n| Iᵢ | xᵢ | fᵢ | hᵢ |\n|---|---|---|---|\n| [  –  > |   | 7m |   |\n| [  –  > | 47 | 5m | 0,125 |\n| [  –  > |  | 14m |   |\n| [  –  > | 59 |  |   |\n| [  –  > |   | 3m |   |",
+    "options": [
+      {
+        "letter": "A",
+        "text": "52,7"
+      },
+      {
+        "letter": "B",
+        "text": "53,8"
+      },
+      {
+        "letter": "C",
+        "text": "50,3"
+      },
+      {
+        "letter": "D",
+        "text": "54,6"
+      },
+      {
+        "letter": "E",
+        "text": "58,4"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "39",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2024-II",
+    "text": "El histograma muestra la distribución de frecuencias de las edades de los ingresantes en el presente año a cierta facultad de la UNJFSC. Calcular la desviación estándar aproximadamente.\n[GRÁFICO: histograma]\nx: 16, 18, 20, 22, 24\nalturas: 30, 45, 20, 5\neje x: edades\neje y: n.° de alumnos\n[/GRÁFICO]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1,35"
+      },
+      {
+        "letter": "B",
+        "text": "1,67"
+      },
+      {
+        "letter": "C",
+        "text": "2,07"
+      },
+      {
+        "letter": "D",
+        "text": "1,25"
+      },
+      {
+        "letter": "E",
+        "text": "1,89"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "40",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2024-II",
+    "text": "Si en una olimpiada 6 atletas A, B, C, D, E y F compiten en una carrera, ¿de cuántas formas el atleta A ganará la carrera?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "24"
+      },
+      {
+        "letter": "B",
+        "text": "120"
+      },
+      {
+        "letter": "C",
+        "text": "96"
+      },
+      {
+        "letter": "D",
+        "text": "720"
+      },
+      {
+        "letter": "E",
+        "text": "48"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "41",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2024-II",
+    "text": "Son ejemplos de polisacáridos de reserva:\n1. Quitina\n2. Inulina\n3. Almidón\n4. Glucógeno\n5. Celulosa\nSon ciertas:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2, 3 y 4"
+      },
+      {
+        "letter": "B",
+        "text": "1, 2 y 5"
+      },
+      {
+        "letter": "C",
+        "text": "1, 2 y 3"
+      },
+      {
+        "letter": "D",
+        "text": "2, 3 y 5"
+      },
+      {
+        "letter": "E",
+        "text": "3, 4 y 5"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "42",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2024-II",
+    "text": "Son vitaminas de origen lipídico, excepto:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Retinol"
+      },
+      {
+        "letter": "B",
+        "text": "Tocoferol"
+      },
+      {
+        "letter": "C",
+        "text": "Calciferol"
+      },
+      {
+        "letter": "D",
+        "text": "Tiamina"
+      },
+      {
+        "letter": "E",
+        "text": "Antihemorrágica"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "43",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2024-II",
+    "text": "Única arqueobacteria que carece de pared celular:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Halococus"
+      },
+      {
+        "letter": "B",
+        "text": "Rickettsiales"
+      },
+      {
+        "letter": "C",
+        "text": "Metanógenas"
+      },
+      {
+        "letter": "D",
+        "text": "Enterococcus"
+      },
+      {
+        "letter": "E",
+        "text": "Thermoplasma"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "44",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2024-II",
+    "text": "Del producto de la descarboxilación del piruvato se obtiene Acetil CoA y ……",
+    "options": [
+      {
+        "letter": "A",
+        "text": "H₂O"
+      },
+      {
+        "letter": "B",
+        "text": "NADH₂"
+      },
+      {
+        "letter": "C",
+        "text": "FADH₂"
+      },
+      {
+        "letter": "D",
+        "text": "2 ATP"
+      },
+      {
+        "letter": "E",
+        "text": "Ácido cítrico"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "45",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2024-II",
+    "text": "El análisis de cariotipo requiere detener la división mediante el reactivo colchicina y visualizar los cromosomas en su máximo grado de condensación, la cual ocurre en la:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Profase"
+      },
+      {
+        "letter": "B",
+        "text": "Interfase"
+      },
+      {
+        "letter": "C",
+        "text": "Anafase"
+      },
+      {
+        "letter": "D",
+        "text": "Telofase"
+      },
+      {
+        "letter": "E",
+        "text": "Metafase"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "46",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2024-II",
+    "text": "Correlaciona los síndromes con su cariotipo respectivo:\nP: Lejeune || 1. 47, +18\nI: Patau || 2. 47, +21\nL: Edwards || 3. 47, +13\nA: Down || 4. 46, -5p",
+    "options": [
+      {
+        "letter": "A",
+        "text": "P4, I3, L2, A1"
+      },
+      {
+        "letter": "B",
+        "text": "P4, I1, L3, A2"
+      },
+      {
+        "letter": "C",
+        "text": "P4, I3, L1, A2"
+      },
+      {
+        "letter": "D",
+        "text": "P2, I3, L1, A4"
+      },
+      {
+        "letter": "E",
+        "text": "P3, I4, L1, A2"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "47",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2024-II",
+    "text": "La diferencia de los números de masa de dos isótonos es 3 y la suma de sus números atómicos es 21. ¿Cuántos protones tiene el átomo más liviano?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "8"
+      },
+      {
+        "letter": "B",
+        "text": "10"
+      },
+      {
+        "letter": "C",
+        "text": "9"
+      },
+      {
+        "letter": "D",
+        "text": "12"
+      },
+      {
+        "letter": "E",
+        "text": "7"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "48",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2024-II",
+    "text": "El siguiente diagrama representa el orbital:\n[IMG-DER:assets/img/examen-cpu/2024-II/t48-pshwuqcagk.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$s$"
+      },
+      {
+        "letter": "B",
+        "text": "$p_y$"
+      },
+      {
+        "letter": "C",
+        "text": "$d_{xy}$"
+      },
+      {
+        "letter": "D",
+        "text": "$p_z$"
+      },
+      {
+        "letter": "E",
+        "text": "$p_x$"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "49",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2024-II",
+    "text": "Se tiene un elemento cuya configuración electrónica por niveles es: 2, 8, 13, 1. Determinar a qué periodo y grupo de la tabla pertenece el elemento implicado.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cuarto periodo y VI – B"
+      },
+      {
+        "letter": "B",
+        "text": "Cuarto periodo y IV – B"
+      },
+      {
+        "letter": "C",
+        "text": "Quinto periodo y VI – B"
+      },
+      {
+        "letter": "D",
+        "text": "Cuarto periodo y VII – B"
+      },
+      {
+        "letter": "E",
+        "text": "Cuarto periodo y VII – A"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "50",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2024-II",
+    "text": "Indique la hibridación del átomo central de las siguientes moléculas, respectivamente:\nNH₃, CO₂, BF₃",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$sp^2,\\ sp^2,\\ sp^3$"
+      },
+      {
+        "letter": "B",
+        "text": "$sp,\\ sp^2,\\ sp^3$"
+      },
+      {
+        "letter": "C",
+        "text": "$sp^3,\\ sp^3,\\ sp^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$sp^3,\\ sp,\\ sp^2$"
+      },
+      {
+        "letter": "E",
+        "text": "$sp^2,\\ sp,\\ sp^3$"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "51",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2024-II",
+    "text": "Se tiene 80 g de oxígeno en un recipiente de 20 L. ¿Qué volumen ocupará 80 g de CH₄ en las mismas condiciones de P y T?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "38 L"
+      },
+      {
+        "letter": "B",
+        "text": "40 L"
+      },
+      {
+        "letter": "C",
+        "text": "20 L"
+      },
+      {
+        "letter": "D",
+        "text": "30 L"
+      },
+      {
+        "letter": "E",
+        "text": "25 L"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "52",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2024-II",
+    "text": "Determinar el número de gotas de acetona necesarias para preparar 50 mL de solución de propanona al 0,1 %.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3"
+      },
+      {
+        "letter": "B",
+        "text": "2"
+      },
+      {
+        "letter": "C",
+        "text": "1"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "5"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "53",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2024-II",
+    "text": "Un niño lanza una moneda y juega a cara o sello. Si luego de lanzar la moneda, esta recorre 40 m hasta que la vuelva a agarrar en el mismo nivel de lanzamiento, calcule V. $(g=10\\ m/s^2)$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$20\\ m/s$"
+      },
+      {
+        "letter": "B",
+        "text": "$3\\ m/s$"
+      },
+      {
+        "letter": "C",
+        "text": "$4\\ m/s$"
+      },
+      {
+        "letter": "D",
+        "text": "$1\\ m/s$"
+      },
+      {
+        "letter": "E",
+        "text": "$2\\ m/s$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "54",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2024-II",
+    "text": "Un joven desde la azotea de un edificio lanza verticalmente hacia arriba una piedra con una rapidez de $20\\ m/s$. Calcule la rapidez de esa esfera cuando impacta contra el piso. $(g=10\\ m/s^2)$\n[IMG:assets/img/examen-cpu/2024-II/t54-pshwu7p4d2.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$10\\ m/s$"
+      },
+      {
+        "letter": "B",
+        "text": "$40\\ m/s$"
+      },
+      {
+        "letter": "C",
+        "text": "$30\\ m/s$"
+      },
+      {
+        "letter": "D",
+        "text": "$20\\ m/s$"
+      },
+      {
+        "letter": "E",
+        "text": "$50\\ m/s$"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "55",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2024-II",
+    "text": "¿Qué velocidad tiene el cuerpo cuando pasa por B si es soltado en A, sabiéndose que no hay fricción? $(h_1=50\\ m;\\ h_2=20\\ m;\\ g=10\\ m/s^2)$\n[IMG:assets/img/examen-cpu/2024-II/t55-pshwudj6oo.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$5\\sqrt6\\ m/s$"
+      },
+      {
+        "letter": "B",
+        "text": "$15\\sqrt6\\ m/s$"
+      },
+      {
+        "letter": "C",
+        "text": "$10\\sqrt6\\ m/s$"
+      },
+      {
+        "letter": "D",
+        "text": "$10\\sqrt3\\ m/s$"
+      },
+      {
+        "letter": "E",
+        "text": "$10\\sqrt2\\ m/s$"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "56",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2024-II",
+    "text": "Un bloque de 30 kg se desplaza sobre un piso rugoso. Si la persona jala la cuerda con 100 N y la fuerza de rozamiento cinético entre el bloque y el piso es de 40 N, determine el módulo de la aceleración del bloque.\n[IMG-DER:assets/img/examen-cpu/2024-II/t56-pshwu3otfu.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$4\\ m/s^2$"
+      },
+      {
+        "letter": "B",
+        "text": "$2\\ m/s^2$"
+      },
+      {
+        "letter": "C",
+        "text": "$6\\ m/s^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$8\\ m/s^2$"
+      },
+      {
+        "letter": "E",
+        "text": "$10\\ m/s^2$"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "57",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2024-II",
+    "text": "Los músculos recuperan su forma original después de haber experimentado contracción debido a la propiedad de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Excitabilidad"
+      },
+      {
+        "letter": "B",
+        "text": "Contractibilidad"
+      },
+      {
+        "letter": "C",
+        "text": "Extensibilidad"
+      },
+      {
+        "letter": "D",
+        "text": "Automatismo"
+      },
+      {
+        "letter": "E",
+        "text": "Elasticidad"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "58",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2024-II",
+    "text": "Son las vértebras en la columna que forman el cuello:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Sacro"
+      },
+      {
+        "letter": "B",
+        "text": "Lumbares"
+      },
+      {
+        "letter": "C",
+        "text": "Cervicales"
+      },
+      {
+        "letter": "D",
+        "text": "Dorsales"
+      },
+      {
+        "letter": "E",
+        "text": "Torácicas"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "59",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2024-II",
+    "text": "Los postulantes del CPU mencionan que cuando están estresados segregan un tipo de saliva diferente a cuando están consumiendo alimentos. ¿Cuál de las siguientes glándulas segrega el mayor porcentaje de saliva?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Glándulas de Bartholin"
+      },
+      {
+        "letter": "B",
+        "text": "Glándulas sublinguales"
+      },
+      {
+        "letter": "C",
+        "text": "Glándulas palatinas"
+      },
+      {
+        "letter": "D",
+        "text": "Glándulas submandibulares"
+      },
+      {
+        "letter": "E",
+        "text": "Glándulas parótidas"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "60",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2024-II",
+    "text": "La orina producida en los riñones, llega a la vejiga urinaria a través de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Los uréteres"
+      },
+      {
+        "letter": "B",
+        "text": "La uretra"
+      },
+      {
+        "letter": "C",
+        "text": "El asa de Henle"
+      },
+      {
+        "letter": "D",
+        "text": "El tubo colector"
+      },
+      {
+        "letter": "E",
+        "text": "Los nefrones"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "61",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2024-II",
+    "text": "Las crónicas son una de las fuentes escritas que permiten la reconstrucción de la historia inca. La más verídica es la crónica \"Suma y narración de los Incas\", cuyo autor es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Garcilaso de la Vega."
+      },
+      {
+        "letter": "B",
+        "text": "Pedro Cieza de León."
+      },
+      {
+        "letter": "C",
+        "text": "Guamán Poma de Ayala."
+      },
+      {
+        "letter": "D",
+        "text": "Titu Kusi Yupanqui."
+      },
+      {
+        "letter": "E",
+        "text": "Juan de Betanzos."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "62",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2024-II",
+    "text": "El rendir cuentas que por ley debía hacer todo funcionario al término de su mandato, se llamaba:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Capitulación."
+      },
+      {
+        "letter": "B",
+        "text": "Juicio de residencia"
+      },
+      {
+        "letter": "C",
+        "text": "Corregimiento."
+      },
+      {
+        "letter": "D",
+        "text": "Confesión."
+      },
+      {
+        "letter": "E",
+        "text": "Pliego de mortaja."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "63",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2024-II",
+    "text": "Es el Padre de la Prehistoria:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Herodoto."
+      },
+      {
+        "letter": "B",
+        "text": "Francois Boucher Decrevecour."
+      },
+      {
+        "letter": "C",
+        "text": "Tito Livio."
+      },
+      {
+        "letter": "D",
+        "text": "Cristóbal Keller."
+      },
+      {
+        "letter": "E",
+        "text": "Jacques Boucher de Perthes."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "64",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2024-II",
+    "text": "Los países del Eje lo conformaban:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "EE. UU., Francia, Italia."
+      },
+      {
+        "letter": "B",
+        "text": "Gran Bretaña, Rusia, EE. UU."
+      },
+      {
+        "letter": "C",
+        "text": "Alemania, Japón, Italia."
+      },
+      {
+        "letter": "D",
+        "text": "Austria, Hungría, Italia, Japón."
+      },
+      {
+        "letter": "E",
+        "text": "Alemania, Italia, Austria, Hungría."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "65",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2024-II",
+    "text": "Desarrolló la Teoría del universo cíclico u oscilante:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hermann Bondi."
+      },
+      {
+        "letter": "B",
+        "text": "Thomas Gold."
+      },
+      {
+        "letter": "C",
+        "text": "George Lemaître."
+      },
+      {
+        "letter": "D",
+        "text": "Alexander Friedmann."
+      },
+      {
+        "letter": "E",
+        "text": "Fred Hoyle."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "66",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2024-II",
+    "text": "Las corrientes convectivas se producen en la:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Astenósfera."
+      },
+      {
+        "letter": "B",
+        "text": "Aerósfera."
+      },
+      {
+        "letter": "C",
+        "text": "Oxiésfera."
+      },
+      {
+        "letter": "D",
+        "text": "Repetty."
+      },
+      {
+        "letter": "E",
+        "text": "Gutenberg."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "67",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2024-II",
+    "text": "Capa de la atmósfera que permite la comunicación televisiva, pues refleja las ondas electromagnéticas cortas.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Capa de ozono."
+      },
+      {
+        "letter": "B",
+        "text": "Ionósfera."
+      },
+      {
+        "letter": "C",
+        "text": "Magnetósfera."
+      },
+      {
+        "letter": "D",
+        "text": "Capa de Kennelly."
+      },
+      {
+        "letter": "E",
+        "text": "Capa de Appleton."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "68",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2024-II",
+    "text": "Río que establece límites entre Perú y Bolivia.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Yaverija."
+      },
+      {
+        "letter": "B",
+        "text": "Yavarí."
+      },
+      {
+        "letter": "C",
+        "text": "Suches."
+      },
+      {
+        "letter": "D",
+        "text": "Tambo."
+      },
+      {
+        "letter": "E",
+        "text": "Putumayo."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "69",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2024-II",
+    "text": "Los procesos psíquicos superiores se caracterizan porque:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tienen origen en el tejido nervioso"
+      },
+      {
+        "letter": "B",
+        "text": "Son exclusivamente cognitivos"
+      },
+      {
+        "letter": "C",
+        "text": "Su base biológica es la subcorteza cerebral"
+      },
+      {
+        "letter": "D",
+        "text": "Son exclusivamente humanos"
+      },
+      {
+        "letter": "E",
+        "text": "No incluyen la afectividad"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "70",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2024-II",
+    "text": "La psicología, a diferencia de otras ciencias, se hace cargo de estudiar:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Los sentimientos"
+      },
+      {
+        "letter": "B",
+        "text": "La sociedad"
+      },
+      {
+        "letter": "C",
+        "text": "Las ciencias"
+      },
+      {
+        "letter": "D",
+        "text": "Lo hereditario"
+      },
+      {
+        "letter": "E",
+        "text": "El conocimiento"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "71",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2024-II",
+    "text": "El pensar, imaginar y recordar representan procesos:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Volitivos"
+      },
+      {
+        "letter": "B",
+        "text": "Conativos"
+      },
+      {
+        "letter": "C",
+        "text": "Afectivos"
+      },
+      {
+        "letter": "D",
+        "text": "Básicos"
+      },
+      {
+        "letter": "E",
+        "text": "Cognitivos"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "72",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2024-II",
+    "text": "En nuestro medio las mujeres se saludan con un beso en la mejilla y los hombres con un apretón de manos. Este hecho está asociado al concepto de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Género"
+      },
+      {
+        "letter": "B",
+        "text": "Sexo"
+      },
+      {
+        "letter": "C",
+        "text": "Fetichismo"
+      },
+      {
+        "letter": "D",
+        "text": "Feminismo"
+      },
+      {
+        "letter": "E",
+        "text": "Orientación sexual"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "73",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2024-II",
+    "text": "Señale la afirmación que se corresponde con los problemas fundamentales estudiados por la gnoseología como disciplina filosófica.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Analiza el fundamento de las teorías científicas."
+      },
+      {
+        "letter": "B",
+        "text": "Estudia el origen, posibilidad y esencia del conocimiento."
+      },
+      {
+        "letter": "C",
+        "text": "Reflexiona sobre la esencia y la percepción de la belleza."
+      },
+      {
+        "letter": "D",
+        "text": "Explica el valor, su fundamento y clases."
+      },
+      {
+        "letter": "E",
+        "text": "Investiga acerca del fundamento último de todas las cosas."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "74",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2024-II",
+    "text": "Para ……………, el conocimiento es un proceso por el cual las ideas se insertan en el pensamiento (alma). Por lo tanto, este se encuentra pasivamente. La única facultad activa del alma es la voluntad.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Platón."
+      },
+      {
+        "letter": "B",
+        "text": "Aristóteles."
+      },
+      {
+        "letter": "C",
+        "text": "Licurgo."
+      },
+      {
+        "letter": "D",
+        "text": "Descartes."
+      },
+      {
+        "letter": "E",
+        "text": "Blaise Pascal."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "75",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2024-II",
+    "text": "El aire, la lluvia, los rayos solares son bienes abundantes; no son producidos por el hombre, por lo tanto, son bienes:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Libres."
+      },
+      {
+        "letter": "B",
+        "text": "Económicos."
+      },
+      {
+        "letter": "C",
+        "text": "Humanos."
+      },
+      {
+        "letter": "D",
+        "text": "Mixtos."
+      },
+      {
+        "letter": "E",
+        "text": "Fungibles"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "76",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2024-II",
+    "text": "Es la etapa del proceso económico donde se obtiene el ingreso de las personas que será destinado directamente al consumo y ahorro:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Distribución."
+      },
+      {
+        "letter": "B",
+        "text": "Inversión."
+      },
+      {
+        "letter": "C",
+        "text": "Consumo."
+      },
+      {
+        "letter": "D",
+        "text": "Retribución."
+      },
+      {
+        "letter": "E",
+        "text": "Producción."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "77",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2024-II",
+    "text": "Según la Constitución Política del Perú:\nI. La República del Perú es democrática, social, independiente y soberana.\nII. El Estado es uno e indivisible.\nIII. El Gobierno es unitario, representativo y descentralizado.\nIndique verdadero (V) o falso (F), según corresponda.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "VVF"
+      },
+      {
+        "letter": "B",
+        "text": "VVV"
+      },
+      {
+        "letter": "C",
+        "text": "VFV"
+      },
+      {
+        "letter": "D",
+        "text": "FVV"
+      },
+      {
+        "letter": "E",
+        "text": "FVF"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "78",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2024-II",
+    "text": "Norma jurídica de mayor jerarquía emitida por los gobiernos locales.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Resolución directoral."
+      },
+      {
+        "letter": "B",
+        "text": "Edicto municipal."
+      },
+      {
+        "letter": "C",
+        "text": "Ordenanza municipal."
+      },
+      {
+        "letter": "D",
+        "text": "Resolución de alcaldía."
+      },
+      {
+        "letter": "E",
+        "text": "Resolución jefatural."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "79",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2024-II",
+    "text": "Se encarga de dirigir el Poder Judicial:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Presidente del Tribunal Fiscal."
+      },
+      {
+        "letter": "B",
+        "text": "Defensor del Pueblo."
+      },
+      {
+        "letter": "C",
+        "text": "Fiscal de la Nación."
+      },
+      {
+        "letter": "D",
+        "text": "Presidente de la Corte Suprema."
+      },
+      {
+        "letter": "E",
+        "text": "Presidente de la Corte Superior."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "80",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2024-II",
+    "text": "La capacidad de ejercicio se adquiere desde el momento:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Que se adquiere la mayoría de edad."
+      },
+      {
+        "letter": "B",
+        "text": "Que se obtiene un título."
+      },
+      {
+        "letter": "C",
+        "text": "De la inscripción en el registro civil."
+      },
+      {
+        "letter": "D",
+        "text": "De la concepción."
+      },
+      {
+        "letter": "E",
+        "text": "Del nacimiento."
+      }
+    ],
+    "correct": 0
+  }
+]
