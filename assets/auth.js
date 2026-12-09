@@ -149,7 +149,7 @@
     var cajas = document.querySelectorAll('[data-mc-auth]:not([data-mc-tarjeta])');
     if (!cajas.length || window.MCTarjeta) return;
     Array.prototype.forEach.call(cajas, function (c) { c.setAttribute('data-mc-tarjeta', ''); c.classList.add('mct-chica'); });
-    var cola = ['assets/rango.js?v=185', 'assets/coleccion.js?v=213', 'assets/tarjeta-perfil.js?v=210'];
+    var cola = ['assets/rango.js?v=185', 'assets/coleccion.js?v=226', 'assets/tarjeta-perfil.js?v=210'];
     (function sig() {
       var u = cola.shift(); if (!u) return;
       var s = document.createElement('script'); s.src = BASE + u; s.onload = s.onerror = sig;

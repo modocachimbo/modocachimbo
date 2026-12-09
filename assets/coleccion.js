@@ -786,6 +786,9 @@
       // El nivel, el pin y la burbuja van por encima del marco (el marco queda debajo, para todos)
       '.mc-mo~*{z-index:5!important}' +
       '.mcc-marco.mc-mo,.letra.mc-mo{position:relative}' +
+      // El dibujo queda pegado a su foto aunque assets/tarjeta-jugador.css llegue tarde
+      // (sin esto, al cargar, el marco salía gigante alrededor de toda la pantalla)
+      '.mcj-f{position:relative}.mcj-fr.mc-mo{position:absolute;inset:0}' +
       // En Mi colección el cuadro es más chico para que entren las alas y la corona
       '.mcc-marco.mc-mo{width:52%}' +
       // En tu tarjeta de arriba (que no deja salir nada) la foto se achica para que el marco entre entero
