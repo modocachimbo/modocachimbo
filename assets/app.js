@@ -36,7 +36,7 @@
 
   // Música para estudiar (demo: solo admin + influencers, lo decide musica.js); no en el panel ni en los juegos con sonido propio
   if (!/\/panel\/|\/(arcade|arcade-retos|duelo|guerra)(\.html)?$/.test(location.pathname) && !document.getElementById('mcMusicaJs')) {
-    var mus = document.createElement('script'); mus.id = 'mcMusicaJs'; mus.src = BASE + 'assets/musica.js?v=3'; mus.defer = true;
+    var mus = document.createElement('script'); mus.id = 'mcMusicaJs'; mus.src = BASE + 'assets/musica.js?v=4'; mus.defer = true;
     document.head.appendChild(mus);
   }
 
