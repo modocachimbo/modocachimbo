@@ -238,7 +238,7 @@
   .cupon-msg.ok { color: var(--l); }
   /* Tarjetas */
   .plan { overflow: hidden; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, transparent), transparent 140px), var(--s); border-color: color-mix(in srgb, var(--c) 30%, var(--b)); transition: transform .2s, box-shadow .2s; }
-  .plan:before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--c), transparent); opacity: .9; }
+  .plan:before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(90deg, transparent, var(--c), transparent) top / 100% 3px no-repeat; opacity: .9; }
   .plan.top-plan { overflow: visible; }
   .plan.top-plan:before { left: 18px; right: 18px; }
   @media (hover: hover) { .plan:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.35); } }
