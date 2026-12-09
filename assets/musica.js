@@ -581,22 +581,23 @@
   '.mx-vacio b{display:block;font:italic 900 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}.mx-vacio b em{color:var(--lima);font-style:inherit}' +
   '.mx-vacio p{margin:8px auto 0;max-width:260px;font-size:13px;line-height:1.45;color:var(--t2);font-weight:600}' +
   '.mx-pronto{display:inline-block;margin-top:12px;font:900 10px/1 Nunito,sans-serif;letter-spacing:1px;padding:6px 10px;border-radius:8px;background:rgba(206,130,255,.14);color:#CE82FF}' +
-  '.mx-amb{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;margin:6px 0 12px}' +
-  '.mx-amb button{display:flex;flex-direction:column;align-items:center;gap:7px;font:700 12px/1 Nunito,sans-serif;color:var(--t2)}' +
-  '.mx-amb button span{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.06);color:var(--t2);transition:.15s}' +
+  '.mx-amb{display:grid;grid-template-columns:repeat(6,1fr);gap:6px 4px;margin:8px 0 10px}' +
+  '.mx-amb button{display:flex;flex-direction:column;align-items:center;gap:5px;font:700 10px/1 Nunito,sans-serif;color:var(--t2)}' +
+  '.mx-amb button span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:rgba(255,255,255,.06);color:var(--t2);transition:.15s}' +
   '.mx-amb button.on{color:var(--t)}.mx-amb button.on span{background:rgba(28,176,246,.16);color:#1CB0F6;box-shadow:inset 0 0 0 2px #1CB0F6}' +
-  '.mx-pomo{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,150,0,.08)}' +
+  '.mx-pomo{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(255,150,0,.08)}' +
   '.mx-pomo .mx-i{font-size:24px;color:#FF9600}' +
   '.mx-pomo b{font:900 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.5px}' +
   '.mx-pomo small{display:block;font-size:11px;color:var(--t2);font-weight:600;margin-top:2px}' +
   '.mx-pomo button{margin-left:auto;background:#FF9600!important;color:#0B0818!important;border-radius:999px!important;padding:9px 16px!important;font:900 12px/1 Nunito,sans-serif!important;flex-shrink:0}' +
-  '.mx-pcfg{margin-top:10px}.mx-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}' +
+  '.mx-pcfg{margin-top:8px}.mx-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}' +
   '.mx-paso{background:rgba(255,255,255,.05);border-radius:13px;padding:8px 6px 7px;text-align:center}' +
   '.mx-paso small,.mx-pt{display:block;font:800 10px/1 Nunito,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--t3)}' +
   '.mx-paso div{display:flex;align-items:center;justify-content:space-between;margin-top:6px}' +
   '.mx-paso button{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.09)!important;color:var(--t)!important;font:800 16px/1 Nunito,sans-serif;display:grid;place-items:center}' +
   '.mx-paso b{font:900 20px/1 "Barlow Condensed",sans-serif}.mx-paso b i{font:700 10px/1 Nunito,sans-serif;font-style:normal;color:var(--t2);margin-left:2px}' +
-  '.mx-pt{margin:12px 0 6px 2px}.mx-pmus{margin-bottom:6px}.mx-pmus button.on{background:rgba(255,150,0,.18);color:#FF9600}' +
+  '.mx-pt{margin:10px 0 5px 2px}.mx-pmus{margin-bottom:2px}.mx-pmus button.on{background:rgba(255,150,0,.18);color:#FF9600}' +
+  '.mx-mi3{margin:4px 0 2px}.mx-mi3 .mx-cov{width:38px!important;height:38px!important}.mx-mi3 b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mx-mi3 button{width:34px;height:34px}' +
   '.mx-pnota{text-transform:none;letter-spacing:0;font-weight:600;font-size:11px;line-height:1.35;margin-top:4px}' +
   '.mx-loc-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:14px;border:1.5px dashed rgba(198,224,0,.45);color:var(--lima);font:800 13px/1 Nunito,sans-serif;cursor:pointer;margin:4px 0 8px}' +
   '.mx-loc-add input{display:none}.mx-loc-nota{font-size:11px;line-height:1.4;color:var(--t2);font-weight:600;margin:2px 2px 8px;display:flex;gap:6px;align-items:flex-start}.mx-loc-nota .mx-i{flex-shrink:0;font-size:14px;color:var(--lima);margin-top:1px}' +
@@ -704,7 +705,7 @@
         '<div class="mx-vista" data-v="letra"><div class="mx-mi" data-r="mi2"></div>' +
           '<div class="mx-letra" data-r="letra"></div><div class="mx-letra" data-r="sinLetra"><p>♪</p><p class="on">Esta estación no tiene letra</p><small>Para estudiar es mejor música sin voz. Las letras salen con las canciones de Modo Cachimbo.</small></div>' +
         '</div>' +
-        '<div class="mx-vista" data-v="amb"><div class="mx-mi" data-r="mi3"></div>' +
+        '<div class="mx-vista" data-v="amb"><div class="mx-mi mx-mi3" data-r="mi3"></div>' +
           '<div class="mx-amb" data-r="amb"></div>' +
           '<div class="mx-pomo">' + ic('timer') + '<div><b data-r="pomoT">25:00</b><small data-r="pomoS"></small></div><button type="button" data-a="pomo" data-r="pomoB">Iniciar</button></div>' +
           '<div class="mx-pcfg" data-r="pcfg"></div>' +
@@ -849,7 +850,7 @@
     var r = pomoRestante();
     refs.pomoT.textContent = E.pomo ? mmss(r) : mmss(E.pc.est * 60000);
     var ciclo = E.pomo ? 'Ciclo ' + (E.pomo.n || 1) + ' de ' + E.pc.cic + ' · ' : '';
-    refs.pomoS.textContent = E.pomo ? ciclo + (E.pomo.fase === 'estudio' ? 'luego ' + desMin(E.pomo.n || 1) + ' min de descanso' : (E.pc.mus === 'pausa' ? 'descanso · la música vuelve sola' : 'descanso')) : 'Pomodoro · ' + E.pc.cic + (E.pc.cic === 1 ? ' ciclo' : ' ciclos') + ' de ' + E.pc.est + ' + ' + E.pc.des + ' min';
+    refs.pomoS.textContent = E.pomo ? ciclo + (E.pomo.fase === 'estudio' ? 'luego ' + desMin(E.pomo.n || 1) + ' min de descanso' : (E.pc.mus === 'pausa' ? 'descanso · la música vuelve sola' : 'descanso')) : 'Pomodoro · ' + E.pc.cic + (E.pc.cic === 1 ? ' ciclo' : ' ciclos') + ' · ' + E.pc.est + '+' + E.pc.des + ' min';
     refs.pomoB.textContent = E.pomo ? 'Parar' : 'Iniciar'; refs.pomoB.classList.toggle('parar', !!E.pomo);
     var a = nAmb();
     var sub = (E.pomo ? (E.pomo.fase === 'estudio' ? 'Pomodoro ' : 'Descanso ') + mmss(r) : (a.length ? '+ ' + a.join(', ') : (pista() ? esc(info().s) : 'Generado en vivo')));
@@ -906,7 +907,7 @@
     if (!E.pomo) refs.pcfg.innerHTML = '<div class="mx-pasos">' + paso('est', 'Estudio', 'min') + paso('des', 'Descanso', 'min') + paso('cic', 'Ciclos', '') + '</div>' +
       '<small class="mx-pt">Música en el descanso</small><div class="mx-seg mx-pmus">' + [['pausa', 'Pausa'], ['baja', 'Más bajito'], ['sigue', 'Sigue igual']].map(function (o) {
         return '<button type="button" data-pm="' + o[0] + '" class="' + (E.pc.mus === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>' +
-      '<small class="mx-pt mx-pnota">Cada 4 ciclos el descanso es largo (x3). Suena una campanita al cambiar.</small>';
+      '';
     pintarTiempo();
   }
 
