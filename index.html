@@ -1718,6 +1718,11 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 :root[data-modo="claro"] .mx .mx-seg .on { color: #A65400 !important; }
 :root[data-modo="claro"] .mx.chico.sonando .mx-mini { animation-name: mxLateClaro; box-shadow: 0 0 0 3px #16A82B, 0 10px 22px rgba(19,50,44,.18); }
 @keyframes mxLateClaro { 50% { box-shadow: 0 0 0 6px rgba(22,168,43,.35), 0 10px 22px rgba(19,50,44,.18); } }
+/* Claro: accesos del escenario (Código, Descargas…) en verde noche y #N de Cursos populares en blanco */
+:root[data-modo="claro"] .accesos .acceso { color: #13322C !important; background: #FFFFFF !important; border-color: #E2E4E8 !important; }
+:root[data-modo="claro"] .accesos .acceso svg { color: #13322C !important; stroke: currentColor; }
+:root[data-modo="claro"] .accesos .acceso.tnd svg { stroke: none; }
+:root[data-modo="claro"] .pop .pop-pos { color: #FFFFFF !important; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
 /* Claro: pie de página */
 :root[data-modo="claro"] footer .footer-brand .dot { background: #16A82B; box-shadow: 0 0 0 3px rgba(22,168,43,.18); }
 :root[data-modo="claro"] footer .footer-brand span { color: #13322C; }
