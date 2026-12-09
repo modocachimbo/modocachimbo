@@ -453,6 +453,9 @@
   .lista .rep.ver + .rep { margin-left: 0; }
   #misSim { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
   #misSim::-webkit-scrollbar { display: none; }
+  /* Repetir: sin Mis simulacros, así las dos columnas quedan alineadas */
+  .crear.repite .mis-sim { display: none !important; }
+  .crear.repite > .col > .card:first-child { flex: 1 1 auto; }
   @media (min-width: 821px) {
     .crear { align-items: stretch; }
     .crear > .col { display: flex; flex-direction: column; height: 0; min-height: 100%; }
@@ -474,10 +477,6 @@
     .mis-sim #misSim { gap: 6px; }
     .mis-sim #misSim li { padding: 7px 10px; }
     .mis-sim #misSim .mejor { padding: 5px 2px; }
-    /* Repetir: la columna izquierda es más corta (sin ciclo ni nombre); la derecha va con su alto y no se monta sobre el Top */
-    .crear.repite > .col { height: auto; min-height: 0; }
-    .crear.repite .mis-sim { flex: none; }
-    .crear.repite .mis-sim #misSim { flex: none; max-height: 300px; }
   }
   .ver-sim { width: min(460px, calc(100vw - 24px)); max-height: 80vh; margin: auto; padding: 14px; color: var(--text); background: var(--surface); border: 2px solid var(--borde-g); border-bottom-width: 5px; border-radius: 18px; }
   .ver-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
