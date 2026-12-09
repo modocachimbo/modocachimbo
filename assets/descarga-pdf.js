@@ -91,7 +91,7 @@
   // Es la mascota del alumno: Nova si es varón, Astra si es mujer (assets/buho/simulacro/<mascota>-<n>.webp, 9 de cada una).
   // grande: cuánto más ancha es la imagen, para que el búho mida lo mismo
   // baja: mm más abajo en la portada oscura (para que no tape «EXAMEN PASADO»)
-  var BAJA = { nova: [0, 16, 0, 0, 0, 0, 0, 0, 0], astra: [0, 16, 0, 0, 0, 0, 0, 0, 0] };
+  var BAJA = { nova: [0, 16, 0, 0, 0, 0, 0, 0, 0], astra: [0, 16, 12, 0, 0, 0, 0, 0, 0] };
   var GRANDE = { nova: [1.0, 1.45, 1.09, 1.21, 1.28, 1, 1.19, 1.13, 1.35], astra: [1.34, 1.0, 1.41, 1.07, 1.23, 1.1, 1.4, 1.26, 1.35] };
   function mascota() { return window.MCAuth && MCAuth.mascota ? MCAuth.mascota() : 'nova'; }
   var BUHOS = { length: 9 };
@@ -500,7 +500,7 @@
       '.mcpdf .pc{position:absolute;left:0;top:0;width:210mm;height:297mm;overflow:hidden;color:' + t + '}' +
       '.mcpdf .pc.rosa .vert em,.mcpdf .pc.rosa .blq .l,.mcpdf .pc2.rosa .num small,.mcpdf .pc2.rosa .num b,.mcpdf .pc2.rosa .dt b.l{color:#FF4FA3}' +
       '.mcpdf .pc1.rosa .hero{background:linear-gradient(150deg,#E8F1FB 0%,#FDE8F3 100%)}.mcpdf .pc1.rosa .hero .o2{background:rgba(255,79,163,.28)}.mcpdf .pc1.rosa .chip{background:#FF4FA3;color:#fff}' +
-      '.mcpdf .pc2.rosa .ban1{background:#FF4FA3}.mcpdf .pc2.rosa .top span{color:#FF4FA3;border-color:#FF4FA3}' +
+      '.mcpdf .pc2.rosa .ban1{background:#FFC9E4}.mcpdf .pc2.rosa .top span{color:#FF4FA3;border-color:#FF4FA3}' +
       '.mcpdf .pc .bc{font-family:' + BC + '}.mcpdf .pc img.bu{position:absolute;z-index:3}' +
       '.mcpdf .pc .dt{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}.mcpdf .pc .dt div{border-radius:4mm;padding:3mm 4mm}' +
       '.mcpdf .pc .dt small,.mcpdf .pc .nb small{display:block;font:900 6.5pt Nunito,Arial;letter-spacing:.16em;text-transform:uppercase}' +
