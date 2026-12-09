@@ -304,7 +304,7 @@
     if (!usuario()) return Promise.resolve(null);
     if (perfilCache && !forzar) return Promise.resolve(perfilCache);
     var g = !forzar && perfilGuardado();
-    if (g) { perfilCache = g; return Promise.resolve(g); }
+    if (g) { perfilCache = g; recordarPerfil(g); return Promise.resolve(g); }
     // Si ya se está pidiendo, las demás partes de la página esperan esa misma respuesta
     if (perfilPedido && !forzar) return perfilPedido;
     var p = perfilPedido = listo.then(function (c) {
