@@ -921,7 +921,9 @@
     var partes = [], parrafo = [], derecha = '', nMarca = 0, etiqueta = '';
     function cerrarParrafo() {
       if (!parrafo.length) return;
-      partes.push('<span class="mcq-p">' + parrafo.map(formato).join('<br>') + '</span>');
+      // Una fórmula sola en su línea ($$…$$) ya es un bloque: sin <br> antes ni después (dejaba una línea vacía)
+      var sola = function (t) { return /^\$\$[\s\S]+\$\$$/.test(t); };
+      partes.push('<span class="mcq-p">' + parrafo.map(function (t, k) { return (k && !sola(t) && !sola(parrafo[k - 1]) ? '<br>' : '') + formato(t); }).join('') + '</span>');
       parrafo = [];
     }
     for (var i = 0; i < lineas.length; i++) {
@@ -1418,7 +1420,7 @@
     // Safari (iPhone/iPad) lo ignora en un elemento estirado de la grilla y la imagen salía con alto 0
     '@media (min-width:601px){.mcq-con-der{align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,43%)}.mcq-con-der>.mcq-der{position:relative;min-height:140px;padding:0;border-radius:14px;display:block}.mcq-con-der>.mcq-der-img::before{content:"";display:block;padding-top:100%}.mcq-con-der>.opts{display:flex;flex-direction:column;justify-content:space-between}.mcq-con-der>.opts.mcq-cortas{display:grid}.mcq-con-der>.mcq-der img{position:absolute;top:12px;left:12px;width:calc(100% - 24px);height:calc(100% - 24px);max-width:none;max-height:none;object-fit:contain;border-radius:0}' +
     '.mcq-con-der>.opts>:last-child{margin-bottom:0}}' +
-    '.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}.katex .base.mcq-base-ancha{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}'+
+    '.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.45em 0;padding:.2em 0}.katex .base.mcq-base-ancha{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.2em 0 2px}'+
     '@media (max-width:600px){.mcq-ecs .katex-display{font-size:.85em}}' +
     '.mcq-ecs{display:flex;flex-wrap:wrap;justify-content:center;column-gap:2.5em}.mcq-ecs>span{max-width:100%;min-width:0}' +
     '.mcq-lec{margin:0 0 14px;padding:10px 14px;border-left:3px solid #c6e000;background:rgba(198,224,0,.07);border-radius:10px}' +
