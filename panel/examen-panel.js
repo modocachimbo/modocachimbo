@@ -196,3 +196,63 @@ async function publicarExamen() {
   btn.disabled = false; btn.textContent = 'Publicar examen';
   validarMeta();
 }
+
+// Mover un examen publicado a otro tipo/ciclo (Editar preguntas → Examen → «Mover examen»).
+// Publica sus preguntas en el destino y después borra el de origen (las imágenes se quedan donde están).
+function moverExamen(origen, preguntas, alTerminar) {
+  const ex = partesId(origen.id);
+  const o = document.createElement('div');
+  o.className = 'ov';
+  o.innerHTML = `<div class="mcard" style="max-width:480px;">
+    <div class="eyebrow" style="color:var(--amber)">Mover examen</div>
+    <h3>${esc(origen.nombre)}</h3>
+    <p class="sub" style="margin-top:6px;">Sus ${preguntas.length} preguntas pasan al examen que elijas y este se borra.</p>
+    <div class="meta-grid" style="grid-template-columns:1fr 1fr;margin-top:14px;gap:10px;">
+      <label>Mover a<select class="inp" id="mvTipo">${Object.keys(TIPOS_EXAMEN).map(t => `<option value="${t}"${t === (origen.tipo === 'ordinario' ? 'cpu' : 'ordinario') ? ' selected' : ''}>${esc(TIPOS_EXAMEN[t])}</option>`).join('')}</select></label>
+      <label>Ciclo<input class="inp" id="mvCiclo" value="${esc(ex.ciclo)}" placeholder="2027-I" autocomplete="off"></label>
+      <label id="mvParteL" hidden>Examen de control<select class="inp" id="mvParte"><option value="1">I</option><option value="2">II</option></select></label>
+    </div>
+    <p class="sub" id="mvAviso" style="margin-top:10px;color:#ff8a8a;"></p>
+    <div class="mfoot"><button type="button" class="btn-ghost" data-x>Cancelar</button><button type="button" class="btn-main" data-ok>Mover</button></div>
+  </div>`;
+  document.body.appendChild(o);
+  const q = s => o.querySelector(s);
+  const destino = () => {
+    const tipo = q('#mvTipo').value, ciclo = normalizarCiclo(q('#mvCiclo').value), parte = tipo === 'control-cpu' ? q('#mvParte').value : '';
+    return { tipo, ciclo, parte, nombre: TIPOS_EXAMEN[tipo] + (parte ? (parte === '2' ? ' II ' : ' I ') : ' ') + ciclo };
+  };
+  const check = () => {
+    const d = destino();
+    q('#mvParteL').hidden = d.tipo !== 'control-cpu';
+    const mismo = d.tipo === origen.tipo && d.ciclo === ex.ciclo && d.parte === (ex.parte || '');
+    const malo = !/^\d{4}-(I|II|III)$/.test(d.ciclo);
+    q('#mvAviso').textContent = malo ? 'El ciclo debe ser como 2027-I, 2027-II o 2027-III.' : mismo ? 'Es el mismo examen; elige otro destino.' : '';
+    q('[data-ok]').disabled = malo || mismo;
+  };
+  ['#mvTipo', '#mvCiclo', '#mvParte'].forEach(s => q(s).addEventListener('input', check)); check();
+  q('[data-x]').addEventListener('click', () => o.remove());
+  q('[data-ok]').addEventListener('click', async () => {
+    const d = destino(), btn = q('[data-ok]');
+    btn.disabled = true; btn.innerHTML = '<span class="spin-s"></span> Moviendo…';
+    try {
+      let modo = 'nuevo';
+      const actual = (await api('examen', { tipo: d.tipo, ciclo: d.ciclo, parte: d.parte })).preguntas || [];
+      if (actual.length) {
+        o.hidden = true;
+        modo = await elegirModoExamen(d.nombre, actual.length, preguntas.length);
+        o.hidden = false;
+        if (!modo) { btn.disabled = false; btn.textContent = 'Mover'; return; }
+      }
+      const r = await api('publicarExamen', { tipo: d.tipo, ciclo: d.ciclo, parte: d.parte, modo, preguntas: JSON.stringify(preguntas), imagenes: '[]' });
+      if (r && r.ok === false) throw new Error(r.error || 'No se pudo publicar en ' + d.nombre);
+      await api('borrarExamen', { tipo: origen.tipo, ciclo: ex.ciclo, parte: ex.parte || '', confirmar: 'BORRAR' });
+      o.remove();
+      toast('Listo: ' + origen.nombre + ' se movió a ' + d.nombre + '.');
+      if (alTerminar) alTerminar(d);
+    } catch (e) {
+      btn.disabled = false; btn.textContent = 'Mover';
+      q('#mvAviso').textContent = e.message;
+    }
+  });
+}
+function partesId(id) { const m = String(id).match(/^(\d{4}-(?:I|II|III))(?:-(\d))?$/) || []; return { ciclo: m[1] || id, parte: m[2] || '' }; }

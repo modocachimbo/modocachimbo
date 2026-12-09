@@ -138,7 +138,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - anuncios-panel.js: Anuncios flotantes (Web) · avance-panel.js: Avance del ciclo (Contenido) · biblioteca-panel.js: Biblioteca
 - ciclos-panel.js: Ciclos académicos (Contenido) · clanes-panel.js: Clanes (solo administradores) · codigos-panel.js: Códigos de acceso
 - cursos-panel.js: Cursos (crear, editar, ordenar, ocultar, años, Repaso y Fijas) · descargas-panel.js: Descargas PDF · equipo-panel.js: Ayudantes e Historial (solo el administrador)
-- examen-panel.js: Subir examen (Ordinario, CPU, Examen de control) · fecha-panel.js: Calendario propio para los campos de fecha · ficha-panel.js: Ficha del alumno y Por vencer (Alumnos)
+- examen-panel.js: Subir examen (Ordinario, CPU, Examen de control) y Mover examen (Editar → Examen) · fecha-panel.js: Calendario propio para los campos de fecha · ficha-panel.js: Ficha del alumno y Por vencer (Alumnos)
 - fijas-panel.js: Cursos → "Orden de tarjetas" y "Armar Fijas" · formato-barra.js: Botones de formato: Negrita, Cursiva, Subrayado · frases-panel.js: Frases del día (Sitio)
 - imagenes.js: Imágenes de preguntas · influencers-panel.js: Influencers · mantenimiento.js: Revisar archivos subidos a mano
 - musica-panel.js: Subir música · notificaciones-panel.js: Notificaciones push (Web) · novedades-panel.js: Avisos de temas y cursos nuevos
