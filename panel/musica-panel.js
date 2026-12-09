@@ -16,10 +16,10 @@ const MUS = { d: null, form: null, guardando: false, borrar: null };
 const MUS_BUHOS = [
   ['avatar/clasico.webp', 'linear-gradient(150deg,#C6E000,#5b6b00)'],
   ['astra.webp', 'linear-gradient(150deg,#CE82FF,#3b1d63)'],
-  ['avatar/ciencia-tecnologia.webp', 'linear-gradient(150deg,#1CB0F6,#0d3a63)'],
+  ['tutor/nova-ciencia-tecnologia.webp', 'linear-gradient(150deg,#1CB0F6,#0d3a63)'],
   ['poses/nova-2.webp', 'linear-gradient(150deg,#FF9600,#6b2a00)'],
-  ['avatar/comunicacion.webp', 'linear-gradient(150deg,#FF4B4B,#5c1020)'],
-  ['avatar/matematica.webp', 'linear-gradient(150deg,#FFC800,#6b4b00)']
+  ['tutor/astra-comunicacion.webp', 'linear-gradient(150deg,#FF4B4B,#5c1020)'],
+  ['tutor/nova-matematica.webp', 'linear-gradient(150deg,#FFC800,#6b4b00)']
 ];
 const MUS_VIS = [['todos', 'Todos'], ['influencers', 'Solo influencers'], ['oculta', 'Oculta']];
 const MUS_MODOS = [['beta', 'Solo influencers'], ['todos', 'Todos'], ['apagado', 'Apagado']];
