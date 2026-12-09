@@ -1644,7 +1644,7 @@ E) Alternativa"></textarea>
      unos segundos entre cada uno. Dos commits en el mismo segundo hacían que GitHub Pages
      se trabara y la web se quedara con la versión anterior. Después, el vigía revisa que
      la web publicada quede al día (ver vigiaPublicacion). */
-  const COMMITS = /^(corregir|corregirExamen|publicarTema|publicarExamen|borrarPregunta|borrarTema|renombrarTema|crearAnio|eliminarAnio|borrarFijas|editarCurso|ordenarCursos|configCurso|reaplicar|restaurarArchivo|repararAnios|creditoTema|guardarTeoria|borrarTeoria|vincularTeoria)$/;
+  const COMMITS = /^(corregir|corregirExamen|publicarTema|publicarExamen|borrarExamen|borrarPregunta|borrarTema|renombrarTema|crearAnio|eliminarAnio|borrarFijas|editarCurso|ordenarCursos|configCurso|reaplicar|restaurarArchivo|repararAnios|creditoTema|guardarTeoria|borrarTeoria|vincularTeoria)$/;
   let colaCommits = Promise.resolve(), ultimoCommit = 0;
   function api(action, data = {}, pass = PASS) {
     if (!COMMITS.test(action)) return apiDirecta(action, data, pass);
@@ -2135,6 +2135,7 @@ E) Alternativa"></textarea>
       <div class="tema-acc">
         <span class="ttl"><b>${esc(nombre)}</b> — ${preguntas.length} preguntas${sel.exCurso ? ' · ' + filas.length + ' de ' + esc(sel.exCurso) : ''}</span>
         <a class="rbtn link" href="${esc(url)}" target="_blank" rel="noopener">Ver en la web ${ICON_EXT}</a>
+        ${puedeTab('examen') && preguntas.length ? '<button class="rbtn" type="button" id="btnMoverEx">Mover examen</button>' : ''}
       </div>` + (filas.length ? filas.map(({ q, i }) => {
       const o = (q.options || [])[q.correct];
       return `<div class="qrow">
@@ -2145,6 +2146,12 @@ E) Alternativa"></textarea>
     }).join('') : '<div class="state-msg">Este examen no tiene preguntas.</div>');
     $('qlist').querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () =>
       abrirEditor({ examen: { tipo: sel.exTipo, id: sel.exId, nombre }, n: +b.dataset.n })));
+    const bMover = $('btnMoverEx');
+    if (bMover) bMover.addEventListener('click', () => moverExamen({ tipo: sel.exTipo, id: sel.exId, nombre }, preguntas, d => {
+      cacheExamenes.lista = null; cacheExamenes.preguntas = {};
+      sel.exTipo = d.tipo; sel.exId = d.parte ? d.ciclo + '-' + d.parte : d.ciclo; sel.exCurso = '';
+      renderPicker();
+    }));
   }
 
   function renderPreguntas(temas) {
