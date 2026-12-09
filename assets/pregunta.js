@@ -1439,7 +1439,7 @@
   var st2 = document.createElement('style');
   // La letra ya es gruesa (800): la negrita usa el peso más grueso de Nunito (1000) y blanco puro para que se note
   st2.textContent = '.qtext :is(strong,b),.question :is(strong,b),.option :is(strong,b),.opt-row :is(strong,b),.mcq-p :is(strong,b),.cara :is(strong,b){font-weight:1000;color:#fff}' +
-    '.mcq-cortas.mcq-c2{grid-template-columns:repeat(2,minmax(0,1fr))}.mcq-cortas.mcq-c1{grid-template-columns:minmax(0,1fr)}';
+    '.mcq-cortas.mcq-c4{grid-template-columns:repeat(4,minmax(0,1fr))}.mcq-cortas.mcq-c5{grid-template-columns:repeat(5,minmax(0,1fr))}.mcq-cortas.mcq-c2{grid-template-columns:repeat(2,minmax(0,1fr))}.mcq-cortas.mcq-c1{grid-template-columns:minmax(0,1fr)}';
   document.head.appendChild(st2);
   // ¿El texto de la alternativa se partió en dos líneas? (KaTeX baja de línea sin desbordar)
   function partida(h) {
@@ -1463,8 +1463,14 @@
     var ancho = lista.clientWidth, txt = lista.textContent, prim = lista.firstElementChild;
     if (!forzar && lista._mcqAncho === ancho && lista._mcqTxt === txt && lista._mcqPrim === prim) return;
     lista._mcqAncho = ancho; lista._mcqTxt = txt; lista._mcqPrim = prim;
-    lista.classList.remove('mcq-c2', 'mcq-c1');
+    lista.classList.remove('mcq-c5', 'mcq-c4', 'mcq-c2', 'mcq-c1');
     var tres = getComputedStyle(lista).gridTemplateColumns.split(' ').length >= 3;
+    // Muy cortas: todas en una fila (4 o 5 columnas) si entran sin partirse; si no, quedan en 3
+    var n = [].filter.call(lista.children, function (h) { return !h.classList.contains('ppend'); }).length;
+    if (tres && (n === 4 || n === 5)) {
+      lista.classList.add('mcq-c' + n);
+      if (noCabe(lista)) lista.classList.remove('mcq-c' + n); else return;
+    }
     if (tres && noCabe(lista)) lista.classList.add('mcq-c2');
     if (noCabe(lista)) { lista.classList.remove('mcq-c2'); lista.classList.add('mcq-c1'); }
   }
