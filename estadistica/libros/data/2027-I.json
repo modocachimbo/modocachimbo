@@ -496,7 +496,7 @@
         "correct": 2
       },
       {
-        "text": "Se muestra una gráfica acerca de la aprobación sobre el acuerdo de paz entre Perú y Ecuador.\nSe sabe $h_2 = 5h_3$, $f_1 = f_2 + 80$, $f_1 - f_3 = 160$\nSi el tamaño de la muestra es $n$ y el $x\\%$ aprueban el acuerdo de paz, calcular $n - x + 60h_3$\n[GRÁFICO DERECHA: barras]\neje y: N° de personas\nAprueban (1): =120\nDesaprueban (2): =100\nNo saben / No opinan (3): =85\n[/GRÁFICO]",
+        "text": "Se muestra una gráfica acerca de la aprobación sobre el acuerdo de paz entre Perú y Ecuador.\nSe sabe $h_2 = 5h_3$, $f_1 = f_2 + 80$, $f_1 - f_3 = 160$\nSi el tamaño de la muestra es $n$ y el $x\\%$ aprueban el acuerdo de paz, calcular $n - x + 60h_3$\n[GRÁFICO: barras]\neje y: N° de personas\nAprueban (1): =120\nDesaprueban (2): =100\nNo saben / No opinan (3): =85\n[/GRÁFICO]",
         "topic": "Estadística · Gráficos estadísticos",
         "options": [
           {
