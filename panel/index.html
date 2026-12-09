@@ -2167,6 +2167,7 @@ E) Alternativa"></textarea>
         ${puedeTab('subir') ? `<button class="rbtn" type="button" id="btnAgregarQ">${ICON_MAS} Agregar preguntas</button>` : ''}
         ${conCredito ? '<button class="rbtn" type="button" id="btnCredito">Crédito</button>' : ''}
         <button class="rbtn" type="button" id="btnTarjetas">Flashcards</button>
+        ${puedeTab('subir') ? '<button class="rbtn" type="button" id="btnMoverTema">Mover tema</button>' : ''}
         <button class="rbtn danger" type="button" id="btnBorrarTema">Borrar tema</button>
       </div>` + t.questions.map((q, i) => {
       const o = q.options[q.correct];
@@ -2185,6 +2186,7 @@ E) Alternativa"></textarea>
     if (conCredito) $('btnCredito').addEventListener('click', () => creditoTema(t));
     $('btnTarjetas').addEventListener('click', () => { const x = partesCarpeta(sel.carpeta); tarjetasTema({ curso: x.curso, seccion: x.seccion, anio: sel.anio, tema: pad2(t.num), nombre: t.name, preguntas: t.questions.length }); });
     $('btnBorrarTema').addEventListener('click', () => borrarTema(t));
+    if ($('btnMoverTema')) $('btnMoverTema').addEventListener('click', () => moverTema(t));
   }
 
   // Mini ventana para escribir un dato; resuelve con el texto o null
@@ -2375,6 +2377,78 @@ E) Alternativa"></textarea>
       sel.tema = null; sel.anio = null;
       toast('Tema borrado'); renderPicker();
     } catch (e) { toast(e.message, true); }
+  }
+
+  // Mover un tema a otro curso, sección, ciclo o número: lo publica en el destino y borra el original
+  function moverTema(t) {
+    const orig = partesCarpeta(sel.carpeta), anioOrig = sel.anio, carpetaOrig = sel.carpeta;
+    const cursos = Object.keys(NOMBRE).filter(id => !/--/.test(id));
+    const o = document.createElement('div');
+    o.className = 'ov';
+    o.innerHTML = `<div class="mcard" style="max-width:520px;">
+      <div class="eyebrow" style="color:var(--amber)">Mover tema</div>
+      <h3>Tema ${esc(t.num)} · ${esc(t.name)}</h3>
+      <p class="sub" style="margin-top:6px;">${esc(NOMBRE[carpetaOrig] || carpetaOrig)} · ${esc(anioOrig)}. Sus ${t.questions.length} preguntas pasan al lugar que elijas y este tema se borra.</p>
+      <div class="meta-grid" style="grid-template-columns:1fr 1fr;margin-top:14px;gap:10px;">
+        <label>Curso<select class="inp" id="mtCurso">${cursos.map(c => `<option value="${esc(c)}"${c === orig.curso ? ' selected' : ''}>${esc(NOMBRE[c])}</option>`).join('')}</select></label>
+        <label>Sección<select class="inp" id="mtSecc">${SECCIONES.map(([v, n]) => `<option value="${v}"${v === orig.seccion ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+        <label>Ciclo<input class="inp" id="mtAnio" value="${esc(anioOrig)}" placeholder="2027-I" autocomplete="off"></label>
+        <label>N.º de tema<input class="inp" id="mtNum" value="${esc(t.num)}" inputmode="numeric" autocomplete="off"></label>
+      </div>
+      <p class="sub" style="margin-top:10px;">Las flashcards y la teoría del tema no se mueven.</p>
+      <p class="sub" id="mtAviso" style="margin-top:6px;color:#ff8a8a;"></p>
+      <div class="mfoot"><button type="button" class="btn-ghost" data-x>Cancelar</button><button type="button" class="btn-main" data-ok>Mover</button></div>
+    </div>`;
+    document.body.appendChild(o);
+    const q = s => o.querySelector(s);
+    const destino = () => {
+      const secc = q('#mtSecc').value, carpeta = q('#mtCurso').value + (secc === 'libros' ? '' : '--' + secc);
+      return { carpeta, anio: q('#mtAnio').value.trim().toUpperCase(), num: q('#mtNum').value.trim() };
+    };
+    const check = () => {
+      const d = destino();
+      const mismo = d.carpeta === carpetaOrig && d.anio === anioOrig && Number(d.num) === Number(t.num);
+      const msg = !/^\d{4}-(I|II|III)$/.test(d.anio) ? 'El ciclo debe ser como 2027-I, 2027-II o 2027-III.' : !/^\d{1,3}$/.test(d.num) ? 'Escribe el número del tema.' : mismo ? 'Es el mismo tema; elige otro destino.' : '';
+      q('#mtAviso').textContent = msg; q('[data-ok]').disabled = !!msg;
+    };
+    o.querySelectorAll('select,input').forEach(el => el.addEventListener('input', check)); check();
+    q('[data-x]').addEventListener('click', () => o.remove());
+    const elegirModo = (nombre) => new Promise(res => {
+      const m = document.createElement('div'); m.className = 'ov';
+      m.innerHTML = `<div class="mcard" style="max-width:520px;"><div class="eyebrow" style="color:var(--amber)">Ese tema ya existe</div><h3>${esc(nombre)}</h3>
+        <div class="modo-op" data-m="reemplazar"><b>Reemplazar sus preguntas</b><span>Quedarán solo las ${t.questions.length} que mueves.</span></div>
+        <div class="modo-op" data-m="agregar"><b>Agregar al final</b><span>Se suman a las que ya tiene.</span></div>
+        <div class="mfoot"><button type="button" class="btn-ghost" data-m="">Cancelar</button></div></div>`;
+      document.body.appendChild(m);
+      m.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b && e.target !== m) return; m.remove(); res(b ? (b.dataset.m || null) : null); });
+    });
+    q('[data-ok]').addEventListener('click', async () => {
+      const d = destino(), btn = q('[data-ok]');
+      const datos = { carpeta: d.carpeta, curso: NOMBRE[d.carpeta], anio: d.anio, tema: d.num, nombre: t.name, credito: t.credito || '', preguntas: JSON.stringify(t.questions), imagenes: '[]' };
+      btn.disabled = true; btn.innerHTML = '<span class="spin-s"></span> Moviendo…';
+      try {
+        let r;
+        try { r = await api('publicarTema', Object.assign({ modo: 'nuevo' }, datos)); } catch (e) { if (e.message !== 'TEMA_EXISTE') throw e; r = { ok: false, error: 'TEMA_EXISTE' }; }
+        if (r && r.ok === false && r.error === 'TEMA_EXISTE') {
+          o.hidden = true;
+          const modo = await elegirModo((NOMBRE[d.carpeta] || d.carpeta) + ' · ' + d.anio + ' · Tema ' + d.num);
+          o.hidden = false;
+          if (!modo) { btn.disabled = false; btn.textContent = 'Mover'; return; }
+          r = await api('publicarTema', Object.assign({ modo }, datos));
+        }
+        if (r && r.ok === false) throw new Error(r.error || 'No se pudo publicar');
+        await api('borrarTema', { carpeta: carpetaOrig, curso: NOMBRE[carpetaOrig], anio: anioOrig, tema: t.num, confirmar: 'BORRAR' });
+        [carpetaOrig, d.carpeta].forEach(c => { delete cacheManifest[c]; });
+        delete cacheArchivos[carpetaOrig + '|' + anioOrig]; delete cacheArchivos[d.carpeta + '|' + d.anio];
+        o.remove();
+        toast('Listo: el tema se movió a ' + (NOMBRE[d.carpeta] || d.carpeta) + ' · ' + d.anio + ' · Tema ' + d.num + '.');
+        sel.seccion = partesCarpeta(d.carpeta).seccion; sel.carpeta = d.carpeta; sel.anio = d.anio; sel.tema = pad2(d.num);
+        renderPicker();
+      } catch (e) {
+        btn.disabled = false; btn.textContent = 'Mover';
+        q('#mtAviso').textContent = e.message;
+      }
+    });
   }
 
   /* ---------- MODAL EDITOR ---------- */
