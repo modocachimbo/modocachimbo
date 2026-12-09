@@ -1853,6 +1853,12 @@
       });
       if (doc.formato === 'temas') vivoTemas(caja, doc);
       if (e.quedan_dia === 0) caja.querySelector('.mcd-msg').innerHTML = '<div class="mcd-err">Ya usaste tus ' + e.limite_dia + ' descargas de hoy. Mañana tienes más.</div>';
+      // Simulacro que ya descargaste: se puede volver a bajar gratis (supabase/200)
+      if (reg.tipo === 'simulacro') rpc('descarga_repetible', { p_tipo: 'simulacro', p_ref: doc.ref || location.pathname }).then(function (si) {
+        if (si !== true) return;
+        var go = caja.querySelector('.mcd-go'); if (go) go.disabled = false;
+        caja.querySelector('.mcd-msg').innerHTML = '<div class="mcd-ok">Ya descargaste este simulacro: puedes bajarlo otra vez <b>gratis</b>.</div>';
+      }, function () {});
       caja.querySelector('.mcd-go').addEventListener('click', function () {
         var op = {}; Array.prototype.forEach.call(caja.querySelectorAll('.mcd-op'), function (o) { op[o.dataset.k] = o.classList.contains('on'); });
         if (doc.formato === 'temas') { op.desde = +caja.querySelector('#mcdDesde').value; op.hasta = +caja.querySelector('#mcdHasta').value; }
@@ -1868,7 +1874,7 @@
           return rpc('pedir_descarga', { p: { tipo: reg.tipo, ref: doc.ref || location.pathname, titulo: doc.titulo, equipo: equipoTxt } });
         }).then(function (r) {
           if (!r || r.error) throw new Error((r && r.error) || 'No se pudo registrar la descarga.');
-          num = r.num;
+          num = r.repetida ? null : r.num;   // repetida: no se contó, no hay nada que devolver
           // Simulacro: el N.º sale de la cuenta (supabase/101), así es el mismo en el celular y en la PC.
           // Sin ese SQL o sin respuesta, se queda el número guardado en el teléfono.
           return (reg.tipo === 'simulacro' && doc.ref ? rpc('numero_simulacro', { p_ref: doc.ref }).then(function (n) {
@@ -1883,7 +1889,7 @@
             res.pdf.save(nombre);
             num = null;
             ocupado = false; btn.disabled = false;
-            msg.innerHTML = '<div class="mcd-ok">¡Listo! Se descargó <b>' + esc(nombre) + '</b> (' + res.paginas + ' páginas). N.º ' + esc(r.num) + '.' + (r.quedan_dia != null ? ' Te quedan ' + r.quedan_dia + ' hoy.' : '') + '</div>';
+            msg.innerHTML = '<div class="mcd-ok">¡Listo! Se descargó <b>' + esc(nombre) + '</b> (' + res.paginas + ' páginas). N.º ' + esc(r.num) + '.' + (r.repetida ? ' Volver a bajarlo no se descontó.' : r.quedan_dia != null ? ' Te quedan ' + r.quedan_dia + ' hoy.' : '') + '</div>';
           });
         }).catch(function (err) {
           var texto = esc(err && err.message || 'No se pudo descargar.');
