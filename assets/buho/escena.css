@@ -102,3 +102,7 @@ html[data-modo="claro"] .rp-sec::after { background: #DCD8E8; }
 html[data-modo="claro"] .rp-temas span { color: #0A6EA6 !important; background: rgba(28,176,246,.08) !important; }
 html[data-modo="claro"] .rp-temas span.mas { color: #6B6485 !important; background: none !important; }
 html[data-modo="claro"] .rp-fx b { text-shadow: none; }
+/* Final: búho con su globo de texto al lado */
+.endscreen .rp-hero-fin { margin: -6px auto 12px; gap: 16px; }
+.endscreen .rp-hero-fin .rp-buho { margin: 0; }
+.endscreen .rp-hero-fin .rp-globo { margin-bottom: 40px; }

@@ -252,7 +252,7 @@ html.arcade-no #app{display:none}html.arcade-no .aviso{display:block}
     return { teo: vist, n: n, ej: ej, ex: ex, totEx: totEx, pct: tot ? Math.round(hecho / tot * 100) : 0 };
   }
   function inicio() {
-    var a = avance(), buho = (window.MCMascota ? MCMascota(1) : 'assets/buho/poses/nova-1.webp');
+    var a = avance(), buho = 'assets/buho/disfraces/' + (window.MCAuth && MCAuth.mascota ? MCAuth.mascota() : 'nova') + '-' + (D.area || 'ciencia-tecnologia') + '-feliz.webp';
     var H = cab(NOMBRE + ' · Prospecto', CURSO + '/prospecto/temario.html');
     H += '<div class="hero"><div><div class="disp num">Tema ' + esc(D.num) + ' · Prospecto</div><h1 class="disp">' + esc(D.titulo) + '</h1>' + (D.chip ? '<span class="chip">' + esc(D.chip) + '</span>' : '') +
       '<div class="barra"><i style="width:' + a.pct + '%"></i></div><div class="prog">' + a.pct + '% del tema · Teoría ' + a.teo + ' de ' + a.n + '</div></div><img src="' + buho + '" alt="">' +
@@ -270,7 +270,7 @@ html.arcade-no #app{display:none}html.arcade-no .aviso{display:block}
     var et = function (n, t) { return '<div class="et"><b>' + n + '</b>' + esc(t) + '</div>'; };
     if (b.tipo === 'ojo') return '<div class="blk ojo">' + et('!', b.titulo || 'Ojo, cae en el examen') + '<p>' + tx(b.texto) + '</p></div>';
     if (b.tipo === 'check') {
-      var buho = (window.MCMascota ? MCMascota(2) : 'assets/buho/poses/nova-2.webp');
+      var buho = 'assets/buho/disfraces/' + (window.MCAuth && MCAuth.mascota ? MCAuth.mascota() : 'nova') + '-' + (D.area || 'ciencia-tecnologia') + '-pensativo.webp';
       return '<div class="blk" data-check="' + i + '">' + et('?', '¿Entendiste?') + '<div class="check"><img src="' + buho + '" alt=""><div><div class="q">' + tx(b.pregunta) + '</div>' +
         b.opciones.map(function (o, k) { return '<button class="op" data-k="' + k + '"><span class="l">' + LET[k] + '</span>' + tx(o) + '</button>'; }).join('') + '</div></div><div class="fb"></div></div>';
     }

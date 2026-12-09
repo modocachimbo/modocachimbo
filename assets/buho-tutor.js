@@ -54,7 +54,8 @@
     return a && /^(matematica|ciencia-tecnologia|comunicacion|ciencias-sociales)$/.test(a) ? a : 'clasico';
   }
   function buho(tam) {
-    return '<img src="' + (window.MCMascota ? MCMascota(1) : RAIZ + 'assets/buho/poses/nova-1.webp') + '" width="' + tam + '" height="' + tam + '" style="object-fit:contain" alt="" decoding="async">';
+    var ar = areaActual(), m = (window.MCAuth && MCAuth.mascota ? MCAuth.mascota() : 'nova');
+    return '<img src="' + (ar !== 'clasico' ? RAIZ + 'assets/buho/tutor/' + m + '-' + ar + '.webp' : window.MCMascota ? MCMascota(1) : RAIZ + 'assets/buho/poses/nova-1.webp') + '" width="' + tam + '" height="' + tam + '" style="object-fit:contain" alt="" decoding="async">';
   }
 
   var CSS =

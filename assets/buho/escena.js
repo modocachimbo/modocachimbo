@@ -9,7 +9,9 @@
    - MCEscena.fin(escena, area, { vidas, pct }): el búho reacciona al resultado.
    - Áreas: matematica (al-Juarismi), ciencia-tecnologia (Einstein),
      comunicacion (Don Quijote), ciencias-sociales (Inca). Cada una con
-     4 emociones en disfraces/<area>-<emoción>.webp.
+     4 emociones en disfraces/<mascota>-<area>-<emoción>.webp: Nova si el
+     alumno es varón y Astra si es mujer (MCAuth.mascota, assets/auth.js).
+     Al final sale con un globo de texto según el resultado.
    ========================================================= */
 (function () {
   if (window.MCEscena) return;
@@ -49,10 +51,13 @@
     }
   }
 
+  // Nova (varón) o Astra (mujer), según el perfil del alumno
+  function masc() { return window.MCAuth && MCAuth.mascota ? MCAuth.mascota() : 'nova'; }
+  function src(ar, emo) { return BASE + 'disfraces/' + masc() + '-' + ar + '-' + emo + '.webp'; }
   function imagen(escena, ar, emo, extra) {
     var i = new Image();
     i.className = 'mcb mcb-disfraz rp-e-' + emo + (extra ? ' ' + extra : '');
-    i.src = BASE + 'disfraces/' + ar + '-' + emo + '.webp';
+    i.src = src(ar, emo);
     i.alt = 'Búho de Modo Cachimbo ' + emo; i.draggable = false;
     setTimeout(function () { efecto(escena, emo); }, 120);
     return i;
@@ -87,7 +92,7 @@
     }
     vestir(escena, ar);
     // Precarga las 4 emociones para que no parpadee al cambiar
-    if (ar) EMOS.forEach(function (e) { new Image().src = BASE + 'disfraces/' + ar + '-' + e + '.webp'; });
+    if (ar) EMOS.forEach(function (e) { new Image().src = src(ar, e); });
     frase();
     if (window.MCBuhoVivo) MCBuhoVivo.toques(escena, { pose: pose, sonido: !window.MCSonido || MCSonido.activo, decir: decir, alTocar: otra, crear: crear });
   }
@@ -97,8 +102,26 @@
     escena.innerHTML = '';
     vestir(escena, ar);
     var emo = r.vidas <= 0 ? 'triste' : r.pct >= .8 ? 'asombrado' : r.pct >= .5 ? 'feliz' : 'pensativo';
-    if (ar) escena.append(imagen(escena, ar, emo));
+    if (ar) { escena.append(imagen(escena, ar, emo)); globoFin(escena, emo); }
     else if (window.MCBuhoVivo) escena.append(MCBuhoVivo.crear({ triste: 'triste', asombrado: 'logro', feliz: 'saludando', pensativo: 'estudiando' }[emo]));
+  }
+
+  // Globo de texto al final, al lado del búho (como en el inicio)
+  var DICE = {
+    asombrado: ['¡<b>Increíble</b>! Esto ya lo dominas.', '¡Qué nivel! <b>Sigue así</b> y ese ingreso es tuyo.'],
+    feliz: ['¡<b>Bien hecho</b>! Vas por buen camino.', '¡Buen trabajo! Un repaso más y <b>lo dominas</b>.'],
+    pensativo: ['Hay que <b>repasar un poco más</b>. ¡Tú puedes!', 'Revisa tus errores y <b>vuelve a intentarlo</b>.'],
+    triste: ['¡<b>No te rindas</b>! Equivocarse también es aprender.', 'Respira y <b>vuelve más fuerte</b>. ¡Yo te espero!']
+  };
+  function globoFin(escena, emo) {
+    var caja = escena.parentNode, hero = caja.parentNode;
+    if (!hero.classList.contains('rp-hero')) {
+      hero = document.createElement('div'); hero.className = 'rp-hero rp-hero-fin';
+      caja.parentNode.insertBefore(hero, caja); hero.append(caja);
+    }
+    var g = hero.querySelector('.rp-globo');
+    if (!g) { g = document.createElement('div'); g.className = 'rp-globo'; g.setAttribute('aria-live', 'polite'); hero.append(g); }
+    var l = DICE[emo]; g.innerHTML = '<span>' + l[Math.floor(Math.random() * l.length)] + '</span>';
   }
 
   window.MCEscena = { area: area, inicio: inicio, fin: fin };
