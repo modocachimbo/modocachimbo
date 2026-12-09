@@ -1659,7 +1659,8 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 :root[data-modo="claro"] .mc-rd-tm * { color: #13322C; }
 :root[data-modo="claro"] .mc-rd-btn { background: #FFCD00; color: #13322C; box-shadow: 0 3px 0 #D9A800; }
 /* Claro: enlaces de cabecera («Todos ›», «Dar simulacro ›») en pastilla amarilla y tarjetas de Cursos populares con tinte del área */
-:root[data-modo="claro"] .sec-cab > button.disp, :root[data-modo="claro"] .sec-cab > a.disp { background: #FFCD00; color: #13322C; font-style: normal; padding: 6px 12px; border-radius: 8px; border: 0; }
+/* Todas las pastillas amarillas iguales: «Ver todo», «Ver top de clanes», «Ver top 10», «Todos», «Dar simulacro» */
+:root[data-modo="claro"] .sec-cab > button.disp, :root[data-modo="claro"] .sec-cab > a.disp, :root[data-modo="claro"] .top-cab > a, :root[data-modo="claro"] a.cl-ver, :root[data-modo="claro"] button.ver-mas { background: #FFCD00 !important; color: #13322C !important; font: normal 800 14px/1 var(--display) !important; letter-spacing: .04em !important; text-transform: uppercase; padding: 6px 12px !important; border-radius: 8px !important; border: 0 !important; text-decoration: none; }
 :root[data-modo="claro"] .pop { background: linear-gradient(135deg, color-mix(in srgb, var(--ac) 10%, #fff), #fff 65%); border: 1px solid color-mix(in srgb, var(--ac) 22%, #fff); border-bottom: 4px solid var(--ac); box-shadow: 0 3px 10px color-mix(in srgb, var(--ac) 12%, transparent); }
 :root[data-modo="claro"] .pop .pop-ico { background: var(--ac); box-shadow: 0 3px 0 color-mix(in srgb, var(--ac) 70%, #000); }
 :root[data-modo="claro"] .pop .pop-ico i { background: #FFFFFF; }
