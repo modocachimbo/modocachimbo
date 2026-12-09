@@ -569,7 +569,7 @@
   '.mx-mi button{width:38px;height:38px;border-radius:50%;background:var(--lima)!important;color:#0B0818!important;display:grid;place-items:center;font-size:17px}' +
   '.mx-seg{display:flex;background:rgba(255,255,255,.06);border-radius:11px;padding:3px;margin-bottom:12px}' +
   '.mx-seg button{flex:1;padding:8px 0;border-radius:9px;font:800 12px/1 Nunito,sans-serif;color:var(--t2)}.mx-seg button.on{background:rgba(255,255,255,.12);color:var(--t)}' +
-  '.mx-fila{display:flex;align-items:center;gap:12px;padding:7px 6px;border-radius:12px;width:100%;text-align:left}' +
+  '.mx .mx-fila{display:flex;align-items:center;gap:12px;padding:8px 6px;border-radius:12px;width:100%;text-align:left}' +
   '.mx-fila.on{background:rgba(198,224,0,.07)}' +
   '.mx-fila div{flex:1;min-width:0}.mx-fila b{display:block;font-size:14px;font-weight:700}.mx-fila.on b{color:var(--lima)}' +
   '.mx-fila small{font-size:11.5px;color:var(--t2);font-weight:600}.mx-fila .d{font-size:16px;color:var(--t3)}' +
@@ -606,12 +606,15 @@
   '.mx-bar{margin-top:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.12);position:relative;cursor:pointer}.mx-bar:before{content:"";position:absolute;inset:-10px 0}' +
   '.mx-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--t)}' +
   '.mx-tiempos{display:flex;justify-content:space-between;font:700 11px/1 Nunito,sans-serif;color:var(--t3);margin-top:7px}' +
-  '.mx-alb{display:flex;align-items:center;gap:12px;margin:4px 0 8px}.mx-alb div{min-width:0}' +
+  '.mx .mx-alb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 12px 8px 8px;margin:0 0 8px;border-radius:14px;background:rgba(255,255,255,.04);transition:background .15s}.mx-alb:hover,.mx-alb.ab{background:rgba(255,255,255,.08)}.mx-alb div{min-width:0;flex:1}' +
+  '.mx-alb .fl{font-size:18px;color:var(--t3);transition:transform .2s;flex-shrink:0}.mx-alb.ab .fl{transform:rotate(180deg);color:var(--lima)}' +
+  '[data-r="loc"],[data-r="lista"]{display:flex;flex-direction:column;gap:2px}' +
+  '.mx-alb-c{margin:0 0 12px;display:flex;flex-direction:column;gap:2px}' +
   '.mx-alb b{display:block;font:italic 900 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}' +
   '.mx-alb small{display:block;font-size:11.5px;color:var(--t2);font-weight:600;margin-top:4px;line-height:1.3}' +
   '.mx-solo{display:inline-block;margin-top:5px;font:900 9px/1 Nunito,sans-serif;letter-spacing:.8px;padding:4px 6px;border-radius:6px;background:rgba(206,130,255,.14);color:#CE82FF}' +
   '.mx-fila .n{width:16px;text-align:center;font:800 12px/1 Nunito,sans-serif;color:var(--t3);flex-shrink:0}.mx-fila .n:last-child{width:auto}' +
-  '[data-r="canc"]{max-height:46vh;overflow:auto;margin:0 -6px;padding:0 6px;scrollbar-width:none}' +
+  '[data-r="canc"]{max-height:46vh;overflow:auto;margin:0;padding:0;scrollbar-width:none}' +
   '.mx-letra[data-r="letra"]{text-align:left;max-height:46vh;overflow:auto;scrollbar-width:none;padding:14px 2px 6px}' +
   '.mx-letra[data-r="letra"] p{color:var(--t);font-size:20px;margin:0 0 10px}.mx-letra[data-r="letra"] i{display:block;font:900 10px/1 Nunito,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--lima);margin:16px 0 8px;font-style:normal}' +
   '.mx [hidden]{display:none!important}' +
@@ -626,7 +629,7 @@
   '.mx-aviso.on{opacity:1;transform:translate(-50%,0)}' +
   '@media (prefers-reduced-motion:reduce){.mx *{animation:none!important;transition:none!important}}';
 
-  var raiz, refs = {};
+  var raiz, refs = {}, albAbierto;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function cov(e, size, cls) {
     var tam = size ? 'width:' + size + 'px;height:' + size + 'px;' : '';
@@ -695,7 +698,7 @@
             '<button class="s" type="button" data-a="rep" data-r="ctlRep"></button></div>' +
         '</div>' +
         '<div class="mx-vista" data-v="listas"><div class="mx-mi" data-r="mi1"></div>' +
-          '<div class="mx-seg"><button type="button" data-s="es" class="on">Para estudiar</button><button type="button" data-s="mc">Canciones</button><button type="button" data-s="mp3">Mis MP3</button></div>' +
+          '<div class="mx-seg"><button type="button" data-s="es" class="on">Para estudiar</button><button type="button" data-s="mc">Álbumes</button><button type="button" data-s="mp3">Mis MP3</button></div>' +
           '<div class="mx-sub" data-s="es" data-r="lista"></div>' +
           '<div class="mx-sub" data-s="mc" style="display:none"><div data-r="canc"></div><div class="mx-vacio" data-r="vacio">' + cov({ g: 'linear-gradient(150deg,#C6E000,#CE82FF)', img: 'avatar/clasico.webp' }, 96) +
             '<b>Modo <em>Cachimbo</em> Vol. 1</b><p>Canciones originales sobre tu camino a la U, con letra para cantar en tus descansos.</p><span class="mx-pronto">PRÓXIMAMENTE</span></div></div>' +
@@ -717,7 +720,7 @@
     raiz.querySelectorAll('[data-r]').forEach(function (el) { refs[el.dataset.r] = el; });
 
     raiz.addEventListener('click', function (ev) {
-      var b = ev.target.closest('[data-a],[data-v],[data-s],[data-e],[data-c],[data-amb],[data-p],[data-pm],[data-borrar]');
+      var b = ev.target.closest('[data-a],[data-v],[data-s],[data-e],[data-c],[data-amb],[data-p],[data-pm],[data-borrar],[data-alb]');
       if (!b || !raiz.contains(b)) return;
       if (b.dataset.v && b.closest('.mx-pie')) return vista(b.dataset.v);
       if (b.dataset.s) return seg(b.dataset.s);
@@ -727,6 +730,7 @@
       if (b.dataset.p) { var q = b.dataset.p.split(':'); return pcPaso(q[0], +q[1]); }
       if (b.dataset.pm) { E.pc.mus = b.dataset.pm; guardar(); return pintar(); }
       if (b.dataset.borrar) return locBorrar(b.dataset.borrar);
+      if (b.dataset.alb) { albAbierto = albAbierto === b.dataset.alb ? null : b.dataset.alb; return pintar(); }
       var a = b.dataset.a;
       if (a === 'encoger') { chico(true); return; }
       if (a === 'abrir') abrir();
@@ -880,14 +884,17 @@
       return '<button type="button" class="mx-fila' + (on ? ' on' : '') + '" data-e="' + x.id + '">' + cov(x, 44) + '<div><b>' + x.t + '</b><small>' + x.s + '</small></div>' +
         (on ? '<span class="mx-eq"><i></i><i></i><i></i></span>' : '<span class="d">' + ic('play') + '</span>') + '</button>';
     }).join('');
+    // Álbumes plegados: un toque abre sus canciones (empieza abierto el del tema que suena)
+    if (albAbierto === undefined) albAbierto = p && p.l.id !== 'local' ? p.l.id : null;
     refs.canc.innerHTML = CAT.map(function (l) {
-      return '<div class="mx-alb">' + cov(portada(l.portada), 56) + '<div><b>' + esc(l.nombre) + '</b><small>' + l.canciones.length + (l.canciones.length === 1 ? ' canción' : ' canciones') +
-        (l.descripcion ? ' · ' + esc(l.descripcion) : '') + '</small>' + (l.visible === 'influencers' ? '<span class="mx-solo">SOLO INFLUENCERS</span>' : '') + '</div></div>' +
-        l.canciones.map(function (c, i) {
+      var ab = albAbierto === l.id;
+      return '<button type="button" class="mx-alb' + (ab ? ' ab' : '') + '" data-alb="' + esc(l.id) + '" aria-expanded="' + ab + '">' + cov(portada(l.portada), 46) + '<div><b>' + esc(l.nombre) + '</b><small>' + l.canciones.length + (l.canciones.length === 1 ? ' canción' : ' canciones') +
+        (l.descripcion ? ' · ' + esc(l.descripcion) : '') + '</small>' + (l.visible === 'influencers' ? '<span class="mx-solo">SOLO INFLUENCERS</span>' : '') + '</div><span class="fl">' + ic('down') + '</span></button>' +
+        (!ab ? '' : '<div class="mx-alb-c">' + l.canciones.map(function (c, i) {
           var on = p && p.c.id === c.id;
           return '<button type="button" class="mx-fila' + (on ? ' on' : '') + '" data-c="' + esc(c.id) + '">' + (on ? '<span class="mx-eq"><i></i><i></i><i></i></span>' : '<span class="n">' + (i + 1) + '</span>') +
             cov(portada(c.portada), 40) + '<div><b>' + esc(c.titulo) + '</b><small>' + esc(c.artista) + '</small></div><span class="n">' + (c.duracion ? barraTiempo(c.duracion) : '') + '</span></button>';
-        }).join('');
+        }).join('') + '</div>');
     }).join('');
     refs.vacio.hidden = CAT.length > 0;
     refs.loc.innerHTML = LOC.canciones.length ? LOC.canciones.map(function (c, i) {

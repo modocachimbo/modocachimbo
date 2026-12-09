@@ -452,10 +452,30 @@ function formEventos(v) {
   });
   v.querySelector('[data-f="covs"]').addEventListener('change', e => {
     if (!e.target.matches('[data-img]')) return;
-    const f = e.target.files[0]; if (!f) return;
-    if (f.size > 2 * 1048576) return musError(v, 'La imagen pesa más de 2 MB.');
-    MUS.form.img = f; MUS.form.imgUrl = URL.createObjectURL(f); MUS.form.portada = 'propia';
-    v.querySelector('[data-f="covs"]').innerHTML = musPortadas('propia');
+    const f0 = e.target.files[0]; if (!f0) return;
+    if (f0.size > 25 * 1048576) return musError(v, 'La imagen pesa más de 25 MB.');
+    // Se achica sola en el navegador (cuadrada, 800 px, WebP): pesa ~100 KB y carga rápido en los celulares
+    musAchicar(f0).then(f => {
+      MUS.form.img = f; MUS.form.imgUrl = URL.createObjectURL(f); MUS.form.portada = 'propia';
+      v.querySelector('[data-f="covs"]').innerHTML = musPortadas('propia');
+    }).catch(() => musError(v, 'No se pudo leer esa imagen. Prueba con JPG o PNG.'));
+  });
+}
+function musAchicar(f) {
+  return new Promise((ok, mal) => {
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const lado = Math.min(img.naturalWidth, img.naturalHeight), T = Math.min(800, lado);
+      const cv = document.createElement('canvas'); cv.width = cv.height = T;
+      // Recorte cuadrado al centro, como se ve en el reproductor
+      cv.getContext('2d').drawImage(img, (img.naturalWidth - lado) / 2, (img.naturalHeight - lado) / 2, lado, lado, 0, 0, T, T);
+      const listo = b => b ? ok(new File([b], 'portada.' + (b.type === 'image/webp' ? 'webp' : 'jpg'), { type: b.type })) : mal();
+      // Safari antiguo no hace WebP: entonces JPG
+      cv.toBlob(b => b && b.type === 'image/webp' ? listo(b) : cv.toBlob(listo, 'image/jpeg', 0.86), 'image/webp', 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); mal(); };
+    img.src = url;
   });
 }
 function musError(v, m) { const e = v.querySelector('[data-f="err"]'); e.hidden = false; e.textContent = m; }
