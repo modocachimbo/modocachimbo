@@ -474,6 +474,10 @@
     .mis-sim #misSim { gap: 6px; }
     .mis-sim #misSim li { padding: 7px 10px; }
     .mis-sim #misSim .mejor { padding: 5px 2px; }
+    /* Repetir: la columna izquierda es más corta (sin ciclo ni nombre); la derecha va con su alto y no se monta sobre el Top */
+    .crear.repite > .col { height: auto; min-height: 0; }
+    .crear.repite .mis-sim { flex: none; }
+    .crear.repite .mis-sim #misSim { flex: none; max-height: 300px; }
   }
   .ver-sim { width: min(460px, calc(100vw - 24px)); max-height: 80vh; margin: auto; padding: 14px; color: var(--text); background: var(--surface); border: 2px solid var(--borde-g); border-bottom-width: 5px; border-radius: 18px; }
   .ver-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
@@ -2231,6 +2235,7 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
       $('crearTit').textContent = 'Repetir: ' + REPETIR.nombre;
       $('crearSub').textContent = 'Las mismas ' + (REPETIR.preguntas || []).length + ' preguntas, en el mismo orden. Tu puntaje se suma a este simulacro.';
       $('campoNombre').hidden = true; $('campoCiclos').hidden = true; $('modos').hidden = true;
+      document.querySelector('.crear').classList.add('repite');
       llenarBloques(REPETIR.bloque || (bAuto && bAuto.id), REPETIR.carrera || MCCarreras.oficial(perfil.carrera));
       minutos = Math.min(LIM_MIN[1], Math.max(LIM_MIN[0], REPETIR.minutos || 120));
       if (REPETIR.personalizado || TIEMPOS_RAPIDO.indexOf(minutos) < 0) { MODO = 'pers'; pintarTiempos(); MODO = 'rapido'; }
