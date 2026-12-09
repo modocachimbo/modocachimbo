@@ -42,13 +42,13 @@
     '@keyframes fcGira{0%{transform:rotate(9deg)}25%{transform:rotate(-7deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}100%{transform:rotate(0)}}' +
     '#mcFoco .fc-vid{fill:url(#fcOff)}#mcFoco .fc-fil{stroke:#7a6a55}#mcFoco .fc-glow{opacity:0;transition:opacity .25s}' +
     '#mcFoco.on .fc-vid{fill:url(#fcOn)}#mcFoco.on .fc-fil{stroke:#fff3b0}#mcFoco.on .fc-glow{opacity:1}' +
-    '#mcFoco .fc-beta{position:absolute;left:50%;top:62px;transform:translateX(4px);font:900 8px/1 Nunito,sans-serif;letter-spacing:.5px;padding:2px 4px;border-radius:99px;background:#F59E0B;color:#2a1600}' +
+    '#mcFoco .fc-beta{position:absolute;left:50%;top:62px;transform:translateX(calc(-100% - 4px));font:900 8px/1 Nunito,sans-serif;letter-spacing:.5px;padding:2px 4px;border-radius:99px;background:#F59E0B;color:#2a1600}' +
     '@media (prefers-reduced-motion:reduce){#mcFoco,#mcFoco.gira{animation:none}}';
 
   function ubicar() {
     var e = document.getElementById('escena'); if (!e || !foco) return;
     var a = e.querySelector('.accesos'), er = e.getBoundingClientRect();
-    var der = a ? er.right - a.getBoundingClientRect().left + 10 : 70;
+    var der = a ? er.right - a.getBoundingClientRect().left + 16 : 70;
     foco.style.right = Math.max(10, der) + 'px';
   }
 
