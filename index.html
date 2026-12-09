@@ -1626,6 +1626,11 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 .top-cab > a, a.cl-ver, button.ver-mas { font: normal 800 14px/1 var(--display); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; }
 :root[data-modo="claro"] .top-cab > a, :root[data-modo="claro"] a.cl-ver, :root[data-modo="claro"] button.ver-mas { background: #FFCD00; color: #13322C; padding: 6px 12px; border-radius: 8px; border: 0; }
 :root[data-modo="claro"] a.cl-ver, :root[data-modo="claro"] button.ver-mas { width: fit-content; margin: 4px auto 12px; }
+/* Claro: contadores de arriba (vidas, racha, XP) blancos con número verde noche */
+:root[data-modo="claro"] .cab .mcu-user .mcz-pill, :root[data-modo="claro"] .cab .mcu-user .mcu-racha { background: #FFFFFF; color: #13322C; border: 1px solid #E2E4E8; border-bottom: 3px solid color-mix(in srgb, var(--c) 80%, #000); box-shadow: 0 2px 6px rgba(19,50,44,.06); }
+:root[data-modo="claro"] .cab .mcu-user .mcz-pill > span, :root[data-modo="claro"] .cab .mcu-user .mcu-racha > span { color: #13322C; }
+:root[data-modo="claro"] .mcz-inf path:nth-of-type(2) { stroke: #FF4B5E; }
+:root[data-modo="claro"] .mcz-inf path:nth-of-type(3) { opacity: .55; }
 :root[data-modo="claro"] .sal-cod { background: rgba(10, 110, 180, .08); color: #0A6EB4; border-color: rgba(10, 110, 180, .35); }
 :root[data-modo="claro"] .liga .xp { color: #1A1626; font-weight: 900; font-size: 14px; }
 :root[data-modo="claro"] .liga .xp small { color: #6B6485; font-weight: 800; }
