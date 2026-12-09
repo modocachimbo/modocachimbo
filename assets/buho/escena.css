@@ -106,3 +106,6 @@ html[data-modo="claro"] .rp-fx b { text-shadow: none; }
 .endscreen .rp-hero-fin { margin: -6px auto 12px; gap: 16px; }
 .endscreen .rp-hero-fin .rp-buho { margin: 0; }
 .endscreen .rp-hero-fin .rp-globo { margin-bottom: 40px; }
+/* Globo según la mascota del alumno (clase de assets/auth.js): verde Nova (varón), magenta Astra (mujer) */
+html.mc-nova .rp-globo { --gc: #C6E000; } html.mc-astra .rp-globo { --gc: #FF4FA3; }
+html[data-modo="claro"].mc-nova .rp-globo b { color: #6F8000; } html[data-modo="claro"].mc-astra .rp-globo b { color: #D6247F; }

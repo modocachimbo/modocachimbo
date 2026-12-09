@@ -202,6 +202,7 @@
       '.mcz-buho{display:flex;align-items:flex-end;justify-content:center;gap:4px;width:100%}.mcz-buho img{width:140px;height:auto;flex:none;transform-origin:50% 100%;filter:drop-shadow(0 5px 4px rgba(0,0,0,.4));animation:mczSuspiro 3s ease-in-out infinite}' +
       '@keyframes mczSuspiro{0%,100%{transform:none}50%{transform:scale(1.015,.975)}}' +
       '.mcz-globo{position:relative;flex:1;max-width:240px;margin-bottom:36px;padding:10px 14px;text-align:left;background:#1D1834;color:#EEEAF7;border:2px solid #2F284E;border-bottom:4px solid #FF4B4B;border-radius:16px;font:800 14px/1.35 Nunito,sans-serif}' +
+      'html.mc-astra .mcz-globo{border-bottom-color:#FF4FA3}html.mc-astra .mcz-globo b{color:#FF4FA3}html.mc-nova .mcz-globo{border-bottom-color:#C6E000}html.mc-nova .mcz-globo b{color:#C6E000}' +
       '.mcz-globo b{color:#FF6B6B;font-weight:900}.mcz-globo::before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:#1D1834;border:solid #2F284E;border-width:0 0 2px 2px;rotate:45deg;border-radius:0 0 0 4px}' +
       // Aviso de corazón ganado
       '.mcz-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:300;display:flex;align-items:center;gap:12px;background:#19142E;border:2px solid rgba(255,75,75,.45);color:#f2f2f2;border-radius:18px;padding:12px 18px 12px 14px;box-shadow:0 18px 40px rgba(0,0,0,.6);font:700 13.5px Nunito,Inter,sans-serif;transition:transform .35s ease,opacity .35s ease;max-width:calc(100vw - 32px)}' +
