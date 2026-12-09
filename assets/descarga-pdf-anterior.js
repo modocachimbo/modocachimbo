@@ -90,7 +90,9 @@
   var K_MODELO = 'mc_pdf_modelo';
   // Búhos de la portada (assets/buho/simulacro/<nombre>.webp): sale uno al azar en cada descarga.
   // grande: la imagen es ancha (el búho ocupa poco) y se dibuja más grande para que el búho mida lo mismo
-  var BUHOS = [{ n: 'nota20' }, { n: 'postulante' }, { n: 'portapapeles' }, { n: 'feliz20' }, { n: 'escalera', grande: 1.32 }];
+  // Ahora es la mascota del alumno (Nova o Astra, assets/buho/poses): de pie, alas abiertas o alas arriba
+  var BUHOS = [{ n: 1 }, { n: 2 }, { n: 3 }];
+  function srcBuho(bu) { return window.MCMascota ? MCMascota(bu.n) : RAIZ + 'assets/buho/poses/nova-' + bu.n + '.webp'; }
 
   /* ---------- Utilidades ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1039,7 +1041,7 @@
     return '<div class="tc' + M + (bu.grande ? ' anch' : '') + '"><div class="nb"><small>' + esc(d.etiqueta || 'TEMA') + '</small>' + nb + '</div>' +
       '<div class="tx"><small>' + esc(d.subtitulo || '') + '</small><h1 style="font-size:' + fs.toFixed(1) + 'px">' + esc(t) + '</h1>' +
       '<div class="ch">' + (d.chips || []).map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div></div>' +
-      '<img class="bu" src="' + esc(RAIZ + 'assets/buho/simulacro/' + bu.n + '.webp') + '" alt=""' + (bu.grande ? ' style="height:126px;right:6px;bottom:-2px"' : '') + '></div>';
+      '<img class="bu" src="' + esc(srcBuho(bu)) + '" alt=""' + (bu.grande ? ' style="height:126px;right:6px;bottom:-2px"' : '') + '></div>';
   }
   function hacerTema(A) {
     var d = A.doc, op = A.op, qs = todas(d.secciones);
@@ -1067,7 +1069,7 @@
     pg.el.classList.add(M === 1 ? 'pcla' : 'posc');
     pg.c.style.left = '0'; pg.c.style.top = '0'; pg.c.style.width = '100%'; pg.c.style.height = '100%';
     var bu = BUHOS[Math.floor(Math.random() * BUHOS.length)], g = bu.grande || 1;
-    var buho = '<img class="bu" src="' + esc(RAIZ + 'assets/buho/simulacro/' + bu.n + '.webp') + '" alt="" style="' +
+    var buho = '<img class="bu" src="' + esc(srcBuho(bu)) + '" alt="" style="' +
       (M === 1 ? 'right:7mm;bottom:-2mm;width:' + (74 * g).toFixed(1) + 'mm' : 'right:8mm;top:' + (104 + (g > 1 ? 14 : 0)) + 'mm;width:' + (80 * g).toFixed(1) + 'mm') + '">';
     var titulo = d.portada1 || 'Simulacro', nro = String(d.nro || ''), etq = d.nroEtq != null ? d.nroEtq : 'N.º';
     var tipo = d.tipoNom || d.subtitulo || '', ciclo = d.ciclo || 'Admisión UNJFSC';
@@ -1230,7 +1232,7 @@
         var pr = A.nuevaPagina();
         if (primera) {
           var bu = BUHOS[Math.floor(Math.random() * BUHOS.length)];
-          var ins = A.medir('<div class="ins' + M + '" style="height:' + ch + 'px"><div style="flex:1"><h4>Cómo imprimirlas</h4><ol><li>Imprime a <b>doble cara</b>, volteando por el <b>borde largo</b>.</li><li>Recorta por la línea punteada: detrás de cada pregunta queda su respuesta.</li><li>Las que ya te sabes, sepáralas; repasa el resto cada día.</li></ol></div><img src="' + esc(RAIZ + 'assets/buho/simulacro/' + bu.n + '.webp') + '" alt=""></div>', A.W);
+          var ins = A.medir('<div class="ins' + M + '" style="height:' + ch + 'px"><div style="flex:1"><h4>Cómo imprimirlas</h4><ol><li>Imprime a <b>doble cara</b>, volteando por el <b>borde largo</b>.</li><li>Recorta por la línea punteada: detrás de cada pregunta queda su respuesta.</li><li>Las que ya te sabes, sepáralas; repasa el resto cada día.</li></ol></div><img src="' + esc(srcBuho(bu)) + '" alt=""></div>', A.W);
           A.poner(pr, ins.el, 0, 0, A.W);
         }
         // Al imprimir a doble cara (borde largo), el reverso de cada tarjeta queda detrás de su frente

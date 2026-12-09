@@ -51,10 +51,6 @@
     // Búho: los disfraces de cada área ya acompañan en sus páginas, así que vienen con tu cuenta
     { id: 'buho-clasico', espacio: 'buho', nom: 'Nova', rareza: 'comun', regla: { tipo: 'gratis' }, desc: 'Nova, la mascota de Modo Cachimbo.' },
     { id: 'buho-antiguo', espacio: 'buho', nom: 'Antiguo', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, desc: 'El primer búho de Modo Cachimbo, el del logo. Solo lo tienen los veteranos.' },   // supabase/115: ya no viene con las cuentas nuevas
-    { id: 'buho-al-juarismi', espacio: 'buho', nom: 'Al-Juarismi', rareza: 'raro', regla: { tipo: 'gratis' }, img: 'matematica', area: 'Matemática', desc: 'El padre del álgebra. Te acompaña en Matemática.' },
-    { id: 'buho-cervantes', espacio: 'buho', nom: 'Cervantes', rareza: 'raro', regla: { tipo: 'gratis' }, img: 'comunicacion', area: 'Comunicación', desc: 'El autor del Quijote. Te acompaña en Comunicación.' },
-    { id: 'buho-einstein', espacio: 'buho', nom: 'Einstein', rareza: 'raro', regla: { tipo: 'gratis' }, img: 'ciencia-tecnologia', area: 'Ciencia y Tecnología', desc: 'El genio de la relatividad. Te acompaña en Ciencia y Tecnología.' },
-    { id: 'buho-inca', espacio: 'buho', nom: 'Inca', rareza: 'epico', regla: { tipo: 'gratis' }, img: 'ciencias-sociales', area: 'Ciencias Sociales', desc: 'Con mascaipacha y unku. Te acompaña en Ciencias Sociales.' },
     // Amigos del Búho (pj = personaje animado por capas, assets/buho/astra-datos.js). Solo de regalo (panel → Regalos)
     { id: 'buho-rosa', espacio: 'buho', nom: 'Astra', rareza: 'epico', regla: { tipo: 'gratis' }, pj: 'astra', foto: 'astra', desc: 'La mejor amiga de Nova. Mirada brillante, plumas magenta y siempre lista para celebrar.' },
     // Aspectos de Nova animados por capas (assets/buho/nova-urbano-datos.js). De regalo (panel → Regalos)

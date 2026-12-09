@@ -266,7 +266,12 @@
     return b && b.img ? b.img : b && b.id === 'buho-antiguo' && window.MCBuho ? 'antiguo' : null;
   }
   // Amigo del Búho que llevas puesto (Colección → El Búho y sus amigos; ej. 'astra'); vacío = el Búho
-  function compa() { var C = window.MCColeccion, b = C && C.item(C.puesto('buho')); return b && b.pj && window.MCBuhoAmigos && MCBuhoAmigos[b.pj] ? b.pj : ''; }
+  function compa() {
+    var C = window.MCColeccion, b = C && C.item(C.puesto('buho'));
+    if (b && b.pj && window.MCBuhoAmigos && MCBuhoAmigos[b.pj]) return b.pj;
+    // Con el búho de siempre: Astra si eres mujer, Nova si eres varón
+    return (!b || b.id === 'buho-clasico') && MCAuth.mascota && MCAuth.mascota() === 'astra' && window.MCBuhoAmigos && MCBuhoAmigos.astra ? 'astra' : '';
+  }
   function crearBuho(p) {
     var pj = compa(); if (pj) return MCBuhoVivo.crear(p, pj);
     var ar = disfraz();
@@ -315,12 +320,15 @@
   }
   pintarEscenario();
   if (window.MCColeccion) MCColeccion.alCambiar(pintarEscenario);
-  if (window.MCColeccion) MCColeccion.alCambiar(function () {
+  function repintarBuho() {
     var ar = disfraz() + '|' + compa(); if (ar === buhoPuesto) return;
     buhoPuesto = ar;
     var v = $('buho').querySelector('.mcb'); if (v) v.remove();
     $('buho').append(crearBuho('vivo'));
-  });
+  }
+  if (window.MCColeccion) MCColeccion.alCambiar(repintarBuho);
+  // Nova o Astra depende de tu perfil (sexo): se revisa cuando carga la sesión y tu perfil
+  MCAuth.listo.then(function () { repintarBuho(); MCAuth.perfil().then(repintarBuho, function () {}); }, function () {});
   function saludo() {
     var h = new Date().getHours(), s = h < 12 ? '¡Buenos días' : h < 19 ? '¡Buenas tardes' : '¡Buenas noches';
     return { t: s + (nombreAlumno ? ', <em>' + esc(nombreAlumno) + '</em>' : '') + '! ¿Qué estudiamos hoy?' };
