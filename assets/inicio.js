@@ -683,14 +683,26 @@
 '<path d="M49.5 40h7l1.6 11h-10.2z" fill="#FFC800" stroke="#8A5A00" stroke-width="2.2" stroke-linejoin="round"/><path d="M51.5 41h2.4l.6 8h-3.4z" fill="#FFF0A0"/>'+
 '<ellipse cx="32" cy="22" rx="4.2" ry="2.4" fill="#FFC800" stroke="#8A5A00" stroke-width="1.8"/></svg>';}
   var nIcoMod = 0;
+  // CPU | Ordinario: menú desplegable al lado del título «Mis cursos» (ahorra espacio)
+  function ddModo(modo) {
+    var d = $('modDD');
+    if (!d) {
+      d = document.createElement('details'); d.id = 'modDD'; d.className = 'mod-dd';
+      hTit.insertAdjacentElement('afterend', d);
+      d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.mundo[data-modo]'); if (b) { d.open = false; cursosDe(b.getAttribute('data-modo')); } });
+      document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    }
+    d.innerHTML = '<summary aria-label="Modalidad">' + (modo === 'cpu' ? icoCPU(++nIcoMod) : icoORD(++nIcoMod)) + '<b>' + (modo === 'cpu' ? 'CPU' : 'Ordinario') + '</b><svg class="dd-fl" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>' +
+      '<div class="mod-dd-menu">' +
+      '<button type="button" class="mundo' + (modo === 'cpu' ? ' on' : '') + '" data-modo="cpu">' + icoCPU(++nIcoMod) + '<span><b>CPU</b><small>Libros del ciclo</small></span></button>' +
+      '<button type="button" class="mundo' + (modo === 'ordinario' ? ' on' : '') + '" data-modo="ordinario">' + icoORD(++nIcoMod) + '<span><b>Ordinario</b><small>Temas del prospecto</small></span><i class="nv-b">BETA</i></button></div>';
+  }
   function cursosDe(modo, callado) {
     modoCursos = modo;
     try { localStorage.setItem('mc_mundo', modo); } catch (e) {}
     hSub.textContent = modo === 'ordinario' ? 'Ordinario: entra a un curso y estudia con los temas del prospecto.' : 'CPU: elige un área o entra directo a un curso.';
-    hLista.innerHTML = '<nav class="mundos mod-barra" aria-label="Modalidad">' +
-      '<button type="button" class="mundo' + (modo === 'cpu' ? ' on' : '') + '" data-modo="cpu">' + icoCPU(++nIcoMod) + '<span><b>CPU</b><small>Libros del ciclo</small></span></button>' +
-      '<button type="button" class="mundo' + (modo === 'ordinario' ? ' on' : '') + '" data-modo="ordinario">' + icoORD(++nIcoMod) + '<span><b>Ordinario</b><small>Temas del prospecto</small></span><i class="nv-b">BETA</i></button></nav>' +
-      $('tplAreas').innerHTML;
+    ddModo(modo);
+    hLista.innerHTML = $('tplAreas').innerHTML;
     if (modo === 'ordinario') Array.prototype.forEach.call(hLista.querySelectorAll('.tfijos'), function (t) { if (t.classList.contains('rglobal')) t.remove(); else t.setAttribute('href', 'temas-fijos.html?mod=ordinario'); });   // el Repaso global es del CPU
     pintarAreas();
     if (!callado) sonar('toque');
@@ -740,6 +752,7 @@
   // Flashcards: cómo se juega, en tres pasos, arriba de los cursos
   var FC_COMO = '<ol class="fc-como"><li><b>1</b><span>Lee la pregunta y <em>voltea</em> la tarjeta</span></li><li><b>2</b><span>Marca si <em>ya te la sabes</em> o si toca repasar</span></li><li><b>3</b><span>Las que fallas <em>vuelven a salir</em> hasta que las domines</span></li></ol>';
   function abrirHoja(cual) {
+    var dd = $('modDD'); if (dd) dd.remove();
     hFondo.classList.remove('full'); document.body.classList.remove('en-cursos');
     hFondo.classList.remove('ex', 'fc'); document.body.classList.remove('en-examenes', 'en-flashcards');
     if (cual === 'cursos') {
