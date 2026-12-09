@@ -451,9 +451,6 @@
   .lista .rep.ver { margin-left: auto; padding: 9px; }
   .lista .rep.ver span { display: none; }
   .lista .rep.ver + .rep { margin-left: 0; }
-  .lista .rep.err svg { color: var(--bad); }
-  .lista .rep.err em, .lista .rep.err i { font-style: normal; } .lista .rep.err i { display: none; }
-  @media (max-width: 420px) { .lista .rep.err span { display: inline; } .lista .rep.err em { display: none; } .lista .rep.err i { display: inline; } .lista .rep.err { padding: 9px 10px; gap: 5px; } }
   #misSim { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
   #misSim::-webkit-scrollbar { display: none; }
   @media (min-width: 821px) {
@@ -1917,11 +1914,11 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
   $('verSim').addEventListener('click', e => { if (e.target === $('verSim')) $('verSim').close(); });
   $('misSim').addEventListener('click', e => {
     const b = e.target.closest('[data-ver]'); if (!b) return;
-    abrirVer(b.dataset.ver, b.dataset.nom, b.hasAttribute('data-escanear'), b.hasAttribute('data-errores'));
+    abrirVer(b.dataset.ver, b.dataset.nom, b.hasAttribute('data-escanear'));
   });
   // Ver un simulacro: sus intentos, su PDF con ficha óptica y el escáner
   let VER = null;   // { id, sim, preguntas (orden original), orden (orden del PDF) }
-  function abrirVer(id, nom, escanear, errores) {
+  function abrirVer(id, nom, escanear) {
     VER = { id };
     $('verRev').hidden = true; $('verSimL').hidden = false; $('verSim').classList.remove('ancho');
     $('verSimTit').textContent = nom;
@@ -1930,9 +1927,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
     $('verSimPdf').innerHTML = ''; $('escaner').hidden = true; $('escaner').innerHTML = '';
     $('verSimL').innerHTML = '<li class="vacia">Cargando…</li>';
     $('verSim').showModal();
-    const ints = pintarIntentos(id);
+    pintarIntentos(id);
     const listo = VER.listo = cargarVer(id);
-    if (errores) ints.then(L => verErrores(L.findIndex(x => Array.isArray(x.respuestas)), L), () => {});
     activarVer(escanear ? $('verSimEsc') : null);
     if (escanear) listo.then(() => empezarEscaner(), () => {});
   }
@@ -2141,7 +2137,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
         caja.innerHTML = L.map(s => '<li><span class="mejor"><b>' + num1(+s.mejor || 0) + '</b><small>mejor</small></span><div><b>' + esc(s.nombre) + (s.libre ? '<span class="etq">Libre</span>' : s.personalizado ? '<span class="etq">Personalizado</span>' : '') + (PAPEL[s.id] ? '<span class="etq pdf">PDF</span>' : '') + '</b><small>' + esc((s.ciclos || []).join(', ')) + ' · ' +
           s.intentos + (s.intentos === 1 ? ' intento' : ' intentos') + ' · ' + fecha(s.actualizado) + '</small></div>' +
           '<button type="button" class="btn sec mini rep ver" data-ver="' + esc(s.id) + '" data-nom="' + esc(s.nombre) + '" aria-label="Ver intentos de ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Ver</span></button>' +
-          '<button type="button" class="btn sec mini rep err" data-ver="' + esc(s.id) + '" data-nom="' + esc(s.nombre) + '" data-errores aria-label="Ver errores de ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span><em>Ver errores</em><i>Errores</i></span></button>' + '</li>').join('');
+          (PAPEL[s.id] ? '<button type="button" class="btn sec mini rep esc" data-ver="' + esc(s.id) + '" data-nom="' + esc(s.nombre) + '" data-escanear aria-label="Escanear la ficha de ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span>Escanear</span></button>'
+            : '<a class="btn sec mini rep" href="simulacro.html?repetir=' + encodeURIComponent(s.id) + '" aria-label="Repetir ' + esc(s.nombre) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/></svg><span>Repetir</span></a>') + '</li>').join('');
       })
       .catch(() => { caja.innerHTML = '<li class="vacia">No se pudo cargar tu lista.</li>'; });
   }
