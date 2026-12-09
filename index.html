@@ -1703,6 +1703,21 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 :root[data-modo="claro"] .mx-fab { background: linear-gradient(160deg, #2BC447, #12922A) !important; color: #FFFFFF !important; box-shadow: 0 4px 0 #0B6B1C, 0 10px 22px rgba(22,168,43,.30) !important; border: 2px solid #FFFFFF !important; }
 :root[data-modo="claro"] .mx-fab .mx-demo { background: #FFCD00 !important; color: #13322C !important; border: 2px solid #FFFFFF; }
 :root[data-modo="claro"] .mce-btn { background: #FFFFFF !important; color: #13322C !important; border: 1px solid #E2E4E8 !important; box-shadow: 0 4px 12px rgba(19,50,44,.12) !important; }
+/* Claro: Cachimbo Music (reproductor claro, verde hoja en vez de lima) */
+:root[data-modo="claro"] .mx { --lima: #16A82B; --fondo:#FFFFFF; --vidrio:rgba(255,255,255,.94); --linea:rgba(19,50,44,.10); --t:#13322C; --t2:#3D4F4A; --t3:#5B6B67; }
+:root[data-modo="claro"] .mx .mx-panel { background: linear-gradient(color-mix(in srgb, var(--tinte) 22%, #fff) 0%, #FFFFFF 46%) !important; color:#13322C; box-shadow: 0 20px 50px rgba(19,50,44,.22); border:1px solid #E2E4E8; }
+:root[data-modo="claro"] .mx .mx-panel b, :root[data-modo="claro"] .mx .mx-panel h2, :root[data-modo="claro"] .mx .mx-panel h3 { color: inherit; }
+:root[data-modo="claro"] .mx .mx-mini { background: rgba(255,255,255,.96); color:#13322C; }
+:root[data-modo="claro"] .mx .mx-ctl .g, :root[data-modo="claro"] .mx .mx-mi button { background: #16A82B !important; color: #FFFFFF !important; box-shadow: 0 4px 0 #0B6B1C, 0 8px 24px rgba(22,168,43,.30) !important; }
+:root[data-modo="claro"] .mx .mx-envivo { background: rgba(22,168,43,.14); }
+:root[data-modo="claro"] .mx .mx-fila.on { background: rgba(22,168,43,.10); }
+:root[data-modo="claro"] .mx .mx-loc-add { border-color: rgba(22,168,43,.5); }
+:root[data-modo="claro"] .mx .mx-demo2 { background: #FFCD00 !important; color: #13322C !important; }
+:root[data-modo="claro"] .mx .mx-letra, :root[data-modo="claro"] .mx .mx-letra p { color: #5B6B67; }
+:root[data-modo="claro"] .mx .mx-letra.sinc[data-r="letra"] p.on, :root[data-modo="claro"] .mx .mx-letra p.on { color: #13322C !important; text-shadow: 0 0 18px rgba(22,168,43,.35); }
+:root[data-modo="claro"] .mx .mx-seg .on { color: #A65400 !important; }
+:root[data-modo="claro"] .mx.chico.sonando .mx-mini { animation-name: mxLateClaro; box-shadow: 0 0 0 3px #16A82B, 0 10px 22px rgba(19,50,44,.18); }
+@keyframes mxLateClaro { 50% { box-shadow: 0 0 0 6px rgba(22,168,43,.35), 0 10px 22px rgba(19,50,44,.18); } }
 /* Claro: pie de página */
 :root[data-modo="claro"] footer .footer-brand .dot { background: #16A82B; box-shadow: 0 0 0 3px rgba(22,168,43,.18); }
 :root[data-modo="claro"] footer .footer-brand span { color: #13322C; }
