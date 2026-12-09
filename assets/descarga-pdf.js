@@ -93,7 +93,7 @@
   var GRANDE = { nova: [1.0, 1.45, 1.09, 1.21, 1.28, 1, 1.19, 1.13, 1.35], astra: [1.34, 1.0, 1.41, 1.07, 1.23, 1.1, 1.4, 1.26, 1.35] };
   function mascota() { return window.MCAuth && MCAuth.mascota ? MCAuth.mascota() : 'nova'; }
   var BUHOS = { length: 9 };
-  for (var bi = 0; bi < 9; bi++) (function (k) { Object.defineProperty(BUHOS, k, { get: function () { var m = mascota(), g = GRANDE[m][k]; return { m: m, n: k + 1, grande: g > 1.15 ? g : 0 }; } }); })(bi);
+  for (var bi = 0; bi < 9; bi++) (function (k) { Object.defineProperty(BUHOS, k, { get: function () { var m = mascota(), g = GRANDE[m][k]; return { m: m, n: k + 1, grande: 0 }; } }); })(bi);
   function srcBuho(bu) { return RAIZ + 'assets/buho/simulacro/' + bu.m + '-' + bu.n + '.webp'; }
 
   /* ---------- Utilidades ---------- */
