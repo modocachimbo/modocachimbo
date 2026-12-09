@@ -256,6 +256,8 @@
   .modo.on[data-modo="estilo"] { background: linear-gradient(180deg, #d8f040, #C6E000); border-color: #8fa300; color: #14101f; box-shadow: 0 0 22px rgba(198,224,0,.35); }
   .modo.on[data-modo="rangos"] { background: linear-gradient(180deg, #c48cff, #8A36E0); border-color: #5a1fc4; color: #fff; box-shadow: 0 0 22px rgba(165,92,255,.45); }
   @media (max-width: 700px) { .modo { height: 50px; font-size: 20px; gap: 8px; } .modo svg { width: 22px; height: 22px; } .modo .m-em { width: 28px; height: 28px; } }
+  /* Celular chico (360 px): las 3 pestañas entran sin salirse de la pantalla */
+  @media (max-width: 400px) { .modos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .modo { font-size: 16px; gap: 5px; padding: 0 6px; } .modo svg { width: 18px; height: 18px; } .modo .m-em { width: 24px; height: 24px; } }
 
   /* Así te ves: solo lo que hace falta según la pestaña */
   .puesto .p-tarj { display: none; }
