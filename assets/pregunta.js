@@ -1441,8 +1441,20 @@
   st2.textContent = '.qtext :is(strong,b),.question :is(strong,b),.option :is(strong,b),.opt-row :is(strong,b),.mcq-p :is(strong,b),.cara :is(strong,b){font-weight:1000;color:#fff}' +
     '.mcq-cortas.mcq-c2{grid-template-columns:repeat(2,minmax(0,1fr))}.mcq-cortas.mcq-c1{grid-template-columns:minmax(0,1fr)}';
   document.head.appendChild(st2);
+  // ¿El texto de la alternativa se partió en dos líneas? (KaTeX baja de línea sin desbordar)
+  function partida(h) {
+    var cs = [], fs = parseFloat(getComputedStyle(h).fontSize) || 16;
+    var add = function (r) { if (r.width && r.height) cs.push(r.top + r.height / 2); };
+    [].forEach.call(h.querySelectorAll('.katex-html > .base'), function (b) { add(b.getBoundingClientRect()); });
+    var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null), n, rg = document.createRange();
+    while ((n = w.nextNode())) {
+      if (!n.nodeValue.trim() || (n.parentElement && n.parentElement.closest('.katex'))) continue;
+      rg.selectNodeContents(n); [].forEach.call(rg.getClientRects(), add);
+    }
+    return cs.length > 1 && Math.max.apply(null, cs) - Math.min.apply(null, cs) > fs * 0.8;
+  }
   function noCabe(lista) {
-    return [].some.call(lista.children, function (h) { return h.scrollWidth > h.clientWidth + 1; });
+    return [].some.call(lista.children, function (h) { return h.scrollWidth > h.clientWidth + 1 || partida(h); });
   }
   // Las columnas se deciden una vez por pregunta y ancho: al tocar una alternativa
   // (cambia el alto) o al marcar (sale ✓/✗) NO se recalculan, así no se mueven las claves
