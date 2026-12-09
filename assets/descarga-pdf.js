@@ -470,7 +470,7 @@
       '.mcpdf .tc1 .tx small{font:900 10px Nunito,Arial;letter-spacing:.2em;text-transform:uppercase;color:var(--o)}' +
       '.mcpdf .tc1 h1{margin:4px 0 9px;font:800 34px/1 ' + BC + ';text-transform:uppercase;color:#1B2A4A;letter-spacing:.02em}' +
       '.mcpdf .tc1 .ch span{display:inline-block;font:800 9.5px Nunito,Arial;letter-spacing:.1em;text-transform:uppercase;border:1.3px solid var(--c);color:var(--o);background:var(--s);border-radius:99px;padding:2px 10px 3px;margin-right:6px}' +
-      '.mcpdf .tc1 .bu,.mcpdf .tc2 .bu{position:absolute;right:14px;bottom:-4px;height:132px;width:auto;z-index:1}' +
+      '.mcpdf .tc1 .bu,.mcpdf .tc2 .bu{position:absolute;right:14px;bottom:4px;height:114px;width:auto;z-index:1}' +
       '.mcpdf .tc1:after{content:"";position:absolute;right:-22px;bottom:-78px;width:210px;height:170px;border-radius:50%;background:#A8D81E;opacity:.9}' +
       '.mcpdf .tc1:before{content:"";position:absolute;right:150px;top:-40px;width:90px;height:90px;border-radius:50%;border:14px solid rgba(122,170,0,.16)}' +
       '.mcpdf .tc2{position:relative;display:flex;align-items:center;gap:20px;background:#0E1A31;color:#fff;border-radius:16px;overflow:hidden;min-height:126px;padding:16px 160px 22px 24px}' +
@@ -482,6 +482,8 @@
       '.mcpdf .tc2 h1{margin:4px 0 9px;font:800 34px/1 ' + BC + ';text-transform:uppercase;color:#fff;letter-spacing:.02em}' +
       '.mcpdf .tc2 .ch span{display:inline-block;font:800 9.5px Nunito,Arial;letter-spacing:.1em;text-transform:uppercase;border:1.3px solid #C5F209;color:#C5F209;border-radius:99px;padding:2px 10px 3px;margin-right:6px}' +
       '.mcpdf .tc1 .nb .ic,.mcpdf .tc2 .nb .ic{display:block;width:52px;height:52px;margin-top:6px}.mcpdf .tc1 .nb .ic svg,.mcpdf .tc2 .nb .ic svg{width:100%;height:100%}.mcpdf .tc2 .nb .ic svg{fill:#C5F209}.mcpdf .tc2 .nb .ic svg *{fill:#C5F209}' +
+      '.mcpdf .tc1.rosa{background:linear-gradient(100deg,#fff 30%,#FDE6F2 72%,#FBCFE6 100%)}.mcpdf .tc1.rosa:after{background:#FF9ACD}.mcpdf .tc1.rosa:before{border-color:rgba(255,79,163,.16)}' +
+      '.mcpdf .tc2.rosa:before{background:#FF4FA3}.mcpdf .tc2.rosa .nb small{color:#FF4FA3}.mcpdf .tc2.rosa .ch span{border-color:#FF4FA3;color:#FF4FA3}.mcpdf .tc2.rosa .nb .ic svg,.mcpdf .tc2.rosa .nb .ic svg *{fill:#FF4FA3}' +
       '.mcpdf .tc2 .bu{z-index:1}.mcpdf .tc1.anch .tx{padding-right:215px}.mcpdf .tc2.anch{padding-right:225px}' +
       '.mcpdf .tm1{display:flex;align-items:center;gap:8px;margin:3px 0 1px}.mcpdf .tm1:before,.mcpdf .tm1:after{content:"";flex:1;height:1.2px;background:var(--c);opacity:.35}' +
       '.mcpdf .tm1 span{font:800 12.5px/1.15 ' + BC + ';letter-spacing:.12em;text-transform:uppercase;color:var(--o);border:1.2px solid var(--c);border-radius:99px;padding:1px 12px 2.4px;background:#fff;text-align:center;max-width:82%}' +
@@ -1085,7 +1087,7 @@
     var t = String(d.titulo || ''), fs = t.length > 22 ? Math.max(20, 34 * 22 / t.length) : 34;
     // Sin número (Fijas): en su lugar va el ícono del área
     var nb = d.numero ? '<b>' + esc(d.numero) + '</b>' : '<i class="ic">' + (ICONOS[d.area] || '') + '</i>';
-    return '<div class="tc' + M + (bu.grande ? ' anch' : '') + '"><div class="nb"><small>' + esc(d.etiqueta || 'TEMA') + '</small>' + nb + '</div>' +
+    return '<div class="tc' + M + (bu.grande ? ' anch' : '') + (bu.m === 'astra' ? ' rosa' : '') + '"><div class="nb"><small>' + esc(d.etiqueta || 'TEMA') + '</small>' + nb + '</div>' +
       '<div class="tx"><small>' + esc(d.subtitulo || '') + '</small><h1 style="font-size:' + fs.toFixed(1) + 'px">' + esc(t) + '</h1>' +
       '<div class="ch">' + (d.chips || []).map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div></div>' +
       '<img class="bu" src="' + esc(srcBuho(bu)) + '" alt=""' + (bu.grande ? ' style="height:126px;right:6px;bottom:-2px"' : '') + '></div>';
