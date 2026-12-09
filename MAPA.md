@@ -8,7 +8,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - perfil.html — Mi perfil · amigos.html — Amigos · coleccion.html — Mi colección
 - tienda.html — Tienda (diamantes, skins) · precios.html — Planes Premium · yape.html — Recarga Yape
 - descargas.html — Descargas PDF · biblioteca.html — Biblioteca
-- duelo.html — Duelos (crear, unirse, cartas) · simulacro.html — Simulacro (ranking, escáner de ficha)
+- duelo.html — Duelos (crear, unirse, cartas) · simulacro.html — Simulacro (ranking, escáner de ficha, Ver errores)
 - clanes.html — Clanes · sala-clan.html — Sala de clan · guerra.html — Guerra de clanes
 - arcade.html — Arcade (mapa de niveles) · arcade-retos.html — Retos de un nivel
 - repaso-mixto.html — Repaso mixto por ciclos · falladas.html — Repasar mis falladas
@@ -163,9 +163,9 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
   duelos v3/6 jugadores/comodines(111–118), tienda(127–133), xp-sin-internet(139)
 - 141–159: Yape (recargas, semiauto, telegram, planes, panel, IA, operación), diamantes-códigos(144),
   planes y paquetes PDF(146–149), partida-en-cuenta(148)
-- 160–198: temporadas T3–T5, skins/aspectos (163–165,170,195–198), cupones(169), equipos(171,176),
+- 160–199: temporadas T3–T5, skins/aspectos (163–165,170,195–198), cupones(169), equipos(171,176),
   yape(168,172–173,178), códigos en supabase(177), música(179–180), devolver-descarga(181),
-  duelo(175,182), simulacro(174,183), diamantes gratis(184), ofertas/precios(185–189),
+  duelo(175,182), simulacro(174,183,199 respuestas para Ver errores), diamantes gratis(184), ofertas/precios(185–189),
   referidos(191–193), permisos-ayudantes(194)
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
