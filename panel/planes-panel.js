@@ -193,7 +193,7 @@ function renderPlanes(errores) {
     <div class="pcard pl-card pl-sec" data-pt="planes">
       <label class="pl-sw"><input type="checkbox" data-g="preventa" data-k="activa" ${P.activa ? 'checked' : ''}> Preventa: descuento en Amatista y Leyenda (mensual o 3 meses)</label>
       <div class="pl-cuatro">
-        <div><label class="fld">Descuento (%) <span class="hint">se redondea a .90</span></label><input class="inp" type="number" min="1" max="90" step="0.01" data-g="preventa" data-k="pct" value="${P.pct == null ? 20 : P.pct}"></div>
+        <div><label class="fld">Descuento (%)</label><input class="inp" type="number" min="1" max="90" step="0.01" data-g="preventa" data-k="pct" value="${P.pct == null ? 20 : P.pct}"></div>
         <div><label class="fld">Ciclo</label><input class="inp" maxlength="12" data-g="preventa" data-k="ciclo" value="${esc(P.ciclo)}"></div>
         <div><label class="fld">Hasta <span class="hint">ej. 30/11</span></label><input class="inp" maxlength="20" data-g="preventa" data-k="hasta" value="${esc(P.hasta)}"></div>
         <div><label class="fld">Primeros <span class="hint">alumnos · 0 = sin tope</span></label><input class="inp" type="number" min="0" data-g="preventa" data-k="cupos" value="${+P.cupos || 0}"></div>

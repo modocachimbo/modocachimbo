@@ -158,15 +158,15 @@
     if (pq) { var q = (p.paquetes || []).filter(function (x) { return +x.n === +pq[1]; })[0]; m = q ? +q.precio || 0 : 0; }
     else m = +p[periodo] || 0;
     var pv = cfg.preventa || {};
-    // Preventa: % en Amatista y Leyenda, redondeado hacia abajo a .90 (igual que supabase/147)
+    // Preventa: % en Amatista y Leyenda, precio exacto sin redondear (igual que supabase/201)
     var pp = +(pv.pct == null ? 20 : pv.pct);
     if ((id === 'total' || id === 'area') && pv.activa && pp >= 1 && pp <= 90 && m > 0) {
-      var r = Math.floor(m * (100 - pp) / 100 - 0.9 + 1e-6) + 0.9;
+      var r = Math.round(m * (100 - pp)) / 100;
       if (r > 0) return { monto: Math.round(r * 100) / 100, antes: m, preventa: true };
     }
     var dp = Math.max(oferta(cfg, 'general'), pq ? oferta(cfg, 'pdf') : ofertaPlan(cfg, id, periodo));
-    // Con oferta se redondea hacia abajo a .90 (10.32 → 9.90), igual que supabase/188
-    if (dp > 0 && m > 0) { var o = Math.floor(m * (100 - dp) / 100 - 0.9 + 1e-6) + 0.9; if (o <= 0) o = m * (100 - dp) / 100; return { monto: Math.round(o * 100) / 100, antes: m, preventa: false }; }
+    // Con oferta: precio exacto sin redondear (5.00 con -50 % → 2.50), igual que supabase/201
+    if (dp > 0 && m > 0) return { monto: Math.round(m * (100 - dp)) / 100, antes: m, preventa: false };
     return { monto: m, antes: null, preventa: false };
   }
 
