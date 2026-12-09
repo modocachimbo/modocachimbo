@@ -5,9 +5,10 @@
    que se dibuje la página. auth.js confirma después con Supabase.
    ========================================================= */
 (function () {
-  // La web va siempre en modo oscuro (ya no hay botón de modo claro)
-  document.documentElement.setAttribute('data-modo', 'oscuro');
-  try { localStorage.removeItem('mc-modo'); } catch (e) {}
+  // Modo oscuro siempre, salvo la beta del foco (admin + influencers, assets/foco.js)
+  var m = 'oscuro';
+  try { localStorage.removeItem('mc-modo'); if (localStorage.getItem('mc-modo-beta') === 'claro') m = 'claro'; } catch (e) {}
+  document.documentElement.setAttribute('data-modo', m);
 })();
 (function () {
   window.MC_PRIVADA = true;

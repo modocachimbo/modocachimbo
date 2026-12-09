@@ -67,6 +67,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/duelo-invita.js — Invitaciones a duelos de tus amigos
 - assets/errores.js — Botón de errores de hoy
 - assets/examenes.css — estilos de la página (ver nombre)
+- assets/foco.js — Foco antiguo (BETA, admin + influencers) en el escenario del inicio: jalar la cadenita cambia modo claro/oscuro (localStorage mc-modo-beta)
 - assets/ficha-optica.js — Lector de la ficha óptica (foto → respuestas)
 - assets/frases.js — Frase del día en el saludo del inicio
 - assets/guardia.js — Páginas solo para alumnos con sesión
