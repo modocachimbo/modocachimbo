@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<style>/* Mientras carga: todo negro (sin flash blanco ni marcos) */html,body{background:#0B0818}</style>
 <script>/* Dirección limpia: modocachimbo.com/perfil (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* Vuelve de un área ("← Mis cursos"): la hoja se ve desde el primer momento, sin mostrar antes el inicio */ if (location.hash === '#mis-cursos' || location.hash === '#examenes' || location.hash === '#flashcards') document.documentElement.classList.add('mc-abre-cursos');</script>
@@ -40,6 +41,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;0,1000;1,800;1,900&family=Sora:wght@700;800&family=Lilita+One&display=swap">
 <link rel="stylesheet" href="assets/buho/buho.css">
+<link rel="stylesheet" href="assets/tarjeta-jugador.css?v=7">
 <style>
   :root {
     --bg: #0B0818;
@@ -1858,7 +1860,7 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 </template>
 
 <script src="assets/rango.js"></script>
-<script src="assets/coleccion.js?v=225"></script>
+<script src="assets/coleccion.js?v=226"></script>
 <script src="assets/tarjeta-perfil.js?v=211"></script>
 <script src="assets/buho/buho-datos.js"></script>
 <script src="assets/buho/astra-datos.js"></script>
