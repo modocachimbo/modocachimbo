@@ -166,7 +166,7 @@
     }
     var dp = Math.max(oferta(cfg, 'general'), pq ? oferta(cfg, 'pdf') : ofertaPlan(cfg, id, periodo));
     // Con oferta: precio exacto sin redondear (5.00 con -50 % → 2.50), igual que supabase/201
-    if (dp > 0 && m > 0) return { monto: Math.round(m * (100 - dp)) / 100, antes: m, preventa: false };
+    if (dp > 0 && m > 0) return { monto: Math.round(m * (100 - dp)) / 100, antes: m, preventa: false, semana: semana(cfg, id, periodo) };
     return { monto: m, antes: null, preventa: false };
   }
 
@@ -190,6 +190,10 @@
     return okP && okD;
   }
   function ofertaPlan(cfg, id, periodo) { return aplica(cfg, id, periodo) ? oferta(cfg, 'planes') : 0; }
+  // Oferta en Planes con «solo 1 semana»: el plan de 2 semanas sale tachado y dura 7 días (igual que supabase/201)
+  function semana(cfg, id, periodo) {
+    return periodo === 'quince' && (id === 'area' || id === 'total') && !!((cfg.ofertas || {}).planes || {}).semana && ofertaPlan(cfg, id, periodo) > 0;
+  }
   // Precio de una recarga de diamantes en S/ (igual que supabase/185 · yape_paquete)
   function recarga(cfg, soles) {
     var dp = Math.max(oferta(cfg, 'general'), oferta(cfg, 'diamantes'));
@@ -204,5 +208,5 @@
     return l.sort(function (a, b) { return b.pct - a.pct; });
   }
   window.MCPlanes = { base: function () { return copia(BASE); }, mezclar: mezclar, cargar: cargar, guardado: guardado, precio: precio,
-    oferta: oferta, ofertaPlan: ofertaPlan, aplica: aplica, vigente: vigente, recarga: recarga, vigentes: vigentes };
+    oferta: oferta, ofertaPlan: ofertaPlan, semana: semana, aplica: aplica, vigente: vigente, recarga: recarga, vigentes: vigentes };
 })();

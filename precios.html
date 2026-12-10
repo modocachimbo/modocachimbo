@@ -481,7 +481,7 @@
       (p.top ? '<span class="tag">' + (x.preventa ? 'Preventa' : 'El más completo') + '</span>' : '') +
       '<div class="cab"><span class="ic"><svg class="i" viewBox="0 0 24 24">' + ICO[p.id] + '</svg></span><span class="nom"><h2>' + esc(p.rango || p.nombre) + '</h2>' + (p.rango ? '<small>' + esc(p.nombre) + '</small>' : '') + '</span></div>' +
       '<p class="sub">' + esc(p.sub) + '</p>' +
-      '<div class="precio">' + (precio && x.antes ? '<s>' + sol(x.antes) + '</s>' : '') + '<b>' + (precio ? sol(precio) : 'S/ 0') + '</b><span>' + (precio ? ({ quince: '/ 2 semanas', mes: '/ mes', ciclo: '/ 3 meses' })[periodo] : 'para siempre') + '</span></div>' +
+      '<div class="precio">' + (precio && x.antes ? '<s>' + sol(x.antes) + '</s>' : '') + '<b>' + (precio ? sol(precio) : 'S/ 0') + '</b><span>' + (precio ? (x.semana ? '/ <s>2 semanas</s> 1 semana' : ({ quince: '/ 2 semanas', mes: '/ mes', ciclo: '/ 3 meses' })[periodo]) : 'para siempre') + '</span></div>' +
       (precio ? '<div class="chips">' + (x.preventa ? '<i class="of">Preventa -' + esc(+CFG.preventa.pct || 20) + '%</i>' : (x.oferta !== false && x.antes && pctOf(p.id) ? '<i class="of">Oferta -' + pctOf(p.id) + '%</i>' : '')) +
         (x.cupon ? '<i class="cu">Cupón ' + esc(x.cupon) + ' -' + esc(+CUP.pct) + '%</i>' : '') + '</div>' : '') +
       '<div class="ahorro">' + ahorro + '</div>' +
@@ -605,7 +605,7 @@
     var an = AREAS.filter(function (x) { return x[0] === area; })[0];
     var cu = vale(id) ? CUP.codigo : null;
     if (per) return MCYapePlan.abrir({ plan: id, periodo: per, color: COLOR_X[id], nombre: p.nombre + ' · ' + per.slice(1) + ' al día', precio: cupo(id, MCPlanes.precio(CFG, id, per)).monto, cupon: cu }), true;
-    MCYapePlan.abrir({ plan: id, periodo: periodo, area: id === 'area' ? area : null, color: COLOR[id] || COLOR_X[id], cupon: cu,
+    MCYapePlan.abrir({ plan: id, periodo: periodo, area: id === 'area' ? area : null, color: COLOR[id] || COLOR_X[id], cupon: cu, semana: MCPlanes.semana(CFG, id, periodo),
       nombre: id === 'area' ? 'Plan ' + (p.rango || '') + ' · ' + an[1] : id === 'total' ? 'Plan ' + (p.rango ? p.rango + ' · ' : '') + p.nombre : p.nombre, precio: pr(id).monto });
     return true;
   }

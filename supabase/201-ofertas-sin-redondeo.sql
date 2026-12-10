@@ -1,4 +1,5 @@
 -- 201 · Ofertas y preventa de Planes/PDF: precio exacto, sin redondear a .90 (antes 5.00 con -50 % salía 1.90).
+--       Y la Oferta en Planes puede marcar «solo 1 semana»: el plan de 2 semanas dura 7 días.
 -- Copia de yape_plan_precio de 188 con ese cambio. Pegar a mano en Supabase; se puede correr dos veces.
 
 create or replace function public.yape_plan_precio(p_plan text, p_periodo text, p_area text)
@@ -9,7 +10,7 @@ declare
   pl jsonb; x text; m numeric; pv jsonb := coalesce(v -> 'preventa', '{}'::jsonb); de jsonb := coalesce(v -> 'descuento', '{}'::jsonb);
   areas text[] := array['matematica', 'ciencia-tecnologia', 'comunicacion', 'ciencias-sociales'];
   nom text[] := array['Matemática', 'Ciencia y Tecnología', 'Comunicación', 'Ciencias Sociales'];
-  k integer; nombre text; extra boolean := p_plan = 'descarga'; pct numeric; paq jsonb; n integer;
+  k integer; nombre text; extra boolean := p_plan = 'descarga'; pct numeric; paq jsonb; n integer; semana boolean := false;
 begin
   if not (p_plan in ('area', 'total') or extra) then return; end if;
   if (p_plan in ('area', 'total') and p_periodo not in ('quince', 'mes', 'ciclo')) or (extra and coalesce(p_periodo, '') !~ '^p\d{1,3}$') then return; end if;
@@ -46,6 +47,10 @@ begin
     if pct > 0 then antes := m; m := round(m * (100 - pct) / 100, 2); end if;
   end if;
   dias := case p_periodo when 'ciclo' then 90 when 'quince' then 14 else 30 end;
+  -- Oferta en Planes con «solo 1 semana» (ofertas.planes.semana): el plan de 2 semanas dura 7 días
+  semana := p_periodo = 'quince' and p_plan in ('area', 'total') and coalesce(v -> 'ofertas' -> 'planes' ->> 'semana', 'false') = 'true'
+            and public.oferta_aplica(p_plan, p_periodo) and public.oferta_pct('planes') > 0;
+  if semana then dias := 7; end if;
   if p_plan = 'area' then
     k := array_position(areas, p_area);
     if k is null then return; end if;
@@ -55,7 +60,7 @@ begin
     producto := case p_plan when 'total' then 'TODO-VIP,offline-VIP' else 'descarga-VIP' end;
     nombre := case p_plan when 'total' then 'Plan Leyenda' else 'Descargas PDF' end;
   end if;
-  detalle := nombre || ' · ' || case when extra then n || ' al día, 30 días' when p_periodo = 'quince' then '2 semanas' when p_periodo = 'mes' then '1 mes' else '3 meses' end;
+  detalle := nombre || ' · ' || case when extra then n || ' al día, 30 días' when p_periodo = 'quince' and semana then '1 semana (oferta)' when p_periodo = 'quince' then '2 semanas' when p_periodo = 'mes' then '1 mes' else '3 meses' end;
   monto := round(m, 2);
   return next;
 end $$;

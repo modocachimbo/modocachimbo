@@ -121,14 +121,15 @@ function plOfFila(k, t, d) {
       ${k === 'doble' ? '' : `<div><label class="fld">Descuento (%)</label><input class="inp" type="number" min="1" max="90" step="0.01" ${at} data-k="pct" value="${o.pct || 10}"></div>`}
       <div><label class="fld">Texto</label><input class="inp" maxlength="50" ${at} data-k="texto" value="${esc(o.texto || '')}"></div>
       <div><label class="fld">Hasta <span class="hint">vacío = sin fecha</span></label><input class="inp" type="date" ${at} data-k="hasta" value="${esc(o.hasta || '')}"></div>
-    </div>${k === 'planes' ? plOfSolo(o.solo || {}) : ''}</div>`;
+    </div>${k === 'planes' ? plOfSolo(Object.assign({ _semana: !!o.semana }, o.solo || {})) : ''}</div>`;
 }
 // Oferta en Planes solo para algunos planes / duraciones (nada marcado = todos)
 function plOfSolo(s) {
   const ck = (g, val, txt) => `<label class="pl-sw pl-chk"><input type="checkbox" data-os="${g}" value="${val}" ${(s[g] || []).includes(val) ? 'checked' : ''}> ${txt}</label>`;
   return `<div class="pl-solo"><label class="fld">Solo para <span class="hint">nada marcado = todos</span></label>
     <div class="pl-fila">${ck('planes', 'area', 'Amatista')}${ck('planes', 'total', 'Leyenda')}</div>
-    <div class="pl-fila">${ck('periodos', 'quince', '2 semanas')}${ck('periodos', 'mes', 'Mensual')}${ck('periodos', 'ciclo', '3 meses')}</div></div>`;
+    <div class="pl-fila">${ck('periodos', 'quince', '2 semanas')}${ck('periodos', 'mes', 'Mensual')}${ck('periodos', 'ciclo', '3 meses')}</div>
+    <label class="pl-sw pl-chk" style="margin-top:8px"><input type="checkbox" data-o="planes" data-k="semana" ${s._semana ? 'checked' : ''}> <b>2 semanas → solo 1 semana</b> <span class="hint">sale «2 semanas» tachado y dura 7 días</span></label></div>`;
 }
 function plOfPct(tab) {
   const v = PL.v, of = v.ofertas || {}, on = o => o && o.activa && +o.pct > 0 ? +o.pct : 0;
@@ -365,7 +366,7 @@ async function guardarPlanes() {
   Object.keys(v.ofertas || {}).forEach(k => {
     const o = v.ofertas[k]; o.activa = !!o.activa; o.texto = String(o.texto || '').trim();
     o.hasta = /^\d{4}-\d{2}-\d{2}$/.test(o.hasta || '') ? o.hasta : '';
-    if (k === 'planes') { const so = o.solo || {}; o.solo = { planes: (so.planes || []).filter(x => ['area', 'total'].includes(x)), periodos: (so.periodos || []).filter(x => ['quince', 'mes', 'ciclo'].includes(x)) }; }
+    if (k === 'planes') { o.semana = !!o.semana; const so = o.solo || {}; o.solo = { planes: (so.planes || []).filter(x => ['area', 'total'].includes(x)), periodos: (so.periodos || []).filter(x => ['quince', 'mes', 'ciclo'].includes(x)) }; }
     if (k === 'doble') delete o.pct; else o.pct = Math.max(1, Math.min(90, Math.round((parseFloat(String(o.pct).replace(',', '.')) || 10) * 100) / 100));
   });
   v.descuento.pct = Math.max(1, Math.min(90, Math.round((parseFloat(String(v.descuento.pct).replace(',', '.')) || 10) * 100) / 100)); v.descuento.texto = String(v.descuento.texto || '').trim();
