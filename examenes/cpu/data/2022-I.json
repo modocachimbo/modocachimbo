@@ -1,0 +1,1210 @@
+[
+  {
+    "num": "1",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2022-I",
+    "text": "Los organizadores visuales son representaciones que se sustentan en las teorías cognitivas de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "David Ausubel"
+      },
+      {
+        "letter": "B",
+        "text": "Hunt"
+      },
+      {
+        "letter": "C",
+        "text": "Ishikawa"
+      },
+      {
+        "letter": "D",
+        "text": "Chomsky"
+      },
+      {
+        "letter": "E",
+        "text": "Joseph Novak"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "2",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2022-I",
+    "text": "Señale la palabra con hiato simple:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Piénsalo"
+      },
+      {
+        "letter": "B",
+        "text": "Reía"
+      },
+      {
+        "letter": "C",
+        "text": "Cohibido"
+      },
+      {
+        "letter": "D",
+        "text": "Osadía"
+      },
+      {
+        "letter": "E",
+        "text": "Reelecto"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "3",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2022-I",
+    "text": "¿A quién pertenecen los siguientes versos?\n\"Me gustas cuando callas porque estás como ausente y me oyes desde lejos, y mi voz no te toca…\"",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Nicolás Guillén"
+      },
+      {
+        "letter": "B",
+        "text": "Pablo Neruda"
+      },
+      {
+        "letter": "C",
+        "text": "Jorge Luis Borges"
+      },
+      {
+        "letter": "D",
+        "text": "Gabriela Mistral"
+      },
+      {
+        "letter": "E",
+        "text": "Octavio Paz"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2022-I",
+    "text": "VIGOROSO",
+    "options": [
+      {
+        "letter": "A",
+        "text": "animoso"
+      },
+      {
+        "letter": "B",
+        "text": "alegre"
+      },
+      {
+        "letter": "C",
+        "text": "delicado"
+      },
+      {
+        "letter": "D",
+        "text": "maliciento"
+      },
+      {
+        "letter": "E",
+        "text": "culicato"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2022-I",
+    "text": "BALBUCIENTE : MUDO ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "TULLIDO : COJO"
+      },
+      {
+        "letter": "B",
+        "text": "MIOPE : CIEGO"
+      },
+      {
+        "letter": "C",
+        "text": "BALDADO : MINUSVÁLIDO"
+      },
+      {
+        "letter": "D",
+        "text": "TENSO : NERVIOSO"
+      },
+      {
+        "letter": "E",
+        "text": "MORIBUNDO : ENFERMO"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2022-I",
+    "text": "¿Qué vocablo no pertenece a la serie verbal?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "hermano"
+      },
+      {
+        "letter": "B",
+        "text": "padre"
+      },
+      {
+        "letter": "C",
+        "text": "hijo"
+      },
+      {
+        "letter": "D",
+        "text": "nieto"
+      },
+      {
+        "letter": "E",
+        "text": "abuelo"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2022-I",
+    "text": "¿En qué alternativa se presenta una relación semántica formal de paronimia?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "camión : bicicleta"
+      },
+      {
+        "letter": "B",
+        "text": "galo : siamés"
+      },
+      {
+        "letter": "C",
+        "text": "anteojos : antojos"
+      },
+      {
+        "letter": "D",
+        "text": "sumo : zumo"
+      },
+      {
+        "letter": "E",
+        "text": "vehículo : bicicleta"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2022-I",
+    "text": "¿Qué palabra incluye a las demás por su generalidad?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "armario"
+      },
+      {
+        "letter": "B",
+        "text": "velador"
+      },
+      {
+        "letter": "C",
+        "text": "alacena"
+      },
+      {
+        "letter": "D",
+        "text": "escritorio"
+      },
+      {
+        "letter": "E",
+        "text": "mueble"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2022-I",
+    "text": "[TEXTO 1]\nLa obesidad es una enfermedad que afecta a más de 250 millones de personas en el mundo y ha sido considerada por la OMS (Organización Mundial de la Salud) como la más grave de todas. El 18 por ciento de los peruanos la padecen, debido, especialmente, a la adopción de perniciosos hábitos alimenticios, como la comida chatarra, y de estilo de vida que dejan de lado la actividad física. El tipo de obesidad más peligrosa es la mórbida, aquella capaz de generar enfermedades o complicaciones que ponen en peligro la vida de la persona que la padece, y que afectan su cuerpo y su mente. Hoy se sabe que se trata de una enfermedad crónica, relacionada directamente con las principales causas de muerte. Controlarla disminuye el riesgo de padecer enfermedades cardiovasculares, respiratorias, digestivas, óseas, musculares, endocrinas y dermatológicas.\nUna persona sufre de obesidad mórbida si tiene más de 45 kilos de sobrepeso o, en términos médicos, un índice de masa corporal de 40 kg por cm². El Dr. Juan Carlos Tola, de la clínica San Felipe, señala que el 70 por ciento de los pacientes tratados logran bajar de peso, mejorando su calidad de vida.\n[/TEXTO]\nLa idea central del texto es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La obesidad es una enfermedad que afecta a un gran número de personas y tiene una serie de consecuencias, así como alternativas terapéuticas."
+      },
+      {
+        "letter": "B",
+        "text": "La obesidad es un riesgo muy peligroso para el sistema inmunológico y se debe prevenir."
+      },
+      {
+        "letter": "C",
+        "text": "El sobrepeso es una enfermedad que le da a las personas que comen comida chatarra y no hacen dieta."
+      },
+      {
+        "letter": "D",
+        "text": "La morbosidad como una enfermedad crónica y sus prevenciones."
+      },
+      {
+        "letter": "E",
+        "text": "La obesidad es una enfermedad que se produce por comer mucha comida chatarra."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2022-I",
+    "text": "(I) La Lima colonial era una de esas urbes que sujetan y repelen, es decir, encadenan. (II) En el siglo XVII, la imagen de Lima era la de una oscura villa sin alumbrado público ni alcantarillado, lejos del adelanto urbano europeo. (III) La Ciudad de los Reyes subsistía de la explotación aurífera administrada por una aristocracia muelle. (IV) Los primeros vecinos limeños temían perder sus encomiendas por las disposiciones decretadas en las Nuevas Leyes de Indias. (V) La ciudad de Lima fue asediada permanentemente por piratas e indios durante su existencia colonial.\nMarque la respuesta correcta:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I"
+      },
+      {
+        "letter": "B",
+        "text": "III"
+      },
+      {
+        "letter": "C",
+        "text": "II"
+      },
+      {
+        "letter": "D",
+        "text": "IV"
+      },
+      {
+        "letter": "E",
+        "text": "V"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "11",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2022-I",
+    "text": "Según lo mostrado, hallar \"x²\".\n$$(x^{-1})^{x^{-1}}=\\sqrt{\\dfrac{2\\sqrt[5]{8}\\,\\sqrt[15]{64}}{4\\sqrt[3]{2\\sqrt{16}}}}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "4"
+      },
+      {
+        "letter": "B",
+        "text": "1"
+      },
+      {
+        "letter": "C",
+        "text": "2"
+      },
+      {
+        "letter": "D",
+        "text": "1/2"
+      },
+      {
+        "letter": "E",
+        "text": "1/4"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "12",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2022-I",
+    "text": "Dados los polinomios P(x), Q(x) y R(x), se conoce que el MCD de los dos primeros es $x^2-1$, mientras que el MCD de los dos últimos es $(x+1)^2$. Hallar el MCD de los tres polinomios.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$x-1$"
+      },
+      {
+        "letter": "B",
+        "text": "$x^2-1$"
+      },
+      {
+        "letter": "C",
+        "text": "$(x+1)^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$(x+1)^2(x-1)$"
+      },
+      {
+        "letter": "E",
+        "text": "$x+1$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "13",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2022-I",
+    "text": "Resolver:\n$$\\sqrt[x-1]{1+\\sqrt{2}}\\cdot\\sqrt[x+1]{\\sqrt{2}-1}=\\sqrt[16]{17+6\\sqrt{8}};\\quad x>0$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\sqrt{17}$"
+      },
+      {
+        "letter": "B",
+        "text": "3"
+      },
+      {
+        "letter": "C",
+        "text": "2"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "5"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "14",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2022-I",
+    "text": "¿Cuántos subconjuntos propios tiene el conjunto?\n$$A=\\{x^2/x\\in\\mathbb{Z};\\ -9\\le 2x+1\\le 9\\}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "7"
+      },
+      {
+        "letter": "B",
+        "text": "15"
+      },
+      {
+        "letter": "C",
+        "text": "63"
+      },
+      {
+        "letter": "D",
+        "text": "31"
+      },
+      {
+        "letter": "E",
+        "text": "127"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "15",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2022-I",
+    "text": "Calcular la suma de los divisores del MCD de 30 y $\\overline{aaa00}$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "168"
+      },
+      {
+        "letter": "B",
+        "text": "93"
+      },
+      {
+        "letter": "C",
+        "text": "217"
+      },
+      {
+        "letter": "D",
+        "text": "63"
+      },
+      {
+        "letter": "E",
+        "text": "72"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "16",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2022-I",
+    "text": "En la figura, $AD=7\\,m$ y $CE=5\\,m$. Calcular \"NQ\".\n[IMG:assets/img/examen-cpu/2022-I/t16-z5o7ub8m7r.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1 m"
+      },
+      {
+        "letter": "B",
+        "text": "3 m"
+      },
+      {
+        "letter": "C",
+        "text": "2 m"
+      },
+      {
+        "letter": "D",
+        "text": "4 m"
+      },
+      {
+        "letter": "E",
+        "text": "6 m"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "17",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2022-I",
+    "text": "En el gráfico, $AB=4$ y $CD=2$. Calcule el área de la superficie total del cilindro de revolución.\n[IMG:assets/img/examen-cpu/2022-I/t17-z5o7u6tuwg.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$32\\pi\\,u^2$"
+      },
+      {
+        "letter": "B",
+        "text": "$16\\pi\\,u^2$"
+      },
+      {
+        "letter": "C",
+        "text": "$30\\pi\\,u^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$64\\pi\\,u^2$"
+      },
+      {
+        "letter": "E",
+        "text": "$48\\pi\\,u^2$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "18",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2022-I",
+    "text": "En el círculo trigonométrico, halle el área de la región sombreada.\n[IMG-DER:assets/img/examen-cpu/2022-I/t18-z5o7uaakqn.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$-\\dfrac{\\cos\\theta}{2}$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\cos\\theta$"
+      },
+      {
+        "letter": "C",
+        "text": "$-\\cos\\theta$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\dfrac{1}{2}\\cos\\theta$"
+      },
+      {
+        "letter": "E",
+        "text": "$-\\cos\\dfrac{\\theta}{2}$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "19",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2022-I",
+    "text": "El gobierno decide destinar 200 000 soles para el desarrollo de un pueblo de la selva, la cual será invertida solo en educación, vivienda y alimentación. Se muestra un diagrama circular de cómo se ha distribuido este dinero.\n[GRÁFICO: circular]\nVivienda: 25%\nAlimentación: 35%\nEducación: resto\n[/GRÁFICO]\n¿Cuánto ha sido utilizado en alimentación?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "S/ 350 000"
+      },
+      {
+        "letter": "B",
+        "text": "S/ 175 000"
+      },
+      {
+        "letter": "C",
+        "text": "S/ 600 000"
+      },
+      {
+        "letter": "D",
+        "text": "S/ 52 000"
+      },
+      {
+        "letter": "E",
+        "text": "S/ 70 000"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "20",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2022-I",
+    "text": "La distribución de frecuencias de 80 alumnas de acuerdo a sus notas de Matemáticas es:\n| Notas | $f_i$ |\n|---|---|\n| [10 – > | 18 |\n| [ – > | 3a |\n| [ – > | 30 |\n| [ – 18] | a |\n| Total | |\nLos intervalos de clase son de igual amplitud. Calcular $D_3$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "12,1"
+      },
+      {
+        "letter": "B",
+        "text": "12,7"
+      },
+      {
+        "letter": "C",
+        "text": "12,5"
+      },
+      {
+        "letter": "D",
+        "text": "12,9"
+      },
+      {
+        "letter": "E",
+        "text": "12,3"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "21",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2022-I",
+    "text": "La siguiente característica: \"Se crea a partir de la vida de un ser preexistente\", pertenece a la teoría:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Biogénesis"
+      },
+      {
+        "letter": "B",
+        "text": "Creacionista"
+      },
+      {
+        "letter": "C",
+        "text": "Abiogénesis"
+      },
+      {
+        "letter": "D",
+        "text": "Panspermia"
+      },
+      {
+        "letter": "E",
+        "text": "Quimiosintética"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "22",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2022-I",
+    "text": "Con respecto a la diferenciación entre célula animal y vegetal, es una característica de la célula animal:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Posee pared celular"
+      },
+      {
+        "letter": "B",
+        "text": "Posee cloroplasto"
+      },
+      {
+        "letter": "C",
+        "text": "Posee granos de almidón"
+      },
+      {
+        "letter": "D",
+        "text": "Posee forma irregular"
+      },
+      {
+        "letter": "E",
+        "text": "Posee forma regular"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "23",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2022-I",
+    "text": "No es una característica dominante de la especie humana.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ojos sesgados"
+      },
+      {
+        "letter": "B",
+        "text": "Ojos no sesgados"
+      },
+      {
+        "letter": "C",
+        "text": "Ventanas nasales anchas"
+      },
+      {
+        "letter": "D",
+        "text": "Pestañas largas"
+      },
+      {
+        "letter": "E",
+        "text": "Cabello rizado"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "24",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2022-I",
+    "text": "La presión de un gas ideal es 8,2 atm y ocupa un volumen de 15 L. Determinar el número de moles si se encuentra a una temperatura de 27 °C.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "3"
+      },
+      {
+        "letter": "C",
+        "text": "4"
+      },
+      {
+        "letter": "D",
+        "text": "6"
+      },
+      {
+        "letter": "E",
+        "text": "5"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "25",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2022-I",
+    "text": "En la oxidación moderada de los alcoholes primarios, se obtienen:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ésteres"
+      },
+      {
+        "letter": "B",
+        "text": "Ácidos carboxílicos"
+      },
+      {
+        "letter": "C",
+        "text": "Aldehídos"
+      },
+      {
+        "letter": "D",
+        "text": "Cetonas"
+      },
+      {
+        "letter": "E",
+        "text": "Éteres"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "26",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2022-I",
+    "text": "¿Cuál es el nombre correcto del siguiente compuesto?\n[IMG:assets/img/examen-cpu/2022-I/t26-z5o7uktcyd.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "6-Metil-1,3,5-heptatrieno"
+      },
+      {
+        "letter": "B",
+        "text": "1,4-Pentadieno"
+      },
+      {
+        "letter": "C",
+        "text": "2,4-Dimetil-4-etil-1-hepteno"
+      },
+      {
+        "letter": "D",
+        "text": "3-etil-1-hexeno"
+      },
+      {
+        "letter": "E",
+        "text": "3-propil-1-hexeno"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "27",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2022-I",
+    "text": "Hallar el peso de \"P\", si el sistema se encuentra en equilibrio y no existe rozamiento. $W=100\\,N$. La barra pesa 70 N.\n[IMG:assets/img/examen-cpu/2022-I/t27-z5o7u91g5y.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10 N"
+      },
+      {
+        "letter": "B",
+        "text": "60 N"
+      },
+      {
+        "letter": "C",
+        "text": "70 N"
+      },
+      {
+        "letter": "D",
+        "text": "40 N"
+      },
+      {
+        "letter": "E",
+        "text": "100 N"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "28",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2022-I",
+    "text": "En la figura mostrada, ¿en cuántos °C se debe incrementar la temperatura de las barras A y B para que sus extremos se junten? Las barras están empotradas a paredes impermeables al calor.\n$$\\left(\\alpha_A=15\\times10^{-4}\\ °C^{-1},\\ \\alpha_B=1\\times10^{-3}\\ °C^{-1}\\right)$$\n[IMG:assets/img/examen-cpu/2022-I/t28-z5o7ukmehc.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "80 °C"
+      },
+      {
+        "letter": "B",
+        "text": "50 °C"
+      },
+      {
+        "letter": "C",
+        "text": "60 °C"
+      },
+      {
+        "letter": "D",
+        "text": "70 °C"
+      },
+      {
+        "letter": "E",
+        "text": "40 °C"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "29",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2022-I",
+    "text": "El tejido muscular se origina del mesodermo, no es una de sus propiedades:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tensión superficial"
+      },
+      {
+        "letter": "B",
+        "text": "Excitabilidad"
+      },
+      {
+        "letter": "C",
+        "text": "Contractibilidad"
+      },
+      {
+        "letter": "D",
+        "text": "Elasticidad"
+      },
+      {
+        "letter": "E",
+        "text": "Tonicidad"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "30",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2022-I",
+    "text": "Cada testículo cuenta aproximadamente con la siguiente cantidad de túbulos seminíferos:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10"
+      },
+      {
+        "letter": "B",
+        "text": "10 000"
+      },
+      {
+        "letter": "C",
+        "text": "1 000"
+      },
+      {
+        "letter": "D",
+        "text": "100 000"
+      },
+      {
+        "letter": "E",
+        "text": "100"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "31",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2022-I",
+    "text": "¿Quién fue el presidente del Perú al terminar la guerra con Chile?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Nicolás de Piérola"
+      },
+      {
+        "letter": "B",
+        "text": "Lizardo Montero"
+      },
+      {
+        "letter": "C",
+        "text": "Andrés A. Cáceres"
+      },
+      {
+        "letter": "D",
+        "text": "Leoncio Prado"
+      },
+      {
+        "letter": "E",
+        "text": "Miguel Iglesias"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "32",
+    "asignatura": "Historia del Mundo",
+    "topic": "Historia del Mundo · 2022-I",
+    "text": "Una de las causas fundamentales para el inicio de la Primera Guerra Mundial fue:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La invasión a Alemania."
+      },
+      {
+        "letter": "B",
+        "text": "Rivalidad entre las potencias colonialistas."
+      },
+      {
+        "letter": "C",
+        "text": "La política imperialista norteamericana."
+      },
+      {
+        "letter": "D",
+        "text": "La desintegración de los imperios europeos."
+      },
+      {
+        "letter": "E",
+        "text": "La gran depresión."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "33",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2022-I",
+    "text": "Cuando la Tierra se ubica entre la Luna y el Sol, en línea recta, se denomina:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cuarto menguante"
+      },
+      {
+        "letter": "B",
+        "text": "Luna nueva"
+      },
+      {
+        "letter": "C",
+        "text": "Cuarto creciente"
+      },
+      {
+        "letter": "D",
+        "text": "Luna llena"
+      },
+      {
+        "letter": "E",
+        "text": "Perigeo"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "34",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2022-I",
+    "text": "El río Santa permite la emisión de la Central Hidroeléctrica de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Huallanca"
+      },
+      {
+        "letter": "B",
+        "text": "Carhuaquero"
+      },
+      {
+        "letter": "C",
+        "text": "Cahua"
+      },
+      {
+        "letter": "D",
+        "text": "Huinco"
+      },
+      {
+        "letter": "E",
+        "text": "Barba Blanca"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "35",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2022-I",
+    "text": "No es un agente de la socialización:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Los medios de comunicación"
+      },
+      {
+        "letter": "B",
+        "text": "La escuela"
+      },
+      {
+        "letter": "C",
+        "text": "La opinión pública"
+      },
+      {
+        "letter": "D",
+        "text": "La comunidad"
+      },
+      {
+        "letter": "E",
+        "text": "La familia"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "36",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2022-I",
+    "text": "En el Sistema Nervioso Somático, encontramos:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cerebelo y tronco encefálico."
+      },
+      {
+        "letter": "B",
+        "text": "Médula espinal, el nervio periférico."
+      },
+      {
+        "letter": "C",
+        "text": "Los axones y las células nerviosas."
+      },
+      {
+        "letter": "D",
+        "text": "Sistema periférico y sistema simpático."
+      },
+      {
+        "letter": "E",
+        "text": "Nervios eferentes y nervios aferentes."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "37",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2022-I",
+    "text": "El Existencialismo surge en __________ por la tercera década del siglo XX, se difunde en toda Europa especialmente en __________ donde sobresale la figura de __________.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Alemania – Italia – Dilthey"
+      },
+      {
+        "letter": "B",
+        "text": "Alemania – España – Ortega y Gasset"
+      },
+      {
+        "letter": "C",
+        "text": "Alemania – Francia – Sartre"
+      },
+      {
+        "letter": "D",
+        "text": "Alemania – Portugal – Spencer"
+      },
+      {
+        "letter": "E",
+        "text": "Francia – Alemania – Stuart Mill"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "38",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2022-I",
+    "text": "¿Qué es lo que mide el grado de variación que experimenta la cantidad demandada debido a una variación en el precio del bien?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Elasticidad precio de la demanda."
+      },
+      {
+        "letter": "B",
+        "text": "Demanda inelástica impropia."
+      },
+      {
+        "letter": "C",
+        "text": "Demanda elástica porcentual."
+      },
+      {
+        "letter": "D",
+        "text": "Variación porcentual de la demanda."
+      },
+      {
+        "letter": "E",
+        "text": "Aumento de la demanda elástica."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "39",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2022-I",
+    "text": "El Hábeas Corpus defiende el derecho a:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La discriminación"
+      },
+      {
+        "letter": "B",
+        "text": "Obtener información"
+      },
+      {
+        "letter": "C",
+        "text": "La libertad individual"
+      },
+      {
+        "letter": "D",
+        "text": "La educación"
+      },
+      {
+        "letter": "E",
+        "text": "La salud"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "40",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2022-I",
+    "text": "¿Qué parte de la Constitución contiene su intención y finalidad?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Parte orgánica"
+      },
+      {
+        "letter": "B",
+        "text": "Parte dogmática"
+      },
+      {
+        "letter": "C",
+        "text": "Disposiciones finales y transitorias"
+      },
+      {
+        "letter": "D",
+        "text": "Declaración"
+      },
+      {
+        "letter": "E",
+        "text": "Preámbulo"
+      }
+    ],
+    "correct": null
+  }
+]
