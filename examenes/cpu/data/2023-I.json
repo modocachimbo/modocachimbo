@@ -1,0 +1,1213 @@
+[
+  {
+    "num": "1",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2023-I",
+    "text": "Considerado un sitio web donde el autor puede publicar sus propios artículos, llamados también post o entradas.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Blog"
+      },
+      {
+        "letter": "B",
+        "text": "Tics"
+      },
+      {
+        "letter": "C",
+        "text": "WordPress"
+      },
+      {
+        "letter": "D",
+        "text": "Twitter"
+      },
+      {
+        "letter": "E",
+        "text": "PDF"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "2",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2023-I",
+    "text": "En el siguiente párrafo, identifique los conectores adversativos:\nLuis obtuvo la medalla, mas nunca se sintió campeón; con todo ello, sus padres siempre lo apoyaron aunque él sabía que esa medalla no tenía razón de ser.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Su, que, lo"
+      },
+      {
+        "letter": "B",
+        "text": "Lo, sus, de"
+      },
+      {
+        "letter": "C",
+        "text": "Que, mas, lo, se"
+      },
+      {
+        "letter": "D",
+        "text": "La, mas, con todo ello, aunque"
+      },
+      {
+        "letter": "E",
+        "text": "Mas, con todo ello, aunque"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "3",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2023-I",
+    "text": "El Mío Cid es considerado …….. cuyo estilo es ……………….",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Un mito - Patriótico"
+      },
+      {
+        "letter": "B",
+        "text": "Una epopeya - Mitológico"
+      },
+      {
+        "letter": "C",
+        "text": "Un cantar de gesta - Realista"
+      },
+      {
+        "letter": "D",
+        "text": "Un poema épico - Alegórico"
+      },
+      {
+        "letter": "E",
+        "text": "Un poema heroico - Realista"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2023-I",
+    "text": "LONTANANZA",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ribera"
+      },
+      {
+        "letter": "B",
+        "text": "Cercanía"
+      },
+      {
+        "letter": "C",
+        "text": "Margen"
+      },
+      {
+        "letter": "D",
+        "text": "Turgencia"
+      },
+      {
+        "letter": "E",
+        "text": "Limitación"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2023-I",
+    "text": "ALMUERZO : PLETÓRICO ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "VIDA : SALUDABLE"
+      },
+      {
+        "letter": "B",
+        "text": "PAZ : CONSTANCIA"
+      },
+      {
+        "letter": "C",
+        "text": "REGALO : OPORTUNO"
+      },
+      {
+        "letter": "D",
+        "text": "VIVIENDA : LUJOSA"
+      },
+      {
+        "letter": "E",
+        "text": "AYUNO : FRANCISCANO"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2023-I",
+    "text": "DETECTIVE",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pista"
+      },
+      {
+        "letter": "B",
+        "text": "Verdad"
+      },
+      {
+        "letter": "C",
+        "text": "Huella"
+      },
+      {
+        "letter": "D",
+        "text": "Indicio"
+      },
+      {
+        "letter": "E",
+        "text": "Hipótesis"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2023-I",
+    "text": "Indique el vocablo que no es merónimo de cromosoma.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Telómero"
+      },
+      {
+        "letter": "B",
+        "text": "Cromátida"
+      },
+      {
+        "letter": "C",
+        "text": "Cinetocoro"
+      },
+      {
+        "letter": "D",
+        "text": "Banda"
+      },
+      {
+        "letter": "E",
+        "text": "Mitocondria"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2023-I",
+    "text": "Elija la alternativa correcta para la conceptualización de vaso sanguíneo.\nI. Sangre\nII. Corazón\nIII. Conducto\nIV. Cerebro\nV. Muerte",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Solo I"
+      },
+      {
+        "letter": "B",
+        "text": "I, II y III"
+      },
+      {
+        "letter": "C",
+        "text": "I y III"
+      },
+      {
+        "letter": "D",
+        "text": "I, II, III, IV y V"
+      },
+      {
+        "letter": "E",
+        "text": "I, II y V"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2023-I",
+    "text": "Una afirmación frecuente en la teoría crítica de la educación es que las instituciones educativas tienen un carácter paradójico, pues a la vez que ofrecen ciertas libertades y oportunidades a los estudiantes, garantizan su sujeción a sistemas de desigualdad social, racial y de género. En un nivel más personal, el paso por una institución educativa puede dar al estudiante la ilusión de \"ser alguien\"; pero al mismo tiempo desarrolla una fuerte sensación de fracaso, debido al trato recibido y al gran repertorio de formas de humillación manejadas por los docentes, a su vez denigrados y humillados con la pobre imagen del profesor.\nSegún el panorama descrito, la actitud de los maestros conlleva a:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La humillación de los gobernantes."
+      },
+      {
+        "letter": "B",
+        "text": "La superación de los prejuicios."
+      },
+      {
+        "letter": "C",
+        "text": "La modificación de los contenidos."
+      },
+      {
+        "letter": "D",
+        "text": "El desaliento de los estudiantes."
+      },
+      {
+        "letter": "E",
+        "text": "El mejoramiento de su imagen."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2023-I",
+    "text": "I. El joven pintor ha realizado con gran destreza un bosquejo sobre el blanquecino lienzo.\nII. La idea pictórica que como rayo cruzó sus pensamientos era un aliciente y le inducía a seguir, mientras los colores esperan su turno.\nIII. El lápiz de su mano parecía una esgrima asesinando a la existencia.\nIV. En la galería se exponen los cuadros que nacieron en la cuna de su inspiración.\nV. Los colores son llevados por su pincel a la superficie de la tela y se abrazan en cálida armonía.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I"
+      },
+      {
+        "letter": "B",
+        "text": "II"
+      },
+      {
+        "letter": "C",
+        "text": "IV"
+      },
+      {
+        "letter": "D",
+        "text": "III"
+      },
+      {
+        "letter": "E",
+        "text": "V"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "11",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2023-I",
+    "text": "Se define la función:\n$$f\\left(\\dfrac{x-1}{2}\\right)=2x+3$$\nHallar el valor de: $f\\left(a-\\dfrac{1}{4}\\right)$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$4a+1$"
+      },
+      {
+        "letter": "B",
+        "text": "$4a-4$"
+      },
+      {
+        "letter": "C",
+        "text": "$a+4$"
+      },
+      {
+        "letter": "D",
+        "text": "$a-1$"
+      },
+      {
+        "letter": "E",
+        "text": "$4(a+1)$"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "12",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2023-I",
+    "text": "Determine el resto de la división:\n$$\\dfrac{x^{15}+x^{14}+x^{13}+\\cdots+x^2+x+1}{(1+x^2)(1+x)}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$x+1$"
+      },
+      {
+        "letter": "B",
+        "text": "0"
+      },
+      {
+        "letter": "C",
+        "text": "$x^2+1$"
+      },
+      {
+        "letter": "D",
+        "text": "$x-1$"
+      },
+      {
+        "letter": "E",
+        "text": "$x^2-1$"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "13",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2023-I",
+    "text": "Dado:\n$$f(x)=x^6-13x^4-18^2$$\nDetermine el producto de coeficientes de uno de los factores primos de $f(x)$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$-108$"
+      },
+      {
+        "letter": "B",
+        "text": "$-54$"
+      },
+      {
+        "letter": "C",
+        "text": "42"
+      },
+      {
+        "letter": "D",
+        "text": "$-132$"
+      },
+      {
+        "letter": "E",
+        "text": "64"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "14",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2023-I",
+    "text": "Si $\\overline{JHVN}=\\overset{\\circ}{37}$ y $\\overline{VN}=2\\,\\overline{JH}$\nDetermine: $J+H+V+N$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "20"
+      },
+      {
+        "letter": "B",
+        "text": "25"
+      },
+      {
+        "letter": "C",
+        "text": "21"
+      },
+      {
+        "letter": "D",
+        "text": "17"
+      },
+      {
+        "letter": "E",
+        "text": "15"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "15",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2023-I",
+    "text": "En una proporción aritmética continua, los extremos están en la relación de 9 a 5. Si la diferencia de los cuadrados de los términos de la segunda razón es un número de tres cifras lo menor posible, halle la media diferencial.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "21"
+      },
+      {
+        "letter": "B",
+        "text": "14"
+      },
+      {
+        "letter": "C",
+        "text": "12"
+      },
+      {
+        "letter": "D",
+        "text": "28"
+      },
+      {
+        "letter": "E",
+        "text": "30"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "16",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2023-I",
+    "text": "La figura ABCDEF es un polígono regular. Calcule el área del triángulo BAG, si EG es perpendicular al plano Q.\n[IMG:assets/img/examen-cpu/2023-I/t16-y18lyhy87u.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$2\\sqrt3\\ m^2$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\sqrt6\\ m^2$"
+      },
+      {
+        "letter": "C",
+        "text": "$2\\sqrt5\\ m^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\sqrt3\\ m^2$"
+      },
+      {
+        "letter": "E",
+        "text": "$3\\sqrt2\\ m^2$"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "17",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2023-I",
+    "text": "El gráfico muestra a una persona de 2 m de altura, la cual mira el vértice del cono con un ángulo de elevación de 45°. Calcule el volumen del cono.\nConsidere que \"O\" es el centro de la base circular del cono.\n[IMG:assets/img/examen-cpu/2023-I/t17-y18lyncdcg.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$16\\pi\\ m^3$"
+      },
+      {
+        "letter": "B",
+        "text": "$10\\pi\\ m^3$"
+      },
+      {
+        "letter": "C",
+        "text": "$26\\pi\\ m^3$"
+      },
+      {
+        "letter": "D",
+        "text": "$15\\pi\\ m^3$"
+      },
+      {
+        "letter": "E",
+        "text": "$30\\pi\\ m^3$"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "18",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2023-I",
+    "text": "Si: $\\text{sen}\\left(\\dfrac{\\pi}{4}+\\dfrac{x}{5}\\right)=k$\nCalcular:\n$$W=\\text{sen}\\left(\\dfrac{2x}{5}\\right)$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$k^2$"
+      },
+      {
+        "letter": "B",
+        "text": "$2k^2-1$"
+      },
+      {
+        "letter": "C",
+        "text": "$1+2k^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$1-2k^2$"
+      },
+      {
+        "letter": "E",
+        "text": "$-k^2$"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "19",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2023-I",
+    "text": "La siguiente tabla muestra la distribución de las notas de un grupo de alumnos:\n| Iᵢ | hᵢ | fᵢ |\n|---|---|---|\n| [0 – > | $0,05k$ | $5k$ |\n| [ – > | $0,10k$ |   |\n| [ – > | $0,20k$ |   |\n| [ – 8k> | $0,15k$ |   |\n¿Cuántos alumnos tienen notas mayores que $5k$?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "40"
+      },
+      {
+        "letter": "B",
+        "text": "48"
+      },
+      {
+        "letter": "C",
+        "text": "60"
+      },
+      {
+        "letter": "D",
+        "text": "54"
+      },
+      {
+        "letter": "E",
+        "text": "50"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "20",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2023-I",
+    "text": "Para el siguiente gráfico, ¿qué se puede afirmar si la persona tiene un ingreso de S/ 300?\n[GRÁFICO: circular]\nEducación: 45%\nOtros: 54°\nRopa: 36°\nVivienda: 10%\nAlimentación: 20%\n[/GRÁFICO]\nI. La persona gasta S/ 135 en educación.\nII. Gasta igual en vivienda y en ropa.\nIII. En alimentación gasta S/ 50.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Solo I"
+      },
+      {
+        "letter": "B",
+        "text": "Solo II"
+      },
+      {
+        "letter": "C",
+        "text": "I y II"
+      },
+      {
+        "letter": "D",
+        "text": "I y III"
+      },
+      {
+        "letter": "E",
+        "text": "Solo III"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "21",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2023-I",
+    "text": "Los virus son agentes infecciosos cuyas características comprenden:\nI. Nivel de organización subcelular.\nII. Enzimas para la hidrólisis de fosfolípidos.\nIII. Presencia de DNA o RNA, nunca ambos.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I y III"
+      },
+      {
+        "letter": "B",
+        "text": "Solo I"
+      },
+      {
+        "letter": "C",
+        "text": "I y II"
+      },
+      {
+        "letter": "D",
+        "text": "Solo III"
+      },
+      {
+        "letter": "E",
+        "text": "Solo II"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "22",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2023-I",
+    "text": "Dos moléculas de piruvato, al catabolizarse en el ciclo de Krebs, producen:\n1) 2 moléculas de ATP\n2) 6 moléculas de NADH₂\n3) 2 moléculas de FADH₂\n4) 4 moléculas de CO₂\n5) 2 moléculas de HS – CoA\nSeñale la alternativa correcta:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1, 2"
+      },
+      {
+        "letter": "B",
+        "text": "1, 2, 3, 4, 5"
+      },
+      {
+        "letter": "C",
+        "text": "1, 2, 3, 4"
+      },
+      {
+        "letter": "D",
+        "text": "1, 2, 3, 5"
+      },
+      {
+        "letter": "E",
+        "text": "2, 3, 4"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "23",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2023-I",
+    "text": "En una pareja, el futuro padre es del grupo sanguíneo A heterocigote y la futura madre es del grupo sanguíneo B heterocigote. ¿Cuál es la probabilidad de que la pareja tenga un hijo del grupo sanguíneo A?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1/2"
+      },
+      {
+        "letter": "B",
+        "text": "3/4"
+      },
+      {
+        "letter": "C",
+        "text": "1/4"
+      },
+      {
+        "letter": "D",
+        "text": "1/3"
+      },
+      {
+        "letter": "E",
+        "text": "2/3"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "24",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2023-I",
+    "text": "Respecto a los antecedentes de la tabla periódica actual, señale verdadero o falso, según corresponda:\nI. Chancourtois ordenó los elementos según el número atómico creciente, en una curva helicoidal.\nII. Newlands ordenó los elementos en grupos de siete, según el peso atómico creciente.\nIII. Según Newlands, el octavo elemento de un grupo tenía propiedades semejantes al primer elemento del grupo anterior.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "VFF"
+      },
+      {
+        "letter": "B",
+        "text": "FVF"
+      },
+      {
+        "letter": "C",
+        "text": "VVV"
+      },
+      {
+        "letter": "D",
+        "text": "FVV"
+      },
+      {
+        "letter": "E",
+        "text": "VFV"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "25",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2023-I",
+    "text": "Se disolvieron 260 g de ácido sulfúrico químicamente puro (peso molecular = 98 g/mol) en 5 litros de solución. ¿Cuál es la molaridad y la normalidad de la solución?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "M = 1,06; N = 0,53"
+      },
+      {
+        "letter": "B",
+        "text": "M = 0,53; N = 1,06"
+      },
+      {
+        "letter": "C",
+        "text": "M = 1,50; N = 3,80"
+      },
+      {
+        "letter": "D",
+        "text": "M = 1,20; N = 0,60"
+      },
+      {
+        "letter": "E",
+        "text": "M = 0,90; N = 1,80"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "26",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2023-I",
+    "text": "¿Cuántos enlaces sigma presenta el compuesto: 2-etil-1-penteno?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "5"
+      },
+      {
+        "letter": "C",
+        "text": "20"
+      },
+      {
+        "letter": "D",
+        "text": "16"
+      },
+      {
+        "letter": "E",
+        "text": "10"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "27",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2023-I",
+    "text": "Una partícula inicia un MCUV desde el reposo con una aceleración de $2\\ rad/s^2$. Determine su rapidez angular al finalizar el 4.° segundo y su ángulo recorrido.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "4 rad/s; 12 rad"
+      },
+      {
+        "letter": "B",
+        "text": "6 rad/s; 10 rad"
+      },
+      {
+        "letter": "C",
+        "text": "8 rad/s; 12 rad"
+      },
+      {
+        "letter": "D",
+        "text": "8 rad/s; 18 rad"
+      },
+      {
+        "letter": "E",
+        "text": "8 rad/s; 16 rad"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "28",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2023-I",
+    "text": "Hallar la tensión en la cuerda, si el bloque de 2 kg tiene un volumen de $300\\ cm^3$, sumergido en agua. $(g=10\\ m/s^2)$\n[IMG-DER:assets/img/examen-cpu/2023-I/t28-y18lydp385.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "6 N"
+      },
+      {
+        "letter": "B",
+        "text": "17 N"
+      },
+      {
+        "letter": "C",
+        "text": "15 N"
+      },
+      {
+        "letter": "D",
+        "text": "9 N"
+      },
+      {
+        "letter": "E",
+        "text": "23 N"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "29",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2023-I",
+    "text": "Es una glándula exocrina que al elaborar su producto las células mueren:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Apocrina"
+      },
+      {
+        "letter": "B",
+        "text": "Merocrina"
+      },
+      {
+        "letter": "C",
+        "text": "Endocrina"
+      },
+      {
+        "letter": "D",
+        "text": "Melanina"
+      },
+      {
+        "letter": "E",
+        "text": "Holocrina"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "30",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2023-I",
+    "text": "La pérdida corporal de agua incrementa la presión osmótica, detectada por osmorreceptores hipotalámicos, que estimulan la secreción de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "GH"
+      },
+      {
+        "letter": "B",
+        "text": "FSH"
+      },
+      {
+        "letter": "C",
+        "text": "ADH"
+      },
+      {
+        "letter": "D",
+        "text": "LH"
+      },
+      {
+        "letter": "E",
+        "text": "Oxitocina"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "31",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2023-I",
+    "text": "¿Quién fue la cacica de Acos, colaboradora de Túpac Amaru, condenada a la pena del garrote?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tomasa Tito Condemayta."
+      },
+      {
+        "letter": "B",
+        "text": "Cecilia Túpac Amaru."
+      },
+      {
+        "letter": "C",
+        "text": "Juana Toribio Ara."
+      },
+      {
+        "letter": "D",
+        "text": "Micaela Bastidas."
+      },
+      {
+        "letter": "E",
+        "text": "María Parado de Bellido."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "32",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2023-I",
+    "text": "Característica del Humanismo renacentista, que planteaba que el estudio racional se mostraba adecuado para enfrentar el pensamiento dogmático y congelado de los medievales:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El antropocentrismo."
+      },
+      {
+        "letter": "B",
+        "text": "El Renacimiento."
+      },
+      {
+        "letter": "C",
+        "text": "Culto a Grecia y Roma."
+      },
+      {
+        "letter": "D",
+        "text": "El uso de la razón."
+      },
+      {
+        "letter": "E",
+        "text": "La defensa del individuo."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "33",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2023-I",
+    "text": "Las Lomas de Lachay, el Parque Huascarán, el Parque Manu, los Manglares de Tumbes, son ejemplos de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Paisaje cultural."
+      },
+      {
+        "letter": "B",
+        "text": "Hecho geográfico."
+      },
+      {
+        "letter": "C",
+        "text": "Paisaje natural."
+      },
+      {
+        "letter": "D",
+        "text": "Agente geográfico."
+      },
+      {
+        "letter": "E",
+        "text": "Paisaje geográfico."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "34",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2023-I",
+    "text": "Es el río más extenso de la Región Lima Provincias:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Rímac"
+      },
+      {
+        "letter": "B",
+        "text": "Fortaleza"
+      },
+      {
+        "letter": "C",
+        "text": "Pativilca"
+      },
+      {
+        "letter": "D",
+        "text": "Cañete"
+      },
+      {
+        "letter": "E",
+        "text": "Huaura"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "35",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2023-I",
+    "text": "¿Qué escuela psicológica resaltó la tendencia que el ser humano busca la \"buena forma\", el significado, el aprendizaje y la comprensión súbita?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Estructuralismo"
+      },
+      {
+        "letter": "B",
+        "text": "Funcionalismo"
+      },
+      {
+        "letter": "C",
+        "text": "Gestalt"
+      },
+      {
+        "letter": "D",
+        "text": "Psicoanálisis"
+      },
+      {
+        "letter": "E",
+        "text": "Reflexología"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "36",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2023-I",
+    "text": "Es una característica del desarrollo físico de la adultez:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Presencia del climaterio."
+      },
+      {
+        "letter": "B",
+        "text": "Presencia del pensamiento dialéctico."
+      },
+      {
+        "letter": "C",
+        "text": "Las habilidades intelectuales llegan a su máximo desarrollo."
+      },
+      {
+        "letter": "D",
+        "text": "Existe un incremento de la inteligencia cristalizada."
+      },
+      {
+        "letter": "E",
+        "text": "El conflicto psicosocial que atraviesa es integridad versus desesperanza."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "37",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2023-I",
+    "text": "El conocimiento filosófico a diferencia del conocimiento científico:\nI. Posee un enfoque selectivo y parcial.\nII. Cuestiona sus propios supuestos.\nIII. Formula interrogantes absurdas.\nIV. Tiene un carácter racional.\nSeñale la alternativa correcta:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Solo II"
+      },
+      {
+        "letter": "B",
+        "text": "Solo I"
+      },
+      {
+        "letter": "C",
+        "text": "Solo III"
+      },
+      {
+        "letter": "D",
+        "text": "II y IV"
+      },
+      {
+        "letter": "E",
+        "text": "II y III"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "38",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2023-I",
+    "text": "Es la expresión monetaria del precio del trabajo:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Salario mínimo vital."
+      },
+      {
+        "letter": "B",
+        "text": "Salario nominal."
+      },
+      {
+        "letter": "C",
+        "text": "Salario real."
+      },
+      {
+        "letter": "D",
+        "text": "Salario mínimo legal."
+      },
+      {
+        "letter": "E",
+        "text": "Salario a destajo."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "39",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2023-I",
+    "text": "El Perú aprobó la Declaración de los Derechos Humanos como carácter de texto legal y no de mera declaración, el año:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1948"
+      },
+      {
+        "letter": "B",
+        "text": "1979"
+      },
+      {
+        "letter": "C",
+        "text": "1959"
+      },
+      {
+        "letter": "D",
+        "text": "1933"
+      },
+      {
+        "letter": "E",
+        "text": "1980"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "40",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2023-I",
+    "text": "La defensa de los intereses del Estado conforme a ley está a cargo de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Los procuradores públicos."
+      },
+      {
+        "letter": "B",
+        "text": "El Presidente de la República."
+      },
+      {
+        "letter": "C",
+        "text": "Los padres de familia."
+      },
+      {
+        "letter": "D",
+        "text": "Los periódicos."
+      },
+      {
+        "letter": "E",
+        "text": "Los noticieros de TV."
+      }
+    ],
+    "correct": 0
+  }
+]
