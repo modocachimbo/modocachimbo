@@ -1,0 +1,1208 @@
+[
+  {
+    "num": "1",
+    "asignatura": "Comunicación",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Comunicación · 2021-I",
+    "text": "Semánticamente es la palabra que modifica el sentido del sustantivo al restringir y precisar su capacidad de significar, aportándole cualidades o propiedades e ideas de clasificación y de relación.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El morfema"
+      },
+      {
+        "letter": "B",
+        "text": "La interjección"
+      },
+      {
+        "letter": "C",
+        "text": "El adverbio"
+      },
+      {
+        "letter": "D",
+        "text": "El adjetivo"
+      },
+      {
+        "letter": "E",
+        "text": "El verbo"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "2",
+    "asignatura": "Comunicación",
+    "tema": "Gramática y ortografía",
+    "topic": "Comunicación · 2021-I",
+    "text": "Marque la alternativa que presenta sustantivo masculino.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Materia"
+      },
+      {
+        "letter": "B",
+        "text": "Lombriz"
+      },
+      {
+        "letter": "C",
+        "text": "Ecuación"
+      },
+      {
+        "letter": "D",
+        "text": "Eclipse"
+      },
+      {
+        "letter": "E",
+        "text": "Artesano"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "3",
+    "asignatura": "Comunicación",
+    "tema": "Literatura",
+    "topic": "Comunicación · 2021-I",
+    "text": "No es oda de fray Luis de León:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "A la vida retirada"
+      },
+      {
+        "letter": "B",
+        "text": "En la ascensión del Señor"
+      },
+      {
+        "letter": "C",
+        "text": "Noche serena"
+      },
+      {
+        "letter": "D",
+        "text": "A Felipe Ruiz"
+      },
+      {
+        "letter": "E",
+        "text": "Libro grande"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2021-I",
+    "text": "AFERRAR",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Soltar"
+      },
+      {
+        "letter": "B",
+        "text": "Dudar"
+      },
+      {
+        "letter": "C",
+        "text": "Titubear"
+      },
+      {
+        "letter": "D",
+        "text": "Dejar"
+      },
+      {
+        "letter": "E",
+        "text": "Abandonar"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2021-I",
+    "text": "HAMBRE : COMER ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "amor : amar"
+      },
+      {
+        "letter": "B",
+        "text": "ilusión : apasionar"
+      },
+      {
+        "letter": "C",
+        "text": "caminar : correr"
+      },
+      {
+        "letter": "D",
+        "text": "beber : sed"
+      },
+      {
+        "letter": "E",
+        "text": "sueño : dormir"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2021-I",
+    "text": "ESCULTURA",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Música"
+      },
+      {
+        "letter": "B",
+        "text": "Aviación"
+      },
+      {
+        "letter": "C",
+        "text": "Pintura"
+      },
+      {
+        "letter": "D",
+        "text": "Literatura"
+      },
+      {
+        "letter": "E",
+        "text": "Cinematografía"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2021-I",
+    "text": "En las siguientes palabras ASESINAR – ACECINAR se presenta una relación formal de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Paronimia"
+      },
+      {
+        "letter": "B",
+        "text": "Homografía"
+      },
+      {
+        "letter": "C",
+        "text": "Homonimia"
+      },
+      {
+        "letter": "D",
+        "text": "Homofonía"
+      },
+      {
+        "letter": "E",
+        "text": "Más de una opción es correcta"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2021-I",
+    "text": "Identifica y marca aquel concepto que esté implícito o implicado en todos los demás conceptos:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Supersónico"
+      },
+      {
+        "letter": "B",
+        "text": "Ruido"
+      },
+      {
+        "letter": "C",
+        "text": "Micrófono"
+      },
+      {
+        "letter": "D",
+        "text": "Fonología"
+      },
+      {
+        "letter": "E",
+        "text": "Sonido"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2021-I",
+    "text": "[TEXTO 1]\n\"Coged de vuestra alegre primavera\nel dulce fruto antes que el tiempo airado\ncubra de nieve la hermosa cumbre\"\nGarcilaso de la Vega, Soneto XXIII\nObservamos que el texto poético está en sentido figurado; entonces, lo primero que debemos hacer es traducir los significados de los términos figurados de acuerdo al contexto.\n[/TEXTO]\n¿Qué sentido tiene la palabra \"nieve\" en el texto?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Juventud"
+      },
+      {
+        "letter": "B",
+        "text": "Frialdad"
+      },
+      {
+        "letter": "C",
+        "text": "Hielo"
+      },
+      {
+        "letter": "D",
+        "text": "Senectud"
+      },
+      {
+        "letter": "E",
+        "text": "Decadencia"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2021-I",
+    "text": "(I) La economía peruana tuvo en el guano de las islas una vía para la reactivación. (II) El guano acumulado por siglos en las islas y el litoral resultó un magnífico fertilizante. (III) No se pudo utilizar este recurso en la agricultura peruana y se vendió. (IV) La agricultura europea urgía de un abono para recuperarse. (V) Aunque la política de comercialización no siempre favoreció al Estado peruano.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "V"
+      },
+      {
+        "letter": "B",
+        "text": "IV"
+      },
+      {
+        "letter": "C",
+        "text": "I"
+      },
+      {
+        "letter": "D",
+        "text": "II"
+      },
+      {
+        "letter": "E",
+        "text": "III"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "11",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2021-I",
+    "text": "Resolver:\n$$E=\\left\\{\\left[(x^4+3x)^0\\right]^4\\right\\}^{100}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "$x$"
+      },
+      {
+        "letter": "C",
+        "text": "$x^2$"
+      },
+      {
+        "letter": "D",
+        "text": "1"
+      },
+      {
+        "letter": "E",
+        "text": "4"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "12",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2021-I",
+    "text": "Hallar el valor de E, si $x-y=0$.\n$$E=5(x^4-y^4)+1$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "5"
+      },
+      {
+        "letter": "C",
+        "text": "2"
+      },
+      {
+        "letter": "D",
+        "text": "6"
+      },
+      {
+        "letter": "E",
+        "text": "3"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "13",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2021-I",
+    "text": "Hallar el valor numérico de:\n$$a^5+5a^4b+10a^3b^2+10a^2b^3+5ab^4+b^5$$\n$a=5$ y $b=-1$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1000"
+      },
+      {
+        "letter": "B",
+        "text": "512"
+      },
+      {
+        "letter": "C",
+        "text": "800"
+      },
+      {
+        "letter": "D",
+        "text": "600"
+      },
+      {
+        "letter": "E",
+        "text": "1024"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "14",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2021-I",
+    "text": "Simplificar la proposición que representa al circuito:\n[IMG:assets/img/examen-cpu/2021-I/t14-zm3r5jg7s0.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$t$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\sim r$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\sim t$"
+      },
+      {
+        "letter": "D",
+        "text": "$r\\rightarrow t$"
+      },
+      {
+        "letter": "E",
+        "text": "$r$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "15",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2021-I",
+    "text": "De un grupo de 30 alumnos de la UNJFSC, 20 van a Rústica, 5 solo van al cine, 18 van a Rústica o al cine, pero no a ambos sitios. ¿Cuántos van por lo menos a uno de estos lugares? ¿Cuántos van a Rústica, pero no al cine? Dar como respuesta la suma de ambos resultados.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "31"
+      },
+      {
+        "letter": "B",
+        "text": "30"
+      },
+      {
+        "letter": "C",
+        "text": "35"
+      },
+      {
+        "letter": "D",
+        "text": "38"
+      },
+      {
+        "letter": "E",
+        "text": "23"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "16",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2021-I",
+    "text": "En un triángulo ABC recto en B, $AB=BC$, hallar el ángulo C.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "25°"
+      },
+      {
+        "letter": "B",
+        "text": "30°"
+      },
+      {
+        "letter": "C",
+        "text": "45°"
+      },
+      {
+        "letter": "D",
+        "text": "60°"
+      },
+      {
+        "letter": "E",
+        "text": "70°"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "17",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2021-I",
+    "text": "$\\overline{OA}$ y $\\overline{OB}$ son radios de una circunferencia de centro O. Sobre el menor arco $\\overset{\\frown}{AB}$ se toma el punto F. Si el ángulo AFB mide 130°, hallar la medida del ángulo AOB.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "50°"
+      },
+      {
+        "letter": "B",
+        "text": "80°"
+      },
+      {
+        "letter": "C",
+        "text": "100°"
+      },
+      {
+        "letter": "D",
+        "text": "90°"
+      },
+      {
+        "letter": "E",
+        "text": "120°"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "18",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2021-I",
+    "text": "Si: $\\operatorname{sen}(180^\\circ+x)=\\dfrac{1}{3}$\nCalcular: $E=\\operatorname{sen}3x$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$-\\dfrac{23}{27}$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\dfrac{23}{27}$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\dfrac{2}{27}$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\dfrac{14}{27}$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\dfrac{9}{24}$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "19",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2021-I",
+    "text": "La muestra mineral que contiene los átomos gramo de plata (Ag), azufre (S) y oxígeno (O) se examinó y se expresó mediante la gráfica:\n[GRÁFICO: circular]\nO: 162°\nS: 144°\nAg: resto\n[/GRÁFICO]\nSi la cantidad de plata en la muestra es de 40 gramos, luego la masa de dicha muestra es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "131,2 gramos"
+      },
+      {
+        "letter": "B",
+        "text": "$266,\\overline{6}$ gramos"
+      },
+      {
+        "letter": "C",
+        "text": "137,8 gramos"
+      },
+      {
+        "letter": "D",
+        "text": "140,0 gramos"
+      },
+      {
+        "letter": "E",
+        "text": "135,6 gramos"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "20",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2021-I",
+    "text": "En un colegio hay 9 varones y 6 mujeres que aspiran formar un equipo de 4 personas. ¿De cuántas maneras se puede formar un equipo que contenga por lo menos un varón?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1430"
+      },
+      {
+        "letter": "B",
+        "text": "1350"
+      },
+      {
+        "letter": "C",
+        "text": "1780"
+      },
+      {
+        "letter": "D",
+        "text": "1240"
+      },
+      {
+        "letter": "E",
+        "text": "1560"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "21",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2021-I",
+    "text": "Las rickettsias son proteobacterias gram negativas que causan diversas enfermedades. Otra característica importante es que:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "son fotosintéticas"
+      },
+      {
+        "letter": "B",
+        "text": "carecen de pared celular"
+      },
+      {
+        "letter": "C",
+        "text": "son fijadores de nitrógeno"
+      },
+      {
+        "letter": "D",
+        "text": "son parásitos intracelulares"
+      },
+      {
+        "letter": "E",
+        "text": "son arqueobacterias"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "22",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2021-I",
+    "text": "Los organismos aerobios utilizan oxígeno durante la producción de energía útil; paralelamente se produce la oxidación completa de nutrientes hasta $CO_2$ y $H_2O$; sin embargo, el oxígeno no participa directamente, sino en la etapa final, como último aceptor de electrones y protones. Los cuales provienen:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "del ATP formado"
+      },
+      {
+        "letter": "B",
+        "text": "del agua que se genera"
+      },
+      {
+        "letter": "C",
+        "text": "del aire porque es un proceso aeróbico"
+      },
+      {
+        "letter": "D",
+        "text": "del oxígeno que se descompone"
+      },
+      {
+        "letter": "E",
+        "text": "de los nutrientes que se oxidan"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "23",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2021-I",
+    "text": "Con respecto al ciclo celular, las células que se encuentran aquí se denominan proliferantes, y las que están en la fase $G_0$ son llamadas células:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "embrionarias"
+      },
+      {
+        "letter": "B",
+        "text": "diferenciales"
+      },
+      {
+        "letter": "C",
+        "text": "quiescentes"
+      },
+      {
+        "letter": "D",
+        "text": "madres"
+      },
+      {
+        "letter": "E",
+        "text": "totipotentes"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "24",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2021-I",
+    "text": "Complete los espacios en blanco y marque la alternativa incorrecta.\n$$SO_3+H_2O\\rightarrow\\underset{(1)}{\\ldots}+Mg(OH)_2\\rightarrow\\underset{(2)}{\\ldots}+H_2O$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El producto formado en (1) es el ácido sulfúrico."
+      },
+      {
+        "letter": "B",
+        "text": "El compuesto formado en (2) es una sal oxisal cuya fórmula es $MgSO_3$."
+      },
+      {
+        "letter": "C",
+        "text": "El producto (1) cuando reacciona con el $Mg(OH)_2$ forma 2 moles de agua."
+      },
+      {
+        "letter": "D",
+        "text": "(1) y (2) son compuestos oxigenados ternarios."
+      },
+      {
+        "letter": "E",
+        "text": "El compuesto (2) también se puede obtener por reacción del Mg con $H_2SO_4$."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "25",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2021-I",
+    "text": "Determine la densidad en g/L del gas metano ($CH_4$) a 127 °C, si soporta una presión de 4,1 atm. $\\left(\\overline{M}_{CH_4}=16\\ \\dfrac{g}{mol}\\right)$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3 g/L"
+      },
+      {
+        "letter": "B",
+        "text": "2 g/L"
+      },
+      {
+        "letter": "C",
+        "text": "4 g/L"
+      },
+      {
+        "letter": "D",
+        "text": "5 g/L"
+      },
+      {
+        "letter": "E",
+        "text": "6 g/L"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "26",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2021-I",
+    "text": "Una forma de obtener el hidróxido de sodio (NaOH) en el laboratorio es a partir del sodio metálico según la reacción:\n$$Na_{(s)}+H_2O_{(l)}\\rightarrow NaOH_{(ac)}+H_{2(g)}$$\nDatos adicionales: $\\overline{M}_{Na}=23\\ g/mol$; $\\overline{M}_{H_2}=2\\ g/mol$; $\\overline{M}_{O_2}=32\\ g/mol$\nSi se realiza una reacción con 4,6 g de sodio metálico y suficiente agua, marque la secuencia de verdadero (V) o falso (F) para las siguientes proposiciones:\nI. La masa de agua que reacciona estequiométricamente es 3,6 g.\nII. Se obtiene 0,2 mol de NaOH.\nIII. Se obtiene 2,24 litros de hidrógeno medidos en CN.\nIV. La solución resultante tiene carácter ácido.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "VVVF"
+      },
+      {
+        "letter": "B",
+        "text": "FVFV"
+      },
+      {
+        "letter": "C",
+        "text": "VVFF"
+      },
+      {
+        "letter": "D",
+        "text": "VFVF"
+      },
+      {
+        "letter": "E",
+        "text": "VVVV"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "27",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2021-I",
+    "text": "Halle el módulo del vector resultante:\n[IMG-DER:assets/img/examen-cpu/2021-I/t27-zm3r5793tp.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "4"
+      },
+      {
+        "letter": "B",
+        "text": "6"
+      },
+      {
+        "letter": "C",
+        "text": "14"
+      },
+      {
+        "letter": "D",
+        "text": "12"
+      },
+      {
+        "letter": "E",
+        "text": "10"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "28",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2021-I",
+    "text": "Si no hay fricción, determine la fuerza de contacto entre los bloques. $(g=10\\ m/s^2)$\n[IMG:assets/img/examen-cpu/2021-I/t28-zm3r63c9np.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "42 N"
+      },
+      {
+        "letter": "B",
+        "text": "9 N"
+      },
+      {
+        "letter": "C",
+        "text": "66 N"
+      },
+      {
+        "letter": "D",
+        "text": "48 N"
+      },
+      {
+        "letter": "E",
+        "text": "36 N"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "29",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2021-I",
+    "text": "En la transfusión sanguínea, los eritrocitos donados estallan y liberan su hemoglobina en el plasma; este proceso recibe el nombre de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "hemólisis"
+      },
+      {
+        "letter": "B",
+        "text": "hemostasia"
+      },
+      {
+        "letter": "C",
+        "text": "hematopoyesis"
+      },
+      {
+        "letter": "D",
+        "text": "homeostasia"
+      },
+      {
+        "letter": "E",
+        "text": "hemocatéresis"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "30",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2021-I",
+    "text": "El tejido nervioso es de origen:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Mesodérmico"
+      },
+      {
+        "letter": "B",
+        "text": "Endodérmico"
+      },
+      {
+        "letter": "C",
+        "text": "A y B"
+      },
+      {
+        "letter": "D",
+        "text": "Ectodérmico"
+      },
+      {
+        "letter": "E",
+        "text": "B y D"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "31",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2021-I",
+    "text": "El corregimiento fue una institución política del Virreinato peruano encargada de la organización de la mita y el cobro del tributo; además debería cumplir la función de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Estuvo bajo el control de los cabildos de indios."
+      },
+      {
+        "letter": "B",
+        "text": "Asegurar la disponibilidad de mano de obra indígena para el Estado."
+      },
+      {
+        "letter": "C",
+        "text": "Fue reemplazada en el siglo XVII por las reducciones."
+      },
+      {
+        "letter": "D",
+        "text": "Se encargaba de garantizar la libertad religiosa."
+      },
+      {
+        "letter": "E",
+        "text": "Velar por el cumplimiento de las Leyes de Indias y de las Reales Cédulas."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "32",
+    "asignatura": "Historia del Mundo",
+    "topic": "Historia del Mundo · 2021-I",
+    "text": "El asesino del archiduque Francisco Fernando, el estudiante Gavrilo Princip, pertenecía a la sociedad:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Mano Negra"
+      },
+      {
+        "letter": "B",
+        "text": "Sociedad Secreta"
+      },
+      {
+        "letter": "C",
+        "text": "Liga Masónica"
+      },
+      {
+        "letter": "D",
+        "text": "Liga Espartana"
+      },
+      {
+        "letter": "E",
+        "text": "Jóvenes Serbios"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "33",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2021-I",
+    "text": "Río que genera la central hidroeléctrica de Huallanca:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tumbes"
+      },
+      {
+        "letter": "B",
+        "text": "Fortaleza"
+      },
+      {
+        "letter": "C",
+        "text": "Chancay"
+      },
+      {
+        "letter": "D",
+        "text": "Moche"
+      },
+      {
+        "letter": "E",
+        "text": "Santa"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "34",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2021-I",
+    "text": "La capa de mayor volumen que tiene la geósfera es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "la litósfera"
+      },
+      {
+        "letter": "B",
+        "text": "la corteza terrestre"
+      },
+      {
+        "letter": "C",
+        "text": "el nife"
+      },
+      {
+        "letter": "D",
+        "text": "el manto o mesósfera"
+      },
+      {
+        "letter": "E",
+        "text": "la endósfera"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "35",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2021-I",
+    "text": "Alteración de la memoria que implica la pérdida de eventos almacenados antes o después del inicio de la misma, se denomina:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ilusión"
+      },
+      {
+        "letter": "B",
+        "text": "Paramnesia"
+      },
+      {
+        "letter": "C",
+        "text": "Amnesia"
+      },
+      {
+        "letter": "D",
+        "text": "Falsa percepción"
+      },
+      {
+        "letter": "E",
+        "text": "Hipermnesia"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "36",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2021-I",
+    "text": "Juana menciona a la nueva maestra de tercero de secundaria que su hija se caracteriza por ser una persona reservada, poco interesada en establecer amistad con otras personas y, por lo tanto, también desconfiada y con tendencia a evitar realizar sus actividades académicas en grupo. Según la teoría de Jung, podemos afirmar que la hija de Juana posee una personalidad:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Colérica"
+      },
+      {
+        "letter": "B",
+        "text": "Melancólica"
+      },
+      {
+        "letter": "C",
+        "text": "Extrovertida"
+      },
+      {
+        "letter": "D",
+        "text": "Introvertida"
+      },
+      {
+        "letter": "E",
+        "text": "Flemática"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "37",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2021-I",
+    "text": "Defendió en el Perú el marxismo como praxis y herramienta metodológica de un movimiento de masas, para la transformación de su propia realidad:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Alejandro Deustua"
+      },
+      {
+        "letter": "B",
+        "text": "José Carlos Mariátegui"
+      },
+      {
+        "letter": "C",
+        "text": "Mariano Iberico"
+      },
+      {
+        "letter": "D",
+        "text": "Augusto Salazar Bondy"
+      },
+      {
+        "letter": "E",
+        "text": "Gonzales Prada"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "38",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2021-I",
+    "text": "Es el mercado donde se produce una negociación clandestina de bienes, divisas o activos, cuyo comercio está prohibido por la ley o se encuentra sujeto a control de precios.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Mercado interno"
+      },
+      {
+        "letter": "B",
+        "text": "Mercado formal"
+      },
+      {
+        "letter": "C",
+        "text": "Mercado de capitales"
+      },
+      {
+        "letter": "D",
+        "text": "Mercado negro"
+      },
+      {
+        "letter": "E",
+        "text": "Mercado abierto"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "39",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2021-I",
+    "text": "Cuando se afirma que los Derechos Humanos son propios de todos los seres humanos sin distinción alguna, se asume que son:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "inherentes"
+      },
+      {
+        "letter": "B",
+        "text": "inalienables"
+      },
+      {
+        "letter": "C",
+        "text": "inviolables"
+      },
+      {
+        "letter": "D",
+        "text": "universales"
+      },
+      {
+        "letter": "E",
+        "text": "indivisibles"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "40",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2021-I",
+    "text": "Es aquella que procede ante el hecho u omisión por parte de cualquier autoridad, funcionario o persona que vulnera o amenaza la libertad individual o los derechos constitucionales conexos:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acción de Hábeas Data"
+      },
+      {
+        "letter": "B",
+        "text": "Acción de Amparo"
+      },
+      {
+        "letter": "C",
+        "text": "Acción de Hábeas Corpus"
+      },
+      {
+        "letter": "D",
+        "text": "Acción Popular"
+      },
+      {
+        "letter": "E",
+        "text": "Acción de Cumplimiento"
+      }
+    ],
+    "correct": null
+  }
+]
