@@ -94,7 +94,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/planes.js — Planes y precios (página precios.html)
 - assets/poder.js — «Poder» de estudio: la estrella de 5 puntas (0 a 100 cada una).
 - assets/populares.js — Cursos populares de la semana (solo en el inicio)
-- assets/pregunta.js — Cómo se ve el enunciado de una pregunta
+- assets/pregunta.js — Cómo se ve el enunciado de una pregunta (y alternativas con gráfico o imagen: figAlt, cuadrícula .mcq-figs)
 - assets/progreso.js — Progreso del estudiante
 - assets/prospecto-teoria.js — Temas con teoría del Prospecto (Ordinario, beta): en <curso>/prospecto/temario.
 - assets/push.js — Notificaciones push
