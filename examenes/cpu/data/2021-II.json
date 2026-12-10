@@ -1,0 +1,1208 @@
+[
+  {
+    "num": "1",
+    "asignatura": "Comunicación",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Comunicación · 2021-II",
+    "text": "Uno de los usos más frecuentes por los estudiantes en la última década para la búsqueda de información a través del internet a nivel básico es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "uso colaborativo"
+      },
+      {
+        "letter": "B",
+        "text": "compartir información"
+      },
+      {
+        "letter": "C",
+        "text": "redes sociales"
+      },
+      {
+        "letter": "D",
+        "text": "búsqueda de información"
+      },
+      {
+        "letter": "E",
+        "text": "plataformas virtuales"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "2",
+    "asignatura": "Comunicación",
+    "tema": "Gramática y ortografía",
+    "topic": "Comunicación · 2021-II",
+    "text": "Marque la opción que presenta un verbo copulativo.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ayer anduviste preguntando por Astrid."
+      },
+      {
+        "letter": "B",
+        "text": "La bruja leyó los conjuros."
+      },
+      {
+        "letter": "C",
+        "text": "Les daremos la bienvenida a los cachimbos."
+      },
+      {
+        "letter": "D",
+        "text": "La ciudad está devastada por el ciclón."
+      },
+      {
+        "letter": "E",
+        "text": "Por las tardes, mi abuelita cuece habas."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "3",
+    "asignatura": "Comunicación",
+    "tema": "Literatura",
+    "topic": "Comunicación · 2021-II",
+    "text": "Autor naturalista francés, se hizo famoso con su novela \"Naná\". Es considerado el padre del Naturalismo.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Stendhal"
+      },
+      {
+        "letter": "B",
+        "text": "Honoré Balzac"
+      },
+      {
+        "letter": "C",
+        "text": "Emile Zola"
+      },
+      {
+        "letter": "D",
+        "text": "Gustavo Flaubert"
+      },
+      {
+        "letter": "E",
+        "text": "Guy Maupassant"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2021-II",
+    "text": "FORÁNEO",
+    "options": [
+      {
+        "letter": "A",
+        "text": "oriundo"
+      },
+      {
+        "letter": "B",
+        "text": "intenso"
+      },
+      {
+        "letter": "C",
+        "text": "migrante"
+      },
+      {
+        "letter": "D",
+        "text": "citadino"
+      },
+      {
+        "letter": "E",
+        "text": "campestre"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2021-II",
+    "text": "RECTOR : UNIVERSIDAD ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "secretaria : jefe"
+      },
+      {
+        "letter": "B",
+        "text": "docente : colegio"
+      },
+      {
+        "letter": "C",
+        "text": "profesor : escuela"
+      },
+      {
+        "letter": "D",
+        "text": "gerente : empresa"
+      },
+      {
+        "letter": "E",
+        "text": "técnico : motores"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2021-II",
+    "text": "Árbitro, partido, juez",
+    "options": [
+      {
+        "letter": "A",
+        "text": "juicio"
+      },
+      {
+        "letter": "B",
+        "text": "juzgar"
+      },
+      {
+        "letter": "C",
+        "text": "justicia"
+      },
+      {
+        "letter": "D",
+        "text": "condenar"
+      },
+      {
+        "letter": "E",
+        "text": "juzgado"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2021-II",
+    "text": "Melocotón es hipónimo de fruta, así como __________ es hipónimo de hueso.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "oído"
+      },
+      {
+        "letter": "B",
+        "text": "radio"
+      },
+      {
+        "letter": "C",
+        "text": "uña"
+      },
+      {
+        "letter": "D",
+        "text": "brazo"
+      },
+      {
+        "letter": "E",
+        "text": "osario"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2021-II",
+    "text": "¿Qué palabra implica a las demás?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "copa"
+      },
+      {
+        "letter": "B",
+        "text": "pino"
+      },
+      {
+        "letter": "C",
+        "text": "roble"
+      },
+      {
+        "letter": "D",
+        "text": "árbol"
+      },
+      {
+        "letter": "E",
+        "text": "cedro"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2021-II",
+    "text": "[TEXTO 1]\nEl síndrome de la billetera se produce por la compresión del nervio ciático a la altura del músculo piramidal situado en el glúteo. Esta lesión es muy habitual sobre todo en hombres que pasan muchas horas sentados (conduciendo o en oficinas, por ejemplo) y se ve agravada por la costumbre de llevar la cartera en el bolsillo trasero de los pantalones, debido a la cantidad de tarjetas de plástico duro, DNI, documentos, etc., que hacen que la cartera doble o triplique su tamaño. El aumento de presión en la zona provoca una irritación del nervio ciático, que a su vez produce un dolor agudo que se irradia a lo largo del recorrido del nervio y puede ser ascendente hacia la zona de la columna lumbar o descendente llegando hasta los dedos de los pies, aunque puede quedarse localizado en el hueco trasero de la rodilla (hueco poplíteo).\nAl sentarnos sobre la voluminosa cartera se produce la elevación de un lado de la pelvis que hace que la columna lumbar responda con una inclinación lateral hacia el lado elevado. Esta postura mantenida durante muchas horas supone una demanda mecánica crónica a las vértebras, discos, ligamentos y músculos de la zona lumbar y, como consecuencia, aparece el dolor.\n[/TEXTO]\nTipo de texto de acuerdo a la naturaleza de su contenido:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "T. humanístico"
+      },
+      {
+        "letter": "B",
+        "text": "T. científico"
+      },
+      {
+        "letter": "C",
+        "text": "T. argumentativo"
+      },
+      {
+        "letter": "D",
+        "text": "T. encuadrado"
+      },
+      {
+        "letter": "E",
+        "text": "T. literario"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2021-II",
+    "text": "(I) El amor ha sido, desde siempre, un tema central para la humanidad. (II) El amor ha servido de fuente de inspiración para la poesía, la música, la pintura y el arte en todas sus formas. (III) El amor se ha convertido en un tema de interés también para la ciencia. (IV) Gracias al desarrollo de modernas técnicas de imagen podemos observar directamente lo que pasa dentro de nuestras cabezas cuando nos enamoramos. (V) Una tomografía computarizada de la cabeza es un procedimiento que utiliza muchos rayos X para crear imágenes en esta zona del cuerpo.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "II"
+      },
+      {
+        "letter": "B",
+        "text": "I"
+      },
+      {
+        "letter": "C",
+        "text": "V"
+      },
+      {
+        "letter": "D",
+        "text": "III"
+      },
+      {
+        "letter": "E",
+        "text": "IV"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "11",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2021-II",
+    "text": "Simplificar:\n$$\\dfrac{12(2^{n-2})+3(2^{n+1})+40(2^{n-3})}{44(2^{n-2})-2^{n+2}}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "2"
+      },
+      {
+        "letter": "C",
+        "text": "4"
+      },
+      {
+        "letter": "D",
+        "text": "6"
+      },
+      {
+        "letter": "E",
+        "text": "3"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "12",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2021-II",
+    "text": "Simplificar:\n$$E=\\dfrac{i^{93}+i^{75}+i^{63}+i^{47}}{i^{-72}+i^{-39}}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "0"
+      },
+      {
+        "letter": "B",
+        "text": "−1"
+      },
+      {
+        "letter": "C",
+        "text": "1"
+      },
+      {
+        "letter": "D",
+        "text": "$i$"
+      },
+      {
+        "letter": "E",
+        "text": "$-i$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "13",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2021-II",
+    "text": "Hallar el valor de \"x\".\n$$10(x-9)-9(5-6x)=2(4x-1)+5(1+2x)$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3"
+      },
+      {
+        "letter": "B",
+        "text": "2"
+      },
+      {
+        "letter": "C",
+        "text": "4"
+      },
+      {
+        "letter": "D",
+        "text": "1"
+      },
+      {
+        "letter": "E",
+        "text": "0"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "14",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2021-II",
+    "text": "¿Cuántos términos de la sucesión $12(1);\\ 12(2);\\ 12(3);\\ \\ldots;\\ 12(300)$ son cuadrados perfectos?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "9"
+      },
+      {
+        "letter": "B",
+        "text": "12"
+      },
+      {
+        "letter": "C",
+        "text": "10"
+      },
+      {
+        "letter": "D",
+        "text": "11"
+      },
+      {
+        "letter": "E",
+        "text": "14"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "15",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2021-II",
+    "text": "Se vendió un celular en S/ 400, ganando el 20% del costo más el 10% del precio de venta. ¿Cuánto costó el celular?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "S/ 380"
+      },
+      {
+        "letter": "B",
+        "text": "S/ 500"
+      },
+      {
+        "letter": "C",
+        "text": "S/ 400"
+      },
+      {
+        "letter": "D",
+        "text": "S/ 540"
+      },
+      {
+        "letter": "E",
+        "text": "S/ 300"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "16",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2021-II",
+    "text": "Calcular el máximo valor entero de \"h\", si $a+b=15$.\n[IMG:assets/img/examen-cpu/2021-II/t16-zcksvk1y18.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "6"
+      },
+      {
+        "letter": "B",
+        "text": "9"
+      },
+      {
+        "letter": "C",
+        "text": "8"
+      },
+      {
+        "letter": "D",
+        "text": "7"
+      },
+      {
+        "letter": "E",
+        "text": "10"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "17",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2021-II",
+    "text": "En la figura siguiente, hallar el área del triángulo APD, donde $BC=12$ y $PD=5$.\n[IMG:assets/img/examen-cpu/2021-II/t17-zcksvrrp8q.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "30"
+      },
+      {
+        "letter": "B",
+        "text": "20"
+      },
+      {
+        "letter": "C",
+        "text": "18"
+      },
+      {
+        "letter": "D",
+        "text": "15"
+      },
+      {
+        "letter": "E",
+        "text": "40"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "18",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2021-II",
+    "text": "Simplificar:\n$$T=\\dfrac{3}{1+\\operatorname{sen}x}+\\dfrac{3}{\\csc x-1}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$3+8\\tan^2x$"
+      },
+      {
+        "letter": "B",
+        "text": "$4+6\\tan^2x$"
+      },
+      {
+        "letter": "C",
+        "text": "$3+6\\tan^2x$"
+      },
+      {
+        "letter": "D",
+        "text": "$6+6\\tan^2x$"
+      },
+      {
+        "letter": "E",
+        "text": "$5+9\\tan^2x$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "19",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2021-II",
+    "text": "Se hizo una encuesta entre los estudiantes del primer ciclo de Ingeniería Informática de la FIISI, UNJFSC, para conocer cuál de las siguientes asignaturas: DAC (D), Análisis Matemático (A), Inglés (I), Metodología de la Investigación (M), les agrada más; cada uno señaló solo una de las asignaturas mencionadas, formándose el siguiente gráfico de sectores.\n[GRÁFICO: circular]\nA: 100°\nI: 158°\nM: 20%\nD: resto\n[/GRÁFICO]\nSi 30 gustan de DAC, ¿cuántos eligieron Análisis Matemático - Inglés?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "100"
+      },
+      {
+        "letter": "B",
+        "text": "30"
+      },
+      {
+        "letter": "C",
+        "text": "158"
+      },
+      {
+        "letter": "D",
+        "text": "258"
+      },
+      {
+        "letter": "E",
+        "text": "72"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "20",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2021-II",
+    "text": "De 8 hombres y 5 mujeres se quiere seleccionar a 8 personas para realizar un comercial. ¿Cuál es la probabilidad de que el grupo esté conformado por 6 hombres y 2 mujeres?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\dfrac{273}{1287}$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\dfrac{279}{1287}$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\dfrac{280}{1287}$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\dfrac{250}{1287}$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\dfrac{240}{1287}$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "21",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2021-II",
+    "text": "El científico que preparó caldo de carne, verduras y los colocó en envases con tapones de corcho es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Newton"
+      },
+      {
+        "letter": "B",
+        "text": "Aristóteles"
+      },
+      {
+        "letter": "C",
+        "text": "Descartes"
+      },
+      {
+        "letter": "D",
+        "text": "Needham"
+      },
+      {
+        "letter": "E",
+        "text": "Harvey"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "22",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2021-II",
+    "text": "Son estructuras proteicas que mantienen la arquitectura celular y dan la forma a la célula:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Glucocálix"
+      },
+      {
+        "letter": "B",
+        "text": "Citoesqueleto"
+      },
+      {
+        "letter": "C",
+        "text": "Matriz mitocondrial"
+      },
+      {
+        "letter": "D",
+        "text": "Citoplasma"
+      },
+      {
+        "letter": "E",
+        "text": "Membrana citoplasmática"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "23",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2021-II",
+    "text": "La hormona __________ producida por las células beta de los islotes de Langerhans desencadena el ingreso de la glucosa a las células animales es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Inulina"
+      },
+      {
+        "letter": "B",
+        "text": "Glucagón"
+      },
+      {
+        "letter": "C",
+        "text": "Insulina"
+      },
+      {
+        "letter": "D",
+        "text": "Adrenalina"
+      },
+      {
+        "letter": "E",
+        "text": "Cortisol"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "24",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2021-II",
+    "text": "Indicar verdadero (V) o falso (F):\nI. Los metales y no metales al combinarse siempre forman enlaces iónicos.\nII. El enlace es iónico siempre que la diferencia de electronegatividades entre dos átomos es mayor o igual que 1,9 según la escala de electronegatividades de Linus Pauling, por ejemplo, en el HF.\nIII. NaCl, $K_2SO_4$ y $NH_4Cl$ son compuestos iónicos.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "FVV"
+      },
+      {
+        "letter": "B",
+        "text": "VFV"
+      },
+      {
+        "letter": "C",
+        "text": "FFV"
+      },
+      {
+        "letter": "D",
+        "text": "VVV"
+      },
+      {
+        "letter": "E",
+        "text": "FFF"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "25",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2021-II",
+    "text": "En la siguiente reacción:\n$$H_{2(g)}+I_{2(g)}\\rightleftarrows 2HI_{(g)}$$\nSi se encuentra en equilibrio, ¿qué sucede si se aumenta la presión de la reacción?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "aumenta la concentración de $H_2$"
+      },
+      {
+        "letter": "B",
+        "text": "aumenta la concentración de $I_2$"
+      },
+      {
+        "letter": "C",
+        "text": "aumenta el volumen de la reacción"
+      },
+      {
+        "letter": "D",
+        "text": "es independiente de la presión"
+      },
+      {
+        "letter": "E",
+        "text": "aumenta la concentración de HI"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "26",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2021-II",
+    "text": "Se realiza la descomposición de 1500 gramos de $CaCO_3$. Calcule la masa, en gramos, de $CO_2$ que se puede formar si la ecuación del proceso químico es:\n$$CaCO_{3(s)}\\rightarrow CaO_{(s)}+CO_{2(g)}$$\nPA (uma): Ca = 40; C = 12; O = 16",
+    "options": [
+      {
+        "letter": "A",
+        "text": "880"
+      },
+      {
+        "letter": "B",
+        "text": "440"
+      },
+      {
+        "letter": "C",
+        "text": "660"
+      },
+      {
+        "letter": "D",
+        "text": "932"
+      },
+      {
+        "letter": "E",
+        "text": "550"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "27",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2021-II",
+    "text": "El tubo en forma de \"U\" mostrado en la figura contiene tres líquidos no miscibles A, B y C. Si las densidades de A y C son 500 y 300 kg/m³ respectivamente, determine la densidad del líquido B.\n[IMG:assets/img/examen-cpu/2021-II/t27-zcksvjjd63.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "800 kg/m³"
+      },
+      {
+        "letter": "B",
+        "text": "1600 kg/m³"
+      },
+      {
+        "letter": "C",
+        "text": "200 kg/m³"
+      },
+      {
+        "letter": "D",
+        "text": "2200 kg/m³"
+      },
+      {
+        "letter": "E",
+        "text": "2400 kg/m³"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "28",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2021-II",
+    "text": "Una varilla de hierro de 25 cm de longitud se encuentra a 20 °C; si su temperatura se eleva hasta 120 °C, determine la variación de longitud y su longitud final. $\\left(\\alpha_{Fe}=12\\times10^{-6}\\ °C^{-1}\\right)$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\Delta L=3\\times10^{-4}\\ m;\\ L_f=0{,}2503\\ m$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\Delta L=3\\times10^{-6}\\ m;\\ L_f=0{,}2504\\ m$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\Delta L=3\\times10^{-5}\\ m;\\ L_f=0{,}2505\\ m$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\Delta L=3\\times10^{-3}\\ m;\\ L_f=0{,}2504\\ m$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\Delta L=3\\times10^{-2}\\ m;\\ L_f=0{,}2506\\ m$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "29",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2021-II",
+    "text": "El estómago no presenta la siguiente capa:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "mucosa"
+      },
+      {
+        "letter": "B",
+        "text": "cilia"
+      },
+      {
+        "letter": "C",
+        "text": "muscular"
+      },
+      {
+        "letter": "D",
+        "text": "submucosa"
+      },
+      {
+        "letter": "E",
+        "text": "serosa"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "30",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2021-II",
+    "text": "La absorción de nutrientes en la luz intestinal a través de las células epiteliales del intestino (enterocito) hacia la sangre y linfa. Con respecto a lo escrito, diga usted: ¿cuál es el porcentaje de absorción en el intestino delgado y en el estómago e intestino grueso?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "80% - 20%"
+      },
+      {
+        "letter": "B",
+        "text": "70% - 30%"
+      },
+      {
+        "letter": "C",
+        "text": "95% - 5%"
+      },
+      {
+        "letter": "D",
+        "text": "90% - 10%"
+      },
+      {
+        "letter": "E",
+        "text": "75% - 25%"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "31",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2021-II",
+    "text": "El primer candidato populista en las elecciones fue:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "López de la Romaña"
+      },
+      {
+        "letter": "B",
+        "text": "Manuel Candamo"
+      },
+      {
+        "letter": "C",
+        "text": "Augusto B. Leguía"
+      },
+      {
+        "letter": "D",
+        "text": "José Pardo"
+      },
+      {
+        "letter": "E",
+        "text": "Guillermo E. Billinghurst"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "32",
+    "asignatura": "Historia del Mundo",
+    "topic": "Historia del Mundo · 2021-II",
+    "text": "La crisis de 1929 tiene su origen en la caída de la bolsa de valores de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hong Kong"
+      },
+      {
+        "letter": "B",
+        "text": "Nueva York"
+      },
+      {
+        "letter": "C",
+        "text": "Londres"
+      },
+      {
+        "letter": "D",
+        "text": "Tokio"
+      },
+      {
+        "letter": "E",
+        "text": "Taiwán"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "33",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2021-II",
+    "text": "Es considerado como una consecuencia del movimiento de rotación:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "las estaciones"
+      },
+      {
+        "letter": "B",
+        "text": "determinación de los puntos cardinales"
+      },
+      {
+        "letter": "C",
+        "text": "perihelio"
+      },
+      {
+        "letter": "D",
+        "text": "afelio"
+      },
+      {
+        "letter": "E",
+        "text": "apogeo"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "34",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2021-II",
+    "text": "Río que nace en la laguna de Conococha y erosiona la cordillera Negra formando el Cañón del Pato:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tambo"
+      },
+      {
+        "letter": "B",
+        "text": "Rímac"
+      },
+      {
+        "letter": "C",
+        "text": "Majes"
+      },
+      {
+        "letter": "D",
+        "text": "Santa"
+      },
+      {
+        "letter": "E",
+        "text": "Ocoña"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "35",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2021-II",
+    "text": "El centrarse en uno mismo, considerando que los demás están pendientes de uno, y el marcado interés por su apariencia personal, desempeño social y competitividad es característico de la:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "senectud"
+      },
+      {
+        "letter": "B",
+        "text": "juventud"
+      },
+      {
+        "letter": "C",
+        "text": "adultez"
+      },
+      {
+        "letter": "D",
+        "text": "niñez"
+      },
+      {
+        "letter": "E",
+        "text": "adolescencia"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "36",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2021-II",
+    "text": "Identifique la alternativa que corresponda a un ejemplo de aprendizaje adquirido por el modelo de condicionamiento operante.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Juan es violento con sus amigos después de observar videojuegos \"GTA\"."
+      },
+      {
+        "letter": "B",
+        "text": "Rosaura solicita ayuda a su amigo porque este en el pasado la apoyó."
+      },
+      {
+        "letter": "C",
+        "text": "Ricardo rechaza estudiar el curso de biología porque el profesor es déspota."
+      },
+      {
+        "letter": "D",
+        "text": "Hugo expresa melancolía al escuchar la canción preferida de su hijo fallecido."
+      },
+      {
+        "letter": "E",
+        "text": "Juan es cariñoso porque así lo cree."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "37",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2021-II",
+    "text": "El __________ fue un periodo de la filosofía en el Perú en el que se buscó la emancipación del hombre frente a la teología, desechando todo tipo de metafísica. Además, se inspiró en la idea de progreso, cuyo principal motor sería la ciencia, ya que se pensó que esta podía guiar a la sociedad a lo largo de su desarrollo. Uno de los representantes más importantes de esta etapa fue __________.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Romanticismo – José Carlos Mariátegui"
+      },
+      {
+        "letter": "B",
+        "text": "Espiritualismo – Alejandro Deustua"
+      },
+      {
+        "letter": "C",
+        "text": "Positivismo – Manuel González Prada"
+      },
+      {
+        "letter": "D",
+        "text": "Liberalismo – José de la Riva Agüero"
+      },
+      {
+        "letter": "E",
+        "text": "Aprismo – Haya de la Torre"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "38",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2021-II",
+    "text": "En términos generales, toda persona que realiza una actividad económica se le denomina trabajador, percibiendo por su labor un salario. Debido a la división social del trabajo, los individuos dentro de una sociedad en un sector productivo de la economía se les van asignando sus ingresos, los que reciben un nombre en particular. Identifique cuál de los enunciados no es una forma de remuneración al trabajo.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "jornal"
+      },
+      {
+        "letter": "B",
+        "text": "honorarios"
+      },
+      {
+        "letter": "C",
+        "text": "emolumentos"
+      },
+      {
+        "letter": "D",
+        "text": "salario real"
+      },
+      {
+        "letter": "E",
+        "text": "dieta"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "39",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2021-II",
+    "text": "Marque la alternativa que contenga un deber que nace del matrimonio:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "deben de cohabitar"
+      },
+      {
+        "letter": "B",
+        "text": "deben de despertar juntos"
+      },
+      {
+        "letter": "C",
+        "text": "deben de almorzar juntos"
+      },
+      {
+        "letter": "D",
+        "text": "deben de salir todos los fines de semana juntos"
+      },
+      {
+        "letter": "E",
+        "text": "estar todo el día juntos"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "40",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2021-II",
+    "text": "Conjunto de instituciones que ejercen el poder de la nación y que tiene a su cargo la conducta de sus asuntos:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "nación"
+      },
+      {
+        "letter": "B",
+        "text": "república"
+      },
+      {
+        "letter": "C",
+        "text": "gobierno"
+      },
+      {
+        "letter": "D",
+        "text": "sociedad"
+      },
+      {
+        "letter": "E",
+        "text": "estado"
+      }
+    ],
+    "correct": null
+  }
+]
