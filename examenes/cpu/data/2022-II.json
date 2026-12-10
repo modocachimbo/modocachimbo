@@ -1,0 +1,1213 @@
+[
+  {
+    "num": "1",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2022-II",
+    "text": "Sitio web lanzado en 2005, permite a sus usuarios compartir videos, películas, música y toda clase de filmaciones:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "TikTok"
+      },
+      {
+        "letter": "B",
+        "text": "YouTube"
+      },
+      {
+        "letter": "C",
+        "text": "Netflix"
+      },
+      {
+        "letter": "D",
+        "text": "Calameo"
+      },
+      {
+        "letter": "E",
+        "text": "Gmail"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "2",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2022-II",
+    "text": "Relacionar:\nA. Oxítonas\nB. Paroxítonas\nC. Proparoxítonas\nD. Preproparoxítonas\nI) Cuéntamelo, rómpeselo, cómetelo\nII) Esdrújula, brújula, hábitos\nIII) Crisis, examen, árbol\nIV) Bonsái, dieciséis, sutil",
+    "options": [
+      {
+        "letter": "A",
+        "text": "IC, IID, IIIB, IVA"
+      },
+      {
+        "letter": "B",
+        "text": "ID, IIC, IIIA, IVB"
+      },
+      {
+        "letter": "C",
+        "text": "ID, IIC, IIIB, IVA"
+      },
+      {
+        "letter": "D",
+        "text": "ID, IIA, IIIB, IVB"
+      },
+      {
+        "letter": "E",
+        "text": "ID, IIB, IIIC, IVA"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "3",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2022-II",
+    "text": "Tradujo la obra Diálogos de amor en el año 1605, cuyo autor es \"León el Hebreo\":",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pedro Cieza de León"
+      },
+      {
+        "letter": "B",
+        "text": "Guamán Poma de Ayala"
+      },
+      {
+        "letter": "C",
+        "text": "Tito Cusi Yupanqui"
+      },
+      {
+        "letter": "D",
+        "text": "Garcilaso de la Vega"
+      },
+      {
+        "letter": "E",
+        "text": "Blas Valera"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2022-II",
+    "text": "DETRIMENTO",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Egoísmo"
+      },
+      {
+        "letter": "B",
+        "text": "Beneficio"
+      },
+      {
+        "letter": "C",
+        "text": "Amenaza"
+      },
+      {
+        "letter": "D",
+        "text": "Recuerdo"
+      },
+      {
+        "letter": "E",
+        "text": "Malestar"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2022-II",
+    "text": "PREDECIR : AGORERO ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "INVENTAR : HISTORIADOR"
+      },
+      {
+        "letter": "B",
+        "text": "REÍR : CÓMICO"
+      },
+      {
+        "letter": "C",
+        "text": "COPIAR : ALUMNO"
+      },
+      {
+        "letter": "D",
+        "text": "LEER : LIBRO"
+      },
+      {
+        "letter": "E",
+        "text": "INVESTIGAR : CIENTÍFICO"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2022-II",
+    "text": "APTO",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Insigne"
+      },
+      {
+        "letter": "B",
+        "text": "Idóneo"
+      },
+      {
+        "letter": "C",
+        "text": "Preparado"
+      },
+      {
+        "letter": "D",
+        "text": "Competente"
+      },
+      {
+        "letter": "E",
+        "text": "Diestro"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2022-II",
+    "text": "Las palabras esotérico y exotérico son:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Sinónimas"
+      },
+      {
+        "letter": "B",
+        "text": "Antónimas y parónimas"
+      },
+      {
+        "letter": "C",
+        "text": "Parónimas y sinónimas"
+      },
+      {
+        "letter": "D",
+        "text": "Homónimas"
+      },
+      {
+        "letter": "E",
+        "text": "Homófonas"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2022-II",
+    "text": "¿Qué palabra implica a las demás?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Mirar"
+      },
+      {
+        "letter": "B",
+        "text": "Escuchar"
+      },
+      {
+        "letter": "C",
+        "text": "Percibir"
+      },
+      {
+        "letter": "D",
+        "text": "Olfatear"
+      },
+      {
+        "letter": "E",
+        "text": "Sentir"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2022-II",
+    "text": "[TEXTO 1]\nCon fines metodológicos, los geólogos dividen la historia de la Tierra. Esta comprende dos lapsos desiguales llamados \"eones\". El primero de ellos se llama Criptozoico (término griego que significa vida oculta) y abarca desde el tiempo las rocas más antiguas hasta hace unos setecientos millones de años.\nEl segundo, Fanerozoico (voz griega, su significado es \"vida visible\") abarca desde el final del Criptozoico hasta nuestros días.\n[/TEXTO]\n¿El tema del texto es?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La Tierra"
+      },
+      {
+        "letter": "B",
+        "text": "Los geólogos"
+      },
+      {
+        "letter": "C",
+        "text": "El Criptozoico"
+      },
+      {
+        "letter": "D",
+        "text": "División de la historia de la Tierra"
+      },
+      {
+        "letter": "E",
+        "text": "Fanerozoico"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2022-II",
+    "text": "I. Las heridas en el cuerpo pueden provocar hemorragias internas o externas.\nII. Si existe un pinchazo, corte, rozadura o arañazo la herida sangrará externamente.\nIII. Si la herida es muy profunda o afecta una arteria debe detenerse la hemorragia de inmediato.\nIV. Las heridas punzantes son estrechas y profundas de modo que puede haber una hemorragia copiosa.\nV. Los hematomas se deben a la rotura de vasos sanguíneos cerca de la superficie de la piel.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "V"
+      },
+      {
+        "letter": "B",
+        "text": "IV"
+      },
+      {
+        "letter": "C",
+        "text": "II"
+      },
+      {
+        "letter": "D",
+        "text": "I"
+      },
+      {
+        "letter": "E",
+        "text": "III"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "11",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2022-II",
+    "text": "¿Cuál es el número que se debe restar al polinomio\n$$P(x)=2x^2-x^3-2x^2+1$$\npara que sea divisible por $x-2$? Dar como respuesta la suma de las cifras de dicho número.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$-3$"
+      },
+      {
+        "letter": "B",
+        "text": "3"
+      },
+      {
+        "letter": "C",
+        "text": "13"
+      },
+      {
+        "letter": "D",
+        "text": "$-13$"
+      },
+      {
+        "letter": "E",
+        "text": "5"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "12",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2022-II",
+    "text": "Si se cumple que $P(x)=3^x$, hallar el valor de la expresión:\n$$T=\\dfrac{P(x+2)-P(x+1)}{30\\,P(x)}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\dfrac{1}{2}$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\dfrac{1}{5}$"
+      },
+      {
+        "letter": "C",
+        "text": "1"
+      },
+      {
+        "letter": "D",
+        "text": "6"
+      },
+      {
+        "letter": "E",
+        "text": "12"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "13",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2022-II",
+    "text": "Resolver el sistema de inecuaciones:\n$$\\begin{cases}2x+1>x-2\\\\x^2+x-2<0\\end{cases}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\langle-1;\\,2\\rangle$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\langle-1;\\,3\\rangle$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\langle-2;\\,1\\rangle$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\langle-3;\\,1\\rangle$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\langle-3;\\,-2\\rangle$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "14",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2022-II",
+    "text": "Dado el conjunto $A=\\{1,\\,2,\\,\\{3,\\,4\\},\\,5\\}$, ¿cuántas de las proposiciones son falsas?\n• $1\\in A$\n• $\\{4,\\,3\\}\\in A$\n• $\\varnothing\\in A$\n• $3\\in A$\n• $\\{1,\\,2\\}\\in A$\n• $\\{2\\}\\in A$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "2"
+      },
+      {
+        "letter": "C",
+        "text": "3"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "5"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "15",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2022-II",
+    "text": "El señor Solano tiene en su tienda 3 fardos de tela que miden 2442 m, 2772 m y 3300 m de longitud. Si se quiere dividir en rollos más pequeños de igual longitud, ¿cuántos de estos rollos como mínimo se podrán obtener en total?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "129"
+      },
+      {
+        "letter": "B",
+        "text": "141"
+      },
+      {
+        "letter": "C",
+        "text": "131"
+      },
+      {
+        "letter": "D",
+        "text": "66"
+      },
+      {
+        "letter": "E",
+        "text": "137"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "16",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2022-II",
+    "text": "De la figura, calcular \"x\", si $\\overline{AE}$ es bisectriz interior.\n[IMG:assets/img/examen-cpu/2022-II/t16-ykqwwg42ra.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "20°"
+      },
+      {
+        "letter": "B",
+        "text": "30°"
+      },
+      {
+        "letter": "C",
+        "text": "40°"
+      },
+      {
+        "letter": "D",
+        "text": "70°"
+      },
+      {
+        "letter": "E",
+        "text": "35°"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "17",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2022-II",
+    "text": "Hallar el punto Q que divide al segmento AB, A(1; 2) y B(9; 7) en la razón de 3 a 2.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\left(\\dfrac{17}{9};\\,\\dfrac{13}{2}\\right)$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\left(\\dfrac{29}{5};\\,5\\right)$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\left(\\dfrac{23}{5};\\,7\\right)$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\left(\\dfrac{2}{7};\\,\\dfrac{5}{3}\\right)$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\left(\\dfrac{9}{5};\\,\\dfrac{7}{5}\\right)$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "18",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2022-II",
+    "text": "Calcular:\n$$P=\\text{Cos}\\left(\\text{ArcTan}\\,\\dfrac{1}{4}\\right)$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "15/17"
+      },
+      {
+        "letter": "B",
+        "text": "16/17"
+      },
+      {
+        "letter": "C",
+        "text": "8/9"
+      },
+      {
+        "letter": "D",
+        "text": "9/17"
+      },
+      {
+        "letter": "E",
+        "text": "12/17"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "19",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2022-II",
+    "text": "Se muestra la distribución de edades de cierto número de personas:\n| Iᵢ | xᵢ | fᵢ | Fᵢ | hᵢ |\n|---|---|---|---|---|\n| [20 – 44> |   | 40 |   |   |\n| [32 – 44> |   | 15 |   |   |\n| [44 – 56> | m |   | p | 0,15 |\n| [56 – 68> |   | N |   | 0,25 |\nCalcule $m+n+p$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "148"
+      },
+      {
+        "letter": "B",
+        "text": "149"
+      },
+      {
+        "letter": "C",
+        "text": "150"
+      },
+      {
+        "letter": "D",
+        "text": "151"
+      },
+      {
+        "letter": "E",
+        "text": "152"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "20",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2022-II",
+    "text": "La distribución de frecuencias de 40 estudiantes de acuerdo a sus edades es:\n| Edades | fᵢ |\n|---|---|\n| [23 – 25> | 14 |\n| [25 – 27> | 12 |\n| [27 – 29> | 10 |\n| [29 – 31> | 4 |\nCalcular la varianza.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3,87"
+      },
+      {
+        "letter": "B",
+        "text": "3,90"
+      },
+      {
+        "letter": "C",
+        "text": "3,93"
+      },
+      {
+        "letter": "D",
+        "text": "3,96"
+      },
+      {
+        "letter": "E",
+        "text": "3,99"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "21",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2022-II",
+    "text": "Dentro de las globulinas que es una haloproteína, se encuentra la:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Seroalbúmina"
+      },
+      {
+        "letter": "B",
+        "text": "Cromatina"
+      },
+      {
+        "letter": "C",
+        "text": "Miosina"
+      },
+      {
+        "letter": "D",
+        "text": "Colágeno"
+      },
+      {
+        "letter": "E",
+        "text": "Queratina"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "22",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2022-II",
+    "text": "La pared celular cuya estructura posee mureína, pertenece al reino:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Protista"
+      },
+      {
+        "letter": "B",
+        "text": "Monera"
+      },
+      {
+        "letter": "C",
+        "text": "Fungi"
+      },
+      {
+        "letter": "D",
+        "text": "Animal"
+      },
+      {
+        "letter": "E",
+        "text": "Vegetal"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "23",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2022-II",
+    "text": "Redi, Spallanzani y Luis Pasteur (representante); sustentan que la vida se crea a través de un ser preexistente. Se refiere a la teoría:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Creacionista"
+      },
+      {
+        "letter": "B",
+        "text": "Abiogénesis"
+      },
+      {
+        "letter": "C",
+        "text": "Biogénesis"
+      },
+      {
+        "letter": "D",
+        "text": "Panspermia"
+      },
+      {
+        "letter": "E",
+        "text": "Quimiosintética"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "24",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2022-II",
+    "text": "En el núcleo de un átomo desconocido, se cumple que el número de neutrones es el doble de los protones aumentado en una unidad. Además, la suma de la masa atómica, protones y neutrones es 146. ¿Cuál será el valor del número atómico del elemento en cuestión?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "24"
+      },
+      {
+        "letter": "B",
+        "text": "39"
+      },
+      {
+        "letter": "C",
+        "text": "43"
+      },
+      {
+        "letter": "D",
+        "text": "19"
+      },
+      {
+        "letter": "E",
+        "text": "11"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "25",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2022-II",
+    "text": "Balancear en medio ácido:\n$$\\text{MnO}_4^{-}+\\text{Fe}^{+2}\\rightarrow\\text{Mn}^{+2}+\\text{Fe}^{+3}$$\nDeterminar el producto del coeficiente del agente reductor y del agua, aumentado en 5 unidades.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "11"
+      },
+      {
+        "letter": "B",
+        "text": "13"
+      },
+      {
+        "letter": "C",
+        "text": "25"
+      },
+      {
+        "letter": "D",
+        "text": "15"
+      },
+      {
+        "letter": "E",
+        "text": "45"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "26",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2022-II",
+    "text": "Calcular el pOH de una solución de NaOH cuya concentración es de 4 mM (Datos: log 2 = 0,3; log 5 = 0,7):",
+    "options": [
+      {
+        "letter": "A",
+        "text": "0,1"
+      },
+      {
+        "letter": "B",
+        "text": "0,8"
+      },
+      {
+        "letter": "C",
+        "text": "2,4"
+      },
+      {
+        "letter": "D",
+        "text": "7,1"
+      },
+      {
+        "letter": "E",
+        "text": "9,3"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "27",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2022-II",
+    "text": "En el sistema de vectores mostrado determinar el módulo del vector resultante.\n[IMG-DER:assets/img/examen-cpu/2022-II/t27-ykqww5m22p.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\sqrt{12}\\ u$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\sqrt{13}\\ u$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\sqrt{14}\\ u$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\sqrt{17}\\ u$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\sqrt{11}\\ u$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "28",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2022-II",
+    "text": "Hallar \"a\" $(g=10\\ m/s^2)$.\n[IMG-DER:assets/img/examen-cpu/2022-II/t28-ykqwwb4b7a.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$1\\ m/s^2$"
+      },
+      {
+        "letter": "B",
+        "text": "$2\\ m/s^2$"
+      },
+      {
+        "letter": "C",
+        "text": "$3\\ m/s^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$4\\ m/s^2$"
+      },
+      {
+        "letter": "E",
+        "text": "$5\\ m/s^2$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "29",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2022-II",
+    "text": "La más apropiada definición de \"tejido\" es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Agrupación no especializada de células"
+      },
+      {
+        "letter": "B",
+        "text": "Conjunto de células que tiene el mismo origen"
+      },
+      {
+        "letter": "C",
+        "text": "Conjunto de células de igual forma"
+      },
+      {
+        "letter": "D",
+        "text": "Agrupación de células especializadas y amorfas"
+      },
+      {
+        "letter": "E",
+        "text": "Conglomerado de células que tienen la misma forma y función"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "30",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2022-II",
+    "text": "El tejido muscular posee las siguientes propiedades, EXCEPTO:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Nutrición"
+      },
+      {
+        "letter": "B",
+        "text": "Excitabilidad"
+      },
+      {
+        "letter": "C",
+        "text": "Contractibilidad"
+      },
+      {
+        "letter": "D",
+        "text": "Elasticidad"
+      },
+      {
+        "letter": "E",
+        "text": "Tonicidad"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "31",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2022-II",
+    "text": "El motín de Balconcillo de febrero de 1823 provocó la caída…",
+    "options": [
+      {
+        "letter": "A",
+        "text": "del Protectorado de San Martín"
+      },
+      {
+        "letter": "B",
+        "text": "del Primer Congreso de la República"
+      },
+      {
+        "letter": "C",
+        "text": "de la Junta Gubernativa de La Mar"
+      },
+      {
+        "letter": "D",
+        "text": "de la Dictadura de Simón Bolívar"
+      },
+      {
+        "letter": "E",
+        "text": "del Gobierno de José de la Riva Agüero"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "32",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2022-II",
+    "text": "Aporte cultural mesopotámico en el campo de las matemáticas:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Invención de la numeración sexagesimal"
+      },
+      {
+        "letter": "B",
+        "text": "Creación de la numeración vigesimal"
+      },
+      {
+        "letter": "C",
+        "text": "Incorporación del cero a la numeración"
+      },
+      {
+        "letter": "D",
+        "text": "Creación de la Aritmética y la Geometría"
+      },
+      {
+        "letter": "E",
+        "text": "Invención del Álgebra y la Trigonometría"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "33",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2022-II",
+    "text": "Es la causa principal que genera el ensanchamiento y achatamiento de la Tierra:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Movimiento de rotación"
+      },
+      {
+        "letter": "B",
+        "text": "Gravedad terrestre"
+      },
+      {
+        "letter": "C",
+        "text": "Plasticidad de la corteza"
+      },
+      {
+        "letter": "D",
+        "text": "Fuerza de Coriolis"
+      },
+      {
+        "letter": "E",
+        "text": "La atmósfera terrestre"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "34",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2022-II",
+    "text": "Son áreas por donde se desplaza un río con sus afluentes y efluentes:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cauce"
+      },
+      {
+        "letter": "B",
+        "text": "Curso"
+      },
+      {
+        "letter": "C",
+        "text": "Caudal"
+      },
+      {
+        "letter": "D",
+        "text": "Cuenca"
+      },
+      {
+        "letter": "E",
+        "text": "Desembocadura"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "35",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2022-II",
+    "text": "¿Cuál es el método de relación que existe entre el clima familiar y la conducta sumisa en adolescentes de Huacho?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Experimental"
+      },
+      {
+        "letter": "B",
+        "text": "Correlacional"
+      },
+      {
+        "letter": "C",
+        "text": "Psicométrico"
+      },
+      {
+        "letter": "D",
+        "text": "Ambiental"
+      },
+      {
+        "letter": "E",
+        "text": "Observacional"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "36",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2022-II",
+    "text": "Los sentidos de la vista, audición, olfato, gusto y tacto todos ellos se agrupan como:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Propioceptores"
+      },
+      {
+        "letter": "B",
+        "text": "Interoceptores"
+      },
+      {
+        "letter": "C",
+        "text": "Intraceptores"
+      },
+      {
+        "letter": "D",
+        "text": "Exteroceptores"
+      },
+      {
+        "letter": "E",
+        "text": "A y B"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "37",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2022-II",
+    "text": "Si asumimos que la falsación es una herramienta de la investigación científica, ello es compatible con lo propuesto por:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Moritz Schlick"
+      },
+      {
+        "letter": "B",
+        "text": "Thomas Kuhn"
+      },
+      {
+        "letter": "C",
+        "text": "Karl Popper"
+      },
+      {
+        "letter": "D",
+        "text": "Paul Feyerabend"
+      },
+      {
+        "letter": "E",
+        "text": "Imre Lakatos"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "38",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2022-II",
+    "text": "Según Maslow los seres humanos tienen una jerarquía de necesidades. Indicar qué tipo de necesidades son la estabilidad laboral y la vivienda:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Biológico"
+      },
+      {
+        "letter": "B",
+        "text": "De aceptación social"
+      },
+      {
+        "letter": "C",
+        "text": "De estima"
+      },
+      {
+        "letter": "D",
+        "text": "De seguridad"
+      },
+      {
+        "letter": "E",
+        "text": "De filiación"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "39",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2022-II",
+    "text": "El __________ es el funcionario público de más alta jerarquía en el servicio a la nación.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Congresista"
+      },
+      {
+        "letter": "B",
+        "text": "Defensor del Pueblo"
+      },
+      {
+        "letter": "C",
+        "text": "Presidente de la República"
+      },
+      {
+        "letter": "D",
+        "text": "Fiscal de la Nación"
+      },
+      {
+        "letter": "E",
+        "text": "Ministro"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "40",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2022-II",
+    "text": "Aquella familia constituida por un hombre y una mujer, así como su correspondiente descendencia se denomina:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Poliándrica"
+      },
+      {
+        "letter": "B",
+        "text": "Poligámica"
+      },
+      {
+        "letter": "C",
+        "text": "Patriarcal"
+      },
+      {
+        "letter": "D",
+        "text": "Matriarcal"
+      },
+      {
+        "letter": "E",
+        "text": "Monogámica"
+      }
+    ],
+    "correct": null
+  }
+]
