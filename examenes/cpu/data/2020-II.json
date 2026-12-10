@@ -1,0 +1,1208 @@
+[
+  {
+    "num": "1",
+    "asignatura": "Comunicación",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Comunicación · 2020-II",
+    "text": "Herramienta de comunicación virtual que contiene páginas que pueden ser editadas en línea por diferentes usuarios.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Skype"
+      },
+      {
+        "letter": "B",
+        "text": "Wikis"
+      },
+      {
+        "letter": "C",
+        "text": "Facebook"
+      },
+      {
+        "letter": "D",
+        "text": "Blogs"
+      },
+      {
+        "letter": "E",
+        "text": "WordPress"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "2",
+    "asignatura": "Comunicación",
+    "tema": "Gramática y ortografía",
+    "topic": "Comunicación · 2020-II",
+    "text": "Ubica cuál de las siguientes palabras contiene un diptongo decreciente y un diptongo creciente, respectivamente:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "inmediato - mecías"
+      },
+      {
+        "letter": "B",
+        "text": "baúl - bueno"
+      },
+      {
+        "letter": "C",
+        "text": "sauna - suena"
+      },
+      {
+        "letter": "D",
+        "text": "riel - pejerrey"
+      },
+      {
+        "letter": "E",
+        "text": "vaina - caimán"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "3",
+    "asignatura": "Comunicación",
+    "tema": "Literatura",
+    "topic": "Comunicación · 2020-II",
+    "text": "El siguiente resumen: \"La pasión que maneja los amantes es desbordante y frenética, en solo seis días, se enamoran, se casan, tienen su noche de bodas y sucede la tragedia\". Pertenece a:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Romeo y Julieta"
+      },
+      {
+        "letter": "B",
+        "text": "Otelo"
+      },
+      {
+        "letter": "C",
+        "text": "Hamlet"
+      },
+      {
+        "letter": "D",
+        "text": "Crimen y castigo"
+      },
+      {
+        "letter": "E",
+        "text": "Sueño de una noche de verano"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2020-II",
+    "text": "AHORRAR",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Dispendiar"
+      },
+      {
+        "letter": "B",
+        "text": "Dilapidar"
+      },
+      {
+        "letter": "C",
+        "text": "Verdear"
+      },
+      {
+        "letter": "D",
+        "text": "Garrapatear"
+      },
+      {
+        "letter": "E",
+        "text": "Invertir"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2020-II",
+    "text": "PEDAGOGO : DIDÁCTICA ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "médico : diagnóstico"
+      },
+      {
+        "letter": "B",
+        "text": "literato : estilo"
+      },
+      {
+        "letter": "C",
+        "text": "brújula : navegante"
+      },
+      {
+        "letter": "D",
+        "text": "actor : teatro"
+      },
+      {
+        "letter": "E",
+        "text": "orador : persuasión"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2020-II",
+    "text": "Cicatero, tacaño, mezquino…",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bolarte"
+      },
+      {
+        "letter": "B",
+        "text": "Roñoso"
+      },
+      {
+        "letter": "C",
+        "text": "Celoso"
+      },
+      {
+        "letter": "D",
+        "text": "Coloso"
+      },
+      {
+        "letter": "E",
+        "text": "Mafioso"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2020-II",
+    "text": "¿Qué palabra incluye puma, otorongo, pantera?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Felino"
+      },
+      {
+        "letter": "B",
+        "text": "Voraz"
+      },
+      {
+        "letter": "C",
+        "text": "Cánido"
+      },
+      {
+        "letter": "D",
+        "text": "Cautivo"
+      },
+      {
+        "letter": "E",
+        "text": "Costero"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2020-II",
+    "text": "¿Qué término está incluido en la palabra \"destierro\"?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Dinero"
+      },
+      {
+        "letter": "B",
+        "text": "Hogar"
+      },
+      {
+        "letter": "C",
+        "text": "Sacrificio"
+      },
+      {
+        "letter": "D",
+        "text": "Suerte"
+      },
+      {
+        "letter": "E",
+        "text": "Expulsión"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2020-II",
+    "text": "[TEXTO 1]\nEs un experimento que se suma a las evidencias de que los animales tienen cierta habilidad numérica básica: una chimpancé pudo recordar una secuencia de cinco dígitos al azar.\nEl animal fue puesto a prueba con dígitos del 0 al 9 y se desempeñó como un niño preescolar promedio, según investigadores de la Universidad de Kioto, Japón. Primero, la chimpancé Ai pudo colocar cinco números en orden ascendente cuando aparecieron mezclados en la pantalla de una computadora.\nDespués, los investigadores aumentaron la dificultad del experimento: cuando el animal tocaba el primer número, los otros cuatro quedaban cubiertos detrás de pequeños cuadrados en blanco; entonces, Ai debía tocarlos en el orden correspondiente.\nEl animal tuvo más de 90 por ciento de aciertos para identificar cuatro números en el orden correcto; y 65 por ciento de aciertos para identificar cinco, lo que es muy superior a lo que podría corresponder al azar.\nLos investigadores especulan que esa habilidad matemática les sirve a los chimpancés para, entre otras cosas, contar el número de depredadores que ven en su hábitat.\n[/TEXTO]\nSegún el texto, es correcto:\nI. Existen diversas evidencias sobre la habilidad numérica de algunos o ciertos animales como en el de los chimpancés.\nII. El estudio con el chimpancé se realizó en la Universidad de Tokio.\nIII. El chimpancé tuvo casi el 90% de aciertos.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Solo I y II"
+      },
+      {
+        "letter": "B",
+        "text": "Solo I"
+      },
+      {
+        "letter": "C",
+        "text": "Solo II y III"
+      },
+      {
+        "letter": "D",
+        "text": "I y III"
+      },
+      {
+        "letter": "E",
+        "text": "I, II y III"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2020-II",
+    "text": "(I) La oxitocina es la hormona responsable de que la atracción inicial dé paso a un vínculo de amor duradero. (II) Se sabe que muchas hormonas están involucradas en el desarrollo de ciertas emociones personales. (III) Según Gareth Leng, de la Universidad de Edimburgo, esta hormona ayuda a forjar lazos permanentes entre los amantes y define la estabilidad de la pasión amorosa. (IV) La oxitocina está involucrada en muchos aspectos del amor, desde el maternal hasta el hecho de que algunos logren permanecer felices por décadas con la misma pareja, o que otros sean incapaces de forjar una relación duradera. (V) Varias investigaciones han descubierto que la oxitocina es producida en grandes cantidades por el cerebro durante el parto, la lactancia y cuando hay actividad sexual.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "V"
+      },
+      {
+        "letter": "B",
+        "text": "I"
+      },
+      {
+        "letter": "C",
+        "text": "III"
+      },
+      {
+        "letter": "D",
+        "text": "IV"
+      },
+      {
+        "letter": "E",
+        "text": "II"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "11",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2020-II",
+    "text": "Calcular la solución de la ecuación:\n$$4^x-3^{x-\\frac{1}{2}}=3^{x+\\frac{1}{2}}-2^{2x-1}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "3/2"
+      },
+      {
+        "letter": "C",
+        "text": "2"
+      },
+      {
+        "letter": "D",
+        "text": "1/2"
+      },
+      {
+        "letter": "E",
+        "text": "3"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "12",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2020-II",
+    "text": "Al efectuar el desarrollo de la expresión:\n$$\\dfrac{x^{45}-x^{-30}}{x^3-x^{-2}}$$\nel número de términos fraccionarios es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5"
+      },
+      {
+        "letter": "B",
+        "text": "7"
+      },
+      {
+        "letter": "C",
+        "text": "6"
+      },
+      {
+        "letter": "D",
+        "text": "8"
+      },
+      {
+        "letter": "E",
+        "text": "9"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "13",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2020-II",
+    "text": "Simplificar:\n$$\\dfrac{3^{2n+1}+9^{n+1}}{9^{n+1}-3^{2n+1}};\\quad n\\in\\mathbb{N}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "0"
+      },
+      {
+        "letter": "B",
+        "text": "1"
+      },
+      {
+        "letter": "C",
+        "text": "3"
+      },
+      {
+        "letter": "D",
+        "text": "2"
+      },
+      {
+        "letter": "E",
+        "text": "4"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "14",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2020-II",
+    "text": "Si el número $N=5^{k+2}-5^k$ tiene 52 divisores compuestos, hallar el valor de k.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3"
+      },
+      {
+        "letter": "B",
+        "text": "6"
+      },
+      {
+        "letter": "C",
+        "text": "5"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "7"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "15",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2020-II",
+    "text": "Si $p\\leftrightarrow q$ es falso y $p\\rightarrow q$ es verdadero, determine el valor de verdad de:\na. $p\\,\\Delta\\,q$\nb. $p\\vee q$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "PQ"
+      },
+      {
+        "letter": "B",
+        "text": "VF"
+      },
+      {
+        "letter": "C",
+        "text": "FV"
+      },
+      {
+        "letter": "D",
+        "text": "FF"
+      },
+      {
+        "letter": "E",
+        "text": "VV"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "16",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2020-II",
+    "text": "En el gráfico, $\\overrightarrow{OX}$ es bisectriz del ángulo AOC y $\\overrightarrow{OY}$ es bisectriz del ángulo BOD. Si $m\\angle COD=100^\\circ$ y $m\\angle XOY=80^\\circ$, calcule la medida del ángulo AOB.\n[IMG:assets/img/examen-cpu/2020-II/t16-00aur1tl2z.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "80°"
+      },
+      {
+        "letter": "B",
+        "text": "70°"
+      },
+      {
+        "letter": "C",
+        "text": "60°"
+      },
+      {
+        "letter": "D",
+        "text": "90°"
+      },
+      {
+        "letter": "E",
+        "text": "53°"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "17",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2020-II",
+    "text": "Se tiene un cuadrado ABCD de centro O; se traza el segmento $\\overline{DE}$ perpendicular al plano del cuadrado, entonces la medida del ángulo AOE es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "75°"
+      },
+      {
+        "letter": "B",
+        "text": "90°"
+      },
+      {
+        "letter": "C",
+        "text": "85°"
+      },
+      {
+        "letter": "D",
+        "text": "60°"
+      },
+      {
+        "letter": "E",
+        "text": "95°"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "18",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2020-II",
+    "text": "En la circunferencia trigonométrica, halle OM en términos de $\\theta$.\n[IMG-DER:assets/img/examen-cpu/2020-II/t18-00aurikh5v.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\dfrac{1-\\cos\\theta}{1+\\cos\\theta}$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\dfrac{\\operatorname{sen}\\theta}{1-\\cos\\theta}$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\dfrac{1+\\cos\\theta}{\\operatorname{sen}\\theta}$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\dfrac{1-\\cos\\theta}{\\operatorname{sen}\\theta}$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\dfrac{\\operatorname{sen}\\theta}{1+\\cos\\theta}$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "19",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2020-II",
+    "text": "Cierta facultad está conformada por 10% de estudiantes de primer año, de los cuales el 8% poseen brevete; 40% de estudiantes de segundo año, de los cuales 5% poseen brevete; 30% de tercer año, de los cuales el 10% poseen brevete, y 20% de cuarto año, de los cuales el 5% poseen brevete. Si un estudiante posee brevete, encuentre la probabilidad de que el estudiante sea de 4.° año.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "6/58"
+      },
+      {
+        "letter": "B",
+        "text": "7/24"
+      },
+      {
+        "letter": "C",
+        "text": "5/34"
+      },
+      {
+        "letter": "D",
+        "text": "10/8"
+      },
+      {
+        "letter": "E",
+        "text": "6/24"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "20",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2020-II",
+    "text": "Dados:\n• El precio del dólar al finalizar el año\n• Color favorito de 1/3 de tus compañeros de aula\n• Temperatura de un enfermo\n• Especies de animales en un zoológico\n• Edad de los integrantes de tu familia\n• Cantidad de libros en tu biblioteca personal\nSon variables cualitativas:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "4"
+      },
+      {
+        "letter": "C",
+        "text": "3"
+      },
+      {
+        "letter": "D",
+        "text": "2"
+      },
+      {
+        "letter": "E",
+        "text": "5"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "21",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2020-II",
+    "text": "La teoría quimiosintética del origen de la vida fue demostrada experimentalmente por los científicos:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Oparin y Haldane"
+      },
+      {
+        "letter": "B",
+        "text": "Miller y Urey"
+      },
+      {
+        "letter": "C",
+        "text": "Calvin y De Vries"
+      },
+      {
+        "letter": "D",
+        "text": "Darwin y Pasteur"
+      },
+      {
+        "letter": "E",
+        "text": "Arrhenius y Needham"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "22",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2020-II",
+    "text": "La formación del complejo sinaptonémico (sinapsis de cromosomas homólogos) se produce en el periodo denominado __________ de la __________.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Paquinema – Profase I"
+      },
+      {
+        "letter": "B",
+        "text": "Diacinesis – Meiosis II"
+      },
+      {
+        "letter": "C",
+        "text": "Cigonema – Profase II"
+      },
+      {
+        "letter": "D",
+        "text": "Diploteno – Metafase I"
+      },
+      {
+        "letter": "E",
+        "text": "Cigonema – Profase I"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "23",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2020-II",
+    "text": "La barbilla partida o mentón hendido es un rasgo hereditario determinado por un gen __________.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Recesivo"
+      },
+      {
+        "letter": "B",
+        "text": "Heterocigote"
+      },
+      {
+        "letter": "C",
+        "text": "Codominante"
+      },
+      {
+        "letter": "D",
+        "text": "Híbrido"
+      },
+      {
+        "letter": "E",
+        "text": "Dominante"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "24",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2020-II",
+    "text": "El uranio $^{235}_{92}U$ es isodiáfero con el $_{90}Th$; hallar el número de masa del torio.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "235"
+      },
+      {
+        "letter": "B",
+        "text": "234"
+      },
+      {
+        "letter": "C",
+        "text": "233"
+      },
+      {
+        "letter": "D",
+        "text": "231"
+      },
+      {
+        "letter": "E",
+        "text": "232"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "25",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2020-II",
+    "text": "Se disuelven 2400 g de $MgSO_4$ en 5 litros de agua. Calcular la molalidad. (P.A.: S = 32; O = 16; Mg = 24)",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2 m"
+      },
+      {
+        "letter": "B",
+        "text": "3 m"
+      },
+      {
+        "letter": "C",
+        "text": "8 m"
+      },
+      {
+        "letter": "D",
+        "text": "6 m"
+      },
+      {
+        "letter": "E",
+        "text": "4 m"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "26",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2020-II",
+    "text": "Respecto a las ecuaciones químicas planteadas, indique cuál corresponde a una reacción de descomposición:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$CaCO_{3(s)}\\rightarrow CaO_{(s)}+CO_{2(g)}$"
+      },
+      {
+        "letter": "B",
+        "text": "$Mg_{(s)}+HCl_{(ac)}\\rightarrow MgCl_{2(ac)}+H_{2(g)}$"
+      },
+      {
+        "letter": "C",
+        "text": "$KCl_{(ac)}+AgNO_{3(ac)}\\rightarrow AgCl_{(s)}+KNO_{3(ac)}$"
+      },
+      {
+        "letter": "D",
+        "text": "$HCl_{(ac)}+NaOH_{(ac)}\\rightarrow NaCl_{(ac)}+H_2O_{(l)}$"
+      },
+      {
+        "letter": "E",
+        "text": "$BaCl_{2(ac)}+Na_2CO_{3(ac)}\\rightarrow BaCO_{3(s)}+NaCl_{(ac)}$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "27",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2020-II",
+    "text": "Un móvil que va a 15 km/h llega a su destino a la hora \"t\". Si va a 10 km/h, se demora 2 horas más. ¿A qué velocidad tiene que ir para llegar a la hora (t + 1)?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "11 km/h"
+      },
+      {
+        "letter": "B",
+        "text": "13 km/h"
+      },
+      {
+        "letter": "C",
+        "text": "12 km/h"
+      },
+      {
+        "letter": "D",
+        "text": "14 km/h"
+      },
+      {
+        "letter": "E",
+        "text": "15 km/h"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "28",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2020-II",
+    "text": "En el sistema mostrado, determinar la presión del gas, sabiendo que la presión del aire comprimido es 1500 kPa. Considere la densidad del aceite 800 kg/m³; $D_{Hg}=13\\,600$ kg/m³; $g=10$ m/s²; $D_{agua}=1000$ kg/m³.\n[IMG:assets/img/examen-cpu/2020-II/t28-00aurtrd7k.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "330 kPa"
+      },
+      {
+        "letter": "B",
+        "text": "100 kPa"
+      },
+      {
+        "letter": "C",
+        "text": "220 kPa"
+      },
+      {
+        "letter": "D",
+        "text": "98 kPa"
+      },
+      {
+        "letter": "E",
+        "text": "420 kPa"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "29",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2020-II",
+    "text": "Sus paredes son gruesas debido a los músculos papilares:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Venas"
+      },
+      {
+        "letter": "B",
+        "text": "Ventrículos"
+      },
+      {
+        "letter": "C",
+        "text": "Capilares"
+      },
+      {
+        "letter": "D",
+        "text": "Arterias"
+      },
+      {
+        "letter": "E",
+        "text": "Aurículas"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "30",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2020-II",
+    "text": "Son huesos de la cara, excepto:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Vómer"
+      },
+      {
+        "letter": "B",
+        "text": "Nasal"
+      },
+      {
+        "letter": "C",
+        "text": "Unguis"
+      },
+      {
+        "letter": "D",
+        "text": "Maxilar"
+      },
+      {
+        "letter": "E",
+        "text": "Etmoides"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "31",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2020-II",
+    "text": "Esta rebelión indígena del siglo XVIII es considerada como milenarista y mesiánica:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Túpac Amaru II"
+      },
+      {
+        "letter": "B",
+        "text": "Túpac Catari"
+      },
+      {
+        "letter": "C",
+        "text": "Hnos. Torote"
+      },
+      {
+        "letter": "D",
+        "text": "Juan Santos"
+      },
+      {
+        "letter": "E",
+        "text": "Pedro Vilcapaza"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "32",
+    "asignatura": "Historia del Mundo",
+    "topic": "Historia del Mundo · 2020-II",
+    "text": "Obra escrita para refutar a \"El príncipe\", de Nicolás Maquiavelo:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Crimen y castigo"
+      },
+      {
+        "letter": "B",
+        "text": "Jerusalén libertada"
+      },
+      {
+        "letter": "C",
+        "text": "Pabellón de cancerosos"
+      },
+      {
+        "letter": "D",
+        "text": "El Antimaquiavelo"
+      },
+      {
+        "letter": "E",
+        "text": "Os Lusíadas"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "33",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2020-II",
+    "text": "Relaciona los distritos más pequeños de las provincias en la región:\n| Provincia | Distrito |\n|---|---|\n| I. Barranca | A. Huancapón |\n| II. Cajatambo | B. Carquín |\n| III. Oyón | C. Puerto Supe |\n| IV. Huaura | D. Acos |\n| V. Huaral | E. Caujul |",
+    "options": [
+      {
+        "letter": "A",
+        "text": "ID – IIC – IIIA – IVB – VE"
+      },
+      {
+        "letter": "B",
+        "text": "IC – IID – IIIE – IVB – VA"
+      },
+      {
+        "letter": "C",
+        "text": "IE – IIA – IIIC – IVB – VD"
+      },
+      {
+        "letter": "D",
+        "text": "IE – IIB – IIIC – IVD – VA"
+      },
+      {
+        "letter": "E",
+        "text": "IC – IIA – IIIE – IVB – VD"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "34",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2020-II",
+    "text": "Galaxia a la cual pertenece el sistema planetario solar:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Andrómeda"
+      },
+      {
+        "letter": "B",
+        "text": "Triángulo Austral"
+      },
+      {
+        "letter": "C",
+        "text": "Vía Láctea"
+      },
+      {
+        "letter": "D",
+        "text": "Alfa Centauro"
+      },
+      {
+        "letter": "E",
+        "text": "Magallanes"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "35",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2020-II",
+    "text": "Según la teoría de Jean Piaget, en la adolescencia se alcanza, en el plano de la inteligencia, el estadio de las operaciones formales. En esta etapa se producen significativos progresos en el desarrollo de estrategias y habilidades:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Desarrollo físico"
+      },
+      {
+        "letter": "B",
+        "text": "Desarrollo cognitivo"
+      },
+      {
+        "letter": "C",
+        "text": "Desarrollo afectivo"
+      },
+      {
+        "letter": "D",
+        "text": "Desarrollo social"
+      },
+      {
+        "letter": "E",
+        "text": "Desarrollo motor"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "36",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2020-II",
+    "text": "En la salud mental - enfermedad mental encontramos algunas clasificaciones de los trastornos mentales con los siguientes síntomas, como la preocupación excesiva, inquietud (intranquilidad), fatiga precoz, dificultades para concentrarse, irritabilidad, tensión muscular, temblores, palpitaciones y trastorno del sueño. Pertenecen a:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Trastorno obsesivo"
+      },
+      {
+        "letter": "B",
+        "text": "Trastorno fóbico"
+      },
+      {
+        "letter": "C",
+        "text": "Trastorno de ansiedad"
+      },
+      {
+        "letter": "D",
+        "text": "Trastorno compulsivo"
+      },
+      {
+        "letter": "E",
+        "text": "Trastorno hipocondriaco"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "37",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2020-II",
+    "text": "La filosofía estudia las leyes más generales que comprenden todo cuanto existe. Por lo tanto, sostiene que la base de todo lo existente es material; pertenece a:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Subjetivo"
+      },
+      {
+        "letter": "B",
+        "text": "Idealismo"
+      },
+      {
+        "letter": "C",
+        "text": "Criticismo"
+      },
+      {
+        "letter": "D",
+        "text": "Teológico"
+      },
+      {
+        "letter": "E",
+        "text": "Materialismo"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "38",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2020-II",
+    "text": "La ley de la demanda está representada por una curva con pendiente:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Horizontal"
+      },
+      {
+        "letter": "B",
+        "text": "Negativa"
+      },
+      {
+        "letter": "C",
+        "text": "Vertical"
+      },
+      {
+        "letter": "D",
+        "text": "Positiva"
+      },
+      {
+        "letter": "E",
+        "text": "No tiene pendiente"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "39",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2020-II",
+    "text": "La defensa civil es una necesidad cívica de todas las personas que permite: (identifica la alternativa que no corresponde)",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Elegir libremente a sus representantes"
+      },
+      {
+        "letter": "B",
+        "text": "Mantener en alerta a la población"
+      },
+      {
+        "letter": "C",
+        "text": "Brindar primeros auxilios"
+      },
+      {
+        "letter": "D",
+        "text": "Entrenar a la población"
+      },
+      {
+        "letter": "E",
+        "text": "Poner en práctica la solidaridad humana"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "40",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2020-II",
+    "text": "Es el conjunto de creaciones materiales y espirituales del hombre peruano a través de la historia.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Patrimonio Cultural"
+      },
+      {
+        "letter": "B",
+        "text": "Identidad Nacional"
+      },
+      {
+        "letter": "C",
+        "text": "Realidad Nacional"
+      },
+      {
+        "letter": "D",
+        "text": "Poder Nacional"
+      },
+      {
+        "letter": "E",
+        "text": "Potencia Nacional"
+      }
+    ],
+    "correct": null
+  }
+]
