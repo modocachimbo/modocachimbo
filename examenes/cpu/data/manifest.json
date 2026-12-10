@@ -1,5 +1,16 @@
 [
   {
+    "id": "2023-II",
+    "label": "2023-II",
+    "exams": [
+      {
+        "id": "2023-II",
+        "label": "Examen",
+        "count": 40
+      }
+    ]
+  },
+  {
     "id": "2024-I",
     "label": "2024-I",
     "exams": [
