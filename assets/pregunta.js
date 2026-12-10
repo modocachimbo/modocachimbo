@@ -28,7 +28,23 @@
   var RUTA = /^assets\/img\/[\w\-./]+\.(webp|jpe?g|png|gif|svg)$/i;
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // Alternativa que es una figura: [IMG:ruta] o [GRÁFICO: tipo] + sus líneas (hasta [/GRÁFICO]) → html; si no, null
+  var RX_ALT_GRAF = /^\[GR[AÁ]FICO\s*:\s*([^\]]+)\]\s*([\s\S]*)$/i;
+  function figAlt(s) {
+    var t = String(s == null ? '' : s).trim(), m;
+    if ((m = t.match(/^\[IMG:\s*([^\]\s]+)\s*\]$/i))) return RUTA.test(m[1]) ? '<div class="mcq-alt-fig mcq-alt-img">' + img(m[1]) + '</div>' : '';
+    if ((m = t.match(RX_ALT_GRAF))) {
+      var cuerpo = m[2].replace(/\[\s*\/\s*GR[AÁ]FICO\s*\]\s*$/i, '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+      var g = Graf.dibujar(m[1], cuerpo);
+      return '<div class="mcq-alt-fig mcq-alt-graf">' + (g.html || '<div class="mcq-graf-error">' + esc('Gráfico: ' + g.error) + '</div>') + '</div>';
+    }
+    return null;
+  }
+  function esFigAlt(s) { var t = String(s == null ? '' : s).trim(); return /^\[IMG:\s*[^\]\s]+\s*\]$/i.test(t) || RX_ALT_GRAF.test(t) || /^\[IMAGEN\]$/i.test(t); }
+  function conFiguras(options) { return !!(options && options.some(function (o) { return esFigAlt(o && o.text); })); }
   function formato(s) {
+    var fig = figAlt(s);
+    if (fig != null) return fig;
     var e = esc(s);
     // Etiquetas permitidas: <u> <i> <b> <em> <strong> <sub> <sup> (también una dentro de otra)
     for (var k = 0; k < 3; k++) e = e.replace(/&lt;(u|i|b|em|strong|sub|sup)&gt;([\s\S]*?)&lt;\/\1&gt;/gi, function (x, t, d) { t = t.toLowerCase(); return '<' + t + '>' + d + '</' + t + '>'; });
@@ -1149,7 +1165,7 @@
      y, si después se queda sin internet, ya las tiene. */
   var ronda = [], yaPedidas = {};
   function rutasImg(q) {
-    var t = String(q && q.text || '') + ' ' + String(q && q.graphic || ''), l = [], m,
+    var t = String(q && q.text || '') + ' ' + String(q && q.graphic || '') + ' ' + (q && Array.isArray(q.options) ? q.options.map(function (o) { return o && o.text || ''; }).join(' ') : ''), l = [], m,
       rx = /(?:\/[\w-]+\/)?(assets\/img\/[\w\-.\/]+\.(?:webp|jpe?g|png|gif|svg))/gi;
     while ((m = rx.exec(t))) l.push(RAIZ + m[1]);
     return l;
@@ -1204,9 +1220,11 @@
 
   // Después de crear las alternativas: columnas e imagen al lado (va dentro de la misma lista)
   function alternativas(lista, q, r) {
-    var der = !!(r && r.derecha);
+    var der = !!(r && r.derecha), figs = conFiguras(q.options);
     analogias(lista, q);
-    lista.classList.toggle('mcq-cortas', !der && cortas(q.options));
+    // Alternativas que son gráficos o imágenes: cuadrícula de 3 (2 en celular), todas del mismo tamaño
+    lista.classList.toggle('mcq-figs', figs);
+    lista.classList.toggle('mcq-cortas', !der && !figs && cortas(q.options));
     lista.classList.toggle('mcq-con-der', der);
     if (der) {
       var fig = document.createElement('div'); fig.className = 'mcq-der ' + (/mcq-graf/.test(r.derecha) ? 'mcq-der-graf' : 'mcq-der-img'); fig.innerHTML = r.derecha;
@@ -1412,6 +1430,14 @@
     '.mcq-int{display:inline-grid;grid-template-columns:auto minmax(1.6em,auto) auto minmax(1.6em,auto) auto;column-gap:.45em;align-items:baseline}.mcq-int-n{text-align:center}' +
     '.mcq-cols{display:grid;gap:6px 28px;margin:10px 0;overflow-x:auto;justify-content:start}.mcq-cols span{white-space:nowrap}' +
     '.mcq-cortas{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}' +
+    // (clase repetida: gana a los anchos de cada página, como quiz-ancho.js)
+    'html body .mcq-figs.mcq-figs.mcq-figs.mcq-figs.mcq-figs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}' +
+    'html body .mcq-figs.mcq-figs.mcq-figs>*{margin:0!important;min-width:0;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px;height:auto!important}' +
+    'html body .mcq-figs.mcq-figs.mcq-figs>*>:first-child{align-self:flex-start!important}' +
+    'html body .mcq-figs.mcq-figs.mcq-figs>*>:not(:first-child){width:100%!important;max-width:none!important;flex:1 1 auto!important;margin:0!important}' +
+    '.mcq-alt-fig{display:block;width:100%;min-width:0}.mcq-alt-img{background:#fff;border-radius:10px;padding:6px;box-sizing:border-box}' +
+    '.mcq-alt-img img{width:100%;height:140px;object-fit:contain;display:block}' +
+    '.mcq-alt-graf .mcq-graf{margin:0}.mcq-alt-graf svg{width:100%;height:140px!important}' +
     '.mcq-con-der{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,42%);column-gap:16px;align-items:start}' +
     '.mcq-con-der>*{grid-column:1}.mcq-con-der>.mcq-der{grid-column:2;align-self:stretch;background:#fff;border-radius:12px;padding:10px;display:flex;justify-content:center;align-items:center;box-sizing:border-box}' +
     // La imagen derecha toma el alto de las alternativas (no las estira ni las deja pegadas arriba)
@@ -1428,7 +1454,7 @@
     '.mcq-lec-pos{font-weight:500;letter-spacing:0;opacity:.75}' +
     '.mcq-lec:not([open]) summary::after{content:" · toca para leer";font-weight:400;letter-spacing:0;opacity:.7}' +
     '.mcq-lec p{margin:8px 0 0;line-height:1.6}' +
-    '@media (max-width:600px){.mcq-cortas{grid-template-columns:repeat(2,minmax(0,1fr))}' +
+    '@media (max-width:600px){.mcq-cortas{grid-template-columns:repeat(2,minmax(0,1fr))}html body .mcq-figs.mcq-figs.mcq-figs.mcq-figs.mcq-figs.mcq-figs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mcq-alt-img img,.mcq-alt-graf svg{height:110px!important}' +
     '.mcq-con-der{grid-template-columns:minmax(0,1fr)}.mcq-con-der>.mcq-der{grid-column:1;grid-row:auto!important;order:-1;margin-bottom:12px!important}' +
     // En celular el recuadro de la imagen también es cuadrado (la imagen entra completa, sin deformarse)
     '.mcq-con-der>.mcq-der-img{position:relative;padding:0;border-radius:14px;display:block;align-self:start}.mcq-con-der>.mcq-der-img::before{content:"";display:block;padding-top:100%}.mcq-con-der>.mcq-der-img img{position:absolute;top:12px;left:12px;width:calc(100% - 24px);height:calc(100% - 24px);max-width:none;object-fit:contain;border-radius:0}}';
@@ -2081,7 +2107,7 @@
 
   window.MCPregunta = {
     grafico: Graf,
-    esAbierta: esAbierta, acierta: acierta, burbuja: burbuja, normal: normal, numero: numero, cuadroAbierto: cuadroAbierto, solucion: solucion, llenarHuecos: llenarHuecos, nombreTipo: nombreTipo, tipoDe: tipoDe, analogias: analogias, esPar: esPar, armar: armar, pintar: pintar, alternativas: alternativas, cortas: cortas, formato: formato, sinLectura: sinLectura, mezclar: mezclar, rangos: rangos,
+    esAbierta: esAbierta, acierta: acierta, burbuja: burbuja, normal: normal, numero: numero, cuadroAbierto: cuadroAbierto, solucion: solucion, llenarHuecos: llenarHuecos, nombreTipo: nombreTipo, tipoDe: tipoDe, analogias: analogias, esPar: esPar, armar: armar, pintar: pintar, alternativas: alternativas, cortas: cortas, formato: formato, figAlt: figAlt, conFiguras: conFiguras, sinLectura: sinLectura, mezclar: mezclar, rangos: rangos,
     ordenAlt: ordenAlt, conOrden: conOrden, mezclarAlt: mezclarAlt, sePuedeMezclar: sePuedeMezclar, raiz: RAIZ };
 })();
 

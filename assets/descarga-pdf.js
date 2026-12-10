@@ -224,7 +224,7 @@
     if (window.MCPregunta && MCPregunta.armar) return '<div class="lect">' + MCPregunta.armar(t, { lecPos: pos, lecSigue: false }).html + '</div>';
     return '<div class="lect"><details open><summary>' + esc(lec.titulo.toUpperCase()) + ' · ' + esc(pos) + '</summary><p>' + formatoSimple(t.split('\n').slice(1, -1).join(' ')) + '</p></details></div>';
   }
-  function opcionHtml(o) { return formatoSimple(partirFormulas(o && o.text != null ? o.text : o)); }
+  function opcionHtml(o) { var f = window.MCPregunta && MCPregunta.figAlt && MCPregunta.figAlt(o && o.text != null ? o.text : o); if (f != null) return f; return formatoSimple(partirFormulas(o && o.text != null ? o.text : o)); }
   function esAbierta(q) { return !!(q && (q.abierta || !Array.isArray(q.options) || !q.options.length)); }
   function respAbierta(q) {
     if (window.MCPregunta && MCPregunta.solucion) { try { var d = document.createElement('div'); d.innerHTML = MCPregunta.solucion(q); return d.textContent.trim(); } catch (e) {} }

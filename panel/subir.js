@@ -150,7 +150,7 @@ const RX_GRAF_PANEL = /^\[\s*GR[AÁ]FICO(\s+DERECHA)?\s*:\s*([^\]]+)\]$/i;
 function parsearTexto(raw) {
   const meta = { curso: '', ciclo: '', tema: '', nombre: '' };
   const preguntas = [], avisos = [];
-  let cur = null, lastOpt = null, lectura = null, enLectura = false, etiqueta = '', graf = null, resK = null;
+  let cur = null, lastOpt = null, lectura = null, enLectura = false, etiqueta = '', graf = null, resK = null, optG = null;
   const lecturas = [];
   const lineas = String(raw || '').replace(/\r/g, '').split('\n');
   for (const linea of lineas) {
@@ -160,6 +160,22 @@ function parsearTexto(raw) {
       if (/^\[\s*\/\s*GR[AÁ]FICO\s*\]$/i.test(l)) { graf.push('[/GRÁFICO]'); graf = null; continue; }
       if (!/^PREGUNTA\s*N?[°º]?\s*\d{1,3}\b/i.test(l)) { if (l) graf.push(l); continue; }
       graf = null;
+    }
+    // Alternativa con gráfico: "A) [GRÁFICO: función]" y debajo sus líneas, hasta [/GRÁFICO] o la siguiente alternativa
+    if (optG) {
+      if (/^\[\s*\/\s*GR[AÁ]FICO\s*\]$/i.test(l)) { optG.text += '\n[/GRÁFICO]'; optG = null; continue; }
+      if (!l) continue;
+      const sig = LETRAS[cur.options.length];
+      const corta = /^PREGUNTA\s*N?[°º]?\s*\d{1,3}\b/i.test(l) || (sig && new RegExp('^\\(?' + sig + '\\s*\\)', 'i').test(l)) || /^(?:RESPUESTA|CLAVE|RPTA\.?)\b/i.test(l) || RX_RES.test(l) || /^(TEXTO|LECTURA|FIN\s)/i.test(l);
+      if (!corta) {
+        MARCA.lastIndex = 0;
+        if (MARCA.test(l)) { if (!cur.marcas.includes(cur.options.length - 1)) cur.marcas.push(cur.options.length - 1); }
+        MARCA.lastIndex = 0;
+        const t = l.replace(MARCA, ' ').trim();
+        if (t) optG.text += '\n' + t;
+        continue;
+      }
+      optG.text += '\n[/GRÁFICO]'; optG = null;
     }
     // Dentro de una resolución del Búho tutor: las líneas van tal cual (también las vacías)
     if (resK) {
@@ -232,6 +248,11 @@ function parsearTexto(raw) {
         MARCA.lastIndex = 0;
         if (MARCA.test(t)) { cur.marcas.push(cur.options.length); MARCA.lastIndex = 0; t = t.replace(MARCA, ' ').trim(); }
         lastOpt = { letter: LETRAS[cur.options.length], text: t.trim() };
+        // Alternativa que es imagen o gráfico
+        if (marcaImagen(lastOpt.text) === '[IMAGEN]') lastOpt.text = '[IMAGEN]';
+        const g = lastOpt.text.match(/^\[\s*GR[AÁ]FICO\s*:\s*([^\]]+)\]\s*(.*)$/i);
+        if (g) { lastOpt.text = '[GRÁFICO: ' + g[1].trim() + ']' + (g[2].trim() ? '\n' + g[2].trim() : ''); optG = lastOpt; }
+        else optG = null;
         cur.options.push(lastOpt);
       });
       continue;
@@ -243,6 +264,7 @@ function parsearTexto(raw) {
       if (extra) lastOpt.text += ' ' + extra;
     } else cur.textLines.push(l);
   }
+  if (optG) optG.text += '\n[/GRÁFICO]';
   lecturas.forEach(x => {
     x.cuerpo = x.lines.join('\n').trim();
     if (!x.n) avisos.push('El ' + x.titulo + ' no tiene preguntas debajo (escribe PREGUNTA … después del texto)');
@@ -308,6 +330,8 @@ function parsearTexto(raw) {
     if (q.grafTarde) q.errores.push('El [GRÁFICO] va en el enunciado, antes de las alternativas (o usa [GRÁFICO DERECHA: …])');
     delete q.grafTarde;
     if (window.MCPregunta && MCPregunta.grafico) MCPregunta.grafico.errores(q.text).forEach(er => q.errores.push(er));
+    if (window.MCPregunta && MCPregunta.grafico) q.options.forEach(o => { if (/^\[GRÁFICO:/.test(o.text)) MCPregunta.grafico.errores(o.text).forEach(er => q.errores.push('Alternativa ' + o.letter + ': ' + er)); });
+    q.marcasAlt = q.options.filter(o => o.text === '[IMAGEN]').length;
     if (/^\[GRÁFICO DERECHA:/m.test(q.text) && (/^\[IMAGEN DERECHA\]$/m.test(q.text) || (q.text.match(/^\[GRÁFICO DERECHA:/gm) || []).length > 1)) q.errores.push('Solo puede haber una imagen o gráfico al lado de las alternativas');
     if (marcas.filter(x => x === '[IMAGEN DERECHA]').length > 1) q.errores.push('Solo puede haber una [IMAGEN DERECHA]');
     if (marcas.length > MAX_IMG) q.errores.push('Máximo ' + MAX_IMG + ' imágenes por pregunta');
@@ -447,7 +471,7 @@ function revisarTexto() {
       ? `<div class="popt ok pab ptipo"><span class="l">R</span><div>${q.tipo === 'tocar' ? `<div class="pimg" data-z="${i}|t"></div><div class="ptoc-ayuda hint">Pega la imagen y luego tócala donde está la respuesta.</div>` : MCPregunta.solucion(q)}</div></div><div class="hint">${esc(MCPregunta.nombreTipo(q))}: ${AYUDA_TIPO[q.tipo]}</div>`
       : q.abierta
       ? `<div class="popt ok pab"><span class="l">R</span><span>${q.respuestas.map(formatQText).join('<i class="pab-o"> o </i>')}</span><span class="chk">✓</span></div><div class="hint">Respuesta abierta: el alumno la escribe. No importan tildes ni mayúsculas.</div>`
-      : q.options.map((o, k) => `<div class="popt ${esClaveP(q, k) ? 'ok' : ''}"><span class="l">${esc(o.letter)}</span><span class="text">${formatQText(o.text)}</span>${esClaveP(q, k) ? '<span class="chk">✓</span>' : ''}</div>`).join('') + (q.sinClave ? '<span class="ppend">Clave pendiente</span>' : '');
+      : q.options.map((o, k) => `<div class="popt ${esClaveP(q, k) ? 'ok' : ''}"><span class="l">${esc(o.letter)}</span><span class="text">${o.text === '[IMAGEN]' ? `<div class="pimg" data-z="${i}|a${k}"></div>` : MCPregunta.figAlt(o.text) != null ? MCPregunta.figAlt(o.text) : formatQText(o.text)}</span>${esClaveP(q, k) ? '<span class="chk">✓</span>' : ''}</div>`).join('') + (q.sinClave ? '<span class="ppend">Clave pendiente</span>' : '');
     return `
     <article class="pcard ${q.errores.length ? 'bad' : ''} ${k ? 'en-texto' : ''} ${sigue ? 'sigue' : ''}">
       ${lec}
@@ -456,7 +480,7 @@ function revisarTexto() {
       ${q.errores.length ? `<div class="perr">⚠ ${q.errores.map(esc).join(' · ')}</div>` : ''}
       <div class="ptext">${v.html}</div>
       ${q.marcasImg ? '' : `<div class="pimg" data-z="${i}|g"></div>`}
-      ${v.derecha ? `<div class="pder"><div>${opts}</div><div><div class="hint">Al lado de las alternativas</div>${v.derecha}</div></div>` : `<div class="popts ${!q.abierta && MCPregunta.cortas(q.options) ? 'popts-cortas mcq-cortas' : ''}">${opts}</div>`}
+      ${v.derecha ? `<div class="pder"><div>${opts}</div><div><div class="hint">Al lado de las alternativas</div>${v.derecha}</div></div>` : `<div class="popts ${!q.abierta && MCPregunta.conFiguras(q.options) ? 'popts-figs mcq-figs' : !q.abierta && MCPregunta.cortas(q.options) ? 'popts-cortas mcq-cortas' : ''}">${opts}</div>`}
       ${vistaRes(q.res)}
     </article>`;
   }).join('');
@@ -588,7 +612,12 @@ function armarConImagenes(ruta, base) {
       const z = SUB.zonas[i + '|' + (k++)], st = z && z.estado();
       return st && st.cambio === 'nueva' ? '[IMG' + (der ? '-DER' : '') + ':' + subir(q, st) + ']' : '';
     });
-    const out = Object.assign(base(q), { text: q.lectura + text + (q.etiqueta ? '\n[ETIQUETA: ' + q.etiqueta + ']' : ''), options: q.options.map(o => ({ letter: o.letter, text: o.text })), correct: q.correct });
+    const out = Object.assign(base(q), { text: q.lectura + text + (q.etiqueta ? '\n[ETIQUETA: ' + q.etiqueta + ']' : ''), options: q.options.map((o, k) => {
+      // Alternativa [IMAGEN]: la imagen pegada en su recuadro
+      if (o.text !== '[IMAGEN]') return { letter: o.letter, text: o.text };
+      const z = SUB.zonas[i + '|a' + k], st = z && z.estado();
+      return { letter: o.letter, text: st && st.cambio === 'nueva' ? '[IMG:' + subir(q, st) + ']' : '' };
+    }), correct: q.correct });
     if (q.sinClave) Object.assign(out, { correct: null, sinClave: true });
     if (Array.isArray(q.claves)) Object.assign(out, { correct: q.claves[0], claves: q.claves.slice() });
     if (q.abierta) Object.assign(out, { abierta: true, respuestas: q.respuestas.slice(), options: [], correct: 0 });
