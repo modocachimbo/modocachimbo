@@ -1,0 +1,1213 @@
+[
+  {
+    "num": "1",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2023-II",
+    "text": "En la oración: \"Ayudó a la niña que nos buscó\", la palabra \"que\" es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pronombre demostrativo"
+      },
+      {
+        "letter": "B",
+        "text": "Pronombre posesivo"
+      },
+      {
+        "letter": "C",
+        "text": "Pronombre exclamativo"
+      },
+      {
+        "letter": "D",
+        "text": "Pronombre relativo"
+      },
+      {
+        "letter": "E",
+        "text": "Pronombre interrogativo"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "2",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2023-II",
+    "text": "Al decir: nadie puede ingresar ahí, so pena de ser multado por la policía.\nLos verboides en orden son:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Infinitivo – gerundio"
+      },
+      {
+        "letter": "B",
+        "text": "Participio – participio"
+      },
+      {
+        "letter": "C",
+        "text": "Infinitivo – participio"
+      },
+      {
+        "letter": "D",
+        "text": "Participio – gerundio"
+      },
+      {
+        "letter": "E",
+        "text": "Gerundio – participio"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "3",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2023-II",
+    "text": "Autor naturalista francés, se hizo famoso con su obra \"Naná\".",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Balzac"
+      },
+      {
+        "letter": "B",
+        "text": "Émile Zola"
+      },
+      {
+        "letter": "C",
+        "text": "Flaubert"
+      },
+      {
+        "letter": "D",
+        "text": "Maupassant"
+      },
+      {
+        "letter": "E",
+        "text": "Stendhal"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2023-II",
+    "text": "Marcar la alternativa que presenta antónimos.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "plegaria – súplica"
+      },
+      {
+        "letter": "B",
+        "text": "beldad – belleza"
+      },
+      {
+        "letter": "C",
+        "text": "acometer – embestir"
+      },
+      {
+        "letter": "D",
+        "text": "lenidad – severidad"
+      },
+      {
+        "letter": "E",
+        "text": "liberar – soltar"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2023-II",
+    "text": "HÉROE : ARROJO ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "SOLDADO : VALENTÍA"
+      },
+      {
+        "letter": "B",
+        "text": "AMIGO : GENEROSIDAD"
+      },
+      {
+        "letter": "C",
+        "text": "PRÓJIMO : CAMARADERÍA"
+      },
+      {
+        "letter": "D",
+        "text": "ABNEGADO : ABNEGACIÓN"
+      },
+      {
+        "letter": "E",
+        "text": "COMPAÑERO : ALIANZA"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2023-II",
+    "text": "Excluye el término que no corresponde al campo semántico:\nEFÍMERO",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pasajero"
+      },
+      {
+        "letter": "B",
+        "text": "Temporal"
+      },
+      {
+        "letter": "C",
+        "text": "Transitorio"
+      },
+      {
+        "letter": "D",
+        "text": "Diuturno"
+      },
+      {
+        "letter": "E",
+        "text": "Fugaz"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2023-II",
+    "text": "¿Dónde hay una relación de MERONIMIA?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "parietal – temporal"
+      },
+      {
+        "letter": "B",
+        "text": "león – melena"
+      },
+      {
+        "letter": "C",
+        "text": "chasis – dirección"
+      },
+      {
+        "letter": "D",
+        "text": "crónica – parábola"
+      },
+      {
+        "letter": "E",
+        "text": "picacho – montaña"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2023-II",
+    "text": "¿Cuál es el concepto que no presenta inclusión?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "uva"
+      },
+      {
+        "letter": "B",
+        "text": "vid"
+      },
+      {
+        "letter": "C",
+        "text": "vino"
+      },
+      {
+        "letter": "D",
+        "text": "pasas"
+      },
+      {
+        "letter": "E",
+        "text": "vitivinícola"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2023-II",
+    "text": "Científicos estadounidenses aseguran que si se intentan clonar seres humanos inmediatamente, tal y como lo han anunciado los investigadores en Roma, el primer clon será un \"niño deforme\".\nEsta opinión se suma a la amplia reacción de repulsa que ha provocado el anuncio de los especialistas en fertilidad, Panos Zavos, y el obstetra Severino Antinori, de que están listos para clonar a un ser humano.\nLa controversia sobre la clonación con células humanas, que hasta ahora se limitaba al uso de embriones para la investigación, ha dado un paso adelante y ya se contempla la posibilidad de llevar a término un embarazo con uno de estos embriones.\nIan Wilmut, el científico del instituto Roslin de Edimburgo (Escocia) que anunció la clonación de la oveja Dolly, es uno de los muchos que han criticado el intento de clonar seres humanos con la tecnología artificial.\n\"Si se lleva adelante la clonación de un ser humano en un plazo de unos dos años a partir de ahora, el primer clon será un niño con deformidades\", declaró David Magnus, experto en clonación de la Universidad de Pensilvania.\nPanos Zavos y Severino Antinori, quien se hizo famoso por ayudar a una mujer de 62 años a quedar embarazada, dijeron hoy que pronto anunciarán al país y las circunstancias en las que se llevarán a cabo la primera clonación de un ser humano y aseguraron que tienen cientos de solicitudes de parejas para someterse a la prueba. Pero la mayor parte de los científicos que han participado en la clonación de animales realizadas hasta ahora reconocen que por cada intento conseguido hay detrás miles de fallos, abortos y deformidades.\nEl texto pertenece a la siguiente materia:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Astronomía"
+      },
+      {
+        "letter": "B",
+        "text": "Sociología"
+      },
+      {
+        "letter": "C",
+        "text": "Zoología"
+      },
+      {
+        "letter": "D",
+        "text": "Psicología"
+      },
+      {
+        "letter": "E",
+        "text": "Genética"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2023-II",
+    "text": "I. La ideología dominante en la sociedad feudal era la de las clases de los señores feudales.\nII. La forma ideológica que prevalecía era la religión.\nIII. El régimen feudal no se estableció simultáneamente, sino por periodos históricos.\nIV. El clero formaba parte de la clase feudal en representación de la iglesia.\nV. Así, el dogma ideológico constituye el punto de partida y la base de todo pensamiento en el feudalismo.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I"
+      },
+      {
+        "letter": "B",
+        "text": "II"
+      },
+      {
+        "letter": "C",
+        "text": "III"
+      },
+      {
+        "letter": "D",
+        "text": "IV"
+      },
+      {
+        "letter": "E",
+        "text": "V"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "11",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2023-II",
+    "text": "Hallar \"x\"; si:\n$$\\sqrt[3]{2x-3\\sqrt[3]{2x-3\\sqrt[3]{2x-\\cdots}}}=2$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "7"
+      },
+      {
+        "letter": "B",
+        "text": "5"
+      },
+      {
+        "letter": "C",
+        "text": "$-2$"
+      },
+      {
+        "letter": "D",
+        "text": "3"
+      },
+      {
+        "letter": "E",
+        "text": "2"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "12",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2023-II",
+    "text": "Hallar el valor de \"n\", para que:\n$f=\\{(3;\\,n^2);\\ (n;\\,n+1);\\ (2;\\,5);\\ (3;\\,n+2)\\}$\nsea una función definida en el conjunto de los enteros.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2"
+      },
+      {
+        "letter": "B",
+        "text": "0"
+      },
+      {
+        "letter": "C",
+        "text": "$-1$"
+      },
+      {
+        "letter": "D",
+        "text": "1"
+      },
+      {
+        "letter": "E",
+        "text": "$-2$"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "13",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2023-II",
+    "text": "Simplificar:\n$$R=\\dfrac{1}{2+\\dfrac{1}{2+\\dfrac{1}{2+\\dfrac{1}{1+\\sqrt2}}}}+1$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\sqrt2+2$"
+      },
+      {
+        "letter": "B",
+        "text": "$1+\\sqrt2$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\sqrt2$"
+      },
+      {
+        "letter": "D",
+        "text": "$2\\sqrt2$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\sqrt2/2$"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "14",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2023-II",
+    "text": "En una encuesta de 150 estudiantes se sabe que 60 son mujeres; 80 estudian biología; 20 son mujeres que no estudian biología. ¿Cuántos hombres no estudian biología?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "50"
+      },
+      {
+        "letter": "B",
+        "text": "10"
+      },
+      {
+        "letter": "C",
+        "text": "20"
+      },
+      {
+        "letter": "D",
+        "text": "40"
+      },
+      {
+        "letter": "E",
+        "text": "60"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "15",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2023-II",
+    "text": "Durante todas las noches del mes de octubre, Soledad escucha música o lee un libro. Si escucha música 21 noches y lee un libro 15 noches, ¿cuántas noches escucha música y lee un libro simultáneamente?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "4"
+      },
+      {
+        "letter": "B",
+        "text": "5"
+      },
+      {
+        "letter": "C",
+        "text": "6"
+      },
+      {
+        "letter": "D",
+        "text": "3"
+      },
+      {
+        "letter": "E",
+        "text": "10"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "16",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2023-II",
+    "text": "En el gráfico, ABCD es un cuadrado. T es un punto de tangencia. Si AB = 6, calcule el área de la región sombreada.\n[IMG:assets/img/examen-cpu/2023-II/t16-us37pkeema.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$36-10\\pi$"
+      },
+      {
+        "letter": "B",
+        "text": "$36-\\dfrac{13\\pi}{2}$"
+      },
+      {
+        "letter": "C",
+        "text": "$15-2\\pi$"
+      },
+      {
+        "letter": "D",
+        "text": "$9-\\pi$"
+      },
+      {
+        "letter": "E",
+        "text": "$36-4\\pi$"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "17",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2023-II",
+    "text": "Del gráfico, calcule el área de la superficie lateral del prisma regular.\n[IMG-DER:assets/img/examen-cpu/2023-II/t17-us37pjdug1.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "16"
+      },
+      {
+        "letter": "B",
+        "text": "21"
+      },
+      {
+        "letter": "C",
+        "text": "15"
+      },
+      {
+        "letter": "D",
+        "text": "$8\\sqrt{17}$"
+      },
+      {
+        "letter": "E",
+        "text": "$9\\sqrt{13}$"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "18",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2023-II",
+    "text": "Reducir:\n$$E=\\dfrac{\\text{Sen}(\\pi+x)\\tan\\left(\\dfrac{\\pi}{2}-x\\right)}{\\cot(2\\pi-x)\\,\\text{sen}(2\\pi+x)}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "$-1$"
+      },
+      {
+        "letter": "C",
+        "text": "$-2$"
+      },
+      {
+        "letter": "D",
+        "text": "3"
+      },
+      {
+        "letter": "E",
+        "text": "2"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "19",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2023-II",
+    "text": "De 2000 usuarios de \"TV Cable\", 1000 tienen el paquete completo (P₁) de 120 canales de TV, 600 tienen el paquete intermedio (P₂) de 50 canales y el resto el paquete básico (P₃) de 25 canales. De los registros de pagos se sabe que son morosos el 3%, 4% y el 5% de los usuarios respectivamente en cada paquete. Si se elige un usuario al azar de la lista de los usuarios de \"TV Cable\", ¿cuál es la probabilidad de que tenga el paquete intermedio, si el usuario es moroso?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "0,324"
+      },
+      {
+        "letter": "B",
+        "text": "0,405"
+      },
+      {
+        "letter": "C",
+        "text": "0,512"
+      },
+      {
+        "letter": "D",
+        "text": "0,270"
+      },
+      {
+        "letter": "E",
+        "text": "0,635"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "20",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2023-II",
+    "text": "A un ingeniero civil se le encarga construir en un terreno que tiene la forma de la siguiente región en el plano, el cual está limitado por las curvas $y=3-x^2$; $y=-x+1$, medido en decámetros. ¿Cuál será el área techada en el primer piso si se quiere dejar un quinto del total del terreno para jardines?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$320\\ m^2$"
+      },
+      {
+        "letter": "B",
+        "text": "$330\\ m^2$"
+      },
+      {
+        "letter": "C",
+        "text": "$340\\ m^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$350\\ m^2$"
+      },
+      {
+        "letter": "E",
+        "text": "$360\\ m^2$"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "21",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2023-II",
+    "text": "El hielo flota en el agua líquida debido a:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Su mayor peso específico."
+      },
+      {
+        "letter": "B",
+        "text": "Su menor densidad."
+      },
+      {
+        "letter": "C",
+        "text": "Su estado alotrópico."
+      },
+      {
+        "letter": "D",
+        "text": "La angulación de sus átomos."
+      },
+      {
+        "letter": "E",
+        "text": "Los puentes de hidrógeno."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "22",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2023-II",
+    "text": "Las lechugas presentan una peculiaridad en sus células; mientras están jóvenes presentan células con paredes celulares que pueden crecer debido:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tienen fenómenos antagónicos de fitohormonas."
+      },
+      {
+        "letter": "B",
+        "text": "Las paredes son muy gruesas."
+      },
+      {
+        "letter": "C",
+        "text": "La célula realiza intensa fotosíntesis."
+      },
+      {
+        "letter": "D",
+        "text": "Aún no está rígida y contiene extensina."
+      },
+      {
+        "letter": "E",
+        "text": "Contiene abundante celulosa."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "23",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2023-II",
+    "text": "La unidad básica de la biotaxia, cualquiera sea el organismo, es……",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Familia"
+      },
+      {
+        "letter": "B",
+        "text": "Phylum"
+      },
+      {
+        "letter": "C",
+        "text": "Dominio"
+      },
+      {
+        "letter": "D",
+        "text": "Reino"
+      },
+      {
+        "letter": "E",
+        "text": "Especie"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "24",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2023-II",
+    "text": "La suma del número de neutrones de los 3 isótopos de un elemento químico es 68. Determinar el número atómico del elemento si se sabe que el número total de nucleones fundamentales es 122.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "18"
+      },
+      {
+        "letter": "B",
+        "text": "20"
+      },
+      {
+        "letter": "C",
+        "text": "22"
+      },
+      {
+        "letter": "D",
+        "text": "24"
+      },
+      {
+        "letter": "E",
+        "text": "26"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "25",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2023-II",
+    "text": "Son características de los elementos metálicos:\n1. Forman hidruros covalentes con el H₂.\n2. Poseen potencial de ionización elevado.\n3. Forman cationes monoatómicos.\n4. Forman óxidos básicos con el O₂.\n5. Conducen la corriente eléctrica y el calor con facilidad.\nSon ciertas:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1, 4 y 5"
+      },
+      {
+        "letter": "B",
+        "text": "1, 2 y 3"
+      },
+      {
+        "letter": "C",
+        "text": "2, 3 y 4"
+      },
+      {
+        "letter": "D",
+        "text": "2, 4 y 5"
+      },
+      {
+        "letter": "E",
+        "text": "3, 4 y 5"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "26",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2023-II",
+    "text": "Calcule la masa del H₂ que se produce en la descomposición de 72 g de agua.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "16 g"
+      },
+      {
+        "letter": "B",
+        "text": "8 g"
+      },
+      {
+        "letter": "C",
+        "text": "4 g"
+      },
+      {
+        "letter": "D",
+        "text": "10 g"
+      },
+      {
+        "letter": "E",
+        "text": "2 g"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "27",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2023-II",
+    "text": "Determine la aceleración constante que experimenta un cuerpo que parte con una velocidad inicial de $3\\ m/s$ hasta alcanzar una velocidad de $24\\ m/s$ en 7 s.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$1\\ m/s^2$"
+      },
+      {
+        "letter": "B",
+        "text": "$2\\ m/s^2$"
+      },
+      {
+        "letter": "C",
+        "text": "$3\\ m/s^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$4\\ m/s^2$"
+      },
+      {
+        "letter": "E",
+        "text": "$5\\ m/s^2$"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "28",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2023-II",
+    "text": "La figura muestra dos bloques (A) y (B) de peso 30 N y 20 N respectivamente, cuyos volúmenes son iguales. Despreciando toda forma de rozamiento, hallar el volumen de los bloques para establecer el equilibrio.\n$g=10\\ m/s^2$, $D_{agua}=1000\\ kg/m^3$\n[IMG:assets/img/examen-cpu/2023-II/t28-us37q46gta.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "6 litros"
+      },
+      {
+        "letter": "B",
+        "text": "5 litros"
+      },
+      {
+        "letter": "C",
+        "text": "4 litros"
+      },
+      {
+        "letter": "D",
+        "text": "3 litros"
+      },
+      {
+        "letter": "E",
+        "text": "2 litros"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "29",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2023-II",
+    "text": "El aumento de hemoglobina en el poblador andino es para:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Compensar la deficiencia de O₂."
+      },
+      {
+        "letter": "B",
+        "text": "Aumentar la capacidad muscular."
+      },
+      {
+        "letter": "C",
+        "text": "Amortiguar la altitud y baja temperatura."
+      },
+      {
+        "letter": "D",
+        "text": "Igualar presiones atmosféricas."
+      },
+      {
+        "letter": "E",
+        "text": "Aumentar soporte sanguíneo"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "30",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2023-II",
+    "text": "Órgano cuya función es almacenar y concentrar la bilis…",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hígado"
+      },
+      {
+        "letter": "B",
+        "text": "Colédoco"
+      },
+      {
+        "letter": "C",
+        "text": "Vesícula biliar"
+      },
+      {
+        "letter": "D",
+        "text": "Ampolla de Váter"
+      },
+      {
+        "letter": "E",
+        "text": "Páncreas"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "31",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2023-II",
+    "text": "De los siguientes postulados sobre el origen de la alta cultura peruana.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Huaca del Sol – Seiichi Izumi"
+      },
+      {
+        "letter": "B",
+        "text": "Huaca Pintada – Cristóbal Campana"
+      },
+      {
+        "letter": "C",
+        "text": "Huaca Chotuna – Max Uhle"
+      },
+      {
+        "letter": "D",
+        "text": "Huaca El Brujo – Kauffmann Doig"
+      },
+      {
+        "letter": "E",
+        "text": "Huaca Rajada – Walter Alva"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "32",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2023-II",
+    "text": "La mayor obra de tipo pictórica realizada por Miguel Ángel es el Techo de la Capilla Sixtina, que:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Interpreta el fin del mundo"
+      },
+      {
+        "letter": "B",
+        "text": "Representa la evolución del cristianismo"
+      },
+      {
+        "letter": "C",
+        "text": "Representa el final de la edad moderna"
+      },
+      {
+        "letter": "D",
+        "text": "Interpreta el Génesis"
+      },
+      {
+        "letter": "E",
+        "text": "Representa al cristianismo"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "33",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2023-II",
+    "text": "Los cañones, meandros y valles se forman en una erosión:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Glacial"
+      },
+      {
+        "letter": "B",
+        "text": "Fluvial"
+      },
+      {
+        "letter": "C",
+        "text": "Eólica"
+      },
+      {
+        "letter": "D",
+        "text": "Física"
+      },
+      {
+        "letter": "E",
+        "text": "Kárstica"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "34",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2023-II",
+    "text": "Perú limita con Bolivia con las regiones de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Madre de Dios, Puno y Tacna"
+      },
+      {
+        "letter": "B",
+        "text": "Madre de Dios y Tacna"
+      },
+      {
+        "letter": "C",
+        "text": "Madre de Dios y Puno"
+      },
+      {
+        "letter": "D",
+        "text": "Puno y Tacna"
+      },
+      {
+        "letter": "E",
+        "text": "Puno y Moquegua"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "35",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2023-II",
+    "text": "Salvador es un catador de café, que se ha entrenado para distinguir la acidez presente en los cafés etíopes. Este ejemplo ilustra el concepto de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Adaptación sensorial"
+      },
+      {
+        "letter": "B",
+        "text": "Umbral absoluto"
+      },
+      {
+        "letter": "C",
+        "text": "Ilusión gustativa"
+      },
+      {
+        "letter": "D",
+        "text": "Cenestesia"
+      },
+      {
+        "letter": "E",
+        "text": "Distorsión sensorial"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "36",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2023-II",
+    "text": "La fase de comunicación se realiza porque:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Así se gana fama y dinero"
+      },
+      {
+        "letter": "B",
+        "text": "Los demás lo demandan"
+      },
+      {
+        "letter": "C",
+        "text": "Es una obligación"
+      },
+      {
+        "letter": "D",
+        "text": "Si se la guarda se es egoísta"
+      },
+      {
+        "letter": "E",
+        "text": "Es una necesidad latente"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "37",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2023-II",
+    "text": "¿Qué tendencia de la filosofía helenística afirma que el objetivo de la vida es la ausencia de dolor en el cuerpo y de turbación en el alma?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Aristotelismo"
+      },
+      {
+        "letter": "B",
+        "text": "Cinismo"
+      },
+      {
+        "letter": "C",
+        "text": "Estoicismo"
+      },
+      {
+        "letter": "D",
+        "text": "Epicureísmo"
+      },
+      {
+        "letter": "E",
+        "text": "Escepticismo"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "38",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2023-II",
+    "text": "Se puede indicar que, para realizar la producción en las empresas, se sigue un conjunto de etapas planificadas y orientadas a la generación de valor agregado, a las cuales se denomina:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Productividad media"
+      },
+      {
+        "letter": "B",
+        "text": "Proceso productivo"
+      },
+      {
+        "letter": "C",
+        "text": "Función de producción"
+      },
+      {
+        "letter": "D",
+        "text": "Proceso económico"
+      },
+      {
+        "letter": "E",
+        "text": "Productividad marginal"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "39",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2023-II",
+    "text": "Derecho humano que se otorgan al hombre en 1789:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Civiles y políticos"
+      },
+      {
+        "letter": "B",
+        "text": "Tecnología y bioéticos"
+      },
+      {
+        "letter": "C",
+        "text": "Sexuales"
+      },
+      {
+        "letter": "D",
+        "text": "Sociales, económicas y culturales"
+      },
+      {
+        "letter": "E",
+        "text": "Solidaridad"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "40",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2023-II",
+    "text": "El Congreso de la República hace efectivo la autorización para la salida del Presidente de la República mediante:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ley ordinaria"
+      },
+      {
+        "letter": "B",
+        "text": "Resolución legislativa"
+      },
+      {
+        "letter": "C",
+        "text": "Ley orgánica"
+      },
+      {
+        "letter": "D",
+        "text": "Legislación delegada"
+      },
+      {
+        "letter": "E",
+        "text": "Ley de reforma constitucional"
+      }
+    ],
+    "correct": 4
+  }
+]
