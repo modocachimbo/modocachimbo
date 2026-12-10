@@ -1,0 +1,2424 @@
+[
+  {
+    "num": "1",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2024-I",
+    "text": "Alternativa incorrecta:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Mapa mental: 1996"
+      },
+      {
+        "letter": "B",
+        "text": "Diagrama de causa - efecto: 1943"
+      },
+      {
+        "letter": "C",
+        "text": "Mapa conceptual: 1960"
+      },
+      {
+        "letter": "D",
+        "text": "Cruz categorial: 2014"
+      },
+      {
+        "letter": "E",
+        "text": "Mapa semántico: 1992"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "2",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2024-I",
+    "text": "Una de las siguientes alternativas no es un organizador visual.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cuadro sinóptico"
+      },
+      {
+        "letter": "B",
+        "text": "Mapa mental"
+      },
+      {
+        "letter": "C",
+        "text": "Mapa del cuento"
+      },
+      {
+        "letter": "D",
+        "text": "Ensayo"
+      },
+      {
+        "letter": "E",
+        "text": "Peine"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "3",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Ortografía I",
+    "topic": "Lenguaje · 2024-I",
+    "text": "El sustantivo __________ no deriva de ningún otro sustantivo.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Derivado"
+      },
+      {
+        "letter": "B",
+        "text": "Compuesto"
+      },
+      {
+        "letter": "C",
+        "text": "Primitivo"
+      },
+      {
+        "letter": "D",
+        "text": "Simple"
+      },
+      {
+        "letter": "E",
+        "text": "Individual"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Ortografía II",
+    "topic": "Lenguaje · 2024-I",
+    "text": "El cebiche es un plato típicamente peruano, muchos de ingredientes son de la región como pescado, limón y camote contienen mucha proteína. ¿Después de qué palabra se empleará los dos puntos?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pescado"
+      },
+      {
+        "letter": "B",
+        "text": "Peruano"
+      },
+      {
+        "letter": "C",
+        "text": "Cebiche"
+      },
+      {
+        "letter": "D",
+        "text": "Como"
+      },
+      {
+        "letter": "E",
+        "text": "Son"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2024-I",
+    "text": "La última obra de Miguel de Cervantes Saavedra, considerada como novela bizantina y publicada póstumamente en Madrid en 1617, es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La Galatea"
+      },
+      {
+        "letter": "B",
+        "text": "Los trabajos de Persiles y Segismunda"
+      },
+      {
+        "letter": "C",
+        "text": "Novelas Ejemplares"
+      },
+      {
+        "letter": "D",
+        "text": "Viaje del Parnaso"
+      },
+      {
+        "letter": "E",
+        "text": "El canto de Caliope"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2024-I",
+    "text": "Obra teatral de García Lorca que trata el tema de la pasión que desborda barreras sociales y morales hasta desembocar en la muerte:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Doña Flor y sus dos maridos"
+      },
+      {
+        "letter": "B",
+        "text": "Yerma"
+      },
+      {
+        "letter": "C",
+        "text": "Bodas de sangre"
+      },
+      {
+        "letter": "D",
+        "text": "La Casa de Bernarda Alba"
+      },
+      {
+        "letter": "E",
+        "text": "Mariana Pineda"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Sinonimia",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "Indica la sinonimia de la palabra: INQUINA",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Animadversión"
+      },
+      {
+        "letter": "B",
+        "text": "Jolgorio"
+      },
+      {
+        "letter": "C",
+        "text": "Amargura"
+      },
+      {
+        "letter": "D",
+        "text": "Hidalgo"
+      },
+      {
+        "letter": "E",
+        "text": "Melancólico"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "Indica la antonimia de la palabra: MUSITAR",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Susurrar"
+      },
+      {
+        "letter": "B",
+        "text": "Ulular"
+      },
+      {
+        "letter": "C",
+        "text": "Gruñir"
+      },
+      {
+        "letter": "D",
+        "text": "Gritar"
+      },
+      {
+        "letter": "E",
+        "text": "Murmurar"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Etimología",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "La etnología es el estudio de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Los riñones"
+      },
+      {
+        "letter": "B",
+        "text": "Los ojos"
+      },
+      {
+        "letter": "C",
+        "text": "Los pueblos"
+      },
+      {
+        "letter": "D",
+        "text": "Las monedas"
+      },
+      {
+        "letter": "E",
+        "text": "Los frenos"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Etimología",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "\"Que se alimenta o come de todo\" es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ovófago"
+      },
+      {
+        "letter": "B",
+        "text": "Omnívoro"
+      },
+      {
+        "letter": "C",
+        "text": "Pirófago"
+      },
+      {
+        "letter": "D",
+        "text": "Branqueófago"
+      },
+      {
+        "letter": "E",
+        "text": "Hematófago"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "11",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "OVEJA: REDIL",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Infante : guarderia"
+      },
+      {
+        "letter": "B",
+        "text": "Automóvil : garaje"
+      },
+      {
+        "letter": "C",
+        "text": "Vaca : camal"
+      },
+      {
+        "letter": "D",
+        "text": "Atalaya : torre"
+      },
+      {
+        "letter": "E",
+        "text": "Cerdo : porqueriza"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "12",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "ALCOHOL : DESINFECTAR",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Agua : refrescar"
+      },
+      {
+        "letter": "B",
+        "text": "Guía : orientar"
+      },
+      {
+        "letter": "C",
+        "text": "Vacuna : inmunizar"
+      },
+      {
+        "letter": "D",
+        "text": "Viento : dinamizar"
+      },
+      {
+        "letter": "E",
+        "text": "Droga : alucinar"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "13",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Serie verbal",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "BARDO, VATE, POETA....",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Gendarme"
+      },
+      {
+        "letter": "B",
+        "text": "Pongo"
+      },
+      {
+        "letter": "C",
+        "text": "Monigote"
+      },
+      {
+        "letter": "D",
+        "text": "Vástago"
+      },
+      {
+        "letter": "E",
+        "text": "Trovador"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "14",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Término excluido",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "¿Qué palabra no corresponde con el grupo?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tañer"
+      },
+      {
+        "letter": "B",
+        "text": "Relinchar"
+      },
+      {
+        "letter": "C",
+        "text": "Ulular"
+      },
+      {
+        "letter": "D",
+        "text": "Barritar"
+      },
+      {
+        "letter": "E",
+        "text": "Parlar"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "15",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "Identifique el término hiperónimo del conjunto",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Masato"
+      },
+      {
+        "letter": "B",
+        "text": "Licor"
+      },
+      {
+        "letter": "C",
+        "text": "Sidra"
+      },
+      {
+        "letter": "D",
+        "text": "Aguardiente"
+      },
+      {
+        "letter": "E",
+        "text": "Vino"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "16",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones formales",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "Zumo y sumo por la forma como se relacionan son:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Paronimias"
+      },
+      {
+        "letter": "B",
+        "text": "Homógrafas"
+      },
+      {
+        "letter": "C",
+        "text": "Sinonimias"
+      },
+      {
+        "letter": "D",
+        "text": "Homófonas"
+      },
+      {
+        "letter": "E",
+        "text": "Antonimias"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "17",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "Accidente de moto:\nI. Volvió bruscamente del desmayo.\nII. Cuatro o cinco hombres jóvenes lo estaban sacando de debajo de la moto.\nIII. Era un modelo recién llegado al país y la había comprado a 36 meses plazo.\nIV. Sentía gusto a sal y sangre, le dolía la rodilla y cuando lo alzaron gritó porque no podía soportar la presión en el brazo derecho.\nV. Voces que no parecían pertenecer a las caras suspendidas sobre él, lo alentaban con bromas y seguridades.\nVI. Su único alivio fue oír la confirmación de que había estado en su derecho al cruzar la esquina.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "IV"
+      },
+      {
+        "letter": "B",
+        "text": "V"
+      },
+      {
+        "letter": "C",
+        "text": "I"
+      },
+      {
+        "letter": "D",
+        "text": "II"
+      },
+      {
+        "letter": "E",
+        "text": "III"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "18",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "El ajedrez:\nI. El ajedrez es uno de los juegos más antiguos.\nII. Se le supone inventado en la India en el siglo VII.\nIII. Muchas personas no lo juegan porque dicen que necesita mucha paciencia.\nIV. Originalmente sus piezas representaban la infantería, caballería, elefantes y carros.\nV. No es difícil reconocer esa idea en peones, caballos, alfiles y torres del juego actual.\nVI. Se juega en un tablero de 64 casillas blancas y negras.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I"
+      },
+      {
+        "letter": "B",
+        "text": "IV"
+      },
+      {
+        "letter": "C",
+        "text": "III"
+      },
+      {
+        "letter": "D",
+        "text": "V"
+      },
+      {
+        "letter": "E",
+        "text": "II"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "19",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "[TEXTO 1]\nHace algunos años era común increpar a los jóvenes con un \"sal a la calle y encuentra trabajo\". Ahora esa exhortación no sirve para nada, pues hay 7 millones de jóvenes entre 15 y 24 años que, por más que lo intentan, no logran ocuparse en los mercados laborales de Latinoamérica, y se ven obligados a pasar los días sin oficio alguno. Entre quienes no consiguen trabajo cunde el desaliento, y aquellos que, si cuentan con un empleo, en general, lo ejercen en condiciones de informalidad, sin protección perspectivas. Basta revisar indicadores de escolaridad de cualquier país para darse cuenta que además estamos ante una paradoja: estos jóvenes forman parte de la generación ni los más educada que hayamos tenido, un buen porcentaje de ellos ha ido a la universidad, y tienen lógicas expectativas sobre su propio futuro en el mundo del trabajo. Además, sé que la tasa de desempleo de los jóvenes duplica la tasa general y triplica la de los adultos, una realidad global que trasciende el espacio latinoamericano. Por otro lado, es práctica habitual que sean los primeros en perder su empleo en tiempos de crisis, y los últimos en volver a trabajar cuando llega la recuperación. Sin contar que son considerados mano de obra barata, esto suele sumirlos en condiciones laborales precarias. En conclusión, se está desperdiciando un talento y una capacidad productivas necesarias para lograr el crecimiento económico. No hay soluciones mágicas para este problema tan complejo. Por eso es importante que los gobiernos nacionales, regionales y locales, los sindicatos y los empresarios, conjuntamente con otros actores sociales, insistan en buscar la manera de torcer esta realidad, si es que de verdad queremos avanzar hacia el desarrollo. Sin los jóvenes no vamos a lograrlo.\n[/TEXTO]\nDel texto se puede colegir que:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El desempleo es un problema complejo de solucionar."
+      },
+      {
+        "letter": "B",
+        "text": "En el pasado todos los jóvenes eran adecuadamente empleados."
+      },
+      {
+        "letter": "C",
+        "text": "Los jóvenes son considerados mano de obra barata."
+      },
+      {
+        "letter": "D",
+        "text": "Antes no había crisis económica en Latinoamérica."
+      },
+      {
+        "letter": "E",
+        "text": "La formación universitaria no garantiza el obtener un trabajo digno."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "20",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2024-I",
+    "text": "[TEXTO 1]\nHace algunos años era común increpar a los jóvenes con un \"sal a la calle y encuentra trabajo\". Ahora esa exhortación no sirve para nada, pues hay 7 millones de jóvenes entre 15 y 24 años que, por más que lo intentan, no logran ocuparse en los mercados laborales de Latinoamérica, y se ven obligados a pasar los días sin oficio alguno. Entre quienes no consiguen trabajo cunde el desaliento, y aquellos que, si cuentan con un empleo, en general, lo ejercen en condiciones de informalidad, sin protección perspectivas. Basta revisar indicadores de escolaridad de cualquier país para darse cuenta que además estamos ante una paradoja: estos jóvenes forman parte de la generación ni los más educada que hayamos tenido, un buen porcentaje de ellos ha ido a la universidad, y tienen lógicas expectativas sobre su propio futuro en el mundo del trabajo. Además, sé que la tasa de desempleo de los jóvenes duplica la tasa general y triplica la de los adultos, una realidad global que trasciende el espacio latinoamericano. Por otro lado, es práctica habitual que sean los primeros en perder su empleo en tiempos de crisis, y los últimos en volver a trabajar cuando llega la recuperación. Sin contar que son considerados mano de obra barata, esto suele sumirlos en condiciones laborales precarias. En conclusión, se está desperdiciando un talento y una capacidad productivas necesarias para lograr el crecimiento económico. No hay soluciones mágicas para este problema tan complejo. Por eso es importante que los gobiernos nacionales, regionales y locales, los sindicatos y los empresarios, conjuntamente con otros actores sociales, insistan en buscar la manera de torcer esta realidad, si es que de verdad queremos avanzar hacia el desarrollo. Sin los jóvenes no vamos a lograrlo.\n[/TEXTO]\nSi se dieran mayores oportunidades laborales a los jóvenes, entonces probablemente:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El gobierno nunca haría alianzas con los sectores empresariales."
+      },
+      {
+        "letter": "B",
+        "text": "Se podría aprovechar su talento y capacidad para el desarrollo del país."
+      },
+      {
+        "letter": "C",
+        "text": "No existiría mayores óbices económicos en Latinoamérica"
+      },
+      {
+        "letter": "D",
+        "text": "Aumentarían los índices de desempleo en la población adulta"
+      },
+      {
+        "letter": "E",
+        "text": "Todos ellos trabajarían en condiciones infrahumanas."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "21",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2024-I",
+    "text": "Sabiendo que:\n$$\\dfrac{\\left(\\dfrac{x}{y}\\right)^{x+y}\\times\\left(\\dfrac{y}{x}\\right)^{x-y}}{\\left(\\dfrac{y}{x}\\right)^{x+y}\\times\\left(\\dfrac{x}{y}\\right)^{x-y}}=\\left(\\sqrt[x]{\\dfrac{x}{y}}\\right)^{x}$$\nIndicar la relación correcta:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$x=4y^2$"
+      },
+      {
+        "letter": "B",
+        "text": "$x=y$"
+      },
+      {
+        "letter": "C",
+        "text": "$x=y^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$x=4y$"
+      },
+      {
+        "letter": "E",
+        "text": "$x=2y^2$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "22",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2024-I",
+    "text": "Hallar el valor de la expresión:\n$$\\dfrac{(1000001)^4-(999999)^4}{8\\left(10^{12}+1\\right)}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$4\\times10^6$"
+      },
+      {
+        "letter": "B",
+        "text": "$2\\times10^5$"
+      },
+      {
+        "letter": "C",
+        "text": "1 111 111"
+      },
+      {
+        "letter": "D",
+        "text": "$10^6$"
+      },
+      {
+        "letter": "E",
+        "text": "111 111"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "23",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2024-I",
+    "text": "Si se tiene que $x-x^{-1}=1;\\ (x\\neq0)$. Hallar los valores en $x^2+x^{-2}\\ \\wedge\\ x^3-x^{-3}$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "2 y 3"
+      },
+      {
+        "letter": "B",
+        "text": "2 y $\\dfrac{1}{2}$"
+      },
+      {
+        "letter": "C",
+        "text": "3 y $\\dfrac{1}{3}$"
+      },
+      {
+        "letter": "D",
+        "text": "4 y $\\dfrac{1}{4}$"
+      },
+      {
+        "letter": "E",
+        "text": "3 y 4"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "24",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2024-I",
+    "text": "Un polinomio de tercer grado, cuyo primer coeficiente es la unidad, es divisible por $(x-2)$ y por $(x+1)$, al dividirlo por $(x-3)$ da como resto 20. ¿Qué resto daría dicho polinomio al dividirlo por $(x+3)$?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10"
+      },
+      {
+        "letter": "B",
+        "text": "5"
+      },
+      {
+        "letter": "C",
+        "text": "$-10$"
+      },
+      {
+        "letter": "D",
+        "text": "$-5$"
+      },
+      {
+        "letter": "E",
+        "text": "12"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "25",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2024-I",
+    "text": "Factorizar e indicar un factor primo:\n$$M(a,b)=a^3+9b^3+3\\left(a^2b+ab^2\\right)$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$3a+b$"
+      },
+      {
+        "letter": "B",
+        "text": "$a+3b$"
+      },
+      {
+        "letter": "C",
+        "text": "$a^2+3b$"
+      },
+      {
+        "letter": "D",
+        "text": "$a+3b^2$"
+      },
+      {
+        "letter": "E",
+        "text": "$3a+2b$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "26",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2024-I",
+    "text": "Calcular:\n$$Z=\\left(\\dfrac{\\sqrt3}{2}-\\dfrac{\\sqrt2}{2}\\,i\\right)^{360}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$-i$"
+      },
+      {
+        "letter": "B",
+        "text": "$i$"
+      },
+      {
+        "letter": "C",
+        "text": "$-1$"
+      },
+      {
+        "letter": "D",
+        "text": "1"
+      },
+      {
+        "letter": "E",
+        "text": "$1+i$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "27",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2024-I",
+    "text": "Si $\\overline{BJ6PB}=\\overset{\\circ}{\\overline{1125}}$, hallar “J + P + B”",
+    "options": [
+      {
+        "letter": "A",
+        "text": "14"
+      },
+      {
+        "letter": "B",
+        "text": "12"
+      },
+      {
+        "letter": "C",
+        "text": "13"
+      },
+      {
+        "letter": "D",
+        "text": "9"
+      },
+      {
+        "letter": "E",
+        "text": "1"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "28",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2024-I",
+    "text": "Hallar el residuo de dividir \"Q\" entre 11; si: $Q=2^{2n-1}\\times3^{n+2}+6$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "5"
+      },
+      {
+        "letter": "B",
+        "text": "6"
+      },
+      {
+        "letter": "C",
+        "text": "4"
+      },
+      {
+        "letter": "D",
+        "text": "9"
+      },
+      {
+        "letter": "E",
+        "text": "1"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "29",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2024-I",
+    "text": "¿En cuántas bases impares se representa 613 con cuatro cifras?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "3"
+      },
+      {
+        "letter": "C",
+        "text": "4"
+      },
+      {
+        "letter": "D",
+        "text": "5"
+      },
+      {
+        "letter": "E",
+        "text": "2"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "30",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2024-I",
+    "text": "Si el mayor número de 9 cifras de la base $n^2$, se convierte a la base n. Entonces se obtiene un número cuya suma de sus cifras es 126. Hallar el valor de n.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "7"
+      },
+      {
+        "letter": "B",
+        "text": "8"
+      },
+      {
+        "letter": "C",
+        "text": "9"
+      },
+      {
+        "letter": "D",
+        "text": "10"
+      },
+      {
+        "letter": "E",
+        "text": "11"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "31",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2024-I",
+    "text": "El gráfico que se muestra es un trapecio rectangular. Calcule su altura.\n[IMG-DER:assets/img/examen-cpu/2024-I/t31-tvu1bk4zz4.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "60 cm"
+      },
+      {
+        "letter": "B",
+        "text": "85 cm"
+      },
+      {
+        "letter": "C",
+        "text": "95 cm"
+      },
+      {
+        "letter": "D",
+        "text": "1 m"
+      },
+      {
+        "letter": "E",
+        "text": "90 cm"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "32",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2024-I",
+    "text": "En un triángulo rectángulo ABC, recto en B, se traza la altura $\\overline{BH}$. Si una recta intersecta a $\\overline{AB}$, $\\overline{BH}$ y $\\overline{BC}$ en los puntos R, E y F respectivamente; $m\\angle BRF=30°$ y $m\\angle ABC=45°$, calcula $RE/EF$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1"
+      },
+      {
+        "letter": "B",
+        "text": "$2\\sqrt3$"
+      },
+      {
+        "letter": "C",
+        "text": "$4\\sqrt3$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\sqrt3$"
+      },
+      {
+        "letter": "E",
+        "text": "$5\\sqrt3$"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "33",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2024-I",
+    "text": "En un triángulo ABC, se traza la ceviana interna BD. Si H es el ortocentro del triángulo DBC, de modo que HD//AB y la medida del ángulo DHC es el cuádruplo del ángulo ABD, calcule la medida del ángulo ABD.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "15°"
+      },
+      {
+        "letter": "B",
+        "text": "20°"
+      },
+      {
+        "letter": "C",
+        "text": "30°"
+      },
+      {
+        "letter": "D",
+        "text": "45°"
+      },
+      {
+        "letter": "E",
+        "text": "60°"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "34",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2024-I",
+    "text": "Calcule la suma de la medida de los ángulos internos de un polígono regular ABCDE... de \"n\" lados; si AC es perpendicular a CE.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "540°"
+      },
+      {
+        "letter": "B",
+        "text": "720°"
+      },
+      {
+        "letter": "C",
+        "text": "900°"
+      },
+      {
+        "letter": "D",
+        "text": "1080°"
+      },
+      {
+        "letter": "E",
+        "text": "1260°"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "35",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2024-I",
+    "text": "Si: $x+y=30°$, halle el valor de la expresión\n$$(\\text{Sen}\\,x+\\text{Cos}\\,y)^2+(\\text{Cos}\\,x+\\text{Sen}\\,y)^2$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3"
+      },
+      {
+        "letter": "B",
+        "text": "1"
+      },
+      {
+        "letter": "C",
+        "text": "2"
+      },
+      {
+        "letter": "D",
+        "text": "4"
+      },
+      {
+        "letter": "E",
+        "text": "5"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "36",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2024-I",
+    "text": "Calcular:\n$\\text{Tg}\\,2\\phi$, si $\\text{Cos}\\,\\phi=\\dfrac{1}{\\sqrt5}$; $\\phi\\in\\text{IV C}$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3/4"
+      },
+      {
+        "letter": "B",
+        "text": "2/3"
+      },
+      {
+        "letter": "C",
+        "text": "4/3"
+      },
+      {
+        "letter": "D",
+        "text": "3/2"
+      },
+      {
+        "letter": "E",
+        "text": "5/3"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "37",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2024-I",
+    "text": "En la siguiente tabla de frecuencias se muestran las edades de un grupo de personas, siendo el ancho de clase constante. Determine la varianza.\n| Edades | fi | Fi |\n|---|---|---|\n| [31 – > | 2 |   |\n| [ – > |   | 7 |\n| [ – > | 10 |   |\n| [ – > |   | 21 |\n| [ – 51> | 4 |   |",
+    "options": [
+      {
+        "letter": "A",
+        "text": "27,83"
+      },
+      {
+        "letter": "B",
+        "text": "20,85"
+      },
+      {
+        "letter": "C",
+        "text": "20,87"
+      },
+      {
+        "letter": "D",
+        "text": "20,91"
+      },
+      {
+        "letter": "E",
+        "text": "20,89"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "38",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2024-I",
+    "text": "Se tienen las cifras 1, 2, 3, 5, 7 y se quiere formar un número de dos cifras con ellas. ¿Cuál será la probabilidad de formar un número múltiplo de 3?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1/25"
+      },
+      {
+        "letter": "B",
+        "text": "12/25"
+      },
+      {
+        "letter": "C",
+        "text": "3/25"
+      },
+      {
+        "letter": "D",
+        "text": "9/25"
+      },
+      {
+        "letter": "E",
+        "text": "2/25"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "39",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2024-I",
+    "text": "¿Cuántos números de 4 cifras existen tal que el producto de sus cifras sea 14?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "11"
+      },
+      {
+        "letter": "B",
+        "text": "13"
+      },
+      {
+        "letter": "C",
+        "text": "12"
+      },
+      {
+        "letter": "D",
+        "text": "14"
+      },
+      {
+        "letter": "E",
+        "text": "24"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "40",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2024-I",
+    "text": "¿De cuántas maneras distintas se puede viajar de A hacia E siempre avanzando?\n[IMG-DER:assets/img/examen-cpu/2024-I/t40-tvu1byaoj8.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "16"
+      },
+      {
+        "letter": "B",
+        "text": "21"
+      },
+      {
+        "letter": "C",
+        "text": "24"
+      },
+      {
+        "letter": "D",
+        "text": "17"
+      },
+      {
+        "letter": "E",
+        "text": "20"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "41",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2024-I",
+    "text": "Redi, Spallanzani y Luis Pasteur (representante); sustentan que la vida se crea a través de un ser pre- existente. Se refiere a la teoría:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Creacionista"
+      },
+      {
+        "letter": "B",
+        "text": "Abiogénesis"
+      },
+      {
+        "letter": "C",
+        "text": "Panspermia"
+      },
+      {
+        "letter": "D",
+        "text": "Quimiosintética"
+      },
+      {
+        "letter": "E",
+        "text": "Biogénesis"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "42",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2024-I",
+    "text": "La siguiente secuencia de nucleótidos corresponde a un fragmento de una cadena de DNA: 5' ATGCAACGGCAT 3'\nEscribe el ARNm que origina, indicando el sentido en que se leerá.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "3' UACGUUGCCGUA 5'"
+      },
+      {
+        "letter": "B",
+        "text": "5' TACGTTGCCGTA 3'"
+      },
+      {
+        "letter": "C",
+        "text": "5' UACGUUGCCGUA 5'"
+      },
+      {
+        "letter": "D",
+        "text": "3' TACGTTGCCGTA 5'"
+      },
+      {
+        "letter": "E",
+        "text": "5' GCATTGCAAUCG 3'"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "43",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2024-I",
+    "text": "Las mitocondrias son organelas que producen energía. No es correcto afirmar:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La membrana interna presenta plegamientos conocidos como crestas."
+      },
+      {
+        "letter": "B",
+        "text": "Presentan material genético heredado solo por las mujeres."
+      },
+      {
+        "letter": "C",
+        "text": "El ciclo de Krebs es un evento netamente mitocondrial."
+      },
+      {
+        "letter": "D",
+        "text": "El oxalacetato es una molécula compuesta por cuatro carbonos."
+      },
+      {
+        "letter": "E",
+        "text": "Durante la cadena respiratoria se forma anhídrido carbónico."
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "44",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2024-I",
+    "text": "En la ecuación general de la fotosíntesis el oxígeno molecular se origina por:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Oxidación de la glucosa"
+      },
+      {
+        "letter": "B",
+        "text": "Reducción del agua"
+      },
+      {
+        "letter": "C",
+        "text": "Reducción de la glucosa"
+      },
+      {
+        "letter": "D",
+        "text": "Oxidación del agua"
+      },
+      {
+        "letter": "E",
+        "text": "Reducción del CO2"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "45",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2024-I",
+    "text": "Fase del ciclo celular en que se da la expresión de proteínas estructurales",
+    "options": [
+      {
+        "letter": "A",
+        "text": "G2"
+      },
+      {
+        "letter": "B",
+        "text": "G1"
+      },
+      {
+        "letter": "C",
+        "text": "S"
+      },
+      {
+        "letter": "D",
+        "text": "Go"
+      },
+      {
+        "letter": "E",
+        "text": "Mitosis"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "46",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2024-I",
+    "text": "Fase del ciclo celular en la que se duplica el material genético (DNA)",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Profase"
+      },
+      {
+        "letter": "B",
+        "text": "Telofase"
+      },
+      {
+        "letter": "C",
+        "text": "Go"
+      },
+      {
+        "letter": "D",
+        "text": "S"
+      },
+      {
+        "letter": "E",
+        "text": "Gap 1"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "47",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2024-I",
+    "text": "El tipo de enlace que se producirá entre un elemento $_{11}Y$ y un elemento $_{9}X$ es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Covalente polar"
+      },
+      {
+        "letter": "B",
+        "text": "Covalente dativo"
+      },
+      {
+        "letter": "C",
+        "text": "Covalente apolar"
+      },
+      {
+        "letter": "D",
+        "text": "Metálico"
+      },
+      {
+        "letter": "E",
+        "text": "Iónico"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "48",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2024-I",
+    "text": "Si un elemento posee la notación Lewis $\\ddot{\\text{E}}$ y se encuentra en el tercer nivel de energía, determinar su número atómico.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10"
+      },
+      {
+        "letter": "B",
+        "text": "18"
+      },
+      {
+        "letter": "C",
+        "text": "12"
+      },
+      {
+        "letter": "D",
+        "text": "14"
+      },
+      {
+        "letter": "E",
+        "text": "16"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "49",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2024-I",
+    "text": "Determine la suma de atomicidades de los siguientes hidróxidos:\nHidróxido de magnesio\nHidróxido de plomo (II)\nHidróxido sódico\nHidróxido ferroso",
+    "options": [
+      {
+        "letter": "A",
+        "text": "18"
+      },
+      {
+        "letter": "B",
+        "text": "15"
+      },
+      {
+        "letter": "C",
+        "text": "16"
+      },
+      {
+        "letter": "D",
+        "text": "8"
+      },
+      {
+        "letter": "E",
+        "text": "10"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "50",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2024-I",
+    "text": "Al disminuir el volumen de un gas en 20% y aumentar su temperatura en 40%, la presión absoluta aumenta en:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "25%"
+      },
+      {
+        "letter": "B",
+        "text": "75%"
+      },
+      {
+        "letter": "C",
+        "text": "60%"
+      },
+      {
+        "letter": "D",
+        "text": "65%"
+      },
+      {
+        "letter": "E",
+        "text": "80%"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "51",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2024-I",
+    "text": "En el isotopo de Bromo se cumple que por cada 7 protones hay 9 neutrones. A su vez es isóbaro con Kr – 80. Calcule el número de electrones del catión pentavalente del Bromo.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "32"
+      },
+      {
+        "letter": "B",
+        "text": "34"
+      },
+      {
+        "letter": "C",
+        "text": "30"
+      },
+      {
+        "letter": "D",
+        "text": "31"
+      },
+      {
+        "letter": "E",
+        "text": "28"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "52",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2024-I",
+    "text": "Cierto átomo neutro es isótono con el S – 32 (Z=16) y a su vez es Isóbaro con el P – 30 (Z=15). Calcular el número atómico del átomo neutro.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "11"
+      },
+      {
+        "letter": "B",
+        "text": "12"
+      },
+      {
+        "letter": "C",
+        "text": "13"
+      },
+      {
+        "letter": "D",
+        "text": "14"
+      },
+      {
+        "letter": "E",
+        "text": "17"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "53",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2024-I",
+    "text": "Determinar la magnitud de la resultante en:\n[IMG-DER:assets/img/examen-cpu/2024-I/t53-tvu1biubyr.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "8u"
+      },
+      {
+        "letter": "B",
+        "text": "10u"
+      },
+      {
+        "letter": "C",
+        "text": "12u"
+      },
+      {
+        "letter": "D",
+        "text": "20u"
+      },
+      {
+        "letter": "E",
+        "text": "16u"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "54",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2024-I",
+    "text": "Desde el borde de un acantilado se lanza un objeto con una velocidad de 40 m/s verticalmente hacia arriba, el cual llega al fondo del acantilado en 12 s. Calcular la altura del acantilado. (g=10 m/s²)\n[IMG-DER:assets/img/examen-cpu/2024-I/t54-tvu1byd8eu.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "120 m"
+      },
+      {
+        "letter": "B",
+        "text": "250 m"
+      },
+      {
+        "letter": "C",
+        "text": "240 m"
+      },
+      {
+        "letter": "D",
+        "text": "280 m"
+      },
+      {
+        "letter": "E",
+        "text": "300 m"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "55",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2024-I",
+    "text": "En la siguiente figura mostrada, hallar el valor de \"h\", si el tiempo de vuelo es de 10s. Considerar: (g=10 m/s²)\n[IMG-DER:assets/img/examen-cpu/2024-I/t55-tvu1b85a5j.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "20 m"
+      },
+      {
+        "letter": "B",
+        "text": "100 m"
+      },
+      {
+        "letter": "C",
+        "text": "25 m"
+      },
+      {
+        "letter": "D",
+        "text": "50 m"
+      },
+      {
+        "letter": "E",
+        "text": "200 m"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "56",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2024-I",
+    "text": "Determine la masa \"m\" necesaria para equilibrar la prensa hidráulica. si se aplica una fuerza vertical de módulo 50N, en el émbolo menor, sabiendo que los diámetros de los émbolos están en relación de 1 a 5. (g=10 m/s²)\n[IMG-DER:assets/img/examen-cpu/2024-I/t56-tvu1b0ctzr.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "125 kg"
+      },
+      {
+        "letter": "B",
+        "text": "121 kg"
+      },
+      {
+        "letter": "C",
+        "text": "122 kg"
+      },
+      {
+        "letter": "D",
+        "text": "123 kg"
+      },
+      {
+        "letter": "E",
+        "text": "124 kg"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "57",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2024-I",
+    "text": "¿Qué estructura del tubo digestivo presenta capa adventicia?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El estómago"
+      },
+      {
+        "letter": "B",
+        "text": "El intestino grueso"
+      },
+      {
+        "letter": "C",
+        "text": "El esófago"
+      },
+      {
+        "letter": "D",
+        "text": "El yeyuno"
+      },
+      {
+        "letter": "E",
+        "text": "El intestino delgado"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "58",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2024-I",
+    "text": "Las placas de Peyer se ubican a nivel del:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "duodeno"
+      },
+      {
+        "letter": "B",
+        "text": "yeyuno"
+      },
+      {
+        "letter": "C",
+        "text": "esófago"
+      },
+      {
+        "letter": "D",
+        "text": "ileón"
+      },
+      {
+        "letter": "E",
+        "text": "sigmoides"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "59",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2024-I",
+    "text": "La aldosterona, secretada por la corteza suprarrenal, produce un aumento de la reabsorción de _____________ y ____________.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "k+ – agua"
+      },
+      {
+        "letter": "B",
+        "text": "Na+ – aminoácidos"
+      },
+      {
+        "letter": "C",
+        "text": "HCO – 3"
+      },
+      {
+        "letter": "D",
+        "text": "K+ - glucosa"
+      },
+      {
+        "letter": "E",
+        "text": "Na+ - agua"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "60",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2024-I",
+    "text": "Reduce la frecuencia cardiaca:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Quimiorreceptores"
+      },
+      {
+        "letter": "B",
+        "text": "Impulsos parasimpáticos"
+      },
+      {
+        "letter": "C",
+        "text": "Barorreceptores"
+      },
+      {
+        "letter": "D",
+        "text": "Bulbo raquídeo"
+      },
+      {
+        "letter": "E",
+        "text": "Impulsos simpáticos"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "61",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2024-I",
+    "text": "Los sacerdotes en Chavín vivían del:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Estado teocrático"
+      },
+      {
+        "letter": "B",
+        "text": "Esfuerzo propio"
+      },
+      {
+        "letter": "C",
+        "text": "Comercio y navegación"
+      },
+      {
+        "letter": "D",
+        "text": "Ahorro interno"
+      },
+      {
+        "letter": "E",
+        "text": "Excedente productivo"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "62",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2024-I",
+    "text": "Durante el tercer viaje de Pizarro fue la primera ciudad que se fundó en el Perú.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Jauja"
+      },
+      {
+        "letter": "B",
+        "text": "Cajamarca"
+      },
+      {
+        "letter": "C",
+        "text": "Lima"
+      },
+      {
+        "letter": "D",
+        "text": "San Miguel de Tangarara"
+      },
+      {
+        "letter": "E",
+        "text": "Trujillo"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "63",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2024-I",
+    "text": "Esparta y Atenas fueron la creación respectivamente de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Dorios – jonios"
+      },
+      {
+        "letter": "B",
+        "text": "Jonios - dorios"
+      },
+      {
+        "letter": "C",
+        "text": "Aqueos - Solón"
+      },
+      {
+        "letter": "D",
+        "text": "Helenos-pelasgos"
+      },
+      {
+        "letter": "E",
+        "text": "Dracón - dorios"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "64",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2024-I",
+    "text": "¿Con qué objetivo se creó la orden de la Compañía de Jesús?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Difundir la verdadera doctrina"
+      },
+      {
+        "letter": "B",
+        "text": "Catequizar a los infieles"
+      },
+      {
+        "letter": "C",
+        "text": "Eliminar el analfabetismo"
+      },
+      {
+        "letter": "D",
+        "text": "Instrumento político - ideológico del catolicismo"
+      },
+      {
+        "letter": "E",
+        "text": "Enseñar la vida y obra de Jesús"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "65",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2024-I",
+    "text": "Según la posición de la Tierra, cuando ella está más lejos del Sol se denomina:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Perihelio"
+      },
+      {
+        "letter": "B",
+        "text": "Aphelio"
+      },
+      {
+        "letter": "C",
+        "text": "Marea"
+      },
+      {
+        "letter": "D",
+        "text": "Solsticio"
+      },
+      {
+        "letter": "E",
+        "text": "Equinoccio"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "66",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2024-I",
+    "text": "La geósfera está compuesta por un conjunto de elementos. ¿Cuáles son los dos elementos más abundantes en la composición de ella?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Oxigeno, magnesio"
+      },
+      {
+        "letter": "B",
+        "text": "Niquel, aluminio"
+      },
+      {
+        "letter": "C",
+        "text": "Hierro, oxigeno"
+      },
+      {
+        "letter": "D",
+        "text": "Oxigeno, silicio"
+      },
+      {
+        "letter": "E",
+        "text": "Niquel, hierro"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "67",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2024-I",
+    "text": "\"El efecto invernadero\" se produce por un proceso, donde la atmósfera devuelve la radiación de onda larga a la Tierra. Este fenómeno recibe el nombre de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Reflexión"
+      },
+      {
+        "letter": "B",
+        "text": "Albedo"
+      },
+      {
+        "letter": "C",
+        "text": "Insolación"
+      },
+      {
+        "letter": "D",
+        "text": "Diatermancia"
+      },
+      {
+        "letter": "E",
+        "text": "Irradiación"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "68",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "tema": "Espacio geográfico",
+    "topic": "Espacio Geográfico · 2024-I",
+    "text": "La ciudad más meridional del Perú es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Chachapoyas"
+      },
+      {
+        "letter": "B",
+        "text": "Tambopata"
+      },
+      {
+        "letter": "C",
+        "text": "Putumayo"
+      },
+      {
+        "letter": "D",
+        "text": "Tacna"
+      },
+      {
+        "letter": "E",
+        "text": "Chepén"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "69",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2024-I",
+    "text": "La psicología estudia la vida mental a través de la observación y descripción de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La personalidad"
+      },
+      {
+        "letter": "B",
+        "text": "El alma"
+      },
+      {
+        "letter": "C",
+        "text": "El comportamiento"
+      },
+      {
+        "letter": "D",
+        "text": "La conciencia"
+      },
+      {
+        "letter": "E",
+        "text": "Los fenómenos síquicos"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "70",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2024-I",
+    "text": "Psicólogo norteamericano conocido. por su teoría de la motivación humana, según la cual las personas están motivadas por satisfacer unas necesidades serie de jerárquicamente ordenadas.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Maslow"
+      },
+      {
+        "letter": "B",
+        "text": "Moreno"
+      },
+      {
+        "letter": "C",
+        "text": "Hull"
+      },
+      {
+        "letter": "D",
+        "text": "Azer"
+      },
+      {
+        "letter": "E",
+        "text": "Rogers"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "71",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2024-I",
+    "text": "Cuando el joven elabora un modelo de sí mismo, considerando lo que quiere ser y hacer en el futuro, se dice que se encuentra construyendo su:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Autoimagen"
+      },
+      {
+        "letter": "B",
+        "text": "Identidad personal"
+      },
+      {
+        "letter": "C",
+        "text": "Autoconcepto"
+      },
+      {
+        "letter": "D",
+        "text": "Perspectiva ocupacional"
+      },
+      {
+        "letter": "E",
+        "text": "Proyecto de vida"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "72",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2024-I",
+    "text": "El proceso que capta cualidades de los estímulos sin un significado se denomina:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Percepción"
+      },
+      {
+        "letter": "B",
+        "text": "Inteligencia"
+      },
+      {
+        "letter": "C",
+        "text": "Sensación"
+      },
+      {
+        "letter": "D",
+        "text": "Pensamiento"
+      },
+      {
+        "letter": "E",
+        "text": "Memoria"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "73",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2024-I",
+    "text": "Desarrolla la teoría de la plusvalía o plusvalor, basada en la explotación del obrero.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hegel"
+      },
+      {
+        "letter": "B",
+        "text": "Engels"
+      },
+      {
+        "letter": "C",
+        "text": "Lenin"
+      },
+      {
+        "letter": "D",
+        "text": "Stalin"
+      },
+      {
+        "letter": "E",
+        "text": "Marx"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "74",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2024-I",
+    "text": "Según Carlos Marx y Federico Engels, el hombre en el capitalismo está:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Civilizándose"
+      },
+      {
+        "letter": "B",
+        "text": "Socializándose"
+      },
+      {
+        "letter": "C",
+        "text": "Evolucionando"
+      },
+      {
+        "letter": "D",
+        "text": "Alienándose"
+      },
+      {
+        "letter": "E",
+        "text": "Humanizándose"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "75",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2024-I",
+    "text": "Las características del mercado de competencia perfecta, en el que se observa la presencia de muchos consumidores y muchos vendedores, se relaciona con:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La atomicidad de mercado"
+      },
+      {
+        "letter": "B",
+        "text": "Libre acceso al mercado"
+      },
+      {
+        "letter": "C",
+        "text": "El producto homogéneo"
+      },
+      {
+        "letter": "D",
+        "text": "La simetría de información"
+      },
+      {
+        "letter": "E",
+        "text": "Libre movilidad de factores"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "76",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2024-I",
+    "text": "Cuando la variación de la cantidad es mayor al precio, entonces la demanda es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Inelástica"
+      },
+      {
+        "letter": "B",
+        "text": "Perfectamente inelástica"
+      },
+      {
+        "letter": "C",
+        "text": "Perfectamente elástica"
+      },
+      {
+        "letter": "D",
+        "text": "Elástica"
+      },
+      {
+        "letter": "E",
+        "text": "Unitaria"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "77",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2024-I",
+    "text": "Es la persona jurídica sin fines de lucro, que se constituye para la recaudación pública de aportes destinados a una finalidad altruista.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Comité"
+      },
+      {
+        "letter": "B",
+        "text": "Asociación"
+      },
+      {
+        "letter": "C",
+        "text": "Fundación"
+      },
+      {
+        "letter": "D",
+        "text": "Comunidad nativa"
+      },
+      {
+        "letter": "E",
+        "text": "Comunidad campesina"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "78",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2024-I",
+    "text": "Es un concepto genérico que comprende al Estado de sitio y Estado de emergencia.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Estado burocrático"
+      },
+      {
+        "letter": "B",
+        "text": "Estado administrativo"
+      },
+      {
+        "letter": "C",
+        "text": "Estado de derecho"
+      },
+      {
+        "letter": "D",
+        "text": "Estado de excepción"
+      },
+      {
+        "letter": "E",
+        "text": "Estado gendarme"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "79",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2024-I",
+    "text": "Para ser elegido congresista se requiere ser peruano de nacimiento y haber cumplido:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "20 años"
+      },
+      {
+        "letter": "B",
+        "text": "30 años"
+      },
+      {
+        "letter": "C",
+        "text": "35 años"
+      },
+      {
+        "letter": "D",
+        "text": "45 años"
+      },
+      {
+        "letter": "E",
+        "text": "25 años"
+      }
+    ],
+    "correct": null
+  },
+  {
+    "num": "80",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2024-I",
+    "text": "Para ser elegido presidente de la República se requiere ser peruano de nacimiento, gozar del derecho de sufragio y tener más de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "20 años"
+      },
+      {
+        "letter": "B",
+        "text": "35 años"
+      },
+      {
+        "letter": "C",
+        "text": "25 años"
+      },
+      {
+        "letter": "D",
+        "text": "30 años"
+      },
+      {
+        "letter": "E",
+        "text": "45 años"
+      }
+    ],
+    "correct": null
+  }
+]
