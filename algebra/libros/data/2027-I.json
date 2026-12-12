@@ -1108,7 +1108,7 @@
     "name": "Factorización",
     "questions": [
       {
-        "text": "En un aula de 50 estudiantes del segundo ciclo de Economía de la UNJFSC que cursan \"Geometría analítica\" se sabe que el número de factores primos algebraicos en $\\mathbb{Z}[x]$ del polinomio\n$$p(x) = x^8 - x^5 + x^4 + x^3 - x^2 + x - 6(x^2 - x + 1)$$\nrepresenta el número de docenas de estudiantes aprobados. ¿Cuántos estudiantes desaprobaron el curso de \"Geometría analítica\"?",
+        "text": "En un aula de 50 estudiantes del segundo ciclo de Economía de la UNJFSC que cursan \"Geometría analítica\" se sabe que el número de factores primos algebraicos en $\\mathbb{Z}[x]$ del polinomio\n$$p(x) = x^6 - x^5 + x^4 + x^3 - x^2 + x - 6(x^2 - x + 1)$$\nrepresenta el número de docenas de estudiantes aprobados. ¿Cuántos estudiantes desaprobaron el curso de \"Geometría analítica\"?",
         "topic": "Álgebra · Factorización",
         "options": [
           {
