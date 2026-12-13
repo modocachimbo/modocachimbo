@@ -68,8 +68,8 @@
   .valor h4 { font-size: 17px; }
 
   /* Ventana 2 · Nuestro CEO */
-  .ceo { display: grid; grid-template-columns: 380px 1fr; gap: 34px; align-items: start; }
-  .ceo .foto { position: relative; border-radius: 26px; overflow: hidden; border: 3px solid var(--l); box-shadow: 0 0 0 6px rgba(198,224,0,.12), 0 20px 40px rgba(0,0,0,.45); aspect-ratio: 1; }
+  .ceo { display: grid; grid-template-columns: 360px 1fr; gap: 34px; align-items: start; }
+  .ceo .foto { position: sticky; top: 16px; border-radius: 26px; overflow: hidden; border: 3px solid var(--l); box-shadow: 0 0 0 6px rgba(198,224,0,.12), 0 20px 40px rgba(0,0,0,.45); aspect-ratio: 1; }
   .ceo .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ceo .foto .sello { position: absolute; left: 14px; bottom: 14px; background: var(--oro); color: #241a00; border-radius: 10px; padding: 4px 12px; font-size: 18px; }
   .ceo .rol { color: var(--oro); font-weight: 900; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
@@ -77,12 +77,17 @@
   .frase { position: relative; margin: 0 0 18px; padding: 16px 20px 16px 54px; border-radius: 18px; background: rgba(255,200,0,.07); border: 2px solid rgba(255,200,0,.35); font-size: 18px; font-weight: 800; }
   .frase::before { content: "“"; position: absolute; left: 16px; top: 2px; font: italic 900 56px/1 'Barlow Condensed', serif; color: var(--oro); }
   .ceo .bio p + p { margin-top: 10px; }
-  .hitos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  .hitos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
   .hito { background: var(--s); border: 2px solid var(--b); border-radius: 16px; padding: 12px 14px; }
   .hito b { display: block; color: var(--l); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
   .redes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .redes a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 99px; background: var(--s); border: 2px solid var(--b); color: var(--t); text-decoration: none; font-weight: 900; }
   .redes a:hover { border-color: var(--l); }
+  .redes a svg { width: 18px; height: 18px; }
+  .ceo .alias { color: var(--l); font-weight: 900; font-size: 17px; margin: -8px 0 14px; }
+  .hito small { color: var(--d); font-size: 12.5px; }
+  .mensaje { margin-top: 20px; padding: 18px 22px; border-radius: 18px; background: linear-gradient(120deg, rgba(198,224,0,.12), rgba(198,224,0,.03)); border: 2px solid rgba(198,224,0,.4); }
+  .mensaje b { display: block; font-size: 22px; color: var(--l); margin-bottom: 4px; }
 
   /* Ventana 3 · Mis cachimbos */
   .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
@@ -114,7 +119,9 @@
     .ventanas button { flex: none; font-size: 19px; padding: 10px 16px; }
     .ventanas button[aria-selected="true"] { padding-right: 26px; }
     .datos { grid-template-columns: repeat(2, 1fr); }
-    .dos, .valores, .hitos { grid-template-columns: 1fr; }
+    .dos, .valores { grid-template-columns: 1fr; }
+    .hitos { grid-template-columns: 1fr 1fr; }
+    .ceo .foto { position: relative; top: 0; }
     .ceo { grid-template-columns: 1fr; gap: 20px; }
     .ceo .foto { max-width: 320px; margin: 0 auto; }
     .ceo h2 { font-size: 40px; }
@@ -153,12 +160,12 @@
       <div class="dato"><b class="bc">[N]</b><span>alumnos estudiando</span></div>
       <div class="dato"><b class="bc">[N]</b><span>cachimbos ingresaron</span></div>
       <div class="dato"><b class="bc">19</b><span>cursos del examen</span></div>
-      <div class="dato"><b class="bc">[Año]</b><span>año en que empezamos</span></div>
+      <div class="dato"><b class="bc">2026</b><span>año en que empezamos</span></div>
     </div>
     <h2 class="sec bc">Nuestra historia</h2>
     <div class="dos">
       <div class="tarjeta"><h3 class="bc">¿Qué es Modo Cachimbo?</h3><p><span class="ph">[Presentación del proyecto en 3 o 4 líneas.]</span></p></div>
-      <div class="tarjeta"><h3 class="bc">¿Cómo empezó?</h3><p><span class="ph">[La historia: cuándo y por qué nació el proyecto.]</span></p></div>
+      <div class="tarjeta"><h3 class="bc">¿Cómo empezó?</h3><p>Nació en enero de 2026, creado por el profe Javier Rojas (@ProfeRojitas), para los estudiantes que quieren enfocarse en su ingreso sin aburrirse en el intento: aquí estudiar se juega.</p></div>
     </div>
     <h2 class="sec bc">Lo que nos mueve</h2>
     <div class="valores">
@@ -171,24 +178,27 @@
   <!-- Ventana 2 · Nuestro CEO -->
   <section class="panel" id="ceo" role="tabpanel" aria-labelledby="t-ceo" hidden>
     <div class="ceo">
-      <div class="foto"><img src="assets/familia/ceo.webp" alt="Foto del CEO de Modo Cachimbo" width="720" height="720" loading="lazy"><span class="sello bc">CEO</span></div>
+      <div class="foto"><img src="assets/familia/ceo.webp" alt="Javier Rojas Olortegui, CEO de Modo Cachimbo" width="720" height="720" loading="lazy"><span class="sello bc">CEO</span></div>
       <div>
         <div class="rol">CEO y fundador de Modo Cachimbo</div>
-        <h2 class="bc"><span class="ph">[Nombre del CEO]</span></h2>
-        <p class="frase"><span class="ph">[Una frase o lema que lo represente.]</span></p>
+        <h2 class="bc">Javier Rojas Olortegui</h2>
+        <div class="alias">@ProfeRojitas</div>
+        <p class="frase">Estudiar también puede ser divertido. ¡Ponte en modo cachimbo!</p>
         <div class="bio">
-          <p><span class="ph">[Reseña: quién es, qué estudió, a qué se dedica.]</span></p>
-          <p><span class="ph">[Por qué creó Modo Cachimbo y un mensaje para los cachimbos.]</span></p>
+          <p>Profesor de Educación Secundaria en Biología, Química y Tecnología de los Alimentos, formado en la Universidad Nacional José Faustino Sánchez Carrión, con maestría en Docencia Superior e Investigación Universitaria. Lleva 5 años enseñando en colegio y 3 en academias preuniversitarias, preparando a jóvenes para su examen de admisión.</p>
+          <p>En enero de 2026 creó Modo Cachimbo al ver que muchos estudiantes querían enfocarse en el estudio, pero se aburrían con los métodos de siempre. Así nació una plataforma donde estudiar se siente como un juego: duelos, rangos, misiones y un búho que te acompaña en cada tema.</p>
         </div>
         <div class="hitos">
-          <div class="hito"><b>Estudió</b><span class="ph">[Carrera · Universidad]</span></div>
-          <div class="hito"><b>Enseña</b><span class="ph">[Cursos]</span></div>
-          <div class="hito"><b>Experiencia</b><span class="ph">[Años]</span></div>
+          <div class="hito"><b>Estudió</b>Educación · UNJFSC<br><small>Maestría en Docencia Superior</small></div>
+          <div class="hito"><b>Enseña</b>Química, Biología, Física y Anatomía</div>
+          <div class="hito"><b>Experiencia</b>8 años<br><small>5 en colegio · 3 en academia</small></div>
+          <div class="hito"><b>TikTok</b>+200 mil seguidores</div>
         </div>
+        <div class="mensaje"><b class="bc">Para ti, cachimbo</b><p>Cada esfuerzo que hagas hoy tendrá su recompensa. No importa si empiezas desde cero: avanza un poco cada día, aprende de tus errores y confía en ti. ¡Nos vemos en la universidad!</p></div>
         <div class="redes">
-          <a href="#" aria-disabled="true">▶ YouTube</a>
-          <a href="#" aria-disabled="true">♪ TikTok</a>
-          <a href="#" aria-disabled="true">◎ Instagram</a>
+          <a href="https://www.tiktok.com/@proferojitas" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>TikTok</a>
+          <a href="https://www.instagram.com/proferojitas/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+          <a href="https://www.facebook.com/JavierRojasOlortegui" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>Facebook</a>
         </div>
       </div>
     </div>
