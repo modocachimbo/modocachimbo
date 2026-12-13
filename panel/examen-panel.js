@@ -142,7 +142,7 @@ function elegirModoExamen(nombre, actuales, nuevas) {
       <h3>${esc(nombre)}</h3>
       <p class="sub" style="margin-top:6px;">Ya tiene <b>${actuales} pregunta${actuales > 1 ? 's' : ''}</b> publicadas. ¿Qué hago con las ${nuevas} nuevas?</p>
       <div class="modo-op" data-m="reemplazar"><b>Reemplazar el examen completo</b><span>Quedarán solo las ${nuevas} nuevas.</span></div>
-      <div class="modo-op" data-m="agregar"><b>Agregar al final</b><span>El examen quedará con ${actuales + nuevas} preguntas.</span></div>
+      <div class="modo-op" data-m="agregar"><b>Agregar y ordenar por número</b><span>Cada pregunta nueva va en su lugar según su número (PREGUNTA 47 entre la 46 y la 48). Si un número ya existe, la nueva reemplaza a la anterior.</span></div>
       <div class="mfoot"><button type="button" class="btn-ghost" data-m="">Cancelar</button></div>
     </div>`;
     document.body.appendChild(o);
@@ -152,6 +152,15 @@ function elegirModoExamen(nombre, actuales, nuevas) {
       o.remove(); resolve(b ? (b.dataset.m || null) : null);
     });
   });
+}
+
+// Junta las preguntas publicadas con las nuevas y las ordena por su número.
+// Si un número se repite, se queda la nueva. Las que no tienen número van al final.
+function juntarPorNumero(actuales, nuevas) {
+  const n = q => { const v = parseInt(q && q.num, 10); return isNaN(v) ? Infinity : v; };
+  const nuevosNums = new Set(nuevas.map(n).filter(isFinite));
+  const todas = actuales.filter(q => !nuevosNums.has(n(q))).concat(nuevas);
+  return todas.map((q, i) => [q, i]).sort((a, b) => (n(a[0]) - n(b[0])) || (a[1] - b[1])).map(x => x[0]);
 }
 
 async function publicarExamen() {
@@ -169,7 +178,9 @@ async function publicarExamen() {
       (q, ext) => imgRuta('examen-' + tipo, id, q.num, ext),
       q => ({ num: String(q.num), area: q.area, asignatura: q.asignatura, tema: q.tema, topic: q.asignatura + ' · ' + id }));
     btn.innerHTML = '<span class="spin-s"></span> ' + (imagenes.length ? `Subiendo ${imagenes.length} imagen${imagenes.length > 1 ? 'es' : ''} y publicando…` : 'Publicando…');
-    const r = await api('publicarExamen', { tipo, ciclo, parte, modo, preguntas: JSON.stringify(preguntas), imagenes: JSON.stringify(imagenes) });
+    // «Agregar»: se juntan con las publicadas y se ordenan por número; se publica el examen completo
+    const envio = modo === 'agregar' ? juntarPorNumero(actual, preguntas) : preguntas;
+    const r = await api('publicarExamen', { tipo, ciclo, parte, modo: modo === 'agregar' ? 'reemplazar' : modo, preguntas: JSON.stringify(envio), imagenes: JSON.stringify(imagenes) });
     ss('del', SUB.borrador);
     const url = SITE_ROOT + 'examenes/' + tipo + '/ver.html?year=' + encodeURIComponent(id);
     $('subPaso2').hidden = true;
@@ -179,7 +190,7 @@ async function publicarExamen() {
         <div class="eyebrow">Publicado</div>
         <h3>¡Examen publicado!</h3>
         <p><b style="color:#f5ffcc">${esc(nombre)}</b><br>
-        ${modo === 'agregar' ? (preguntas.length === 1 ? 'Se agregó 1 pregunta' : 'Se agregaron ' + preguntas.length + ' preguntas') + '; el examen ahora tiene ' + r.preguntas + '.' : r.preguntas + ' preguntas' + (imagenes.length ? ' y ' + imagenes.length + ' imagen' + (imagenes.length > 1 ? 'es' : '') : '') + '.'}
+        ${modo === 'agregar' ? (preguntas.length === 1 ? 'Se agregó 1 pregunta' : 'Se agregaron ' + preguntas.length + ' preguntas') + '; el examen ahora tiene ' + r.preguntas + ', ordenadas por número.' : r.preguntas + ' preguntas' + (imagenes.length ? ' y ' + imagenes.length + ' imagen' + (imagenes.length > 1 ? 'es' : '') : '') + '.'}
         <br>Los alumnos lo verán en 1 a 10 minutos.</p>
         <div class="mfoot" style="justify-content:center;">
           <a class="rbtn link" href="${esc(url)}" target="_blank" rel="noopener">Ver en la web ${ICON_EXT}</a>
@@ -243,7 +254,8 @@ function moverExamen(origen, preguntas, alTerminar) {
         o.hidden = false;
         if (!modo) { btn.disabled = false; btn.textContent = 'Mover'; return; }
       }
-      const r = await api('publicarExamen', { tipo: d.tipo, ciclo: d.ciclo, parte: d.parte, modo, preguntas: JSON.stringify(preguntas), imagenes: '[]' });
+      const envio = modo === 'agregar' ? juntarPorNumero(actual, preguntas) : preguntas;
+      const r = await api('publicarExamen', { tipo: d.tipo, ciclo: d.ciclo, parte: d.parte, modo: modo === 'agregar' ? 'reemplazar' : modo, preguntas: JSON.stringify(envio), imagenes: '[]' });
       if (r && r.ok === false) throw new Error(r.error || 'No se pudo publicar en ' + d.nombre);
       await api('borrarExamen', { tipo: origen.tipo, ciclo: ex.ciclo, parte: ex.parte || '', confirmar: 'BORRAR' });
       o.remove();
