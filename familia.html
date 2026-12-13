@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>/* Dirección limpia: modocachimbo.com/familia (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B0818">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/app/icono-32.png">
+<link rel="apple-touch-icon" href="assets/app/icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Familia Cachimbo · Modo Cachimbo</title>
+<meta name="description" content="Conoce Modo Cachimbo: el proyecto, nuestro CEO y los cachimbos que ya ingresaron.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Barlow+Condensed:ital,wght@1,800;1,900&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #0B0818; --s: #151127; --s2: #1B1633; --b: #2A2346; --l: #C6E000; --t: #EEEAF7; --d: #A99FC8; --oro: #FFC800; color-scheme: dark; }
+  body { background: var(--bg); color: var(--t); font: 600 15.5px/1.55 Nunito, system-ui, sans-serif; min-height: 100vh; }
+  a { color: var(--l); }
+  .caja { max-width: 1180px; margin: 0 auto; padding: 14px 24px 70px; }
+  .bc { font-family: 'Barlow Condensed', Nunito, sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; }
+  /* Marcador de texto aún por escribir (borrador) */
+  .ph { color: #8F86B3; background: rgba(255,255,255,.04); border: 1px dashed #3A3260; border-radius: 6px; padding: 0 5px; }
+
+  /* Barra de arriba */
+  .top { display: flex; align-items: center; gap: 10px; padding: 4px 0 12px; }
+  .volver { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 10px; border-radius: 99px; background: var(--s); border: 2px solid var(--b); color: var(--t); text-decoration: none; font-weight: 800; }
+  .volver svg { width: 18px; height: 18px; }
+  .top .marca { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--d); font-weight: 800; font-size: 13px; text-decoration: none; }
+  .top .marca img { width: 30px; height: 30px; border-radius: 9px; }
+
+  /* Portada */
+  .hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px; padding: 26px 30px 0; border-radius: 26px;
+    background: radial-gradient(120% 140% at 100% 0%, rgba(198,224,0,.16), transparent 55%), linear-gradient(160deg, #2a1a52, #141027 70%); border: 2px solid var(--b); border-bottom-width: 6px; }
+  .hero .kick { display: inline-block; padding: 4px 12px; border-radius: 99px; background: rgba(198,224,0,.12); border: 1.5px solid rgba(198,224,0,.45); color: var(--l); font: 900 12px Nunito, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .hero h1 { margin: 10px 0 6px; font-size: 60px; line-height: .95; color: #fff; }
+  .hero h1 em { font-style: inherit; color: var(--l); }
+  .hero p { color: var(--d); font-weight: 700; max-width: 560px; }
+  .hero .izq { padding-bottom: 26px; }
+  .hero .pj { display: flex; align-items: flex-end; height: 170px; }
+  .hero .pj img { height: 100%; width: auto; filter: drop-shadow(0 10px 20px rgba(0,0,0,.45)); }
+  .hero .pj img + img { height: 88%; margin-left: -18px; }
+
+  /* Ventanas (pestañas) */
+  .ventanas { display: flex; gap: 6px; margin: 22px 0 0; border-bottom: 2px solid var(--b); }
+  .ventanas button { display: flex; align-items: center; gap: 10px; padding: 12px 26px 12px 20px; border: 0; background: none; color: var(--d); cursor: pointer; font-size: 24px; border-radius: 14px 14px 0 0; }
+  .ventanas button svg { width: 24px; height: 24px; }
+  .ventanas button:hover { color: var(--t); }
+  .ventanas button[aria-selected="true"] { background: var(--l); color: #141a00; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); padding-right: 36px; }
+  .panel { padding-top: 24px; }
+  .panel[hidden] { display: none; }
+
+  h2.sec { display: flex; align-items: center; gap: 14px; margin: 28px 0 14px; font-size: 30px; line-height: 1; color: #fff; }
+  h2.sec::after { content: ""; flex: 1; height: 2px; background: var(--b); }
+  .panel > h2.sec:first-child { margin-top: 0; }
+
+  /* Ventana 1 · El proyecto */
+  .datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .dato { background: var(--s); border: 2px solid var(--b); border-bottom-width: 4px; border-radius: 18px; padding: 18px; }
+  .dato b { display: block; font-size: 44px; line-height: 1; color: var(--l); }
+  .dato span { color: var(--d); font-weight: 800; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tarjeta { background: var(--s); border: 2px solid var(--b); border-bottom-width: 4px; border-radius: 20px; padding: 22px 24px; }
+  .tarjeta h3 { font-size: 26px; color: #fff; margin-bottom: 8px; }
+  .tarjeta p + p { margin-top: 10px; }
+  .valores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .valor { display: flex; gap: 14px; align-items: flex-start; }
+  .valor i { flex: none; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: rgba(198,224,0,.1); color: var(--l); font-style: normal; font-size: 22px; }
+  .valor h4 { font-size: 17px; }
+
+  /* Ventana 2 · Nuestro CEO */
+  .ceo { display: grid; grid-template-columns: 380px 1fr; gap: 34px; align-items: start; }
+  .ceo .foto { position: relative; border-radius: 26px; overflow: hidden; border: 3px solid var(--l); box-shadow: 0 0 0 6px rgba(198,224,0,.12), 0 20px 40px rgba(0,0,0,.45); aspect-ratio: 1; }
+  .ceo .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ceo .foto .sello { position: absolute; left: 14px; bottom: 14px; background: var(--oro); color: #241a00; border-radius: 10px; padding: 4px 12px; font-size: 18px; }
+  .ceo .rol { color: var(--oro); font-weight: 900; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .ceo h2 { font-size: 54px; line-height: .95; color: #fff; margin: 6px 0 14px; }
+  .frase { position: relative; margin: 0 0 18px; padding: 16px 20px 16px 54px; border-radius: 18px; background: rgba(255,200,0,.07); border: 2px solid rgba(255,200,0,.35); font-size: 18px; font-weight: 800; }
+  .frase::before { content: "“"; position: absolute; left: 16px; top: 2px; font: italic 900 56px/1 'Barlow Condensed', serif; color: var(--oro); }
+  .ceo .bio p + p { margin-top: 10px; }
+  .hitos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  .hito { background: var(--s); border: 2px solid var(--b); border-radius: 16px; padding: 12px 14px; }
+  .hito b { display: block; color: var(--l); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .redes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .redes a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 99px; background: var(--s); border: 2px solid var(--b); color: var(--t); text-decoration: none; font-weight: 900; }
+  .redes a:hover { border-color: var(--l); }
+
+  /* Ventana 3 · Mis cachimbos */
+  .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips button { border: 2px solid var(--b); background: var(--s); color: var(--d); border-radius: 99px; padding: 8px 16px; font: 800 14px Nunito, sans-serif; cursor: pointer; }
+  .chips button.on { background: var(--l); border-color: var(--l); color: #141a00; }
+  .buscar { margin-left: auto; position: relative; }
+  .buscar input { width: 280px; height: 44px; border-radius: 14px; border: 2px solid var(--b); background: var(--s); color: #fff; padding: 0 14px 0 40px; font: 800 15px Nunito, sans-serif; outline: none; }
+  .buscar input:focus { border-color: var(--l); }
+  .buscar svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 20px; height: 20px; color: var(--d); }
+  .cuenta { color: var(--d); font-weight: 800; margin-bottom: 12px; }
+  .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .cach { background: var(--s); border: 2px solid var(--b); border-bottom-width: 4px; border-radius: 18px; padding: 20px 12px 16px; text-align: center; transition: transform .15s, border-color .15s; }
+  .cach:hover { transform: translateY(-3px); border-color: rgba(198,224,0,.55); }
+  .cach .av { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; font: 900 28px Nunito, sans-serif; color: #141a00; overflow: hidden; border: 3px solid rgba(255,255,255,.12); }
+  .cach .av img { width: 100%; height: 100%; object-fit: cover; }
+  .cach h4 { font-size: 16px; line-height: 1.25; }
+  .cach p { font-size: 13px; color: var(--d); margin-top: 4px; }
+  .cach .ci { display: inline-block; margin-top: 8px; font-size: 12px; background: var(--s2); border-radius: 8px; padding: 2px 9px; color: var(--l); font-weight: 900; }
+  .vacio { grid-column: 1 / -1; text-align: center; color: var(--d); padding: 30px; }
+
+  /* Celular (se afina después) */
+  @media (max-width: 760px) {
+    .caja { padding: 12px 14px 60px; }
+    .hero { grid-template-columns: 1fr; padding: 20px 20px 0; }
+    .hero h1 { font-size: 40px; }
+    .hero .pj { height: 100px; justify-content: flex-end; }
+    .ventanas { overflow-x: auto; scrollbar-width: none; }
+    .ventanas button { flex: none; font-size: 19px; padding: 10px 16px; }
+    .ventanas button[aria-selected="true"] { padding-right: 26px; }
+    .datos { grid-template-columns: repeat(2, 1fr); }
+    .dos, .valores, .hitos { grid-template-columns: 1fr; }
+    .ceo { grid-template-columns: 1fr; gap: 20px; }
+    .ceo .foto { max-width: 320px; margin: 0 auto; }
+    .ceo h2 { font-size: 40px; }
+    .buscar { margin-left: 0; width: 100%; }
+    .buscar input { width: 100%; }
+    .grilla { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="caja">
+  <div class="top">
+    <a class="volver" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Volver</a>
+    <a class="marca" href="index.html"><img src="assets/app/icono-192.png" alt="" width="30" height="30">Modo Cachimbo</a>
+  </div>
+
+  <header class="hero">
+    <div class="izq">
+      <span class="kick">Conócenos</span>
+      <h1 class="bc">Familia <em>Cachimbo</em></h1>
+      <p><span class="ph">[Una línea que presente a la familia: quiénes somos y a quién ayudamos.]</span></p>
+    </div>
+    <div class="pj" aria-hidden="true"><img src="assets/buho/poses/nova-3.webp" alt=""><img src="assets/buho/poses/astra-3.webp" alt=""></div>
+  </header>
+
+  <!-- Ventanas: cada botón abre su panel (también con #proyecto, #ceo o #cachimbos en la dirección) -->
+  <div class="ventanas" role="tablist" aria-label="Familia Cachimbo">
+    <button class="bc" role="tab" id="t-proyecto" aria-controls="proyecto" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>El proyecto</button>
+    <button class="bc" role="tab" id="t-ceo" aria-controls="ceo" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Nuestro CEO</button>
+    <button class="bc" role="tab" id="t-cachimbos" aria-controls="cachimbos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M15.5 14.2A5.5 5.5 0 0 1 21.5 20"/></svg>Mis cachimbos</button>
+  </div>
+
+  <!-- Ventana 1 · El proyecto -->
+  <section class="panel" id="proyecto" role="tabpanel" aria-labelledby="t-proyecto">
+    <div class="datos">
+      <div class="dato"><b class="bc">[N]</b><span>alumnos estudiando</span></div>
+      <div class="dato"><b class="bc">[N]</b><span>cachimbos ingresaron</span></div>
+      <div class="dato"><b class="bc">19</b><span>cursos del examen</span></div>
+      <div class="dato"><b class="bc">[Año]</b><span>año en que empezamos</span></div>
+    </div>
+    <h2 class="sec bc">Nuestra historia</h2>
+    <div class="dos">
+      <div class="tarjeta"><h3 class="bc">¿Qué es Modo Cachimbo?</h3><p><span class="ph">[Presentación del proyecto en 3 o 4 líneas.]</span></p></div>
+      <div class="tarjeta"><h3 class="bc">¿Cómo empezó?</h3><p><span class="ph">[La historia: cuándo y por qué nació el proyecto.]</span></p></div>
+    </div>
+    <h2 class="sec bc">Lo que nos mueve</h2>
+    <div class="valores">
+      <div class="tarjeta valor"><i>🎯</i><div><h4>Misión</h4><p><span class="ph">[Una línea.]</span></p></div></div>
+      <div class="tarjeta valor"><i>🔭</i><div><h4>Visión</h4><p><span class="ph">[Una línea.]</span></p></div></div>
+      <div class="tarjeta valor"><i>🦉</i><div><h4>Nuestro estilo</h4><p><span class="ph">[Una línea.]</span></p></div></div>
+    </div>
+  </section>
+
+  <!-- Ventana 2 · Nuestro CEO -->
+  <section class="panel" id="ceo" role="tabpanel" aria-labelledby="t-ceo" hidden>
+    <div class="ceo">
+      <div class="foto"><img src="assets/familia/ceo.webp" alt="Foto del CEO de Modo Cachimbo" width="720" height="720" loading="lazy"><span class="sello bc">CEO</span></div>
+      <div>
+        <div class="rol">CEO y fundador de Modo Cachimbo</div>
+        <h2 class="bc"><span class="ph">[Nombre del CEO]</span></h2>
+        <p class="frase"><span class="ph">[Una frase o lema que lo represente.]</span></p>
+        <div class="bio">
+          <p><span class="ph">[Reseña: quién es, qué estudió, a qué se dedica.]</span></p>
+          <p><span class="ph">[Por qué creó Modo Cachimbo y un mensaje para los cachimbos.]</span></p>
+        </div>
+        <div class="hitos">
+          <div class="hito"><b>Estudió</b><span class="ph">[Carrera · Universidad]</span></div>
+          <div class="hito"><b>Enseña</b><span class="ph">[Cursos]</span></div>
+          <div class="hito"><b>Experiencia</b><span class="ph">[Años]</span></div>
+        </div>
+        <div class="redes">
+          <a href="#" aria-disabled="true">▶ YouTube</a>
+          <a href="#" aria-disabled="true">♪ TikTok</a>
+          <a href="#" aria-disabled="true">◎ Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ventana 3 · Mis cachimbos -->
+  <section class="panel" id="cachimbos" role="tabpanel" aria-labelledby="t-cachimbos" hidden>
+    <div class="filtros">
+      <div class="chips" id="ciclos"></div>
+      <label class="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Busca por nombre o carrera" autocomplete="off" aria-label="Buscar cachimbo"></label>
+    </div>
+    <div class="cuenta" id="cuenta"></div>
+    <div class="grilla" id="grilla"></div>
+  </section>
+</div>
+
+<script>
+/* =========================================================
+   Familia Cachimbo · BORRADOR
+   - Los cachimbos están aquí abajo mientras armamos la página.
+     Después se cargarán desde el panel (Supabase).
+   - foto: dirección de la imagen (opcional; sin foto salen las iniciales).
+   ========================================================= */
+var CACHIMBOS = [
+  { nombre: '[Nombre 1]', carrera: '[Carrera]', ciclo: '2027-I' },
+  { nombre: '[Nombre 2]', carrera: '[Carrera]', ciclo: '2027-I' },
+  { nombre: '[Nombre 3]', carrera: '[Carrera]', ciclo: '2027-I' },
+  { nombre: '[Nombre 4]', carrera: '[Carrera]', ciclo: '2026-II' },
+  { nombre: '[Nombre 5]', carrera: '[Carrera]', ciclo: '2026-II' },
+  { nombre: '[Nombre 6]', carrera: '[Carrera]', ciclo: '2026-II' },
+  { nombre: '[Nombre 7]', carrera: '[Carrera]', ciclo: '2026-I' },
+  { nombre: '[Nombre 8]', carrera: '[Carrera]', ciclo: '2026-I' },
+  { nombre: '[Nombre 9]', carrera: '[Carrera]', ciclo: '2026-I' },
+  { nombre: '[Nombre 10]', carrera: '[Carrera]', ciclo: '2026-I' }
+];
+
+(function () {
+  // Ventanas
+  var tabs = [].slice.call(document.querySelectorAll('.ventanas [role=tab]'));
+  function abrir(id, sinHash) {
+    if (!document.getElementById(id)) id = 'proyecto';
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on);
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (!sinHash) history.replaceState(null, '', '#' + id);
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { abrir(t.getAttribute('aria-controls')); }); });
+  abrir(location.hash.slice(1), true);
+  addEventListener('hashchange', function () { abrir(location.hash.slice(1), true); });
+
+  // Mis cachimbos
+  var COLORES = ['#C6E000', '#1CB0F6', '#CE82FF', '#FF9600', '#FFC800', '#58CC02', '#FF4B4B'];
+  var ciclo = 'Todos', q = '';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function iniciales(n) { return String(n).replace(/[\[\]]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(function (p) { return p[0]; }).join('').toUpperCase(); }
+  var ciclos = ['Todos'].concat(CACHIMBOS.map(function (c) { return c.ciclo; }).filter(function (c, i, a) { return a.indexOf(c) === i; }).sort().reverse());
+  var cajaCiclos = document.getElementById('ciclos');
+  function pintarCiclos() {
+    cajaCiclos.innerHTML = ciclos.map(function (c) { return '<button type="button" class="' + (c === ciclo ? 'on' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+  }
+  cajaCiclos.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; ciclo = b.getAttribute('data-c'); pintarCiclos(); pintar(); });
+  document.getElementById('q').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); pintar(); });
+  function pintar() {
+    var lista = CACHIMBOS.filter(function (c) {
+      return (ciclo === 'Todos' || c.ciclo === ciclo) && (!q || (c.nombre + ' ' + c.carrera).toLowerCase().indexOf(q) >= 0);
+    });
+    document.getElementById('cuenta').textContent = lista.length + (lista.length === 1 ? ' cachimbo' : ' cachimbos');
+    document.getElementById('grilla').innerHTML = lista.length ? lista.map(function (c, i) {
+      var av = c.foto ? '<img src="' + esc(c.foto) + '" alt="" loading="lazy">' : esc(iniciales(c.nombre));
+      return '<div class="cach"><div class="av" style="background:' + COLORES[CACHIMBOS.indexOf(c) % COLORES.length] + '">' + av + '</div><h4>' + esc(c.nombre) + '</h4><p>Ingresó a ' + esc(c.carrera) + '</p><span class="ci">' + esc(c.ciclo) + '</span></div>';
+    }).join('') : '<div class="vacio">No hay cachimbos con ese filtro.</div>';
+  }
+  pintarCiclos(); pintar();
+})();
+</script>
+</body>
+</html>
