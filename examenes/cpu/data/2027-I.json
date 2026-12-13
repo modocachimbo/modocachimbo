@@ -1,0 +1,1700 @@
+[
+  {
+    "num": "1",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2027-I",
+    "text": "Dos estudiantes universitarios se encuentran en el ruidoso comedor de la Faustino. Uno de ellos le grita al otro: \"¡Hola, Carlos! ¿Me estás logrando escuchar bien con toda esta bulla? ¿Me oyes?\". El uso de estas frases cortas y reiterativas tiene como meta exclusiva corroborar la viabilidad del canal físico y asegurar que la conexión no se haya interrumpido, lo cual responde a la función:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Representativa."
+      },
+      {
+        "letter": "B",
+        "text": "Emotiva."
+      },
+      {
+        "letter": "C",
+        "text": "Fática."
+      },
+      {
+        "letter": "D",
+        "text": "Poética."
+      },
+      {
+        "letter": "E",
+        "text": "Metalingüística."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "2",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Lenguaje audiovisual",
+    "topic": "Lenguaje · 2027-I",
+    "text": "Seleccione la opción que presente un uso incorrecto de los pronombres personales átonos, evidenciando el fenómeno del Leísmo, Laísmo o Loísmo:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "A María la otorgaron el primer premio en los juegos florales de la Faustino."
+      },
+      {
+        "letter": "B",
+        "text": "A las estudiantes de enfermería las vi practicando en el hospital de Huacho."
+      },
+      {
+        "letter": "C",
+        "text": "A los ingresantes de medicina los felicitaron efusivamente en la ceremonia."
+      },
+      {
+        "letter": "D",
+        "text": "Al decano de la facultad le entregué la solicitud de licencia institucional."
+      },
+      {
+        "letter": "E",
+        "text": "El rector les comunicó la decisión de suspender las clases a los delegados."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "3",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2027-I",
+    "text": "Un estudiante que asiste a una charla sobre biodiversidad marina en el puerto de Huacho toma nota del siguiente enunciado emitido por el ponente: \"El tiburón ballena hembra fue avistado cerca de la orilla por los pescadores locales, quienes reportaron que el espécimen medía más de seis metros\". El sustantivo tiburón ballena clasifica por el género como:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Común de dos."
+      },
+      {
+        "letter": "B",
+        "text": "Ambiguo."
+      },
+      {
+        "letter": "C",
+        "text": "Epiceno."
+      },
+      {
+        "letter": "D",
+        "text": "Heterónimo."
+      },
+      {
+        "letter": "E",
+        "text": "De doble forma."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "4",
+    "area": "Comunicación",
+    "asignatura": "Lenguaje",
+    "tema": "Gramática y ortografía",
+    "topic": "Lenguaje · 2027-I",
+    "text": "Analice el siguiente texto redactado por un docente en el repositorio de Razonamiento Verbal de la universidad: \"El libro de literatura clásica fue minuciosamente revisado **por el especialista principal** de la Facultad de Educación en Huacho\". El segmento resaltado en negrita (por el especialista principal …) cumple estructuralmente la función de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Objeto indirecto circunstancial de causa."
+      },
+      {
+        "letter": "B",
+        "text": "Complemento Agente (C.Ag.)"
+      },
+      {
+        "letter": "C",
+        "text": "Complemento Atributo nominalizado."
+      },
+      {
+        "letter": "D",
+        "text": "Modificador indirecto del predicado mixto."
+      },
+      {
+        "letter": "E",
+        "text": "Circunstancial de modo instrumental."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "5",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2027-I",
+    "text": "Identifique la figura expresada en: \"Sufrimos demasiado por lo poco que nos falta y gozamos poco por lo mucho que tenemos\" (William Shakespeare)",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Paradoja."
+      },
+      {
+        "letter": "B",
+        "text": "Metáfora."
+      },
+      {
+        "letter": "C",
+        "text": "Símil."
+      },
+      {
+        "letter": "D",
+        "text": "Hipérbaton."
+      },
+      {
+        "letter": "E",
+        "text": "Antítesis."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "6",
+    "area": "Comunicación",
+    "asignatura": "Literatura",
+    "topic": "Literatura · 2027-I",
+    "text": "Son características del Romanticismo:\n1. Intensidad emocional, imaginación y subjetividad.\n2. Nacionalismo fervoroso.\n3. Predomina la razón sobre los sentimientos.\n4. Afinidad por la naturaleza.\n5. Sus temas son muy crudos.\nSon ciertas:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1, 2 y 3"
+      },
+      {
+        "letter": "B",
+        "text": "2, 3 y 4"
+      },
+      {
+        "letter": "C",
+        "text": "1, 2 y 4"
+      },
+      {
+        "letter": "D",
+        "text": "3, 4 y 5"
+      },
+      {
+        "letter": "E",
+        "text": "2, 3 y 5"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "7",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "La situación económica del país se volvió tan **precaria** que miles de familias tuvieron dificultades para acceder a productos básicos. ¿Cuál es el antónimo de la palabra resaltada?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Escasa."
+      },
+      {
+        "letter": "B",
+        "text": "Próspera."
+      },
+      {
+        "letter": "C",
+        "text": "Inestable."
+      },
+      {
+        "letter": "D",
+        "text": "Deficiente."
+      },
+      {
+        "letter": "E",
+        "text": "Pobre."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "8",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Antonimia",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "A pesar de las críticas constantes, la joven permaneció **impasible** y continuó exponiendo su proyecto con serenidad. ¿Cuál es el antónimo de la palabra resaltada?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Indiferente."
+      },
+      {
+        "letter": "B",
+        "text": "Serena."
+      },
+      {
+        "letter": "C",
+        "text": "Pasiva."
+      },
+      {
+        "letter": "D",
+        "text": "Alterada."
+      },
+      {
+        "letter": "E",
+        "text": "Inmóvil."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "9",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Los especialistas necesitan herramientas específicas para realizar adecuadamente sus labores. El pintor utiliza la brocha para plasmar colores sobre una superficie, del mismo modo que otro profesional requiere un instrumento indispensable para efectuar intervenciones precisas.\nPINTOR : BROCHA ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cirujano : bisturí"
+      },
+      {
+        "letter": "B",
+        "text": "Escritor : novela"
+      },
+      {
+        "letter": "C",
+        "text": "Cantante : canción"
+      },
+      {
+        "letter": "D",
+        "text": "Juez : sentencia"
+      },
+      {
+        "letter": "E",
+        "text": "Atleta : carrera"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "10",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Analogías",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Los instrumentos de medición permiten cuantificar distintos fenómenos de la realidad. El termómetro sirve para medir la temperatura; de manera análoga, otros instrumentos permiten medir magnitudes específicas.\nTERMÓMETRO : TEMPERATURA ::",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Brújula : norte"
+      },
+      {
+        "letter": "B",
+        "text": "Reloj : tiempo"
+      },
+      {
+        "letter": "C",
+        "text": "Regla : peso"
+      },
+      {
+        "letter": "D",
+        "text": "Balanza : pollo"
+      },
+      {
+        "letter": "E",
+        "text": "Guante : mano"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "11",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "El historiador explicó que muchas civilizaciones alcanzaron momentos de gran esplendor; sin embargo, con el paso del tiempo desaparecieron. Por ello, calificó aquellos períodos de gloria como efímeros, fugaces, transitorios, pasajeros y finalmente ________. ¿Qué palabra continúa la serie?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Momentáneos."
+      },
+      {
+        "letter": "B",
+        "text": "Eternos."
+      },
+      {
+        "letter": "C",
+        "text": "Permanentes."
+      },
+      {
+        "letter": "D",
+        "text": "Imperecederos."
+      },
+      {
+        "letter": "E",
+        "text": "Perpetuos."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "12",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Series verbales y término excluido",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "En una clase de literatura española, el profesor explicó las principales composiciones poéticas del Renacimiento. Mencionó el soneto, la oda, la égloga y la elegía como formas líricas ampliamente utilizadas por los autores de la época. Luego citó una obra perteneciente a otro género literario. ¿Cuál es?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Soneto."
+      },
+      {
+        "letter": "B",
+        "text": "Oda."
+      },
+      {
+        "letter": "C",
+        "text": "Égloga."
+      },
+      {
+        "letter": "D",
+        "text": "Elegía."
+      },
+      {
+        "letter": "E",
+        "text": "Novela."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "13",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Observe el siguiente fragmento: \"Antes de votar por el nuevo representante estudiantil, el encargado decidió botar los documentos deteriorados que ocupaban espacio innecesario en el archivo\". La relación existente entre las palabras votar y botar es de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Homofonía."
+      },
+      {
+        "letter": "B",
+        "text": "Sinonimia."
+      },
+      {
+        "letter": "C",
+        "text": "Antonimia."
+      },
+      {
+        "letter": "D",
+        "text": "Polisemia."
+      },
+      {
+        "letter": "E",
+        "text": "Hiperonimia."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "14",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Relaciones semánticas y formales",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Durante una exposición de botánica, el profesor explicó que una rosa pertenece a una categoría más amplia denominada flor. Por lo tanto, la relación existente entre flor y rosa es de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hiperonimia."
+      },
+      {
+        "letter": "B",
+        "text": "Meronimia."
+      },
+      {
+        "letter": "C",
+        "text": "Holonimia."
+      },
+      {
+        "letter": "D",
+        "text": "Sinonimia."
+      },
+      {
+        "letter": "E",
+        "text": "Homonimia."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "15",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "¿Qué palabra está implicada en las demás?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Vela."
+      },
+      {
+        "letter": "B",
+        "text": "Fluorescente."
+      },
+      {
+        "letter": "C",
+        "text": "Bombilla."
+      },
+      {
+        "letter": "D",
+        "text": "Iluminar."
+      },
+      {
+        "letter": "E",
+        "text": "Linterna."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "16",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Inclusión e implicancia de conceptos",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "¿Qué palabra está implicada en las demás?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Geriatra."
+      },
+      {
+        "letter": "B",
+        "text": "Pediatra."
+      },
+      {
+        "letter": "C",
+        "text": "Médico."
+      },
+      {
+        "letter": "D",
+        "text": "Oftalmólogo."
+      },
+      {
+        "letter": "E",
+        "text": "Otorrinolaringólogo."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "17",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "[TEXTO 01]\nHubo un tiempo en que la humanidad consideró que la Tierra era plana y no se movía, pues a simple vista nuestros ojos parecen confirmar esta hipótesis. Fue así que los avances en el conocimiento permitieron comprobar que la Tierra es de forma esferoidal y tiene movimientos. Es así que en determinadas condiciones, la forma como se integra la información sensorial puede llevarnos a percibir de manera inadecuada la realidad, por ejemplo te has puesto a pensar en por qué a veces confundimos nuestra mamá con la vecina, quizá te has preguntado por qué una cuchara en un vaso con agua parece que se hubiera quebrado o de repente luego de observar una película de terror y alguien te toca el hombro inmediatamente te asustas pensando que es un fantasma y volteas y te das cuenta que es tu papá, pues estamos en el campo de la ilusión.\nLa ilusión es una percepción (integración de la información sensorial) equivocada o distorsionada de la realidad, la ilusión se divide en dos tipos una es la ilusión objetiva y otra la subjetiva. La ilusión objetiva es una percepción equivocada del objeto, debido a la disposición de los elementos o propiedades del objeto. La ilusión subjetiva también es una percepción distorsionada de objetos que están a nuestro alrededor, pero esta es debida a condiciones del sujeto, como puede ser un estado emocional muy intenso como el pánico, fobia, ansiedad o celos.\n[/TEXTO]\n¿Cuál es el título del texto?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La definición de ilusión y sus tipos."
+      },
+      {
+        "letter": "B",
+        "text": "La percepción y sus consecuencias."
+      },
+      {
+        "letter": "C",
+        "text": "La ilusión objetiva."
+      },
+      {
+        "letter": "D",
+        "text": "Las fallas en los órganos sensoriales."
+      },
+      {
+        "letter": "E",
+        "text": "La distorsión de las formas."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "18",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Comprensión de texto",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "[TEXTO 02]\nEdipo rey de Tebas, fue una figura menor de la mitología griega hasta que Sófocles con su drama Edipo Rey, lo convirtió en el más famoso de los héroes trágicos y en un aterrador ejemplo para las edades de la incapacidad del hombre para eludir su destino.\nSu destino fue señalado antes de nacer. Un oráculo vaticinó a su progenitor Layo que, su hijo varón lo asesinaría y se casaría con su madre. Cuando la reina Yocasta, su esposa dio a luz a un hijo, Layo lo entregó a un pastor con órdenes de abandonarlo en el Monte Citerón. Pero movido a compasión, el pastor lo entregó a otras personas que lo llevaron a Corinto, cuyo rey lo adoptó. Años más tarde Edipo conoció la terrible profecía por el oráculo de Delfos. Temió volver junto a sus padres adoptivos de Corinto, y peregrinó por las montañas. La primera persona que halló a su paso fue su verdadero padre, Layo, y sin saber quién era lo mató tras una querella en un sendero montañés. Marchó entonces a Tebas, cuyos moradores eran diezmados por la Esfinge, que los desafiaba con esta adivinanza: ¿Qué es lo que por la mañana camina con cuatro pies, al mediodía en dos y por la noche en tres?, no sabiendo qué responderle, la Esfinge los devoraba, enfrentándose con ella. Edipo dio la solución correcta: el hombre, pues cuando es infante anda en cuatro pies, erguido en dos en la edad adulta y con ayuda de un bastón en la vejez anda en tres.\nVencida la Esfinge se mató en un despeñadero. Los tebanos proclamaron rey a Edipo, este se casó con la reina Yocasta, que era su madre, y se cumplió la fatal profecía.\n[/TEXTO]\n¿Qué tipo de texto \"específicamente\" es por su contenido?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Descriptivo."
+      },
+      {
+        "letter": "B",
+        "text": "Literario."
+      },
+      {
+        "letter": "C",
+        "text": "Humanístico."
+      },
+      {
+        "letter": "D",
+        "text": "Científico."
+      },
+      {
+        "letter": "E",
+        "text": "Filosófico."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "19",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Lee detenidamente las oraciones y marca la alternativa que es la oración eliminada.\n**LAS AVENTURAS DE ODISEO EN LA ODISEA**\nI. La Odisea es un poema épico griego atribuido tradicionalmente a Homero.\nII. Narra el difícil regreso de Odiseo a su patria, Ítaca, tras la guerra de Troya.\nIII. El protagonista debe enfrentar monstruos y la ira de dioses como Poseidón.\nIV. Penélope, esposa de Odiseo, espera fielmente el retorno de su marido durante veinte años.\nV. La Ilíada narra los eventos del último año de la guerra entre aqueos y troyanos.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "V"
+      },
+      {
+        "letter": "B",
+        "text": "I"
+      },
+      {
+        "letter": "C",
+        "text": "III"
+      },
+      {
+        "letter": "D",
+        "text": "II"
+      },
+      {
+        "letter": "E",
+        "text": "IV"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "20",
+    "area": "Comunicación",
+    "asignatura": "Razonamiento Verbal",
+    "tema": "Oraciones eliminadas",
+    "topic": "Razonamiento Verbal · 2027-I",
+    "text": "Lee detenidamente las oraciones y marca la alternativa que es la oración eliminada.\n**LA CIENCIA**\nI. El saber científico se ha convertido en el eje principal de la cultura contemporánea.\nII. La ciencia aplicada es tecnología, la cual influye en el incremento de la riqueza de los países desarrollados.\nIII. Las ciencias de la información han variado drásticamente los mecanismos de convivencia social en las urbes contemporáneas.\nIV. La ciencia y la tecnología modernas surgieron en los albores del siglo XVI.\nV. Internet es la tecnología de la información más importante de la sociedad global actual.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "I"
+      },
+      {
+        "letter": "B",
+        "text": "III"
+      },
+      {
+        "letter": "C",
+        "text": "IV"
+      },
+      {
+        "letter": "D",
+        "text": "V"
+      },
+      {
+        "letter": "E",
+        "text": "II"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "21",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2027-I",
+    "text": "Si a, b y c representan las edades de tres hermanos y considerando que los polinomios:\n$$p(x) = 5x^2 - 7 + 3x^3$$\n$$q(x) = b(x-2)(x+1) + cx - a(1-x)^3 + 24$$\nson polinomios idénticos, halle la suma de las edades del mayor y menor de estos tres hermanos.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "16"
+      },
+      {
+        "letter": "B",
+        "text": "19"
+      },
+      {
+        "letter": "C",
+        "text": "13"
+      },
+      {
+        "letter": "D",
+        "text": "15"
+      },
+      {
+        "letter": "E",
+        "text": "17"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "22",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2027-I",
+    "text": "Determine el área de un terreno rectangular de lados $(M-10)$ y $(N-4)$ metros, siendo $M = (1+\\sqrt{5}+\\sqrt{7}+\\sqrt{35})(\\sqrt{35}-\\sqrt{5}-\\sqrt{7}+1)$ y $N = \\sqrt[8]{1+63(8^2+1)(8^4+1)(8^8+1)}$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$640\\text{ m}^2$"
+      },
+      {
+        "letter": "B",
+        "text": "$840\\text{ m}^2$"
+      },
+      {
+        "letter": "C",
+        "text": "$500\\text{ m}^2$"
+      },
+      {
+        "letter": "D",
+        "text": "$600\\text{ m}^2$"
+      },
+      {
+        "letter": "E",
+        "text": "$720\\text{ m}^2$"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "23",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2027-I",
+    "text": "En una clase de álgebra, Edgar informa a sus $\\overline{1a}$ estudiantes que el polinomio\n$$p(x, y) = 6x^2 - (a+1)xy - ay^2 + (2a-1)x - 2y + 2$$\nse puede descomponer en dos factores lineales por lo que pregunta, ¿cuál es la suma de los coeficientes de la variable \"y\" de los dos factores primos?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "4"
+      },
+      {
+        "letter": "B",
+        "text": "5"
+      },
+      {
+        "letter": "C",
+        "text": "$-8$"
+      },
+      {
+        "letter": "D",
+        "text": "3"
+      },
+      {
+        "letter": "E",
+        "text": "$-3$"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "24",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2027-I",
+    "text": "Sea $z$ un número complejo, donde la parte real es un valor entero; la parte real y la parte imaginaria de $z$ están en relación de 1 a 3 (en ese orden), además, al sumar la parte real de $z$ con la parte imaginaria de $z^2$ resulta 26. Determine el valor de $|z - 2i|$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$1/2$"
+      },
+      {
+        "letter": "B",
+        "text": "$2\\sqrt{5}$"
+      },
+      {
+        "letter": "C",
+        "text": "1"
+      },
+      {
+        "letter": "D",
+        "text": "$3\\sqrt{2}$"
+      },
+      {
+        "letter": "E",
+        "text": "2"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "25",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2027-I",
+    "text": "Calcule el valor de $a$ que verifica la ecuación:\n$$\\frac{\\sqrt{17+12\\sqrt{2}}}{\\sqrt{3+\\sqrt{8}}} + 7 = \\sqrt{a + 2\\sqrt{128}}$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "60"
+      },
+      {
+        "letter": "B",
+        "text": "64"
+      },
+      {
+        "letter": "C",
+        "text": "68"
+      },
+      {
+        "letter": "D",
+        "text": "62"
+      },
+      {
+        "letter": "E",
+        "text": "66"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "26",
+    "area": "Matemática",
+    "asignatura": "Álgebra",
+    "topic": "Álgebra · 2027-I",
+    "text": "Halle el dominio de la función $f$ cuya regla de correspondencia es: $f(x) = \\log\\left(\\sqrt{e^{x} - e^{-x}} + \\sqrt{2e^{-x} - e^{x}} + 1\\right)$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$[0;\\ \\ln 2]$"
+      },
+      {
+        "letter": "B",
+        "text": "$[-1;\\ \\ln 2]$"
+      },
+      {
+        "letter": "C",
+        "text": "$[0;\\ \\ln\\sqrt{2}]$"
+      },
+      {
+        "letter": "D",
+        "text": "$[0;\\ 1]$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\langle 0;\\ \\ln 2]$"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "27",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2027-I",
+    "text": "En el aula de Ciencias Empresariales el profesor deja la siguiente tabla del esquema molecular y pide a sus estudiantes reemplazar los valores de verdad en los círculos:\n| $p$ | $q$ | $[(p \\to q) \\wedge p]$ | $\\to$ | $q$ |\n|---|---|---|---|---|\n| V | V |  | ① |  |\n| V | F |  | ② |  |\n| F | V |  | ③ |  |\n| F | F |  | ④ |  |\nLos valores de verdad que deben reemplazar a los círculos en el orden indicado son:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "FVFV"
+      },
+      {
+        "letter": "B",
+        "text": "VFFV"
+      },
+      {
+        "letter": "C",
+        "text": "VVFF"
+      },
+      {
+        "letter": "D",
+        "text": "FFFF"
+      },
+      {
+        "letter": "E",
+        "text": "VVVV"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "28",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2027-I",
+    "text": "En la Escuela de padres de la institución educativa MARÍA PAZ, la psicóloga Lesly observó en el inicio de la reunión que el número de varones y el número de damas eran entre sí como 7 es a 12; después de realizarse la primera actividad se retiraron 9 varones y la sexta parte del número de damas que había al inicio, quedando ahora la relación de varones y damas como 3 es a 5. Calcule la diferencia entre el número de varones y mujeres asistentes al inicio de dicha reunión.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "25"
+      },
+      {
+        "letter": "B",
+        "text": "30"
+      },
+      {
+        "letter": "C",
+        "text": "50"
+      },
+      {
+        "letter": "D",
+        "text": "35"
+      },
+      {
+        "letter": "E",
+        "text": "45"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "29",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2027-I",
+    "text": "¿Cuántos números capicúas de 4 cifras del sistema decimal tienen como suma de sus cifras 24?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "94"
+      },
+      {
+        "letter": "B",
+        "text": "49"
+      },
+      {
+        "letter": "C",
+        "text": "80"
+      },
+      {
+        "letter": "D",
+        "text": "81"
+      },
+      {
+        "letter": "E",
+        "text": "7"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "30",
+    "area": "Matemática",
+    "asignatura": "Aritmética",
+    "topic": "Aritmética · 2027-I",
+    "text": "Se tienen 2 capitales en la relación de 3 a 1. Si el capital mayor se impone al 5% anual y el capital menor al 1% bimensual, y se sabe que luego de 1 mes y 20 días la suma de los montos ascenderán a S/ 96 700, hallar el valor del interés que generó el capital menor.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "500"
+      },
+      {
+        "letter": "B",
+        "text": "200"
+      },
+      {
+        "letter": "C",
+        "text": "300"
+      },
+      {
+        "letter": "D",
+        "text": "400"
+      },
+      {
+        "letter": "E",
+        "text": "100"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "31",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2027-I",
+    "text": "La figura muestra un triángulo ABC donde G es el baricentro, calcule el perímetro (en u) del triángulo cuyos vértices son los baricentros de los triángulos AGB, BGC y AGC. Además, se sabe que:\n$$AB + BC + AC = \\frac{31}{2} + \\frac{31}{6} + \\frac{31}{12} + \\frac{31}{20} + \\dots + \\frac{31}{930}$$\n[IMG-DER:assets/img/examen-cpu/2027-I/t31-a54sc3xuk0.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "18"
+      },
+      {
+        "letter": "B",
+        "text": "15,5"
+      },
+      {
+        "letter": "C",
+        "text": "31"
+      },
+      {
+        "letter": "D",
+        "text": "12"
+      },
+      {
+        "letter": "E",
+        "text": "10"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "32",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2027-I",
+    "text": "Del gráfico, indique las coordenadas del baricentro G del triángulo OAB.\n[IMG:assets/img/examen-cpu/2027-I/t32-a54scxcslt.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\left(\\frac{2}{3};\\ -1\\right)$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\left(\\frac{5}{3};\\ -3\\right)$"
+      },
+      {
+        "letter": "C",
+        "text": "$(5;\\ -2)$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\left(3;\\ -\\frac{1}{3}\\right)$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\left(\\frac{10}{3};\\ -\\frac{1}{3}\\right)$"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "33",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2027-I",
+    "text": "En el cuadrado ABCD, $\\overline{AB}$ es el diámetro de la semicircunferencia y radio del cuarto de círculo. Si $AB = 2a$, halle el área de la región sombreada.\n[IMG-DER:assets/img/examen-cpu/2027-I/t33-a54scec5a5.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\frac{\\pi}{2}a^2$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\frac{a^2}{2}(\\pi+2)$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\frac{a^2}{4}(\\pi+2)$"
+      },
+      {
+        "letter": "D",
+        "text": "$a^2(\\pi+2)$"
+      },
+      {
+        "letter": "E",
+        "text": "$a^2(\\pi-2)$"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "34",
+    "area": "Matemática",
+    "asignatura": "Geometría",
+    "topic": "Geometría · 2027-I",
+    "text": "Se tiene un triángulo ABC, se traza la ceviana interior $\\overline{BP}$ de modo que $m\\angle BAC = 24{,}36^\\circ$ y $m\\angle BPC = 60^\\circ$, determinar la $m\\angle ABP$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$34^\\circ21'36''$"
+      },
+      {
+        "letter": "B",
+        "text": "$35^\\circ20'46''$"
+      },
+      {
+        "letter": "C",
+        "text": "$35^\\circ29'6''$"
+      },
+      {
+        "letter": "D",
+        "text": "$34^\\circ6'26''$"
+      },
+      {
+        "letter": "E",
+        "text": "$35^\\circ38'24''$"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "35",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2027-I",
+    "text": "El gasto diario de John en pasajes es de S/ A. ¿Cuál será el gasto total de la semana escolar? Para calcular dicho valor, deberás reducir lo siguiente:\n$$A = \\frac{\\operatorname{sen}(420\\pi + x)}{\\operatorname{sen}(31\\pi - x)} + \\frac{\\tan\\left(\\dfrac{21\\pi}{2} - x\\right)}{\\tan\\left(\\dfrac{39\\pi}{2} + x\\right)} + 3$$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "15"
+      },
+      {
+        "letter": "B",
+        "text": "10"
+      },
+      {
+        "letter": "C",
+        "text": "5"
+      },
+      {
+        "letter": "D",
+        "text": "20"
+      },
+      {
+        "letter": "E",
+        "text": "25"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "36",
+    "area": "Matemática",
+    "asignatura": "Trigonometría",
+    "topic": "Trigonometría · 2027-I",
+    "text": "En la figura mostrada se tiene una circunferencia trigonométrica. Determine la medida de \"$\\theta$\" para que el área sombreada sea máxima si $\\theta \\in \\left\\langle \\frac{\\pi}{2};\\ \\pi \\right\\rangle$.\nSugerencia: $\\operatorname{sen} 2\\theta = 2\\operatorname{sen}\\theta\\cos\\theta$\n[IMG-DER:assets/img/examen-cpu/2027-I/t36-a54sclktct.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\frac{\\pi}{2}$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\frac{3\\pi}{4}$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\frac{2\\pi}{3}$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\frac{\\pi}{3}$"
+      },
+      {
+        "letter": "E",
+        "text": "$2\\pi$"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "37",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2027-I",
+    "text": "La distribución de frecuencias de 80 trabajadores de una empresa de acuerdo a sus edades es:\n| Puntaje | $f_i$ |\n|---|---|\n| [$30, \\quad \\rangle$ | 18 |\n| [$ \\quad , \\quad \\rangle$ | $3a$ |\n| [$ \\quad , \\quad \\rangle$ | 30 |\n| [$ \\quad , 38\\rangle$ | $a$ |\nLos intervalos de clase son de igual longitud. Calcular $D_3$.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "32,5"
+      },
+      {
+        "letter": "B",
+        "text": "32,1"
+      },
+      {
+        "letter": "C",
+        "text": "32,7"
+      },
+      {
+        "letter": "D",
+        "text": "32,9"
+      },
+      {
+        "letter": "E",
+        "text": "30,3"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "38",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2027-I",
+    "text": "En una reunión donde hay 6 varones y 5 mujeres, se va a formar una comisión de 3 personas. ¿Cuál es la probabilidad de que al escoger a 3 personas deba haber por lo menos una mujer en la comisión?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\frac{29}{33}$"
+      },
+      {
+        "letter": "B",
+        "text": "$\\frac{4}{33}$"
+      },
+      {
+        "letter": "C",
+        "text": "$\\frac{7}{33}$"
+      },
+      {
+        "letter": "D",
+        "text": "$\\frac{14}{33}$"
+      },
+      {
+        "letter": "E",
+        "text": "$\\frac{19}{33}$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "39",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2027-I",
+    "text": "En el siguiente diagrama se muestra la aceptación de algunas revistas (A, B, C, D, E, F).\n[GRÁFICO: circular]\narcos: no\nB: 50°\nC: (5a/12)°=50°\nD: 120°\nE: (a/4)°=30°\nF: 70°\nA: (a/3)°=40°\n[/GRÁFICO]\nEn E hay 45 personas. ¿Cuántas personas aceptan la revista B?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "75"
+      },
+      {
+        "letter": "B",
+        "text": "60"
+      },
+      {
+        "letter": "C",
+        "text": "50"
+      },
+      {
+        "letter": "D",
+        "text": "40"
+      },
+      {
+        "letter": "E",
+        "text": "90"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "40",
+    "area": "Matemática",
+    "asignatura": "Estadística",
+    "topic": "Estadística · 2027-I",
+    "text": "En un colegio de Huacho de quinto grado de primaria había un grupo de niños a los cuales se les encuestó preguntándoles a cada niño por su edad y se obtuvo la siguiente información: la edad promedio es 8, la varianza es 11 y la suma de los cuadrados de sus edades es 1125. ¿Cuántos niños fueron encuestados?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "19"
+      },
+      {
+        "letter": "B",
+        "text": "18"
+      },
+      {
+        "letter": "C",
+        "text": "17"
+      },
+      {
+        "letter": "D",
+        "text": "16"
+      },
+      {
+        "letter": "E",
+        "text": "15"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "41",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2027-I",
+    "text": "La mayor cantidad de energía que se puede obtener de manera inmediata es a través de:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Los glúcidos"
+      },
+      {
+        "letter": "B",
+        "text": "Aminoácidos"
+      },
+      {
+        "letter": "C",
+        "text": "Los ácidos nucleicos"
+      },
+      {
+        "letter": "D",
+        "text": "Las proteínas"
+      },
+      {
+        "letter": "E",
+        "text": "Las vitaminas"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "42",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2027-I",
+    "text": "Las glucoproteínas y los glucolípidos de la membrana se forman en:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La carioteca"
+      },
+      {
+        "letter": "B",
+        "text": "Los lisosomas"
+      },
+      {
+        "letter": "C",
+        "text": "Las cisternas de Golgi"
+      },
+      {
+        "letter": "D",
+        "text": "Los ribosomas"
+      },
+      {
+        "letter": "E",
+        "text": "Las mitocondrias"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "43",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2027-I",
+    "text": "Con relación a la producción total de ATP en la respiración celular aeróbica, evalúe las siguientes premisas:\nI. La glucólisis genera un saldo neto de 2 ATP por molécula de glucosa.\nII. El ciclo de Krebs produce 2 GTP directamente por glucosa oxidada.\nIII. La cadena respiratoria genera la mayor cantidad de ATP mediante fosforilación oxidativa.\nSeleccione la alternativa con la secuencia correcta de verdadero (V) o falso (F):",
+    "options": [
+      {
+        "letter": "A",
+        "text": "VVV"
+      },
+      {
+        "letter": "B",
+        "text": "VFV"
+      },
+      {
+        "letter": "C",
+        "text": "FVF"
+      },
+      {
+        "letter": "D",
+        "text": "FFV"
+      },
+      {
+        "letter": "E",
+        "text": "VVF"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "44",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2027-I",
+    "text": "Antes de que una célula somática entre en mitosis, debe asegurar que su material genético esté completamente duplicado para evitar anomalías cromosómicas en las células hijas. Esta replicación ocurre en un período específico del ciclo. ¿Durante qué fase del ciclo celular se lleva a cabo la replicación del ADN?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ocurre en la fase G1 inmediatamente después de la citocinesis."
+      },
+      {
+        "letter": "B",
+        "text": "Se realiza durante la fase G2 para verificar la integridad genómica."
+      },
+      {
+        "letter": "C",
+        "text": "Sucede durante la fase M, justo antes de la separación cromosómica."
+      },
+      {
+        "letter": "D",
+        "text": "Se produce en la fase G0, exclusivamente en células quiescentes."
+      },
+      {
+        "letter": "E",
+        "text": "Tiene lugar en la fase S, donde se sintetizan nuevas cadenas de ADN."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "45",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2027-I",
+    "text": "En los guisantes de jardín, el color de la semilla amarilla (A) es dominante sobre el color verde (a). Un investigador cruza una planta homocigota dominante (AA) con una planta homocigota recesiva (aa) y obtiene la generación F1. Luego, cruza dos individuos de la F1 entre sí para obtener la F2. ¿Qué proporción fenotípica se espera en la generación F2 para el color de la semilla?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "100% de semillas amarillas en toda la descendencia."
+      },
+      {
+        "letter": "B",
+        "text": "50% de semillas amarillas y 50% de semillas verdes."
+      },
+      {
+        "letter": "C",
+        "text": "75% de semillas amarillas y 25% de semillas verdes."
+      },
+      {
+        "letter": "D",
+        "text": "100% de semillas verdes en toda la descendencia."
+      },
+      {
+        "letter": "E",
+        "text": "25% de semillas amarillas y 75% de semillas verdes."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "46",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Biología",
+    "topic": "Biología · 2027-I",
+    "text": "Un estudiante de biología realiza un muestreo en un bosque húmedo tropical y registra todas las especies de árboles, arbustos, aves, insectos y hongos presentes en un área de 10 hectáreas. Su objetivo es describir las interacciones ecológicas que ocurren entre estas distintas especies en ese espacio determinado. ¿Qué nivel de organización ecológica está estudiando el investigador al considerar todas las poblaciones de diferentes especies que interactúan en esa área?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "La comunidad es el conjunto de poblaciones de distintas especies que coexisten."
+      },
+      {
+        "letter": "B",
+        "text": "El ecosistema incluye factores abióticos y las relaciones entre todas las especies."
+      },
+      {
+        "letter": "C",
+        "text": "La población se refiere exclusivamente a individuos de una misma especie."
+      },
+      {
+        "letter": "D",
+        "text": "El bioma representa grandes regiones con climas y vegetación característicos."
+      },
+      {
+        "letter": "E",
+        "text": "La biósfera abarca todos los ecosistemas del planeta Tierra en su conjunto."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "62",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2027-I",
+    "text": "Los Nasca desarrollaron sistemas hidráulicos conocidos como puquios en un entorno desértico. ¿Qué inferencia resulta más razonable?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Dependían principalmente de actividades de caza y recolección para subsistir."
+      },
+      {
+        "letter": "B",
+        "text": "Utilizaron los puquios exclusivamente como espacios funerarios colectivos."
+      },
+      {
+        "letter": "C",
+        "text": "Carecieron de técnicas especializadas para aprovechar los recursos hídricos."
+      },
+      {
+        "letter": "D",
+        "text": "Reprodujeron de manera directa modelos tecnológicos procedentes de Europa."
+      },
+      {
+        "letter": "E",
+        "text": "Desarrollaron conocimientos hidráulicos adaptados a condiciones ambientales difíciles."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "63",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2027-I",
+    "text": "Al analizar el surgimiento de las primeras civilizaciones urbanas, un estudiante sostiene que la administración de recursos y población exigió mecanismos de organización complejos. ¿Qué aporte de los sumerios respalda mejor esta afirmación?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Impulsaron cultos religiosos oficiales, promovieron leyes estatales y consolidaron instituciones de carácter político."
+      },
+      {
+        "letter": "B",
+        "text": "Desarrollaron escritura cuneiforme, organización urbana y sistemas administrativos complejos para gestionar recursos."
+      },
+      {
+        "letter": "C",
+        "text": "Incorporaron innovaciones en el transporte, ampliaron el comercio y fortalecieron los intercambios económicos."
+      },
+      {
+        "letter": "D",
+        "text": "Unificaron extensos territorios bajo un solo gobernante y eliminaron las autonomías de las ciudades vecinas."
+      },
+      {
+        "letter": "E",
+        "text": "Desarrollaron técnicas militares avanzadas, ampliaron sus dominios territoriales y fortalecieron su capacidad de expansión regional."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "64",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia Universal",
+    "topic": "Historia Universal · 2027-I",
+    "text": "La firma de la Paz de Brest-Litovsk modificó significativamente el desarrollo de la guerra en Europa oriental. ¿Cuál fue una de sus principales consecuencias?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Retiro unilateral de Rumania acompañado de acuerdos independientes con Alemania."
+      },
+      {
+        "letter": "B",
+        "text": "Incorporación de Rusia a las Potencias Centrales mediante una alianza militar."
+      },
+      {
+        "letter": "C",
+        "text": "Desaparición inmediata del Estado ruso como entidad política independiente europea."
+      },
+      {
+        "letter": "D",
+        "text": "Declaración formal de guerra rusa contra las potencias aliadas occidentales."
+      },
+      {
+        "letter": "E",
+        "text": "Salida de Rusia del conflicto mediante la cesión de extensos territorios."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "65",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2027-I",
+    "text": "Los tratados limítrofes son instrumentos jurídicos fundamentales para la geografía política. Según el Tratado de Lima de 1929, que puso fin al conflicto diplomático sobre las provincias cautivas, ¿qué departamento recuperó el Perú tras la firma de dicho acuerdo?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tarapacá."
+      },
+      {
+        "letter": "B",
+        "text": "Tacna."
+      },
+      {
+        "letter": "C",
+        "text": "Arica."
+      },
+      {
+        "letter": "D",
+        "text": "Antofagasta."
+      },
+      {
+        "letter": "E",
+        "text": "Arequipa."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "66",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2027-I",
+    "text": "Un proyecto agroexportador en la costa sur del Perú busca expandir sus cultivos de arándanos y espárragos. Para ello los ingenieros evalúan terrenos de origen fluvial, formados por depósitos de limo y arena acumulados durante miles de años. Aunque estos suelos son altamente fértiles, el principal desafío técnico es la escasez extrema de lluvias locales, lo que obliga a la empresa a invertir en grandes canales de irrigación provenientes de las cuencas andinas. Considerando las características geográficas mencionadas, ¿a qué relieve costero se hace referencia?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Esteros."
+      },
+      {
+        "letter": "B",
+        "text": "Desiertos."
+      },
+      {
+        "letter": "C",
+        "text": "Valles."
+      },
+      {
+        "letter": "D",
+        "text": "Depresiones."
+      },
+      {
+        "letter": "E",
+        "text": "Pampas."
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "67",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2027-I",
+    "text": "En la cuenca hidrográfica del Amazonas, la confluencia de dos importantes ríos forma el colector principal del sistema hidrográfico del Perú. ¿Qué pares de ríos dan origen al río Amazonas?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Urubamba y Tambo."
+      },
+      {
+        "letter": "B",
+        "text": "Mantaro y Apurímac."
+      },
+      {
+        "letter": "C",
+        "text": "Marañón y Ucayali."
+      },
+      {
+        "letter": "D",
+        "text": "Huallaga y Marañón."
+      },
+      {
+        "letter": "E",
+        "text": "Chira y Tumbes."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "68",
+    "area": "Ciencias Sociales",
+    "asignatura": "Espacio Geográfico",
+    "topic": "Espacio Geográfico · 2027-I",
+    "text": "Los geólogos y geógrafos analizan los pisos altitudinales de acuerdo a las características transversales del Perú. En la vertiente occidental de los Andes, una de las regiones tiene una altitud entre 4000 y 4800 m s. n. m. y se caracteriza por sus extensas mesetas y lagunas. ¿Qué fauna es representativa de este lugar?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Vicuña y Suches."
+      },
+      {
+        "letter": "B",
+        "text": "Gallito de las rocas."
+      },
+      {
+        "letter": "C",
+        "text": "Oso de anteojos."
+      },
+      {
+        "letter": "D",
+        "text": "Pájaro carpintero."
+      },
+      {
+        "letter": "E",
+        "text": "Lince."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "69",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2027-I",
+    "text": "Un docente de Ciencia y Tecnología entrega a sus estudiantes de primaria un material gráfico previamente organizado, con imágenes de diferentes variedades de plantas, para que, así, ellos comparen y puedan comprender qué es una planta y cuáles son sus partes. El caso anterior ejemplifica la teoría del aprendizaje denominada:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Social."
+      },
+      {
+        "letter": "B",
+        "text": "Significativo."
+      },
+      {
+        "letter": "C",
+        "text": "Por descubrimiento."
+      },
+      {
+        "letter": "D",
+        "text": "Autorregulado."
+      },
+      {
+        "letter": "E",
+        "text": "Condicionamiento operante."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "70",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2027-I",
+    "text": "Durante la octava semana de gestación, una ecografía muestra que el futuro bebé ya presenta esbozos definidos de brazos y piernas, diferenciación progresiva de órganos internos y actividad motora incipiente. Según el desarrollo prenatal, el concebido se encuentra en el periodo:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Germinal, caracterizado por la implantación de cigoto."
+      },
+      {
+        "letter": "B",
+        "text": "Fetal, caracterizado por la maduración funcional de órganos."
+      },
+      {
+        "letter": "C",
+        "text": "Embrionario, caracterizado por la organogénesis."
+      },
+      {
+        "letter": "D",
+        "text": "Neonatal, caracterizado por la adaptación extrauterina."
+      },
+      {
+        "letter": "E",
+        "text": "Perinatal, caracterizado por el inicio del parto."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "71",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2027-I",
+    "text": "Jimena es una bióloga que forma parte de investigaciones científicas. A diferencia de todos los científicos, ella disfruta de dichas actividades, y las realiza con deleite, por ello, ocupa la mayor parte de su tiempo investigando sobre biología, incluso fuera de su horario de trabajo. El tipo de proceso afectivo descrito en Jimena se denomina:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Emoción."
+      },
+      {
+        "letter": "B",
+        "text": "Estado de ánimo."
+      },
+      {
+        "letter": "C",
+        "text": "Pasión."
+      },
+      {
+        "letter": "D",
+        "text": "Motivo."
+      },
+      {
+        "letter": "E",
+        "text": "Sentimiento."
+      }
+    ],
+    "correct": 2
+  }
+]
