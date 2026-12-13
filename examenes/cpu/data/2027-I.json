@@ -1398,6 +1398,456 @@
     "correct": 0
   },
   {
+    "num": "47",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2027-I",
+    "text": "La tabla periódica moderna organiza a los elementos químicos según sus propiedades físicas y químicas, permitiendo clasificarlos en familias con características semejantes. Entre estas familias destacan los metales alcalinos, alcalinotérreos y halógenos, los cuales presentan configuraciones electrónicas y propiedades específicas. Considerando dicha clasificación, señale la alternativa que contenga un elemento alcalino, térreo y halógeno, respectivamente.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Mg, Cs, S"
+      },
+      {
+        "letter": "B",
+        "text": "Cs, I, N"
+      },
+      {
+        "letter": "C",
+        "text": "Rb, Al, I"
+      },
+      {
+        "letter": "D",
+        "text": "Sr, Ga, C"
+      },
+      {
+        "letter": "E",
+        "text": "Ba, K, Br"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "48",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2027-I",
+    "text": "El balanceo de ecuaciones por tanteo es un método de ensayo y error utilizado para igualar el número de átomos de cada elemento en los reactantes y productos, cumpliendo la Ley de Conservación de la Materia. Balancear las siguientes ecuaciones por tanteo:\nI. $\\text{C}_4\\text{H}_{10} + \\text{O}_2 \\rightarrow \\text{CO}_2 + \\text{H}_2\\text{O}$\nII. $\\text{H}_2\\text{SO}_4 + \\text{Al(OH)}_3 \\rightarrow \\text{Al}_2(\\text{SO}_4)_3 + \\text{H}_2\\text{O}$\nIndique la suma total de coeficientes (mínimos enteros) de los reactantes.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10"
+      },
+      {
+        "letter": "B",
+        "text": "14"
+      },
+      {
+        "letter": "C",
+        "text": "18"
+      },
+      {
+        "letter": "D",
+        "text": "24"
+      },
+      {
+        "letter": "E",
+        "text": "20"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "49",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2027-I",
+    "text": "En un laboratorio se mezclan 2 litros de HCl 1,5 M con 3 litros de HCl 0,5 M. ¿Cuál es la molaridad resultante de la mezcla?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1,0 M"
+      },
+      {
+        "letter": "B",
+        "text": "0,75 M"
+      },
+      {
+        "letter": "C",
+        "text": "1,2 M"
+      },
+      {
+        "letter": "D",
+        "text": "0,9 M"
+      },
+      {
+        "letter": "E",
+        "text": "0,6 M"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "50",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2027-I",
+    "text": "¿Cuál es el alqueno cuya combustión completa de 0,02 mol produce 1,08 g de agua?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Buteno"
+      },
+      {
+        "letter": "B",
+        "text": "Penteno"
+      },
+      {
+        "letter": "C",
+        "text": "Hexeno"
+      },
+      {
+        "letter": "D",
+        "text": "Hepteno"
+      },
+      {
+        "letter": "E",
+        "text": "Propeno"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "51",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2027-I",
+    "text": "El núclido o nucleido de un elemento químico natural o artificial se representa por su número atómico y número de masa. Señale la afirmación incorrecta para el siguiente núclido: $^{99}_{43}\\text{Tc}$",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Su masa atómica es 99"
+      },
+      {
+        "letter": "B",
+        "text": "Tiene 43 electrones"
+      },
+      {
+        "letter": "C",
+        "text": "Tiene 56 neutrones"
+      },
+      {
+        "letter": "D",
+        "text": "Tiene 99 nucleones fundamentales"
+      },
+      {
+        "letter": "E",
+        "text": "Tiene 142 partículas subatómicas fundamentales"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "52",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Química",
+    "topic": "Química · 2027-I",
+    "text": "El metano, $\\text{CH}_4$, es un gas inflamable. Se almacena en un recipiente de 5 L a cierta temperatura y 3,72 atm; luego, se traspasa totalmente a otro recipiente de 6 L donde alcanza una presión de 2,7 atm, medido a −3 °C. ¿Cuál es la temperatura en el recipiente inicial?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "7 °C"
+      },
+      {
+        "letter": "B",
+        "text": "17 °C"
+      },
+      {
+        "letter": "C",
+        "text": "37 °C"
+      },
+      {
+        "letter": "D",
+        "text": "27 °C"
+      },
+      {
+        "letter": "E",
+        "text": "47 °C"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "53",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2027-I",
+    "text": "Se lanza una partícula desde la posición mostrada con una velocidad $\\vec{v} = 40\\hat{j}\\text{ m/s}$. Determine el tiempo que emplea para impactar en el suelo (en s). ($g = 10\\text{ m/s}^2$)\n[IMG-DER:assets/img/examen-cpu/2027-I/t53-e8t3egnuo6.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "15"
+      },
+      {
+        "letter": "B",
+        "text": "14"
+      },
+      {
+        "letter": "C",
+        "text": "18"
+      },
+      {
+        "letter": "D",
+        "text": "13"
+      },
+      {
+        "letter": "E",
+        "text": "10"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "54",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2027-I",
+    "text": "Señale verdadero (V) o falso (F) según corresponda a las siguientes proposiciones.\nI. La masa de un cuerpo depende del lugar donde se encuentre.\nII. El peso de un cuerpo depende del lugar donde se encuentre.\nIII. La masa y el peso son cantidades escalares.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "VVV"
+      },
+      {
+        "letter": "B",
+        "text": "FVV"
+      },
+      {
+        "letter": "C",
+        "text": "FFF"
+      },
+      {
+        "letter": "D",
+        "text": "VFF"
+      },
+      {
+        "letter": "E",
+        "text": "FVF"
+      }
+    ],
+    "correct": 4
+  },
+  {
+    "num": "55",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2027-I",
+    "text": "El peso de un cuerpo sólido en el aire es de 50 N; y el mismo sumergido totalmente en un líquido cuya densidad es 0,2 g/cm³, pesa 45 N. El volumen del cuerpo sólido es:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$2{,}5 \\times 10^{-3}\\text{ m}^3$"
+      },
+      {
+        "letter": "B",
+        "text": "$2{,}5 \\times 10^{4}\\text{ m}^3$"
+      },
+      {
+        "letter": "C",
+        "text": "$2{,}5 \\times 10^{3}\\text{ m}^3$"
+      },
+      {
+        "letter": "D",
+        "text": "$2{,}5 \\times 10^{-4}\\text{ m}^3$"
+      },
+      {
+        "letter": "E",
+        "text": "$0{,}5 \\times 10^{3}\\text{ m}^3$"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "56",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Física",
+    "topic": "Física · 2027-I",
+    "text": "Se tiene un hervidor eléctrico de resistencia eléctrica R = 50 Ω conectado a un circuito eléctrico tal como se muestra en el esquema. ¿Cuánto tardará en hervir 0,24 litros de agua cuya temperatura inicial es 10 °C? Considere que el hervidor está aislado térmicamente (1 cal = 4,18 J).\n[IMG-DER:assets/img/examen-cpu/2027-I/t56-e8t3fkfhhj.webp]",
+    "options": [
+      {
+        "letter": "A",
+        "text": "321,6 s"
+      },
+      {
+        "letter": "B",
+        "text": "420,4 s"
+      },
+      {
+        "letter": "C",
+        "text": "520,8 s"
+      },
+      {
+        "letter": "D",
+        "text": "451,4 s"
+      },
+      {
+        "letter": "E",
+        "text": "500,1 s"
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "57",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2027-I",
+    "text": "En un seminario universitario de histología, los estudiantes observan muestras microscópicas de tejido cardíaco. El docente pregunta qué tipo de músculo forma el corazón y cuáles son sus características funcionales. Los alumnos identifican fibras estriadas con contracción involuntaria y automatismo propio, diferentes al músculo esquelético. ¿Qué tipo de músculo presenta el corazón?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Estriado voluntario"
+      },
+      {
+        "letter": "B",
+        "text": "Liso involuntario"
+      },
+      {
+        "letter": "C",
+        "text": "Estriado involuntario"
+      },
+      {
+        "letter": "D",
+        "text": "Liso voluntario"
+      },
+      {
+        "letter": "E",
+        "text": "Esquelético involuntario"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "58",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2027-I",
+    "text": "El cerebro contiene miles de millones de neuronas organizadas en estructuras que coordinan el pensamiento, las emociones, la conducta, el movimiento y las sensaciones. Por lo tanto, el área gustativa en el cerebro se encuentra ubicada:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Posterior a la cisura de Rolando y superior a la cisura de Silvio."
+      },
+      {
+        "letter": "B",
+        "text": "En el lóbulo de la ínsula."
+      },
+      {
+        "letter": "C",
+        "text": "Anterior a la cisura perpendicular y posterior a la cisura de Silvio."
+      },
+      {
+        "letter": "D",
+        "text": "En el área prerolándica."
+      },
+      {
+        "letter": "E",
+        "text": "Superior a la cisura parieto-occipital."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "59",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2027-I",
+    "text": "Un joven universitario con problemas de insomnio crónico acude al médico para regular su ciclo de sueño y vigilia alterados por las noches de estudio prolongado. El especialista le receta un suplemento sintético que imita la acción de la hormona natural producida en condiciones de oscuridad por la glándula pineal para inducir el descanso. ¿Cuál es el nombre de esta hormona reguladora del ritmo circadiano?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Serotonina"
+      },
+      {
+        "letter": "B",
+        "text": "Dopamina"
+      },
+      {
+        "letter": "C",
+        "text": "Melatonina"
+      },
+      {
+        "letter": "D",
+        "text": "Calcitonina"
+      },
+      {
+        "letter": "E",
+        "text": "Somatostatina"
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "60",
+    "area": "Ciencia y Tecnología",
+    "asignatura": "Anatomía",
+    "topic": "Anatomía · 2027-I",
+    "text": "Neurotransmisor que permite la despolarización del sarcolema y permite la liberación del $\\text{Ca}^{2+}$ para la contracción muscular.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Acetilcolina"
+      },
+      {
+        "letter": "B",
+        "text": "Dopamina"
+      },
+      {
+        "letter": "C",
+        "text": "Adrenalina"
+      },
+      {
+        "letter": "D",
+        "text": "Serotonina"
+      },
+      {
+        "letter": "E",
+        "text": "Noradrenalina"
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "61",
+    "area": "Ciencias Sociales",
+    "asignatura": "Historia del Perú",
+    "topic": "Historia del Perú · 2027-I",
+    "text": "Un investigador analiza los efectos iniciales del shock económico de 1990. Si bien estabilizó la economía, también generó costos sociales inmediatos. ¿Cuál de las siguientes situaciones explica mejor esta afirmación?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El aumento de subsidios estatales produjo desequilibrios fiscales difíciles de controlar."
+      },
+      {
+        "letter": "B",
+        "text": "La expansión del empleo público ocasionó problemas de sostenibilidad presupuestal."
+      },
+      {
+        "letter": "C",
+        "text": "La nacionalización de empresas redujo la competitividad de diversos sectores económicos."
+      },
+      {
+        "letter": "D",
+        "text": "La liberación de precios provocó un incremento inmediato del costo de vida."
+      },
+      {
+        "letter": "E",
+        "text": "El cierre de mercados internacionales afectó las exportaciones y el crecimiento económico."
+      }
+    ],
+    "correct": 3
+  },
+  {
     "num": "62",
     "area": "Ciencias Sociales",
     "asignatura": "Historia del Perú",
