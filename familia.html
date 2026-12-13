@@ -99,6 +99,11 @@
   .cach p { font-size: 13px; color: var(--d); margin-top: 4px; }
   .cach .ci { display: inline-block; margin-top: 8px; font-size: 12px; background: var(--s2); border-radius: 8px; padding: 2px 9px; color: var(--l); font-weight: 900; }
   .vacio { grid-column: 1 / -1; text-align: center; color: var(--d); padding: 30px; }
+  .pronto { display: grid; justify-items: center; gap: 8px; padding: 34px 20px; background: var(--s); border: 2px dashed var(--b); border-radius: 22px; }
+  .pronto img { height: 120px; width: auto; }
+  .pronto b { font-size: 30px; color: #fff; }
+  .pronto span { max-width: 520px; font-weight: 700; }
+  .filtros[hidden] { display: none; }
 
   /* Celular (se afina después) */
   @media (max-width: 760px) {
@@ -136,9 +141,9 @@
   <!-- Ventana 1 · El proyecto -->
   <section class="panel" id="proyecto" role="tabpanel" aria-labelledby="t-proyecto">
     <div class="datos">
+      <div class="dato"><b class="bc">+1500</b><span>estudiantes en la plataforma</span></div>
       <div class="dato"><b class="bc">+200 mil</b><span>nos siguen en TikTok</span></div>
       <div class="dato"><b class="bc">19</b><span>cursos del examen</span></div>
-      <div class="dato"><b class="bc">14</b><span>simuladores de Laboratorio</span></div>
       <div class="dato"><b class="bc">2026</b><span>el año en que empezamos</span></div>
     </div>
     <h2 class="sec bc">Nuestra historia</h2>
@@ -203,16 +208,7 @@
    - foto: dirección de la imagen (opcional; sin foto salen las iniciales).
    ========================================================= */
 var CACHIMBOS = [
-  { nombre: '[Nombre 1]', carrera: '[Carrera]', ciclo: '2027-I' },
-  { nombre: '[Nombre 2]', carrera: '[Carrera]', ciclo: '2027-I' },
-  { nombre: '[Nombre 3]', carrera: '[Carrera]', ciclo: '2027-I' },
-  { nombre: '[Nombre 4]', carrera: '[Carrera]', ciclo: '2026-II' },
-  { nombre: '[Nombre 5]', carrera: '[Carrera]', ciclo: '2026-II' },
-  { nombre: '[Nombre 6]', carrera: '[Carrera]', ciclo: '2026-II' },
-  { nombre: '[Nombre 7]', carrera: '[Carrera]', ciclo: '2026-I' },
-  { nombre: '[Nombre 8]', carrera: '[Carrera]', ciclo: '2026-I' },
-  { nombre: '[Nombre 9]', carrera: '[Carrera]', ciclo: '2026-I' },
-  { nombre: '[Nombre 10]', carrera: '[Carrera]', ciclo: '2026-I' }
+  // Ejemplo: { nombre: 'Nombre Apellido', carrera: 'Medicina Humana', ciclo: '2027-I', foto: 'assets/familia/nombre.webp' },
 ];
 
 (function () {
@@ -250,11 +246,12 @@ var CACHIMBOS = [
     var lista = CACHIMBOS.filter(function (c) {
       return (ciclo === 'Todos' || c.ciclo === ciclo) && (!q || (c.nombre + ' ' + c.carrera).toLowerCase().indexOf(q) >= 0);
     });
-    document.getElementById('cuenta').textContent = lista.length + (lista.length === 1 ? ' cachimbo' : ' cachimbos');
+    document.getElementById('cuenta').textContent = CACHIMBOS.length ? lista.length + (lista.length === 1 ? ' cachimbo' : ' cachimbos') : '';
+    document.querySelector('#cachimbos .filtros').hidden = !CACHIMBOS.length;
     document.getElementById('grilla').innerHTML = lista.length ? lista.map(function (c, i) {
       var av = c.foto ? '<img src="' + esc(c.foto) + '" alt="" loading="lazy">' : esc(iniciales(c.nombre));
       return '<div class="cach"><div class="av" style="background:' + COLORES[CACHIMBOS.indexOf(c) % COLORES.length] + '">' + av + '</div><h4>' + esc(c.nombre) + '</h4><p>Ingresó a ' + esc(c.carrera) + '</p><span class="ci">' + esc(c.ciclo) + '</span></div>';
-    }).join('') : '<div class="vacio">No hay cachimbos con ese filtro.</div>';
+    }).join('') : (CACHIMBOS.length ? '<div class="vacio">No hay cachimbos con ese filtro.</div>' : '<div class="vacio pronto"><img src="assets/buho/poses/nova-3.webp" alt="" width="120"><b class="bc">¡Pronto, nuestros primeros ingresantes!</b><span>Después del examen de admisión, aquí aparecerán los cachimbos de Modo Cachimbo que lograron su vacante. ¿Serás tú el primero?</span></div>');
   }
   pintarCiclos(); pintar();
 })();
