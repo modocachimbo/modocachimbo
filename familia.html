@@ -53,7 +53,10 @@
   .tarjeta p + p { margin-top: 10px; }
   .valores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .valor { display: flex; gap: 14px; align-items: flex-start; }
-  .valor i { flex: none; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: rgba(198,224,0,.1); color: var(--l); font-style: normal; font-size: 22px; }
+  .valor i { --c: var(--l); flex: none; width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 18%, transparent); font-style: normal; }
+  .valor i svg { width: 26px; height: 26px; }
+  .valor .i-vision { --c: #1CB0F6; }
+  .valor .i-estilo { --c: #CE82FF; }
   .valor h4 { font-size: 17px; }
   .valor p, .dos p { color: #D9D3EC; font-size: 14.5px; line-height: 1.5; }
 
@@ -147,9 +150,9 @@
     </div>
     <h2 class="sec bc">Lo que nos mueve</h2>
     <div class="valores">
-      <div class="tarjeta valor"><i>🎯</i><div><h4>Misión</h4><p>Ayudar a cada estudiante a ingresar a la universidad, haciendo que estudiar sea divertido y constante.</p></div></div>
-      <div class="tarjeta valor"><i>🔭</i><div><h4>Visión</h4><p>Ser la plataforma preuniversitaria favorita del Perú, donde cada cachimbo encuentra su camino.</p></div></div>
-      <div class="tarjeta valor"><i>🦉</i><div><h4>Nuestro estilo</h4><p>Aprender jugando: retos cortos, premios por tu esfuerzo y cero aburrimiento.</p></div></div>
+      <div class="tarjeta valor"><i class="i-mision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M12 3V1.5M21 12h1.5"/><path d="M15.5 8.5 20 4M17 4h3v3"/></svg></i><div><h4>Misión</h4><p>Ayudar a cada estudiante a ingresar a la universidad, haciendo que estudiar sea divertido y constante.</p></div></div>
+      <div class="tarjeta valor"><i class="i-vision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v1.5M4.5 4.5l1 1M19.5 4.5l-1 1"/></svg></i><div><h4>Visión</h4><p>Ser la plataforma preuniversitaria favorita del Perú, donde cada cachimbo encuentra su camino.</p></div></div>
+      <div class="tarjeta valor"><i class="i-estilo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 4a2.6 2.6 0 0 1-4.5 1.2L14.5 16h-5l-2.1 2.2A2.6 2.6 0 0 1 2.9 17l-.8-4A5 5 0 0 1 7 7z"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r=".7" fill="currentColor"/><circle cx="18" cy="13" r=".7" fill="currentColor"/></svg></i><div><h4>Nuestro estilo</h4><p>Aprender jugando: retos cortos, premios por tu esfuerzo y cero aburrimiento.</p></div></div>
     </div>
   </section>
 
