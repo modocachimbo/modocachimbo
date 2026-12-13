@@ -8,7 +8,7 @@
    bucket 'recursos', carpeta familia/. Si nunca se guardó, se parte
    de lo que hoy muestra la página (FAM_BASE).
    ========================================================= */
-const FAM = { v: null, cargado: false, cambios: false, guardado: null, subiendo: 0 };
+const FAM = { v: null, cargado: false, cambios: false, guardado: null, subiendo: 0, nuevas: [] };
 const FAM_CEO_W = 720, FAM_CEO_H = 720, FAM_CA_W = 600, FAM_CA_H = 800;
 
 const FAM_BASE = {
@@ -104,6 +104,8 @@ const FAM_BASE = {
   .fam-pop button.sel { color: var(--c); font-weight: 900; }
   .fam-pop mark { background: none; color: var(--c); font-weight: 900; }
   .fam-pop .fam-nada { padding: 12px; font: 700 13px Nunito, sans-serif; color: var(--text-dim); }
+  .fam-acc { display: flex; gap: 8px; align-items: end; }
+  .btn-ghost.rojo { color: #FF6B6B; border-color: rgba(255,107,107,.55); }
   .fam-pista { font: 800 11.5px Nunito, sans-serif; color: var(--text-dim); margin-top: 6px; }
   .fam-pista i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
   @media (max-width: 760px) {
@@ -163,13 +165,40 @@ async function cargarFamilia(forzar) {
   if (r.error) { body.innerHTML = '<div class="state-msg error">No se pudo leer Familia. Intenta de nuevo.</div>'; return; }
   FAM.guardado = r.data && r.data.valor || null;
   FAM.v = famMezclar(FAM.guardado);
-  FAM.cargado = true; FAM.cambios = false;
+  FAM.cargado = true; FAM.cambios = false; famBotonCancelar();
   famEstado(FAM.guardado ? '' : 'Mostrando lo que hoy sale en la página. Cámbialo y toca Guardar.');
   pintarFamilia();
 }
 
 function famEstado(t) { $('famEstado').textContent = t || ''; }
-function famCambio() { FAM.cambios = true; $('famGuardar').disabled = !!FAM.subiendo; famEstado('Hay cambios sin guardar'); famBorrador(); }
+function famCambio() { FAM.cambios = true; $('famGuardar').disabled = !!FAM.subiendo; famBotonCancelar(); famEstado('Hay cambios sin guardar'); famBorrador(); }
+// «Cancelar cambios»: vuelve a lo último guardado y borra las fotos subidas que no se guardaron
+function famBotonCancelar() {
+  const b = $('famCancelar'); if (!b) return;
+  b.hidden = !FAM.cambios; b.disabled = !!FAM.subiendo;
+  if (b.hidden) { b.dataset.seguro = ''; b.textContent = 'Cancelar cambios'; b.classList.remove('rojo'); }
+}
+function famCancelar() {
+  const b = $('famCancelar');
+  if (!FAM.cambios || FAM.subiendo) return;
+  if (b.dataset.seguro !== '1') {
+    b.dataset.seguro = '1'; b.textContent = '¿Descartar todo? Toca otra vez'; b.classList.add('rojo');
+    clearTimeout(FAM.tCancelar);
+    FAM.tCancelar = setTimeout(() => { b.dataset.seguro = ''; b.textContent = 'Cancelar cambios'; b.classList.remove('rojo'); }, 4000);
+    return;
+  }
+  clearTimeout(FAM.tCancelar);
+  const guardadas = famUsa(FAM.guardado), sobran = FAM.nuevas.filter(x => guardadas.indexOf(x) < 0);
+  if (sobran.length) MCAuth.listo.then(c => c.storage.from('recursos').remove(sobran)).then(() => {}, () => {});
+  FAM.nuevas = [];
+  FAM.v = famMezclar(FAM.guardado); FAM.cambios = false;
+  try { localStorage.removeItem('mc_familia_borrador'); } catch (e) { /* nada */ }
+  $('famErr').hidden = true; $('famGuardar').disabled = true;
+  famBotonCancelar(); famEstado('Cambios descartados');
+  toast('Listo: quedó como estaba guardado');
+  pintarFamilia();
+}
+const famUsa = o => [o && o.ceo && o.ceo.foto].concat(((o && o.cachimbos) || []).map(x => x.foto)).map(famRuta).filter(Boolean);
 // Lo que se está editando, para la vista previa (familia.html?borrador=1 lo lee)
 function famBorrador() { try { localStorage.setItem('mc_familia_borrador', JSON.stringify(FAM.v)); } catch (e) { /* lleno */ } }
 function famVistaPrevia() {
@@ -318,7 +347,7 @@ function famFila(x, i) {
           <option value="">Automático${auto ? ' (' + auto + ')' : ''}</option>
           ${Object.keys(FAM_BLOQUE).map(k => `<option value="${k}"${x.bloque === k ? ' selected' : ''}>${k} · ${FAM_BLOQUE[k][0]}</option>`).join('')}
         </select></div>
-        <button class="btn-ghost rojo" type="button" data-quitar="${i}">${FAM.quitar === i ? '¿Quitar? Toca otra vez' : 'Quitar'}</button>
+        <div class="fam-acc"><button class="btn-ghost" type="button" data-limpiar="${i}" title="Borra lo escrito en esta fila">Limpiar</button><button class="btn-ghost rojo" type="button" data-quitar="${i}">${FAM.quitar === i ? '¿Quitar? Toca otra vez' : 'Quitar'}</button></div>
       </div>
       <p class="fam-pista"><i style="background:${famColor(x)}"></i>${b && FAM_BLOQUE[b] ? 'Bloque ' + b + ' · ' + FAM_BLOQUE[b][0] : 'Carrera no reconocida: elige el bloque o sale gris'}${String(x.general) === '1' || String(x.general) === '2' ? ' · ' + x.general + '.° del cómputo general: va al podio' : ''}</p>
     </div>
@@ -484,6 +513,13 @@ function famEventos() {
   body.querySelectorAll('[data-fc]').forEach(b => b.addEventListener('click', () => { FAM.filtro = b.dataset.fc; pintarFamilia(); }));
   body.querySelectorAll('[data-foto]').forEach(b => b.addEventListener('click', () => famElegirFoto(b.dataset.foto)));
   body.querySelectorAll('[data-sinfoto]').forEach(b => b.addEventListener('click', () => { v.cachimbos[+b.dataset.sinfoto].foto = ''; famCambio(); pintarFamilia(); }));
+  // Limpiar: vacía la fila (deja el ciclo) para escribir de nuevo
+  body.querySelectorAll('[data-limpiar]').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.limpiar, x = v.cachimbos[i];
+    v.cachimbos[i] = { nombre: '', carrera: '', ciclo: x.ciclo || '', puesto: '', general: '', puntaje: '', foto: '' };
+    FAM.quitar = null; famCambio(); pintarFamilia();
+    const n = document.querySelector('[data-ca="' + i + '.nombre"]'); if (n) n.focus();
+  }));
   body.querySelectorAll('[data-quitar]').forEach(b => b.addEventListener('click', () => {
     const i = +b.dataset.quitar;
     if (FAM.quitar !== i) { FAM.quitar = i; pintarFamilia(); return; }
@@ -521,7 +557,7 @@ function famElegirFoto(cual) {
 async function famSubirFoto(cual, file) {
   const ceo = cual === 'ceo', caja = $(ceo ? 'famFotoCeo' : 'famPv' + cual);
   if (caja) caja.classList.add('cargando');
-  FAM.subiendo++; $('famGuardar').disabled = true;
+  FAM.subiendo++; $('famGuardar').disabled = true; famBotonCancelar();
   try {
     const prev = await recPreparar(file, ceo ? FAM_CEO_W : FAM_CA_W, ceo ? FAM_CEO_H : FAM_CA_H);
     URL.revokeObjectURL(prev.url);
@@ -529,6 +565,7 @@ async function famSubirFoto(cual, file) {
     const ruta = 'familia/' + (ceo ? 'ceo' : 'cachimbo') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + prev.ext;
     const up = await c.storage.from('recursos').upload(ruta, prev.blob, { contentType: prev.blob.type, cacheControl: '31536000', upsert: false });
     if (up.error) throw up.error;
+    FAM.nuevas.push(ruta);
     const url = c.storage.from('recursos').getPublicUrl(ruta).data.publicUrl;
     if (ceo) FAM.v.ceo.foto = url; else FAM.v.cachimbos[+cual].foto = url;
     if (prev.chica) toast('La foto es algo pequeña; puede verse borrosa');
@@ -538,6 +575,7 @@ async function famSubirFoto(cual, file) {
     FAM.subiendo--;
     if (caja) caja.classList.remove('cargando');
     if (FAM.cambios && !FAM.subiendo) $('famGuardar').disabled = false;
+    famBotonCancelar();
     toast(e.message || 'No se pudo subir la foto', true);
   }
 }
@@ -599,10 +637,11 @@ async function guardarFamilia() {
     const r = await c.rpc('guardar_ajuste', { p_clave: 'familia', p_valor: v });
     if (r.error) throw new Error(/demasiado grande/.test(r.error.message || '') ? 'Es demasiado texto para guardar de una vez' : /no autorizado/.test(r.error.message || '') ? 'Tu cuenta no es de administrador' : r.error.message);
     // Fotos que ya no se usan: se borran del almacenamiento
-    const usa = o => [o && o.ceo && o.ceo.foto].concat(((o && o.cachimbos) || []).map(x => x.foto)).map(famRuta).filter(Boolean);
-    const ahora = usa(v), viejas = usa(FAM.guardado).filter(x => ahora.indexOf(x) < 0);
+    // (también las subidas en esta sesión que se reemplazaron antes de guardar)
+    const ahora = famUsa(v), viejas = famUsa(FAM.guardado).concat(FAM.nuevas).filter(x => ahora.indexOf(x) < 0);
     if (viejas.length) c.storage.from('recursos').remove(viejas).then(() => {}, () => {});
-    FAM.guardado = v; FAM.v = famMezclar(v); FAM.cambios = false;
+    FAM.guardado = v; FAM.v = famMezclar(v); FAM.cambios = false; FAM.nuevas = [];
+    famBotonCancelar();
     try { localStorage.setItem('mc_familia', JSON.stringify(v)); } catch (e) { /* lleno */ }
     famEstado('Guardado. Ya sale en la web.');
     toast('Familia guardada: ya sale en la web');
@@ -619,5 +658,6 @@ function famArmar() {
   $('famGuardar').dataset.listo = '1';
   $('famGuardar').addEventListener('click', guardarFamilia);
   $('famVer').addEventListener('click', famVistaPrevia);
+  if ($('famCancelar')) $('famCancelar').addEventListener('click', famCancelar);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', famArmar); else famArmar();
