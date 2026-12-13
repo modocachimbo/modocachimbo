@@ -1209,12 +1209,20 @@ html .cab .mcu-user .mcz-pill:active, html .cab .mcu-user .mcu-racha:active { bo
   html .cab .mcu-user .mcz-pill, html .cab .mcu-user .mcu-racha { margin-left: 16px; }
   html .cab .mcu-user .mcz-pill.mcb-btn { margin-left: 6px; padding: 0 10px !important; }
 }
-/* Celular: el sobre a la derecha de la tarjeta (arriba), los cuadros siguen debajo */
+/* Celular: el sobre en la fila de los cuadros, al lado del XP (todos un poco más juntos para que entren) */
 @media (max-width: 900px) {
-  html .cab .mcu-user .mcz-pill.mcb-btn { order: 0; flex: 0 0 68px !important; width: 68px !important; height: 72px; margin-left: 0 !important; padding: 0 !important; }
-  html .cab .mcu-user .mcz-pill.mcb-btn > svg { width: 32px !important; height: 32px !important; }
-  html .cab .mcu-user .mcz-pill.mcb-btn .mcb-n { top: -6px; right: -6px; }
-  .cab .mcu-user .mcu-chip.mct { order: -1; flex: 1 1 calc(100% - 84px); }
+  html .cab .mcu-user .mcz-pill.mcb-btn { flex: 0 0 auto !important; width: 46px !important; margin-left: 0 !important; padding: 0 !important; }
+  html .cab .mcu-user .mcz-pill.mcb-btn > svg { width: 24px !important; height: 24px !important; }
+  html .cab .mcu-user .mcz-pill.mcb-btn .mcb-n { top: -9px; right: -9px; }
+  html body .cab .mcu-user { column-gap: 8px; }
+}
+@media (max-width: 400px) {
+  html body .cab .mcu-user { column-gap: 5px; padding-left: 8px; }
+  html body .cab .mcu-user .mcz-pill, html body .cab .mcu-user .mcu-racha { margin-left: 12px !important; }
+  html body .cab .mcu-user .mcz-cor:not([hidden]) { width: 70px !important; padding-left: 22px !important; padding-right: 24px !important; }
+  html body .cab .mcu-user .mcu-racha:not([hidden]) { width: 56px !important; padding-left: 20px !important; padding-right: 6px !important; }
+  html body .cab .mcu-user .mcz-xp { padding-left: 24px !important; padding-right: 7px !important; }
+  html body .cab .mcu-user .mcz-pill.mcb-btn { width: 42px !important; margin-left: 2px !important; }
 }
 
 /* Botones que antes eran enlaces */
