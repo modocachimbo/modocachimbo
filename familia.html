@@ -121,21 +121,20 @@
   .lugar { --m1: #FFE58A; --m2: #FFB800; --m3: #B97800; position: relative; border-radius: 24px; padding: 3px; isolation: isolate; overflow: hidden; }
   .lugar.plata { --m1: #FFFFFF; --m2: #C9CFE0; --m3: #7D86A3; }
   .lugar::before { content: ""; position: absolute; inset: -60%; z-index: -2; background: conic-gradient(from 0deg, var(--m3), var(--m1), var(--m2), var(--m3), var(--m1), var(--m3)); animation: girar 4s linear infinite; }
-  .top-in { position: relative; display: grid; grid-template-columns: 42% 1fr; height: 100%; min-height: 290px; border-radius: 21px; overflow: hidden;
+  .top-in { position: relative; display: block; height: 100%; aspect-ratio: 1.55 / 1; border-radius: 21px; overflow: hidden;
     background: radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--m2) 22%, transparent), transparent 60%), linear-gradient(150deg, #2a1a52, #0f0b22 70%); }
-  .top-foto { position: relative; overflow: hidden; }
+  .top-foto { position: absolute; top: 0; bottom: 0; right: 0; width: 60%; overflow: hidden; }
   .top-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block;
-    -webkit-mask-image: linear-gradient(90deg, #000 35%, transparent 100%), linear-gradient(0deg, transparent 0%, #000 22%); -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, #000 35%, transparent 100%), linear-gradient(0deg, transparent 0%, #000 22%); mask-composite: intersect; }
-  .top-foto img.buho { object-fit: contain; padding: 18px; -webkit-mask-image: none; mask-image: none; }
+    -webkit-mask-image: radial-gradient(ellipse 55% 70% at 55% 38%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 55% 70% at 55% 38%, #000 55%, transparent 100%); }
+  .top-foto img.buho { inset: 8% 0 auto; height: 84%; object-fit: contain; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 12px 18px rgba(0,0,0,.5)); }
   .top-foto:has(.buho) { background: radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--m2) 45%, #2a1a52), #120d27); }
   .top-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 48%, transparent 60%); transform: translateX(-120%); animation: brillo 3.4s ease-in-out infinite; }
-  .top-info { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 22px 24px 22px 18px; }
-  .top-num { position: absolute; right: 16px; bottom: -8px; font: italic 900 120px/1 'Barlow Condensed', sans-serif; color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--m2) 45%, transparent); pointer-events: none; }
+  .top-info { position: absolute; left: 0; top: 0; bottom: 0; width: 58%; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px 0 22px 24px; z-index: 1; }
+  .top-num { position: absolute; left: 22px; top: 10px; font: italic 900 120px/1 'Barlow Condensed', sans-serif; color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--m2) 45%, transparent); pointer-events: none; }
   .top-medalla { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 99px; color: #241800; font: 900 12px Nunito, sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
     background: linear-gradient(180deg, var(--m1), var(--m2)); box-shadow: 0 4px 16px color-mix(in srgb, var(--m2) 45%, transparent); }
   .top-medalla svg { width: 18px; height: 18px; animation: latido 1.6s ease-in-out infinite; }
-  .top-nombre { margin-top: 12px; font-size: 42px; line-height: .9; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  .top-nombre { margin-top: 10px; font-size: 44px; line-height: .9; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
   .top-carrera { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 900; font-size: 16px; color: var(--m1); }
   .top-carrera svg { width: 20px; height: 20px; flex: none; }
   .top-datos { display: flex; gap: 8px; margin-top: 14px; }
@@ -172,9 +171,11 @@
     .grilla { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .mvp .nombre { font-size: 21px; }
     .podio { grid-template-columns: 1fr; }
-    .top-in { grid-template-columns: 42% 1fr; min-height: 220px; }
+    .top-in { aspect-ratio: 1 / 1.02; }
+    .top-foto { width: 100%; height: 70%; }
+    .top-info { width: 100%; padding: 0 16px 16px; }
     .top-nombre { font-size: 26px; }
-    .top-info { padding: 16px 14px 16px 10px; }
+
     .top-medalla { white-space: normal; font-size: 9.5px; padding: 5px 10px 5px 8px; }
     .top-medalla svg { width: 14px; height: 14px; }
     .top-datos b { font-size: 19px; }
