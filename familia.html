@@ -109,8 +109,8 @@
   .mvp .sello { position: absolute; top: 12px; left: 12px; padding: 4px 14px 4px 10px; font-size: 20px; line-height: 1; color: #141a00; background: var(--c); clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); }
   .mvp .ciclo { position: absolute; top: 12px; right: 12px; padding: 3px 10px; border-radius: 99px; font: 900 12px Nunito, sans-serif; color: #fff; background: rgba(11,8,24,.7); border: 1.5px solid rgba(255,255,255,.18); backdrop-filter: blur(4px); }
   .mvp .pie { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 14px; background: linear-gradient(180deg, transparent, rgba(8,6,18,.82) 38%, #08061a); }
-  .mvp .nombre { display: block; font-size: 27px; line-height: .92; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.4); }
-  .mvp .carrera { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-weight: 900; font-size: 13.5px; color: var(--c); }
+  .mvp .nombre { display: block; font-size: 27px; line-height: .92; color: #fff; text-wrap: balance; text-shadow: 0 2px 0 rgba(0,0,0,.4); }
+  .mvp .carrera { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-weight: 900; font-size: 13.5px; color: var(--c); line-height: 1.1; }
   .mvp .carrera svg { width: 16px; height: 16px; flex: none; }
   .mvp .datos { display: flex; gap: 6px; margin-top: 9px; }
   .mvp .datos span { flex: 1; padding: 5px 8px; border-radius: 9px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); font-size: 10.5px; font-weight: 800; color: var(--d); text-transform: uppercase; letter-spacing: .05em; }
@@ -135,8 +135,8 @@
   .top-medalla { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 99px; color: #241800; font: 900 12px Nunito, sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
     background: linear-gradient(180deg, var(--m1), var(--m2)); box-shadow: 0 4px 16px color-mix(in srgb, var(--m2) 45%, transparent); }
   .top-medalla svg { width: 18px; height: 18px; animation: latido 1.6s ease-in-out infinite; }
-  .top-nombre { margin-top: 10px; font-size: 44px; line-height: .9; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
-  .top-carrera { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 900; font-size: 16px; color: var(--m1); }
+  .top-nombre { margin-top: 10px; font-size: 44px; line-height: .9; color: #fff; text-wrap: balance; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  .top-carrera { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 900; font-size: 16px; color: var(--m1); line-height: 1.1; }
   .top-carrera svg { width: 20px; height: 20px; flex: none; }
   .top-datos { display: flex; gap: 8px; margin-top: 14px; }
   .top-datos span { padding: 7px 12px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-size: 11px; font-weight: 800; color: var(--d); text-transform: uppercase; letter-spacing: .05em; }
@@ -313,7 +313,7 @@ var CACHIMBOS = [
     document.getElementById('podio').innerHTML = podio.map(function (c) {
       var n = CACHIMBOS.indexOf(c), uno = String(c.puesto) === '1';
       var partes = String(c.nombre).trim().split(/\s+/);
-      var nombre = esc(partes[0]) + (partes.length > 1 ? '<br>' + esc(partes.slice(1).join(' ')) : '');
+      var nombre = esc(partes[0]) + (partes.length > 1 ? ' ' + esc(partes.slice(1).join(' ')) : '');
       var foto = c.foto ? '<img src="' + esc(c.foto) + '" alt="' + esc(c.nombre) + '">' : '<img class="buho" src="assets/buho/poses/' + POSES[n % POSES.length] + '.webp" alt="">';
       var chispas = [12, 30, 52, 70, 88].map(function (x, k) { return '<i class="chispa" style="left:' + x + '%;bottom:' + (12 + k * 9) + '%;animation-delay:' + (k * .55) + 's"></i>'; }).join('');
       return '<article class="lugar ' + (uno ? 'oro' : 'plata') + '"><div class="top-in"><div class="top-foto">' + foto + '</div>' +
@@ -327,7 +327,7 @@ var CACHIMBOS = [
     document.getElementById('grilla').innerHTML = lista.length ? lista.map(function (c) {
       var n = CACHIMBOS.indexOf(c);
       var partes = String(c.nombre).trim().split(/\s+/);
-      var nombre = esc(partes[0]) + (partes.length > 1 ? '<br>' + esc(partes.slice(1).join(' ')) : '');
+      var nombre = esc(partes[0]) + (partes.length > 1 ? ' ' + esc(partes.slice(1).join(' ')) : '');
       var imagen = c.foto
         ? '<div class="caja-foto"><img class="foto" src="' + esc(c.foto) + '" alt="' + esc(c.nombre) + '" loading="lazy"></div>'
         : '<img class="buho" src="assets/buho/poses/' + POSES[n % POSES.length] + '.webp" alt="" loading="lazy">';
