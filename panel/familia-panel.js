@@ -109,9 +109,33 @@ const FAM_BASE = {
   .fam-pista { font: 800 11.5px Nunito, sans-serif; color: var(--text-dim); margin-top: 6px; }
   .fam-pista i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
   @media (max-width: 760px) {
-    .fam-dos, .fam-tres, .fam-ceo, .fam-ca-g, .fam-ca-g2 { grid-template-columns: 1fr; }
-    .fam-ca { flex-direction: column; }
+    .fam-dos, .fam-tres, .fam-ceo, .fam-ca-g { grid-template-columns: 1fr; }
     .fam-foto.ceo { max-width: 220px; }
+    /* Botones de guardar fijos abajo, siempre a mano */
+    #tab-familia { padding-bottom: 130px; }
+    #tab-familia .fam-acciones { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid !important; grid-template-columns: 1fr 1.5fr; gap: 8px !important;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(11,8,24,.96); border-top: 1px solid #2F284E; backdrop-filter: blur(8px); }
+    #tab-familia .fam-acciones button { width: 100%; padding: 11px 10px; font-size: 13px; justify-content: center; text-align: center; }
+    #famEstado { grid-column: 1 / -1; text-align: center; font-size: 12px; }
+    #famEstado:empty { display: none; }
+    .fam-acciones:not(:has(#famCancelar[hidden])) { grid-template-columns: 1fr 1fr; }
+    .fam-acciones:not(:has(#famCancelar[hidden])) #famGuardar { grid-column: 1 / -1; }
+    /* Pestañas en una sola fila */
+    .fam-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; }
+    .fam-tabs button { flex: none; padding: 8px 13px; font-size: 13px; white-space: nowrap; }
+    /* Cuadritos del CEO: cada uno en su cajita */
+    .fam-tres { gap: 6px; padding: 10px; border: 1px dashed #2F284E; border-radius: 12px; margin-top: 10px; }
+    /* Cada cachimbo en su tarjeta */
+    .fam-ca { flex-direction: column; gap: 12px; padding: 12px; margin-top: 12px; border: 1px solid #2F284E !important; border-radius: 14px; background: rgba(255,255,255,.02); }
+    .fam-ca > div:first-child { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; align-items: start; }
+    .fam-ca > div:first-child > .fam-pv { grid-row: span 3; }
+    .fam-ca > div:first-child > .fam-fbtn { margin-top: 18px; }
+    .fam-ca > div:first-child:has(.fam-pv > :nth-child(2)) { display: block; }
+    .fam-ca > div:first-child:has(.fam-pv > :nth-child(2)) > .fam-fbtn { margin-top: 8px; }
+    .fam-ca > div:first-child > .fam-enc { flex-wrap: wrap; }
+    .fam-ca-g2 { grid-template-columns: 1fr 1fr; }
+    .fam-acc { grid-column: 1 / -1; }
+    .fam-acc button { flex: 1; }
   }`;
   document.head.appendChild(st);
 })();
