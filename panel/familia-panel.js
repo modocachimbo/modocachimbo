@@ -68,6 +68,14 @@ const FAM_BASE = {
   .fam-pv small { display: block; font: 800 10.5px Nunito, sans-serif; color: var(--text-dim); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
   .fam-pv-card { --c: #A99FC8; position: relative; width: 104px; aspect-ratio: 3 / 4.1; border-radius: 12px; overflow: hidden; border: 2px solid var(--c); background: linear-gradient(160deg, color-mix(in srgb, var(--c) 30%, #1B1633), #0B0818 75%); }
   .fam-pv-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 88%); mask-image: linear-gradient(180deg, #000 45%, transparent 88%); }
+  .fam-pv-card img.buho-pre { inset: auto; top: 6%; left: -30%; width: 160%; height: auto; object-fit: contain; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 70%); mask-image: linear-gradient(180deg, #000 45%, transparent 70%); }
+  .fam-pv-podio img.buho-pre { top: 6%; height: 135%; object-fit: contain; object-position: center top; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 92%); mask-image: linear-gradient(180deg, #000 55%, transparent 92%); }
+  .fam-nuevo { border-style: dashed !important; color: #C6E000 !important; }
+  .fam-ciclo-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding: 12px; border-radius: 14px; background: #110D20; border: 2px solid #2F284E; }
+  .fam-ciclo-form[hidden] { display: none; }
+  .fam-ciclo-form b { font: 900 14px Nunito, sans-serif; margin-right: 6px; }
+  .fam-ciclo-form select { width: auto; }
+  .fam-ciclo-pv { font: italic 900 22px 'Barlow Condensed', Nunito, sans-serif; color: #C6E000; padding: 0 6px; }
   .fam-pv-card img.buho { inset: 12% 0 auto; height: 55%; object-fit: contain; -webkit-mask-image: none; mask-image: none; }
   .fam-pv-card b { position: absolute; left: 6px; right: 6px; bottom: 6px; font: italic 900 12px/1 'Barlow Condensed', Nunito, sans-serif; text-transform: uppercase; color: #fff; overflow-wrap: anywhere; }
   .fam-pv-podio { --m: #FFC800; position: relative; width: 176px; aspect-ratio: 1.55; border-radius: 12px; overflow: hidden; border: 2px solid var(--m); background: linear-gradient(150deg, #2a1a52, #0f0b22 70%); }
@@ -123,6 +131,7 @@ function famMezclar(g) {
   if (!Array.isArray(b.ceo.hitos)) b.ceo.hitos = famCopia(FAM_BASE.ceo.hitos);
   while (b.ceo.hitos.length < 4) b.ceo.hitos.push({ t: '', v: '', s: '' });
   b.cachimbos = Array.isArray(g.cachimbos) ? g.cachimbos : [];
+  b.ciclos = Array.isArray(g.ciclos) ? g.ciclos : [];
   return b;
 }
 
@@ -261,26 +270,25 @@ function pintarFamilia() {
       <div id="famLista">${famListaHtml()}</div>
       <div style="margin-top:14px"><button class="btn-main" type="button" id="famAgregar">+ Agregar cachimbo</button></div>
     </div>
-    <datalist id="famCiclos">${famCiclos().map(x => `<option value="${esc(x)}">`).join('')}</datalist>
 `;
   famEventos();
 }
 
-const FAM_POSES = ['nova-1', 'astra-1', 'nova-2', 'astra-2', 'nova-3', 'astra-3'];
+// Sin foto: Nova o Astra (como en familia.html: si no se elige, van alternando)
+function famBuho(x, i) { const b = x.buho === 'astra' || x.buho === 'nova' ? x.buho : (i % 2 ? 'astra' : 'nova'); return '../assets/familia/buho-' + b + '.webp'; }
 function famPos(x, base) { const y = parseFloat(x.pos); return isFinite(y) ? Math.max(0, Math.min(100, y)) : base; }
 function famColor(x) { const b = x.bloque || famBloqueAuto(x.carrera); return b && FAM_BLOQUE[b] ? FAM_BLOQUE[b][1] : '#A99FC8'; }
 // Cómo se verá: tarjeta normal y, si es 1.° o 2.°, el podio (mismos recortes que familia.html)
 function famVistas(x, i) {
-  const buho = `<img class="buho" src="../assets/buho/poses/${FAM_POSES[i % FAM_POSES.length]}.webp" alt="">`;
+  const buho = `<img class="buho-pre" src="${famBuho(x, i)}" alt="">`;
   const img = base => x.foto ? `<img src="${esc(famSrc(x.foto))}" alt="" style="object-position:center ${famPos(x, base)}%" data-base="${base}">` : buho;
   const top = String(x.puesto) === '1' || String(x.puesto) === '2';
   return `<div><small>Tarjeta</small><div class="fam-pv-card" style="--c:${famColor(x)}">${img(20)}<b>${esc(x.nombre || 'Nombre')}</b></div></div>` +
     (top ? `<div><small>Podio</small><div class="fam-pv-podio${String(x.puesto) === '2' ? ' plata' : ''}"><i>${esc(x.puesto)}°</i><span>${img(12)}</span><b>${esc(x.nombre || 'Nombre')}</b></div></div>` : '');
 }
+// Ciclos de admisión: los creados con «+ Nuevo ciclo» y los que ya usan los cachimbos
 function famCiclos() {
-  const y = new Date().getFullYear(), sug = [];
-  for (let a = y - 1; a <= y + 3; a++) sug.push(a + '-I', a + '-II');
-  return [...new Set(FAM.v.cachimbos.map(x => String(x.ciclo || '').trim().toUpperCase()).filter(Boolean).concat(sug))].sort().reverse();
+  return [...new Set((FAM.v.ciclos || []).concat(FAM.v.cachimbos.map(x => x.ciclo)).map(x => String(x || '').trim().toUpperCase()).filter(Boolean))].sort().reverse();
 }
 
 function famFila(x, i) {
@@ -289,13 +297,18 @@ function famFila(x, i) {
     <div>
       <div class="fam-pv" id="famPv${i}">${famVistas(x, i)}</div>
       <div class="fam-fbtn"><button class="btn-ghost" type="button" data-foto="${i}">${x.foto ? 'Cambiar foto' : 'Subir foto'}</button>${x.foto ? `<button class="btn-ghost" type="button" data-sinfoto="${i}">Quitar foto</button>` : ''}</div>
+      ${x.foto ? '' : `<label class="fam-enc">Sin foto sale <select class="inp" data-ca="${i}.buho" style="width:auto;padding:6px 28px 6px 10px">
+        <option value="">${i % 2 ? 'Astra' : 'Nova'} (auto)</option><option value="nova"${x.buho === 'nova' ? ' selected' : ''}>Nova</option><option value="astra"${x.buho === 'astra' ? ' selected' : ''}>Astra</option></select></label>`}
       ${x.foto ? `<label class="fam-enc">Encuadre <input type="range" min="0" max="100" step="1" value="${famPos(x, 20)}" data-ca="${i}.pos" aria-label="Subir o bajar la foto"></label>` : ''}
     </div>
     <div>
       <div class="fam-ca-g">
         <div><label>Nombre y apellidos</label><input class="inp" data-ca="${i}.nombre" value="${esc(x.nombre)}" placeholder="Nombre Apellido"></div>
         <div><label>Carrera</label><input class="inp fam-car" data-ca="${i}.carrera" value="${esc(x.carrera)}" placeholder="Busca o elige la carrera" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"></div>
-        <div><label>Ciclo</label><input class="inp" data-ca="${i}.ciclo" value="${esc(x.ciclo)}" list="famCiclos" placeholder="2027-I"></div>
+        <div><label>Ciclo</label><select class="inp" data-ca="${i}.ciclo">${(() => {
+          const cs = famCiclos(), act = String(x.ciclo || '').trim().toUpperCase();
+          return (act ? '' : '<option value="">Elige…</option>') + cs.map(c => `<option value="${esc(c)}"${c === act ? ' selected' : ''}>${esc(c)}</option>`).join('');
+        })()}</select></div>
       </div>
       <div class="fam-ca-g2">
         <div><label>Puesto</label><input class="inp" data-ca="${i}.puesto" value="${esc(x.puesto == null ? '' : x.puesto)}" inputmode="numeric" placeholder="—"></div>
@@ -312,12 +325,36 @@ function famFila(x, i) {
 }
 
 function famChips() {
-  const cs = [...new Set(FAM.v.cachimbos.map(x => String(x.ciclo || '').trim().toUpperCase()).filter(Boolean))].sort().reverse();
-  if (cs.length < 2) return '';
+  const cs = famCiclos();
   if (FAM.filtro && cs.indexOf(FAM.filtro) < 0) FAM.filtro = '';
   const n = c => FAM.v.cachimbos.filter(x => String(x.ciclo || '').trim().toUpperCase() === c).length;
-  return `<div class="fam-chips"><button type="button" data-fc="" class="${FAM.filtro ? '' : 'on'}">Todos (${FAM.v.cachimbos.length})</button>` +
-    cs.map(c => `<button type="button" data-fc="${esc(c)}" class="${FAM.filtro === c ? 'on' : ''}">${esc(c)} (${n(c)})</button>`).join('') + '</div>';
+  const y = new Date().getFullYear(), anios = [];
+  for (let a = y - 2; a <= y + 4; a++) anios.push(a);
+  return `<div class="fam-chips">${cs.length ? `<button type="button" data-fc="" class="${FAM.filtro ? '' : 'on'}">Todos (${FAM.v.cachimbos.length})</button>` : ''}` +
+    cs.map(c => `<button type="button" data-fc="${esc(c)}" class="${FAM.filtro === c ? 'on' : ''}">${esc(c)} (${n(c)})</button>`).join('') +
+    `<button type="button" class="fam-nuevo" id="famNuevoCiclo">+ Nuevo ciclo</button></div>
+    <div class="fam-ciclo-form" id="famCicloForm" hidden>
+      <b>Crear ciclo académico</b>
+      <select class="inp" id="famCicloAnio" aria-label="Año">${anios.map(a => `<option${a === y + 1 ? ' selected' : ''}>${a}</option>`).join('')}</select>
+      <select class="inp" id="famCicloPer" aria-label="Periodo"><option value="I">I</option><option value="II">II</option><option value="III">III</option></select>
+      <span class="fam-ciclo-pv" id="famCicloPv">${y + 1}-I</span>
+      <button class="btn-main" type="button" id="famCicloCrear">Crear</button>
+      <button class="btn-ghost" type="button" id="famCicloNo">Cancelar</button>
+    </div>
+    ${FAM.filtro && !n(FAM.filtro) ? `<p class="hint" style="margin:10px 0 0">El ciclo ${esc(FAM.filtro)} aún no tiene cachimbos. Agrégalos abajo o <button class="btn-ghost rojo" type="button" id="famCicloBorrar" style="padding:4px 10px;font-size:12px">borra este ciclo</button></p>` : ''}`;
+}
+function famCicloForm(abrir) {
+  const f = $('famCicloForm'); if (!f) return;
+  f.hidden = !abrir;
+  if (abrir) { famCicloPv(); $('famCicloAnio').focus(); }
+}
+function famCicloPv() { $('famCicloPv').textContent = $('famCicloAnio').value + '-' + $('famCicloPer').value; }
+function famCicloCrear() {
+  const c = $('famCicloAnio').value + '-' + $('famCicloPer').value;
+  if (famCiclos().indexOf(c) >= 0) { toast('El ciclo ' + c + ' ya existe'); FAM.filtro = c; pintarFamilia(); return; }
+  FAM.v.ciclos = (FAM.v.ciclos || []).concat(c);
+  FAM.filtro = c; famCambio(); pintarFamilia();
+  toast('Ciclo ' + c + ' creado. Ahora agrega a sus cachimbos.');
 }
 function famListaHtml() {
   const v = FAM.v;
@@ -423,7 +460,8 @@ function famEventos() {
     delete v.cachimbos[+i].nuevo;
     famCambio();
     if (k === 'pos') { document.querySelectorAll(`#famPv${i} img[data-base]`).forEach(im => { im.style.objectPosition = 'center ' + el.value + '%'; }); return; }
-    if (k === 'carrera' || k === 'bloque' || k === 'puesto' || k === 'nombre') famPista(+i);
+    if (k === 'carrera' || k === 'bloque' || k === 'puesto' || k === 'nombre' || k === 'buho') famPista(+i);
+    if (k === 'ciclo') pintarFamilia();
   }));
   body.querySelectorAll('.fam-car').forEach(inp => {
     inp.addEventListener('focus', () => famPopAbrir(inp));
@@ -431,6 +469,16 @@ function famEventos() {
     inp.addEventListener('input', () => { if (FAM_POP.inp === inp) famPopPintar(); });
     inp.addEventListener('keydown', famPopTecla);
     inp.addEventListener('blur', () => setTimeout(() => { if (FAM_POP.inp === inp && document.activeElement !== inp) famPopCerrar(); }, 120));
+  });
+  if ($('famNuevoCiclo')) {
+    $('famNuevoCiclo').addEventListener('click', () => famCicloForm($('famCicloForm').hidden));
+    $('famCicloAnio').addEventListener('change', famCicloPv); $('famCicloPer').addEventListener('change', famCicloPv);
+    $('famCicloCrear').addEventListener('click', famCicloCrear);
+    $('famCicloNo').addEventListener('click', () => famCicloForm(false));
+  }
+  if ($('famCicloBorrar')) $('famCicloBorrar').addEventListener('click', () => {
+    v.ciclos = (v.ciclos || []).filter(c => String(c).toUpperCase() !== FAM.filtro);
+    FAM.filtro = ''; famCambio(); pintarFamilia();
   });
   body.querySelectorAll('[data-fc]').forEach(b => b.addEventListener('click', () => { FAM.filtro = b.dataset.fc; pintarFamilia(); }));
   body.querySelectorAll('[data-foto]').forEach(b => b.addEventListener('click', () => famElegirFoto(b.dataset.foto)));
@@ -442,7 +490,9 @@ function famEventos() {
   }));
   $('famAgregar').addEventListener('click', () => {
     const ult = v.cachimbos[v.cachimbos.length - 1];
-    v.cachimbos.push({ nombre: '', carrera: '', ciclo: FAM.filtro || (ult ? ult.ciclo : ''), puesto: '', puntaje: '', bloque: '', foto: '', nuevo: true });
+    const cs = famCiclos();
+    if (!cs.length) { toast('Primero crea el ciclo académico (por ejemplo 2027-I)', true); famCicloForm(true); return; }
+    v.cachimbos.push({ nombre: '', carrera: '', ciclo: FAM.filtro || cs[0], puesto: '', puntaje: '', bloque: '', foto: '', nuevo: true });
     famCambio(); pintarFamilia();
     const ins = document.querySelector(`[data-ca="${v.cachimbos.length - 1}.nombre"]`);
     if (ins) { ins.scrollIntoView({ block: 'center' }); ins.focus(); }
@@ -503,6 +553,7 @@ async function guardarFamilia() {
     if (u && !/^https:\/\//.test(u)) err.push('El enlace de ' + k + ' debe empezar con https://');
     v.ceo.redes[k] = u;
   });
+  v.ciclos = [...new Set((v.ciclos || []).map(c => t(c).toUpperCase()).filter(c => /^\d{4}-(I|II|III)$/.test(c)))].sort();
   v.cachimbos = v.cachimbos.map(x => {
     const o = { nombre: t(x.nombre).replace(/\s+/g, ' '), carrera: t(x.carrera), ciclo: t(x.ciclo).toUpperCase().replace(/\s+/g, '') };
     const oficial = window.MCCarreras && MCCarreras.oficial(o.carrera);
@@ -512,6 +563,7 @@ async function guardarFamilia() {
     if (pu > 0) o.puesto = pu;
     if (pt > 0) o.puntaje = Math.round(pt * 1000) / 1000;
     if (/^[ABCD]$/.test(x.bloque)) o.bloque = x.bloque;
+    if (x.buho === 'nova' || x.buho === 'astra') o.buho = x.buho;
     if (t(x.foto)) o.foto = t(x.foto);
     return o;
   }).filter(o => o.nombre || o.carrera || o.foto);
