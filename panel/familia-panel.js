@@ -1,0 +1,476 @@
+/* =========================================================
+   Panel · Familia (Web) — solo admin
+   Edita la página familia.html: El proyecto, Nuestro CEO (foto,
+   datos, redes, mensaje) y Mis cachimbos (con foto, carrera, ciclo,
+   puesto y puntaje).
+   Se guarda en Supabase (tabla ajustes, clave 'familia'; función
+   guardar_ajuste de supabase/05-perfil-config.sql). Las fotos van al
+   bucket 'recursos', carpeta familia/. Si nunca se guardó, se parte
+   de lo que hoy muestra la página (FAM_BASE).
+   ========================================================= */
+const FAM = { v: null, cargado: false, cambios: false, guardado: null, subiendo: 0 };
+const FAM_CEO_W = 720, FAM_CEO_H = 720, FAM_CA_W = 600, FAM_CA_H = 800;
+
+const FAM_BASE = {
+  proyecto: {
+    que: 'Modo Cachimbo es una plataforma para prepararte para el examen de admisión de la UNJFSC estudiando como si jugaras. Tienes libros, seminarios, exámenes pasados y simulacros como el real. Además, retas a tus amigos en duelos, subes de rango, cumples misiones y tu búho te acompaña en cada tema.',
+    como: 'Nació en enero de 2026 de la mano del profe Javier Rojas. Después de años en el aula, vio que muchos chicos querían estudiar pero se aburrían con los métodos de siempre. Así creó un lugar donde estudiar engancha tanto como un juego.',
+    mision: 'Ayudar a cada estudiante a ingresar a la universidad, haciendo que estudiar sea divertido y constante.',
+    vision: 'Ser la plataforma preuniversitaria favorita del Perú, donde cada cachimbo encuentra su camino.',
+    estilo: 'Aprender jugando: retos cortos, premios por tu esfuerzo y cero aburrimiento.'
+  },
+  ceo: {
+    foto: '',
+    rol: 'CEO y fundador de Modo Cachimbo',
+    nombre: 'Javier Rojas Olortegui',
+    frase: 'Estudiar también puede ser divertido. ¡Activa tu modo cachimbo!',
+    bio: 'Profesor de Educación Secundaria en Biología, Química y Tecnología de los Alimentos, formado en la Universidad Nacional José Faustino Sánchez Carrión, con maestría en Docencia Superior e Investigación Universitaria. Además, es diseñador gráfico formado en Zegel IPAE, y esa mirada creativa se nota en cada rincón de Modo Cachimbo. Lleva 5 años enseñando en colegio y 3 en academias preuniversitarias, preparando a jóvenes para su examen de admisión.\n\nEn enero de 2026 creó Modo Cachimbo al ver que muchos estudiantes querían enfocarse en el estudio, pero se aburrían con los métodos de siempre. Así nació una plataforma donde estudiar se siente como un juego: duelos, rangos, misiones y un búho que te acompaña en cada tema.',
+    hitos: [
+      { t: 'Estudió', v: 'Educación · UNJFSC', s: 'Maestría · Diseño gráfico (Zegel IPAE)' },
+      { t: 'Enseña', v: 'Química, Biología, Física y Anatomía', s: '' },
+      { t: 'Experiencia', v: '8 años', s: '5 en colegio · 3 en academia' },
+      { t: 'TikTok', v: '+200 mil seguidores', s: '' }
+    ],
+    redes: { tiktok: 'https://www.tiktok.com/@proferojitas', instagram: 'https://www.instagram.com/proferojitas/', facebook: 'https://www.facebook.com/JavierRojasOlortegui', youtube: '' },
+    mensajeTit: 'Para ti, cachimbo',
+    mensaje: 'Cada esfuerzo que hagas hoy tendrá su recompensa. No importa si empiezas desde cero: avanza un poco cada día, aprende de tus errores y confía en ti. ¡Nos vemos en la universidad!'
+  },
+  cachimbos: []
+};
+
+(function estilosFamilia() {
+  const st = document.createElement('style');
+  st.textContent = `
+  .fam-tabs { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+  .fam-tabs button { padding: 9px 18px; border-radius: 99px; border: 1.5px solid rgba(255,255,255,.12); background: transparent; color: inherit; font: 800 14px Nunito, sans-serif; cursor: pointer; }
+  .fam-tabs button.on { background: #C6E000; border-color: #C6E000; color: #151A03; }
+  #famBody[data-ft="proyecto"] [data-ft]:not([data-ft="proyecto"]), #famBody[data-ft="ceo"] [data-ft]:not([data-ft="ceo"]), #famBody[data-ft="cachimbos"] [data-ft]:not([data-ft="cachimbos"]) { display: none !important; }
+  #famBody textarea.inp { resize: vertical; font-family: inherit; line-height: 1.45; min-height: 84px; }
+  .fam-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fam-tres { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; gap: 8px; margin-top: 8px; }
+  .fam-ceo { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .fam-foto { position: relative; border-radius: 16px; overflow: hidden; background: #110D20 center/cover no-repeat; border: 2px solid #2F284E; display: grid; place-items: center; color: var(--text-dim); font: 800 12px Nunito, sans-serif; text-align: center; }
+  .fam-foto.ceo { aspect-ratio: 1; }
+  .fam-pv { position: relative; }
+  .fam-pv.cargando::after, .fam-foto.cargando::after { content: "Subiendo…"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(11,8,24,.7); color: #fff; font: 900 12px Nunito, sans-serif; }
+  .fam-fbtn { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .fam-fbtn .btn-ghost { padding: 7px 12px; font-size: 12.5px; }
+  .fam-ca { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid #221C3C; }
+  .fam-ca:first-of-type { border-top: 0; }
+  .fam-ca > div:last-child { flex: 1; min-width: 0; }
+  .fam-ca-g { display: grid; grid-template-columns: 1.4fr 1.6fr .8fr; gap: 8px; }
+  .fam-ca-g2 { display: grid; grid-template-columns: .7fr .9fr 1.2fr auto; gap: 8px; margin-top: 8px; align-items: end; }
+  .fam-ca label { margin: 0 0 4px !important; }
+  .fam-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 4px; }
+  .fam-chips button { padding: 6px 14px; border-radius: 99px; border: 1.5px solid #2F284E; background: transparent; color: inherit; font: 800 13px Nunito, sans-serif; cursor: pointer; }
+  .fam-chips button.on { background: #2F284E; border-color: #C6E000; }
+  .fam-pv { display: flex; gap: 10px; align-items: flex-start; }
+  .fam-pv small { display: block; font: 800 10.5px Nunito, sans-serif; color: var(--text-dim); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .fam-pv-card { --c: #A99FC8; position: relative; width: 104px; aspect-ratio: 3 / 4.1; border-radius: 12px; overflow: hidden; border: 2px solid var(--c); background: linear-gradient(160deg, color-mix(in srgb, var(--c) 30%, #1B1633), #0B0818 75%); }
+  .fam-pv-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 88%); mask-image: linear-gradient(180deg, #000 45%, transparent 88%); }
+  .fam-pv-card img.buho { inset: 12% 0 auto; height: 55%; object-fit: contain; -webkit-mask-image: none; mask-image: none; }
+  .fam-pv-card b { position: absolute; left: 6px; right: 6px; bottom: 6px; font: italic 900 12px/1 'Barlow Condensed', Nunito, sans-serif; text-transform: uppercase; color: #fff; overflow-wrap: anywhere; }
+  .fam-pv-podio { --m: #FFC800; position: relative; width: 176px; aspect-ratio: 1.55; border-radius: 12px; overflow: hidden; border: 2px solid var(--m); background: linear-gradient(150deg, #2a1a52, #0f0b22 70%); }
+  .fam-pv-podio.plata { --m: #C9CFE0; }
+  .fam-pv-podio > span { position: absolute; top: 0; right: 0; bottom: 0; width: 60%; }
+  .fam-pv-podio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: radial-gradient(ellipse 55% 70% at 55% 38%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 55% 70% at 55% 38%, #000 55%, transparent 100%); }
+  .fam-pv-podio img.buho { inset: 8% 0 auto; height: 84%; object-fit: contain; -webkit-mask-image: none; mask-image: none; }
+  .fam-pv-podio b { position: absolute; left: 8px; bottom: 8px; width: 46%; font: italic 900 13px/1 'Barlow Condensed', Nunito, sans-serif; text-transform: uppercase; color: #fff; }
+  .fam-pv-podio i { position: absolute; left: 8px; top: 2px; font: italic 900 30px/1 'Barlow Condensed', sans-serif; color: transparent; -webkit-text-stroke: 1px var(--m); }
+  .fam-enc { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 800 12px Nunito, sans-serif; color: var(--text-dim); }
+  .fam-enc input { flex: 1; accent-color: #C6E000; }
+  .fam-modal { position: fixed; inset: 0; z-index: 9000; background: rgba(5,3,12,.8); display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 10px; }
+  .fam-modal .fam-mbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .fam-modal iframe { flex: 1; width: 100%; max-width: 1280px; border: 2px solid #2F284E; border-radius: 14px; background: #0B0818; transition: max-width .2s; }
+  .fam-modal.cel iframe { max-width: 390px; }
+  .fam-error { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: #3A1414; border: 2px solid #A33; color: #FFD0D0; font: 800 13px/1.5 Nunito, sans-serif; }
+  .fam-pista { font: 800 11.5px Nunito, sans-serif; color: var(--text-dim); margin-top: 6px; }
+  .fam-pista i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+  @media (max-width: 760px) {
+    .fam-dos, .fam-tres, .fam-ceo, .fam-ca-g, .fam-ca-g2 { grid-template-columns: 1fr; }
+    .fam-ca { flex-direction: column; }
+    .fam-foto.ceo { max-width: 220px; }
+  }`;
+  document.head.appendChild(st);
+})();
+
+const FAM_BLOQUE = { A: ['Ingenierías', '#1CB0F6'], B: ['Ciencias de la salud', '#C6E000'], C: ['Humanidades y educación', '#CE82FF'], D: ['Ciencias económicas', '#FF9600'] };
+const famRuta = url => (String(url || '').split('/object/public/recursos/')[1] || '').split('?')[0];
+const famCopia = o => JSON.parse(JSON.stringify(o));
+// Las fotos de Supabase ya vienen completas; las de assets/ son de la web (el panel está en /panel/)
+const famSrc = u => /^https:/.test(u || '') ? u : '../' + String(u || '').replace(/^\/+/, '');
+
+// Une lo guardado con lo de por defecto (lo que falta se toma de FAM_BASE)
+function famMezclar(g) {
+  const b = famCopia(FAM_BASE);
+  if (!g || typeof g !== 'object') return b;
+  g = famCopia(g);
+  Object.assign(b.proyecto, g.proyecto || {});
+  const c = g.ceo || {};
+  Object.assign(b.ceo, c, { redes: Object.assign(b.ceo.redes, c.redes || {}) });
+  if (!Array.isArray(b.ceo.hitos)) b.ceo.hitos = famCopia(FAM_BASE.ceo.hitos);
+  while (b.ceo.hitos.length < 4) b.ceo.hitos.push({ t: '', v: '', s: '' });
+  b.cachimbos = Array.isArray(g.cachimbos) ? g.cachimbos : [];
+  return b;
+}
+
+// Bloque de la carrera según assets/carreras.js (como lo calcula familia.html)
+function famBloqueAuto(carrera) {
+  const M = window.MCCarreras;
+  if (!M || !carrera) return null;
+  let b = M.bloqueDe(carrera);
+  const n = M.norm(carrera);
+  if (!b && n) M.bloques.some(x => x.carreras.some(k => { const m = M.norm(k); if (m.indexOf(n) === 0 || n.indexOf(m) === 0) { b = x; return true; } return false; }));
+  return b ? b.id : null;
+}
+
+async function cargarFamilia(forzar) {
+  if (FAM.cargado && !forzar) return;
+  const body = $('famBody');
+  body.innerHTML = '<div class="loader">Cargando…</div>';
+  $('famGuardar').disabled = true;
+  let c;
+  try { c = await MCAuth.listo; }
+  catch (e) { body.innerHTML = '<div class="state-msg error">No se pudo conectar con Supabase. Revisa tu internet.</div>'; return; }
+  if (!MCAuth.usuario()) {
+    body.innerHTML = `<div class="state-msg al-login">Para editar Familia entra con tu cuenta de Google de administrador.
+      <button class="btn-main" type="button" id="famEntrar">Entrar con Google</button></div>`;
+    $('famEntrar').addEventListener('click', () => MCAuth.entrarGoogle());
+    return;
+  }
+  const r = await c.from('ajustes').select('valor').eq('clave', 'familia').maybeSingle();
+  if (r.error) { body.innerHTML = '<div class="state-msg error">No se pudo leer Familia. Intenta de nuevo.</div>'; return; }
+  FAM.guardado = r.data && r.data.valor || null;
+  FAM.v = famMezclar(FAM.guardado);
+  FAM.cargado = true; FAM.cambios = false;
+  famEstado(FAM.guardado ? '' : 'Mostrando lo que hoy sale en la página. Cámbialo y toca Guardar.');
+  pintarFamilia();
+}
+
+function famEstado(t) { $('famEstado').textContent = t || ''; }
+function famCambio() { FAM.cambios = true; $('famGuardar').disabled = !!FAM.subiendo; famEstado('Hay cambios sin guardar'); famBorrador(); }
+// Lo que se está editando, para la vista previa (familia.html?borrador=1 lo lee)
+function famBorrador() { try { localStorage.setItem('mc_familia_borrador', JSON.stringify(FAM.v)); } catch (e) { /* lleno */ } }
+function famVistaPrevia() {
+  if (!FAM.v) return;
+  famBorrador();
+  const ft = $('famBody').dataset.ft || 'proyecto';
+  const m = document.createElement('div'); m.className = 'fam-modal';
+  m.innerHTML = `<div class="fam-mbar"><button class="btn-ghost" type="button" data-d="pc">PC</button><button class="btn-ghost" type="button" data-d="cel">Celular</button>
+    <span class="hint" style="margin:0">Así se verá. Aún no está publicado: falta tocar Guardar.</span><button class="btn-main" type="button" data-cerrar>Cerrar</button></div>
+    <iframe src="../familia.html?borrador=1#${ft}" title="Vista previa de Familia"></iframe>`;
+  m.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-cerrar')) m.remove(); else m.classList.toggle('cel', b.dataset.d === 'cel');
+  });
+  document.body.appendChild(m);
+}
+addEventListener('beforeunload', e => { if (FAM.cambios) { e.preventDefault(); e.returnValue = ''; } });
+
+function famCampo(id, label, valor, tipo, ph) {
+  const v = esc(valor == null ? '' : valor);
+  return `<label for="${id}">${label}</label>` + (tipo === 'area'
+    ? `<textarea class="inp" id="${id}" data-k="${id}" placeholder="${esc(ph || '')}">${v}</textarea>`
+    : `<input class="inp" id="${id}" data-k="${id}" value="${v}" placeholder="${esc(ph || '')}"${tipo === 'num' ? ' inputmode="numeric"' : ''}>`);
+}
+
+function pintarFamilia() {
+  const v = FAM.v, p = v.proyecto, c = v.ceo, ft = $('famBody').dataset.ft || 'proyecto';
+  const fotoCeo = c.foto ? famSrc(c.foto) : '../assets/familia/ceo.webp';
+  $('famBody').dataset.ft = ft;
+  $('famBody').innerHTML = `
+    <div class="fam-tabs">
+      <button type="button" data-ir="proyecto" class="${ft === 'proyecto' ? 'on' : ''}">El proyecto</button>
+      <button type="button" data-ir="ceo" class="${ft === 'ceo' ? 'on' : ''}">Nuestro CEO</button>
+      <button type="button" data-ir="cachimbos" class="${ft === 'cachimbos' ? 'on' : ''}">Mis cachimbos (${v.cachimbos.length})</button>
+    </div>
+
+    <div class="agp-form" data-ft="proyecto">
+      <h3>Nuestra historia</h3>
+      ${famCampo('p.que', '¿Qué es Modo Cachimbo?', p.que, 'area')}
+      ${famCampo('p.como', '¿Cómo empezó?', p.como, 'area')}
+    </div>
+    <div class="agp-form" data-ft="proyecto">
+      <h3>Lo que nos mueve</h3>
+      ${famCampo('p.mision', 'Misión', p.mision, 'area')}
+      ${famCampo('p.vision', 'Visión', p.vision, 'area')}
+      ${famCampo('p.estilo', 'Nuestro estilo', p.estilo, 'area')}
+    </div>
+
+    <div class="agp-form" data-ft="ceo">
+      <h3>Datos del CEO</h3>
+      <div class="fam-ceo">
+        <div>
+          <label>Foto (cuadrada)</label>
+          <div class="fam-foto ceo" id="famFotoCeo" style="background-image:url('${esc(fotoCeo)}')"></div>
+          <div class="fam-fbtn"><button class="btn-ghost" type="button" data-foto="ceo">Cambiar foto</button></div>
+          <p class="fam-pista">Se recorta al centro en cuadrado.</p>
+        </div>
+        <div>
+          <div class="fam-dos">
+            <div>${famCampo('c.nombre', 'Nombre', c.nombre)}</div>
+            <div>${famCampo('c.rol', 'Cargo', c.rol)}</div>
+          </div>
+          ${famCampo('c.frase', 'Frase', c.frase)}
+          ${famCampo('c.bio', 'Biografía (deja una línea en blanco entre párrafos)', c.bio, 'area')}
+        </div>
+      </div>
+    </div>
+    <div class="agp-form" data-ft="ceo">
+      <h3>Cuadritos (Estudió, Enseña…)</h3>
+      <p class="hint" style="margin:0">Título, texto y un detalle pequeño (opcional). Si dejas uno vacío, no sale.</p>
+      ${c.hitos.map((h, i) => `<div class="fam-tres">
+        <input class="inp" data-k="h.${i}.t" value="${esc(h.t)}" placeholder="Título" aria-label="Título ${i + 1}">
+        <input class="inp" data-k="h.${i}.v" value="${esc(h.v)}" placeholder="Texto" aria-label="Texto ${i + 1}">
+        <input class="inp" data-k="h.${i}.s" value="${esc(h.s)}" placeholder="Detalle (opcional)" aria-label="Detalle ${i + 1}">
+      </div>`).join('')}
+    </div>
+    <div class="agp-form" data-ft="ceo">
+      <h3>Redes sociales</h3>
+      <p class="hint" style="margin:0">Pega el enlace completo (https://…). Las que dejes vacías no salen.</p>
+      <div class="fam-dos">
+        <div>${famCampo('r.tiktok', 'TikTok', c.redes.tiktok, '', 'https://www.tiktok.com/@…')}</div>
+        <div>${famCampo('r.instagram', 'Instagram', c.redes.instagram, '', 'https://www.instagram.com/…')}</div>
+        <div>${famCampo('r.facebook', 'Facebook', c.redes.facebook, '', 'https://www.facebook.com/…')}</div>
+        <div>${famCampo('r.youtube', 'YouTube', c.redes.youtube, '', 'https://www.youtube.com/@…')}</div>
+      </div>
+    </div>
+    <div class="agp-form" data-ft="ceo">
+      <h3>Mensaje</h3>
+      ${famCampo('c.mensajeTit', 'Título', c.mensajeTit)}
+      ${famCampo('c.mensaje', 'Texto', c.mensaje, 'area')}
+    </div>
+
+    <div class="agp-form" data-ft="cachimbos">
+      <h3>Mis cachimbos</h3>
+      <p class="hint" style="margin:0">Los de puesto 1 y 2 salen en el podio animado. El color de la tarjeta sale del bloque de la carrera; si no la reconoce, elige el bloque a mano. Sin foto sale un búho. Foto vertical (3:4), de preferencia con fondo blanco o PNG sin fondo.</p>
+      ${famChips()}
+      <div id="famLista">${famListaHtml()}</div>
+      <div style="margin-top:14px"><button class="btn-main" type="button" id="famAgregar">+ Agregar cachimbo</button></div>
+    </div>
+    <datalist id="famCiclos">${famCiclos().map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+    <datalist id="famCarreras">${window.MCCarreras ? MCCarreras.bloques.flatMap(b => b.carreras).map(x => `<option value="${esc(x)}">`).join('') : ''}</datalist>`;
+  famEventos();
+}
+
+const FAM_POSES = ['nova-1', 'astra-1', 'nova-2', 'astra-2', 'nova-3', 'astra-3'];
+function famPos(x, base) { const y = parseFloat(x.pos); return isFinite(y) ? Math.max(0, Math.min(100, y)) : base; }
+function famColor(x) { const b = x.bloque || famBloqueAuto(x.carrera); return b && FAM_BLOQUE[b] ? FAM_BLOQUE[b][1] : '#A99FC8'; }
+// Cómo se verá: tarjeta normal y, si es 1.° o 2.°, el podio (mismos recortes que familia.html)
+function famVistas(x, i) {
+  const buho = `<img class="buho" src="../assets/buho/poses/${FAM_POSES[i % FAM_POSES.length]}.webp" alt="">`;
+  const img = base => x.foto ? `<img src="${esc(famSrc(x.foto))}" alt="" style="object-position:center ${famPos(x, base)}%" data-base="${base}">` : buho;
+  const top = String(x.puesto) === '1' || String(x.puesto) === '2';
+  return `<div><small>Tarjeta</small><div class="fam-pv-card" style="--c:${famColor(x)}">${img(20)}<b>${esc(x.nombre || 'Nombre')}</b></div></div>` +
+    (top ? `<div><small>Podio</small><div class="fam-pv-podio${String(x.puesto) === '2' ? ' plata' : ''}"><i>${esc(x.puesto)}°</i><span>${img(12)}</span><b>${esc(x.nombre || 'Nombre')}</b></div></div>` : '');
+}
+function famCiclos() {
+  const y = new Date().getFullYear(), sug = [];
+  for (let a = y - 1; a <= y + 3; a++) sug.push(a + '-I', a + '-II');
+  return [...new Set(FAM.v.cachimbos.map(x => String(x.ciclo || '').trim().toUpperCase()).filter(Boolean).concat(sug))].sort().reverse();
+}
+
+function famFila(x, i) {
+  const auto = famBloqueAuto(x.carrera), b = x.bloque || auto;
+  return `<div class="fam-ca" data-i="${i}">
+    <div>
+      <div class="fam-pv" id="famPv${i}">${famVistas(x, i)}</div>
+      <div class="fam-fbtn"><button class="btn-ghost" type="button" data-foto="${i}">${x.foto ? 'Cambiar foto' : 'Subir foto'}</button>${x.foto ? `<button class="btn-ghost" type="button" data-sinfoto="${i}">Quitar foto</button>` : ''}</div>
+      ${x.foto ? `<label class="fam-enc">Encuadre <input type="range" min="0" max="100" step="1" value="${famPos(x, 20)}" data-ca="${i}.pos" aria-label="Subir o bajar la foto"></label>` : ''}
+    </div>
+    <div>
+      <div class="fam-ca-g">
+        <div><label>Nombre y apellidos</label><input class="inp" data-ca="${i}.nombre" value="${esc(x.nombre)}" placeholder="Nombre Apellido"></div>
+        <div><label>Carrera</label><input class="inp" data-ca="${i}.carrera" value="${esc(x.carrera)}" list="famCarreras" placeholder="Escribe y elige de la lista"></div>
+        <div><label>Ciclo</label><input class="inp" data-ca="${i}.ciclo" value="${esc(x.ciclo)}" list="famCiclos" placeholder="2027-I"></div>
+      </div>
+      <div class="fam-ca-g2">
+        <div><label>Puesto</label><input class="inp" data-ca="${i}.puesto" value="${esc(x.puesto == null ? '' : x.puesto)}" inputmode="numeric" placeholder="—"></div>
+        <div><label>Puntaje</label><input class="inp" data-ca="${i}.puntaje" value="${esc(x.puntaje == null ? '' : x.puntaje)}" inputmode="decimal" placeholder="—"></div>
+        <div><label>Bloque (color)</label><select class="inp" data-ca="${i}.bloque">
+          <option value="">Automático${auto ? ' (' + auto + ')' : ''}</option>
+          ${Object.keys(FAM_BLOQUE).map(k => `<option value="${k}"${x.bloque === k ? ' selected' : ''}>${k} · ${FAM_BLOQUE[k][0]}</option>`).join('')}
+        </select></div>
+        <button class="btn-ghost rojo" type="button" data-quitar="${i}">${FAM.quitar === i ? '¿Quitar? Toca otra vez' : 'Quitar'}</button>
+      </div>
+      <p class="fam-pista"><i style="background:${famColor(x)}"></i>${b && FAM_BLOQUE[b] ? 'Bloque ' + b + ' · ' + FAM_BLOQUE[b][0] : 'Carrera no reconocida: elige el bloque o sale gris'}${String(x.puesto) === '1' || String(x.puesto) === '2' ? ' · va al podio de su ciclo' : ''}</p>
+    </div>
+  </div>`;
+}
+
+function famChips() {
+  const cs = [...new Set(FAM.v.cachimbos.map(x => String(x.ciclo || '').trim().toUpperCase()).filter(Boolean))].sort().reverse();
+  if (cs.length < 2) return '';
+  if (FAM.filtro && cs.indexOf(FAM.filtro) < 0) FAM.filtro = '';
+  const n = c => FAM.v.cachimbos.filter(x => String(x.ciclo || '').trim().toUpperCase() === c).length;
+  return `<div class="fam-chips"><button type="button" data-fc="" class="${FAM.filtro ? '' : 'on'}">Todos (${FAM.v.cachimbos.length})</button>` +
+    cs.map(c => `<button type="button" data-fc="${esc(c)}" class="${FAM.filtro === c ? 'on' : ''}">${esc(c)} (${n(c)})</button>`).join('') + '</div>';
+}
+function famListaHtml() {
+  const v = FAM.v;
+  if (!v.cachimbos.length) return '<p class="hint" style="margin:14px 0 0">Aún no hay cachimbos. Mientras tanto la página muestra «¡Pronto, nuestros primeros ingresantes!».</p>';
+  // Ordenados como en la web: ciclo más reciente, luego por puesto
+  const orden = v.cachimbos.map((x, i) => i).filter(i => !FAM.filtro || String(v.cachimbos[i].ciclo || '').trim().toUpperCase() === FAM.filtro || !v.cachimbos[i].nombre)
+    .sort((a, b) => {
+      const A = v.cachimbos[a], B = v.cachimbos[b], ca = String(A.ciclo || '').toUpperCase(), cb = String(B.ciclo || '').toUpperCase();
+      if (!A.nombre && A.nuevo) return -1; if (!B.nombre && B.nuevo) return 1;
+      return (cb > ca) - (cb < ca) || (+A.puesto || 1e9) - (+B.puesto || 1e9);
+    });
+  return orden.map(i => famFila(v.cachimbos[i], i)).join('');
+}
+
+function famEventos() {
+  const body = $('famBody'), v = FAM.v;
+  body.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => {
+    body.dataset.ft = b.dataset.ir;
+    body.querySelectorAll('[data-ir]').forEach(x => x.classList.toggle('on', x === b));
+  }));
+  body.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => {
+    const k = el.dataset.k.split('.'), val = el.value;
+    if (k[0] === 'p') v.proyecto[k[1]] = val;
+    else if (k[0] === 'c') v.ceo[k[1]] = val;
+    else if (k[0] === 'r') v.ceo.redes[k[1]] = val.trim();
+    else if (k[0] === 'h') v.ceo.hitos[+k[1]][k[2]] = val;
+    famCambio();
+  }));
+  body.querySelectorAll('[data-ca]').forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+    const [i, k] = el.dataset.ca.split('.');
+    v.cachimbos[+i][k] = k === 'pos' ? +el.value : el.value;
+    delete v.cachimbos[+i].nuevo;
+    famCambio();
+    if (k === 'pos') { document.querySelectorAll(`#famPv${i} img[data-base]`).forEach(im => { im.style.objectPosition = 'center ' + el.value + '%'; }); return; }
+    if (k === 'carrera' || k === 'bloque' || k === 'puesto' || k === 'nombre') famPista(+i);
+  }));
+  body.querySelectorAll('[data-fc]').forEach(b => b.addEventListener('click', () => { FAM.filtro = b.dataset.fc; pintarFamilia(); }));
+  body.querySelectorAll('[data-foto]').forEach(b => b.addEventListener('click', () => famElegirFoto(b.dataset.foto)));
+  body.querySelectorAll('[data-sinfoto]').forEach(b => b.addEventListener('click', () => { v.cachimbos[+b.dataset.sinfoto].foto = ''; famCambio(); pintarFamilia(); }));
+  body.querySelectorAll('[data-quitar]').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.quitar;
+    if (FAM.quitar !== i) { FAM.quitar = i; pintarFamilia(); return; }
+    FAM.quitar = null; v.cachimbos.splice(i, 1); famCambio(); pintarFamilia();
+  }));
+  $('famAgregar').addEventListener('click', () => {
+    const ult = v.cachimbos[v.cachimbos.length - 1];
+    v.cachimbos.push({ nombre: '', carrera: '', ciclo: FAM.filtro || (ult ? ult.ciclo : ''), puesto: '', puntaje: '', bloque: '', foto: '', nuevo: true });
+    famCambio(); pintarFamilia();
+    const ins = document.querySelector(`[data-ca="${v.cachimbos.length - 1}.nombre"]`);
+    if (ins) { ins.scrollIntoView({ block: 'center' }); ins.focus(); }
+  });
+}
+
+// Solo cambia la línea del bloque (sin repintar todo, así no se pierde el cursor)
+function famPista(i) {
+  const fila = document.querySelector(`.fam-ca[data-i="${i}"]`);
+  if (!fila) return;
+  const tmp = document.createElement('div'); tmp.innerHTML = famFila(FAM.v.cachimbos[i], i);
+  fila.querySelector('.fam-pista').replaceWith(tmp.querySelector('.fam-pista'));
+  $('famPv' + i).innerHTML = tmp.querySelector('#famPv' + i).innerHTML;
+  const sel = fila.querySelector('select'), nuevo = tmp.querySelector('select');
+  sel.options[0].textContent = nuevo.options[0].textContent;
+}
+
+function famElegirFoto(cual) {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*';
+  inp.addEventListener('change', () => { if (inp.files[0]) famSubirFoto(cual, inp.files[0]); });
+  inp.click();
+}
+
+async function famSubirFoto(cual, file) {
+  const ceo = cual === 'ceo', caja = $(ceo ? 'famFotoCeo' : 'famPv' + cual);
+  if (caja) caja.classList.add('cargando');
+  FAM.subiendo++; $('famGuardar').disabled = true;
+  try {
+    const prev = await recPreparar(file, ceo ? FAM_CEO_W : FAM_CA_W, ceo ? FAM_CEO_H : FAM_CA_H);
+    URL.revokeObjectURL(prev.url);
+    const c = await MCAuth.listo;
+    const ruta = 'familia/' + (ceo ? 'ceo' : 'cachimbo') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + prev.ext;
+    const up = await c.storage.from('recursos').upload(ruta, prev.blob, { contentType: prev.blob.type, cacheControl: '31536000', upsert: false });
+    if (up.error) throw up.error;
+    const url = c.storage.from('recursos').getPublicUrl(ruta).data.publicUrl;
+    if (ceo) FAM.v.ceo.foto = url; else FAM.v.cachimbos[+cual].foto = url;
+    if (prev.chica) toast('La foto es algo pequeña; puede verse borrosa');
+    FAM.subiendo--;
+    famCambio(); pintarFamilia();
+  } catch (e) {
+    FAM.subiendo--;
+    if (caja) caja.classList.remove('cargando');
+    if (FAM.cambios && !FAM.subiendo) $('famGuardar').disabled = false;
+    toast(e.message || 'No se pudo subir la foto', true);
+  }
+}
+
+async function guardarFamilia() {
+  if (!FAM.v || FAM.subiendo) return;
+  const v = famCopia(FAM.v), t = s => String(s == null ? '' : s).trim();
+  Object.keys(v.proyecto).forEach(k => { v.proyecto[k] = t(v.proyecto[k]); });
+  ['rol', 'nombre', 'frase', 'bio', 'mensajeTit', 'mensaje', 'foto'].forEach(k => { v.ceo[k] = t(v.ceo[k]); });
+  v.ceo.hitos = v.ceo.hitos.map(h => ({ t: t(h.t), v: t(h.v), s: t(h.s) }));
+  const err = [];
+  Object.keys(v.ceo.redes).forEach(k => {
+    const u = t(v.ceo.redes[k]);
+    if (u && !/^https:\/\//.test(u)) err.push('El enlace de ' + k + ' debe empezar con https://');
+    v.ceo.redes[k] = u;
+  });
+  v.cachimbos = v.cachimbos.map(x => {
+    const o = { nombre: t(x.nombre).replace(/\s+/g, ' '), carrera: t(x.carrera), ciclo: t(x.ciclo).toUpperCase().replace(/\s+/g, '') };
+    const oficial = window.MCCarreras && MCCarreras.oficial(o.carrera);
+    if (oficial) o.carrera = oficial;
+    if (isFinite(parseFloat(x.pos))) o.pos = Math.round(Math.max(0, Math.min(100, parseFloat(x.pos))));
+    const pu = parseInt(x.puesto, 10), pt = parseFloat(String(x.puntaje).replace(',', '.'));
+    if (pu > 0) o.puesto = pu;
+    if (pt > 0) o.puntaje = Math.round(pt * 1000) / 1000;
+    if (/^[ABCD]$/.test(x.bloque)) o.bloque = x.bloque;
+    if (t(x.foto)) o.foto = t(x.foto);
+    return o;
+  }).filter(o => o.nombre || o.carrera || o.foto);
+  v.cachimbos.forEach((o, i) => {
+    if (!o.nombre) err.push('Al cachimbo ' + (i + 1) + ' le falta el nombre.');
+    if (!o.carrera) err.push((o.nombre || 'Un cachimbo') + ': falta la carrera.');
+    if (!o.ciclo) err.push((o.nombre || 'Un cachimbo') + ': falta el ciclo.');
+    else if (!/^\d{4}-(I|II|III)$/.test(o.ciclo)) err.push((o.nombre || 'Un cachimbo') + ': escribe el ciclo como 2027-I o 2027-II.');
+  });
+  // En un mismo ciclo no se repiten puestos ni nombres
+  const visto = {};
+  v.cachimbos.forEach(o => {
+    const kn = o.ciclo + '|' + o.nombre.toLowerCase(), kp = o.ciclo + '|#' + o.puesto;
+    if (visto[kn]) err.push(o.nombre + ' está dos veces en ' + o.ciclo + '.');
+    if (o.puesto && visto[kp]) err.push('En ' + o.ciclo + ' hay dos con el puesto ' + o.puesto + ': ' + visto[kp] + ' y ' + o.nombre + '.');
+    visto[kn] = 1; if (o.puesto) visto[kp] = o.nombre;
+  });
+  const caja = $('famErr');
+  if (err.length) {
+    caja.hidden = false; caja.innerHTML = '<b>Revisa antes de guardar:</b><br>' + [...new Set(err)].slice(0, 6).map(esc).join('<br>');
+    caja.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    toast(err[0], true); return;
+  }
+  caja.hidden = true;
+  const bt = $('famGuardar');
+  bt.disabled = true; bt.innerHTML = '<span class="spin-s"></span> Guardando…';
+  try {
+    const c = await MCAuth.listo;
+    const r = await c.rpc('guardar_ajuste', { p_clave: 'familia', p_valor: v });
+    if (r.error) throw new Error(/demasiado grande/.test(r.error.message || '') ? 'Es demasiado texto para guardar de una vez' : /no autorizado/.test(r.error.message || '') ? 'Tu cuenta no es de administrador' : r.error.message);
+    // Fotos que ya no se usan: se borran del almacenamiento
+    const usa = o => [o && o.ceo && o.ceo.foto].concat(((o && o.cachimbos) || []).map(x => x.foto)).map(famRuta).filter(Boolean);
+    const ahora = usa(v), viejas = usa(FAM.guardado).filter(x => ahora.indexOf(x) < 0);
+    if (viejas.length) c.storage.from('recursos').remove(viejas).then(() => {}, () => {});
+    FAM.guardado = v; FAM.v = famMezclar(v); FAM.cambios = false;
+    try { localStorage.setItem('mc_familia', JSON.stringify(v)); } catch (e) { /* lleno */ }
+    famEstado('Guardado. Ya sale en la web.');
+    toast('Familia guardada: ya sale en la web');
+    pintarFamilia();
+  } catch (e) {
+    toast(e.message || 'No se pudo guardar', true);
+    bt.disabled = false;
+  }
+  bt.textContent = 'Guardar y publicar';
+}
+
+function famArmar() {
+  if (!$('famGuardar') || $('famGuardar').dataset.listo) return;
+  $('famGuardar').dataset.listo = '1';
+  $('famGuardar').addEventListener('click', guardarFamilia);
+  $('famVer').addEventListener('click', famVistaPrevia);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', famArmar); else famArmar();
