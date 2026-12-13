@@ -59,7 +59,7 @@ const FAM_BASE = {
   .fam-ca:first-of-type { border-top: 0; }
   .fam-ca > div:last-child { flex: 1; min-width: 0; }
   .fam-ca-g { display: grid; grid-template-columns: 1.4fr 1.6fr .8fr; gap: 8px; }
-  .fam-ca-g2 { display: grid; grid-template-columns: .7fr .9fr 1.2fr auto; gap: 8px; margin-top: 8px; align-items: end; }
+  .fam-ca-g2 { display: grid; grid-template-columns: 1.15fr .6fr .8fr 1.2fr auto; gap: 8px; margin-top: 8px; align-items: end; }
   .fam-ca label { margin: 0 0 4px !important; }
   .fam-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 4px; }
   .fam-chips button { padding: 6px 14px; border-radius: 99px; border: 1.5px solid #2F284E; background: transparent; color: inherit; font: 800 13px Nunito, sans-serif; cursor: pointer; }
@@ -68,6 +68,7 @@ const FAM_BASE = {
   .fam-pv small { display: block; font: 800 10.5px Nunito, sans-serif; color: var(--text-dim); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
   .fam-pv-card { --c: #A99FC8; position: relative; width: 104px; aspect-ratio: 3 / 4.1; border-radius: 12px; overflow: hidden; border: 2px solid var(--c); background: linear-gradient(160deg, color-mix(in srgb, var(--c) 30%, #1B1633), #0B0818 75%); }
   .fam-pv-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 88%); mask-image: linear-gradient(180deg, #000 45%, transparent 88%); }
+  .fam-pv-card.oro { box-shadow: 0 0 16px rgba(255,200,0,.35); }
   .fam-pv-card img.buho-pre { inset: auto; top: 6%; left: -30%; width: 160%; height: auto; object-fit: contain; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 70%); mask-image: linear-gradient(180deg, #000 45%, transparent 70%); }
   .fam-pv-podio img.buho-pre { top: 6%; height: 135%; object-fit: contain; object-position: center top; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 92%); mask-image: linear-gradient(180deg, #000 55%, transparent 92%); }
   .fam-nuevo { border-style: dashed !important; color: #C6E000 !important; }
@@ -265,7 +266,7 @@ function pintarFamilia() {
 
     <div class="agp-form" data-ft="cachimbos">
       <h3>Mis cachimbos</h3>
-      <p class="hint" style="margin:0">Los de puesto 1 y 2 salen en el podio animado. El color de la tarjeta sale del bloque de la carrera; si no la reconoce, elige el bloque a mano. Sin foto sale un búho. Foto vertical (3:4), de preferencia con fondo blanco o PNG sin fondo.</p>
+      <p class="hint" style="margin:0">En «Tipo de puesto» elige Cómputo general o Por carrera. El 1.° y 2.° del cómputo general salen en el podio animado; los primeros por carrera salen aparte con corona dorada. El color de la tarjeta sale del bloque de la carrera; si no la reconoce, elige el bloque a mano. Sin foto sale un búho. Foto vertical (3:4), de preferencia con fondo blanco o PNG sin fondo.</p>
       ${famChips()}
       <div id="famLista">${famListaHtml()}</div>
       <div style="margin-top:14px"><button class="btn-main" type="button" id="famAgregar">+ Agregar cachimbo</button></div>
@@ -282,8 +283,8 @@ function famColor(x) { const b = x.bloque || famBloqueAuto(x.carrera); return b 
 function famVistas(x, i) {
   const buho = `<img class="buho-pre" src="${famBuho(x, i)}" alt="">`;
   const img = base => x.foto ? `<img src="${esc(famSrc(x.foto))}" alt="" style="object-position:center ${famPos(x, base)}%" data-base="${base}">` : buho;
-  const top = String(x.puesto) === '1' || String(x.puesto) === '2';
-  return `<div><small>Tarjeta</small><div class="fam-pv-card" style="--c:${famColor(x)}">${img(20)}<b>${esc(x.nombre || 'Nombre')}</b></div></div>` +
+  const car = x.tipo === 'carrera', top = !car && (String(x.puesto) === '1' || String(x.puesto) === '2');
+  return `<div><small>Tarjeta</small><div class="fam-pv-card${car ? ' oro' : ''}" style="--c:${car ? '#FFC800' : famColor(x)}">${img(20)}<b>${esc(x.nombre || 'Nombre')}</b></div></div>` +
     (top ? `<div><small>Podio</small><div class="fam-pv-podio${String(x.puesto) === '2' ? ' plata' : ''}"><i>${esc(x.puesto)}°</i><span>${img(12)}</span><b>${esc(x.nombre || 'Nombre')}</b></div></div>` : '');
 }
 // Ciclos de admisión: los creados con «+ Nuevo ciclo» y los que ya usan los cachimbos
@@ -311,6 +312,8 @@ function famFila(x, i) {
         })()}</select></div>
       </div>
       <div class="fam-ca-g2">
+        <div><label>Tipo de puesto</label><select class="inp" data-ca="${i}.tipo">
+          <option value="">General</option><option value="carrera"${x.tipo === 'carrera' ? ' selected' : ''}>Por carrera</option></select></div>
         <div><label>Puesto</label><input class="inp" data-ca="${i}.puesto" value="${esc(x.puesto == null ? '' : x.puesto)}" inputmode="numeric" placeholder="—"></div>
         <div><label>Puntaje</label><input class="inp" data-ca="${i}.puntaje" value="${esc(x.puntaje == null ? '' : x.puntaje)}" inputmode="decimal" placeholder="—"></div>
         <div><label>Bloque (color)</label><select class="inp" data-ca="${i}.bloque">
@@ -319,7 +322,7 @@ function famFila(x, i) {
         </select></div>
         <button class="btn-ghost rojo" type="button" data-quitar="${i}">${FAM.quitar === i ? '¿Quitar? Toca otra vez' : 'Quitar'}</button>
       </div>
-      <p class="fam-pista"><i style="background:${famColor(x)}"></i>${b && FAM_BLOQUE[b] ? 'Bloque ' + b + ' · ' + FAM_BLOQUE[b][0] : 'Carrera no reconocida: elige el bloque o sale gris'}${String(x.puesto) === '1' || String(x.puesto) === '2' ? ' · va al podio de su ciclo' : ''}</p>
+      <p class="fam-pista"><i style="background:${famColor(x)}"></i>${b && FAM_BLOQUE[b] ? 'Bloque ' + b + ' · ' + FAM_BLOQUE[b][0] : 'Carrera no reconocida: elige el bloque o sale gris'}${x.tipo === 'carrera' ? ' · sale en «Primeros puestos por carrera» con corona dorada' : String(x.puesto) === '1' || String(x.puesto) === '2' ? ' · va al podio de su ciclo' : ''}</p>
     </div>
   </div>`;
 }
@@ -460,7 +463,7 @@ function famEventos() {
     delete v.cachimbos[+i].nuevo;
     famCambio();
     if (k === 'pos') { document.querySelectorAll(`#famPv${i} img[data-base]`).forEach(im => { im.style.objectPosition = 'center ' + el.value + '%'; }); return; }
-    if (k === 'carrera' || k === 'bloque' || k === 'puesto' || k === 'nombre' || k === 'buho') famPista(+i);
+    if (k === 'carrera' || k === 'bloque' || k === 'puesto' || k === 'nombre' || k === 'buho' || k === 'tipo') famPista(+i);
     if (k === 'ciclo') pintarFamilia();
   }));
   body.querySelectorAll('.fam-car').forEach(inp => {
@@ -564,6 +567,7 @@ async function guardarFamilia() {
     if (pt > 0) o.puntaje = Math.round(pt * 1000) / 1000;
     if (/^[ABCD]$/.test(x.bloque)) o.bloque = x.bloque;
     if (x.buho === 'nova' || x.buho === 'astra') o.buho = x.buho;
+    if (x.tipo === 'carrera') o.tipo = 'carrera';
     if (t(x.foto)) o.foto = t(x.foto);
     return o;
   }).filter(o => o.nombre || o.carrera || o.foto);
@@ -576,9 +580,10 @@ async function guardarFamilia() {
   // En un mismo ciclo no se repiten puestos ni nombres
   const visto = {};
   v.cachimbos.forEach(o => {
-    const kn = o.ciclo + '|' + o.nombre.toLowerCase(), kp = o.ciclo + '|#' + o.puesto;
+    const kn = o.ciclo + '|' + o.nombre.toLowerCase(), kp = o.ciclo + '|' + (o.tipo === 'carrera' ? 'c:' + o.carrera.toLowerCase() : 'general') + '|#' + o.puesto;
     if (visto[kn]) err.push(o.nombre + ' está dos veces en ' + o.ciclo + '.');
-    if (o.puesto && visto[kp]) err.push('En ' + o.ciclo + ' hay dos con el puesto ' + o.puesto + ': ' + visto[kp] + ' y ' + o.nombre + '.');
+    if (o.puesto && visto[kp]) err.push('En ' + o.ciclo + (o.tipo === 'carrera' ? ' (' + o.carrera + ')' : ' (cómputo general)') + ' hay dos con el puesto ' + o.puesto + ': ' + visto[kp] + ' y ' + o.nombre + '.');
+    if (o.tipo === 'carrera' && !o.puesto) err.push(o.nombre + ': pon el puesto que ocupó en su carrera.');
     visto[kn] = 1; if (o.puesto) visto[kp] = o.nombre;
   });
   const caja = $('famErr');
