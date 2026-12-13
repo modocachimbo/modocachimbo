@@ -430,7 +430,7 @@ html.arcade-si .tabbar .solo-sin-arcade { display: none !important; }
 .nav a.arcade svg { color: #A35CFF; }
 html:not(.arcade-si) .solo-beta { display: none !important; }
 .nav a.fam { color: var(--texto); }
-.nav a.fam svg { color: var(--amarillo); }
+.nav a.fam svg, .tabbar a.fam svg { color: var(--amarillo); }
 .nav a.lab { color: var(--texto); }
 .nav a.lab svg { color: var(--lima); }
 .nav a.lab .nv-nuevo { background: var(--lima); color: var(--sobre-lima); }
@@ -1317,6 +1317,8 @@ button.juego { width: 100%; text-align: left; font: inherit; color: #fff; }
   .rango .em { width: 36px; margin: 0; }
   .rango b { white-space: nowrap; }
   .rango > span:last-child { min-width: 0; }
+  /* La barra de rango llega hasta el borde derecho (antes se cortaba antes de la columna de botones) */
+  .rango { right: 0; z-index: 3; }
 }
 
 /* Tops: estado vacío y tu fila */
@@ -2079,8 +2081,8 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <nav class="tabbar disp" aria-label="Principal">
   <a href="#top" aria-current="page"><svg class="ic"><use href="#i-casa"/></svg>Inicio</a>
   <button type="button" data-hoja="cursos"><svg class="ic"><use href="#i-libro"/></svg>Cursos</button>
-  <a href="duelo.html" class="duelo solo-sin-arcade"><i><svg class="ic"><use href="#i-espadas"/></svg></i><span>Duelo</span></a>
-  <a href="arcade.html" class="duelo arcade"><i><svg class="ic"><use href="#i-mando"/></svg></i><span>Arcade</span></a>
+  <!-- Duelo y Arcade ya tienen su tarjeta en el inicio: en su lugar va Familia (antes solo se llegaba bajando hasta el final) -->
+  <a href="familia.html" class="fam"><svg class="ic"><use href="#i-familia"/></svg>Familia</a>
   <a href="coleccion.html"><svg class="ic"><use href="#i-cofre"/></svg>Colección</a>
   <a href="perfil.html"><svg class="ic"><use href="#i-persona"/></svg>Perfil<b class="am-bdg" data-am-bdg hidden></b></a>
 </nav>
