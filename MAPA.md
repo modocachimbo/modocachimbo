@@ -3,6 +3,29 @@
 Índice corto para no abrir archivos a ciegas. Web estática (GitHub Pages) + Supabase.
 Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 
+## Cómo usar este mapa (ahorra tokens)
+- Busca aquí la tarea → abre solo esos archivos. Los .html grandes (index 210 KB, duelo 450 KB,
+  simulacro 255 KB, clanes 210 KB, perfil 160 KB, islas-del-saber 165 KB) se leen por trozos:
+  `grep -n` primero y luego solo las líneas que hacen falta.
+- Nunca leer enteros: */data/*.json (preguntas), assets/img/, assets/buho/*-datos.js (capas), supabase/ completo.
+- Casi todos los JS empiezan con un comentario `/* Modo Cachimbo · … */` que dice qué hacen: `head -15` basta.
+
+## Cómo fluye la información
+- Web estática en GitHub Pages (CNAME, _config.yml publica .well-known/ para la app Android).
+- El panel (panel/index.html) guarda cambios haciendo commits por la API de GitHub a main
+  (commits «Panel: …»): preguntas en <curso>/<sección>/data/*.json, imágenes en assets/img/.
+- Cuentas, XP, duelos, clanes, tienda, Yape → Supabase (claves públicas en assets/mc-config.js).
+- .github/workflows/republicar.yml — Vigilante: cada 10 min republica Pages si quedó atrasado.
+
+## Formato de datos (para no abrir los JSON)
+- <curso>/<sección>/data/manifest.json — `[{id:"2027-I", label, temas}]` ciclos de esa sección.
+- <curso>/<sección>/data/<ciclo>.json — `[{num, name, questions:[{text, topic, options:[{letter,text}], …, res?}]}]`
+  (texto con LaTeX `$$…$$`; `res` = resolución del Búho tutor {rapido, pasos, cero}).
+- examenes/<tipo>/data/<ciclo>.json — `[{num, asignatura, tema, topic, text, options}]`.
+- biologia/teoria/ — teoría interactiva: index.json (lista) + <codigo>.json.
+- assets/arcade-retos/<curso>-<nivel>-<tema>.json — retos de un nivel del Arcade.
+- assets/ayuda.json, tutorial.json, alertas.json — textos de Ayuda, Tutorial y Alertas (los edita el panel).
+
 ## Páginas (raíz)
 - index.html — Inicio (lógica en assets/inicio.js)
 - perfil.html — Mi perfil · amigos.html — Amigos · coleccion.html — Mi colección
@@ -10,14 +33,16 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - descargas.html — Descargas PDF · biblioteca.html — Biblioteca
 - duelo.html — Duelos (crear, unirse, cartas) · simulacro.html — Simulacro (ranking, escáner de ficha, Ver errores)
 - clanes.html — Clanes · sala-clan.html — Sala de clan · guerra.html — Guerra de clanes
-- arcade.html — Arcade (mapa de niveles) · arcade-retos.html — Retos de un nivel
+- arcade.html — Arcade: lobby V13 (beta, fondos en assets/lobby-v13/) · islas-del-saber.html — mapa de
+  niveles anterior (Islas del Saber), enlazado desde arcade.html · arcade-retos.html — Retos de un nivel
 - repaso-mixto.html — Repaso mixto por ciclos · falladas.html — Repasar mis falladas
 - tarjetas.html — Flashcards · vocabulario.html — Vocabulario · teoria.html — Teoría interactiva
 - ordinario.html — Modo Ordinario (beta) · tema-ord.html — Tema Ordinario · temas-fijos.html — Temas fijos
 - vocacional.html — Test vocacional · ayuda.html — Ayuda · privacidad.html · offline.html — Sin conexión
 - laboratorio.html — Catálogo del Laboratorio; lab-*.html — un simulador cada uno: atomo, balanceo,
   celula, circuito, funciones, mitosis, mru, optica, parabolico, plano-inclinado, punnett, tabla, triangulos, trigo
-- sw.js — Service worker (app instalable, caché)
+- sw.js — Service worker (app instalable, caché) · manifest.webmanifest — datos de la app instalable
+- .well-known/assetlinks.json — vínculo con la app Android · CLAUDE.md — reglas para Claude
 
 ## Cursos y áreas (generados desde plantilla)
 - assets/plantilla/ — PLANTILLA de cada curso ({{AREA}}, {{NOMBRE}}). Un cambio de curso va aquí y en cada <curso>/.
@@ -127,9 +152,13 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/vocacional-ilus.js — Test vocacional: una ilustración por pregunta (mismo orden que
 - assets/vocacional.js — Test vocacional (modelo RIASEC de Holland)
 - assets/yape-plan.js — Comprar un plan con Yape (solo web)
+- assets/buho.js — búho con emociones junto al saludo (MCBuho) · assets/buho-tutor.js — «Búho tutor»:
+  resolución guardada de cada pregunta (q.res), en modo estudio y tras responder
 - assets/buho/ — mascota animada: buho-vivo.js (motor), escena.js/.css (pantallas inicio/final),
   buho.css (generado), *-datos.js = capas de cada skin (Nova, Astra y sus aspectos)
 - assets/laboratorio/ — datos: celula-animal.js, celula-vegetal.js, tabla-datos.js (118 elementos)
+- Imágenes: assets/img/<curso|examen-…>/<ciclo>/ (preguntas, las sube el panel), icons/, rangos/, pines/,
+  cartas/, cofres/, diamantes/, titulos/, top/, temporadas/t1–t5/, app/ — solo imágenes, no abrir
 - assets/temas/halloween.js — temática Halloween · assets/temas-fijos/datos.js — Temas fijos (beta)
 
 ## Panel (panel/)
