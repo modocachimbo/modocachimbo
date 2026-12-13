@@ -84,6 +84,18 @@ const FAM_BASE = {
   .fam-modal iframe { flex: 1; width: 100%; max-width: 1280px; border: 2px solid #2F284E; border-radius: 14px; background: #0B0818; transition: max-width .2s; }
   .fam-modal.cel iframe { max-width: 390px; }
   .fam-error { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: #3A1414; border: 2px solid #A33; color: #FFD0D0; font: 800 13px/1.5 Nunito, sans-serif; }
+  .fam-car { background-image: linear-gradient(45deg, transparent 50%, #777 50%), linear-gradient(135deg, #777 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 28px; }
+  .fam-pop { position: fixed; z-index: 9500; max-height: min(420px, 60vh); overflow: auto; background: #151127; border: 2px solid #2F284E; border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.55); padding: 6px; overscroll-behavior: contain; }
+  .fam-pop h5 { --c: #A99FC8; position: sticky; top: -6px; display: flex; align-items: center; gap: 8px; margin: 0 -6px; padding: 10px 12px 8px; background: #151127; font: 900 11.5px Nunito, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--c); border-bottom: 1px solid #221C3C; }
+  .fam-pop h5 b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--c); color: #120e22; font-size: 11px; letter-spacing: 0; }
+  .fam-pop h5 small { margin-left: auto; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--text-dim); }
+  .fam-pop button { --c: #A99FC8; display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 9px; background: none; color: var(--text); font: 700 14px Nunito, sans-serif; text-align: left; cursor: pointer; }
+  .fam-pop button::before { content: ""; width: 4px; height: 18px; border-radius: 3px; background: var(--c); flex: none; opacity: .55; }
+  .fam-pop button:hover, .fam-pop button.on { background: color-mix(in srgb, var(--c) 16%, transparent); }
+  .fam-pop button.on::before, .fam-pop button:hover::before { opacity: 1; }
+  .fam-pop button.sel { color: var(--c); font-weight: 900; }
+  .fam-pop mark { background: none; color: var(--c); font-weight: 900; }
+  .fam-pop .fam-nada { padding: 12px; font: 700 13px Nunito, sans-serif; color: var(--text-dim); }
   .fam-pista { font: 800 11.5px Nunito, sans-serif; color: var(--text-dim); margin-top: 6px; }
   .fam-pista i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
   @media (max-width: 760px) {
@@ -175,6 +187,7 @@ function famCampo(id, label, valor, tipo, ph) {
 }
 
 function pintarFamilia() {
+  famPopCerrar();
   const v = FAM.v, p = v.proyecto, c = v.ceo, ft = $('famBody').dataset.ft || 'proyecto';
   const fotoCeo = c.foto ? famSrc(c.foto) : '../assets/familia/ceo.webp';
   $('famBody').dataset.ft = ft;
@@ -249,7 +262,7 @@ function pintarFamilia() {
       <div style="margin-top:14px"><button class="btn-main" type="button" id="famAgregar">+ Agregar cachimbo</button></div>
     </div>
     <datalist id="famCiclos">${famCiclos().map(x => `<option value="${esc(x)}">`).join('')}</datalist>
-    <datalist id="famCarreras">${window.MCCarreras ? MCCarreras.bloques.flatMap(b => b.carreras).map(x => `<option value="${esc(x)}">`).join('') : ''}</datalist>`;
+`;
   famEventos();
 }
 
@@ -281,7 +294,7 @@ function famFila(x, i) {
     <div>
       <div class="fam-ca-g">
         <div><label>Nombre y apellidos</label><input class="inp" data-ca="${i}.nombre" value="${esc(x.nombre)}" placeholder="Nombre Apellido"></div>
-        <div><label>Carrera</label><input class="inp" data-ca="${i}.carrera" value="${esc(x.carrera)}" list="famCarreras" placeholder="Escribe y elige de la lista"></div>
+        <div><label>Carrera</label><input class="inp fam-car" data-ca="${i}.carrera" value="${esc(x.carrera)}" placeholder="Busca o elige la carrera" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"></div>
         <div><label>Ciclo</label><input class="inp" data-ca="${i}.ciclo" value="${esc(x.ciclo)}" list="famCiclos" placeholder="2027-I"></div>
       </div>
       <div class="fam-ca-g2">
@@ -319,6 +332,77 @@ function famListaHtml() {
   return orden.map(i => famFila(v.cachimbos[i], i)).join('');
 }
 
+/* ---------- Selector de carrera: agrupado por bloque, con sus colores ---------- */
+const FAM_POP = { el: null, inp: null, items: [], on: -1 };
+function famQuitarTilde(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function famPopPintar() {
+  const inp = FAM_POP.inp, M = window.MCCarreras;
+  if (!inp || !M) return;
+  const q = famQuitarTilde(inp.value.trim()), actual = famQuitarTilde(inp.value.trim());
+  FAM_POP.items = []; FAM_POP.on = -1;
+  let html = '';
+  M.bloques.forEach(b => {
+    const col = FAM_BLOQUE[b.id] ? FAM_BLOQUE[b.id][1] : '#A99FC8';
+    // Si lo escrito ya es una carrera exacta, se muestra todo para poder cambiarla
+    const exacta = M.bloques.some(x => x.carreras.some(k => famQuitarTilde(k) === actual));
+    const lista = b.carreras.filter(k => !q || exacta || famQuitarTilde(k).indexOf(q) >= 0);
+    if (!lista.length) return;
+    html += `<h5 style="--c:${col}"><b>${esc(b.id)}</b>${esc(b.nombre)}<small>${lista.length}</small></h5>`;
+    lista.forEach(k => {
+      const n = FAM_POP.items.length, nk = famQuitarTilde(k), p = q && !exacta ? nk.indexOf(q) : -1;
+      const txt = p >= 0 ? esc(k.slice(0, p)) + '<mark>' + esc(k.slice(p, p + q.length)) + '</mark>' + esc(k.slice(p + q.length)) : esc(k);
+      FAM_POP.items.push(k);
+      html += `<button type="button" role="option" data-n="${n}" style="--c:${col}" class="${nk === actual ? 'sel' : ''}"><span>${txt}</span></button>`;
+    });
+  });
+  FAM_POP.el.innerHTML = html || '<div class="fam-nada">No está en la lista de la UNJFSC. Puedes dejarla así y elegir el bloque a mano.</div>';
+  famPopUbicar();
+  const sel = FAM_POP.el.querySelector('.sel');
+  if (sel) sel.scrollIntoView({ block: 'center' });
+}
+function famPopUbicar() {
+  const r = FAM_POP.inp.getBoundingClientRect(), el = FAM_POP.el, abajo = innerHeight - r.bottom;
+  el.style.left = Math.max(8, Math.min(r.left, innerWidth - Math.max(r.width, 300) - 8)) + 'px';
+  el.style.width = Math.max(r.width, 300) + 'px';
+  if (abajo < 260 && r.top > abajo) { el.style.top = ''; el.style.bottom = (innerHeight - r.top + 6) + 'px'; el.style.maxHeight = Math.min(420, r.top - 16) + 'px'; }
+  else { el.style.bottom = ''; el.style.top = (r.bottom + 6) + 'px'; el.style.maxHeight = Math.min(420, abajo - 16) + 'px'; }
+}
+function famPopAbrir(inp) {
+  if (!FAM_POP.el) {
+    FAM_POP.el = document.createElement('div'); FAM_POP.el.className = 'fam-pop'; FAM_POP.el.setAttribute('role', 'listbox');
+    FAM_POP.el.addEventListener('mousedown', e => e.preventDefault()); // que el campo no pierda el foco
+    FAM_POP.el.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) famPopElegir(+b.dataset.n); });
+    addEventListener('resize', () => { if (FAM_POP.inp) famPopUbicar(); });
+    addEventListener('scroll', () => { if (FAM_POP.inp) famPopUbicar(); }, true);
+  }
+  FAM_POP.inp = inp; inp.setAttribute('aria-expanded', 'true');
+  document.body.appendChild(FAM_POP.el);
+  famPopPintar();
+}
+function famPopCerrar() {
+  if (FAM_POP.inp) FAM_POP.inp.setAttribute('aria-expanded', 'false');
+  FAM_POP.inp = null;
+  if (FAM_POP.el) FAM_POP.el.remove();
+}
+function famPopElegir(n) {
+  const inp = FAM_POP.inp, k = FAM_POP.items[n];
+  if (!inp || k == null) return;
+  inp.value = k;
+  inp.dispatchEvent(new Event('input', { bubbles: true }));
+  famPopCerrar();
+}
+function famPopTecla(e) {
+  if (!FAM_POP.inp) { if (e.key === 'ArrowDown') { famPopAbrir(e.target); e.preventDefault(); } return; }
+  const n = FAM_POP.items.length;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if (!n) return;
+    FAM_POP.on = (FAM_POP.on + (e.key === 'ArrowDown' ? 1 : -1) + n) % n;
+    FAM_POP.el.querySelectorAll('button[data-n]').forEach(b => b.classList.toggle('on', +b.dataset.n === FAM_POP.on));
+    const b = FAM_POP.el.querySelector('button.on'); if (b) b.scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter') { if (FAM_POP.on >= 0) { e.preventDefault(); famPopElegir(FAM_POP.on); } }
+  else if (e.key === 'Escape') famPopCerrar();
+}
+
 function famEventos() {
   const body = $('famBody'), v = FAM.v;
   body.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => {
@@ -341,6 +425,13 @@ function famEventos() {
     if (k === 'pos') { document.querySelectorAll(`#famPv${i} img[data-base]`).forEach(im => { im.style.objectPosition = 'center ' + el.value + '%'; }); return; }
     if (k === 'carrera' || k === 'bloque' || k === 'puesto' || k === 'nombre') famPista(+i);
   }));
+  body.querySelectorAll('.fam-car').forEach(inp => {
+    inp.addEventListener('focus', () => famPopAbrir(inp));
+    inp.addEventListener('click', () => { if (FAM_POP.inp !== inp) famPopAbrir(inp); });
+    inp.addEventListener('input', () => { if (FAM_POP.inp === inp) famPopPintar(); });
+    inp.addEventListener('keydown', famPopTecla);
+    inp.addEventListener('blur', () => setTimeout(() => { if (FAM_POP.inp === inp && document.activeElement !== inp) famPopCerrar(); }, 120));
+  });
   body.querySelectorAll('[data-fc]').forEach(b => b.addEventListener('click', () => { FAM.filtro = b.dataset.fc; pintarFamilia(); }));
   body.querySelectorAll('[data-foto]').forEach(b => b.addEventListener('click', () => famElegirFoto(b.dataset.foto)));
   body.querySelectorAll('[data-sinfoto]').forEach(b => b.addEventListener('click', () => { v.cachimbos[+b.dataset.sinfoto].foto = ''; famCambio(); pintarFamilia(); }));
