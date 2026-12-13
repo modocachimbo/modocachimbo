@@ -70,6 +70,8 @@ const FAM_BASE = {
   .fam-pv-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 88%); mask-image: linear-gradient(180deg, #000 45%, transparent 88%); }
   .fam-pv-card img.buho-pre { inset: auto; top: 6%; left: -30%; width: 160%; height: auto; object-fit: contain; -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 70%); mask-image: linear-gradient(180deg, #000 45%, transparent 70%); }
   .fam-pv-podio img.buho-pre { top: 6%; height: 135%; object-fit: contain; object-position: center top; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 92%); mask-image: linear-gradient(180deg, #000 55%, transparent 92%); }
+  .fam-chips { align-items: center; }
+  .fam-chips button.fam-agregar { margin-left: auto; padding: 10px 18px; border: 0; border-radius: 12px; color: #0e0e0e; background: var(--accent, #C6E000); font-size: 14px; }
   .fam-nuevo { border-style: dashed !important; color: #C6E000 !important; }
   .fam-ciclo-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding: 12px; border-radius: 14px; background: #110D20; border: 2px solid #2F284E; }
   .fam-ciclo-form[hidden] { display: none; }
@@ -321,7 +323,6 @@ function pintarFamilia() {
       <p class="hint" style="margin:0">Cada cachimbo tiene dos puestos: en su carrera y en el cómputo general (si salió en él). El 1.° y 2.° del cómputo general salen en el podio animado. El color de la tarjeta sale del bloque de la carrera; si no la reconoce, elige el bloque a mano. Sin foto sale un búho. Foto vertical (3:4), de preferencia con fondo blanco o PNG sin fondo.</p>
       ${famChips()}
       <div id="famLista">${famListaHtml()}</div>
-      <div style="margin-top:14px"><button class="btn-main" type="button" id="famAgregar">+ Agregar cachimbo</button></div>
     </div>
 `;
   famEventos();
@@ -386,7 +387,7 @@ function famChips() {
   for (let a = y - 2; a <= y + 4; a++) anios.push(a);
   return `<div class="fam-chips">${cs.length ? `<button type="button" data-fc="" class="${FAM.filtro ? '' : 'on'}">Todos (${FAM.v.cachimbos.length})</button>` : ''}` +
     cs.map(c => `<button type="button" data-fc="${esc(c)}" class="${FAM.filtro === c ? 'on' : ''}">${esc(c)} (${n(c)})</button>`).join('') +
-    `<button type="button" class="fam-nuevo" id="famNuevoCiclo">+ Nuevo ciclo</button></div>
+    `<button type="button" class="fam-nuevo" id="famNuevoCiclo">+ Nuevo ciclo</button><button class="btn-main fam-agregar" type="button" id="famAgregar">+ Agregar cachimbo</button></div>
     <div class="fam-ciclo-form" id="famCicloForm" hidden>
       <b>Crear ciclo académico</b>
       <select class="inp" id="famCicloAnio" aria-label="Año">${anios.map(a => `<option${a === y + 1 ? ' selected' : ''}>${a}</option>`).join('')}</select>
