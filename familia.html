@@ -93,14 +93,30 @@
   .buscar input:focus { border-color: var(--l); }
   .buscar svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 20px; height: 20px; color: var(--d); }
   .cuenta { color: var(--d); font-weight: 800; margin-bottom: 12px; }
-  .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
-  .cach { background: var(--s); border: 2px solid var(--b); border-bottom-width: 4px; border-radius: 18px; padding: 20px 12px 16px; text-align: center; transition: transform .15s, border-color .15s; }
-  .cach:hover { transform: translateY(-3px); border-color: rgba(198,224,0,.55); }
-  .cach .av { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; font: 900 28px Nunito, sans-serif; color: #141a00; overflow: hidden; border: 3px solid rgba(255,255,255,.12); }
-  .cach .av img { width: 100%; height: 100%; object-fit: cover; }
-  .cach h4 { font-size: 16px; line-height: 1.25; }
-  .cach p { font-size: 13px; color: var(--d); margin-top: 4px; }
-  .cach .ci { display: inline-block; margin-top: 8px; font-size: 12px; background: var(--s2); border-radius: 8px; padding: 2px 9px; color: var(--l); font-weight: 900; }
+  .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 16px; }
+  /* Tarjeta MVP (estilo torneo) */
+  .mvp { --c: var(--l); position: relative; aspect-ratio: 3 / 4.1; border-radius: 18px; overflow: hidden; isolation: isolate;
+    background: radial-gradient(90% 60% at 50% 30%, color-mix(in srgb, var(--c) 35%, transparent), transparent 70%), linear-gradient(160deg, #2a1a52, #100c22 75%);
+    border: 2px solid color-mix(in srgb, var(--c) 55%, #2A2346); box-shadow: 0 10px 26px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.04); transition: transform .18s, box-shadow .18s; }
+  .mvp:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 16px 34px rgba(0,0,0,.5), 0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent), 0 0 30px color-mix(in srgb, var(--c) 35%, transparent); }
+  .mvp::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+    background: repeating-linear-gradient(115deg, transparent 0 18px, color-mix(in srgb, var(--c) 14%, transparent) 18px 20px); mask: linear-gradient(180deg, #000 10%, transparent 65%); }
+  .mvp .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .mvp .buho { position: absolute; left: 50%; top: 13%; translate: -50% 0; height: 52%; width: auto; filter: drop-shadow(0 12px 18px rgba(0,0,0,.5)); }
+  .mvp .sin-foto { position: absolute; left: 0; right: 0; top: 44%; text-align: center; font-size: 11px; font-weight: 900; letter-spacing: .1em; color: rgba(255,255,255,.35); text-transform: uppercase; }
+  .mvp .sello { position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 5px; padding: 4px 12px 4px 9px; font-size: 20px; line-height: 1; color: #2a1d00;
+    background: linear-gradient(180deg, #FFE27A, #FFB800); clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%); box-shadow: 0 4px 12px rgba(255,184,0,.45); }
+  .mvp .sello svg { width: 15px; height: 15px; }
+  .mvp .ciclo { position: absolute; top: 12px; right: 12px; padding: 3px 10px; border-radius: 99px; font: 900 12px Nunito, sans-serif; color: #fff; background: rgba(11,8,24,.7); border: 1.5px solid rgba(255,255,255,.18); backdrop-filter: blur(4px); }
+  .mvp .pie { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 14px; background: linear-gradient(180deg, transparent, rgba(8,6,18,.82) 38%, #08061a); }
+  .mvp .nombre { display: block; font-size: 27px; line-height: .92; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.4); }
+  .mvp .carrera { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-weight: 900; font-size: 13.5px; color: var(--c); }
+  .mvp .carrera svg { width: 16px; height: 16px; flex: none; }
+  .mvp .datos { display: flex; gap: 6px; margin-top: 9px; }
+  .mvp .datos span { flex: 1; padding: 5px 8px; border-radius: 9px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); font-size: 10.5px; font-weight: 800; color: var(--d); text-transform: uppercase; letter-spacing: .05em; }
+  .mvp .datos b { display: block; font: italic 900 19px/1.05 'Barlow Condensed', Nunito, sans-serif; color: #fff; letter-spacing: 0; }
+  .mvp.top1 { border-width: 3px; }
+  .mvp.top1 .sello { font-size: 22px; }
   .vacio { grid-column: 1 / -1; text-align: center; color: var(--d); padding: 30px; }
   .pronto { display: grid; justify-items: center; gap: 8px; padding: 34px 20px; background: var(--s); border: 2px dashed var(--b); border-radius: 22px; }
   .pronto img { height: 120px; width: auto; }
@@ -124,6 +140,8 @@
     .buscar { margin-left: 0; width: 100%; }
     .buscar input { width: 100%; }
     .grilla { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .mvp .nombre { font-size: 21px; }
+    .mvp .datos b { font-size: 16px; }
   }
 </style>
 </head>
@@ -202,10 +220,11 @@
    Familia Cachimbo · BORRADOR
    - Los cachimbos están aquí abajo mientras armamos la página.
      Después se cargarán desde el panel (Supabase).
-   - foto: dirección de la imagen (opcional; sin foto salen las iniciales).
+   - foto: dirección de la imagen (opcional; sin foto sale un búho).
    ========================================================= */
 var CACHIMBOS = [
-  // Ejemplo: { nombre: 'Nombre Apellido', carrera: 'Medicina Humana', ciclo: '2027-I', foto: 'assets/familia/nombre.webp' },
+  // Ejemplo: { nombre: 'Nombre Apellido', carrera: 'Medicina Humana', ciclo: '2027-I', puesto: 1, puntaje: 1520, foto: 'assets/familia/cachimbos/nombre.webp' },
+  // puesto, puntaje y foto son opcionales; sin foto sale un búho.
 ];
 
 (function () {
@@ -228,10 +247,10 @@ var CACHIMBOS = [
   addEventListener('hashchange', function () { abrir(location.hash.slice(1), true); scrollTo(0, 0); });
 
   // Mis cachimbos
-  var COLORES = ['#C6E000', '#1CB0F6', '#CE82FF', '#FF9600', '#FFC800', '#58CC02', '#FF4B4B'];
+  var COLORES = ['#C6E000', '#1CB0F6', '#CE82FF', '#FF9600', '#58CC02', '#FF4B4B'];
+  var POSES = ['nova-1', 'astra-1', 'nova-2', 'astra-2', 'nova-3', 'astra-3'];  // sin foto: sale un búho
   var ciclo = 'Todos', q = '';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function iniciales(n) { return String(n).replace(/[\[\]]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(function (p) { return p[0]; }).join('').toUpperCase(); }
   var ciclos = ['Todos'].concat(CACHIMBOS.map(function (c) { return c.ciclo; }).filter(function (c, i, a) { return a.indexOf(c) === i; }).sort().reverse());
   var cajaCiclos = document.getElementById('ciclos');
   function pintarCiclos() {
@@ -245,9 +264,20 @@ var CACHIMBOS = [
     });
     document.getElementById('cuenta').textContent = CACHIMBOS.length ? lista.length + (lista.length === 1 ? ' cachimbo' : ' cachimbos') : '';
     document.querySelector('#cachimbos .filtros').hidden = !CACHIMBOS.length;
-    document.getElementById('grilla').innerHTML = lista.length ? lista.map(function (c, i) {
-      var av = c.foto ? '<img src="' + esc(c.foto) + '" alt="" loading="lazy">' : esc(iniciales(c.nombre));
-      return '<div class="cach"><div class="av" style="background:' + COLORES[CACHIMBOS.indexOf(c) % COLORES.length] + '">' + av + '</div><h4>' + esc(c.nombre) + '</h4><p>Ingresó a ' + esc(c.carrera) + '</p><span class="ci">' + esc(c.ciclo) + '</span></div>';
+    document.getElementById('grilla').innerHTML = lista.length ? lista.map(function (c) {
+      var n = CACHIMBOS.indexOf(c);
+      var partes = String(c.nombre).trim().split(/\s+/);
+      var nombre = esc(partes[0]) + (partes.length > 1 ? '<br>' + esc(partes.slice(1).join(' ')) : '');
+      var imagen = c.foto
+        ? '<img class="foto" src="' + esc(c.foto) + '" alt="' + esc(c.nombre) + '" loading="lazy">'
+        : '<img class="buho" src="assets/buho/poses/' + POSES[n % POSES.length] + '.webp" alt="" loading="lazy">';
+      var datos = (c.puesto ? '<span>Puesto<b>#' + esc(c.puesto) + '</b></span>' : '') + (c.puntaje ? '<span>Puntaje<b>' + esc(c.puntaje) + '</b></span>' : '');
+      return '<article class="mvp' + (String(c.puesto) === '1' ? ' top1' : '') + '" style="--c:' + (String(c.puesto) === '1' ? '#FFC800' : COLORES[n % COLORES.length]) + '">' + imagen +
+        '<span class="sello bc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>MVP</span>' +
+        '<span class="ciclo">' + esc(c.ciclo) + '</span>' +
+        '<div class="pie"><b class="nombre bc">' + nombre + '</b>' +
+        '<span class="carrera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/></svg>' + esc(c.carrera) + '</span>' +
+        (datos ? '<div class="datos">' + datos + '</div>' : '') + '</div></article>';
     }).join('') : (CACHIMBOS.length ? '<div class="vacio">No hay cachimbos con ese filtro.</div>' : '<div class="vacio pronto"><img src="assets/buho/poses/nova-3.webp" alt="" width="120"><b class="bc">¡Pronto, nuestros primeros ingresantes!</b><span>Después del examen de admisión, aquí aparecerán los cachimbos de Modo Cachimbo que lograron su vacante. ¿Serás tú el primero?</span></div>');
   }
   pintarCiclos(); pintar();
