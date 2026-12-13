@@ -232,8 +232,8 @@
     pintar();
     oyentes.forEach(function (fn) { try { fn(estado); } catch (x) {} });
     (e.nuevas || []).forEach(function (t) { celebrar(t); });
-    // Todo lo que llegó junto va en un solo sobre (assets/sobre.js)
-    if (regs.length) sobre(regs);
+    // Los regalos ya no salen en pantalla: llegan al Buzón (assets/buzon.js; el servidor deja el mensaje)
+    if (regs.length) alBuzon(null);
     premioRango(+e.xp_semana || 0);
     // Rayos regalados: el contador del Arcade o del Laboratorio se pone al día
     if (window.MCRayos && regs.some(function (g) { return g.tipo === 'rayos'; })) MCRayos.estado();
@@ -758,7 +758,7 @@
     rpc('aviso_marcar', { p_clave: 'tpremio:' + sem, p_valor: k }).then(function (antes) { return Math.max(ya, antes == null ? -1 : +antes); }, function () { return ya; }).then(function (y) {
       if (k <= y) return false;
       ya = y;
-      return js(BASE + 'assets/coleccion.js?v=226', function () { return window.MCColeccion; }).then(function () { return true; });
+      return js(BASE + 'assets/coleccion.js?v=227', function () { return window.MCColeccion; }).then(function () { return true; });
     }).then(function (seguir) {
       if (!seguir || !window.MCColeccion) return;
       var C = window.MCColeccion, T = C.temporada && C.temporada(sem);
@@ -770,9 +770,16 @@
       if (!regs.length) return;
       regs[0].de = 'Temporada ' + T.nom;
       var que = (T.piezas || ['foto', 'banner', 'marco']).length > 2 ? 'foto de perfil, banner y marco' : 'foto de perfil y banner';
-      regs[0].nota = '¡Llegaste a ' + NOM_T[k] + '! Aquí está tu pack de la Temporada ' + T.nom + ': ' + que + '. Son tuyos para siempre. Póntelos en Mi colección.';
-      sobre(regs);
+      // Al Buzón (pestaña Sistema), sin abrir nada en pantalla
+      alBuzon({ titulo: '¡Llegaste a ' + NOM_T[k] + '!', de: 'Temporada ' + T.nom, origen: 'tp:' + sem + ':' + k,
+        cuerpo: '¡Llegaste a ' + NOM_T[k] + '! Aquí está tu pack de la Temporada ' + T.nom + ': ' + que + '. Son tuyos para siempre. Póntelos en Mi colección.',
+        adjuntos: regs.map(function (g) { return { tipo: 'item', id: g.item }; }) });
     }).catch(function () {});
+  }
+  // Buzón (assets/buzon.js): m = null solo vuelve a contar; si no, se anota ahí un premio de la web
+  function alBuzon(m) {
+    (window.MC_BUZON_COLA = window.MC_BUZON_COLA || []).push(m);
+    if (window.MCBuzon) MCBuzon.cola();
   }
   function sobre(regs) {
     guardarSobres(sobresGuardados().concat(regs));
@@ -787,7 +794,7 @@
     var ids = regs.filter(function (g) { return g.tipo === 'item' && g.item; }).map(function (g) { return g.item; });
     var pasos = [js(BASE + 'assets/sobre.js?v=7', function () { return window.MCSobre; })];
     // Los ítems: la colección se vuelve a pedir al toque (no los 10 min guardados)
-    if (ids.length) pasos.push(js(BASE + 'assets/coleccion.js?v=226', function () { return window.MCColeccion; })
+    if (ids.length) pasos.push(js(BASE + 'assets/coleccion.js?v=227', function () { return window.MCColeccion; })
       .then(function () { return MCColeccion.refrescar ? MCColeccion.refrescar() : null; }));
     var con = regs.filter(function (g) { return g.nota; })[0] || regs[0];
     Promise.all(pasos).then(function () {
@@ -820,7 +827,7 @@
     respuesta: respuesta, sumar: sumar, vidasInicio: vidasInicio, perder: perder, estado: function () { return estado; },
     infinito: function () { return esInf(estado); },
     alCambiar: function (fn) { oyentes.push(fn); if (estado) fn(estado); },
-    abrirMisiones: abrirMisiones, abrirCanje: abrirCanje, recargar: function () { return cargar(true); }, gasta: !!(PAG && PAG.gasta)
+    abrirMisiones: abrirMisiones, abrirCanje: abrirCanje, iconos: SVG, recargar: function () { return cargar(true); }, gasta: !!(PAG && PAG.gasta)
   };
 
   // Las píldoras se vuelven a poner si el menú de la cuenta se redibuja
@@ -846,8 +853,12 @@
       .subscribe(function (s) { enVivo = s === 'SUBSCRIBED'; });
   }, function () {});
   if (uid) setInterval(function () { if (!enVivo && document.visibilityState === 'visible') cargar(true); }, 90000);
-  // Un sobre que quedó sin abrir en una práctica sale en la próxima página
-  if (!PAG && uid) setTimeout(abrirSobre, 1500);
+  // Un sobre que quedó sin abrir (antes del Buzón) se pasa al Buzón en vez de salir en pantalla
+  if (uid && sobresGuardados().length) {
+    var viejos = sobresGuardados(); guardarSobres([]);
+    alBuzon({ titulo: '¡Te llegó un regalo!', de: (viejos.filter(function (g) { return g.de; })[0] || {}).de, cuerpo: (viejos.filter(function (g) { return g.nota; })[0] || {}).nota || '',
+      adjuntos: viejos.map(function (g) { return g.tipo === 'item' ? { tipo: 'item', id: g.item } : { tipo: g.tipo, cantidad: +g.cantidad || 0 }; }) });
+  }
   // Lo que quedó guardado sin internet se manda en cuanto hay conexión
   MCAuth.listo.then(function () { setTimeout(vaciarCola, 1500); }, function () {});
   window.addEventListener('online', function () { setTimeout(vaciarCola, 1000); });

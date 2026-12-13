@@ -464,14 +464,11 @@
     guardar(k, { fam: ahora });
     if (!nuevo) return;
     var c = CORONA[nuevo.f][nuevo.n];
-    function abrir() {
-      MCSobre.abrir({ regalos: [{ tipo: 'item', id: c }], de: 'Modo Cachimbo',
-        nota: '¡Cerraste la semana en el ' + PUESTO_TXT[nuevo.n] + ' puesto del Top global! Tu premio ya es tuyo para siempre. Si quieres lucirlo, póntelo en Mi colección → Pines.' });
-    }
-    setTimeout(function () {
-      if (window.MCSobre) return abrir();
-      var s = document.createElement('script'); s.src = BASE + 'assets/sobre.js?v=7'; s.onload = abrir; document.head.appendChild(s);
-    }, 1800);
+    // Al Buzón (assets/buzon.js, pestaña Sistema), sin abrir nada en pantalla
+    (window.MC_BUZON_COLA = window.MC_BUZON_COLA || []).push({ titulo: '¡Premio del Top global!', de: 'Modo Cachimbo', origen: 'corona:' + c + ':' + new Date().toISOString().slice(0, 10),
+      cuerpo: '¡Cerraste la semana en el ' + PUESTO_TXT[nuevo.n] + ' puesto del Top global! Tu premio ya es tuyo para siempre. Si quieres lucirlo, póntelo en Mi colección → Pines.',
+      adjuntos: [{ tipo: 'item', id: c }] });
+    if (window.MCBuzon) MCBuzon.cola();
   }
 
   // Volver a pedir lo tuyo ya (sin esperar los 10 min): al llegar un regalo

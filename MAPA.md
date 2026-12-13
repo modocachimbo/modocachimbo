@@ -51,6 +51,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/areas.css — estilos de la página (ver nombre)
 - assets/auth.js — Cuentas de alumnos (Supabase)
 - assets/avance.js — Avance del temario (Libros)
+- assets/buzon.js — Buzón (estilo correo de juego): sobre con globito junto a corazones y XP en todas las páginas con .mcu-user; ventana con pestañas Avisos (Panel → Buzón) y Sistema (regalos, compras, premios); Recoger / Borrar leídos; lo carga auth.js; SQL 202
 - assets/candado.js — Candados de los paquetes
 - assets/carreras.js — Carreras de la UNJFSC por bloque
 - assets/ciclo-etiqueta.js — Etiqueta «Gratis» / «Con código» en los ciclos
@@ -60,7 +61,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/claro.css — ===== Modo claro (mc-modo = claro, se elige en el inicio) ===== 
 - assets/claves-verificadas.js — Sello "Clave verificada" en los exámenes (Ordinario, CPU, Control)
 - assets/coleccion.js — Mi colección (lo que tienes y te pones)
-- assets/corazones.js — Corazones, misiones del día y XP
+- assets/corazones.js — Corazones, misiones del día y XP (los regalos y packs de temporada ya no salen en pantalla: van al Buzón)
 - assets/cursos.js — Registro de cursos (assets/cursos.json)
 - assets/datos-nuevo.js — «Completa tus datos» (solo en el inicio)
 - assets/descarga-pdf-anterior.js — RESPALDO del formato anterior del PDF (antes del 01/12/2026). No se carga en nin
@@ -110,7 +111,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/resenas.css — Reseñas (assets/resenas.js)
 - assets/resenas.js — Reseñas de la app
 - assets/siguiente-tema.js — «Siguiente tema» al terminar una práctica
-- assets/sobre.js — El sobre de regalo
+- assets/sobre.js — El sobre de regalo (animación que se ve al recoger en el Buzón)
 - assets/sonido.js — Sonidos (hechos con código, sin archivos de audio)
 - assets/suspension.js — Cuenta suspendida
 - assets/tarjeta-jugador.css — Tarjeta de jugador (grande) y fotos de alumnos
@@ -136,7 +137,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 ## Panel (panel/)
 - panel/index.html — Panel admin (menú y permisos) · panel/vista-alumno.html — vista previa del alumno
 - agenda-panel.js: Agenda (Alumnos) · alertas-panel.js: Alertas · alumnos-panel.js: Alumnos (cuentas de Supabase)
-- anuncios-panel.js: Anuncios flotantes (Web) · avance-panel.js: Avance del ciclo (Contenido) · biblioteca-panel.js: Biblioteca
+- anuncios-panel.js: Anuncios flotantes (Web) · avance-panel.js: Avance del ciclo (Contenido) · biblioteca-panel.js: Biblioteca · buzon-panel.js: Buzón (Web, solo admin): mensaje a todos, un alumno o un clan, con premio opcional; lista de enviados
 - ciclos-panel.js: Ciclos académicos (Contenido) · clanes-panel.js: Clanes (solo administradores) · codigos-panel.js: Códigos de acceso
 - cursos-panel.js: Cursos (crear, editar, ordenar, ocultar, años, Repaso y Fijas) · descargas-panel.js: Descargas PDF · equipo-panel.js: Ayudantes e Historial (solo el administrador) · familia-panel.js: Familia (Web, solo admin): proyecto, CEO con foto, ciclos académicos, cachimbos con fotos (o Nova/Astra), vista previa, «Limpiar» por fila y «Cancelar cambios» (vuelve a lo guardado y borra fotos no guardadas); en celular, barra de guardar fija abajo
 - examen-panel.js: Subir examen (Ordinario, CPU, Examen de control) y Mover examen (Editar → Examen) · fecha-panel.js: Calendario propio para los campos de fecha · ficha-panel.js: Ficha del alumno y Por vencer (Alumnos)
@@ -150,7 +151,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - simulacro-panel.js: Top 10 semanal del Simulacro (Alumnos) · subir.js: Subir tema · tarjetas-panel.js: Flashcards del profesor (Editar → tema → Tarjetas)
 - temas-fijos-panel.js: Temas fijos · tematicas-panel.js: Temáticas · teoria-panel.js: Teoría interactiva (CPU)
 - topxp-panel.js: Top de la semana (Alumnos) · tutorial-panel.js: Tutorial de primera visita · verificar-panel.js: Verificar claves (exámenes Ordinario, CPU, Control)
-- vista-alumno-panel.js: Vista del alumno al subir temas y exámenes · vocabulario-panel.js: Vocabulario (Razonamiento Verbal) · yape-panel.js: Recargas Yape
+- vista-alumno-panel.js: Vista del alumno al subir temas y exámenes · vocabulario-panel.js: Vocabulario (Razonamiento Verbal) · yape-panel.js: Recargas Yape («✉ Escribir al alumno» manda una nota a su Buzón)
 
 ## Supabase (supabase/)
 SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva usa el siguiente número.
@@ -172,5 +173,6 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
   referidos(191–193), permisos-ayudantes(194)
 - 200: volver a bajar gratis un simulacro ya descargado (pedir_descarga + descarga_repetible)
 - 201: ofertas y preventa de Planes/PDF sin redondeo a .90 (yape_plan_precio)
+- 202: Buzón (buzon_mensajes, buzon_estado; regalos y compras dejan su mensaje con triggers; buzon_enviar, buzon_recoger…)
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
