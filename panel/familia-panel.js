@@ -2,7 +2,7 @@
    Panel · Familia (Web) — solo admin
    Edita la página familia.html: El proyecto, Nuestro CEO (foto,
    datos, redes, mensaje) y Mis cachimbos (con foto, carrera, ciclo,
-   puesto y puntaje).
+   puesto en su carrera, puesto en el cómputo general y puntaje).
    Se guarda en Supabase (tabla ajustes, clave 'familia'; función
    guardar_ajuste de supabase/05-perfil-config.sql). Las fotos van al
    bucket 'recursos', carpeta familia/. Si nunca se guardó, se parte
@@ -59,7 +59,7 @@ const FAM_BASE = {
   .fam-ca:first-of-type { border-top: 0; }
   .fam-ca > div:last-child { flex: 1; min-width: 0; }
   .fam-ca-g { display: grid; grid-template-columns: 1.4fr 1.6fr .8fr; gap: 8px; }
-  .fam-ca-g2 { display: grid; grid-template-columns: .7fr .9fr 1.2fr auto; gap: 8px; margin-top: 8px; align-items: end; }
+  .fam-ca-g2 { display: grid; grid-template-columns: .9fr .9fr .8fr 1.2fr auto; gap: 8px; margin-top: 8px; align-items: end; }
   .fam-ca label { margin: 0 0 4px !important; }
   .fam-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 4px; }
   .fam-chips button { padding: 6px 14px; border-radius: 99px; border: 1.5px solid #2F284E; background: transparent; color: inherit; font: 800 13px Nunito, sans-serif; cursor: pointer; }
@@ -265,7 +265,7 @@ function pintarFamilia() {
 
     <div class="agp-form" data-ft="cachimbos">
       <h3>Mis cachimbos</h3>
-      <p class="hint" style="margin:0">Los de puesto 1 y 2 salen en el podio animado. El color de la tarjeta sale del bloque de la carrera; si no la reconoce, elige el bloque a mano. Sin foto sale un búho. Foto vertical (3:4), de preferencia con fondo blanco o PNG sin fondo.</p>
+      <p class="hint" style="margin:0">Cada cachimbo tiene dos puestos: en su carrera y en el cómputo general (si salió en él). El 1.° y 2.° del cómputo general salen en el podio animado. El color de la tarjeta sale del bloque de la carrera; si no la reconoce, elige el bloque a mano. Sin foto sale un búho. Foto vertical (3:4), de preferencia con fondo blanco o PNG sin fondo.</p>
       ${famChips()}
       <div id="famLista">${famListaHtml()}</div>
       <div style="margin-top:14px"><button class="btn-main" type="button" id="famAgregar">+ Agregar cachimbo</button></div>
@@ -282,9 +282,9 @@ function famColor(x) { const b = x.bloque || famBloqueAuto(x.carrera); return b 
 function famVistas(x, i) {
   const buho = `<img class="buho-pre" src="${famBuho(x, i)}" alt="">`;
   const img = base => x.foto ? `<img src="${esc(famSrc(x.foto))}" alt="" style="object-position:center ${famPos(x, base)}%" data-base="${base}">` : buho;
-  const top = String(x.puesto) === '1' || String(x.puesto) === '2';
+  const top = String(x.general) === '1' || String(x.general) === '2';
   return `<div><small>Tarjeta</small><div class="fam-pv-card" style="--c:${famColor(x)}">${img(20)}<b>${esc(x.nombre || 'Nombre')}</b></div></div>` +
-    (top ? `<div><small>Podio</small><div class="fam-pv-podio${String(x.puesto) === '2' ? ' plata' : ''}"><i>${esc(x.puesto)}°</i><span>${img(12)}</span><b>${esc(x.nombre || 'Nombre')}</b></div></div>` : '');
+    (top ? `<div><small>Podio</small><div class="fam-pv-podio${String(x.general) === '2' ? ' plata' : ''}"><i>${esc(x.general)}°</i><span>${img(12)}</span><b>${esc(x.nombre || 'Nombre')}</b></div></div>` : '');
 }
 // Ciclos de admisión: los creados con «+ Nuevo ciclo» y los que ya usan los cachimbos
 function famCiclos() {
@@ -311,7 +311,8 @@ function famFila(x, i) {
         })()}</select></div>
       </div>
       <div class="fam-ca-g2">
-        <div><label>Puesto</label><input class="inp" data-ca="${i}.puesto" value="${esc(x.puesto == null ? '' : x.puesto)}" inputmode="numeric" placeholder="—"></div>
+        <div><label>Puesto carrera</label><input class="inp" data-ca="${i}.puesto" value="${esc(x.puesto == null ? '' : x.puesto)}" inputmode="numeric" placeholder="—"></div>
+        <div><label>Puesto general</label><input class="inp" data-ca="${i}.general" value="${esc(x.general == null ? '' : x.general)}" inputmode="numeric" placeholder="Si salió"></div>
         <div><label>Puntaje</label><input class="inp" data-ca="${i}.puntaje" value="${esc(x.puntaje == null ? '' : x.puntaje)}" inputmode="decimal" placeholder="—"></div>
         <div><label>Bloque (color)</label><select class="inp" data-ca="${i}.bloque">
           <option value="">Automático${auto ? ' (' + auto + ')' : ''}</option>
@@ -319,7 +320,7 @@ function famFila(x, i) {
         </select></div>
         <button class="btn-ghost rojo" type="button" data-quitar="${i}">${FAM.quitar === i ? '¿Quitar? Toca otra vez' : 'Quitar'}</button>
       </div>
-      <p class="fam-pista"><i style="background:${famColor(x)}"></i>${b && FAM_BLOQUE[b] ? 'Bloque ' + b + ' · ' + FAM_BLOQUE[b][0] : 'Carrera no reconocida: elige el bloque o sale gris'}${String(x.puesto) === '1' || String(x.puesto) === '2' ? ' · va al podio de su ciclo' : ''}</p>
+      <p class="fam-pista"><i style="background:${famColor(x)}"></i>${b && FAM_BLOQUE[b] ? 'Bloque ' + b + ' · ' + FAM_BLOQUE[b][0] : 'Carrera no reconocida: elige el bloque o sale gris'}${String(x.general) === '1' || String(x.general) === '2' ? ' · ' + x.general + '.° del cómputo general: va al podio' : ''}</p>
     </div>
   </div>`;
 }
@@ -364,7 +365,7 @@ function famListaHtml() {
     .sort((a, b) => {
       const A = v.cachimbos[a], B = v.cachimbos[b], ca = String(A.ciclo || '').toUpperCase(), cb = String(B.ciclo || '').toUpperCase();
       if (!A.nombre && A.nuevo) return -1; if (!B.nombre && B.nuevo) return 1;
-      return (cb > ca) - (cb < ca) || (+A.puesto || 1e9) - (+B.puesto || 1e9);
+      return (cb > ca) - (cb < ca) || (+A.general || 1e9) - (+B.general || 1e9) || (+A.puesto || 1e9) - (+B.puesto || 1e9);
     });
   return orden.map(i => famFila(v.cachimbos[i], i)).join('');
 }
@@ -460,7 +461,7 @@ function famEventos() {
     delete v.cachimbos[+i].nuevo;
     famCambio();
     if (k === 'pos') { document.querySelectorAll(`#famPv${i} img[data-base]`).forEach(im => { im.style.objectPosition = 'center ' + el.value + '%'; }); return; }
-    if (k === 'carrera' || k === 'bloque' || k === 'puesto' || k === 'nombre' || k === 'buho') famPista(+i);
+    if (k === 'carrera' || k === 'bloque' || k === 'puesto' || k === 'general' || k === 'nombre' || k === 'buho') famPista(+i);
     if (k === 'ciclo') pintarFamilia();
   }));
   body.querySelectorAll('.fam-car').forEach(inp => {
@@ -492,7 +493,7 @@ function famEventos() {
     const ult = v.cachimbos[v.cachimbos.length - 1];
     const cs = famCiclos();
     if (!cs.length) { toast('Primero crea el ciclo académico (por ejemplo 2027-I)', true); famCicloForm(true); return; }
-    v.cachimbos.push({ nombre: '', carrera: '', ciclo: FAM.filtro || cs[0], puesto: '', puntaje: '', bloque: '', foto: '', nuevo: true });
+    v.cachimbos.push({ nombre: '', carrera: '', ciclo: FAM.filtro || cs[0], puesto: '', general: '', puntaje: '', bloque: '', foto: '', nuevo: true });
     famCambio(); pintarFamilia();
     const ins = document.querySelector(`[data-ca="${v.cachimbos.length - 1}.nombre"]`);
     if (ins) { ins.scrollIntoView({ block: 'center' }); ins.focus(); }
@@ -561,6 +562,8 @@ async function guardarFamilia() {
     if (isFinite(parseFloat(x.pos))) o.pos = Math.round(Math.max(0, Math.min(100, parseFloat(x.pos))));
     const pu = parseInt(x.puesto, 10), pt = parseFloat(String(x.puntaje).replace(',', '.'));
     if (pu > 0) o.puesto = pu;
+    const ge = parseInt(x.general, 10);
+    if (ge > 0) o.general = ge;
     if (pt > 0) o.puntaje = Math.round(pt * 1000) / 1000;
     if (/^[ABCD]$/.test(x.bloque)) o.bloque = x.bloque;
     if (x.buho === 'nova' || x.buho === 'astra') o.buho = x.buho;
@@ -576,10 +579,11 @@ async function guardarFamilia() {
   // En un mismo ciclo no se repiten puestos ni nombres
   const visto = {};
   v.cachimbos.forEach(o => {
-    const kn = o.ciclo + '|' + o.nombre.toLowerCase(), kp = o.ciclo + '|#' + o.puesto;
+    const kn = o.ciclo + '|' + o.nombre.toLowerCase(), kp = o.ciclo + '|' + o.carrera.toLowerCase() + '|#' + o.puesto, kg = o.ciclo + '|general|#' + o.general;
     if (visto[kn]) err.push(o.nombre + ' está dos veces en ' + o.ciclo + '.');
-    if (o.puesto && visto[kp]) err.push('En ' + o.ciclo + ' hay dos con el puesto ' + o.puesto + ': ' + visto[kp] + ' y ' + o.nombre + '.');
-    visto[kn] = 1; if (o.puesto) visto[kp] = o.nombre;
+    if (o.puesto && visto[kp]) err.push('En ' + o.carrera + ' (' + o.ciclo + ') hay dos con el puesto ' + o.puesto + ': ' + visto[kp] + ' y ' + o.nombre + '.');
+    if (o.general && visto[kg]) err.push('En el cómputo general de ' + o.ciclo + ' hay dos con el puesto ' + o.general + ': ' + visto[kg] + ' y ' + o.nombre + '.');
+    visto[kn] = 1; if (o.puesto) visto[kp] = o.nombre; if (o.general) visto[kg] = o.nombre;
   });
   const caja = $('famErr');
   if (err.length) {
