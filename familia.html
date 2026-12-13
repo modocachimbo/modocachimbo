@@ -104,9 +104,7 @@
   .mvp .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
   .mvp .buho { position: absolute; left: 50%; top: 13%; translate: -50% 0; height: 52%; width: auto; filter: drop-shadow(0 12px 18px rgba(0,0,0,.5)); }
   .mvp .sin-foto { position: absolute; left: 0; right: 0; top: 44%; text-align: center; font-size: 11px; font-weight: 900; letter-spacing: .1em; color: rgba(255,255,255,.35); text-transform: uppercase; }
-  .mvp .sello { position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 5px; padding: 4px 12px 4px 9px; font-size: 20px; line-height: 1; color: #2a1d00;
-    background: linear-gradient(180deg, #FFE27A, #FFB800); clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%); box-shadow: 0 4px 12px rgba(255,184,0,.45); }
-  .mvp .sello svg { width: 15px; height: 15px; }
+  .mvp .sello { position: absolute; top: 12px; left: 12px; padding: 4px 14px 4px 10px; font-size: 20px; line-height: 1; color: #141a00; background: var(--c); clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); }
   .mvp .ciclo { position: absolute; top: 12px; right: 12px; padding: 3px 10px; border-radius: 99px; font: 900 12px Nunito, sans-serif; color: #fff; background: rgba(11,8,24,.7); border: 1.5px solid rgba(255,255,255,.18); backdrop-filter: blur(4px); }
   .mvp .pie { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 14px; background: linear-gradient(180deg, transparent, rgba(8,6,18,.82) 38%, #08061a); }
   .mvp .nombre { display: block; font-size: 27px; line-height: .92; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.4); }
@@ -115,8 +113,36 @@
   .mvp .datos { display: flex; gap: 6px; margin-top: 9px; }
   .mvp .datos span { flex: 1; padding: 5px 8px; border-radius: 9px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); font-size: 10.5px; font-weight: 800; color: var(--d); text-transform: uppercase; letter-spacing: .05em; }
   .mvp .datos b { display: block; font: italic 900 19px/1.05 'Barlow Condensed', Nunito, sans-serif; color: #fff; letter-spacing: 0; }
-  .mvp.top1 { border-width: 3px; }
-  .mvp.top1 .sello { font-size: 22px; }
+  /* Podio: 1.er y 2.º puesto (cómputo general), animados */
+  .podio { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .podio:empty { display: none; }
+  .lugar { --m1: #FFE58A; --m2: #FFB800; --m3: #B97800; position: relative; border-radius: 24px; padding: 3px; isolation: isolate; overflow: hidden; }
+  .lugar.plata { --m1: #FFFFFF; --m2: #C9CFE0; --m3: #7D86A3; }
+  .lugar::before { content: ""; position: absolute; inset: -60%; z-index: -2; background: conic-gradient(from 0deg, var(--m3), var(--m1), var(--m2), var(--m3), var(--m1), var(--m3)); animation: girar 4s linear infinite; }
+  .top-in { position: relative; display: grid; grid-template-columns: 42% 1fr; height: 100%; min-height: 290px; border-radius: 21px; overflow: hidden;
+    background: radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--m2) 22%, transparent), transparent 60%), linear-gradient(150deg, #2a1a52, #0f0b22 70%); }
+  .top-foto { position: relative; overflow: hidden; background: linear-gradient(180deg, #e9e7f2, #bdb7d4); }
+  .top-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block; }
+  .top-foto img.buho { object-fit: contain; padding: 18px; background: linear-gradient(160deg, #2a1a52, #120d27); }
+  .top-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 48%, transparent 60%); transform: translateX(-120%); animation: brillo 3.4s ease-in-out infinite; }
+  .top-foto::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, transparent 70%, #160f30); pointer-events: none; }
+  .top-info { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 22px 24px 22px 18px; }
+  .top-num { position: absolute; right: 16px; bottom: -8px; font: italic 900 120px/1 'Barlow Condensed', sans-serif; color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--m2) 45%, transparent); pointer-events: none; }
+  .top-medalla { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 99px; color: #241800; font: 900 12px Nunito, sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+    background: linear-gradient(180deg, var(--m1), var(--m2)); box-shadow: 0 4px 16px color-mix(in srgb, var(--m2) 45%, transparent); }
+  .top-medalla svg { width: 18px; height: 18px; animation: latido 1.6s ease-in-out infinite; }
+  .top-nombre { margin-top: 12px; font-size: 42px; line-height: .9; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  .top-carrera { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 900; font-size: 16px; color: var(--m1); }
+  .top-carrera svg { width: 20px; height: 20px; flex: none; }
+  .top-datos { display: flex; gap: 8px; margin-top: 14px; }
+  .top-datos span { padding: 7px 12px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-size: 11px; font-weight: 800; color: var(--d); text-transform: uppercase; letter-spacing: .05em; }
+  .top-datos b { display: block; font: italic 900 24px/1.05 'Barlow Condensed', sans-serif; color: #fff; letter-spacing: 0; }
+  .chispa { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--m1); box-shadow: 0 0 10px var(--m1); opacity: 0; animation: chispa 3s ease-in-out infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @keyframes brillo { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+  @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+  @keyframes chispa { 0% { opacity: 0; transform: translateY(10px) scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-40px) scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .lugar::before, .top-foto::after, .top-medalla svg, .chispa { animation: none; } }
   .vacio { grid-column: 1 / -1; text-align: center; color: var(--d); padding: 30px; }
   .pronto { display: grid; justify-items: center; gap: 8px; padding: 34px 20px; background: var(--s); border: 2px dashed var(--b); border-radius: 22px; }
   .pronto img { height: 120px; width: auto; }
@@ -141,6 +167,14 @@
     .buscar input { width: 100%; }
     .grilla { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .mvp .nombre { font-size: 21px; }
+    .podio { grid-template-columns: 1fr; }
+    .top-in { grid-template-columns: 42% 1fr; min-height: 220px; }
+    .top-nombre { font-size: 26px; }
+    .top-info { padding: 16px 14px 16px 10px; }
+    .top-medalla { white-space: normal; font-size: 9.5px; padding: 5px 10px 5px 8px; }
+    .top-medalla svg { width: 14px; height: 14px; }
+    .top-datos b { font-size: 19px; }
+    .top-num { font-size: 80px; }
     .mvp .datos b { font-size: 16px; }
   }
 </style>
@@ -211,6 +245,7 @@
       <label class="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Busca por nombre o carrera" autocomplete="off" aria-label="Buscar cachimbo"></label>
     </div>
     <div class="cuenta" id="cuenta"></div>
+    <div class="podio" id="podio"></div>
     <div class="grilla" id="grilla"></div>
   </section>
 </div>
@@ -262,8 +297,27 @@ var CACHIMBOS = [
     var lista = CACHIMBOS.filter(function (c) {
       return (ciclo === 'Todos' || c.ciclo === ciclo) && (!q || (c.nombre + ' ' + c.carrera).toLowerCase().indexOf(q) >= 0);
     });
-    document.getElementById('cuenta').textContent = CACHIMBOS.length ? lista.length + (lista.length === 1 ? ' cachimbo' : ' cachimbos') : '';
+    var total = lista.length;
+    document.getElementById('cuenta').textContent = CACHIMBOS.length ? total + (total === 1 ? ' cachimbo' : ' cachimbos') : '';
     document.querySelector('#cachimbos .filtros').hidden = !CACHIMBOS.length;
+    // 1.er y 2.º puesto van al podio animado; el resto, en la grilla
+    var podio = lista.filter(function (c) { return String(c.puesto) === '1' || String(c.puesto) === '2'; })
+      .sort(function (a, b) { return (b.ciclo > a.ciclo) - (b.ciclo < a.ciclo) || a.puesto - b.puesto; });
+    lista = lista.filter(function (c) { return podio.indexOf(c) < 0; });
+    document.getElementById('podio').innerHTML = podio.map(function (c) {
+      var n = CACHIMBOS.indexOf(c), uno = String(c.puesto) === '1';
+      var partes = String(c.nombre).trim().split(/\s+/);
+      var nombre = esc(partes[0]) + (partes.length > 1 ? '<br>' + esc(partes.slice(1).join(' ')) : '');
+      var foto = c.foto ? '<img src="' + esc(c.foto) + '" alt="' + esc(c.nombre) + '">' : '<img class="buho" src="assets/buho/poses/' + POSES[n % POSES.length] + '.webp" alt="">';
+      var chispas = [12, 30, 52, 70, 88].map(function (x, k) { return '<i class="chispa" style="left:' + x + '%;bottom:' + (12 + k * 9) + '%;animation-delay:' + (k * .55) + 's"></i>'; }).join('');
+      return '<article class="lugar ' + (uno ? 'oro' : 'plata') + '"><div class="top-in"><div class="top-foto">' + foto + '</div>' +
+        '<div class="top-info"><span class="top-num">' + (uno ? '1°' : '2°') + '</span>' + chispas +
+        '<span class="top-medalla"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z"/><rect x="5" y="19" width="14" height="2" rx="1"/></svg>' + (uno ? '1.er' : '2.º') + ' puesto · Cómputo general</span>' +
+        '<b class="top-nombre bc">' + nombre + '</b>' +
+        '<span class="top-carrera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/></svg>' + esc(c.carrera) + '</span>' +
+        '<div class="top-datos"><span>Ciclo<b>' + esc(c.ciclo) + '</b></span>' + (c.puntaje ? '<span>Puntaje<b>' + esc(c.puntaje) + '</b></span>' : '') + '</div>' +
+        '</div></div></article>';
+    }).join('');
     document.getElementById('grilla').innerHTML = lista.length ? lista.map(function (c) {
       var n = CACHIMBOS.indexOf(c);
       var partes = String(c.nombre).trim().split(/\s+/);
@@ -271,14 +325,14 @@ var CACHIMBOS = [
       var imagen = c.foto
         ? '<img class="foto" src="' + esc(c.foto) + '" alt="' + esc(c.nombre) + '" loading="lazy">'
         : '<img class="buho" src="assets/buho/poses/' + POSES[n % POSES.length] + '.webp" alt="" loading="lazy">';
-      var datos = (c.puesto ? '<span>Puesto<b>#' + esc(c.puesto) + '</b></span>' : '') + (c.puntaje ? '<span>Puntaje<b>' + esc(c.puntaje) + '</b></span>' : '');
-      return '<article class="mvp' + (String(c.puesto) === '1' ? ' top1' : '') + '" style="--c:' + (String(c.puesto) === '1' ? '#FFC800' : COLORES[n % COLORES.length]) + '">' + imagen +
-        '<span class="sello bc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>MVP</span>' +
+      var datos = (c.puntaje ? '<span>Puntaje<b>' + esc(c.puntaje) + '</b></span>' : '');
+      return '<article class="mvp" style="--c:' + COLORES[n % COLORES.length] + '">' + imagen +
+        (c.puesto ? '<span class="sello bc">#' + esc(c.puesto) + '</span>' : '') +
         '<span class="ciclo">' + esc(c.ciclo) + '</span>' +
         '<div class="pie"><b class="nombre bc">' + nombre + '</b>' +
         '<span class="carrera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/></svg>' + esc(c.carrera) + '</span>' +
         (datos ? '<div class="datos">' + datos + '</div>' : '') + '</div></article>';
-    }).join('') : (CACHIMBOS.length ? '<div class="vacio">No hay cachimbos con ese filtro.</div>' : '<div class="vacio pronto"><img src="assets/buho/poses/nova-3.webp" alt="" width="120"><b class="bc">¡Pronto, nuestros primeros ingresantes!</b><span>Después del examen de admisión, aquí aparecerán los cachimbos de Modo Cachimbo que lograron su vacante. ¿Serás tú el primero?</span></div>');
+    }).join('') : (CACHIMBOS.length ? (podio.length ? '' : '<div class="vacio">No hay cachimbos con ese filtro.</div>') : '<div class="vacio pronto"><img src="assets/buho/poses/nova-3.webp" alt="" width="120"><b class="bc">¡Pronto, nuestros primeros ingresantes!</b><span>Después del examen de admisión, aquí aparecerán los cachimbos de Modo Cachimbo que lograron su vacante. ¿Serás tú el primero?</span></div>');
   }
   pintarCiclos(); pintar();
 })();
