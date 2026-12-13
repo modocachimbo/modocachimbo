@@ -1189,11 +1189,25 @@ html .cab .mcu-user .mcz-pill:active, html .cab .mcu-user .mcu-racha:active { bo
 /* Buzón (assets/buzon.js): el sobre con globito va junto a los cuadros.
    Tablet echada y PC chica: el saludo arriba y los cuadros, el sobre y la tarjeta en la fila de abajo (así entra todo) */
 @media (min-width: 901px) and (max-width: 1279px) {
-  .cab { flex-wrap: wrap; row-gap: 14px; }
+  .cab { flex-wrap: wrap; row-gap: 14px; min-width: 0; }
   .cab .der { flex: 1 1 100%; min-width: 0; }
   .cab .der [data-mc-auth] { flex: 1; }
   .cab .mcu-user { flex: 1; min-width: 0; }
   .cab .mcu-user .mcu-chip.mct { flex: 1 1 auto; min-width: 0; }
+}
+/* PC: con el sobre, la tarjeta del perfil se angosta lo que haga falta (no empuja la pantalla hacia la derecha) */
+@media (min-width: 1280px) {
+  .cab { min-width: 0; }
+  .cab .der { flex: 0 1 auto; min-width: 0; }
+  .cab .der [data-mc-auth], .cab .mcu-user { min-width: 0; }
+  .cab .mcu-user .mcu-chip.mct { flex: 0 1 320px; min-width: 200px; }
+  .cab .mcu-user .mcu-chip.mct .mct-tx { min-width: 0; }
+  .cab .mcu-user .mcu-chip.mct .mcu-nom { max-width: 100%; }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  html .cab .mcu-user { gap: 4px; }
+  html .cab .mcu-user .mcz-pill, html .cab .mcu-user .mcu-racha { margin-left: 16px; }
+  html .cab .mcu-user .mcz-pill.mcb-btn { margin-left: 6px; padding: 0 10px !important; }
 }
 /* Celular: el sobre a la derecha de la tarjeta (arriba), los cuadros siguen debajo */
 @media (max-width: 900px) {
