@@ -101,7 +101,9 @@
   .mvp:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 16px 34px rgba(0,0,0,.5), 0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent), 0 0 30px color-mix(in srgb, var(--c) 35%, transparent); }
   .mvp::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
     background: repeating-linear-gradient(115deg, transparent 0 18px, color-mix(in srgb, var(--c) 14%, transparent) 18px 20px); mask: linear-gradient(180deg, #000 10%, transparent 65%); }
-  .mvp .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .mvp .caja-foto { position: absolute; inset: 0; background: radial-gradient(70% 62% at 50% 38%, #FFFFFF 0%, #FFFFFF 44%, color-mix(in srgb, var(--c) 45%, #fff) 60%, color-mix(in srgb, var(--c) 65%, #3a1f80) 80%, #1a1236 100%); }
+  .mvp .caja-foto::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 18px, rgba(255,255,255,.16) 18px 20px); mask: linear-gradient(180deg, #000, transparent 60%); }
+  .mvp .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; mix-blend-mode: multiply; }
   .mvp .buho { position: absolute; left: 50%; top: 13%; translate: -50% 0; height: 52%; width: auto; filter: drop-shadow(0 12px 18px rgba(0,0,0,.5)); }
   .mvp .sin-foto { position: absolute; left: 0; right: 0; top: 44%; text-align: center; font-size: 11px; font-weight: 900; letter-spacing: .1em; color: rgba(255,255,255,.35); text-transform: uppercase; }
   .mvp .sello { position: absolute; top: 12px; left: 12px; padding: 4px 14px 4px 10px; font-size: 20px; line-height: 1; color: #141a00; background: var(--c); clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); }
@@ -121,11 +123,14 @@
   .lugar::before { content: ""; position: absolute; inset: -60%; z-index: -2; background: conic-gradient(from 0deg, var(--m3), var(--m1), var(--m2), var(--m3), var(--m1), var(--m3)); animation: girar 4s linear infinite; }
   .top-in { position: relative; display: grid; grid-template-columns: 42% 1fr; height: 100%; min-height: 290px; border-radius: 21px; overflow: hidden;
     background: radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--m2) 22%, transparent), transparent 60%), linear-gradient(150deg, #2a1a52, #0f0b22 70%); }
-  .top-foto { position: relative; overflow: hidden; background: linear-gradient(180deg, #e9e7f2, #bdb7d4); }
-  .top-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block; }
-  .top-foto img.buho { object-fit: contain; padding: 18px; background: linear-gradient(160deg, #2a1a52, #120d27); }
+  .top-foto { position: relative; overflow: hidden;
+    background: radial-gradient(62% 80% at 48% 42%, #FFFFFF 0%, #FFFFFF 46%, color-mix(in srgb, var(--m2) 70%, #fff) 64%, color-mix(in srgb, var(--m2) 55%, #5a2fb8) 82%, #3a1f80 100%); }
+  .top-foto::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: repeating-linear-gradient(115deg, transparent 0 22px, rgba(255,255,255,.18) 22px 24px), linear-gradient(90deg, transparent 55%, #1a1236 100%), linear-gradient(0deg, rgba(26,18,54,.55), transparent 35%); }
+  .top-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block; mix-blend-mode: multiply; }
+  .top-foto img.buho { object-fit: contain; padding: 18px; mix-blend-mode: normal; }
+  .top-foto:has(.buho) { background: radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--m2) 45%, #2a1a52), #120d27); }
   .top-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 48%, transparent 60%); transform: translateX(-120%); animation: brillo 3.4s ease-in-out infinite; }
-  .top-foto::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, transparent 70%, #160f30); pointer-events: none; }
   .top-info { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 22px 24px 22px 18px; }
   .top-num { position: absolute; right: 16px; bottom: -8px; font: italic 900 120px/1 'Barlow Condensed', sans-serif; color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--m2) 45%, transparent); pointer-events: none; }
   .top-medalla { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 99px; color: #241800; font: 900 12px Nunito, sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
@@ -323,7 +328,7 @@ var CACHIMBOS = [
       var partes = String(c.nombre).trim().split(/\s+/);
       var nombre = esc(partes[0]) + (partes.length > 1 ? '<br>' + esc(partes.slice(1).join(' ')) : '');
       var imagen = c.foto
-        ? '<img class="foto" src="' + esc(c.foto) + '" alt="' + esc(c.nombre) + '" loading="lazy">'
+        ? '<div class="caja-foto"><img class="foto" src="' + esc(c.foto) + '" alt="' + esc(c.nombre) + '" loading="lazy"></div>'
         : '<img class="buho" src="assets/buho/poses/' + POSES[n % POSES.length] + '.webp" alt="" loading="lazy">';
       var datos = (c.puntaje ? '<span>Puntaje<b>' + esc(c.puntaje) + '</b></span>' : '');
       return '<article class="mvp" style="--c:' + COLORES[n % COLORES.length] + '">' + imagen +
