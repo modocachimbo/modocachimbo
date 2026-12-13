@@ -104,6 +104,7 @@ const FAM_BASE = {
   .fam-pop button.sel { color: var(--c); font-weight: 900; }
   .fam-pop mark { background: none; color: var(--c); font-weight: 900; }
   .fam-pop .fam-nada { padding: 12px; font: 700 13px Nunito, sans-serif; color: var(--text-dim); }
+  .fam-acc { display: flex; gap: 8px; align-items: end; }
   .btn-ghost.rojo { color: #FF6B6B; border-color: rgba(255,107,107,.55); }
   .fam-pista { font: 800 11.5px Nunito, sans-serif; color: var(--text-dim); margin-top: 6px; }
   .fam-pista i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
@@ -346,7 +347,7 @@ function famFila(x, i) {
           <option value="">Automático${auto ? ' (' + auto + ')' : ''}</option>
           ${Object.keys(FAM_BLOQUE).map(k => `<option value="${k}"${x.bloque === k ? ' selected' : ''}>${k} · ${FAM_BLOQUE[k][0]}</option>`).join('')}
         </select></div>
-        <button class="btn-ghost rojo" type="button" data-quitar="${i}">${FAM.quitar === i ? '¿Quitar? Toca otra vez' : 'Quitar'}</button>
+        <div class="fam-acc"><button class="btn-ghost" type="button" data-limpiar="${i}" title="Borra lo escrito en esta fila">Limpiar</button><button class="btn-ghost rojo" type="button" data-quitar="${i}">${FAM.quitar === i ? '¿Quitar? Toca otra vez' : 'Quitar'}</button></div>
       </div>
       <p class="fam-pista"><i style="background:${famColor(x)}"></i>${b && FAM_BLOQUE[b] ? 'Bloque ' + b + ' · ' + FAM_BLOQUE[b][0] : 'Carrera no reconocida: elige el bloque o sale gris'}${String(x.general) === '1' || String(x.general) === '2' ? ' · ' + x.general + '.° del cómputo general: va al podio' : ''}</p>
     </div>
@@ -512,6 +513,13 @@ function famEventos() {
   body.querySelectorAll('[data-fc]').forEach(b => b.addEventListener('click', () => { FAM.filtro = b.dataset.fc; pintarFamilia(); }));
   body.querySelectorAll('[data-foto]').forEach(b => b.addEventListener('click', () => famElegirFoto(b.dataset.foto)));
   body.querySelectorAll('[data-sinfoto]').forEach(b => b.addEventListener('click', () => { v.cachimbos[+b.dataset.sinfoto].foto = ''; famCambio(); pintarFamilia(); }));
+  // Limpiar: vacía la fila (deja el ciclo) para escribir de nuevo
+  body.querySelectorAll('[data-limpiar]').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.limpiar, x = v.cachimbos[i];
+    v.cachimbos[i] = { nombre: '', carrera: '', ciclo: x.ciclo || '', puesto: '', general: '', puntaje: '', foto: '' };
+    FAM.quitar = null; famCambio(); pintarFamilia();
+    const n = document.querySelector('[data-ca="' + i + '.nombre"]'); if (n) n.focus();
+  }));
   body.querySelectorAll('[data-quitar]').forEach(b => b.addEventListener('click', () => {
     const i = +b.dataset.quitar;
     if (FAM.quitar !== i) { FAM.quitar = i; pintarFamilia(); return; }
