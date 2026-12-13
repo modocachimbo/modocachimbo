@@ -255,6 +255,7 @@
   </section>
 </div>
 
+<script src="assets/carreras.js"></script>
 <script>
 /* =========================================================
    Familia Cachimbo · BORRADOR
@@ -265,6 +266,7 @@
 var CACHIMBOS = [
   // Ejemplo: { nombre: 'Nombre Apellido', carrera: 'Medicina Humana', ciclo: '2027-I', puesto: 1, puntaje: 1520, foto: 'assets/familia/cachimbos/nombre.webp' },
   // puesto, puntaje y foto son opcionales; sin foto sale un búho.
+  // El color sale del bloque de la carrera (A azul, B lima, C morado, D naranja). Si no la reconoce, agrega bloque: 'A'.
 ];
 
 (function () {
@@ -287,7 +289,19 @@ var CACHIMBOS = [
   addEventListener('hashchange', function () { abrir(location.hash.slice(1), true); scrollTo(0, 0); });
 
   // Mis cachimbos
-  var COLORES = ['#C6E000', '#1CB0F6', '#CE82FF', '#FF9600', '#58CC02', '#FF4B4B'];
+  // Color de la tarjeta según el bloque de la carrera (mismo color que el curso que más pesa en ese bloque)
+  var COLOR_BLOQUE = { A: '#1CB0F6', B: '#C6E000', C: '#CE82FF', D: '#FF9600' };
+  function colorDe(c) {
+    var id = c.bloque, M = window.MCCarreras;
+    if (!id && M) {
+      var b = M.bloqueDe(c.carrera), n = M.norm(c.carrera);
+      if (!b && n) M.bloques.some(function (x) {
+        return x.carreras.some(function (k) { var m = M.norm(k); if (m.indexOf(n) === 0 || n.indexOf(m) === 0) { b = x; return true; } });
+      });
+      id = b && b.id;
+    }
+    return COLOR_BLOQUE[String(id || '').toUpperCase()] || '#A99FC8';
+  }
   var POSES = ['nova-1', 'astra-1', 'nova-2', 'astra-2', 'nova-3', 'astra-3'];  // sin foto: sale un búho
   var ciclo = 'Todos', q = '';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -331,7 +345,7 @@ var CACHIMBOS = [
         ? '<div class="caja-foto"><img class="foto" src="' + esc(c.foto) + '" alt="' + esc(c.nombre) + '" loading="lazy"></div>'
         : '<img class="buho" src="assets/buho/poses/' + POSES[n % POSES.length] + '.webp" alt="" loading="lazy">';
       var datos = '<span>Ciclo<b>' + esc(c.ciclo) + '</b></span>' + (c.puntaje ? '<span>Puntaje<b>' + esc(c.puntaje) + '</b></span>' : '');
-      return '<article class="mvp" style="--c:' + COLORES[n % COLORES.length] + '">' + imagen +
+      return '<article class="mvp" style="--c:' + colorDe(c) + '">' + imagen +
         (c.puesto ? '<span class="sello bc">#' + esc(c.puesto) + '</span>' : '') +
         '<div class="pie"><b class="nombre bc">' + nombre + '</b>' +
         '<span class="carrera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/></svg>' + esc(c.carrera) + '</span>' +
