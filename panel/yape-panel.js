@@ -303,11 +303,12 @@ function pintarYape() {
         ${x.plan && x.vence && x.estado === 'aprobada' ? `<div class="yp-al">${x.quitado ? '<b style="color:var(--rosa,#ff6b9a)">Acceso quitado</b>' : ypVence(x.vence)}</div>` : ''}
         ${x.plan && x.prueba && x.estado === 'revision' ? '<div class="yp-al">Tiene <b>acceso de prueba hasta mañana</b>. Si rechazas, se le quita.</div>' : ''}
         ${x.nota ? `<div class="yp-al">Nota: ${esc(x.nota)}</div>` : ''}
-        ${x.estado === 'aprobada' ? '<div class="yp-acc">' + (x.usuario ? '<button class="btn-ghost" type="button" data-ficha="' + esc(x.usuario) + '">Ver ficha</button>' : '') + (x.captura ? '<button class="btn-ghost" type="button" data-leer>' + (x.lectura ? 'Leer otra vez' : 'Leer con IA') + '</button>' : '') + '<button class="btn-ghost rech" type="button" data-yp="quitar">' + (x.como === 'confianza' || x.como === 'ia' ? 'No me llegó · ' : '') + (x.plan ? 'Quitar acceso' : 'Quitar diamantes') + '</button></div>' : ''}
+        ${x.estado === 'aprobada' ? '<div class="yp-acc">' + '<button class="btn-ghost" type="button" data-escribir>✉ Escribir al alumno</button>' + (x.usuario ? '<button class="btn-ghost" type="button" data-ficha="' + esc(x.usuario) + '">Ver ficha</button>' : '') + (x.captura ? '<button class="btn-ghost" type="button" data-leer>' + (x.lectura ? 'Leer otra vez' : 'Leer con IA') + '</button>' : '') + '<button class="btn-ghost rech" type="button" data-yp="quitar">' + (x.como === 'confianza' || x.como === 'ia' ? 'No me llegó · ' : '') + (x.plan ? 'Quitar acceso' : 'Quitar diamantes') + '</button></div>' : ''}
         ${x.estado !== 'aprobada' ? `<div class="yp-acc">
           <button class="btn-main" type="button" data-yp="aprobar">Sí me llegó · Aprobar</button>
           ${x.estado !== 'rechazada' ? '<button class="btn-ghost rech" type="button" data-yp="rechazar">No me llegó · Rechazar</button>' : ''}
           ${x.estado === 'rechazada' ? '<button class="btn-ghost rech" type="button" data-borrar>Borrar</button>' : ''}
+          <button class="btn-ghost" type="button" data-escribir>✉ Escribir al alumno</button>
           ${x.captura ? '<button class="btn-ghost" type="button" data-leer>' + (x.lectura ? 'Leer otra vez' : 'Leer con IA') + '</button>' : ''}
         </div>` : ''}
       </div>
@@ -690,3 +691,29 @@ async function ypBorrar(ids, b) {
     b.disabled = false; b.textContent = t;
   }
 }
+
+// ---------- Escribir al alumno sobre su compra: le llega a su Buzón, pestaña Sistema (supabase/202-buzon.sql) ----------
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-escribir]');
+  if (b) {
+    const card = b.closest('[data-id]'), acc = b.closest('.yp-acc');
+    if (card.querySelector('.yp-esc')) { card.querySelector('.yp-esc textarea').focus(); return; }
+    const d = document.createElement('div'); d.className = 'yp-esc';
+    d.style.cssText = 'margin-top:10px;display:grid;gap:8px';
+    d.innerHTML = '<label class="fld" style="margin:0">Mensaje para el alumno <span class="hint" style="text-transform:none;letter-spacing:0">le llega a su Buzón (Sistema) como «Sobre tu compra de …»</span></label>' +
+      '<textarea class="inp" maxlength="1000" rows="3" placeholder="Ej.: Tu captura se ve cortada, envíanos otra por WhatsApp."></textarea>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn-main" type="button" data-esc-enviar>Enviar al Buzón</button><button class="btn-ghost" type="button" data-esc-cerrar>Cancelar</button><span class="hint" style="margin:0"></span></div>';
+    acc.after(d); d.querySelector('textarea').focus();
+    return;
+  }
+  const c = e.target.closest('[data-esc-cerrar]'); if (c) { c.closest('.yp-esc').remove(); return; }
+  const en = e.target.closest('[data-esc-enviar]'); if (!en) return;
+  const box = en.closest('.yp-esc'), tx = box.querySelector('textarea').value.trim(), h = box.querySelector('.hint');
+  if (!tx) { h.style.color = '#FF6E6E'; h.textContent = 'Escribe el mensaje.'; return; }
+  en.disabled = true; h.style.color = ''; h.textContent = 'Enviando…';
+  const cli = await MCAuth.listo;
+  const r = await cli.rpc('buzon_sobre_compra', { p_recarga: +box.closest('[data-id]').dataset.id, p_texto: tx });
+  if (r.error) { en.disabled = false; h.style.color = '#FF6E6E'; h.textContent = /function|does not exist/i.test(r.error.message || '') ? 'Falta correr supabase/202-buzon.sql en Supabase.' : (r.error.message || 'No se pudo enviar.'); return; }
+  box.innerHTML = '<div class="yp-al" style="color:#9BE15D"><b>Enviado a su Buzón.</b></div>';
+  if (typeof toast === 'function') toast('Mensaje enviado al Buzón del alumno');
+});

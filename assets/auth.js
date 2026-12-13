@@ -149,7 +149,7 @@
     var cajas = document.querySelectorAll('[data-mc-auth]:not([data-mc-tarjeta])');
     if (!cajas.length || window.MCTarjeta) return;
     Array.prototype.forEach.call(cajas, function (c) { c.setAttribute('data-mc-tarjeta', ''); c.classList.add('mct-chica'); });
-    var cola = ['assets/rango.js?v=185', 'assets/coleccion.js?v=226', 'assets/tarjeta-perfil.js?v=210'];
+    var cola = ['assets/rango.js?v=185', 'assets/coleccion.js?v=227', 'assets/tarjeta-perfil.js?v=210'];
     (function sig() {
       var u = cola.shift(); if (!u) return;
       var s = document.createElement('script'); s.src = BASE + u; s.onload = s.onerror = sig;
@@ -179,7 +179,7 @@
     document.head.appendChild(n);
     // Corazones, misiones del día y XP (assets/corazones.js) y el búho que usa
     var cz = document.createElement('script');
-    cz.src = BASE + 'assets/corazones.js?v=25';
+    cz.src = BASE + 'assets/corazones.js?v=26';
     document.head.appendChild(cz);
     // Pantalla echada (PC, tablet o celular en horizontal): la misma tarjeta del inicio (búho, marco,
     // banner y rango), en chiquito, en todas las páginas que tienen el botón de la cuenta.
@@ -187,7 +187,11 @@
     var pagina = location.href.replace(/[?#].*$/, '').replace(/(^|\/)([^\/.]+)$/, function (m, a, b) { return a + b + '.html'; });   // /perfil = perfil.html
     if (pagina.indexOf(BASE + 'panel/') !== 0 && window.matchMedia && matchMedia('(min-aspect-ratio: 4/3)').matches) tarjetaChica();
     // Cuenta suspendida desde el panel (assets/suspension.js); el panel no se bloquea
+    // y el Buzón: sobre con globito junto a corazones y XP (assets/buzon.js)
     if (pagina.indexOf(BASE + 'panel/') !== 0) {
+      var bz = document.createElement('script');
+      bz.src = BASE + 'assets/buzon.js?v=1';
+      document.head.appendChild(bz);
       var su = document.createElement('script');
       su.src = BASE + 'assets/suspension.js?v=2';
       document.head.appendChild(su);
