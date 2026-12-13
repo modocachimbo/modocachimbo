@@ -165,9 +165,11 @@
   @media (max-width: 760px) {
     .caja { padding: 12px 14px 60px; }
     .top h1 { font-size: 28px; }
-    .ventanas { overflow-x: auto; scrollbar-width: none; }
-    .ventanas button { flex: none; font-size: 19px; padding: 10px 16px; }
-    .ventanas button[aria-selected="true"] { padding-right: 26px; }
+    /* Las 3 pestañas caben siempre: ícono arriba y texto abajo */
+    .ventanas { gap: 4px; }
+    .ventanas button { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 3px; padding: 9px 4px 8px; font-size: 15.5px; white-space: nowrap; justify-content: center; }
+    .ventanas button svg { width: 20px; height: 20px; }
+    .ventanas button[aria-selected="true"] { padding-right: 4px; clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%); }
     .datos { grid-template-columns: repeat(2, 1fr); }
     .dos, .valores { grid-template-columns: 1fr; }
     .hitos { grid-template-columns: 1fr 1fr; }
