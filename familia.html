@@ -107,7 +107,6 @@
   .mvp .buho { position: absolute; left: 50%; top: 13%; translate: -50% 0; height: 52%; width: auto; filter: drop-shadow(0 12px 18px rgba(0,0,0,.5)); }
   .mvp .sin-foto { position: absolute; left: 0; right: 0; top: 44%; text-align: center; font-size: 11px; font-weight: 900; letter-spacing: .1em; color: rgba(255,255,255,.35); text-transform: uppercase; }
   .mvp .sello { position: absolute; top: 12px; left: 12px; padding: 4px 14px 4px 10px; font-size: 20px; line-height: 1; color: #141a00; background: var(--c); clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); }
-  .mvp .ciclo { position: absolute; top: 12px; right: 12px; padding: 3px 10px; border-radius: 99px; font: 900 12px Nunito, sans-serif; color: #fff; background: rgba(11,8,24,.7); border: 1.5px solid rgba(255,255,255,.18); backdrop-filter: blur(4px); }
   .mvp .pie { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 14px; background: linear-gradient(180deg, transparent, rgba(8,6,18,.82) 38%, #08061a); }
   .mvp .nombre { display: block; font-size: 27px; line-height: .92; color: #fff; text-wrap: balance; text-shadow: 0 2px 0 rgba(0,0,0,.4); }
   .mvp .carrera { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-weight: 900; font-size: 13.5px; color: var(--c); line-height: 1.1; }
@@ -331,13 +330,12 @@ var CACHIMBOS = [
       var imagen = c.foto
         ? '<div class="caja-foto"><img class="foto" src="' + esc(c.foto) + '" alt="' + esc(c.nombre) + '" loading="lazy"></div>'
         : '<img class="buho" src="assets/buho/poses/' + POSES[n % POSES.length] + '.webp" alt="" loading="lazy">';
-      var datos = (c.puntaje ? '<span>Puntaje<b>' + esc(c.puntaje) + '</b></span>' : '');
+      var datos = '<span>Ciclo<b>' + esc(c.ciclo) + '</b></span>' + (c.puntaje ? '<span>Puntaje<b>' + esc(c.puntaje) + '</b></span>' : '');
       return '<article class="mvp" style="--c:' + COLORES[n % COLORES.length] + '">' + imagen +
         (c.puesto ? '<span class="sello bc">#' + esc(c.puesto) + '</span>' : '') +
-        '<span class="ciclo">' + esc(c.ciclo) + '</span>' +
         '<div class="pie"><b class="nombre bc">' + nombre + '</b>' +
         '<span class="carrera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/></svg>' + esc(c.carrera) + '</span>' +
-        (datos ? '<div class="datos">' + datos + '</div>' : '') + '</div></article>';
+        '<div class="datos">' + datos + '</div>' + '</div></article>';
     }).join('') : (CACHIMBOS.length ? (podio.length ? '' : '<div class="vacio">No hay cachimbos con ese filtro.</div>') : '<div class="vacio pronto"><img src="assets/buho/poses/nova-3.webp" alt="" width="120"><b class="bc">¡Pronto, nuestros primeros ingresantes!</b><span>Después del examen de admisión, aquí aparecerán los cachimbos de Modo Cachimbo que lograron su vacante. ¿Serás tú el primero?</span></div>');
   }
   pintarCiclos(); pintar();
