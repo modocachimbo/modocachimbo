@@ -118,6 +118,14 @@ const YP_LLAVE = 'sb_publishable_clm6obUTs_391NA7FGG1YA_-eNuj7dU';
   .yp-cod span { display: inline-grid; place-items: center; width: 24px; height: 26px; border-radius: 6px; background: #2A2346; font: 900 14px Nunito, sans-serif; color: var(--text); }
   .yp-avtx { font-size: 12.5px; color: var(--text-dim); padding: 8px 10px; border-radius: 10px; background: #120e22; border: 1px solid #2A2346; overflow-wrap: anywhere; }
   .yp-acc { display: flex; gap: 8px; flex-wrap: wrap; }
+  .yp-encorreo { color: #C6E000 !important; }
+  .yp-plant { display: flex; gap: 6px; flex-wrap: wrap; }
+  .yp-plant button { padding: 6px 10px; border-radius: 99px; border: 2px solid #2A2346; background: #0c0a16; color: var(--text-dim); font: 800 12px Nunito, sans-serif; cursor: pointer; }
+  .yp-plant button:hover { color: var(--text); border-color: #3a3260; }
+  .yp-plant button.ok { border-color: rgba(88,204,2,.45); color: #9BE15D; }
+  .yp-plant button.no { border-color: rgba(255,110,110,.4); color: #FF9A9A; }
+  .yp-plant button.on { background: rgba(198,224,0,.12); border-color: var(--accent); color: var(--text); }
+  .yp-motivos { margin-top: 10px; display: grid; gap: 8px; padding: 12px; border: 2px solid rgba(255,110,110,.35); border-radius: 12px; background: rgba(255,75,94,.06); }
   .yp-ia { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--text-dim); }
   .yp-ia b { color: var(--text); }
   .yp-ia .ok { color: var(--lime, #C6E000); }
@@ -300,15 +308,16 @@ function pintarYape() {
         ${x.aviso ? `<div class="yp-avtx">Aviso de Yape: ${esc(x.aviso)}</div>` : ''}
         ${x.motivo && x.estado === 'revision' ? `<div class="yp-al">Por qué: <b>${esc(x.motivo)}</b></div>` : ''}
         ${ypLectura(x)}
+        ${x.plan && !x.vence && !x.quitado && x.estado === 'aprobada' ? '<div class="yp-al yp-encorreo">Le llegó a su <b>Correo</b> · los días empiezan cuando lo active</div>' : ''}
         ${x.plan && x.vence && x.estado === 'aprobada' ? `<div class="yp-al">${x.quitado ? '<b style="color:var(--rosa,#ff6b9a)">Acceso quitado</b>' : ypVence(x.vence)}</div>` : ''}
         ${x.plan && x.prueba && x.estado === 'revision' ? '<div class="yp-al">Tiene <b>acceso de prueba hasta mañana</b>. Si rechazas, se le quita.</div>' : ''}
         ${x.nota ? `<div class="yp-al">Nota: ${esc(x.nota)}</div>` : ''}
-        ${x.estado === 'aprobada' ? '<div class="yp-acc">' + '<button class="btn-ghost" type="button" data-escribir>✉ Escribir al alumno</button>' + (x.usuario ? '<button class="btn-ghost" type="button" data-ficha="' + esc(x.usuario) + '">Ver ficha</button>' : '') + (x.captura ? '<button class="btn-ghost" type="button" data-leer>' + (x.lectura ? 'Leer otra vez' : 'Leer con IA') + '</button>' : '') + '<button class="btn-ghost rech" type="button" data-yp="quitar">' + (x.como === 'confianza' || x.como === 'ia' ? 'No me llegó · ' : '') + (x.plan ? 'Quitar acceso' : 'Quitar diamantes') + '</button></div>' : ''}
+        ${x.estado === 'aprobada' ? '<div class="yp-acc">' + '<button class="btn-ghost" type="button" data-escribir>✉ Enviar mensaje al Correo</button>' + (x.usuario ? '<button class="btn-ghost" type="button" data-ficha="' + esc(x.usuario) + '">Ver ficha</button>' : '') + (x.captura ? '<button class="btn-ghost" type="button" data-leer>' + (x.lectura ? 'Leer otra vez' : 'Leer con IA') + '</button>' : '') + '<button class="btn-ghost rech" type="button" data-yp="quitar">' + (x.como === 'confianza' || x.como === 'ia' ? 'No me llegó · ' : '') + (x.plan ? 'Quitar acceso' : 'Quitar diamantes') + '</button></div>' : ''}
         ${x.estado !== 'aprobada' ? `<div class="yp-acc">
           <button class="btn-main" type="button" data-yp="aprobar">Sí me llegó · Aprobar</button>
           ${x.estado !== 'rechazada' ? '<button class="btn-ghost rech" type="button" data-yp="rechazar">No me llegó · Rechazar</button>' : ''}
           ${x.estado === 'rechazada' ? '<button class="btn-ghost rech" type="button" data-borrar>Borrar</button>' : ''}
-          <button class="btn-ghost" type="button" data-escribir>✉ Escribir al alumno</button>
+          <button class="btn-ghost" type="button" data-escribir>✉ Enviar mensaje al Correo</button>
           ${x.captura ? '<button class="btn-ghost" type="button" data-leer>' + (x.lectura ? 'Leer otra vez' : 'Leer con IA') + '</button>' : ''}
         </div>` : ''}
       </div>
@@ -367,16 +376,38 @@ async function ypCapturas() {
   });
 }
 
-async function ypResolver(id, aprobar, btn) {
+// Motivos listos para rechazar: van en el mensaje automático del Correo («Tu compra no se aprobó · Motivo: …»)
+const YP_MOTIVOS = ['No nos llegó el pago.', 'La captura no se ve bien.', 'El monto no coincide con el precio.', 'El código de seguridad no coincide.', 'La captura ya fue usada en otra compra.'];
+function ypMotivos(btn) {
+  const card = btn.closest('[data-id]'), acc = btn.closest('.yp-acc');
+  if (card.querySelector('.yp-motivos')) return;
+  const d = document.createElement('div'); d.className = 'yp-motivos';
+  d.innerHTML = '<label class="fld" style="margin:0">¿Por qué la rechazas? <span class="hint" style="text-transform:none;letter-spacing:0">le llega a su Correo como «Tu compra no se aprobó»</span></label>' +
+    '<div class="yp-plant">' + YP_MOTIVOS.map((m, i) => `<button type="button" data-mot="${i}"${i ? '' : ' class="on"'}>${esc(m)}</button>`).join('') + '</div>' +
+    '<input class="inp" maxlength="140" value="' + esc(YP_MOTIVOS[0]) + '" aria-label="Motivo">' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-ghost rech" type="button" data-mot-ok>Rechazar y avisar</button><button class="btn-ghost" type="button" data-mot-x>Cancelar</button></div>';
+  acc.after(d);
+  d.addEventListener('click', e => {
+    const m = e.target.closest('[data-mot]');
+    if (m) { d.querySelectorAll('[data-mot]').forEach(x => x.classList.toggle('on', x === m)); d.querySelector('input').value = YP_MOTIVOS[+m.dataset.mot]; return; }
+    if (e.target.closest('[data-mot-x]')) { d.remove(); return; }
+    const ok = e.target.closest('[data-mot-ok]');
+    if (ok) ypResolver(+card.dataset.id, false, ok, d.querySelector('input').value.trim() || YP_MOTIVOS[0]);
+  });
+}
+
+async function ypResolver(id, aprobar, btn, nota) {
   if (YP.ocupado) return;
-  if (!aprobar && btn.dataset.seguro !== '1') { btn.dataset.seguro = '1'; btn.textContent = '¿Seguro? Toca otra vez'; return; }
+  if (!aprobar && btn.dataset.yp === 'rechazar' && nota === undefined) { ypMotivos(btn); return; }
+  if (!aprobar && nota === undefined && btn.dataset.seguro !== '1') { btn.dataset.seguro = '1'; btn.textContent = '¿Seguro? Toca otra vez'; return; }
   YP.ocupado = true; btn.disabled = true;
   try {
     const c = await MCAuth.listo;
-    const r = await c.rpc('yape_resolver', { p_id: id, p_aprobar: aprobar, p_nota: null });
+    const r = await c.rpc('yape_resolver', { p_id: id, p_aprobar: aprobar, p_nota: nota || null });
     if (r.error) throw r.error;
     const esPlan = !!btn.closest('.yp-card')?.querySelector('.yp-tag.plan');
-    toast(aprobar ? (esPlan ? 'Aprobada: el plan ya está activo' : 'Aprobada: los diamantes ya están en su cuenta') : btn.dataset.yp === 'quitar' ? (esPlan ? 'Se quitó el acceso' : 'Se quitaron los diamantes') : 'Recarga rechazada');
+    if (nota !== undefined) btn.dataset.yp = 'rechazar';
+    toast(aprobar ? (esPlan ? 'Aprobada: el plan le llegó a su Correo' : 'Aprobada: los diamantes ya están en su cuenta') : btn.dataset.yp === 'quitar' ? (esPlan ? 'Se quitó el acceso' : 'Se quitaron los diamantes') : 'Recarga rechazada');
     YP.ocupado = false;
     await cargarYape();
   } catch (e) {
@@ -692,7 +723,20 @@ async function ypBorrar(ids, b) {
   }
 }
 
-// ---------- Escribir al alumno sobre su compra: le llega a su Buzón, pestaña Sistema (supabase/202-buzon.sql) ----------
+// ---------- Enviar mensaje al Correo del alumno sobre su compra (pestaña Sistema) ----------
+// Mensajes listos para aprobar o rechazar y un enlace opcional (botón «Ir ahora»). SQL 202 y 205 (p_enlace).
+function ypDatosCard(card) {
+  const m = card.querySelector('.yp-monto'), sm = m && m.querySelector('small');
+  return { monto: m ? m.firstChild.textContent.trim() : '', que: sm ? sm.textContent.replace(/^→\s*/, '').trim() : 'tu compra', plan: !!card.querySelector('.yp-tag.plan') };
+}
+const YP_PLANT = [
+  ['ok', 'Pago confirmado', d => `¡Hola! Confirmamos tu pago de ${d.monto}. ` + (d.plan ? `Tu ${d.que} ya está en tu Correo: tócalo y dale «Obtener» para activarlo. Tus días empiezan a contar desde ese momento.` : `Tus ${d.que} ya están en tu cuenta.`) + ' ¡Éxitos en tu preparación!'],
+  ['ok', 'Gracias', d => '¡Gracias por confiar en Modo Cachimbo! Si tienes cualquier duda con tu compra, escríbenos por WhatsApp.'],
+  ['no', 'Captura no se ve', d => 'No pudimos leer bien tu captura. Envíanos otra por WhatsApp donde se vean el monto, la fecha y el número de operación.'],
+  ['no', 'Monto distinto', d => `El monto que yapeaste (${d.monto}) no coincide con el precio. Escríbenos por WhatsApp y lo solucionamos.`],
+  ['no', 'No llegó el pago', d => 'Aún no vemos tu pago en nuestro Yape. Si ya pagaste, envíanos tu captura por WhatsApp para revisarlo.']
+];
+function ypWspUrl() { const t = String((YP.d && YP.d.ajustes && YP.d.ajustes.wsp_tel) || '').replace(/\D/g, ''); return t ? 'https://wa.me/' + t : ''; }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-escribir]');
   if (b) {
@@ -700,20 +744,41 @@ document.addEventListener('click', async e => {
     if (card.querySelector('.yp-esc')) { card.querySelector('.yp-esc textarea').focus(); return; }
     const d = document.createElement('div'); d.className = 'yp-esc';
     d.style.cssText = 'margin-top:10px;display:grid;gap:8px';
-    d.innerHTML = '<label class="fld" style="margin:0">Mensaje para el alumno <span class="hint" style="text-transform:none;letter-spacing:0">le llega a su Buzón (Sistema) como «Sobre tu compra de …»</span></label>' +
-      '<textarea class="inp" maxlength="1000" rows="3" placeholder="Ej.: Tu captura se ve cortada, envíanos otra por WhatsApp."></textarea>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn-main" type="button" data-esc-enviar>Enviar al Buzón</button><button class="btn-ghost" type="button" data-esc-cerrar>Cancelar</button><span class="hint" style="margin:0"></span></div>';
+    const wsp = ypWspUrl(), links = [['WhatsApp', wsp], ['Planes', '/precios'], ['Tienda', '/tienda']].filter(l => l[1]);
+    d.innerHTML = '<label class="fld" style="margin:0">Mensaje para el alumno <span class="hint" style="text-transform:none;letter-spacing:0">le llega a su Correo (Sistema) como «Sobre tu compra de …»</span></label>' +
+      '<div class="yp-plant">' + YP_PLANT.map((t, i) => `<button type="button" class="${t[0]}" data-plant="${i}">${t[0] === 'ok' ? '✓ ' : '✕ '}${esc(t[1])}</button>`).join('') + '</div>' +
+      '<textarea class="inp" maxlength="1000" rows="3" placeholder="Elige un mensaje listo o escribe el tuyo."></textarea>' +
+      '<label class="fld" style="margin:0">Enlace <span class="hint" style="text-transform:none;letter-spacing:0">opcional · sale un botón «Ir ahora»</span></label>' +
+      '<div class="yp-plant">' + links.map(l => `<button type="button" data-link="${esc(l[1])}">${esc(l[0])}</button>`).join('') + '</div>' +
+      '<input class="inp" maxlength="300" data-enlace placeholder="Ej.: https://wa.me/51… o /precios">' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn-main" type="button" data-esc-enviar>Enviar al Correo</button><button class="btn-ghost" type="button" data-esc-cerrar>Cancelar</button><span class="hint yp-esc-st" style="margin:0"></span></div>';
     acc.after(d); d.querySelector('textarea').focus();
+    return;
+  }
+  const pl = e.target.closest('[data-plant]');
+  if (pl) {
+    const box = pl.closest('.yp-esc');
+    box.querySelectorAll('[data-plant]').forEach(x => x.classList.toggle('on', x === pl));
+    box.querySelector('textarea').value = YP_PLANT[+pl.dataset.plant][2](ypDatosCard(box.closest('[data-id]')));
+    const w = ypWspUrl(), en = box.querySelector('[data-enlace]');
+    if (YP_PLANT[+pl.dataset.plant][0] === 'no' && w && !en.value) { en.value = w; box.querySelectorAll('[data-link]').forEach(x => x.classList.toggle('on', x.dataset.link === w)); }
+    return;
+  }
+  const lk = e.target.closest('[data-link]');
+  if (lk) {
+    const box = lk.closest('.yp-esc'), en = box.querySelector('[data-enlace]'), on = !lk.classList.contains('on');
+    box.querySelectorAll('[data-link]').forEach(x => x.classList.toggle('on', on && x === lk));
+    en.value = on ? lk.dataset.link : '';
     return;
   }
   const c = e.target.closest('[data-esc-cerrar]'); if (c) { c.closest('.yp-esc').remove(); return; }
   const en = e.target.closest('[data-esc-enviar]'); if (!en) return;
-  const box = en.closest('.yp-esc'), tx = box.querySelector('textarea').value.trim(), h = box.querySelector('.hint');
-  if (!tx) { h.style.color = '#FF6E6E'; h.textContent = 'Escribe el mensaje.'; return; }
+  const box = en.closest('.yp-esc'), tx = box.querySelector('textarea').value.trim(), h = box.querySelector(".yp-esc-st"), enlace = box.querySelector('[data-enlace]').value.trim();
+  if (!tx) { h.style.color = '#FF6E6E'; h.textContent = 'Escribe el mensaje o elige uno listo.'; return; }
   en.disabled = true; h.style.color = ''; h.textContent = 'Enviando…';
   const cli = await MCAuth.listo;
-  const r = await cli.rpc('buzon_sobre_compra', { p_recarga: +box.closest('[data-id]').dataset.id, p_texto: tx });
-  if (r.error) { en.disabled = false; h.style.color = '#FF6E6E'; h.textContent = /function|does not exist/i.test(r.error.message || '') ? 'Falta correr supabase/202-buzon.sql en Supabase.' : (r.error.message || 'No se pudo enviar.'); return; }
-  box.innerHTML = '<div class="yp-al" style="color:#9BE15D"><b>Enviado a su Buzón.</b></div>';
-  if (typeof toast === 'function') toast('Mensaje enviado al Buzón del alumno');
+  const r = await cli.rpc('buzon_sobre_compra', { p_recarga: +box.closest('[data-id]').dataset.id, p_texto: tx, p_enlace: enlace || null });
+  if (r.error) { en.disabled = false; h.style.color = '#FF6E6E'; h.textContent = /function|does not exist/i.test(r.error.message || '') ? 'Falta correr supabase/205-yape-plan-por-correo.sql en Supabase.' : (r.error.message || 'No se pudo enviar.'); return; }
+  box.innerHTML = '<div class="yp-al" style="color:#9BE15D"><b>Enviado a su Correo.</b></div>';
+  if (typeof toast === 'function') toast('Mensaje enviado al Correo del alumno');
 });

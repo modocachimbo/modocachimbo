@@ -51,7 +51,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/areas.css — estilos de la página (ver nombre)
 - assets/auth.js — Cuentas de alumnos (Supabase)
 - assets/avance.js — Avance del temario (Libros)
-- assets/buzon.js — Buzón (estilo correo de juego): sobre con globito junto a corazones y XP en todas las páginas con .mcu-user; ventana estilo correo de juego (sobres cerrado/abierto con paquetito si trae premio, rombo rojo de «Nuevo» (como en el inicio) = sin abrir o sin recoger, carta clara con clip y fichas de premio, «Obtener», franja «¡Felicidades!» animada (entra de izquierda a derecha, premios uno tras otro) al recoger; «Vence en X días» en los que tienen premio sin reclamar (rojo los últimos 3); pestaña vacía = búho al centro) con pestañas Avisos (Panel → Buzón) y Sistema (regalos, compras, premios); Recoger / Borrar leídos; lo carga auth.js; SQL 202
+- assets/buzon.js — Buzón (estilo correo de juego): sobre con globito junto a corazones y XP en todas las páginas con .mcu-user; ventana estilo correo de juego (sobres cerrado/abierto con paquetito si trae premio, rombo rojo de «Nuevo» (como en el inicio) = sin abrir o sin recoger, carta clara con clip y fichas de premio, «Obtener», franja «¡Felicidades!» de lado a lado de la pantalla con el fondo difuminado y bordes con rayas diagonales lima/morado como el papel de la carta que corren (arriba →, abajo ←), como la captura de Liseth (fichas cuadradas con su barrita de color; entra de izquierda a derecha, premios uno tras otro) al recoger; «Vence en X días» en los que tienen premio sin reclamar (rojo los últimos 3; un plan comprado sale «Por activar», no vence y su ficha es un pase tipo tarjeta: Amatista morado, Leyenda negro con lima y oro); pestaña vacía = búho al centro) con pestañas Avisos (Panel → Buzón) y Sistema (regalos, compras, premios); Recoger / Borrar leídos; lo carga auth.js; SQL 202
 - assets/candado.js — Candados de los paquetes
 - assets/carreras.js — Carreras de la UNJFSC por bloque
 - assets/ciclo-etiqueta.js — Etiqueta «Gratis» / «Con código» en los ciclos
@@ -128,7 +128,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/vocab-banco.js — Banco de Vocabulario guardado en el teléfono
 - assets/vocacional-ilus.js — Test vocacional: una ilustración por pregunta (mismo orden que
 - assets/vocacional.js — Test vocacional (modelo RIASEC de Holland)
-- assets/yape-plan.js — Comprar un plan con Yape (solo web)
+- assets/yape-plan.js — Comprar un plan con Yape (solo web; aprobado = «Tu plan te espera en tu Correo», botón Abrir mi Correo)
 - assets/buho/ — mascota animada: buho-vivo.js (motor), escena.js/.css (pantallas inicio/final),
   buho.css (generado), *-datos.js = capas de cada skin (Nova, Astra y sus aspectos)
 - assets/laboratorio/ — datos: celula-animal.js, celula-vegetal.js, tabla-datos.js (118 elementos)
@@ -137,7 +137,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 ## Panel (panel/)
 - panel/index.html — Panel admin (menú y permisos) · panel/vista-alumno.html — vista previa del alumno
 - agenda-panel.js: Agenda (Alumnos) · alertas-panel.js: Alertas · alumnos-panel.js: Alumnos (cuentas de Supabase)
-- anuncios-panel.js: Anuncios flotantes (Web) · avance-panel.js: Avance del ciclo (Contenido) · biblioteca-panel.js: Biblioteca · buzon-panel.js: Correo (Web, solo admin): mensaje a todos, un alumno o un clan, pestaña Avisos o Sistema, premio opcional que el alumno reclama con «Obtener», vence en 7/15/30 días (30 por defecto); vista previa igual a la carta del Correo; lista de enviados con fecha de vencimiento
+- anuncios-panel.js: Anuncios flotantes (Web) · avance-panel.js: Avance del ciclo (Contenido) · biblioteca-panel.js: Biblioteca · buzon-panel.js: Correo (menú Alumnos, donde estaba Regalos; pestañas Mensajes y Regalos, Regalos ya no sale aparte en el menú; ayudantes con permiso Regalos solo ven Regalos): mensaje a todos, un alumno o un clan, pestaña Avisos o Sistema, regalo opcional (los mismos de Regalos: XP, corazones, infinitos, diamantes, rayos, tickets o varios ítems de colección) que el alumno reclama con «Obtener», vence en 7/15/30 días (30 por defecto); vista previa igual a la carta del Correo; lista de enviados con fecha de vencimiento
 - ciclos-panel.js: Ciclos académicos (Contenido) · clanes-panel.js: Clanes (solo administradores) · codigos-panel.js: Códigos de acceso
 - cursos-panel.js: Cursos (crear, editar, ordenar, ocultar, años, Repaso y Fijas) · descargas-panel.js: Descargas PDF · equipo-panel.js: Ayudantes e Historial (solo el administrador) · familia-panel.js: Familia (Web, solo admin): proyecto, CEO con foto, ciclos académicos, cachimbos con fotos (o Nova/Astra; los ya llenos salen como tarjetas chicas con lápiz para editar, «Agregar cachimbo» arriba junto a los ciclos), vista previa, «Limpiar» por fila y «Cancelar cambios» (vuelve a lo guardado y borra fotos no guardadas); en celular, barra de guardar fija abajo
 - examen-panel.js: Subir examen (Ordinario, CPU, Examen de control) y Mover examen (Editar → Examen); «Agregar» ordena por número de pregunta · fecha-panel.js: Calendario propio para los campos de fecha · ficha-panel.js: Ficha del alumno y Por vencer (Alumnos)
@@ -146,12 +146,12 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - musica-panel.js: Subir música · notificaciones-panel.js: Notificaciones push (Web) · novedades-panel.js: Avisos de temas y cursos nuevos
 - ojo-claves-panel.js: Editar preguntas: caja «Ojo de claves (Modo estudio)» · pausa-panel.js: Mantenimiento de la web · perfil-panel.js: Perfil del alumno
 - planes-panel.js: Planes y precios (Web) — solo admin · practica-panel.js: Ajustes de la práctica (Cursos) · prompt-ia.js: "Copiar prompt para IA"
-- recursos-panel.js: Recursos · referidos-panel.js: Referidos («Invita a 5», BETA) · regalos-panel.js: Regalos
+- recursos-panel.js: Recursos · referidos-panel.js: Referidos («Invita a 5», BETA) · regalos-panel.js: Regalos (se abre dentro de Correo → Regalos)
 - reporte-descarga.js: Reportes: descargar la lista filtrada (todo o por curso) en PDF o en P · reportes-alumno.js: Estado de los reportes en "Mi perfil" del alumno · resenas-panel.js: Reseñas
 - simulacro-panel.js: Top 10 semanal del Simulacro (Alumnos) · subir.js: Subir tema · tarjetas-panel.js: Flashcards del profesor (Editar → tema → Tarjetas)
 - temas-fijos-panel.js: Temas fijos · tematicas-panel.js: Temáticas · teoria-panel.js: Teoría interactiva (CPU)
 - topxp-panel.js: Top de la semana (Alumnos) · tutorial-panel.js: Tutorial de primera visita · verificar-panel.js: Verificar claves (exámenes Ordinario, CPU, Control)
-- vista-alumno-panel.js: Vista del alumno al subir temas y exámenes · vocabulario-panel.js: Vocabulario (Razonamiento Verbal) · yape-panel.js: Recargas Yape («✉ Escribir al alumno» manda una nota a su Buzón)
+- vista-alumno-panel.js: Vista del alumno al subir temas y exámenes · vocabulario-panel.js: Vocabulario (Razonamiento Verbal) · yape-panel.js: Recargas Yape («✉ Enviar mensaje al Correo» con mensajes listos para aprobar/rechazar y enlace opcional; al rechazar se elige el motivo; un plan aprobado sale «Le llegó a su Correo» hasta que lo active)
 
 ## Supabase (supabase/)
 SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva usa el siguiente número.
@@ -175,5 +175,7 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 - 201: ofertas y preventa de Planes/PDF sin redondeo a .90 (yape_plan_precio)
 - 202: Buzón (buzon_mensajes, buzon_estado; regalos y compras dejan su mensaje con triggers; buzon_enviar, buzon_recoger…)
 - 203: Correo: todo mensaje vence a los 30 días (o en su «vence» del panel); buzon_mios manda vence
+- 204: Correo: el regalo de un mensaje del panel puede ser infinitos, tickets o ítems de colección (p_items); se entregan al «Obtener»
+- 205: Yape → Correo: el plan aprobado llega como paquete al Correo y sus días cuentan desde que el alumno toca «Obtener» (yape_plan_activar); el mensaje no vence; buzon_sobre_compra con p_enlace
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
