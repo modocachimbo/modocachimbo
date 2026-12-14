@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script>/* Modo claro (beta), igual que el inicio */(function(){var m="oscuro";try{if(localStorage.getItem("mc-modo-beta")==="claro")m="claro"}catch(e){}document.documentElement.setAttribute("data-modo",m)})();</script>
 <script>/* Dirección limpia: modocachimbo.com/familia (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0B0818">
@@ -196,6 +197,74 @@
     .mvp .datos span { min-width: 0; padding: 4px 5px; font-size: 8.5px; letter-spacing: .02em; }
     .mvp .datos b { font-size: 14.5px; white-space: nowrap; }
   }
+  /* ===== Modo claro (beta: mc-modo-beta = claro). Paleta oficial; el oscuro no cambia ===== */
+  html[data-modo="claro"] { --bg: #FFFFFF; --s: #FFFFFF; --s2: #F3F4F6; --b: #E2E4E8; --l: #16A82B; --t: #13322C; --d: #5B6B67; --oro: #FFCD00; color-scheme: light; }
+  html[data-modo="claro"] a { color: #16A82B; }
+  html[data-modo="claro"] .ph { color: #5B6B67; background: #F3F4F6; border-color: #CBD0D6; }
+  html[data-modo="claro"] .top h1 { color: #13322C; }
+  html[data-modo="claro"] .top h1 em { color: #16A82B; }
+  html[data-modo="claro"] .ventanas button[aria-selected="true"] { background: #16A82B; color: #FFFFFF; }
+  html[data-modo="claro"] h2.sec { color: #13322C; }
+  /* Tarjetas: blancas con borde y línea de abajo */
+  html[data-modo="claro"] .dato, html[data-modo="claro"] .tarjeta, html[data-modo="claro"] .hito { background: #FFFFFF; border-color: #E2E4E8; box-shadow: 0 2px 8px rgba(19,50,44,.05); }
+  html[data-modo="claro"] .dato, html[data-modo="claro"] .tarjeta { border-bottom-color: #CBD0D6; }
+  html[data-modo="claro"] .tarjeta h3, html[data-modo="claro"] .valor h4 { color: #13322C; }
+  html[data-modo="claro"] .valor p, html[data-modo="claro"] .dos p, html[data-modo="claro"] .ceo .bio { color: #3D4F4A; }
+  /* Misión, Visión y Nuestro estilo: cada una con su color (tinte 7 % + línea abajo) */
+  html[data-modo="claro"] .valor { --vc: #16A82B; background: color-mix(in srgb, var(--vc) 7%, #FFFFFF); border-color: color-mix(in srgb, var(--vc) 22%, #E2E4E8); border-bottom-color: color-mix(in srgb, var(--vc) 80%, #000); }
+  html[data-modo="claro"] .valor:has(.i-vision) { --vc: #0E8FD6; }
+  html[data-modo="claro"] .valor:has(.i-estilo) { --vc: #9B4FD9; }
+  html[data-modo="claro"] .valor i { --c: #16A82B; color: #FFFFFF; background: var(--c); border-color: var(--c); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--c) 75%, #000); }
+  html[data-modo="claro"] .valor .i-vision { --c: #0E8FD6; }
+  html[data-modo="claro"] .valor .i-estilo { --c: #9B4FD9; }
+  /* Nuestro CEO */
+  html[data-modo="claro"] .ceo .foto { border-color: #16A82B; box-shadow: 0 0 0 6px rgba(22,168,43,.12), 0 16px 34px rgba(19,50,44,.18); }
+  html[data-modo="claro"] .ceo .foto .sello { background: #FFCD00; color: #13322C; }
+  html[data-modo="claro"] .ceo .rol { color: #A65400; }
+  html[data-modo="claro"] .ceo h2 { color: #13322C; }
+  html[data-modo="claro"] .frase { background: #FFF8D6; border-color: #FFCD00; color: #13322C; }
+  html[data-modo="claro"] .frase::before { color: #D9A800; }
+  html[data-modo="claro"] .hito { border-bottom: 4px solid #16A82B; color: #13322C; }
+  html[data-modo="claro"] .hito b { color: #0F7A1F; }
+  html[data-modo="claro"] .redes a { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
+  html[data-modo="claro"] .redes a:hover { border-color: #16A82B; }
+  html[data-modo="claro"] .mensaje { background: color-mix(in srgb, #16A82B 7%, #FFFFFF); border-color: color-mix(in srgb, #16A82B 30%, #E2E4E8); border-bottom: 4px solid #0F7A1F; color: #3D4F4A; }
+  html[data-modo="claro"] .mensaje b { color: #0F7A1F; }
+  /* Mis cachimbos */
+  html[data-modo="claro"] .chips button { background: #FFFFFF; border-color: #E2E4E8; color: #3D4F4A; }
+  html[data-modo="claro"] .chips button.on { background: #16A82B; border-color: #16A82B; color: #FFFFFF; }
+  html[data-modo="claro"] .buscar input { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
+  html[data-modo="claro"] .buscar input:focus { border-color: #16A82B; }
+  html[data-modo="claro"] .pronto { background: #F3F4F6; border-color: #CBD0D6; }
+  html[data-modo="claro"] .pronto b { color: #13322C; }
+  html[data-modo="claro"] .pronto span { color: #3D4F4A; }
+  /* Colores de bloque en claro: sin lima (B pasa a verde hoja) */
+  html[data-modo="claro"] .mvp[style*="#1CB0F6" i] { --c: #0E8FD6 !important; }
+  html[data-modo="claro"] .mvp[style*="#C6E000" i] { --c: #16A82B !important; }
+  html[data-modo="claro"] .mvp[style*="#CE82FF" i] { --c: #9B4FD9 !important; }
+  html[data-modo="claro"] .mvp[style*="#FF9600" i] { --c: #E07800 !important; }
+  html[data-modo="claro"] .mvp[style*="#A99FC8" i] { --c: #5B6B67 !important; }
+  html[data-modo="claro"] .mvp { background: radial-gradient(90% 60% at 50% 30%, color-mix(in srgb, var(--c) 18%, #FFFFFF), color-mix(in srgb, var(--c) 7%, #FFFFFF) 70%); border: 2px solid color-mix(in srgb, var(--c) 30%, #E2E4E8); border-bottom: 5px solid color-mix(in srgb, var(--c) 80%, #000); box-shadow: 0 8px 20px rgba(19,50,44,.08); }
+  html[data-modo="claro"] .mvp:hover { box-shadow: 0 14px 28px rgba(19,50,44,.14), 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent); }
+  html[data-modo="claro"] .mvp .buho, html[data-modo="claro"] .mvp .foto.buho-pre { filter: drop-shadow(0 10px 14px rgba(19,50,44,.18)); }
+  html[data-modo="claro"] .mvp .sin-foto { color: #5B6B67; }
+  html[data-modo="claro"] .mvp .sello { color: #FFFFFF; }
+  html[data-modo="claro"] .mvp .pie { background: linear-gradient(180deg, transparent, rgba(255,255,255,.9) 38%, #FFFFFF); }
+  html[data-modo="claro"] .mvp .nombre { color: #13322C; text-shadow: none; }
+  html[data-modo="claro"] .mvp .datos span { background: #F3F4F6; border-color: #E2E4E8; color: #5B6B67; }
+  html[data-modo="claro"] .mvp .datos b { color: #13322C; }
+  html[data-modo="claro"] .mvp .datos span.gen { background: color-mix(in srgb, var(--c) 10%, #FFFFFF); border-color: var(--c); }
+  html[data-modo="claro"] .mvp .datos span.gen b { color: color-mix(in srgb, var(--c) 85%, #000); }
+  /* Podio: marco de oro/plata que gira, por dentro claro */
+  html[data-modo="claro"] .lugar { box-shadow: 0 12px 30px rgba(19,50,44,.12); }
+  html[data-modo="claro"] .top-in { background: radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--m2) 26%, transparent), transparent 60%), linear-gradient(150deg, #FFFDF3, #FFFFFF 70%); }
+  html[data-modo="claro"] .lugar.plata .top-in { background: radial-gradient(80% 90% at 100% 0%, rgba(125,134,163,.22), transparent 60%), linear-gradient(150deg, #F6F7FA, #FFFFFF 70%); }
+  html[data-modo="claro"] .top-num { -webkit-text-stroke-color: color-mix(in srgb, var(--m3) 40%, transparent); }
+  html[data-modo="claro"] .top-nombre { color: #13322C; text-shadow: none; }
+  html[data-modo="claro"] .top-carrera { color: var(--m3); }
+  html[data-modo="claro"] .top-datos span { background: #FFFFFF; border-color: #E2E4E8; color: #5B6B67; }
+  html[data-modo="claro"] .top-datos b { color: #13322C; }
+  html[data-modo="claro"] .top-foto img.buho, html[data-modo="claro"] .top-foto img.buho-pre { filter: drop-shadow(0 10px 14px rgba(19,50,44,.18)); }
 </style>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
