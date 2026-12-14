@@ -185,7 +185,7 @@
       // ===== Estilo correo de juego (v3) =====
       // Cuadradito rojo: sin abrir (barra de arriba, pestañas y cada mensaje)
       '.mcb-n{min-width:0!important;width:11px!important;height:11px!important;padding:0!important;border-radius:2px!important;border:2px solid #0c0a1c!important;top:-3px!important;right:-3px!important;box-shadow:0 0 8px rgba(255,75,94,.7)}' +
-      '.mcb-tab .mcb-n{position:relative!important;top:auto!important;right:auto!important;align-self:flex-start;margin:16px 0 0 -4px;border:0!important;width:10px!important;height:10px!important}' +
+      '.mcb-tab .mcb-n{position:relative!important;top:auto!important;right:auto!important;align-self:center;margin:0 0 0 -4px;transform:translateY(-13px);border:0!important;width:10px!important;height:10px!important}' +
       '.mcb-cuadro{position:absolute;top:14px;right:16px;width:10px;height:10px;border-radius:2px;background:#FF4B5E;box-shadow:0 0 8px rgba(255,75,94,.7)}' +
       '.mcb-it.on .mcb-cuadro{background:#E5223B;box-shadow:none}' +
       // Fila
@@ -311,12 +311,12 @@
     if (t) tab = t;
     else if (!(+cuenta.avisos) && +cuenta.sistema) tab = 'sistema';
     enMovil = matchMedia('(max-width:699px)').matches;
-    caja = document.createElement('div'); caja.className = 'mcb'; caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true'); caja.setAttribute('aria-label', 'Buzón');
+    caja = document.createElement('div'); caja.className = 'mcb'; caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true'); caja.setAttribute('aria-label', 'Correo');
     caja.innerHTML = '<div class="mcb-fondo"></div><div class="mcb-caja">' +
       '<div class="mcb-cab"><div class="mcb-tabs">' +
         '<button type="button" class="mcb-tab" data-t="aviso">' + I.aviso + '<span>Avisos</span><span class="mcb-n" hidden></span></button>' +
-        '<button type="button" class="mcb-tab" data-t="sistema">' + I.sistema + '<span>Sistema</span><span class="mcb-n" hidden></span></button>' +
-      '</div><div class="mcb-tit">' + I.sobre + 'Buzón</div><button type="button" class="mcb-x" aria-label="Cerrar">' + I.x + '</button></div>' +
+        '<button type="button" class="mcb-tab" data-t="sistema">' + I.sobre + '<span>Sistema</span><span class="mcb-n" hidden></span></button>' +
+      '</div><div class="mcb-tit">Correo</div><button type="button" class="mcb-x" aria-label="Cerrar">' + I.x + '</button></div>' +
       '<div class="mcb-cuerpo"><div class="mcb-lado"><div class="mcb-lista"><div class="mcb-carga">Cargando…</div></div><div class="mcb-cont"></div></div><div class="mcb-ver"></div></div>' +
       '<div class="mcb-pie"><span class="izq"><button type="button" class="mcb-b claro" data-a="borrar-leidos" title="Borra los mensajes leídos y ya recogidos">Borrar todo</button><button type="button" class="mcb-b lima" data-a="recoger-todo">Obtener todo</button></span>' +
       '<button type="button" class="mcb-b der claro" data-a="borrar">Borrar</button></div></div>';
