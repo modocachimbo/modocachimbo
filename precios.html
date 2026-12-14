@@ -426,10 +426,12 @@
   html[data-modo="claro"] .ayuda-pie { background: #FFFFFF; border-color: #16A82B; color: #13322C; box-shadow: 0 4px 12px rgba(19,50,44,.08); }
   html[data-modo="claro"] .ayuda-pie b { background: #16A82B; color: #FFFFFF; box-shadow: 0 2px 0 #0F7A1F; }
 </style>
+<link rel="stylesheet" href="assets/volver.css">
+<script src="assets/volver.js" defer></script>
 </head>
 <body>
 <header class="top">
-  <a class="x" href="index.html" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <a class="mc-volver" href="index.html" aria-label="Volver" data-atras><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></a>
   <b>Premium</b>
 </header>
 
@@ -539,7 +541,7 @@
   var NO = '<svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';
   var QS = new URLSearchParams(location.search);
   // Vino de la Tienda → «Volver» regresa a la Tienda
-  if (QS.get('de') === 'tienda') { var vb = document.querySelector('.top .x'); if (vb) vb.href = 'tienda.html'; }
+  if (QS.get('de') === 'tienda') { var vb = document.querySelector('.top .mc-volver'); if (vb) vb.href = 'tienda.html'; }
   var PERTX = { quince: 'por 2 semanas', mes: 'mensual', ciclo: 'por 3 meses' };
   var periodo = /^(quince|mes|ciclo)$/.test(QS.get('p') || '') ? QS.get('p') : 'quince', area = QS.get('a') || 'matematica', PEDIDO = QS.get('acc');
   if (!AREAS.some(function (a) { return a[0] === area; })) area = 'matematica';

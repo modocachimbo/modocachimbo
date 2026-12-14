@@ -128,6 +128,8 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/vocab-banco.js — Banco de Vocabulario guardado en el teléfono
 - assets/vocacional-ilus.js — Test vocacional: una ilustración por pregunta (mismo orden que
 - assets/vocacional.js — Test vocacional (modelo RIASEC de Holland)
+- assets/volver.css — Botón «volver» único de toda la web (clases .mc-volver y .c-volver; oscuro/claro/celular)
+- assets/volver.js — Botón volver con data-atras: regresa a la pantalla anterior si vienes de la web
 - assets/yape-plan.js — Comprar un plan con Yape (solo web; aprobado = «Tu plan te espera en tu Correo», botón Abrir mi Correo)
 - assets/buho/ — mascota animada: buho-vivo.js (motor), escena.js/.css (pantallas inicio/final),
   buho.css (generado), *-datos.js = capas de cada skin (Nova, Astra y sus aspectos)

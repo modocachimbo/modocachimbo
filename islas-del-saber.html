@@ -807,6 +807,8 @@ html:not(.arcade-si):not(.arcade-no) .cargando { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
+<link rel="stylesheet" href="assets/volver.css">
+<script src="assets/volver.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -842,7 +844,7 @@ html:not(.arcade-si):not(.arcade-no) .cargando { display: block; }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mcRayoG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BE4FF"/><stop offset=".5" stop-color="#2FA8FF"/><stop offset="1" stop-color="#1060E0"/></linearGradient><linearGradient id="mcCorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A8A"/><stop offset=".5" stop-color="#F0263A"/><stop offset="1" stop-color="#B80E22"/></linearGradient><linearGradient id="mcDiaG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7B8FF"/><stop offset=".5" stop-color="#C64DF0"/><stop offset="1" stop-color="#7A1FC2"/></linearGradient><linearGradient id="mcEstG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7B8"/><stop offset=".45" stop-color="#FFD21F"/><stop offset="1" stop-color="#F08A00"/></linearGradient></defs></svg>
 
 <header class="cab">
-  <a class="volver" id="volver" href="index.html" aria-label="Volver"><svg class="ic"><use href="#i-atras"/></svg></a>
+  <a class="volver mc-volver" id="volver" href="index.html" aria-label="Volver" data-atras><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></a>
   <h1 class="tit" id="titulo"><small>Modo Cachimbo</small>Arcade</h1>
   <span class="chip-beta">Beta</span>
   <button class="xp btn-sonido" type="button" aria-label="Sonido">🔊</button>
