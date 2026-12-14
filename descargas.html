@@ -211,6 +211,8 @@ html[data-modo="claro"] [style*="#CE82FF" i],html[data-modo="claro"] [style*="#9
 html[data-modo="claro"] [style*="#FF9600" i]{--c:#E07B00!important}
 html[data-modo="claro"] [style*="#FF6B9A" i]{--c:#FF5FA2!important}
 </style>
+<link rel="stylesheet" href="assets/volver.css">
+<script src="assets/volver.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -230,7 +232,7 @@ html[data-modo="claro"] [style*="#FF6B9A" i]{--c:#FF5FA2!important}
 
 <div class="wrap" id="app">
   <div class="top">
-    <a class="bt" href="index.html" aria-label="Volver al inicio"><svg class="i"><use href="#ic-atras"/></svg></a>
+    <a class="mc-volver" href="index.html" aria-label="Volver al inicio" data-atras><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></a>
     <div class="ttl"><small>Modo Cachimbo</small><b>Descargas</b></div>
     <div class="uso"><svg class="i"><use href="#ic-mem"/></svg><span>En tu celular:</span><b id="uso">0 KB</b></div>
   </div>
