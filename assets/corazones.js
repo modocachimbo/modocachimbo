@@ -237,7 +237,8 @@
       'html[data-modo="claro"] .mcz-ficha b{color:#13322C!important}html[data-modo="claro"] .mcz-ficha small{color:#5B6B67!important}html[data-modo="claro"] .mcz-flecha{color:#5B6B67}' +
       'html[data-modo="claro"] .mcz-saldo{color:#3D4F4A!important}html[data-modo="claro"] .mcz-saldo b{color:#A67C00}html[data-modo="claro"] .mcz-saldo b.mcz-n{color:#13322C!important}' +
       'html[data-modo="claro"] .mcz-cupos span{background:#FFCD00}html[data-modo="claro"] .mcz-cupos span.usado{background:#E2E4E8!important}' +
-      'html[data-modo="claro"] .mcz-globo{background:#F3F4F6;color:#13322C;border-color:#E2E4E8}html[data-modo="claro"] .mcz-globo::before{background:#F3F4F6;border-color:#E2E4E8}';
+      'html[data-modo="claro"] .mcz-globo{background:#F3F4F6;color:#13322C;border-color:#E2E4E8}html[data-modo="claro"] .mcz-globo::before{background:#F3F4F6;border-color:#E2E4E8}' +
+      'html[data-modo="claro"].mc-nova .mcz-globo{border-bottom-color:#16A82B}html[data-modo="claro"].mc-nova .mcz-globo b{color:#16A82B}';
     document.head.appendChild(st);
   }
 
