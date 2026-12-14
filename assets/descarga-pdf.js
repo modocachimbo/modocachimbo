@@ -1735,7 +1735,35 @@
       '.mcd-lock h3{margin:0 0 6px;font:900 20px Nunito,sans-serif;color:#EEEAF7}.mcd-lock p{margin:0 auto;max-width:330px;font-size:13.5px;color:#A99FC8;line-height:1.5}' +
       '.mcd-lock .mcd-go{margin-top:18px}' +
       '@media (max-width:560px){.mcd-ov{align-items:flex-end;padding:0}.mcd{max-width:none;max-height:92vh;border-radius:24px 24px 0 0;border-bottom:0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(40px)}' +
-      '.mcd:before{content:"";display:block;width:42px;height:5px;border-radius:3px;background:#2F284E;margin:-6px auto 14px}.mcd-x{top:22px}}';
+      '.mcd:before{content:"";display:block;width:42px;height:5px;border-radius:3px;background:#2F284E;margin:-6px auto 14px}.mcd-x{top:22px}}' +
+      '.mcd{scrollbar-width:none;-ms-overflow-style:none}.mcd::-webkit-scrollbar{display:none}' +
+      '@media (min-width:860px){.mcd:has(.mcd-dos){max-width:880px;padding:26px 28px}.mcd-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start}.mcd-der{padding-top:40px}.mcd-der>.mcd-sec:first-child{margin-top:0}.mcd-dos .mcd-op:last-of-type{margin-bottom:0}}' +
+      'html[data-modo="claro"] .mcd-ov{background:rgba(19,50,44,.45)}' +
+      'html[data-modo="claro"] .mcd{background:#FFFFFF;border-color:#E2E4E8;border-bottom-color:#CBD0D6;color:#13322C;box-shadow:0 30px 80px rgba(19,50,44,.25)}' +
+      'html[data-modo="claro"] .mcd-x{background:#FFFFFF;border-color:#E2E4E8;color:#5B6B67}' +
+      'html[data-modo="claro"] .mcd-hoja{border:1px solid #E2E4E8;box-shadow:0 6px 18px rgba(19,50,44,.12)}' +
+      'html[data-modo="claro"] .mcd-top h3,html[data-modo="claro"] .mcd-op b,html[data-modo="claro"] .mcd-pt b,html[data-modo="claro"] .mcd-lock h3{color:#13322C}' +
+      'html[data-modo="claro"] .mcd-top p,html[data-modo="claro"] .mcd-op small,html[data-modo="claro"] .mcd-fm small,html[data-modo="claro"] .mcd-cupo,html[data-modo="claro"] .mcd-est,html[data-modo="claro"] .mcd-lock p,html[data-modo="claro"] .mcd-pt,html[data-modo="claro"] .mcd-rg small{color:#5B6B67}' +
+      'html[data-modo="claro"] .mcd-sec,html[data-modo="claro"] .mcd-rg .a{color:#5B6B67}' +
+      'html[data-modo="claro"] .mcd-fm{background:#FFFFFF;border-color:#E2E4E8;border-bottom-color:#CBD0D6;color:#13322C}' +
+      'html[data-modo="claro"] .mcd-fm.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 7%,#fff)}' +
+      'html[data-modo="claro"] .mcd-mini{box-shadow:0 5px 14px rgba(19,50,44,.15)}' +
+      'html[data-modo="claro"] .mcd-op{background:#FFFFFF;border-color:#E2E4E8}' +
+      'html[data-modo="claro"] .mcd-sw{background:#E2E4E8}html[data-modo="claro"] .mcd-sw:after{background:#FFFFFF;box-shadow:0 1px 3px rgba(19,50,44,.3)}' +
+      'html[data-modo="claro"] .mcd-op.on .mcd-sw{background:var(--ac)}html[data-modo="claro"] .mcd-op.on .mcd-sw:after{background:#FFFFFF}' +
+      'html[data-modo="claro"] .mcd-tag{background:color-mix(in srgb,var(--ac) 12%,#fff);color:var(--ac)}' +
+      'html[data-modo="claro"] .mcd-info{background:#FFF8D6;border-color:#FFCD00;color:#3D4F4A}html[data-modo="claro"] .mcd-info svg{color:#A65400}' +
+      'html[data-modo="claro"] .mcd-cupo i.usado{background:#E2E4E8}' +
+      'html[data-modo="claro"] .mcd-go{background:var(--ac);color:#FFFFFF;box-shadow:0 5px 0 color-mix(in srgb,var(--ac) 70%,#000)}' +
+      'html[data-modo="claro"] .mcd-go.sec{background:#FFFFFF;color:#13322C;border-color:#E2E4E8;box-shadow:0 5px 0 #CBD0D6}' +
+      'html[data-modo="claro"] .mcd-barra{background:#F3F4F6}' +
+      'html[data-modo="claro"] .mcd-err{background:#FDECEC;border-color:rgba(224,60,60,.4);color:#B02A2A}' +
+      'html[data-modo="claro"] .mcd-ok{background:rgba(22,168,43,.08);border-color:rgba(22,168,43,.35);color:#0F7A1F}' +
+      'html[data-modo="claro"] .mcd-lock .ico{background:#F3F4F6;border-color:#E2E4E8}' +
+      'html[data-modo="claro"] .mcd-rg select{background-color:#FFFFFF;border-color:#E2E4E8;color:#13322C}' +
+      'html[data-modo="claro"] .mcd-rapido button{border-color:#E2E4E8;color:#5B6B67}html[data-modo="claro"] .mcd-rapido button.on{background:color-mix(in srgb,var(--ac) 8%,#fff)}' +
+      'html[data-modo="claro"] .mcd-pv{background:#F3F4F6;border-color:#E2E4E8}html[data-modo="claro"] .mcd-hj{box-shadow:0 0 0 1px #E2E4E8}' +
+      '@media (max-width:560px){html[data-modo="claro"] .mcd:before{background:#E2E4E8}}';
     document.head.appendChild(s);
   }
 
@@ -1800,7 +1828,10 @@
   function abrir(reg) {
     if (document.querySelector('.mcd-ov')) return;   // una sola ventana aunque toquen varias veces
     cssVentana();
-    var ac = ESTILO.pantalla[reg.area || areaDePagina()] || ESTILO.pantalla.general;
+    // En modo claro, el color de cada área con la paleta oficial (sin lima)
+    var CLARO = { comunicacion: '#9B4FD9', matematica: '#0E8FD6', 'ciencia-tecnologia': '#16A82B', 'ciencias-sociales': '#E07B00', general: '#16A82B' };
+    var paleta = document.documentElement.getAttribute('data-modo') === 'claro' ? CLARO : ESTILO.pantalla;
+    var ac = paleta[reg.area || areaDePagina()] || paleta.general;
     var ov = document.createElement('div');
     ov.className = 'mcd-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Descargar PDF');
     ov.innerHTML = '<div class="mcd" style="--ac:' + ac + '"><button class="mcd-x" type="button" aria-label="Cerrar">' + IC.x + '</button><div class="mcd-c"><div class="mcd-est">Preparando…</div></div></div>';
@@ -1841,6 +1872,16 @@
         ops.map(function (o) { return '<div class="mcd-op' + (o[3] ? ' on' : '') + (o[4] ? ' fijo' : '') + '" data-k="' + o[0] + '" role="switch" aria-checked="' + !!o[3] + '" tabindex="0"><span class="tx"><b>' + o[1] + '</b><small>' + o[2] + '</small></span><span class="mcd-sw"></span></div>'; }).join('') +
         '<div class="mcd-info">' + IC.escudo + '<span>Lleva tu apodo y correo como marca de agua y un N.º único. Es solo para ti: no lo compartas.</span></div>' + cupo +
         '<button class="mcd-go" type="button"' + (e.quedan_dia === 0 ? ' disabled' : '') + '>' + IC.pdf + 'Descargar PDF</button><div class="mcd-msg"></div>';
+      // PC y tablet echada: dos columnas (formato y aviso | qué incluye y Descargar) para que entre en una sola pantalla
+      (function () {
+        var izq = document.createElement('div'), der = document.createElement('div'), enDer = false;
+        izq.className = 'mcd-izq'; der.className = 'mcd-der';
+        Array.prototype.slice.call(caja.children).forEach(function (n) {
+          if (n.classList.contains('mcd-sec') && n.nextElementSibling && n.nextElementSibling.classList.contains('mcd-op')) enDer = true;
+          (enDer && !n.classList.contains('mcd-info') && !n.classList.contains('mcd-cupo') ? der : izq).appendChild(n);
+        });
+        caja.appendChild(izq); caja.appendChild(der); caja.classList.add('mcd-dos');
+      })();
       Array.prototype.forEach.call(caja.querySelectorAll('.mcd-op:not(.fijo)'), function (o) {
         var t = function () { var on = o.classList.toggle('on'); o.setAttribute('aria-checked', String(on)); };
         o.addEventListener('click', t); o.addEventListener('keydown', function (ev) { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); t(); } });
