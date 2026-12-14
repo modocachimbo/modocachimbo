@@ -128,6 +128,45 @@ th.tot{font:900 11px Nunito,sans-serif;color:var(--text-faint);text-transform:up
   td.tema .num{width:24px;height:24px;font-size:11px;border-radius:8px}
   td.c,.ciclo th{min-width:32px}
 }
+/* ---------- Modo claro (paleta oficial; el color sigue al área elegida) ---------- */
+html[data-modo="claro"]{--bg:#F3F4F6;--surface:#FFFFFF;--surface-2:#F3F4F6;--border:#E2E4E8;--text:#13322C;--text-dim:#3D4F4A;--text-faint:#5B6B67;--pink:#E0447F;--amber:#E07B00;--ac:#16A82B;--ac-rgb:22,168,43;--ac-d:#0F7A1F;--accent:var(--ac);--accent-soft:rgba(var(--ac-rgb),.1);color-scheme:light}
+html[data-modo="claro"][data-area="matematica"]{--ac:#0E8FD6;--ac-rgb:14,143,214;--ac-d:#0A6BA1}
+html[data-modo="claro"][data-area="comunicacion"]{--ac:#9B4FD9;--ac-rgb:155,79,217;--ac-d:#733AA3}
+html[data-modo="claro"][data-area="ciencias-sociales"]{--ac:#E07B00;--ac-rgb:224,123,0;--ac-d:#A85C00;--amber:#C2661F}
+html[data-modo="claro"] .home-btn{background:#FFFFFF;border:2px solid #E2E4E8;border-bottom-width:4px;color:#13322C}
+html[data-modo="claro"] .hero h1{color:#13322C}
+html[data-modo="claro"] .areas button{color:#5B6B67}
+html[data-modo="claro"] .areas button.on{color:var(--ac-d);border-color:var(--ac)}
+html[data-modo="claro"] .chip{background:#FFFFFF;border:2px solid #E2E4E8;border-bottom-width:4px;color:#3D4F4A}
+html[data-modo="claro"] .chip.on{background:var(--ac);border-color:var(--ac);border-bottom-color:var(--ac-d);color:#FFFFFF}
+html[data-modo="claro"] .seg{background:#FFFFFF;border:2px solid #E2E4E8}
+html[data-modo="claro"] .seg button{color:#5B6B67}
+html[data-modo="claro"] .seg button.on{background:var(--ac);color:#FFFFFF;box-shadow:none}
+html[data-modo="claro"] .seg button.on .pr{color:rgba(255,255,255,.8)}
+html[data-modo="claro"] .kpi{border:2px solid #E2E4E8;border-bottom:5px solid var(--ac)}
+html[data-modo="claro"] .kpi.p{border-bottom-color:var(--pink)}html[data-modo="claro"] .kpi.a{border-bottom-color:var(--amber)}
+html[data-modo="claro"] .kpi.p .ic{background:rgba(224,68,127,.1)}html[data-modo="claro"] .kpi.a .ic{background:rgba(224,123,0,.1)}
+html[data-modo="claro"] .kpi .ic{color:var(--ac)}
+html[data-modo="claro"] .kpi small{color:#5B6B67}
+html[data-modo="claro"] .tabla-box{border:2px solid #E2E4E8}
+html[data-modo="claro"] .ciclo th.g,html[data-modo="claro"] .anio th.g,html[data-modo="claro"] td.c.g{border-left-color:#E2E4E8}
+html[data-modo="claro"] td.c{border-top-color:#EEF0F2}
+html[data-modo="claro"] td.tot{border-top-color:#EEF0F2;border-left-color:#E2E4E8}
+html[data-modo="claro"] .chip.on .pr{color:rgba(255,255,255,.85)}
+html[data-modo="claro"] .chip.on:disabled{opacity:1}
+html[data-modo="claro"] tbody tr:hover td{background:rgba(var(--ac-rgb),.05)}
+html[data-modo="claro"] tbody tr:hover td.tema{background:#F7F8F9}
+html[data-modo="claro"] td.c i{background:#EEF0F2}
+html[data-modo="claro"] td.c.x i{background:var(--ac);box-shadow:0 2px 0 var(--ac-d)}
+html[data-modo="claro"] td.c.x i:after{border-color:#FFFFFF}
+html[data-modo="claro"] td.c.x.ultimo i{background:var(--pink);box-shadow:0 2px 0 #A82E5C}
+html[data-modo="claro"] td.c.x.ultimo i:after{border-color:#FFFFFF}
+html[data-modo="claro"] tr.top3 td.tema .num{background:var(--ac);border-color:var(--ac);color:#FFFFFF}
+html[data-modo="claro"] td.tot b{background:rgba(var(--ac-rgb),.1);color:var(--ac-d)}
+html[data-modo="claro"] .fila .n{color:#5B6B67}html[data-modo="claro"] .fila.top .n{color:var(--ac-d)}
+html[data-modo="claro"] .tag.f1{color:var(--ac-d)}
+html[data-modo="claro"] .leyenda i.e{background:#E2E4E8}
+html[data-modo="claro"] .vacio{border:2px dashed #CBD0D6}
 </style>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -213,6 +252,7 @@ th.tot{font:900 11px Nunito,sans-serif;color:var(--text-faint);text-transform:up
   function frec(p) { return p >= 45 ? ['f1', 'Muy frecuente'] : p >= 30 ? ['f2', 'Frecuente'] : ['f3', 'A veces']; }
 
   function pintar() {
+    document.documentElement.setAttribute('data-area', S.area);   // modo claro: color del área
     usar();
     pintarFiltros();
     var datos = D.cursos[S.curso];
