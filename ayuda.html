@@ -20,11 +20,15 @@
   .caja { max-width: 980px; margin: 0 auto; padding: 14px 16px 70px; }
 
   /* Barra de arriba */
-  .top { display: flex; align-items: center; gap: 10px; padding: 4px 0 10px; }
+  .top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--b); }
+  .top .in { display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+  .top .tit { font: italic 800 26px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .3px; color: var(--t); }
   .volver { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 10px; border-radius: 99px; background: var(--s); border: 2px solid var(--b); color: var(--t); text-decoration: none; font-weight: 800; font-size: 14px; }
   .volver svg { width: 18px; height: 18px; }
   .top .marca { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--d); font-weight: 800; font-size: 13px; text-decoration: none; }
   .top .marca img { width: 30px; height: 30px; border-radius: 9px; }
+  [id] { scroll-margin-top: 84px; }
+  .caja { padding-top: 18px; }
 
   /* Portada */
   .hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px; padding: 24px 24px 0; border-radius: 26px;
@@ -109,11 +113,11 @@
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
+<header class="top"><div class="in">
+  <a class="volver mc-volver" href="index.html" id="volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></a>
+  <b class="tit">Ayuda</b>
+</div></header>
 <div class="caja">
-  <div class="top">
-    <a class="volver mc-volver" href="index.html" id="volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></a>
-    <a class="marca" href="index.html"><img src="assets/app/icono-192.png" alt="" width="30" height="30">Modo Cachimbo</a>
-  </div>
 
   <header class="hero">
     <div class="izq">
