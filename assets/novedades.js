@@ -70,9 +70,11 @@
       '.mcn-item:first-of-type{border-top:none}' +
       '.mcn-item:hover .mcn-tit{color:var(--accent,#C6E000)}' +
       '.mcn-ico{width:40px;height:40px;border-radius:12px;background:rgba(198,224,0,.12);color:var(--accent,#C6E000);display:grid;place-items:center;font:800 13px Sora,Inter,sans-serif;flex-shrink:0}' +
-      '.mcn-txt{min-width:0;flex:1}' +
-      '.mcn-tit{display:block;font:600 14.5px Inter,sans-serif;color:var(--text,#f2f2f2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .15s}' +
-      '.mcn-sub{display:block;font-size:12.5px;color:var(--text-dim,#9a9a9a);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '.mcn-txt{min-width:0;flex:1;display:grid;gap:2px}' +
+      // Los nombres largos bajan de línea (se ven completos) en vez de cortarse o empujar la tarjeta
+      '.mcn-cur{display:block;font:800 11px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent,#C6E000);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '.mcn-tit{display:block;font:600 14.5px/1.25 Inter,sans-serif;color:var(--text,#f2f2f2);overflow-wrap:anywhere;transition:color .15s}' +
+      '.mcn-sub{display:block;font-size:12.5px;line-height:1.3;color:var(--text-dim,#9a9a9a);overflow-wrap:anywhere}' +
       '.mcn-item svg{width:18px;height:18px;color:var(--text-faint,#666);flex-shrink:0}' +
       '.mcn-mas{display:block;width:100%;margin-top:4px;padding:10px;border:none;background:none;color:var(--accent,#C6E000);font:700 13px Inter,sans-serif;cursor:pointer;border-top:1px solid rgba(255,255,255,.06)}' +
       '@media (max-width:520px){.mcn{padding:14px 14px 8px;border-radius:18px}.mcn-tag.abs{top:8px;right:8px;font-size:9px;padding:4px 7px}}' +
@@ -164,10 +166,12 @@
   function items(ver) {
     return ver.map(function (n) {
         var esCurso = n.tipo === 'curso';
-        var tit = esCurso ? 'Curso nuevo: ' + n.curso : n.curso + ' · ' + (n.nombre || 'Tema ' + pad2(n.tema));
-        var sub = esCurso ? 'Ya puedes empezar a estudiarlo' : 'Tema ' + pad2(n.tema) + ' nuevo · ' + ({ seminarios: 'Seminario', banqueo: 'Banqueo' }[seccion(n)] || 'Libro') + ' ' + n.anio;
+        // Arriba el curso (chico, en lima), al medio el tema y abajo de dónde es
+        var cur = esCurso ? 'Curso nuevo' : n.curso;
+        var tit = esCurso ? n.curso : (n.nombre || 'Tema ' + pad2(n.tema));
+        var sub = esCurso ? 'Ya puedes empezar a estudiarlo' : ({ seminarios: 'Seminario', banqueo: 'Banqueo' }[seccion(n)] || 'Libro') + ' ' + n.anio + ' · Tema ' + pad2(n.tema);
         return '<a class="mcn-item" href="' + esc(BASE + destino(n)) + '"><span class="mcn-ico">' + (esCurso ? '★' : esc(pad2(n.tema))) + '</span>' +
-          '<span class="mcn-txt"><span class="mcn-tit">' + esc(tit) + '</span><span class="mcn-sub">' + esc(sub) + '</span></span>' + FLECHA + '</a>';
+          '<span class="mcn-txt"><span class="mcn-cur">' + esc(cur) + '</span><span class="mcn-tit">' + esc(tit) + '</span><span class="mcn-sub">' + esc(sub) + '</span></span>' + FLECHA + '</a>';
       }).join('');
   }
 
