@@ -15,7 +15,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - tarjetas.html — Flashcards · vocabulario.html — Vocabulario · teoria.html — Teoría interactiva
 - ordinario.html — Modo Ordinario (beta) · tema-ord.html — Tema Ordinario · temas-fijos.html — Temas fijos
 - vocacional.html — Test vocacional · ayuda.html — Ayuda · privacidad.html · offline.html — Sin conexión
-- familia.html — Familia Cachimbo (pestañas: El proyecto, Nuestro CEO, Mis cachimbos con podio 1.° y 2.° y tarjetas coloreadas por bloque vía assets/carreras.js; todo se edita en Panel → Familia y se lee de Supabase, ajustes clave 'familia'; ?borrador=1 = vista previa del panel; sin foto sale un búho) · assets/familia/ — ceo.webp y buho-nova/buho-astra.webp (salen cuando un cachimbo no tiene foto)
+- familia.html — Familia Cachimbo (pestañas: Nuestro CEO (abre primero), El proyecto (ícono cohete), Mis cachimbos con podio 1.° y 2.° y tarjetas coloreadas por bloque vía assets/carreras.js; todo se edita en Panel → Familia y se lee de Supabase, ajustes clave 'familia'; ?borrador=1 = vista previa del panel; sin foto sale un búho) · assets/familia/ — ceo.webp y buho-nova/buho-astra.webp (salen cuando un cachimbo no tiene foto)
 - laboratorio.html — Catálogo del Laboratorio; lab-*.html — un simulador cada uno: atomo, balanceo,
   celula, circuito, funciones, mitosis, mru, optica, parabolico, plano-inclinado, punnett, tabla, triangulos, trigo
 - sw.js — Service worker (app instalable, caché)
