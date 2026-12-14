@@ -234,3 +234,54 @@ html[data-area]:not(:has(.courses)) .startscreen h1 .accent:not(#z), html[data-a
 /* Con un código ya activo no sale el botón «Código activo» arriba (sin código sigue «Ingresar código») */
 html[data-area] .vip-widget:has(#vipToggle.vip-active) { display: none !important; }
 
+
+/* =========================================================
+   Modo claro (beta: mc-modo-beta = claro) en la página de cada curso.
+   Paleta oficial; el oscuro no cambia. Lo lee el script «Modo claro» del <head>.
+   ========================================================= */
+html[data-modo="claro"][data-area] { --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --text: #13322C; --text-dim: #5B6B67; --text-faint: #A3ADAA; color-scheme: light; }
+html[data-modo="claro"][data-area="ciencia-tecnologia"] { --ac: #16A82B; --ac-rgb: 22,168,43; --ac-d: #0F7A1F; }
+html[data-modo="claro"][data-area="matematica"] { --ac: #0E8FD6; --ac-rgb: 14,143,214; --ac-d: #0A6BA1; }
+html[data-modo="claro"][data-area="comunicacion"] { --ac: #9B4FD9; --ac-rgb: 155,79,217; --ac-d: #733AA3; }
+html[data-modo="claro"][data-area="ciencias-sociales"] { --ac: #E07B00; --ac-rgb: 224,123,0; --ac-d: #A85C00; }
+html[data-modo="claro"][data-area]:has(.courses) body { background: #FFFFFF; color: #13322C; }
+html[data-modo="claro"][data-area] header.top { background: #FFFFFF; }
+
+/* Cabecera: botón casa y píldoras blancas con línea abajo (como en el inicio) */
+html[data-modo="claro"][data-area]:has(.courses) .home-btn { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
+html[data-modo="claro"][data-area]:has(.courses) .home-btn:hover { border-color: var(--ac); color: var(--ac); }
+html[data-modo="claro"][data-area]:has(.courses) .auth-row .mcu-user .mcz-pill:not(#z), html[data-modo="claro"][data-area]:has(.courses) .auth-row .mcu-user .mcu-racha:not(#z) {
+  background: #FFFFFF !important; color: #13322C !important; border: 1px solid #E2E4E8 !important; border-bottom: 3px solid color-mix(in srgb, var(--c, #16A82B) 80%, #000) !important; box-shadow: 0 2px 6px rgba(19,50,44,.06); }
+html[data-modo="claro"][data-area]:has(.courses) .auth-row .mcu-user .mcz-pill > span, html[data-modo="claro"][data-area]:has(.courses) .auth-row .mcu-user .mcu-racha > span { color: #13322C; }
+html[data-modo="claro"][data-area]:has(.courses) .auth-row .mcu-user .mcz-cor { --c: #FF4B5E; }
+html[data-modo="claro"][data-area]:has(.courses) .auth-row .mcu-user .mcz-xp { --c: #FFC800; }
+html[data-modo="claro"][data-area]:has(.courses) .auth-row .mcu-user .mcu-racha { --c: #FF9600; }
+html[data-modo="claro"][data-area]:has(.courses) .auth-row .mcu-user .mcb-btn:not(#z) { --c: #16A82B; color: #16A82B !important; }
+html[data-modo="claro"][data-area]:has(.courses) .auth-row .mcu-chip:not(.mct):not(#z) { background: #FFFFFF !important; border: 1px solid #E2E4E8 !important; border-bottom: 3px solid #CBD0D6 !important; color: #13322C; }
+html[data-modo="claro"][data-area]:has(.courses) #vipToggle:not(#z) { background: #FFFFFF !important; border-color: #E2E4E8 !important; color: #13322C; }
+html[data-modo="claro"][data-area]:has(.courses) .vip-popover { background: #FFFFFF; border-color: #E2E4E8; box-shadow: 0 20px 40px rgba(19,50,44,.15); }
+html[data-modo="claro"][data-area]:has(.courses) .vip-popover input { background: #F3F4F6; border-color: #E2E4E8; color: #13322C; }
+html[data-modo="claro"][data-area]:has(.courses) .vip-popover button { color: #FFFFFF; border-color: #16A82B; box-shadow: 0 4px 0 #0F7A1F; }
+
+/* Título del curso con su raya */
+html[data-modo="claro"][data-area]:has(.courses) .section-title { color: var(--ac); }
+
+/* Tarjetas: tinte 7 % del área, borde suave y línea gruesa abajo (80 % + negro) */
+html[data-modo="claro"][data-area]:has(.courses) .course.active {
+  background: color-mix(in srgb, var(--ac) 7%, #FFFFFF); border-color: color-mix(in srgb, var(--ac) 22%, #E2E4E8); border-bottom-color: color-mix(in srgb, var(--ac) 80%, #000); box-shadow: 0 2px 8px rgba(19,50,44,.05); }
+html[data-modo="claro"][data-area]:has(.courses) .course.active:hover { background: color-mix(in srgb, var(--ac) 11%, #FFFFFF); border-color: color-mix(in srgb, var(--ac) 45%, #E2E4E8); border-bottom-color: color-mix(in srgb, var(--ac) 80%, #000); }
+html[data-modo="claro"][data-area]:has(.courses) .course.active::after { background: linear-gradient(225deg, color-mix(in srgb, var(--ac) 30%, transparent) 0 26%, transparent 26.5%); }
+html[data-modo="claro"][data-area]:has(.courses) .course h3 { color: color-mix(in srgb, var(--ac) 80%, #13322C); }
+html[data-modo="claro"][data-area]:has(.courses) .course .rule { opacity: 1; }
+html[data-modo="claro"][data-area]:has(.courses) .course .btn { background: var(--ac); color: #FFFFFF; border-color: var(--ac); border-bottom-color: color-mix(in srgb, var(--ac) 80%, #000); }
+/* Próximamente: gris */
+html[data-modo="claro"][data-area]:has(.courses) .course.disabled { background: #F3F4F6; border-color: #E2E4E8; border-bottom-color: #E2E4E8; }
+html[data-modo="claro"][data-area]:has(.courses) .course.disabled .icon, html[data-modo="claro"][data-area]:has(.courses) .course.disabled h3 { color: #A3ADAA; }
+html[data-modo="claro"][data-area]:has(.courses) .course.disabled .rule { background: #CBD0D6; }
+html[data-modo="claro"][data-area]:has(.courses) .course.disabled .btn { background: #FFFFFF; color: #A3ADAA; border-color: #E2E4E8; }
+
+/* Apoya el proyecto (Yape): morado claro */
+html[data-modo="claro"][data-area]:has(.courses) .coffee { background: color-mix(in srgb, #9B4FD9 7%, #FFFFFF); border-color: color-mix(in srgb, #9B4FD9 25%, #E2E4E8); border-bottom-color: #733AA3; }
+html[data-modo="claro"][data-area]:has(.courses) .coffee-text .tag { color: #9B4FD9; }
+html[data-modo="claro"][data-area]:has(.courses) .coffee-text p { color: #3D4F4A; }
+html[data-modo="claro"][data-area]:has(.courses) .qr-box { box-shadow: 0 7px 0 #D9C6EC, 0 14px 30px rgba(155,79,217,.18); }
