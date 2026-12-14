@@ -2139,6 +2139,10 @@ html[data-modo="claro"] .tile .rs .dif.igual { color: #5B6B67; }
 html[data-modo="claro"] .dl-conexion > span:not(.pt) { color: #A85A00; }
 html[data-modo="claro"] .cancelar-duelo { color: #D62F33; border-color: rgba(214,47,51,.45); background: rgba(214,47,51,.06); }
 html[data-modo="claro"] .barra .plegar { background: #FFFFFF !important; color: #13322C !important; border-color: #E2E4E8 !important; }
+/* Ventana de la foto: Compartir verde hoja con letra blanca; Descargar blanco */
+html[data-modo="claro"] .foto-fondo { background: rgba(19,50,44,.6); }
+html[data-modo="claro"] .foto-caja .fb { background: #FFFFFF; color: #13322C; border-color: #E2E4E8; }
+html[data-modo="claro"] .foto-caja .fb.comp { background: #16A82B; color: #FFFFFF; border-color: #0F7A1F; }
 /* Resultado: cinta con letra blanca y título en verde noche */
 html body .res .eyebrow:not(#z):is(html[data-modo="claro"] *) { color: #FFFFFF !important; background: #16A82B; }
 html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
@@ -3361,21 +3365,50 @@ html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
       if (!sombra) { x.drawImage(b.antiguo, x0a, y0a, w, h); return; }
       const t = document.createElement('canvas'); t.width = Math.ceil(w); t.height = Math.ceil(h);
       const tx = t.getContext('2d'); tx.drawImage(b.antiguo, 0, 0, w, h);
-      tx.globalCompositeOperation = 'source-in'; tx.fillStyle = '#fff'; tx.fillRect(0, 0, t.width, t.height);
-      x.save(); x.globalAlpha = .1; x.drawImage(t, x0a, y0a); x.restore(); return;
+      tx.globalCompositeOperation = 'source-in'; tx.fillStyle = FP().sombra; tx.fillRect(0, 0, t.width, t.height);
+      x.save(); x.globalAlpha = FP().sombraA; x.drawImage(t, x0a, y0a); x.restore(); return;
     }
     const s = h / b.dd.H, x0 = cx - b.dd.W * s / 2, y0 = pie - b.dd.fb * s;
     if (sombra) {
       const t = document.createElement('canvas'); t.width = Math.ceil(b.dd.W * s); t.height = Math.ceil(b.dd.H * s);
       const tx = t.getContext('2d');
       b.L.forEach((l, i) => { if (b.ims[i]) tx.drawImage(b.ims[i], l.x * s, l.y * s, l.w * s, l.h * s); });
-      tx.globalCompositeOperation = 'source-in'; tx.fillStyle = '#fff'; tx.fillRect(0, 0, t.width, t.height);
-      x.save(); x.globalAlpha = .1; x.drawImage(t, x0, y0); x.restore(); return;
+      tx.globalCompositeOperation = 'source-in'; tx.fillStyle = FP().sombra; tx.fillRect(0, 0, t.width, t.height);
+      x.save(); x.globalAlpha = FP().sombraA; x.drawImage(t, x0, y0); x.restore(); return;
     }
     b.L.forEach((l, i) => { if (b.ims[i]) x.drawImage(b.ims[i], x0 + l.x * s, y0 + l.y * s, l.w * s, l.h * s); });
   }
   function rr(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
-  const COLOR_J = [['#C6E000', '#8fa300'], ['#1CB0F6', '#0f7fb8'], ['#FF9600', '#c46e00'], ['#CE82FF', '#9a4fd1'], ['#FF5FA2', '#b8336e'], ['#2EE6C5', '#149e86']];
+  const COLOR_JO = [['#C6E000', '#8fa300'], ['#1CB0F6', '#0f7fb8'], ['#FF9600', '#c46e00'], ['#CE82FF', '#9a4fd1'], ['#FF5FA2', '#b8336e'], ['#2EE6C5', '#149e86']];
+  // Fotos para estados: en modo claro salen claras con la paleta oficial; en oscuro, como siempre
+  const fotoClara = () => document.documentElement.getAttribute('data-modo') === 'claro';
+  const COLOR_JC = [['#16A82B', '#0F7A1F'], ['#0E8FD6', '#0B6FA6'], ['#E07800', '#A85A00'], ['#9B4FD9', '#7A35B5'], ['#E0447F', '#A82A60'], ['#0FB89A', '#0B8A73']];
+  const colorJ = () => fotoClara() ? COLOR_JC : COLOR_JO;
+  // Logo de la foto: en claro, el mismo de la página (CACHIMBO verde hoja, MODO verde noche)
+  async function logoFoto() {
+    const src = 'assets/img/logo-modo-cachimbo-horizontal.svg';
+    if (!fotoClara()) return cargaImg(src);
+    try {
+      const t = (await (await fetch(src)).text()).replace('.cls-1{fill:#c5f209}', '.cls-1{fill:#16A82B}').replace('.cls-2{fill:#fff}', '.cls-2{fill:#13322C}');
+      const u = URL.createObjectURL(new Blob([t], { type: 'image/svg+xml' })), im = await cargaImg(u);
+      URL.revokeObjectURL(u); return im;
+    } catch (e) { return cargaImg(src); }
+  }
+  function FP() {
+    return fotoClara() ? {
+      fondo: ['#FFFFFF', '#F6F7F8', '#EEF0F2'], luz: ['rgba(22,168,43,.10)', 'rgba(155,79,217,.10)', 'rgba(255,205,0,.16)'], punto: 'rgba(19,50,44,',
+      piso: 'rgba(22,168,43,.16)', pisoFin: 'rgba(238,240,242,0)', 
+      lima: '#16A82B', limaBrillo: 'rgba(22,168,43,0)', oro: '#16A82B', oroBrillo: 'rgba(22,168,43,0)', texto: '#13322C', tenue: '#5B6B67',
+      placa: '#FFFFFF', placaLibre: '#C4C9CE', nomLibre: '#5B6B67', libre: ['#8E979C', '#E2E4E8'], sombra: '#13322C', sombraA: .07,
+      fila: '#FFFFFF', reto: 'rgba(22,168,43,.08)', retoBorde: 'rgba(22,168,43,.7)', vs: '#13322C', confeti: ['#16A82B', '#FFCD00', '#0E8FD6', '#E0447F', '#9B4FD9', '#0FB89A'], confetiA: .85
+    } : {
+      fondo: ['#120b2c', '#1c1142', '#0a0716'], luz: ['rgba(198,224,0,.13)', 'rgba(206,130,255,.15)', 'rgba(255,255,255,.07)'], punto: 'rgba(255,255,255,',
+      piso: 'rgba(91,52,180,.55)', pisoFin: 'rgba(18,10,41,0)', 
+      lima: '#C6E000', limaBrillo: 'rgba(198,224,0,.45)', oro: '#FFC800', oroBrillo: 'rgba(255,200,0,.45)', texto: '#fff', tenue: '#A99FC8',
+      placa: 'rgba(14,9,32,.94)', placaLibre: '#4a4270', nomLibre: '#8b82ad', libre: ['#A99FC8', '#3a3360'], sombra: '#fff', sombraA: .1,
+      fila: 'rgba(14,9,32,.9)', reto: 'rgba(198,224,0,.08)', retoBorde: 'rgba(198,224,0,.7)', vs: '#FFC800', confeti: ['#C6E000', '#FFC800', '#1CB0F6', '#FF5FA2', '#CE82FF', '#2EE6C5'], confetiA: .55
+    };
+  }
   function corta(x, t, w) { if (x.measureText(t).width <= w) return t; while (t.length > 1 && x.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; }
   function plataforma(x, cx, y, w, c) {
     const g = x.createRadialGradient(cx, y, 0, cx, y, w / 2);
@@ -3385,23 +3418,23 @@ html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
   }
   // Placa con nombre a la izquierda y rango a la derecha
   function placaFoto(x, j, cx, y, w, h, grande, rg) {
-    const c = j ? COLOR_J[((j.color || 0) % 6)] : ['#A99FC8', '#3a3360'];
+    const P = FP(), c = j ? colorJ()[((j.color || 0) % 6)] : P.libre;
     x.save();
-    rr(x, cx - w / 2, y, w, h, grande ? 26 : 16); x.fillStyle = 'rgba(14,9,32,.94)'; x.fill();
-    x.lineWidth = grande ? 5 : 3; x.strokeStyle = j ? c[0] : '#4a4270'; if (!j) x.setLineDash([10, 8]); x.stroke(); x.setLineDash([]);
+    rr(x, cx - w / 2, y, w, h, grande ? 26 : 16); x.fillStyle = P.placa; x.fill();
+    x.lineWidth = grande ? 5 : 3; x.strokeStyle = j ? c[0] : P.placaLibre; if (!j) x.setLineDash([10, 8]); x.stroke(); x.setLineDash([]);
     x.fillStyle = c[1]; x.fillRect(cx - w / 2 + 10, y + h - (grande ? 7 : 5), w - 20, grande ? 7 : 5);
     const pad = grande ? 26 : 12, em = grande ? 64 : 38;
     x.textBaseline = 'middle'; x.textAlign = 'left';
     x.font = (grande ? '800 60px' : '800 32px') + ' "Barlow Condensed", sans-serif';
-    x.fillStyle = j ? c[0] : '#8b82ad';
+    x.fillStyle = j ? c[0] : P.nomLibre;
     const nm = j ? String(j.apodo || '').toUpperCase() : 'LIBRE';
     const ty = grande ? y + h * .38 : y + h / 2;
     x.fillText(corta(x, nm, w - pad * 2 - (rg ? em + 8 : 0)), cx - w / 2 + pad, ty);
     if (rg) x.drawImage(rg, cx + w / 2 - pad - em, ty - em / 2, em, em);
     if (grande && j && nivelDe(j) >= 0) {
       const nv = nivelDe(j);
-      x.font = '800 30px Nunito, sans-serif'; x.fillStyle = '#A99FC8'; x.fillText(j.creador ? 'Anfitrión' : 'Retador', cx - w / 2 + pad, y + h * .76);
-      x.textAlign = 'right'; x.fillStyle = MCRango.color(nv).c; x.fillText(MCRango.nombre(nv), cx + w / 2 - pad, y + h * .76);
+      x.font = '800 30px Nunito, sans-serif'; x.fillStyle = P.tenue; x.fillText(j.creador ? 'Anfitrión' : 'Retador', cx - w / 2 + pad, y + h * .76);
+      x.textAlign = 'right'; x.fillStyle = MCRango.color(nv).c; if (fotoClara()) x.filter = 'brightness(.55) saturate(1.4)'; x.fillText(MCRango.nombre(nv), cx + w / 2 - pad, y + h * .76); x.filter = 'none';
     }
     x.restore();
   }
@@ -3413,23 +3446,23 @@ html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
       const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
       const x = cv.getContext('2d'), { frente, atras } = salaOrden(d);
       // Fondo de arena con luces
-      let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#120b2c'); g.addColorStop(.55, '#1c1142'); g.addColorStop(1, '#0a0716');
+      const P = FP(); let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, P.fondo[0]); g.addColorStop(.55, P.fondo[1]); g.addColorStop(1, P.fondo[2]);
       x.fillStyle = g; x.fillRect(0, 0, W, H);
-      [[150, 'rgba(198,224,0,.13)', 1300], [930, 'rgba(206,130,255,.15)', 1300], [540, 'rgba(255,255,255,.07)', 1500]].forEach(([bx, col, largo]) => {
+      [[150, P.luz[0], 1300], [930, P.luz[1], 1300], [540, P.luz[2], 1500]].forEach(([bx, col, largo]) => {
         const lg = x.createLinearGradient(bx, 0, bx, largo); lg.addColorStop(0, col); lg.addColorStop(1, 'rgba(0,0,0,0)');
         x.fillStyle = lg; x.beginPath(); x.moveTo(bx - 30, 0); x.lineTo(bx + 30, 0); x.lineTo(bx + 260, largo); x.lineTo(bx - 260, largo); x.closePath(); x.fill();
       });
-      for (let i = 0; i < 60; i++) { const sx = (i * 397) % W, sy = (i * 263) % 1100; x.fillStyle = 'rgba(255,255,255,' + (.15 + (i % 5) * .08) + ')'; x.beginPath(); x.arc(sx, sy, 1.5 + (i % 3), 0, 7); x.fill(); }
-      const piso = x.createRadialGradient(W / 2, 1480, 0, W / 2, 1480, 700); piso.addColorStop(0, 'rgba(91,52,180,.55)'); piso.addColorStop(1, 'rgba(18,10,41,0)');
+      for (let i = 0; i < 60; i++) { const sx = (i * 397) % W, sy = (i * 263) % 1100; x.fillStyle = P.punto + (.15 + (i % 5) * .08) + ')'; x.beginPath(); x.arc(sx, sy, 1.5 + (i % 3), 0, 7); x.fill(); }
+      const piso = x.createRadialGradient(W / 2, 1480, 0, W / 2, 1480, 700); piso.addColorStop(0, P.piso); piso.addColorStop(1, P.pisoFin);
       x.fillStyle = piso; x.fillRect(0, 1000, W, 920);
       // Logo y título
-      const logo = await cargaImg('assets/img/logo-modo-cachimbo-horizontal.svg');
+      const logo = await logoFoto();
       if (logo) { const lw = 470, lh = logo.naturalWidth ? lw * logo.naturalHeight / logo.naturalWidth : 110; x.drawImage(logo, (W - lw) / 2, 80, lw, lh); }
       x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-      x.font = 'italic 900 132px "Barlow Condensed", sans-serif'; x.fillStyle = '#C6E000';
-      x.shadowColor = 'rgba(198,224,0,.45)'; x.shadowBlur = 40; x.fillText('SALA DE DUELO', W / 2, 345); x.shadowBlur = 0;
-      x.font = '800 44px Nunito, sans-serif'; x.fillStyle = '#fff'; x.fillText(corta(x, d.titulo || '', 980), W / 2, 415);
-      x.font = '800 32px Nunito, sans-serif'; x.fillStyle = '#A99FC8';
+      x.font = 'italic 900 132px "Barlow Condensed", sans-serif'; x.fillStyle = P.lima;
+      x.shadowColor = P.limaBrillo; x.shadowBlur = 40; x.fillText('SALA DE DUELO', W / 2, 345); x.shadowBlur = 0;
+      x.font = '800 44px Nunito, sans-serif'; x.fillStyle = P.texto; x.fillText(corta(x, d.titulo || '', 980), W / 2, 415);
+      x.font = '800 32px Nunito, sans-serif'; x.fillStyle = P.tenue;
       x.fillText(d.n + ' preguntas · ' + tiempoTxt(d.seg || 60) + ' cada una · ' + d.jugadores.length + ' de ' + d.max + ' jugadores', W / 2, 468);
       // Búhos y rangos (cargados antes de dibujar)
       const pose = j => j && j.yo ? 'saludando' : 'oficial';
@@ -3441,13 +3474,13 @@ html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
         const r = atras.length, sw = Math.min(210, 1000 / r), h = Math.min(280, sw * 1.3), pie = 860;
         atras.forEach((j, i) => {
           const cx = W / 2 + (i - (r - 1) / 2) * sw;
-          if (j) plataforma(x, cx, pie - 4, sw * .95, COLOR_J[(j.color || 0) % 6][0]);
+          if (j) plataforma(x, cx, pie - 4, sw * .95, colorJ()[(j.color || 0) % 6][0]);
           dibBuho(x, B[i + 1], cx, pie, h, !j);
           placaFoto(x, j, cx, pie + 30, sw - 12, 58, false, R[i + 1]);
         });
         // Adelante: tú (o el anfitrión) en grande
         if (frente) {
-          plataforma(x, W / 2, 1418, 560, COLOR_J[(frente.color || 0) % 6][0]);
+          plataforma(x, W / 2, 1418, 560, colorJ()[(frente.color || 0) % 6][0]);
           dibBuho(x, B[0], W / 2, 1424, 540);
           placaFoto(x, frente, W / 2, 1450, 600, 140, true, R[0]);
         }
@@ -3458,19 +3491,19 @@ html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
         const sw = d.max === 2 ? 470 : 340, h = d.max === 2 ? 540 : 420, pie = 1380;
         fila.forEach((j, i) => {
           const cx = W / 2 + (i - (fila.length - 1) / 2) * (sw + (d.max === 2 ? 60 : 0));
-          if (j) plataforma(x, cx, pie - 6, sw * .9, COLOR_J[(j.color || 0) % 6][0]);
+          if (j) plataforma(x, cx, pie - 6, sw * .9, colorJ()[(j.color || 0) % 6][0]);
           dibBuho(x, B[bi(j)], cx, pie, h, !j);
           placaFoto(x, j, cx, pie + 30, sw - 20, 130, true, R[bi(j)]);
         });
-        if (d.max === 2) { x.font = 'italic 900 150px "Barlow Condensed", sans-serif'; x.fillStyle = '#FFC800'; x.textAlign = 'center'; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 0; x.shadowOffsetY = 8; x.fillText('VS', W / 2, pie - 200); x.shadowOffsetY = 0; }
+        if (d.max === 2) { x.font = 'italic 900 150px "Barlow Condensed", sans-serif'; x.fillStyle = P.vs; x.textAlign = 'center'; x.shadowColor = fotoClara() ? 'rgba(19,50,44,.15)' : 'rgba(0,0,0,.5)'; x.shadowBlur = 0; x.shadowOffsetY = 8; x.fillText('VS', W / 2, pie - 200); x.shadowOffsetY = 0; }
       }
       // Reto con el código
       const by = 1630;
-      rr(x, 70, by, W - 140, 220, 30); x.fillStyle = 'rgba(198,224,0,.08)'; x.fill(); x.lineWidth = 4; x.setLineDash([18, 12]); x.strokeStyle = 'rgba(198,224,0,.7)'; x.stroke(); x.setLineDash([]);
+      rr(x, 70, by, W - 140, 220, 30); x.fillStyle = P.reto; x.fill(); x.lineWidth = 4; x.setLineDash([18, 12]); x.strokeStyle = P.retoBorde; x.stroke(); x.setLineDash([]);
       x.textAlign = 'center';
-      x.font = 'italic 900 64px "Barlow Condensed", sans-serif'; x.fillStyle = '#fff'; x.fillText('¿TE ATREVES? ENTRA CON EL CÓDIGO', W / 2, by + 78);
-      x.font = 'italic 900 100px "Barlow Condensed", sans-serif'; x.fillStyle = '#C6E000'; x.fillText(String(d.codigo).split('').join(' '), W / 2, by + 178);
-      x.font = '800 28px Nunito, sans-serif'; x.fillStyle = '#A99FC8'; x.fillText(enlace(d.codigo).replace(/^https?:\/\//, ''), W / 2, by + 262);
+      x.font = 'italic 900 64px "Barlow Condensed", sans-serif'; x.fillStyle = P.texto; x.fillText('¿TE ATREVES? ENTRA CON EL CÓDIGO', W / 2, by + 78);
+      x.font = 'italic 900 100px "Barlow Condensed", sans-serif'; x.fillStyle = P.lima; x.fillText(String(d.codigo).split('').join(' '), W / 2, by + 178);
+      x.font = '800 28px Nunito, sans-serif'; x.fillStyle = P.tenue; x.fillText(enlace(d.codigo).replace(/^https?:\/\//, ''), W / 2, by + 262);
       const bl = await new Promise(r => cv.toBlob(r, 'image/png'));
       if (bl) mostrarFotoSala(bl);
     } catch (e) { $('retoError').textContent = 'No se pudo armar la foto. Intenta otra vez.'; $('retoError').hidden = false; }
@@ -4816,23 +4849,23 @@ html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
       const x = cv.getContext('2d');
       const js = d.jugadores.slice().sort((a, b) => (a.puesto || 99) - (b.puesto || 99));
       // Fondo con luces y confeti
-      let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#120b2c'); g.addColorStop(.55, '#1c1142'); g.addColorStop(1, '#0a0716');
+      const P = FP(); let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, P.fondo[0]); g.addColorStop(.55, P.fondo[1]); g.addColorStop(1, P.fondo[2]);
       x.fillStyle = g; x.fillRect(0, 0, W, H);
-      [[220, 'rgba(255,216,77,.16)', 1250], [860, 'rgba(206,130,255,.15)', 1250], [540, 'rgba(255,255,255,.10)', 1300]].forEach(([bx, col, largo]) => {
+      (fotoClara() ? [[220, 'rgba(255,205,0,.20)', 1250], [860, 'rgba(155,79,217,.10)', 1250], [540, 'rgba(22,168,43,.10)', 1300]] : [[220, 'rgba(255,216,77,.16)', 1250], [860, 'rgba(206,130,255,.15)', 1250], [540, 'rgba(255,255,255,.10)', 1300]]).forEach(([bx, col, largo]) => {
         const lg = x.createLinearGradient(bx, 0, bx, largo); lg.addColorStop(0, col); lg.addColorStop(1, 'rgba(0,0,0,0)');
         x.fillStyle = lg; x.beginPath(); x.moveTo(bx - 30, 0); x.lineTo(bx + 30, 0); x.lineTo(bx + 280, largo); x.lineTo(bx - 280, largo); x.closePath(); x.fill();
       });
-      const CF = ['#C6E000', '#FFC800', '#1CB0F6', '#FF5FA2', '#CE82FF', '#2EE6C5'];
-      for (let i = 0; i < 70; i++) { const cx = (i * 397 + 41) % W, cy = 480 + (i * 263) % 460; x.save(); x.translate(cx, cy); x.rotate(i * .7); x.fillStyle = CF[i % 6]; x.globalAlpha = .55; x.fillRect(-7, -3, 14, 6); x.restore(); }
-      const logo = await cargaImg('assets/img/logo-modo-cachimbo-horizontal.svg');
+      const CF = P.confeti;
+      for (let i = 0; i < 70; i++) { const cx = (i * 397 + 41) % W, cy = 480 + (i * 263) % 460; x.save(); x.translate(cx, cy); x.rotate(i * .7); x.fillStyle = CF[i % 6]; x.globalAlpha = P.confetiA; x.fillRect(-7, -3, 14, 6); x.restore(); }
+      const logo = await logoFoto();
       if (logo) { const lw = 430, lh = logo.naturalWidth ? lw * logo.naturalHeight / logo.naturalWidth : 100; x.drawImage(logo, (W - lw) / 2, 70, lw, lh); }
       // Título desde tu lado
       const tit = res.gane ? '¡GANÉ EL DUELO!' : res.empate && res.puesto === 1 ? '¡EMPATE EN EL 1.º!' : 'QUEDÉ EN EL ' + res.puesto + '.º LUGAR';
       x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-      x.font = 'italic 900 118px "Barlow Condensed", sans-serif'; x.fillStyle = res.gane ? '#FFC800' : '#C6E000';
-      x.shadowColor = res.gane ? 'rgba(255,200,0,.45)' : 'rgba(198,224,0,.4)'; x.shadowBlur = 40; x.fillText(corta(x, tit, 1000), W / 2, 318); x.shadowBlur = 0;
-      x.font = '800 44px Nunito, sans-serif'; x.fillStyle = '#fff'; x.fillText(corta(x, d.titulo || '', 980), W / 2, 390);
-      x.font = '800 32px Nunito, sans-serif'; x.fillStyle = '#A99FC8'; x.fillText('Duelo de ' + js.length + ' jugadores · ' + d.n + ' preguntas', W / 2, 442);
+      x.font = 'italic 900 118px "Barlow Condensed", sans-serif'; x.fillStyle = fotoClara() ? (res.gane ? P.oro : P.texto) : res.gane ? '#FFC800' : '#C6E000';
+      x.shadowColor = fotoClara() ? 'rgba(0,0,0,0)' : res.gane ? 'rgba(255,200,0,.45)' : 'rgba(198,224,0,.4)'; x.shadowBlur = 40; x.fillText(corta(x, tit, 1000), W / 2, 318); x.shadowBlur = 0;
+      x.font = '800 44px Nunito, sans-serif'; x.fillStyle = P.texto; x.fillText(corta(x, d.titulo || '', 980), W / 2, 390);
+      x.font = '800 32px Nunito, sans-serif'; x.fillStyle = P.tenue; x.fillText('Duelo de ' + js.length + ' jugadores · ' + d.n + ' preguntas', W / 2, 442);
       // Podio: 2.º a la izquierda, 1.º al centro, 3.º a la derecha
       const top = js.slice(0, 3), pos = top.length === 2 ? [[1, 330], [0, 750]] : [[1, 190], [0, 540], [2, 890]];
       const alto = [330, 270, 230], suelo = 1230, ancho = 320;
@@ -4861,25 +4894,25 @@ html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
         }
         // Placa con nombre y rango debajo del podio
         placaFoto(x, j, cx, suelo + 26, ancho - 16, 64, false, R[i]);
-        x.font = '800 30px Nunito, sans-serif'; x.fillStyle = '#A99FC8'; x.textAlign = 'center'; x.fillText(plural(puntosDe(j), 'punto', 'puntos') + (j.aciertos != null ? ' · ' + j.aciertos + '/' + d.n : ''), cx, suelo + 130);
+        x.font = '800 30px Nunito, sans-serif'; x.fillStyle = P.tenue; x.textAlign = 'center'; x.fillText(plural(puntosDe(j), 'punto', 'puntos') + (j.aciertos != null ? ' · ' + j.aciertos + '/' + d.n : ''), cx, suelo + 130);
       });
       // Los demás (4.º a 6.º) en filas
       let fy = suelo + 170;
       js.slice(3).forEach(j => {
-        const c = COLOR_J[(j.color || 0) % 6];
-        x.save(); rr(x, 110, fy, W - 220, 70, 18); x.fillStyle = 'rgba(14,9,32,.9)'; x.fill(); x.lineWidth = 3; x.strokeStyle = c[0] + '99'; x.stroke(); x.restore();
+        const c = colorJ()[(j.color || 0) % 6];
+        x.save(); rr(x, 110, fy, W - 220, 70, 18); x.fillStyle = P.fila; x.fill(); x.lineWidth = 3; x.strokeStyle = c[0] + '99'; x.stroke(); x.restore();
         x.textBaseline = 'middle'; x.textAlign = 'left';
-        x.font = 'italic 900 44px "Barlow Condensed", sans-serif'; x.fillStyle = '#A99FC8'; x.fillText(j.puesto + '.º', 140, fy + 37);
+        x.font = 'italic 900 44px "Barlow Condensed", sans-serif'; x.fillStyle = P.tenue; x.fillText(j.puesto + '.º', 140, fy + 37);
         x.font = '800 38px "Barlow Condensed", sans-serif'; x.fillStyle = c[0]; x.fillText(corta(x, String(j.apodo || '').toUpperCase(), 480), 230, fy + 37);
-        x.textAlign = 'right'; x.font = '800 32px Nunito, sans-serif'; x.fillStyle = '#fff'; x.fillText(plural(puntosDe(j), 'punto', 'puntos'), W - 140, fy + 37);
+        x.textAlign = 'right'; x.font = '800 32px Nunito, sans-serif'; x.fillStyle = P.texto; x.fillText(plural(puntosDe(j), 'punto', 'puntos'), W - 140, fy + 37);
         x.textBaseline = 'alphabetic'; fy += 84;
       });
       // Reto final
       const by = 1700;
-      rr(x, 70, by, W - 140, 150, 30); x.fillStyle = 'rgba(198,224,0,.08)'; x.fill(); x.lineWidth = 4; x.setLineDash([18, 12]); x.strokeStyle = 'rgba(198,224,0,.7)'; x.stroke(); x.setLineDash([]);
+      rr(x, 70, by, W - 140, 150, 30); x.fillStyle = P.reto; x.fill(); x.lineWidth = 4; x.setLineDash([18, 12]); x.strokeStyle = P.retoBorde; x.stroke(); x.setLineDash([]);
       x.textAlign = 'center';
-      x.font = 'italic 900 70px "Barlow Condensed", sans-serif'; x.fillStyle = '#fff'; x.fillText('¿ME GANAS? RÉTAME EN', W / 2, by + 78);
-      x.font = '800 32px Nunito, sans-serif'; x.fillStyle = '#C6E000'; x.fillText(new URL('duelo', location.href).href.replace(/^https?:\/\//, ''), W / 2, by + 124);
+      x.font = 'italic 900 70px "Barlow Condensed", sans-serif'; x.fillStyle = P.texto; x.fillText('¿ME GANAS? RÉTAME EN', W / 2, by + 78);
+      x.font = '800 32px Nunito, sans-serif'; x.fillStyle = P.lima; x.fillText(new URL('duelo', location.href).href.replace(/^https?:\/\//, ''), W / 2, by + 124);
       const bl = await new Promise(r => cv.toBlob(r, 'image/png'));
       if (bl) mostrarFotoSala(bl, 'Foto del resultado', 'duelo-resultado-modo-cachimbo.png', '¿Me ganas? Te reto en Modo Cachimbo: ' + new URL('duelo', location.href).href);
     } catch (e) { $('resError').textContent = 'No se pudo armar la foto. Intenta otra vez.'; $('resError').hidden = false; }
