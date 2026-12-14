@@ -392,6 +392,10 @@
   /* ===== Modo claro (paleta oficial; el modo oscuro de arriba no cambia) =====
      Fondo blanco, textos verde noche, verde hoja en vez de lima; cada tarjeta con tinte
      de su color, borde abajo = color 80 % + negro. Diamantes y dibujos no cambian. */
+  html[data-modo="claro"] .rec { background: #FFFFFF; border: 2px solid #E2E4E8; border-bottom: 4px solid #9B4FD9; box-shadow: 0 2px 6px rgba(19,50,44,.08); }
+  html[data-modo="claro"] .rec b { color: #13322C; text-shadow: none; }
+  html[data-modo="claro"] .rec.sube b { color: #9B4FD9; }
+  html[data-modo="claro"] .rec::after { background-image: linear-gradient(100deg, transparent 35%, rgba(155,79,217,.10) 50%, transparent 65%); }
   html[data-modo="claro"] { --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --accent: #16A82B; --text: #13322C; --text-dim: #3D4F4A; --text-faint: #5B6B67; }
   html[data-modo="claro"] body { background: #FFFFFF; color: #13322C; }
   html[data-modo="claro"] header.top h1 { color: #13322C; text-shadow: none; }
