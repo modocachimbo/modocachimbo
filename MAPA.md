@@ -85,7 +85,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/mc-config.js — Configuración compartida
 - assets/musica.js — Música para estudiar (DEMO): estaciones, canciones, Mis MP3 locales (IndexedDB), Pomodoro configurable, repetir/azar
 - assets/nav-rapida.js — Ojo «Navegación rápida» (páginas de área)
-- assets/novedades.js — Avisos de temas y cursos nuevos (en claro la marca «Nuevo» va con letra blanca)
+- assets/novedades.js — Avisos de temas y cursos nuevos (en claro la marca «Nuevo» va con letra blanca; nunca en botones volver)
 - assets/ojo-claves.js — Ojo de claves (Modo estudio)
 - assets/opticheck-omr.js — Motor OMR de OptiCheck (github.com/opticheck16-a11y/opticheck, index.html)
 - assets/pago-medio.js — ¿Con qué pagaste? (Yape · Plin · Lemon · B. Nación)
