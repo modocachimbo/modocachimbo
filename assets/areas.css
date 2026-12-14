@@ -307,8 +307,13 @@ html[data-modo="claro"][data-area] .year-card .yr { color: color-mix(in srgb, va
 html[data-modo="claro"][data-area] .year-card.active .count { background: #FFFFFF; color: color-mix(in srgb, var(--ac) 85%, #000); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 30%, #E2E4E8); }
 html[data-modo="claro"][data-area] .year-card.disabled { background: #F3F4F6; border-color: #CBD0D6; }
 html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .state-msg { color: #5B6B67; }
-html[data-modo="claro"][data-area] .mc-etq.gratis { background: rgba(22,168,43,.12); color: #0F7A1F; }
-html[data-modo="claro"][data-area] .mc-etq.pago { background: #FFF4C2; color: #A65400; }
+/* Gratis / Con código: pastillas sólidas (amarillo con letra verde noche, verde hoja con letra blanca) */
+html[data-modo="claro"][data-area] .mc-etq.gratis { background: #16A82B; color: #FFFFFF; box-shadow: inset 0 -2px 0 #0F7A1F; }
+html[data-modo="claro"][data-area] .mc-etq.pago { background: #FFCD00; color: #13322C; box-shadow: inset 0 -2px 0 #D9A800; }
+/* Temario: barra de avance clara con el color del área */
+html[data-modo="claro"][data-area] .mc-avance .barra { background: #F3F4F6; border-color: #E2E4E8; }
+html[data-modo="claro"][data-area] .mc-avance .barra i { box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--ac) 80%, #000); }
+html[data-modo="claro"][data-area] .mc-avance small { color: #5B6B67; }
 
 /* Modo claro: temario (lista de temas) */
 html[data-modo="claro"][data-area] .tema-card { background: color-mix(in srgb, var(--ac) 7%, #FFFFFF); border-color: color-mix(in srgb, var(--ac) 22%, #E2E4E8); box-shadow: 0 5px 0 color-mix(in srgb, var(--ac) 80%, #000); color: #13322C; }
