@@ -2140,6 +2140,12 @@ html[data-modo="claro"] .dl-conexion > span:not(.pt) { color: #A85A00; }
 html[data-modo="claro"] .cancelar-duelo { color: #D62F33; border-color: rgba(214,47,51,.45); background: rgba(214,47,51,.06); }
 html[data-modo="claro"] .barra .plegar { background: #FFFFFF !important; color: #13322C !important; border-color: #E2E4E8 !important; }
 /* Ventana de la foto: Compartir verde hoja con letra blanca; Descargar blanco */
+/* Elegir cartas: Fortuna en ámbar más saturado (el amarillo se perdía en blanco), aviso de Furia legible con ícono blanco */
+html[data-modo="claro"] [style*="var(--oro)"] { --oro: #E39A00; }
+html[data-modo="claro"] .ec-fuego { color: #B3261E; border-color: rgba(214,47,51,.5); }
+html[data-modo="claro"] .eleccion.v4 .ec-fuego .ci { color: #FFFFFF; }
+html body .ec-listo:not(#z):is(html[data-modo="claro"] *) { color: #FFFFFF !important; border-color: #0F7A1F !important; box-shadow: 0 4px 0 #0F7A1F; }
+html[data-modo="claro"] .em:not(.on) { border-color: #C4C9CE; background: #F3F4F6; }
 html[data-modo="claro"] .foto-fondo { background: rgba(19,50,44,.6); }
 html[data-modo="claro"] .foto-caja .fb { background: #FFFFFF; color: #13322C; border-color: #E2E4E8; }
 html[data-modo="claro"] .foto-caja .fb.comp { background: #16A82B; color: #FFFFFF; border-color: #0F7A1F; }
