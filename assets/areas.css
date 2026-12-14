@@ -240,13 +240,13 @@ html[data-area] .vip-widget:has(#vipToggle.vip-active) { display: none !importan
    Paleta oficial; el oscuro no cambia. Lo lee el script «Modo claro» del <head>.
    ========================================================= */
 /* Solo en las páginas ya pasadas a claro (curso, ciclos y temario); las demás siguen oscuras hasta convertirlas */
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) { --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --text: #13322C; --text-dim: #5B6B67; --text-faint: #A3ADAA; color-scheme: light; }
-html[data-modo="claro"][data-area="ciencia-tecnologia"]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) { --ac: #16A82B; --ac-rgb: 22,168,43; --ac-d: #0F7A1F; }
-html[data-modo="claro"][data-area="matematica"]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) { --ac: #0E8FD6; --ac-rgb: 14,143,214; --ac-d: #0A6BA1; }
-html[data-modo="claro"][data-area="comunicacion"]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) { --ac: #9B4FD9; --ac-rgb: 155,79,217; --ac-d: #733AA3; }
-html[data-modo="claro"][data-area="ciencias-sociales"]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) { --ac: #E07B00; --ac-rgb: 224,123,0; --ac-d: #A85C00; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) { --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --text: #13322C; --text-dim: #5B6B67; --text-faint: #A3ADAA; color-scheme: light; }
+html[data-modo="claro"][data-area="ciencia-tecnologia"]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) { --ac: #16A82B; --ac-rgb: 22,168,43; --ac-d: #0F7A1F; }
+html[data-modo="claro"][data-area="matematica"]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) { --ac: #0E8FD6; --ac-rgb: 14,143,214; --ac-d: #0A6BA1; }
+html[data-modo="claro"][data-area="comunicacion"]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) { --ac: #9B4FD9; --ac-rgb: 155,79,217; --ac-d: #733AA3; }
+html[data-modo="claro"][data-area="ciencias-sociales"]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) { --ac: #E07B00; --ac-rgb: 224,123,0; --ac-d: #A85C00; }
 html[data-modo="claro"][data-area]:has(.courses) body { background: #FFFFFF; color: #13322C; }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) header.top { background: #FFFFFF; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) header.top { background: #FFFFFF; }
 
 /* Cabecera: botón casa y píldoras blancas con línea abajo (como en el inicio) */
 html[data-modo="claro"][data-area]:has(.courses) .home-btn { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
@@ -292,12 +292,12 @@ html[data-modo="claro"][data-area]:has(.courses) .qr-box { box-shadow: 0 7px 0 #
 html[data-area]:has(.courses):not(:has(.mixto)) header.top .auth-row { display: none !important; }
 
 /* Modo claro: elegir ciclo (Libros, Seminarios, Banqueo…): tarjetas con tinte 7 % del área y línea abajo */
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)):not(:has(.courses)) .home-btn:not(#z) { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; color: #13322C; }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)):not(:has(.courses)) .home-btn:not(#z):hover { border-color: var(--ac); border-bottom-color: var(--ac-d); color: var(--ac); }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)):not(:has(.courses)) .back:not(#z) { color: #13322C; }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .logo span { color: #13322C; }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .page-title h1, html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .page-head h1 { color: #13322C; }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .page-title p, html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .page-head p { color: #3D4F4A; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)):not(:has(.courses)) .home-btn:not(#z) { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; color: #13322C; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)):not(:has(.courses)) .home-btn:not(#z):hover { border-color: var(--ac); border-bottom-color: var(--ac-d); color: var(--ac); }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)):not(:has(.courses)) .back:not(#z) { color: #13322C; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) .logo span { color: #13322C; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) .page-title h1, html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) .page-head h1 { color: #13322C; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) .page-title p, html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) .page-head p { color: #3D4F4A; }
 html[data-modo="claro"][data-area] .year-card { color: #13322C; }
 html[data-modo="claro"][data-area] .year-card.active { background: color-mix(in srgb, var(--ac) 7%, #FFFFFF); border-color: color-mix(in srgb, var(--ac) 22%, #E2E4E8); box-shadow: 0 5px 0 color-mix(in srgb, var(--ac) 80%, #000); }
 html[data-modo="claro"][data-area] .year-card.active:hover { background: color-mix(in srgb, var(--ac) 11%, #FFFFFF); border-color: color-mix(in srgb, var(--ac) 45%, #E2E4E8); box-shadow: 0 7px 0 color-mix(in srgb, var(--ac) 80%, #000); }
@@ -306,7 +306,7 @@ html[data-modo="claro"][data-area] .year-card.active::after { background: linear
 html[data-modo="claro"][data-area] .year-card .yr { color: color-mix(in srgb, var(--ac) 80%, #13322C); }
 html[data-modo="claro"][data-area] .year-card.active .count { background: #FFFFFF; color: color-mix(in srgb, var(--ac) 85%, #000); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 30%, #E2E4E8); }
 html[data-modo="claro"][data-area] .year-card.disabled { background: #F3F4F6; border-color: #CBD0D6; }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .state-msg { color: #5B6B67; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) .state-msg { color: #5B6B67; }
 /* Gratis / Con código: pastillas sólidas (amarillo con letra verde noche, verde hoja con letra blanca) */
 html[data-modo="claro"][data-area] .mc-etq.gratis { background: #16A82B; color: #FFFFFF; box-shadow: inset 0 -2px 0 #0F7A1F; }
 html[data-modo="claro"][data-area] .mc-etq.pago { background: #FFCD00; color: #13322C; box-shadow: inset 0 -2px 0 #D9A800; }
@@ -325,3 +325,73 @@ html[data-modo="claro"][data-area] .tema-info .name { color: #13322C; }
 html[data-modo="claro"][data-area] .tema-info .count { color: #5B6B67; }
 html[data-modo="claro"][data-area] .tema-card svg.arrow { color: var(--ac); }
 html[data-modo="claro"][data-area] .tema-prof { background: #FFFFFF; color: color-mix(in srgb, var(--ac) 85%, #000); border-color: color-mix(in srgb, var(--ac) 35%, #E2E4E8); }
+
+/* =========================================================
+   Modo claro: página del tema (modo estudio). Teoría, botones, preguntas,
+   respuesta marcada en verde, «¿Error en la clave?» y Siguiente tema. El oscuro no cambia.
+   ========================================================= */
+html[data-modo="claro"][data-area]:has(#qlist) header.top {border-bottom-color:#E2E4E8!important}
+html[data-modo="claro"][data-area]:has(#qlist) .course-badge {color:#13322C}
+html[data-modo="claro"][data-area]:has(#qlist) .course-badge .dot {background:var(--ac)}
+html[data-modo="claro"][data-area]:has(#qlist) .page-head .eyebrow {color:color-mix(in srgb,var(--ac) 85%,#000)}
+html[data-modo="claro"][data-area]:has(#qlist) .page-head p {color:#5B6B67}
+html[data-modo="claro"][data-area]:has(#qlist) .mc-tbar {background:#FFFFFF!important;border-color:#E2E4E8!important;border-bottom-color:var(--ac)!important;color:#13322C!important;box-shadow:0 2px 8px rgba(19,50,44,.05)}
+html[data-modo="claro"][data-area]:has(#qlist) .mc-tbar .ic {fill:var(--ac)!important}
+html[data-modo="claro"][data-area]:has(#qlist) .mc-tbar .tt small {color:#5B6B67!important}
+html[data-modo="claro"][data-area]:has(#qlist) .mc-tbar .mini {background:#F3F4F6!important}
+html[data-modo="claro"][data-area]:has(#qlist) .mc-tbar .mini i {background:var(--ac)!important}
+html[data-modo="claro"][data-area]:has(#qlist) .mc-tbar .go {background:var(--ac)!important;border-bottom-color:color-mix(in srgb,var(--ac) 80%,#000)!important;color:#FFFFFF}
+html[data-modo="claro"][data-area]:has(#qlist) .mc-tbar .go svg {color:#FFFFFF;stroke:#FFFFFF}
+html[data-modo="claro"][data-area]:has(#qlist) .quiz-cta {background:#FFFFFF!important;border-color:#E2E4E8!important;border-bottom-color:#CBD0D6!important;box-shadow:0 2px 8px rgba(19,50,44,.05)}
+html[data-modo="claro"][data-area]:has(#qlist) .quiz-cta span {color:#3D4F4A!important}
+html[data-modo="claro"][data-area]:has(#qlist) .quiz-cta a:not(#z) {background:var(--ac);border-color:var(--ac);color:#FFFFFF;box-shadow:0 5px 0 color-mix(in srgb,var(--ac) 80%,#000)}
+html[data-modo="claro"][data-area]:has(#qlist) .quiz-cta a.alt:not(#z) {background:#FFFFFF;color:color-mix(in srgb,var(--ac) 85%,#000);border-color:color-mix(in srgb,var(--ac) 35%,#E2E4E8);box-shadow:0 5px 0 color-mix(in srgb,var(--ac) 35%,#E2E4E8)}
+html[data-modo="claro"][data-area]:has(#qlist) .quiz-cta .cta-btns .mc-ojo-btn {background:#FFFFFF!important;color:color-mix(in srgb,var(--ac) 85%,#000)!important;border-color:color-mix(in srgb,var(--ac) 35%,#E2E4E8)!important;box-shadow:0 5px 0 color-mix(in srgb,var(--ac) 35%,#E2E4E8)!important}
+html[data-modo="claro"][data-area]:has(#qlist) .quiz-cta .cta-btns .mc-ojo-btn.off {color:#A3ADAA!important;border-color:#E2E4E8!important;box-shadow:0 5px 0 #E2E4E8!important}
+html[data-modo="claro"][data-area]:has(#qlist) .mc-ojo-aviso {background:#13322C!important;color:#FFFFFF!important;border-color:#13322C!important}
+html[data-modo="claro"][data-area]:has(#qlist) .opt-row.mc-clave.mc-clave-abierta::after {color:color-mix(in srgb,var(--ac) 85%,#000)!important}
+html[data-modo="claro"][data-area]:has(#qlist) .qcard {background:#FFFFFF!important;border-color:#E2E4E8!important;border-bottom-color:#CBD0D6!important;box-shadow:0 2px 8px rgba(19,50,44,.05)}
+html[data-modo="claro"][data-area]:has(#qlist) .qcard .qnum:not(#z) {background:var(--ac);border-color:var(--ac);color:#FFFFFF}
+html[data-modo="claro"][data-area]:has(#qlist) .qcard .qtext {color:#13322C!important}
+html[data-modo="claro"][data-area]:has(#qlist) :is(.qtext,.opt-row,.mcq-p) :is(strong,b) {color:#13322C!important}
+html[data-modo="claro"][data-area]:has(#qlist) .opt-row:not(#z),html[data-modo="claro"][data-area]:has(#qlist) .opt-row:first-of-type:not(#z) {background:#FFFFFF;border-color:#E2E4E8;border-bottom-color:#CBD0D6;color:#3D4F4A}
+html[data-modo="claro"][data-area]:has(#qlist) .opt-row .letter:not(#z) {border-color:#CBD0D6;color:#5B6B67}
+html[data-modo="claro"][data-area]:has(#qlist) .opt-row.correct:not(#z) {background:rgba(22,168,43,.08);border-color:#16A82B;border-bottom-color:#0F7A1F;color:#0F7A1F;box-shadow:none}
+html[data-modo="claro"][data-area]:has(#qlist) .opt-row.correct .letter:not(#z) {background:#16A82B;border-color:#16A82B;color:#FFFFFF}
+html[data-modo="claro"][data-area]:has(#qlist) .opt-row.correct svg {color:#16A82B}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-row {border-top-color:#E2E4E8}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-btn {color:#A65400!important;border-color:#FFCD00!important;background:#FFF8D6!important}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-btn:hover {background:#FFF1B8!important}
+html[data-modo="claro"][data-area]:has(#qlist) .qcard.rep-highlight {border-color:#FFCD00!important}
+html[data-modo="claro"][data-area]:has(#qlist) .mcq-etq,html[data-modo="claro"][data-area]:has(#qlist) .mcq-etq::after {background:#F3F4F6;border-color:#CBD0D6;color:#13322C}
+html[data-modo="claro"][data-area]:has(#qlist) .mcq-par .c,html[data-modo="claro"][data-area]:has(#qlist) .mcq-an .c,html[data-modo="claro"][data-area]:has(#qlist) .mcq-par .d {color:color-mix(in srgb,var(--ac) 85%,#000)}
+html[data-modo="claro"][data-area]:has(#qlist) .mcq-tabla th,html[data-modo="claro"][data-area]:has(#qlist) .mcq-tabla td {border-color:#E2E4E8}
+html[data-modo="claro"][data-area]:has(#qlist) .mcq-tabla th {background:color-mix(in srgb,var(--ac) 10%,#FFFFFF);color:#13322C}
+html[data-modo="claro"][data-area]:has(#qlist) .mcq-lec {background:color-mix(in srgb,var(--ac) 7%,#FFFFFF);border-left-color:var(--ac)}
+html[data-modo="claro"][data-area]:has(#qlist) .mcq-lec summary {color:#13322C}
+html[data-modo="claro"][data-area]:has(#qlist) .mcq-graf {--g-fondo:#FFFFFF;--g-eje:#5B6B67;--g-tx:#13322C;--g-tx2:#13322C;--g-gu:#A3ADAA;--g-red:rgba(19,50,44,.08)}
+html[data-modo="claro"][data-area]:has(#qlist) .q-graphic,html[data-modo="claro"][data-area]:has(#qlist) .mcq-img,html[data-modo="claro"][data-area]:has(#qlist) .mcq-der,html[data-modo="claro"][data-area]:has(#qlist) .mcq-alt-img {box-shadow:inset 0 0 0 1px #E2E4E8}
+html[data-modo="claro"][data-area]:has(#qlist) .tnav {background:#FFFFFF!important;border-color:#E2E4E8!important;border-bottom-color:#CBD0D6!important}
+html[data-modo="claro"][data-area]:has(#qlist) .tnav-top b {color:#13322C!important}
+html[data-modo="claro"][data-area]:has(#qlist) .tnav-top span {color:#5B6B67!important}
+html[data-modo="claro"][data-area]:has(#qlist) .tnav-bar {background:#F3F4F6!important}
+html[data-modo="claro"][data-area]:has(#qlist) .tnav-bar i {background:var(--ac)!important}
+html[data-modo="claro"][data-area]:has(#qlist) .tnav .ant {background:#FFFFFF!important;color:#13322C!important;border-color:#E2E4E8!important}
+html[data-modo="claro"][data-area]:has(#qlist) .tnav .sig {background:var(--ac)!important;border-color:var(--ac)!important;color:#FFFFFF!important;box-shadow:0 5px 0 color-mix(in srgb,var(--ac) 80%,#000)!important}
+html[data-modo="claro"][data-area]:has(#qlist) .tnav .fin {color:#5B6B67!important;border-color:#CBD0D6!important}
+html[data-modo="claro"][data-area]:has(#qlist) .state-msg {color:#5B6B67}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-overlay {background:rgba(19,50,44,.45)}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-card {background:#FFFFFF;border-color:#E2E4E8;color:#13322C;box-shadow:0 30px 80px rgba(19,50,44,.25)}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-card::before {background:linear-gradient(90deg,#FFCD00,#16A82B)}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-x {border-color:#E2E4E8;color:#5B6B67}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-tag {color:#A65400}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-sub,html[data-modo="claro"][data-area]:has(#qlist) .rep-info .marcada,html[data-modo="claro"][data-area]:has(#qlist) .rep-label span {color:#5B6B67}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-info {background:#F3F4F6;border-color:#E2E4E8}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-info .meta {color:#0F7A1F}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-info .q {color:#3D4F4A}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-info .marcada b {color:#13322C}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-letter {background:#FFFFFF;border-color:#E2E4E8;color:#13322C}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-letter.sel {background:#FFCD00;border-color:#FFCD00;color:#13322C}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-text {background:#FFFFFF;border-color:#E2E4E8;color:#13322C}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-text:focus {border-color:#16A82B}
+html[data-modo="claro"][data-area]:has(#qlist) .rep-send {background:#16A82B;color:#FFFFFF}
