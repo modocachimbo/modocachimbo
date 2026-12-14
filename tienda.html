@@ -389,6 +389,76 @@
   /* ---------- Accesos: ventana con la página Planes (precios.html?embed=1) ---------- */
   .rail .r.acc:not(.on) { border-color: rgba(198,224,0,.45); color: #E8F77A; }
   @media (prefers-reduced-motion: reduce) { .cd *, .rec, .rec *, .rec::after, .ven *, .act * { animation: none !important; } }
+  /* ===== Modo claro (paleta oficial; el modo oscuro de arriba no cambia) =====
+     Fondo blanco, textos verde noche, verde hoja en vez de lima; cada tarjeta con tinte
+     de su color, borde abajo = color 80 % + negro. Diamantes y dibujos no cambian. */
+  html[data-modo="claro"] { --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --accent: #16A82B; --text: #13322C; --text-dim: #3D4F4A; --text-faint: #5B6B67; }
+  html[data-modo="claro"] body { background: #FFFFFF; color: #13322C; }
+  html[data-modo="claro"] header.top h1 { color: #13322C; text-shadow: none; }
+  html[data-modo="claro"] header.top h1::after { background: linear-gradient(90deg, rgba(22,168,43,.45), rgba(22,168,43,0)); }
+  html[data-modo="claro"] .c-volver { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #D3D6DC; color: #13322C; }
+  html[data-modo="claro"] .c-volver:hover { border-color: #16A82B; color: #0F7A1F; }
+  html[data-modo="claro"] .act span { background: color-mix(in srgb, var(--c) 8%, #FFFFFF); color: #13322C; }
+  html[data-modo="claro"] h2 { color: #13322C; }
+  html[data-modo="claro"] .rail .r { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #D3D6DC; color: #13322C; box-shadow: 0 2px 6px rgba(19,50,44,.05); }
+  html[data-modo="claro"] .rail .r:hover { border-color: #16A82B; color: #13322C; }
+  html[data-modo="claro"] .rail .r .n { background: #F3F4F6; color: #3D4F4A; }
+  html[data-modo="claro"] .rail .r.on { background: #16A82B; border-color: #0F7A1F; color: #FFFFFF; }
+  html[data-modo="claro"] .rail .r.on .tx small { color: rgba(255,255,255,.85); } html[data-modo="claro"] .rail .r.on .n { background: rgba(255,255,255,.22); color: #FFFFFF; }
+  html[data-modo="claro"] .rail .r.mis { border-color: #9B4FD9; border-bottom-color: color-mix(in srgb, #9B4FD9 80%, #000); }
+  html[data-modo="claro"] .rail .r.acc:not(.on) { border-color: color-mix(in srgb, #16A82B 45%, #E2E4E8); color: #0F7A1F; }
+  html[data-modo="claro"] .rail .r small.ren { color: #C25E00; } html[data-modo="claro"] .rail .r.on small.ren { color: #FFF3C4; }
+  html[data-modo="claro"] .tc { color: #13322C; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 9%, transparent) 0 14px, transparent 14px 28px), color-mix(in srgb, var(--c) 7%, #FFFFFF);
+    border: 2px solid color-mix(in srgb, var(--c) 40%, #E2E4E8); border-bottom: 5px solid color-mix(in srgb, var(--c) 80%, #000); box-shadow: 0 8px 18px rgba(19,50,44,.08); }
+  html[data-modo="claro"] .tc::before { background: radial-gradient(60% 45% at 50% 0, color-mix(in srgb, var(--c) 22%, transparent), transparent); }
+  html[data-modo="claro"] .tc .ic { filter: drop-shadow(0 8px 8px rgba(19,50,44,.25)); }
+  html[data-modo="claro"] .tc b { text-shadow: none; color: #13322C; }
+  html[data-modo="claro"] .tc small { color: #3D4F4A; } html[data-modo="claro"] .tc.mc small b { color: #13322C; }
+  html[data-modo="claro"] .tc .du { color: #FFFFFF; }
+  html[data-modo="claro"] .tc.mc .du .vivo { background: #FFFFFF; }
+  html[data-modo="claro"] .tc .rzc { background: color-mix(in srgb, var(--c) 16%, #FFFFFF); color: color-mix(in srgb, var(--c) 80%, #000); }
+  html[data-modo="claro"] .tc.on .rzc::after { color: #13322C; }
+  html[data-modo="claro"] .tc .pr, html[data-modo="claro"] .mc-b, html[data-modo="claro"] .bt { background: #16A82B; color: #FFFFFF; box-shadow: 0 4px 0 #0F7A1F; }
+  html[data-modo="claro"] .tc.falta .pr, html[data-modo="claro"] .mc-b.gris, html[data-modo="claro"] .bt.gris { background: #F3F4F6; color: #3D4F4A; box-shadow: 0 4px 0 #E2E4E8; }
+  html[data-modo="claro"] .tc.sk .pr.ya { background: #F3F4F6; color: #3D4F4A; }
+  html[data-modo="claro"] .tc.sinclan .nc { background: #FFFFFF; border-color: #E2E4E8; color: #3D4F4A; }
+  html[data-modo="claro"] .sk-int { color: #3D4F4A; } html[data-modo="claro"] .sk-int b { color: #13322C; }
+  html[data-modo="claro"] .skp { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; } html[data-modo="claro"] .skp i { background: #F3F4F6; }
+  html[data-modo="claro"] .skp.on { background: color-mix(in srgb, #16A82B 10%, #FFFFFF); border-color: #16A82B; color: #13322C; } html[data-modo="claro"] .skp.on i { background: #16A82B; color: #FFFFFF; }
+  html[data-modo="claro"] .mc-f { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 12%, #FFFFFF), #FFFFFF 60%); border-color: color-mix(in srgb, var(--c) 35%, #E2E4E8); }
+  html[data-modo="claro"] .mc-t small b { color: #13322C; }
+  html[data-modo="claro"] .mp { background: color-mix(in srgb, var(--c) 7%, #FFFFFF); border-color: color-mix(in srgb, var(--c) 30%, #E2E4E8); border-bottom-color: color-mix(in srgb, var(--c) 80%, #000); }
+  html[data-modo="claro"] .mp-i { background: var(--c); color: #FFFFFF; box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 80%, #000); }
+  html[data-modo="claro"] .mp-t > small, html[data-modo="claro"] .mp-d b { color: color-mix(in srgb, var(--c) 85%, #000); }
+  html[data-modo="claro"] .mp-bar { background: #E2E4E8; }
+  html[data-modo="claro"] .mp-av { background: color-mix(in srgb, #E07B00 10%, #FFFFFF); border-color: #E07B00; color: #13322C; }
+  html[data-modo="claro"] .mp-av svg { stroke: #E07B00; } html[data-modo="claro"] .mp-av p b { color: #C25E00; }
+  html[data-modo="claro"] .ov { background: rgba(19,50,44,.45); }
+  html[data-modo="claro"] .ven { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; box-shadow: 0 20px 50px rgba(19,50,44,.22); }
+  html[data-modo="claro"] .ven .x { background: #F3F4F6; } html[data-modo="claro"] .ven .x svg { stroke: #13322C; }
+  html[data-modo="claro"] .ven p b, html[data-modo="claro"] .cu-pv b, html[data-modo="claro"] .gan b, html[data-modo="claro"] .yp-tx b, html[data-modo="claro"] .yq-c h4, html[data-modo="claro"] .yq-num b, html[data-modo="claro"] .yp-tx span em { color: #13322C; }
+  html[data-modo="claro"] .cu-in, html[data-modo="claro"] .yq-cod input { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
+  html[data-modo="claro"] .cu-pv em { color: #16A82B; } html[data-modo="claro"] .err, html[data-modo="claro"] .cu-pv .mal { color: #D42F2F; } html[data-modo="claro"] .lnk { color: #7A35B3; }
+  html[data-modo="claro"] .pq-p { background: linear-gradient(180deg, #2BC447, #16A82B); color: #FFFFFF; box-shadow: 0 3px 0 #0F7A1F; }
+  html[data-modo="claro"] .yp > div, html[data-modo="claro"] .yq-paso, html[data-modo="claro"] .ym div, html[data-modo="claro"] .cj { background: #F3F4F6; border-color: #E2E4E8; }
+  html[data-modo="claro"] .yp .yp-w, html[data-modo="claro"] .yq-paso.ok { border-color: color-mix(in srgb, #16A82B 45%, #E2E4E8); }
+  html[data-modo="claro"] .yp-w .yp-ic, html[data-modo="claro"] .yp-w .yp-b, html[data-modo="claro"] .cj .yp-b, html[data-modo="claro"] .yq-paso.ok .yq-n { background: #16A82B; color: #FFFFFF; }
+  html[data-modo="claro"] .yp-b { background: #13322C; color: #FFFFFF; }
+  html[data-modo="claro"] .yq-n { background: #E2E4E8; color: #13322C; }
+  html[data-modo="claro"] .pq-n a, html[data-modo="claro"] .yq-ayuda a { color: #0F7A1F; }
+  html[data-modo="claro"] .cj input { color: #13322C; }
+  html[data-modo="claro"] .gan > div { background: #F3F4F6; border-color: #E2E4E8; } html[data-modo="claro"] .gan small em { color: #7A35B3; }
+  html[data-modo="claro"] .idb code { color: #16A82B; } html[data-modo="claro"] .idb button { background: #F3F4F6; color: #13322C; }
+  html[data-modo="claro"] .his div { border-top-color: #E2E4E8; } html[data-modo="claro"] .his div b { color: #16A82B; } html[data-modo="claro"] .his div b.m { color: #D42F2F; }
+  html[data-modo="claro"] .ok-v small.tg { background: #16A82B; color: #FFFFFF; }
+  html[data-modo="claro"] .yq-gira { border-color: #E2E4E8; border-top-color: #16A82B; }
+  html[data-modo="claro"] .toast { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; box-shadow: 0 10px 24px rgba(19,50,44,.16); }
+  /* Colores de cada artículo y plan (vienen en style="--c:…"): los de la paleta clara */
+  html[data-modo="claro"] [style*="#C6E000" i], html[data-modo="claro"] [style*="#58CC02" i], html[data-modo="claro"] [style*="#7BD84A" i] { --c: #16A82B !important; }
+  html[data-modo="claro"] [style*="#1CB0F6" i], html[data-modo="claro"] [style*="#3FB4FF" i] { --c: #0E8FD6 !important; }
+  html[data-modo="claro"] [style*="#CE82FF" i], html[data-modo="claro"] [style*="#C07BFF" i] { --c: #9B4FD9 !important; }
+  html[data-modo="claro"] [style*="#FF9600" i] { --c: #E07B00 !important; }
+  html[data-modo="claro"] [style*="#FFC800" i], html[data-modo="claro"] [style*="#FFC93C" i], html[data-modo="claro"] [style*="#FFB800" i] { --c: #F2B800 !important; }
 </style>
 <script src="assets/mc-config.js"></script>
 <script src="assets/acceso.js"></script>
