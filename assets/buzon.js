@@ -328,7 +328,7 @@
       var b = u.querySelector('.mcb-btn');
       if (!b) {
         b = document.createElement('button'); b.type = 'button'; b.className = 'mcz-pill mcb-btn';
-        b.innerHTML = I.sobreA + '<span class="mcb-n" hidden></span>';
+        b.innerHTML = I.sobre + '<span class="mcb-n" hidden></span>';
         b.addEventListener('click', function (e) { e.stopPropagation(); abrir(); });
         var xp = u.querySelector('.mcz-xp');
         if (xp && xp.nextSibling) u.insertBefore(b, xp.nextSibling); else if (xp) u.appendChild(b);
