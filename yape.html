@@ -81,7 +81,7 @@
     [].forEach.call(c.querySelectorAll('.bt'), function (y) { y.disabled = true; });
     rpc('yape_por_token_resolver', { p_token: tok, p_accion: x.dataset.a }).then(function (r) {
       a = '';
-      pintar(r, (r && r.plan ? { si: 'Listo: el plan ya está activo en su cuenta.', no: 'Listo: quedó rechazado y se quitó la prueba.', quitar: 'Listo: se quitó el acceso.' }
+      pintar(r, (r && r.plan ? { si: 'Listo: el plan le llegó a su Correo. Se activa cuando lo abra.', no: 'Listo: quedó rechazado y se quitó la prueba.', quitar: 'Listo: se quitó el acceso.' }
         : { si: 'Listo: los diamantes ya están en su cuenta.', no: 'Listo: la recarga quedó rechazada.', quitar: 'Listo: se quitaron los diamantes.' })[x.dataset.a]);
     }, function (er) {
       [].forEach.call(c.querySelectorAll('.bt'), function (y) { y.disabled = false; });

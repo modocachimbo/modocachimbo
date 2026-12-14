@@ -51,7 +51,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/areas.css — estilos de la página (ver nombre)
 - assets/auth.js — Cuentas de alumnos (Supabase)
 - assets/avance.js — Avance del temario (Libros)
-- assets/buzon.js — Buzón (estilo correo de juego): sobre con globito junto a corazones y XP en todas las páginas con .mcu-user; ventana estilo correo de juego (sobres cerrado/abierto con paquetito si trae premio, rombo rojo de «Nuevo» (como en el inicio) = sin abrir o sin recoger, carta clara con clip y fichas de premio, «Obtener», franja «¡Felicidades!» animada (entra de izquierda a derecha, premios uno tras otro) al recoger; «Vence en X días» en los que tienen premio sin reclamar (rojo los últimos 3); pestaña vacía = búho al centro) con pestañas Avisos (Panel → Buzón) y Sistema (regalos, compras, premios); Recoger / Borrar leídos; lo carga auth.js; SQL 202
+- assets/buzon.js — Buzón (estilo correo de juego): sobre con globito junto a corazones y XP en todas las páginas con .mcu-user; ventana estilo correo de juego (sobres cerrado/abierto con paquetito si trae premio, rombo rojo de «Nuevo» (como en el inicio) = sin abrir o sin recoger, carta clara con clip y fichas de premio, «Obtener», franja «¡Felicidades!» animada (entra de izquierda a derecha, premios uno tras otro) al recoger; «Vence en X días» en los que tienen premio sin reclamar (rojo los últimos 3; un plan comprado sale «Por activar» y no vence); pestaña vacía = búho al centro) con pestañas Avisos (Panel → Buzón) y Sistema (regalos, compras, premios); Recoger / Borrar leídos; lo carga auth.js; SQL 202
 - assets/candado.js — Candados de los paquetes
 - assets/carreras.js — Carreras de la UNJFSC por bloque
 - assets/ciclo-etiqueta.js — Etiqueta «Gratis» / «Con código» en los ciclos
@@ -128,7 +128,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/vocab-banco.js — Banco de Vocabulario guardado en el teléfono
 - assets/vocacional-ilus.js — Test vocacional: una ilustración por pregunta (mismo orden que
 - assets/vocacional.js — Test vocacional (modelo RIASEC de Holland)
-- assets/yape-plan.js — Comprar un plan con Yape (solo web)
+- assets/yape-plan.js — Comprar un plan con Yape (solo web; aprobado = «Tu plan te espera en tu Correo», botón Abrir mi Correo)
 - assets/buho/ — mascota animada: buho-vivo.js (motor), escena.js/.css (pantallas inicio/final),
   buho.css (generado), *-datos.js = capas de cada skin (Nova, Astra y sus aspectos)
 - assets/laboratorio/ — datos: celula-animal.js, celula-vegetal.js, tabla-datos.js (118 elementos)
@@ -151,7 +151,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - simulacro-panel.js: Top 10 semanal del Simulacro (Alumnos) · subir.js: Subir tema · tarjetas-panel.js: Flashcards del profesor (Editar → tema → Tarjetas)
 - temas-fijos-panel.js: Temas fijos · tematicas-panel.js: Temáticas · teoria-panel.js: Teoría interactiva (CPU)
 - topxp-panel.js: Top de la semana (Alumnos) · tutorial-panel.js: Tutorial de primera visita · verificar-panel.js: Verificar claves (exámenes Ordinario, CPU, Control)
-- vista-alumno-panel.js: Vista del alumno al subir temas y exámenes · vocabulario-panel.js: Vocabulario (Razonamiento Verbal) · yape-panel.js: Recargas Yape («✉ Escribir al alumno» manda una nota a su Buzón)
+- vista-alumno-panel.js: Vista del alumno al subir temas y exámenes · vocabulario-panel.js: Vocabulario (Razonamiento Verbal) · yape-panel.js: Recargas Yape («✉ Enviar mensaje al Correo» con mensajes listos para aprobar/rechazar y enlace opcional; al rechazar se elige el motivo; un plan aprobado sale «Le llegó a su Correo» hasta que lo active)
 
 ## Supabase (supabase/)
 SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva usa el siguiente número.
@@ -176,5 +176,6 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 - 202: Buzón (buzon_mensajes, buzon_estado; regalos y compras dejan su mensaje con triggers; buzon_enviar, buzon_recoger…)
 - 203: Correo: todo mensaje vence a los 30 días (o en su «vence» del panel); buzon_mios manda vence
 - 204: Correo: el regalo de un mensaje del panel puede ser infinitos, tickets o ítems de colección (p_items); se entregan al «Obtener»
+- 205: Yape → Correo: el plan aprobado llega como paquete al Correo y sus días cuentan desde que el alumno toca «Obtener» (yape_plan_activar); el mensaje no vence; buzon_sobre_compra con p_enlace
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas

@@ -48,7 +48,7 @@
   var SOBRE_A = '<path d="M4 20 24 7l20 13v18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 25V14h28v11" fill="#13102a" fill-opacity=".55" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 18.5h18M15 23h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4.5 21 24 33l19.5-12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>';
   var MONO = '<g transform="translate(25 22)"><rect x="2" y="9" width="20" height="14" rx="2" fill="#FFC800" stroke="#7a4f00" stroke-width="1.6"/><rect x="0" y="5" width="24" height="6" rx="1.5" fill="#FFD84D" stroke="#7a4f00" stroke-width="1.6"/><rect x="10" y="5" width="4" height="18" fill="#FF4B5E"/><path d="M12 5S9.5.5 7 1.2 6 5 12 5zM12 5s2.5-4.5 5-3.8S18 5 12 5z" fill="#FF4B5E" stroke="#8a1020" stroke-width="1.3" stroke-linejoin="round"/></g>';
   function icoLista(m) {
-    return '<svg viewBox="0 0 50 48" aria-hidden="true">' + (m.leido ? SOBRE_A : SOBRE_C) + (trae(m).length && m.clase !== 'compra' ? MONO : '') + '</svg>';
+    return '<svg viewBox="0 0 50 48" aria-hidden="true">' + (m.leido ? SOBRE_A : SOBRE_C) + (trae(m).length && (m.clase !== 'compra' || esPlan(m)) ? MONO : '') + '</svg>';
   }
   var I_RELOJ = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="3" fill="currentColor"/><path d="M8 4.2V8h3" fill="none" stroke="#13102a" stroke-width="1.8" stroke-linecap="round"/></svg>';
   var I_CLIP = '<svg viewBox="0 0 40 90" aria-hidden="true"><path d="M27 20V68a9 9 0 0 1-18 0V14a6 6 0 0 1 12 0v50a3 3 0 0 1-6 0V22" fill="none" stroke="#9A95AE" stroke-width="3.4" stroke-linecap="round"/></svg>';
@@ -60,6 +60,7 @@
     diamantes: { nom: 'diamantes', c: '#D07BFF', ic: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#C64DF0" stroke="#6A1A8A" stroke-width="1.2" stroke-linejoin="round"/><path d="M2 9h20M9 3 7.5 9 12 21M15 3l1.5 6L12 21" fill="none" stroke="#F1C6FF" stroke-width="1" opacity=".7"/></svg>' },
     ticket: { nom: 'tickets', c: '#C6E000', ic: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" fill="#C6E000" stroke="#5E7000" stroke-width="1.2"/></svg>' },
     racha: { nom: 'días de racha', c: '#FF9600', ic: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2s6 5 6 11a6 6 0 0 1-12 0c0-3 2-5 2-5s0 3 2 3c0-4 2-9 2-9z" fill="#FF9600" stroke="#A04A00" stroke-width="1.2"/></svg>' },
+    plan: { nom: 'plan', c: '#C6E000', ic: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 2 7l5.5 4L12 4l4.5 7L22 7l-1 11z" fill="#C6E000" stroke="#5E7000" stroke-width="1.2" stroke-linejoin="round"/><path d="M3 21h18" stroke="#C6E000" stroke-width="2.2" stroke-linecap="round"/></svg>' },
     item: { nom: 'ítem', c: '#1CB0F6', ic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="#1CB0F6" stroke="#0A5A80" stroke-width="1.2"/><path d="m8 12 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' }
   };
   function fichaPremio(p) {
@@ -71,14 +72,15 @@
   function ficha(p, ya, grande) {
     var P = PREMIO[p.tipo] || PREMIO.item, cant;
     if (p.tipo === 'item') cant = '';
+    else if (p.tipo === 'plan') cant = (+p.cantidad || 0) + ' días';
     else if (p.tipo === 'infinito') { var h = +p.cantidad || 0; cant = '∞ ' + (h % 24 ? h + ' h' : h / 24 + ' d'); }
     else cant = 'x' + (+p.cantidad || 0).toLocaleString('es-PE');
-    var nom = p.tipo === 'item' ? nombreItem(p.id) : P.nom;
+    var nom = p.tipo === 'item' ? nombreItem(p.id) : p.tipo === 'plan' ? (p.nombre || 'Tu plan') : P.nom;
     // Ítem de Mi colección (foto, banner, marco, skin…): su dibujo de verdad si la colección está cargada
     var C = window.MCColeccion, x = p.tipo === 'item' && C && C.item ? C.item(p.id) : null, art = P.ic;
     if (x && C.dibujo) { try { if (C.css) C.css(); art = '<span class="mcb-fc-art"><span class="mcc-dib">' + C.dibujo(x) + '</span></span>'; } catch (e) {} }
     return '<span class="mcb-fc' + (ya ? ' ya' : '') + (grande ? ' gr' : '') + (x ? ' it' : '') + '" style="--pc:' + P.c + '" title="' + esc(cant ? cant.replace(/^x/, '') + ' ' + nom : nom) + '">' + art +
-      (cant ? '<b>' + cant + '</b>' : '') + (grande || p.tipo === 'item' ? '<small>' + esc(nom) + '</small>' : '') + (ya ? '<em>Obtenido</em>' : '') + '</span>';
+      (cant ? '<b>' + cant + '</b>' : '') + (grande || p.tipo === 'item' || p.tipo === 'plan' ? '<small>' + esc(nom) + '</small>' : '') + (ya ? '<em>Obtenido</em>' : '') + '</span>';
   }
   function nombreItem(id) {
     var C = window.MCColeccion, x = C && C.item ? C.item(id) : null;
@@ -94,6 +96,8 @@
     return Math.max(0, Math.ceil((v - Date.now()) / 864e5));
   }
   function venceTxt(m) { var d = quedan(m); return d <= 1 ? 'Vence hoy' : 'Vence en ' + d + ' días'; }
+  // Un plan comprado no vence: espera hasta que el alumno lo active (supabase/205-yape-plan-por-correo.sql)
+  function esPlan(m) { return !!(m.premio && m.premio.tipo === 'plan'); }
   function hace(f) {
     var s = Math.max(0, (Date.now() - new Date(f).getTime()) / 1000);
     if (s < 60) return 'Ahora';
@@ -393,7 +397,7 @@
     cont.innerHTML = L.length ? L.map(function (m) {
       return '<button type="button" class="mcb-it' + (m.id === sel ? ' on' : '') + (m.leido ? '' : ' nuevo') + '" data-id="' + m.id + '">' +
         '<span class="mcb-ic">' + icoLista(m) + '</span>' +
-        '<span class="mcb-it-tx"><b>' + esc(m.titulo) + '</b><small' + (pendiente(m) && quedan(m) <= 3 ? ' class="ya-vence"' : '') + '>' + I_RELOJ + (pendiente(m) ? venceTxt(m) : hace(m.creado).replace(/^Hace /, '')) + '</small></span>' +
+        '<span class="mcb-it-tx"><b>' + esc(m.titulo) + '</b><small' + (pendiente(m) && !esPlan(m) && quedan(m) <= 3 ? ' class="ya-vence"' : '') + '>' + I_RELOJ + (pendiente(m) ? (esPlan(m) ? 'Por activar' : venceTxt(m)) : hace(m.creado).replace(/^Hace /, '')) + '</small></span>' +
         (m.leido && !pendiente(m) ? '' : '<i class="mcb-cuadro" aria-label="' + (m.leido ? 'Premio sin recoger' : 'Sin abrir') + '"></i>') + '</button>';
     }).join('') : '<div class="mcb-vacio"><img src="' + BASE + 'assets/buho/avatar/clasico.webp" alt=""><b>Sin mensajes</b>' +
       '<span>' + (tab === 'aviso' ? 'Aquí llegarán los avisos del equipo de Modo Cachimbo.' : 'Aquí llegarán tus regalos, compras y premios.') + '</span></div>';
@@ -408,11 +412,11 @@
     caja.classList.toggle('ver-msg', !!(m && enMovil));
     if (!m) { v.innerHTML = enMovil ? '' : '<div class="mcb-elige">' + I.sobre + 'Elige un mensaje para leerlo</div>'; return; }
     var t = trae(m), pend = pendiente(m), esCompra = m.clase === 'compra';
-    var fichas = t.length && !esCompra ? '<div class="mcb-adj">' + t.map(function (p) { return ficha(p, !pend); }).join('') + '</div>' : '';
+    var fichas = t.length && (!esCompra || esPlan(m)) ? '<div class="mcb-adj">' + t.map(function (p) { return ficha(p, !pend); }).join('') + '</div>' : '';
     v.innerHTML = '<button type="button" class="mcb-volver" data-a="volver">‹ Volver a la lista</button>' +
       '<div class="mcb-carta"><span class="mcb-clip">' + I_CLIP + '</span><span class="mcb-marca" aria-hidden="true">MODO CACHIMBO</span><span class="mcb-marca dos" aria-hidden="true">MODO CACHIMBO</span>' +
       '<div class="mcb-papel"><h2>' + esc(m.titulo) + '</h2>' +
-      '<div class="mcb-de">De: <b>' + esc(m.de || 'Modo Cachimbo') + '</b> · ' + hace(m.creado) + (pend ? ' · <span class="mcb-vence' + (quedan(m) <= 3 ? ' ya' : '') + '">' + venceTxt(m) + ': reclámalo antes o lo pierdes</span>' : '') + '</div>' +
+      '<div class="mcb-de">De: <b>' + esc(m.de || 'Modo Cachimbo') + '</b> · ' + hace(m.creado) + (pend ? (esPlan(m) ? ' · <span class="mcb-vence">Tus días empiezan a contar cuando lo actives</span>' : ' · <span class="mcb-vence' + (quedan(m) <= 3 ? ' ya' : '') + '">' + venceTxt(m) + ': reclámalo antes o lo pierdes</span>') : '') + '</div>' +
       '<div class="mcb-tx">' + (texto(m.cuerpo) || (m.clase === 'regalo' ? '<p>¡El equipo de Modo Cachimbo te mandó un regalo!</p>' : (t.length ? '<p>Tienes una recompensa por obtener.</p>' : ''))) + '</div>' +
       (m.enlace ? '<a class="mcb-ir" href="' + esc(m.enlace) + '"' + (/^https?:/.test(m.enlace) && m.enlace.indexOf(location.origin) !== 0 ? ' target="_blank" rel="noopener"' : '') + '>Ir ahora ›</a>' : '') +
       '</div>' + fichas + '</div>';
@@ -469,7 +473,7 @@
       var regalos = [];
       ids.forEach(function (id) { var m = msg(id); if (m) { m.recogido = true; m.leido = true; } });
       r.forEach(function (x) {
-        if (x.premio) regalos.push({ tipo: x.premio.tipo, cantidad: +x.premio.cantidad || 0 });
+        if (x.premio) regalos.push(x.premio.tipo === 'plan' ? { tipo: 'plan', cantidad: +x.premio.cantidad || 0, nombre: x.premio.nombre } : { tipo: x.premio.tipo, cantidad: +x.premio.cantidad || 0 });
         (x.adjuntos || []).forEach(function (g) { regalos.push(g.tipo === 'item' ? { tipo: 'item', id: g.id } : { tipo: g.tipo, cantidad: +g.cantidad || 0 }); });
       });
       recontarDeLista(); pintar();
@@ -479,6 +483,8 @@
       if (window.MCCorazones && MCCorazones.recargar) MCCorazones.recargar();
       if (window.MCRayos && MCRayos.estado) try { MCRayos.estado(); } catch (e) {}
       if (regalos.some(function (g) { return g.tipo === 'item'; }) && window.MCColeccion && MCColeccion.refrescar) MCColeccion.refrescar();
+      // Plan activado: que la web vuelva a preguntar sus accesos
+      if (regalos.some(function (g) { return g.tipo === 'plan'; })) try { localStorage.removeItem('mc_accesos_id'); } catch (e) {}
       sobre(regalos);
     }, function (e) {
       b.disabled = false;
@@ -499,7 +505,7 @@
   function juntar(rs) {
     var out = [], por = {};
     rs.forEach(function (g) {
-      if (g.tipo === 'item') { out.push(g); return; }
+      if (g.tipo === 'item' || g.tipo === 'plan') { out.push(g); return; }
       if (por[g.tipo]) por[g.tipo].cantidad += +g.cantidad || 0;
       else { por[g.tipo] = { tipo: g.tipo, cantidad: +g.cantidad || 0 }; out.push(por[g.tipo]); }
     });

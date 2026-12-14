@@ -347,6 +347,10 @@
       } else if (DIA && d.estado !== 'rechazada') {
         h = '<div class="ypl-est"><div class="ic oro">' + IC.reloj + '</div><h3>Pago en <em>revisión</em></h3><p>Estamos revisando tu Yape de <b>' + sol(d.monto || precio) + '</b>. Tus diamantes llegan apenas lo confirmemos.</p>' +
           '<button type="button" class="ypl-bt" data-cerrar>Entendido</button></div>';
+      } else if (d.estado === 'aprobada' && d.en_correo) {
+        // Desde 205: el plan llega como paquete al Correo y se activa al tocar «Obtener»
+        h = '<div class="ypl-est"><div class="ic">' + IC.check + '</div><h3>¡Pago <em>aprobado</em>!</h3><p>Tu <b>' + esc(d.detalle || nombre) + '</b> te espera en tu <b>Correo</b>. Ábrelo y toca «Obtener»: tus días empiezan a contar desde ese momento.</p>' +
+          '<button type="button" class="ypl-bt" data-correo>Abrir mi Correo</button></div>';
       } else if (d.estado === 'aprobada') {
         h = '<div class="ypl-est"><div class="ic">' + IC.check + '</div><h3>¡Plan <em>activado</em>!</h3><p>Tu <b>' + esc(d.detalle || nombre) + '</b> ya está en tu cuenta.</p>' +
           (d.vence ? '<span class="ypl-chip">' + IC.cal + 'Hasta el ' + fecha(d.vence) + '</span>' : '') +
@@ -364,6 +368,7 @@
       caja.innerHTML = h;
       // Grupo VIP Leyenda (assets/vip-grupo.js): al que ya pagó o está en revisión
       if (!DIA && d.estado !== 'rechazada' && window.MCVipGrupo) { var est = caja.querySelector('.ypl-est'), bt = est && est.querySelector('.ypl-bt'); if (est) est.insertBefore(MCVipGrupo.tarjeta(), bt); }
+      var co = caja.querySelector('[data-correo]'); if (co) co.addEventListener('click', function () { var x = o.querySelector('[data-cerrar]'); if (x) x.click(); else if (o.remove) o.remove(); if (window.MCBuzon) MCBuzon.abrir('sistema'); });
       var w = caja.querySelector('[data-wsp2]'); if (w) w.addEventListener('click', function () { wsp(msgWsp('\nMi compra no se activó.')); });
     }
   }
