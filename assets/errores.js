@@ -62,7 +62,9 @@
   function pintar(cuantos) {
     dibujar();
     var antes = n; n = cuantos;
-    btn.hidden = false;
+    var nuevo = btn.hidden; btn.hidden = false;
+    // Avisa (p. ej. a la música, assets/musica.js) para que nadie se encime con este botón
+    if (nuevo) try { dispatchEvent(new Event('mc:errores-boton')); } catch (e) {}
     btn.classList.toggle('cero', !n);
     btn.querySelector('.n').textContent = n > 99 ? '99+' : n;
     var txt = n ? 'Repasar mis ' + n + ' errores de hoy' : 'Sin errores hoy';
