@@ -289,7 +289,7 @@
       '.mcb-fc.gr{width:136px;height:136px;border-radius:3px;border:1px solid #2E2752;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--pc) 22%,#1b1733),#0c0a18 72%);box-shadow:inset 0 -5px 0 var(--pc),0 6px 18px rgba(0,0,0,.45)}' +
       '.mcb-fc.gr>svg{width:84px;height:84px;margin-bottom:8px}.mcb-fc.gr b{font-size:20px;right:8px;bottom:11px}' +
       '.mcb-fc.gr small{display:none!important}.mcb-fc.gr .mcb-fc-art{zoom:.78;top:10px}' +
-      '.mcb-fc.pase>svg{width:96%!important;height:96%!important;margin:-14px 0 0!important}.mcb-fc.gr.pase>svg{width:118%!important;height:auto!important;margin:-8px 0 0!important}' +
+      '.mcb-fc.pase>svg{width:80%!important;height:auto!important;margin:-24px 0 0!important}.mcb-fc.gr.pase>svg{width:90%!important;height:auto!important;margin:-26px 0 0!important}' +
       '.mcb-feliz .mcb-b{position:relative;min-width:190px;min-height:56px;font-size:26px;border-radius:4px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);border:0}' +
       // Tablet y PC chicas
       '@media (max-width:1100px){.mcb{padding:12px}.mcb-tab{font-size:24px;padding:0 34px 0 24px}.mcb-tab+.mcb-tab{padding-left:38px}.mcb-tit{font-size:26px}.mcb-ver{padding:30px 34px}.mcb-ver h2{font-size:36px}.mcb-it{padding:14px 16px 14px 20px;gap:12px}.mcb-ic{width:52px;height:52px}.mcb-ic svg{width:32px;height:32px}.mcb-it-tx b{font-size:18px}.mcb-it-tx small{font-size:14px}.mcb-tx{font-size:17px}}' +
