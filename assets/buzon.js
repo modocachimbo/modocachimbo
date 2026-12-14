@@ -152,7 +152,7 @@
       '.mcb-n{position:absolute;top:-8px;right:-8px;z-index:2;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:11px;background:#FF4B5E;border:2px solid #0c0a1c;color:#fff;font:900 12px/18px ' + N + ';text-align:center;letter-spacing:0;text-shadow:none;pointer-events:none}' +
       '.mcb-n[hidden]{display:none}' +
       // Ventana
-      '.mcb{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;padding:20px;font-family:' + N + ';color:#EEEAF7;-webkit-tap-highlight-color:transparent}' +
+      '.mcb[role="dialog"]{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;padding:20px;font-family:' + N + ';color:#EEEAF7;-webkit-tap-highlight-color:transparent}' +
       '.mcb *{box-sizing:border-box}' +
       '.mcb-fondo{position:absolute;inset:0;background:rgba(6,4,16,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:mcbFade .2s ease-out}' +
       '@keyframes mcbFade{from{opacity:0}}@keyframes mcbIn{from{opacity:0;transform:translateY(14px) scale(.98)}}' +

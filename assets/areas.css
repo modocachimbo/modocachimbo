@@ -240,13 +240,13 @@ html[data-area] .vip-widget:has(#vipToggle.vip-active) { display: none !importan
    Paleta oficial; el oscuro no cambia. Lo lee el script «Modo claro» del <head>.
    ========================================================= */
 /* Solo en las páginas ya pasadas a claro (curso, ciclos y temario); las demás siguen oscuras hasta convertirlas */
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) { --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --text: #13322C; --text-dim: #5B6B67; --text-faint: #A3ADAA; color-scheme: light; }
-html[data-modo="claro"][data-area="ciencia-tecnologia"]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) { --ac: #16A82B; --ac-rgb: 22,168,43; --ac-d: #0F7A1F; }
-html[data-modo="claro"][data-area="matematica"]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) { --ac: #0E8FD6; --ac-rgb: 14,143,214; --ac-d: #0A6BA1; }
-html[data-modo="claro"][data-area="comunicacion"]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) { --ac: #9B4FD9; --ac-rgb: 155,79,217; --ac-d: #733AA3; }
-html[data-modo="claro"][data-area="ciencias-sociales"]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) { --ac: #E07B00; --ac-rgb: 224,123,0; --ac-d: #A85C00; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)) { --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --text: #13322C; --text-dim: #5B6B67; --text-faint: #A3ADAA; color-scheme: light; }
+html[data-modo="claro"][data-area="ciencia-tecnologia"]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)) { --ac: #16A82B; --ac-rgb: 22,168,43; --ac-d: #0F7A1F; }
+html[data-modo="claro"][data-area="matematica"]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)) { --ac: #0E8FD6; --ac-rgb: 14,143,214; --ac-d: #0A6BA1; }
+html[data-modo="claro"][data-area="comunicacion"]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)) { --ac: #9B4FD9; --ac-rgb: 155,79,217; --ac-d: #733AA3; }
+html[data-modo="claro"][data-area="ciencias-sociales"]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)) { --ac: #E07B00; --ac-rgb: 224,123,0; --ac-d: #A85C00; }
 html[data-modo="claro"][data-area]:has(.courses) body { background: #FFFFFF; color: #13322C; }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) header.top { background: #FFFFFF; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)) header.top { background: #FFFFFF; }
 
 /* Cabecera: botón casa y píldoras blancas con línea abajo (como en el inicio) */
 html[data-modo="claro"][data-area]:has(.courses) .home-btn { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
@@ -292,12 +292,12 @@ html[data-modo="claro"][data-area]:has(.courses) .qr-box { box-shadow: 0 7px 0 #
 html[data-area]:has(.courses):not(:has(.mixto)) header.top .auth-row { display: none !important; }
 
 /* Modo claro: elegir ciclo (Libros, Seminarios, Banqueo…): tarjetas con tinte 7 % del área y línea abajo */
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)):not(:has(.courses)) .home-btn:not(#z) { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; color: #13322C; }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)):not(:has(.courses)) .home-btn:not(#z):hover { border-color: var(--ac); border-bottom-color: var(--ac-d); color: var(--ac); }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)):not(:has(.courses)) .back:not(#z) { color: #13322C; }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) .logo span { color: #13322C; }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) .page-title h1, html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) .page-head h1 { color: #13322C; }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) .page-title p, html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) .page-head p { color: #3D4F4A; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)):not(:has(.courses)) .home-btn:not(#z) { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; color: #13322C; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)):not(:has(.courses)) .home-btn:not(#z):hover { border-color: var(--ac); border-bottom-color: var(--ac-d); color: var(--ac); }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)):not(:has(.courses)) .back:not(#z) { color: #13322C; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)) .logo span { color: #13322C; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)) .page-title h1, html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)) .page-head h1 { color: #13322C; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)) .page-title p, html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)) .page-head p { color: #3D4F4A; }
 html[data-modo="claro"][data-area] .year-card { color: #13322C; }
 html[data-modo="claro"][data-area] .year-card.active { background: color-mix(in srgb, var(--ac) 7%, #FFFFFF); border-color: color-mix(in srgb, var(--ac) 22%, #E2E4E8); box-shadow: 0 5px 0 color-mix(in srgb, var(--ac) 80%, #000); }
 html[data-modo="claro"][data-area] .year-card.active:hover { background: color-mix(in srgb, var(--ac) 11%, #FFFFFF); border-color: color-mix(in srgb, var(--ac) 45%, #E2E4E8); box-shadow: 0 7px 0 color-mix(in srgb, var(--ac) 80%, #000); }
@@ -306,7 +306,7 @@ html[data-modo="claro"][data-area] .year-card.active::after { background: linear
 html[data-modo="claro"][data-area] .year-card .yr { color: color-mix(in srgb, var(--ac) 80%, #13322C); }
 html[data-modo="claro"][data-area] .year-card.active .count { background: #FFFFFF; color: color-mix(in srgb, var(--ac) 85%, #000); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 30%, #E2E4E8); }
 html[data-modo="claro"][data-area] .year-card.disabled { background: #F3F4F6; border-color: #CBD0D6; }
-html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist)) .state-msg { color: #5B6B67; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)) .state-msg { color: #5B6B67; }
 /* Gratis / Con código: pastillas sólidas (amarillo con letra verde noche, verde hoja con letra blanca) */
 html[data-modo="claro"][data-area] .mc-etq.gratis { background: #16A82B; color: #FFFFFF; box-shadow: inset 0 -2px 0 #0F7A1F; }
 html[data-modo="claro"][data-area] .mc-etq.pago { background: #FFCD00; color: #13322C; box-shadow: inset 0 -2px 0 #D9A800; }
@@ -395,3 +395,62 @@ html[data-modo="claro"][data-area]:has(#qlist) .rep-letter.sel {background:#FFCD
 html[data-modo="claro"][data-area]:has(#qlist) .rep-text {background:#FFFFFF;border-color:#E2E4E8;color:#13322C}
 html[data-modo="claro"][data-area]:has(#qlist) .rep-text:focus {border-color:#16A82B}
 html[data-modo="claro"][data-area]:has(#qlist) .rep-send {background:#16A82B;color:#FFFFFF}
+
+/* Modo claro: práctica del tema (quiz.html de cada sección; inicio, preguntas, final). El oscuro no cambia. */
+html[data-modo="claro"][data-area]:has(#startScreen) body {background:#F3F4F6}
+html[data-modo="claro"][data-area]:has(#startScreen) .card {background:#FFFFFF!important;border-color:#E2E4E8!important;box-shadow:0 10px 30px rgba(19,50,44,.08)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) :is(.start-badge,.badge) {background:rgba(var(--ac-rgb),.08)!important;border-color:rgba(var(--ac-rgb),.35)!important;color:var(--ac-d)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) :is(.startscreen h1,.lockscreen h1,.endscreen h2,.title) {color:#13322C!important}
+html[data-modo="claro"][data-area]:has(#startScreen) :is(.startscreen,.lockscreen,.endscreen,.title) .accent {color:var(--ac)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) :is(.startscreen,.lockscreen,.endscreen) p {color:#5B6B67!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-globo {--gc:var(--ac);background:#FFFFFF!important;border-color:#E2E4E8!important;border-bottom-color:var(--gc)!important;color:#13322C!important;box-shadow:0 4px 14px rgba(19,50,44,.08)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-globo::before {background:#FFFFFF!important;border-color:#E2E4E8!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-globo b {color:var(--ac-d)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-buho .mcb-disfraz {filter:drop-shadow(0 5px 4px rgba(19,50,44,.18))!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-stat {background:#FFFFFF!important;border-color:#E2E4E8!important;border-bottom-color:var(--c)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-preg {--c:var(--ac)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-cor {--c:#FF4B5E!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-tem {--c:#0E8FD6!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-stat b {color:#13322C!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-stat small {color:#5B6B67!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-sec {color:#13322C!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-sec::after {background:#E2E4E8!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-reglas li {background:#FFFFFF!important;border-color:#E2E4E8!important;border-left-color:var(--c)!important;color:#3D4F4A!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-reglas li:first-child {--c:var(--ac)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .rp-reglas li b {color:#13322C!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .btn {background:#FFFFFF!important;border-color:#E2E4E8!important;border-bottom-color:#CBD0D6!important;color:#3D4F4A!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .btn.primary {background:var(--ac)!important;border-color:var(--ac)!important;color:#FFFFFF!important;box-shadow:0 5px 0 var(--ac-d)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .btn.primary:disabled {opacity:.45}
+html[data-modo="claro"][data-area]:has(#startScreen) #quizHeader .progress-label {color:#5B6B67!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .stat {color:var(--ac-d)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .mc-son {background:#FFFFFF!important;border-color:#E2E4E8!important;border-bottom-color:#CBD0D6!important;color:#13322C!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .mc-son.mudo {color:#A3ADAA!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .lives svg[fill="#C6E000"] {fill:#FF4B5E;stroke:#FF4B5E}
+html[data-modo="claro"][data-area]:has(#startScreen) .lives svg[fill="none"] {stroke:#CBD0D6}
+html[data-modo="claro"][data-area]:has(#startScreen) .progress-track {background:#F3F4F6!important;box-shadow:inset 0 0 0 1px #E2E4E8}
+html[data-modo="claro"][data-area]:has(#startScreen) .progress-fill {background:var(--ac)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .question {background:#FFFFFF!important;border-color:#E2E4E8!important;border-left-color:var(--ac)!important;border-bottom-color:#CBD0D6!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .question p {color:#13322C!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .option {background:#FFFFFF;border-color:#E2E4E8;border-bottom-color:#CBD0D6}
+html[data-modo="claro"][data-area]:has(#startScreen) .option:hover:not(.locked) {background:#FFFFFF;border-color:var(--ac);border-bottom-color:var(--ac-d)}
+html[data-modo="claro"][data-area]:has(#startScreen) .option span.text {color:#13322C!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .letter {border-color:#CBD0D6!important;background:#FFFFFF!important;color:#5B6B67!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .option.correct {background:rgba(22,168,43,.08)!important;border-color:#16A82B!important;border-bottom-color:#0F7A1F!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .option.correct span.text {color:#0F7A1F!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .option.correct .letter {background:#16A82B!important;border-color:#16A82B!important;color:#FFFFFF!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .option.wrong {background:rgba(224,60,60,.06)!important;border-color:#E03C3C!important;border-bottom-color:#B02A2A!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .option.wrong span.text {color:#B02A2A!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .option.wrong .letter {background:#E03C3C!important;border-color:#E03C3C!important;color:#FFFFFF!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .icon.ok {color:#16A82B}
+html[data-modo="claro"][data-area]:has(#startScreen) .feedback.ok {background:rgba(22,168,43,.08)!important;border-color:rgba(22,168,43,.35)!important;color:#0F7A1F!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .feedback.bad {background:rgba(224,60,60,.06)!important;border-color:rgba(224,60,60,.4)!important;color:#B02A2A!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .q-graphic {border:2px solid #E2E4E8}
+html[data-modo="claro"][data-area]:has(#startScreen) .endscreen .score {color:var(--ac)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) #lockInput {background:#FFFFFF!important;border-color:#E2E4E8!important;border-bottom-color:#CBD0D6!important;color:#13322C!important}
+html[data-modo="claro"][data-area]:has(#startScreen) #lockInput::placeholder {color:#A3ADAA!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .lock-icon {color:var(--ac)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .lock-error {color:#B02A2A!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .mcz-gana {background:#FFF8D6!important;border-color:#FFCD00!important;color:#13322C!important;box-shadow:0 4px 14px rgba(19,50,44,.1)!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .mcz-gana small {color:#5B6B67!important}
+html[data-modo="claro"][data-area]:has(#startScreen) .card::after {color:#5B6B67!important}
+@media (max-width:640px){html[data-modo="claro"][data-area]:has(#startScreen) #quizBody .navrow{background:linear-gradient(transparent,#FFFFFF 30%)!important}}
