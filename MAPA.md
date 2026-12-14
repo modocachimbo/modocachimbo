@@ -27,7 +27,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
   raz-verbal, trigonometria) — copia de la plantilla con nombre/área ya puestos; data/ = preguntas:
   - index.html (portada curso) · repaso.html / repaso-ord.html · fijas.html / fijas-ord.html · ordinario.html (repaso/fijas llevan data-area + areas.css para el modo claro y botón mc-volver)
   - libros/ seminarios/ banqueo/ banqueo-ord/ prospecto/ → index.html, temario.html, tema.html, quiz.html
-- areas/ — ciencia-tecnologia, ciencias-sociales, comunicacion, matematica (.html): página de cada área
+- areas/ — ciencia-tecnologia, ciencias-sociales, comunicacion, matematica (.html): página de cada área (arriba solo Volver y casita; claro: navegación rápida y repaso mixto con color del área + blanco)
 - examenes/ordinario|cpu|control-cpu/ — index.html (lista), quiz.html (resolver), ver.html (ver examen)
 
 ## JS / CSS (assets/)
@@ -85,7 +85,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/mc-config.js — Configuración compartida
 - assets/musica.js — Música para estudiar (DEMO): estaciones, canciones, Mis MP3 locales (IndexedDB), Pomodoro configurable, repetir/azar
 - assets/nav-rapida.js — Ojo «Navegación rápida» (páginas de área)
-- assets/novedades.js — Avisos de temas y cursos nuevos
+- assets/novedades.js — Avisos de temas y cursos nuevos (en claro la marca «Nuevo» va con letra blanca)
 - assets/ojo-claves.js — Ojo de claves (Modo estudio)
 - assets/opticheck-omr.js — Motor OMR de OptiCheck (github.com/opticheck16-a11y/opticheck, index.html)
 - assets/pago-medio.js — ¿Con qué pagaste? (Yape · Plin · Lemon · B. Nación)
