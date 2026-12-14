@@ -160,6 +160,49 @@ html.arcade-no #app{display:none}html.arcade-no .aviso{display:block}
  .ramas.n3{grid-template-columns:repeat(3,1fr)}.ramas.n2{grid-template-columns:repeat(2,1fr)}
 }
 @media(min-width:520px){.ramas.n3{grid-template-columns:repeat(3,1fr)}.ramas.n2{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- Modo claro (paleta oficial) ---------- */
+html[data-modo="claro"]{--bg:#F3F4F6;--s:#FFFFFF;--s2:#F3F4F6;--b:#E2E4E8;--lima:#16A82B;--dim:#3D4F4A;--faint:#5B6B67;--t:#13322C;--azul:#0E8FD6;--rosa:#E0447F;--nar:#E07B00;--mor:#9B4FD9;--verde:#16A82B;--rojo:#E5484D;color-scheme:light}
+html[data-modo="claro"] .home{border-color:#E2E4E8;background:#FFFFFF;color:#13322C}
+html[data-modo="claro"] .hero{background:linear-gradient(135deg,#EAF6EC,#FFFFFF);border-color:#E2E4E8;border-bottom-color:#16A82B}
+html[data-modo="claro"] .chip{border-color:rgba(22,168,43,.35);color:#0F7A1F;background:rgba(22,168,43,.08)}
+html[data-modo="claro"] .barra,html[data-modo="claro"] .mini,html[data-modo="claro"] .pasos i{background:#E2E4E8}
+html[data-modo="claro"] .pasos i.on{background:#16A82B}
+html[data-modo="claro"] .hero img{filter:drop-shadow(0 6px 6px rgba(19,50,44,.18))}
+html[data-modo="claro"] .globo{border-color:#E2E4E8;border-bottom-color:#16A82B}
+html[data-modo="claro"] .demo{border-color:#CBD0D6}
+html[data-modo="claro"] .sec::after{background:linear-gradient(90deg,#CBD0D6,transparent)}
+html[data-modo="claro"] .card[style*="C6E000"]{--ac:#16A82B!important}
+html[data-modo="claro"] .card[style*="1CB0F6"]{--ac:#0E8FD6!important}
+html[data-modo="claro"] .card[style*="9B6BFF"]{--ac:#9B4FD9!important}
+html[data-modo="claro"] .card[style*="FF5FA2"]{--ac:#E0447F!important}
+html[data-modo="claro"] .card::before{background:linear-gradient(225deg,color-mix(in srgb,var(--ac) 14%,transparent),transparent 60%)}
+html[data-modo="claro"] .btn{color:#FFFFFF}
+html[data-modo="claro"] .btn.o{background:#FFFFFF;color:var(--ac)}
+html[data-modo="claro"] .fu .lg{color:#FFFFFF}
+html[data-modo="claro"] .blk .et b,html[data-modo="claro"] .raiz,html[data-modo="claro"] .nav .p{color:#FFFFFF}
+html[data-modo="claro"] .nav .p{border-bottom-color:#0F7A1F}
+html[data-modo="claro"] .nav button,html[data-modo="claro"] .nav a{background:#FFFFFF;color:#3D4F4A;border-color:#E2E4E8}
+html[data-modo="claro"] .fig{background:#13322C}
+html[data-modo="claro"] .ramas::before{background:#CBD0D6}
+html[data-modo="claro"] .tj{background:#FFFFFF}
+html[data-modo="claro"] .ojo{border-color:#F3D3A8;background:linear-gradient(180deg,#FFF4E5,#FFFFFF);border-bottom-color:#E07B00}
+html[data-modo="claro"] .ojo mark{color:#A85C00}
+html[data-modo="claro"] .op,html[data-modo="claro"] .alt{background:#FFFFFF;border-color:#E2E4E8}
+html[data-modo="claro"] .op .l,html[data-modo="claro"] .alt i{border-color:#CBD0D6}
+html[data-modo="claro"] .op.ok,html[data-modo="claro"] .alt.clave{background:rgba(22,168,43,.08)}
+html[data-modo="claro"] .op.mal{background:rgba(229,72,77,.08)}
+html[data-modo="claro"] .fb.si{color:#0F7A1F;background:rgba(22,168,43,.1)}html[data-modo="claro"] .fb.no{color:#B3261E;background:rgba(229,72,77,.1)}
+html[data-modo="claro"] .sin-claves .alt.clave{border-color:#E2E4E8;background:#FFFFFF}html[data-modo="claro"] .sin-claves .alt.clave i{border-color:#CBD0D6}
+html[data-modo="claro"] .ojo-btn{background:#FFFFFF}
+html[data-modo="claro"] .ex .et b{color:#FFFFFF}
+html[data-modo="claro"] .aviso{border-color:#E2E4E8;border-bottom-color:#16A82B}html[data-modo="claro"] .aviso a{color:#FFFFFF}
+html[data-modo="claro"] mark,html[data-modo="claro"] .hl{color:#0F7A1F}
+html[data-modo="claro"] .home{color:#13322C!important}html[data-modo="claro"] .home svg{fill:currentColor;stroke:currentColor}
+html[data-modo="claro"] .nav .p{background:#16A82B;border-color:#16A82B;border-bottom-color:#0F7A1F;color:#FFFFFF}
+html[data-modo="claro"] .ej .nav .p{background:#0E8FD6;border-color:#0E8FD6;border-bottom-color:#0A6BA1}
+html[data-modo="claro"] [style*="C6E000" i]{--c:#16A82B!important}html[data-modo="claro"] [style*="1CB0F6" i]{--c:#0E8FD6!important}html[data-modo="claro"] [style*="9B6BFF" i]{--c:#9B4FD9!important}
+html[data-modo="claro"] [style*="FF5FA2" i]{--c:#E0447F!important}html[data-modo="claro"] [style*="FF9600" i]{--c:#E07B00!important}html[data-modo="claro"] [style*="FFC800" i]{--c:#C29600!important}
 </style>
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
