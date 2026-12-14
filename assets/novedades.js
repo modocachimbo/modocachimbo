@@ -100,7 +100,8 @@
       'html[data-modo="claro"] .mcn-cur{color:color-mix(in srgb,var(--mcn-c) 85%,#000)}' +
       'html[data-modo="claro"] .mcn-tit{color:#13322C}html[data-modo="claro"] .mcn-sub{color:#5B6B67}' +
       'html[data-modo="claro"] .mcn-item svg{color:color-mix(in srgb,var(--mcn-c) 85%,#000)}' +
-      'html[data-modo="claro"] .mcn-mas{background:#FFCD00;color:#13322C;border-color:#E0B400}';
+      'html[data-modo="claro"] .mcn-mas{background:#FFCD00;color:#13322C;border-color:#E0B400}' +
+      'html[data-modo="claro"] .mcn-tag:not(.rombo){color:#FFFFFF;box-shadow:none}';
     document.head.appendChild(st);
   }
 

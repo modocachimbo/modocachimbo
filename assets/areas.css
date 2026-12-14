@@ -288,8 +288,8 @@ html[data-modo="claro"][data-area]:has(.courses) .coffee-text p { color: #3D4F4A
 html[data-modo="claro"][data-area]:has(.courses) .qr-box { box-shadow: 0 7px 0 #D9C6EC, 0 14px 30px rgba(155,79,217,.18); }
 
 /* Página de un curso: arriba solo «Volver» y la casita (pedido de Liseth). Corazones, gemas,
-   racha, Correo, perfil y el botón del código siguen en el inicio. Las páginas de área (.mixto) quedan igual. */
-html[data-area]:has(.courses):not(:has(.mixto)) header.top .auth-row { display: none !important; }
+   racha, Correo, perfil y el botón del código siguen en el inicio. Desde PR 680 también en las páginas de área (.mixto). */
+html[data-area]:has(.courses) header.top .auth-row { display: none !important; }
 
 /* Modo claro: elegir ciclo (Libros, Seminarios, Banqueo…): tarjetas con tinte 7 % del área y línea abajo */
 html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list), :has(#qlist), :has(#startScreen)):not(:has(.courses)) .home-btn:not(#z) { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; color: #13322C; }
@@ -439,3 +439,11 @@ html[data-modo="claro"][data-area]:has(#startScreen) .mcz-gana {background:#FFF8
 html[data-modo="claro"][data-area]:has(#startScreen) .mcz-gana small {color:#5B6B67!important}
 html[data-modo="claro"][data-area]:has(#startScreen) .card::after {color:#5B6B67!important}
 @media (max-width:640px){html[data-modo="claro"][data-area]:has(#startScreen) #quizBody .navrow{background:linear-gradient(transparent,#FFFFFF 30%)!important}}
+
+/* Página de área en claro: ícono de Repaso mixto en blanco y «Navegación rápida» con el color del área y letra blanca */
+html[data-modo="claro"][data-area]:has(.mixto) .mixto-ic svg { stroke: #FFFFFF; }
+html[data-modo="claro"][data-area]:has(.mixto) .navr { background: #FFFFFF; color: #5B6B67; border-color: #E2E4E8; border-bottom-color: #CBD0D6; }
+html[data-modo="claro"][data-area]:has(.mixto) .navr i { background: #F3F4F6; color: #5B6B67; }
+html[data-modo="claro"][data-area]:has(.mixto) .navr.on { background: var(--ac); color: #FFFFFF; border-color: var(--ac); border-bottom-color: var(--ac-d); }
+html[data-modo="claro"][data-area]:has(.mixto) .navr.on i { background: #FFFFFF; color: var(--ac-d); }
+html[data-modo="claro"][data-area]:has(.mixto) .mixto-go:not(#z) { color: #FFFFFF; }
