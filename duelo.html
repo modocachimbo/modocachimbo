@@ -2139,6 +2139,10 @@ html[data-modo="claro"] .tile .rs .dif.igual { color: #5B6B67; }
 html[data-modo="claro"] .dl-conexion > span:not(.pt) { color: #A85A00; }
 html[data-modo="claro"] .cancelar-duelo { color: #D62F33; border-color: rgba(214,47,51,.45); background: rgba(214,47,51,.06); }
 html[data-modo="claro"] .barra .plegar { background: #FFFFFF !important; color: #13322C !important; border-color: #E2E4E8 !important; }
+/* Ventana de la foto: Compartir verde hoja con letra blanca; Descargar blanco */
+html[data-modo="claro"] .foto-fondo { background: rgba(19,50,44,.6); }
+html[data-modo="claro"] .foto-caja .fb { background: #FFFFFF; color: #13322C; border-color: #E2E4E8; }
+html[data-modo="claro"] .foto-caja .fb.comp { background: #16A82B; color: #FFFFFF; border-color: #0F7A1F; }
 /* Resultado: cinta con letra blanca y título en verde noche */
 html body .res .eyebrow:not(#z):is(html[data-modo="claro"] *) { color: #FFFFFF !important; background: #16A82B; }
 html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
@@ -3380,16 +3384,26 @@ html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
   const fotoClara = () => document.documentElement.getAttribute('data-modo') === 'claro';
   const COLOR_JC = [['#16A82B', '#0F7A1F'], ['#0E8FD6', '#0B6FA6'], ['#E07800', '#A85A00'], ['#9B4FD9', '#7A35B5'], ['#E0447F', '#A82A60'], ['#0FB89A', '#0B8A73']];
   const colorJ = () => fotoClara() ? COLOR_JC : COLOR_JO;
+  // Logo de la foto: en claro, el mismo de la página (CACHIMBO verde hoja, MODO verde noche)
+  async function logoFoto() {
+    const src = 'assets/img/logo-modo-cachimbo-horizontal.svg';
+    if (!fotoClara()) return cargaImg(src);
+    try {
+      const t = (await (await fetch(src)).text()).replace('.cls-1{fill:#c5f209}', '.cls-1{fill:#16A82B}').replace('.cls-2{fill:#fff}', '.cls-2{fill:#13322C}');
+      const u = URL.createObjectURL(new Blob([t], { type: 'image/svg+xml' })), im = await cargaImg(u);
+      URL.revokeObjectURL(u); return im;
+    } catch (e) { return cargaImg(src); }
+  }
   function FP() {
     return fotoClara() ? {
       fondo: ['#FFFFFF', '#F6F7F8', '#EEF0F2'], luz: ['rgba(22,168,43,.10)', 'rgba(155,79,217,.10)', 'rgba(255,205,0,.16)'], punto: 'rgba(19,50,44,',
-      piso: 'rgba(22,168,43,.16)', pisoFin: 'rgba(238,240,242,0)', logo: 'assets/img/logo-modo-cachimbo-horizontal-claro.svg',
+      piso: 'rgba(22,168,43,.16)', pisoFin: 'rgba(238,240,242,0)', 
       lima: '#16A82B', limaBrillo: 'rgba(22,168,43,0)', oro: '#16A82B', oroBrillo: 'rgba(22,168,43,0)', texto: '#13322C', tenue: '#5B6B67',
       placa: '#FFFFFF', placaLibre: '#C4C9CE', nomLibre: '#5B6B67', libre: ['#8E979C', '#E2E4E8'], sombra: '#13322C', sombraA: .07,
       fila: '#FFFFFF', reto: 'rgba(22,168,43,.08)', retoBorde: 'rgba(22,168,43,.7)', vs: '#13322C', confeti: ['#16A82B', '#FFCD00', '#0E8FD6', '#E0447F', '#9B4FD9', '#0FB89A'], confetiA: .85
     } : {
       fondo: ['#120b2c', '#1c1142', '#0a0716'], luz: ['rgba(198,224,0,.13)', 'rgba(206,130,255,.15)', 'rgba(255,255,255,.07)'], punto: 'rgba(255,255,255,',
-      piso: 'rgba(91,52,180,.55)', pisoFin: 'rgba(18,10,41,0)', logo: 'assets/img/logo-modo-cachimbo-horizontal.svg',
+      piso: 'rgba(91,52,180,.55)', pisoFin: 'rgba(18,10,41,0)', 
       lima: '#C6E000', limaBrillo: 'rgba(198,224,0,.45)', oro: '#FFC800', oroBrillo: 'rgba(255,200,0,.45)', texto: '#fff', tenue: '#A99FC8',
       placa: 'rgba(14,9,32,.94)', placaLibre: '#4a4270', nomLibre: '#8b82ad', libre: ['#A99FC8', '#3a3360'], sombra: '#fff', sombraA: .1,
       fila: 'rgba(14,9,32,.9)', reto: 'rgba(198,224,0,.08)', retoBorde: 'rgba(198,224,0,.7)', vs: '#FFC800', confeti: ['#C6E000', '#FFC800', '#1CB0F6', '#FF5FA2', '#CE82FF', '#2EE6C5'], confetiA: .55
@@ -3442,7 +3456,7 @@ html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
       const piso = x.createRadialGradient(W / 2, 1480, 0, W / 2, 1480, 700); piso.addColorStop(0, P.piso); piso.addColorStop(1, P.pisoFin);
       x.fillStyle = piso; x.fillRect(0, 1000, W, 920);
       // Logo y título
-      const logo = await cargaImg(P.logo);
+      const logo = await logoFoto();
       if (logo) { const lw = 470, lh = logo.naturalWidth ? lw * logo.naturalHeight / logo.naturalWidth : 110; x.drawImage(logo, (W - lw) / 2, 80, lw, lh); }
       x.textAlign = 'center'; x.textBaseline = 'alphabetic';
       x.font = 'italic 900 132px "Barlow Condensed", sans-serif'; x.fillStyle = P.lima;
@@ -4843,7 +4857,7 @@ html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
       });
       const CF = P.confeti;
       for (let i = 0; i < 70; i++) { const cx = (i * 397 + 41) % W, cy = 480 + (i * 263) % 460; x.save(); x.translate(cx, cy); x.rotate(i * .7); x.fillStyle = CF[i % 6]; x.globalAlpha = P.confetiA; x.fillRect(-7, -3, 14, 6); x.restore(); }
-      const logo = await cargaImg(P.logo);
+      const logo = await logoFoto();
       if (logo) { const lw = 430, lh = logo.naturalWidth ? lw * logo.naturalHeight / logo.naturalWidth : 100; x.drawImage(logo, (W - lw) / 2, 70, lw, lh); }
       // Título desde tu lado
       const tit = res.gane ? '¡GANÉ EL DUELO!' : res.empate && res.puesto === 1 ? '¡EMPATE EN EL 1.º!' : 'QUEDÉ EN EL ' + res.puesto + '.º LUGAR';
