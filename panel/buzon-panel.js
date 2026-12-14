@@ -38,6 +38,9 @@ const BZ_REGALO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
   .bz-seg button[data-c].on { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
   .bz-fila { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
   .bz-fila .inp { width: 140px; }
+  .bz-alumno { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px; background: rgba(198,224,0,.12); color: #C6E000; font-weight: 800; }
+  .bz-alumno.no { background: rgba(255,110,110,.12); color: #FF6E6E; }
+  .bz-alumno.busca { background: rgba(255,255,255,.06); color: #a9a3c4; font-weight: 600; }
   textarea.inp.bz-tx { min-height: 170px; resize: vertical; line-height: 1.5; font-family: Nunito, sans-serif; }
   .bz-cuenta { text-align: right; font-size: 11.5px; color: var(--text-faint); margin-top: 4px; }
   .bz-pie { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
@@ -88,7 +91,7 @@ const BZ_REGALO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 function bzEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function bzTexto(t) {
-  t = bzEsc(String(t || '').replace(/\{nombre\}/gi, 'Rojitas'));
+  t = bzEsc(String(t || '').replace(/\{nombre\}/gi, (BZ.para === 'alumno' && BZ_NOMS[($('bzCod') || {}).value]) || 'Rojitas'));
   t = t.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)»"'])/g, '<a href="$1" target="_blank" rel="noopener" style="color:#7FD7FF">$1</a>');
   return t.split(/\n{2,}/).map(p => p.trim() ? '<p>' + p.replace(/\n/g, '<br>') + '</p>' : '').join('');
 }
@@ -130,7 +133,7 @@ function pintarBuzonForm() {
     <form class="bz-card" id="bzForm" autocomplete="off">
       <label class="fld">Para</label>
       ${seg('para', [['todos', 'Todos los alumnos'], ['alumno', 'Un alumno'], ['clan', 'Un clan']])}
-      <div class="bz-fila" id="bzCodFila" hidden><input class="inp" id="bzCod" maxlength="5"><span class="hint" id="bzCodHint" style="margin:0"></span></div>
+      <div class="bz-fila" id="bzCodFila" hidden><input class="inp" id="bzCod" maxlength="5" autocomplete="off"><span class="bz-alumno" id="bzCodNom" hidden></span><span class="hint" id="bzCodHint" style="margin:0"></span></div>
       <label class="fld">Pestaña del correo</label>
       ${seg('tab', [['aviso', 'Avisos'], ['sistema', 'Sistema']])}
       <label class="fld">Título</label>
@@ -175,12 +178,32 @@ function pintarBuzonForm() {
   bzRefrescar();
 }
 
+// Nombre del alumno al lado del ID (usa regalo_buscar, igual que Regalos)
+const BZ_NOMS = {};
+let bzNomT = 0;
+function bzNombre() {
+  const caja = $('bzCodNom'), hint = $('bzCodHint'), v = $('bzCod').value.trim();
+  clearTimeout(bzNomT);
+  const pinta = (cls, txt) => { caja.className = 'bz-alumno' + (cls ? ' ' + cls : ''); caja.textContent = txt; caja.hidden = !txt; hint.hidden = !!txt; };
+  if (BZ.para !== 'alumno' || !/^\d{5}$/.test(v)) return pinta('', '');
+  if (v in BZ_NOMS) return BZ_NOMS[v] ? pinta('', '✓ ' + BZ_NOMS[v]) : pinta('no', 'No hay alumno con ese ID');
+  pinta('busca', 'Buscando…');
+  bzNomT = setTimeout(async () => {
+    const c = await MCAuth.listo;
+    const r = await c.rpc('regalo_buscar', { p_codigo: +v });
+    if (r.error) return pinta('', '');
+    BZ_NOMS[v] = r.data ? (r.data.apodo || 'Sin apodo') : '';
+    if ($('bzCod').value.trim() === v) bzRefrescar(true);
+  }, 250);
+}
+
 function bzRefrescar(sinCant) {
   document.querySelectorAll('#bzForm .bz-seg[data-k]').forEach(s => s.querySelectorAll('button').forEach(b => b.classList.toggle('on', String(BZ[s.dataset.k]) === b.dataset.v)));
   $('bzCodFila').hidden = BZ.para === 'todos';
   const cod = $('bzCod');
   cod.placeholder = BZ.para === 'clan' ? 'Ej.: K7PX' : 'Ej.: 12345';
   cod.inputMode = BZ.para === 'clan' ? 'text' : 'numeric';
+  bzNombre();
   $('bzCodHint').textContent = BZ.para === 'clan' ? 'Código del clan (4 letras, sale en su sala). Llega a los que están en el clan.' : 'ID del alumno (5 números, sale en su tarjeta de jugador).';
   const esItem = BZ.premio === 'item';
   $('bzCantFila').hidden = !BZ.premio || esItem;
