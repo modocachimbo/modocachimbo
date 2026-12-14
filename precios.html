@@ -326,6 +326,100 @@
   .sec-of .of-ic { width: 34px; height: 34px; }
   .sec-of .of-pc { font-size: 26px; }
   html.pl-cargando .planes, html.pl-cargando .barra, html.pl-cargando .dias, html.pl-cargando #dias { visibility: hidden; }
+  /* ---------- Modo claro (paleta oficial 2026-12): solo con html[data-modo="claro"]; el oscuro no cambia ---------- */
+  html[data-modo="claro"] { --bg: #FFFFFF; --s: #FFFFFF; --s2: #F3F4F6; --b: #E2E4E8; --l: #16A82B; --l-d: #0F7A1F; --lt: #FFFFFF;
+    --t: #13322C; --d: #3D4F4A; --f: #5B6B67; --rosa: #FF5FA2; --cel: #0E8FD6; --oro: #F2B800; color-scheme: light; }
+  html[data-modo="claro"] body { background: #FFFFFF; }
+  html[data-modo="claro"] .top { background: #FFFFFF; border-bottom-color: #E2E4E8; }
+  html[data-modo="claro"] .top .x { background: #F3F4F6; color: #13322C; }
+  /* Héroe */
+  html[data-modo="claro"] .hero h1 { color: #13322C; }
+  html[data-modo="claro"] .hero h1 em { color: #16A82B; text-shadow: none; }
+  html[data-modo="claro"] .hero .bh { filter: drop-shadow(0 6px 14px rgba(19,50,44,.15)); }
+  html[data-modo="claro"] .hero .bh.a { filter: drop-shadow(0 6px 14px rgba(19,50,44,.15)); }
+  /* Pestañas */
+  html[data-modo="claro"] .tnav a, html[data-modo="claro"] .tnav button { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; box-shadow: 0 2px 0 #E2E4E8; }
+  html[data-modo="claro"] .tnav button.on { background: #16A82B; border-color: #16A82B; color: #FFFFFF; box-shadow: 0 3px 0 #0F7A1F; }
+  html[data-modo="claro"] .tnav button i { color: #FFFFFF; }
+  html[data-modo="claro"] .tnav button.tinv { color: #FFFFFF; border-color: #9B4FD9; background: linear-gradient(90deg, #7B2FC0, #9B4FD9, #FF5FA2, #9B4FD9, #7B2FC0); background-size: 300% 100%; box-shadow: 0 3px 0 color-mix(in srgb, #9B4FD9 80%, #000); }
+  html[data-modo="claro"] .tnav button.tinv b { color: #FFCD00; }
+  html[data-modo="claro"] .tnav button.tinv .ivi { stroke: #FFCD00; }
+  html[data-modo="claro"] .tnav button.tinv i.beta { background: #FFCD00; color: #13322C; }
+  html[data-modo="claro"] .tnav button.tinv.on { background: #16A82B; border-color: #16A82B; }
+  /* Pasos 1-2-3 */
+  html[data-modo="claro"] .pasos div { background: #F3F4F6; border-color: #E2E4E8; color: #3D4F4A; }
+  html[data-modo="claro"] .pasos .n, html[data-modo="claro"] .paso .n { background: #16A82B; color: #FFFFFF; box-shadow: none; }
+  html[data-modo="claro"] .paso { background: #F3F4F6; }
+  /* Periodo, cupón y oferta */
+  html[data-modo="claro"] .periodo div { background: #F3F4F6; border-color: #E2E4E8; }
+  html[data-modo="claro"] .periodo button { color: #3D4F4A; }
+  html[data-modo="claro"] .periodo button.on { background: #16A82B; color: #FFFFFF; box-shadow: 0 3px 0 #0F7A1F; }
+  html[data-modo="claro"] .periodo button.on span { color: #FFF3C4; }
+  html[data-modo="claro"] .cupon { background: #FFFFFF; border-color: #C9CDD3; }
+  html[data-modo="claro"] .cupon:before, html[data-modo="claro"] .cupon:after { background: #FFFFFF; border-color: #C9CDD3; }
+  html[data-modo="claro"] .cupon button { background: #16A82B; color: #FFFFFF; box-shadow: 0 2px 0 #0F7A1F; }
+  html[data-modo="claro"] .cupon.ok { background: color-mix(in srgb, #16A82B 7%, #FFFFFF); border-color: #16A82B; }
+  html[data-modo="claro"] .cupon.ok button { background: none; box-shadow: none; color: #3D4F4A; }
+  html[data-modo="claro"] .cupon-msg { color: #D6304A; }
+  html[data-modo="claro"] .oferta { background: color-mix(in srgb, #FF5FA2 8%, #FFFFFF); border-color: #FF5FA2; color: #13322C; }
+  html[data-modo="claro"] .oferta .pc { background: #FF5FA2; color: #FFFFFF; }
+  html[data-modo="claro"] .preventa { background: color-mix(in srgb, #FF5FA2 7%, #FFFFFF); border-color: #FF5FA2; }
+  html[data-modo="claro"] .preventa .ic { color: #FFFFFF; }
+  /* Franja de ofertas (-50 %) */
+  html[data-modo="claro"] .of-planes { --c: #16A82B; } html[data-modo="claro"] .of-pdf { --c: #0E8FD6; } html[data-modo="claro"] .of-diamantes { --c: #9B4FD9; } html[data-modo="claro"] .of-doble { --c: #E07B00; }
+  html[data-modo="claro"] .of-c { background: color-mix(in srgb, var(--c) 7%, #FFFFFF); border-color: var(--c); border-bottom: 4px solid color-mix(in srgb, var(--c) 80%, #000); }
+  html[data-modo="claro"] .of-c::after { background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.7) 50%, transparent 60%); }
+  html[data-modo="claro"] .of-ic { background: var(--c); color: #FFFFFF; }
+  html[data-modo="claro"] .of-tx b { color: #13322C; }
+  html[data-modo="claro"] .of-pc { text-shadow: none; }
+  /* Tarjetas de planes: tinte 7 % + línea de abajo 80 % + negro; ícono sólido con dibujo blanco */
+  html[data-modo="claro"] .plan[style*="#E8A878" i] { --c: #C2661F !important; }
+  html[data-modo="claro"] .plan[style*="#D79BFF" i] { --c: #9B4FD9 !important; }
+  html[data-modo="claro"] .plan { background: color-mix(in srgb, var(--c) 7%, #FFFFFF); border: 1.5px solid color-mix(in srgb, var(--c) 35%, #E2E4E8); border-bottom: 5px solid color-mix(in srgb, var(--c) 80%, #000); box-shadow: 0 4px 14px rgba(19,50,44,.06); }
+  html[data-modo="claro"] .plan.top-plan { border: 2px solid #16A82B; border-bottom: 5px solid #0F7A1F; box-shadow: 0 0 0 4px rgba(22,168,43,.10), 0 10px 26px rgba(19,50,44,.10); }
+  html[data-modo="claro"] .plan:before { opacity: .5; }
+  @media (hover: hover) { html[data-modo="claro"] .plan:hover { box-shadow: 0 14px 30px rgba(19,50,44,.14); } }
+  html[data-modo="claro"] .plan .cab .ic { background: var(--c); color: #FFFFFF; }
+  html[data-modo="claro"] .plan .tag { background: #16A82B; color: #FFFFFF; box-shadow: 0 3px 0 #0F7A1F; }
+  html[data-modo="claro"] .chips .of { background: color-mix(in srgb, #FF5FA2 14%, #FFFFFF); color: #C2185B; }
+  html[data-modo="claro"] .chips .cu { background: color-mix(in srgb, #16A82B 14%, #FFFFFF); color: #0F7A1F; }
+  html[data-modo="claro"] .ahorro em { color: #0F7A1F; }
+  html[data-modo="claro"] .regalo { background: color-mix(in srgb, #FF4B5E 7%, #FFFFFF); border-color: #FF4B5E; }
+  html[data-modo="claro"] .regalo b { color: #D6304A; }
+  html[data-modo="claro"] .btn { background: #16A82B; color: #FFFFFF; box-shadow: 0 4px 0 #0F7A1F; }
+  html[data-modo="claro"] .btn2 { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; box-shadow: 0 3px 0 #E2E4E8; }
+  html[data-modo="claro"] .plan.p-area .btn2 { background: var(--c); border-color: var(--c); color: #FFFFFF; box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 80%, #000); }
+  html[data-modo="claro"] .plan.p-gratis .btn2 { color: #3D4F4A; }
+  html[data-modo="claro"] .area-sel button { background: #FFFFFF; border-color: #E2E4E8; color: #3D4F4A; }
+  html[data-modo="claro"] .area-sel button.on { background: var(--c); border-color: var(--c); color: #FFFFFF; }
+  /* Extras (Descargas PDF) */
+  html[data-modo="claro"] .extra[style*="#FF9600" i] { --c: #E07B00 !important; }
+  html[data-modo="claro"] .extra[style*="#58CC02" i] { --c: #5A8A0C !important; }
+  html[data-modo="claro"] .extra[style*="#CE82FF" i] { --c: #9B4FD9 !important; }
+  html[data-modo="claro"] .extra { background: color-mix(in srgb, var(--c) 7%, #FFFFFF); border-color: color-mix(in srgb, var(--c) 35%, #E2E4E8); border-bottom: 5px solid color-mix(in srgb, var(--c) 80%, #000); }
+  html[data-modo="claro"] .extra.con-tag { border-color: var(--c); border-bottom-color: color-mix(in srgb, var(--c) 80%, #000); }
+  html[data-modo="claro"] .extra .tag { color: #FFFFFF; }
+  html[data-modo="claro"] .extra .cab .ic { background: var(--c); color: #FFFFFF; }
+  html[data-modo="claro"] .extra .btn2 { background: var(--c); border-color: var(--c); color: #FFFFFF; box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 80%, #000); }
+  /* Diamantes */
+  html[data-modo="claro"] .dc { background: color-mix(in srgb, #9B4FD9 7%, #FFFFFF); border-color: color-mix(in srgb, #9B4FD9 30%, #E2E4E8); border-bottom-color: color-mix(in srgb, #9B4FD9 80%, #000); }
+  html[data-modo="claro"] .dc:hover, html[data-modo="claro"] .dc.dest { border-color: #9B4FD9; border-bottom-color: color-mix(in srgb, #9B4FD9 80%, #000); }
+  html[data-modo="claro"] .dc img { filter: drop-shadow(0 6px 10px rgba(155,79,217,.25)); }
+  html[data-modo="claro"] .dc b { color: #13322C; }
+  html[data-modo="claro"] .dc-p { background: #9B4FD9; color: #FFFFFF; box-shadow: 0 3px 0 color-mix(in srgb, #9B4FD9 80%, #000); }
+  html[data-modo="claro"] .dc-t { background: #FFFFFF; color: #9B4FD9; border-color: #9B4FD9; }
+  html[data-modo="claro"] .dc-x2 { background: #FFCD00; color: #13322C; box-shadow: 0 2px 0 #C98A00; }
+  /* Tabla «Qué incluye cada plan» */
+  html[data-modo="claro"] .tabla { background: #FFFFFF; border-color: #E2E4E8; box-shadow: 0 4px 14px rgba(19,50,44,.05); }
+  html[data-modo="claro"] .tabla:not(.t4) .fila > div:nth-child(2), html[data-modo="claro"] .t4 .fila > div:nth-child(4) { background: color-mix(in srgb, #16A82B 7%, #FFFFFF); }
+  html[data-modo="claro"] .fila.cab b[style*="#E8A878" i] { color: #C2661F !important; }
+  html[data-modo="claro"] .fila.cab b[style*="#D79BFF" i] { color: #9B4FD9 !important; }
+  html[data-modo="claro"] .t4 .grupo { background: #F3F4F6; color: #0F7A1F; }
+  html[data-modo="claro"] .beta { background: color-mix(in srgb, #9B4FD9 12%, #FFFFFF); color: #9B4FD9; }
+  html[data-modo="claro"] .amigos { background: #F3F4F6; }
+  html[data-modo="claro"] .amigos .ic { background: #0E8FD6; color: #FFFFFF; }
+  html[data-modo="claro"] .ayuda-pie { background: #F3F4F6; border-color: #E2E4E8; color: #3D4F4A; }
+  html[data-modo="claro"] .ayuda-pie b { color: #0F7A1F; }
 </style>
 </head>
 <body>
