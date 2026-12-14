@@ -13,7 +13,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - arcade.html — Arcade (mapa de niveles) · arcade-retos.html — Retos de un nivel
 - repaso-mixto.html — Repaso mixto por ciclos (claro: data-area por JS + areas.css :has(#elegir), colores claros del área) · falladas.html — Repasar mis falladas (modo claro vía areas.css)
 - tarjetas.html — Flashcards · vocabulario.html — Vocabulario · teoria.html — Teoría interactiva
-- ordinario.html — Modo Ordinario (beta) · tema-ord.html — Tema Ordinario · temas-fijos.html — Temas fijos
+- ordinario.html — Modo Ordinario (beta) · tema-ord.html — Tema Ordinario · temas-fijos.html — Temas fijos (modo claro con el color del área elegida vía data-area)
 - vocacional.html — Test vocacional · ayuda.html — Ayuda · privacidad.html · offline.html — Sin conexión
 - familia.html — Familia Cachimbo (pestañas: Nuestro CEO (abre primero), El proyecto (ícono cohete), Mis cachimbos con podio 1.° y 2.° y tarjetas coloreadas por bloque vía assets/carreras.js; todo se edita en Panel → Familia y se lee de Supabase, ajustes clave 'familia'; ?borrador=1 = vista previa del panel; sin foto sale un búho; modo claro (mc-modo-beta) con bloque al final del <style>) · assets/familia/ — ceo.webp y buho-nova/buho-astra.webp (salen cuando un cachimbo no tiene foto)
 - laboratorio.html — Catálogo del Laboratorio; lab-*.html — un simulador cada uno: atomo, balanceo,
