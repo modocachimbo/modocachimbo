@@ -539,6 +539,8 @@ html.mc-astra { --globo-em: #FF4FA3; } html[data-modo="claro"].mc-astra { --glob
 .globo .gi svg { width: 20px; height: 20px; }
 .globo.g-fecha { --gc: var(--info); --globo-k: var(--info); }
 .globo.g-meta { --gc: var(--racha); --globo-k: var(--racha); }
+:root[data-modo="claro"] .globo.g-meta { --gc: #FFCD00; --globo-k: #E09B00; }
+:root[data-modo="claro"] .globo.g-meta .gi { color: #13322C; box-shadow: 0 3px 0 color-mix(in srgb, #FFCD00 80%, #000); }
 .globo.g-evento { --gc: #3a1680; --globo-k: #FF9600; }
 .globo.g-evento .gi { box-shadow: inset 0 0 0 2px #FF9600, 0 3px 0 rgba(0, 0, 0, .22); }
 .globo.g-feliz { --gc: var(--correcto); }
