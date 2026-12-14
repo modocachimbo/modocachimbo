@@ -61,7 +61,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/claro.css — ===== Modo claro (mc-modo = claro, se elige en el inicio) ===== 
 - assets/claves-verificadas.js — Sello "Clave verificada" en los exámenes (Ordinario, CPU, Control)
 - assets/coleccion.js — Mi colección (lo que tienes y te pones); lo que se gana solo (racha, rango, evento, influencer) llega al Correo (alCorreo), ya no sale el cofre en pantalla
-- assets/corazones.js — Corazones, misiones del día y XP (los regalos y packs de temporada ya no salen en pantalla: van al Buzón)
+- assets/corazones.js — Corazones, misiones del día y XP (los regalos y packs de temporada ya no salen en pantalla: van al Buzón); si falla la consulta reintenta sola (3, 8, 20, 45 s)
 - assets/cursos.js — Registro de cursos (assets/cursos.json)
 - assets/datos-nuevo.js — «Completa tus datos» (solo en el inicio)
 - assets/descarga-pdf-anterior.js — RESPALDO del formato anterior del PDF (antes del 01/12/2026). No se carga en nin
