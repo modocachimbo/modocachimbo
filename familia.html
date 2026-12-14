@@ -207,13 +207,13 @@
 
   <!-- Ventanas: cada botón abre su panel (también con #proyecto, #ceo o #cachimbos en la dirección) -->
   <div class="ventanas" role="tablist" aria-label="Familia Cachimbo">
-    <button class="bc" role="tab" id="t-proyecto" aria-controls="proyecto" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>El proyecto</button>
-    <button class="bc" role="tab" id="t-ceo" aria-controls="ceo" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Nuestro CEO</button>
+    <button class="bc" role="tab" id="t-ceo" aria-controls="ceo" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Nuestro CEO</button>
+    <button class="bc" role="tab" id="t-proyecto" aria-controls="proyecto" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.5 2.2 5 5.6 5 9.5l-2 4H9l-2-4c0-3.9 1.5-7.3 5-9.5z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7 12l-2.5 2.5V18L8 16.5M17 12l2.5 2.5V18L16 16.5M10.5 19.5 12 22l1.5-2.5"/></svg>El proyecto</button>
     <button class="bc" role="tab" id="t-cachimbos" aria-controls="cachimbos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M15.5 14.2A5.5 5.5 0 0 1 21.5 20"/></svg>Mis cachimbos</button>
   </div>
 
   <!-- Ventana 1 · El proyecto -->
-  <section class="panel" id="proyecto" role="tabpanel" aria-labelledby="t-proyecto">
+  <section class="panel" id="proyecto" role="tabpanel" aria-labelledby="t-proyecto" hidden>
     <h2 class="sec bc">Nuestra historia</h2>
     <div class="dos">
       <div class="tarjeta"><h3 class="bc">¿Qué es Modo Cachimbo?</h3><p data-f="proyecto.que">Modo Cachimbo es una plataforma para prepararte para el examen de admisión de la UNJFSC estudiando como si jugaras. Tienes libros, seminarios, exámenes pasados y simulacros como el real. Además, retas a tus amigos en duelos, subes de rango, cumples misiones y tu búho te acompaña en cada tema.</p></div>
@@ -228,7 +228,7 @@
   </section>
 
   <!-- Ventana 2 · Nuestro CEO -->
-  <section class="panel" id="ceo" role="tabpanel" aria-labelledby="t-ceo" hidden>
+  <section class="panel" id="ceo" role="tabpanel" aria-labelledby="t-ceo">
     <div class="ceo">
       <div class="col-foto">
       <div class="foto"><img id="ceoFoto" src="assets/familia/ceo.webp" alt="Javier Rojas Olortegui, CEO de Modo Cachimbo" width="720" height="720" loading="lazy"><span class="sello bc">CEO</span></div>
@@ -287,7 +287,7 @@ var CACHIMBOS = [];
   // Ventanas
   var tabs = [].slice.call(document.querySelectorAll('.ventanas [role=tab]'));
   function abrir(id, sinHash) {
-    if (!document.getElementById(id)) id = 'proyecto';
+    if (!document.getElementById(id)) id = 'ceo';
     tabs.forEach(function (t) {
       var on = t.getAttribute('aria-controls') === id;
       t.setAttribute('aria-selected', on);
