@@ -11,7 +11,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - duelo.html — Duelos (crear, unirse, cartas) · simulacro.html — Simulacro (ranking, escáner de ficha, Ver errores)
 - clanes.html — Clanes · sala-clan.html — Sala de clan · guerra.html — Guerra de clanes
 - arcade.html — Arcade (mapa de niveles) · arcade-retos.html — Retos de un nivel
-- repaso-mixto.html — Repaso mixto por ciclos · falladas.html — Repasar mis falladas (modo claro vía areas.css)
+- repaso-mixto.html — Repaso mixto por ciclos (claro: data-area por JS + areas.css :has(#elegir), colores claros del área) · falladas.html — Repasar mis falladas (modo claro vía areas.css)
 - tarjetas.html — Flashcards · vocabulario.html — Vocabulario · teoria.html — Teoría interactiva
 - ordinario.html — Modo Ordinario (beta) · tema-ord.html — Tema Ordinario · temas-fijos.html — Temas fijos
 - vocacional.html — Test vocacional · ayuda.html — Ayuda · privacidad.html · offline.html — Sin conexión

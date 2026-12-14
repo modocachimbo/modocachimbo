@@ -330,55 +330,49 @@
   @media (min-width: 640px) { .elegir .el-tit { font-size: 42px; } }
 </style>
 <style id="mc-claro">
-/* Modo claro de esta página (assets/claro.css trae lo común) */
-html[data-modo="claro"] .card { border: 1px solid #DCD8E8 !important; }
-html[data-modo="claro"] .home-btn:hover { color: #6F8000 !important; }
-html[data-modo="claro"] .title { color: #1A1626 !important; }
-html[data-modo="claro"] .title .accent { color: #6F8000 !important; }
-html[data-modo="claro"] .stat { color: #6F8000 !important; }
-html[data-modo="claro"] .progress-track { background: #F1EFF6 !important; }
-html[data-modo="claro"] .question p { color: #1A1626 !important; }
-html[data-modo="claro"] .option { background: #F1EFF6 !important; border: 1px solid #DCD8E8 !important; }
-html[data-modo="claro"] .letter { color: #6F8000 !important; }
-html[data-modo="claro"] .option span.text { color: #1A1626 !important; }
-html[data-modo="claro"] .option.wrong .letter { color: #1A1626 !important; }
-html[data-modo="claro"] .icon.ok { color: #3F9A00 !important; }
-html[data-modo="claro"] .btn { border: 1px solid #DCD8E8 !important; background: #F1EFF6 !important; color: #6B6485 !important; }
-html[data-modo="claro"] .footer { border-top: 1px solid #DCD8E8 !important; }
-html[data-modo="claro"] .footer .mark { color: #6F8000 !important; }
-
-html[data-modo="claro"] #lockInput { background: #F1EFF6 !important; border: 1px solid #DCD8E8 !important; color: #1A1626 !important; }
-
-html[data-modo="claro"] .start-stat { color: #1A1626 !important; }
-html[data-modo="claro"] .endscreen h2 { color: #1A1626 !important; }
-html[data-modo="claro"] .endscreen p { color: #6B6485 !important; }
-html[data-modo="claro"] .endscreen .score { color: #6F8000 !important; }
-html[data-modo="claro"] .home-btn { border: 2px solid #DCD8E8 !important; background: #F1EFF6 !important; color: #1A1626 !important; }
-html[data-modo="claro"] .home-btn:hover { color: #6F8000 !important; }
-html[data-modo="claro"] .card { border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .start-stat { border: 2px solid #DCD8E8 !important; background: #F1EFF6 !important; }
-html[data-modo="claro"] .progress-track { background: #F1EFF6 !important; }
-html[data-modo="claro"] .question { border: 2px solid #DCD8E8 !important; background: #FFFFFF !important; }
-html[data-modo="claro"] .question p { color: #1A1626 !important; }
-html[data-modo="claro"] .option { border: 2px solid #DCD8E8 !important; background: #F1EFF6 !important; }
-html[data-modo="claro"] .option:hover:not(.locked) { background: #F1EFF6 !important; }
-html[data-modo="claro"] .option span.text { color: #1A1626 !important; }
-html[data-modo="claro"] .letter { color: #1A1626 !important; }
-html[data-modo="claro"] .btn { border: 2px solid #DCD8E8 !important; background: #F1EFF6 !important; color: #1A1626 !important; }
-html[data-modo="claro"] #lockInput { border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .el-tit { color: #1A1626 !important; }
-html[data-modo="claro"] .el-tit span { color: var(--ac-d) !important; }
-html[data-modo="claro"] .el-sub { color: #6B6485 !important; }
-html[data-modo="claro"] .cur { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; color: #1A1626 !important; }
-html[data-modo="claro"] .cur.bloq i svg { stroke: #6B6485 !important; }
-html[data-modo="claro"] .fil { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; color: #6B6485 !important; }
-html[data-modo="claro"] .tc { border: 2px solid #DCD8E8 !important; background: #F1EFF6 !important; }
-html[data-modo="claro"] .chip { border: 2px solid #DCD8E8 !important; background: #F1EFF6 !important; color: #1A1626 !important; }
-html[data-modo="claro"] .cant button { background: #F1EFF6 !important; color: #1A1626 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .resumen { color: #6B6485 !important; }
-html[data-modo="claro"] .resumen b { color: #1A1626 !important; }
-html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
-
+/* Modo claro (paleta oficial). El quiz toma las reglas de assets/areas.css (:has(#elegir)); aquí, la pantalla de elegir. */
+html[data-modo="claro"] .elegir .el-tit { color: #13322C; }
+html[data-modo="claro"] .elegir .el-tit span, html[data-modo="claro"] .el-eb { color: var(--ac); }
+html[data-modo="claro"] .el-sub { color: #5B6B67; }
+html[data-modo="claro"] .paso-lbl { color: #5B6B67; }
+html[data-modo="claro"] .paso-lbl small { color: #A3ADAA; }
+html[data-modo="claro"] .paso-lbl button { color: var(--ac-d); }
+html[data-modo="claro"] .cur { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; color: #13322C; }
+html[data-modo="claro"] .cur small { color: #5B6B67; }
+html[data-modo="claro"] .cur i { border-color: #CBD0D6; }
+html[data-modo="claro"] .cur i svg { stroke: #FFFFFF; }
+html[data-modo="claro"] .cur.on { background: rgba(var(--ac-rgb), .07); border-color: var(--ac); border-bottom-color: var(--ac-d); }
+html[data-modo="claro"] .cur.bloq i svg { stroke: #5B6B67; }
+html[data-modo="claro"] .aviso { color: #8A5A00; background: #FFF8D6; border-color: #FFE27A; }
+html[data-modo="claro"] .aviso a { color: #A85C00; }
+html[data-modo="claro"] .dd-btn { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; color: #13322C; }
+html[data-modo="claro"] .dd-btn small { color: #5B6B67; }
+html[data-modo="claro"] .dd.abierto .dd-btn { border-color: var(--ac); }
+html[data-modo="claro"] .dd-menu { background: #FFFFFF; border-color: #E2E4E8; box-shadow: 0 14px 30px rgba(19,50,44,.14); }
+html[data-modo="claro"] .dd-menu .fil { color: #13322C !important; }
+html[data-modo="claro"] .dd-menu .fil:hover { background: #F3F4F6 !important; }
+html[data-modo="claro"] .dd-menu .fil::before { border-color: #CBD0D6; }
+html[data-modo="claro"] .dd-menu .fil.on::before { border-color: var(--ac); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+html[data-modo="claro"] .fil em.gratis { background: #16A82B; color: #FFFFFF; }
+html[data-modo="claro"] .fil em.pago { background: #FFCD00; color: #13322C; }
+html[data-modo="claro"] .tc { background: #FFFFFF; border-color: #E2E4E8; border-bottom: 4px solid #CBD0D6; }
+html[data-modo="claro"] .tc > summary { color: #13322C; }
+html[data-modo="claro"] .tc > summary span { color: var(--ac-d); }
+html[data-modo="claro"] .tc > summary svg { stroke: #5B6B67; }
+html[data-modo="claro"] .chip { background: #F3F4F6; border-color: #E2E4E8; color: #13322C; }
+html[data-modo="claro"] .chip em { color: #5B6B67; }
+html[data-modo="claro"] .chip.on { background: rgba(var(--ac-rgb), .1); border-color: var(--ac); color: #13322C; }
+html[data-modo="claro"] .chip.mas { background: none; color: var(--ac-d); }
+html[data-modo="claro"] .cant button { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; color: #13322C; }
+html[data-modo="claro"] .cant button small { color: #5B6B67; }
+html[data-modo="claro"] .cant button.on { background: rgba(var(--ac-rgb), .07); border-color: var(--ac); border-bottom-color: var(--ac-d); color: var(--ac-d); }
+html[data-modo="claro"] .rec { background: #FFCD00; color: #13322C; }
+html[data-modo="claro"] .resumen { color: #5B6B67; }
+html[data-modo="claro"] .resumen b { color: #13322C; }
+html[data-modo="claro"] .badge .curso { color: #13322C; }
+html[data-modo="claro"] .state-msg { color: #5B6B67; }
+html[data-modo="claro"] .elegir .el-go:disabled { opacity: .5; }
+@media (min-width: 1000px) { html[data-modo="claro"] .elegir.show > .rp-der { border-left-color: #E2E4E8; } }
 /* PC: todo en una pantalla. Izquierda: búho + título, cursos y ciclo/fuente. Derecha: temas (con su propio scroll), cantidad y Empezar */
 @media (min-width: 1000px) {
   body { padding: 16px 24px; }
@@ -438,6 +432,7 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
 @media (min-width: 1000px) and (max-height: 700px) { .rp-der #temas { max-height: calc(100vh - 360px); } .rp-cab .rp-buho { width: 80px; height: 84px; } .rp-cab .rp-buho .mcb { width: 66px; } }
 </style>
 <script src="assets/quiz-ancho.js?v=14"></script>
+<link rel="stylesheet" href="assets/areas.css">
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -568,6 +563,11 @@ html[data-modo="claro"] .badge .curso { color: #1A1626 !important; }
   const ICO_CANDADO = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i>';
   const ICO_FLECHA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
+  // Modo claro: colores de área de la paleta clara (assets/areas.css) y data-area para sus reglas
+  if (document.documentElement.getAttribute('data-modo') === 'claro') {
+    AREA.c = ({ 'matematica': ['#0E8FD6', '14,143,214', '#0A6BA1'], 'comunicacion': ['#9B4FD9', '155,79,217', '#733AA3'], 'ciencia-tecnologia': ['#16A82B', '22,168,43', '#0F7A1F'], 'ciencias-sociales': ['#E07B00', '224,123,0', '#A85C00'], 'global': ['#E0447F', '224,68,127', '#A82E5C'] })[AREA_ID] || AREA.c;
+  }
+  document.documentElement.setAttribute('data-area', AREA.global ? 'general' : AREA_ID);
   document.documentElement.style.setProperty('--ac', AREA.c[0]);
   document.documentElement.style.setProperty('--ac-rgb', AREA.c[1]);
   document.documentElement.style.setProperty('--ac-d', AREA.c[2]);
