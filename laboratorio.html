@@ -166,6 +166,41 @@ html.sin-red .sim.no-desc{opacity:.45}
 .aviso{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;padding:12px 18px;border-radius:14px;background:#1D1834;border:1px solid var(--borde);font:800 14px/1.3 "Nunito";max-width:calc(100vw - 32px);text-align:center;z-index:9}
 .aviso.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.hero .dos a,.hero .img img,.ray .ri{animation:none}}
+/* ---------- Modo claro (paleta oficial 2026-12): solo html[data-modo="claro"]; el oscuro no cambia ---------- */
+html[data-modo="claro"]{--bg:#FFFFFF;--card:#FFFFFF;--card2:#F3F4F6;--borde:#E2E4E8;--lima:#16A82B;--lima-osc:#0F7A1F;--tx:#13322C;--dim:#3D4F4A;--faint:#5B6B67;--oro:#FFCD00;color-scheme:light}
+html[data-modo="claro"] body{background:#F3F4F6;color:#13322C}
+html[data-modo="claro"] .bt,html[data-modo="claro"] .xp,html[data-modo="claro"] .cur{background:#FFFFFF;border-color:#E2E4E8}
+html[data-modo="claro"] .cur.on{background:#16A82B;border-color:#16A82B;color:#FFFFFF}
+html[data-modo="claro"] .son{color:#16A82B;border-color:rgba(22,168,43,.45);background:#FFFFFF}
+html[data-modo="claro"] .son.off{color:#5B6B67;border-color:#E2E4E8}
+html[data-modo="claro"] .hero{background:linear-gradient(135deg,#FFFFFF,#EEF7EF 70%);border-color:#E2E4E8;border-bottom:5px solid #E2E4E8}
+html[data-modo="claro"] .hero:before{background:radial-gradient(60% 80% at 75% 50%,rgba(22,168,43,.14),transparent 70%)}
+html[data-modo="claro"] .hero .img img,html[data-modo="claro"] .hero .img.dos img{filter:drop-shadow(0 18px 28px rgba(19,50,44,.22))}
+html[data-modo="claro"] .hero .dos a span{background:#FFFFFF;border-color:#E2E4E8;color:#16A82B}
+html[data-modo="claro"] .tag,html[data-modo="claro"] .tipos span{background:rgba(22,168,43,.1);color:#0F7A1F;border-color:rgba(22,168,43,.35)}
+html[data-modo="claro"] .tipos span.no{background:#F3F4F6;color:#5B6B67}
+html[data-modo="claro"] .btn,html[data-modo="claro"] .cur.on,html[data-modo="claro"] .nuevo,html[data-modo="claro"] .hoja .cod button{color:#FFFFFF}
+html[data-modo="claro"] .btn2{border-color:rgba(22,168,43,.5);color:#16A82B;background:#FFFFFF}
+html[data-modo="claro"] .prog,html[data-modo="claro"] .sim .pie .barra{background:#E2E4E8}
+html[data-modo="claro"] .sim{border-color:#E2E4E8;border-bottom:4px solid #E2E4E8}
+html[data-modo="claro"] .sim .art{background:radial-gradient(70% 80% at 50% 55%,var(--g,rgba(22,168,43,.16)),transparent 70%),#F3F6F4}
+html[data-modo="claro"] .sim .art img,html[data-modo="claro"] .sim .art .dos-m img{filter:drop-shadow(0 8px 14px rgba(19,50,44,.22))}
+html[data-modo="claro"] .sim.pronto b{color:#5B6B67}
+html[data-modo="claro"] .sim.pronto .art:after{background:rgba(255,255,255,.35)}
+html[data-modo="claro"] .lock{background:rgba(255,255,255,.9);border-color:#E2E4E8;color:#3D4F4A}
+html[data-modo="claro"] .desc-ok{background:#FFFFFF;border-color:rgba(22,168,43,.5)}
+html[data-modo="claro"] .prc{color:#0E8FD6}
+/* Rayos en claro: contador blanco con línea azul (como los diamantes de la tienda) */
+html[data-modo="claro"] .ray{background:#FFFFFF;border-color:#E2E4E8;border-bottom:4px solid #0E8FD6;box-shadow:none;color:#13322C}
+html[data-modo="claro"] .ray b{text-shadow:none;color:#13322C}
+/* Ventana de compra */
+html[data-modo="claro"] .fondo{background:rgba(19,50,44,.45)}
+html[data-modo="claro"] .hoja{background:#FFFFFF;border-color:#E2E4E8}
+html[data-modo="claro"] .hoja .cod{background:linear-gradient(135deg,rgba(22,168,43,.08),#FFFFFF);border-color:rgba(22,168,43,.3)}
+html[data-modo="claro"] .hoja .cod input{background:#F3F4F6;border-color:#E2E4E8;color:#13322C}
+html[data-modo="claro"] .hoja .msg{color:#D62F33}
+html[data-modo="claro"] .hoja .usar[disabled]{background:#E2E4E8;color:#5B6B67;box-shadow:0 5px 0 #C4C9CE}
+html[data-modo="claro"] .aviso{background:#FFFFFF;color:#13322C;box-shadow:0 10px 30px rgba(19,50,44,.18)}
 </style>
 <link rel="stylesheet" href="assets/volver.css">
 <script src="assets/volver.js" defer></script>
