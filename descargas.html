@@ -153,6 +153,63 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
   .vip form{min-width:0;flex:1 1 100%}.vip .tx{min-width:0;flex:1 1 0}
 }
 @media (prefers-reduced-motion:reduce){.hero .caja svg,.pk-bar i:after{animation:none}}
+/* ===== Modo claro (paleta oficial; el modo oscuro de arriba no cambia) =====
+   Fondo blanco, textos verde noche, verde hoja en vez de lima y cada tarjeta con
+   tinte 7 % de su color, ícono sólido con dibujo blanco y línea de abajo = color 80 % + negro */
+html[data-modo="claro"]{--bg:#FFFFFF;--card:#FFFFFF;--card2:#F3F4F6;--borde:#E2E4E8;--lima:#16A82B;--lima-osc:#0F7A1F;--tx:#13322C;--dim:#3D4F4A;--faint:#5B6B67}
+html[data-modo="claro"] body{background:#FFFFFF;color:#13322C}
+html[data-modo="claro"] .bt,html[data-modo="claro"] .uso{background:#FFFFFF;border-color:#E2E4E8;color:#13322C;box-shadow:0 2px 6px rgba(19,50,44,.06)}
+html[data-modo="claro"] .hero{background:linear-gradient(120deg,color-mix(in srgb,#16A82B 13%,#FFFFFF),#FFFFFF 62%);border:2px solid color-mix(in srgb,#16A82B 25%,#E2E4E8);border-bottom:5px solid #0F7A1F}
+html[data-modo="claro"] .hero:before{background:radial-gradient(circle,rgba(22,168,43,.14),transparent 65%)}
+html[data-modo="claro"] .hero .caja svg{filter:drop-shadow(0 12px 16px rgba(19,50,44,.22))}
+html[data-modo="claro"] .tag{background:color-mix(in srgb,#0E8FD6 12%,#FFFFFF);color:#0A6EA6}
+html[data-modo="claro"] .btn{color:#FFFFFF}
+html[data-modo="claro"] .btn[disabled]{background:#F3F4F6;color:#5B6B67;box-shadow:0 5px 0 #E2E4E8}
+html[data-modo="claro"] .vip{background:linear-gradient(100deg,color-mix(in srgb,#FFCD00 18%,#FFFFFF),#FFFFFF 65%);border:2px solid color-mix(in srgb,#FFCD00 55%,#E2E4E8);border-bottom:4px solid color-mix(in srgb,#FFCD00 80%,#000)}
+html[data-modo="claro"] .vip .ic{background:#FFCD00;color:#13322C}
+html[data-modo="claro"] .vip input{background:#FFFFFF;border-color:#E2E4E8;color:#13322C}
+html[data-modo="claro"] .vip form button{background:#FFCD00;color:#13322C;box-shadow:0 3px 0 color-mix(in srgb,#FFCD00 80%,#000)}
+html[data-modo="claro"] .vip .msg{color:#D42F2F}
+html[data-modo="claro"] .tab{background:#FFFFFF;border-color:#E2E4E8;color:#3D4F4A}
+html[data-modo="claro"] .tab.on{background:#16A82B;border-color:#16A82B;color:#FFFFFF;box-shadow:0 3px 0 #0F7A1F}
+html[data-modo="claro"] .area h3{color:#13322C}
+html[data-modo="claro"] .area h3 i{box-shadow:none}
+html[data-modo="claro"] .area h3 em{color:color-mix(in srgb,var(--c) 85%,#000);opacity:1}
+html[data-modo="claro"] .area-b{color:#FFFFFF;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 80%,#000)}
+html[data-modo="claro"] .area-b b{background:rgba(255,255,255,.25)}
+html[data-modo="claro"] .area-b.no{background:#F3F4F6;color:#5B6B67}
+html[data-modo="claro"] .pk{background:color-mix(in srgb,var(--c) 7%,#FFFFFF)!important;border:2px solid color-mix(in srgb,var(--c) 22%,#E2E4E8)!important;border-bottom:4px solid color-mix(in srgb,var(--c) 80%,#000)!important}
+html[data-modo="claro"] .pk.listo{background:color-mix(in srgb,var(--c) 14%,#FFFFFF)!important}
+html[data-modo="claro"] .pk-ic{background:var(--c)!important;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 80%,#000)!important;color:#FFFFFF}
+html[data-modo="claro"] .pk-ic i{background:#FFFFFF}
+html[data-modo="claro"] .pk-ok{background:#16A82B;color:#FFFFFF;border-color:#FFFFFF}
+html[data-modo="claro"] .pk-t b{color:#13322C}
+html[data-modo="claro"] .pk-t small{color:color-mix(in srgb,var(--c) 80%,#000)!important}
+html[data-modo="claro"] .pk-inc span{background:#FFFFFF;color:#3D4F4A;box-shadow:inset 0 0 0 1px #E2E4E8}
+html[data-modo="claro"] .pk-inc span.si{background:color-mix(in srgb,var(--c) 14%,#FFFFFF);color:#13322C;box-shadow:none}
+html[data-modo="claro"] .pk-inc span.ce{color:#5B6B67}
+html[data-modo="claro"] .pk-tam .nvt{color:#0A6EA6}
+html[data-modo="claro"] .pk-bar div{background:#E2E4E8}
+html[data-modo="claro"] .pk-bar i{background:linear-gradient(90deg,#16A82B,#2BC447)}
+html[data-modo="claro"] .pk-b{color:#FFFFFF}
+html[data-modo="claro"] .pk-b.act{background:#0E8FD6;color:#FFFFFF;box-shadow:0 3px 0 #0A6EA6}
+html[data-modo="claro"] .pk-b.no{background:#F3F4F6;color:#5B6B67}
+html[data-modo="claro"] .pk-b.vipb{background:#FFF6CC;color:#7A5C00;border-color:#FFCD00}
+html[data-modo="claro"] .pk-b.ya{color:#16A82B;border-color:color-mix(in srgb,#16A82B 45%,#FFFFFF)}
+html[data-modo="claro"] .pk-x{background:#F3F4F6;color:#3D4F4A}
+html[data-modo="claro"] .pk-x.seguro{color:#D42F2F}
+html[data-modo="claro"] .caja2{background:#F3F4F6;border-color:#E2E4E8;color:#3D4F4A}
+html[data-modo="claro"] .caja2 svg{color:#0E8FD6}
+html[data-modo="claro"] .caja2 button{border-color:#F3B4BA;color:#D42F2F;background:#FFFFFF}
+html[data-modo="claro"] .cerrada{background:#FFFFFF;border-color:#E2E4E8;border-bottom-color:#0F7A1F}
+html[data-modo="claro"] .aviso{background:#FFFFFF;border-color:#E2E4E8;color:#13322C;box-shadow:0 10px 24px rgba(19,50,44,.16)}
+html[data-modo="claro"] .hero .caja{--caja-c:#16A82B;--caja-t:#FFFFFF}
+/* Colores de área y de cada simulador: los de la paleta clara (vienen en style="--c:…") */
+html[data-modo="claro"] [style*="#C6E000" i],html[data-modo="claro"] [style*="#55C23A" i]{--c:#16A82B!important}
+html[data-modo="claro"] [style*="#1CB0F6" i],html[data-modo="claro"] [style*="#3AB4F0" i]{--c:#0E8FD6!important}
+html[data-modo="claro"] [style*="#CE82FF" i],html[data-modo="claro"] [style*="#9B6BFF" i]{--c:#9B4FD9!important}
+html[data-modo="claro"] [style*="#FF9600" i]{--c:#E07B00!important}
+html[data-modo="claro"] [style*="#FF6B9A" i]{--c:#FF5FA2!important}
 </style>
 </head>
 <body>
@@ -168,7 +225,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <symbol id="ic-corona" viewBox="0 0 24 24"><path d="M4 17.5 3 8l5 3.5L12 5l4 6.5L21 8l-1 9.5z"/><path d="M4.5 20.5h15"/></symbol>
 <symbol id="ic-micro" viewBox="0 0 24 24"><path d="M5 21h14M9 17.5h6"/><path d="M15.5 9.5a6 6 0 0 1-3.5 8"/><path d="M8 4.2l3-1.6 3.6 6.8-3 1.6z"/><path d="M10.4 11.6l1.6-.9"/></symbol>
 <symbol id="ic-examen" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></symbol>
-<symbol id="r-caja" viewBox="0 0 64 64"><path d="M32 6 56 18v28L32 58 8 46V18z" fill="#3B2A0F"/><path d="M8 18 32 30v28L8 46z" fill="#C98A3A"/><path d="M56 18 32 30v28l24-12z" fill="#A86C25"/><path d="M8 18 32 6l24 12-24 12z" fill="#E8B36A"/><path d="M20 12l24 12v8l-6-3v-8L14 9z" fill="#F7D9A4" opacity=".9"/><path d="M8 18 32 30 56 18M32 30v28" fill="none" stroke="#5A3B12" stroke-width="1.6" stroke-linejoin="round"/><path d="M32 6 56 18v28L32 58 8 46V18z" fill="none" stroke="#3B2A0F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="44" cy="44" r="12.5" fill="#C6E000" stroke="#151A03" stroke-width="2.4"/><path d="M44 37.5v11M39.5 44.5 44 49l4.5-4.5" fill="none" stroke="#151A03" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="r-caja" viewBox="0 0 64 64"><path d="M32 6 56 18v28L32 58 8 46V18z" fill="#3B2A0F"/><path d="M8 18 32 30v28L8 46z" fill="#C98A3A"/><path d="M56 18 32 30v28l24-12z" fill="#A86C25"/><path d="M8 18 32 6l24 12-24 12z" fill="#E8B36A"/><path d="M20 12l24 12v8l-6-3v-8L14 9z" fill="#F7D9A4" opacity=".9"/><path d="M8 18 32 30 56 18M32 30v28" fill="none" stroke="#5A3B12" stroke-width="1.6" stroke-linejoin="round"/><path d="M32 6 56 18v28L32 58 8 46V18z" fill="none" stroke="#3B2A0F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="44" cy="44" r="12.5" style="fill:var(--caja-c,#C6E000);stroke:var(--caja-t,#151A03)" stroke-width="2.4"/><path d="M44 37.5v11M39.5 44.5 44 49l4.5-4.5" fill="none" style="stroke:var(--caja-t,#151A03)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
 <div class="wrap" id="app">
