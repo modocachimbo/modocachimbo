@@ -264,7 +264,7 @@
       '.mcb-b.claro{background:#E4E1EE;color:#2A2540}.mcb-b.claro:hover{background:#fff}' +
       '.mcb-pie .mcb-b[disabled]{opacity:1;background:#2A2346;color:#6E6889}' +
       // ¡Felicidades!
-      '.mcb-feliz{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(6,4,16,.6);animation:mcbFade .2s}' +
+      '.mcb-feliz{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(6,4,16,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:mcbFade .2s}' +
       '.mcb-feliz-banda{width:100%;display:grid;justify-items:center;gap:26px;padding:34px 20px 40px;background:radial-gradient(ellipse 60% 70% at 50% 0,rgba(198,224,0,.07),transparent 70%),linear-gradient(180deg,rgba(16,13,32,.98),rgba(9,8,20,.98));box-shadow:0 0 0 1px rgba(255,255,255,.05),0 20px 60px rgba(0,0,0,.5);position:relative;overflow:hidden;animation:mcbBarre .45s cubic-bezier(.3,.9,.3,1) both}' +
       // Rayas que corren de izquierda a derecha y un brillo que cruza la franja
       '.mcb-feliz-banda::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);transform:translateX(-100%);animation:mcbBrillo 2.4s ease-in-out .5s infinite;pointer-events:none}' +

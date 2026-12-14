@@ -190,7 +190,7 @@
     // y el Buzón: sobre con globito junto a corazones y XP (assets/buzon.js)
     if (pagina.indexOf(BASE + 'panel/') !== 0) {
       var bz = document.createElement('script');
-      bz.src = BASE + 'assets/buzon.js?v=6';
+      bz.src = BASE + 'assets/buzon.js?v=7';
       document.head.appendChild(bz);
       var su = document.createElement('script');
       su.src = BASE + 'assets/suspension.js?v=2';
