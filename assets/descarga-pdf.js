@@ -2171,7 +2171,7 @@
     if (!window.MC_TARJETAS) return;
     registrar({
       tipo: 'tarjetas',
-      lugar: function () { var l = document.getElementById('lead'); return l && { padre: l.parentNode, antes: l.nextSibling, solo: true, clase: 'mcd-solo', texto: 'Descargar PDF', envolver: true }; },
+      lugar: function () { var l = document.getElementById('lead'); return l && { padre: l.parentNode, antes: l.nextSibling, solo: true, clase: 'mcd-solo', texto: 'PDF', envolver: true }; },
       datos: function () {
         var x = window.MC_TARJETAS;
         return { formato: 'tarjetas', tipo: 'tarjetas', area: AREA_DE[x.curso] || areaDePagina() || 'general', etiqueta: 'TEMA', numero: x.num || '', titulo: x.titulo, subtitulo: x.sub || 'Flashcards',

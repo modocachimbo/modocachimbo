@@ -199,3 +199,5 @@ html[data-modo="claro"][data-fc] body .reverso .op.si b:not(#z) { background: #1
   html[data-fc] body.jugando .mcd-fila { margin: 6px 0 8px; }
   html[data-fc] body.jugando .marcador { margin-top: 6px; }
 }
+/* Botón PDF corto y pegado a la izquierda (pedido de Liseth), en todas las pantallas */
+html[data-fc] .mcd-fila { justify-content: flex-start; }
