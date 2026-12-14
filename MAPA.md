@@ -48,7 +48,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/arcade-sonido.js — Arcade · Sonido (todo hecho con código, sin archivos)
 - assets/arcade-valle.js — Arcade · Mapa de niveles sobre un fondo pintado ("valle")
 - assets/area-ordinario.js — Página del área en modo Ordinario (beta): areas/<area>.html?mod=ordinario
-- assets/areas.css — color por área en páginas de área y curso; al final, modo claro de la página de cada curso (<curso>/index.html y la plantilla leen mc-modo-beta); en la página de cada curso arriba solo Volver y la casita (sin corazones, racha, Correo ni perfil)
+- assets/areas.css — color por área en páginas de área y curso; al final, modo claro de la página de cada curso (<curso>/index.html y la plantilla leen mc-modo-beta); en la página de cada curso arriba solo Volver y la casita (sin corazones, racha, Correo ni perfil); claro también en elegir ciclo (.years-grid) y temario (.tema-list); el resto de páginas del curso sigue oscuro
 - assets/auth.js — Cuentas de alumnos (Supabase)
 - assets/avance.js — Avance del temario (Libros)
 - assets/buzon.js — Buzón (estilo correo de juego): sobre siempre cerrado (rombo rojo solo si hay algo sin abrir o por recoger) junto a corazones y XP en todas las páginas con .mcu-user; ventana estilo correo de juego (sobres cerrado/abierto con paquetito si trae premio, rombo rojo de «Nuevo» (como en el inicio) = sin abrir o sin recoger, carta clara con clip y fichas de premio, «Obtener», franja «¡Felicidades!» de lado a lado de la pantalla con el fondo difuminado y bordes con rayas diagonales lima/morado como el papel de la carta que corren (arriba →, abajo ←), como la captura de Liseth (fichas cuadradas con su barrita de color; entra de izquierda a derecha, premios uno tras otro) al recoger; «Vence en X días» en los que tienen premio sin reclamar (rojo los últimos 3; un plan comprado sale «Por activar», no vence y su ficha es un pase tipo tarjeta: Amatista morado, Leyenda negro con lima y oro); pestaña vacía = búho al centro) con pestañas Avisos (Panel → Buzón) y Sistema (regalos, compras, premios); Recoger / Borrar leídos; lo carga auth.js; modo claro (html[data-modo="claro"], bloque al final de css(): blanco, verde hoja, carta con rayas verde/amarillo); SQL 202
@@ -67,7 +67,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/descarga-pdf-anterior.js — RESPALDO del formato anterior del PDF (antes del 01/12/2026). No se carga en nin
 - assets/descarga-pdf.js — Descarga en PDF (con marca de agua y N.º único)
 - assets/duelo-invita.js — Invitaciones a duelos de tus amigos
-- assets/errores.js — Botón de errores de hoy
+- assets/errores.js — Botón de errores de hoy (modo claro: botón blanco con flecha verde hoja)
 - assets/examenes.css — estilos de la página (ver nombre)
 - assets/foco.js — Foco antiguo (BETA, admin + influencers) en el escenario del inicio: jalar la cadenita cambia modo claro/oscuro (localStorage mc-modo-beta)
 - assets/ficha-optica.js — Lector de la ficha óptica (foto → respuestas)

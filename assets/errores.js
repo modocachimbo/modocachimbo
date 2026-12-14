@@ -31,7 +31,11 @@
     '.mce-tip b{color:#C6E000}' +
     '.mce-btn[hidden],.mce-tip[hidden]{display:none}' +
     // Mientras respondes una práctica no estorba (vuelve en la pantalla final)
-    'body:has(#quizHeader[style*="block"]) .mce-btn,body:has(#quizHeader[style*="block"]) .mce-tip{display:none}';
+    'body:has(#quizHeader[style*="block"]) .mce-btn,body:has(#quizHeader[style*="block"]) .mce-tip{display:none}' +
+    // Modo claro (paleta oficial): botón blanco con flecha verde hoja y línea abajo; el oscuro no cambia
+    'html[data-modo="claro"] .mce-btn{background:#FFFFFF!important;border-color:#E2E4E8!important;border-bottom-color:#0F7A1F!important;color:#16A82B!important;box-shadow:0 4px 12px rgba(19,50,44,.12)!important}' +
+    'html[data-modo="claro"] .mce-btn.cero{border-color:#E2E4E8!important;color:#A3ADAA!important}html[data-modo="claro"] .mce-btn .n{border-color:#FFFFFF!important}' +
+    'html[data-modo="claro"] .mce-tip{background:#FFFFFF!important;border-color:#E2E4E8!important;color:#13322C!important;box-shadow:0 6px 18px rgba(19,50,44,.12)!important}html[data-modo="claro"] .mce-tip b{color:#0F7A1F!important}';
 
   var btn, tip, n = null, tTip;
 
