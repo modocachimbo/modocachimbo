@@ -11,7 +11,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - duelo.html — Duelos (crear, unirse, cartas) · simulacro.html — Simulacro (ranking, escáner de ficha, Ver errores)
 - clanes.html — Clanes · sala-clan.html — Sala de clan · guerra.html — Guerra de clanes
 - arcade.html — Arcade (mapa de niveles) · arcade-retos.html — Retos de un nivel
-- repaso-mixto.html — Repaso mixto por ciclos · falladas.html — Repasar mis falladas
+- repaso-mixto.html — Repaso mixto por ciclos · falladas.html — Repasar mis falladas (modo claro vía areas.css)
 - tarjetas.html — Flashcards · vocabulario.html — Vocabulario · teoria.html — Teoría interactiva
 - ordinario.html — Modo Ordinario (beta) · tema-ord.html — Tema Ordinario · temas-fijos.html — Temas fijos
 - vocacional.html — Test vocacional · ayuda.html — Ayuda · privacidad.html · offline.html — Sin conexión
@@ -25,7 +25,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - <curso>/ (algebra, anatomia, aritmetica, biologia, ciudadania, economia, estadistica, filosofia, fisica,
   geografia, geometria, historia-peru, historia-universal, lenguaje, literatura, psicologia, quimica,
   raz-verbal, trigonometria) — copia de la plantilla con nombre/área ya puestos; data/ = preguntas:
-  - index.html (portada curso) · repaso.html / repaso-ord.html · fijas.html / fijas-ord.html · ordinario.html
+  - index.html (portada curso) · repaso.html / repaso-ord.html · fijas.html / fijas-ord.html · ordinario.html (repaso/fijas llevan data-area + areas.css para el modo claro y botón mc-volver)
   - libros/ seminarios/ banqueo/ banqueo-ord/ prospecto/ → index.html, temario.html, tema.html, quiz.html
 - areas/ — ciencia-tecnologia, ciencias-sociales, comunicacion, matematica (.html): página de cada área
 - examenes/ordinario|cpu|control-cpu/ — index.html (lista), quiz.html (resolver), ver.html (ver examen)
@@ -61,7 +61,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/claro.css — ===== Modo claro (mc-modo = claro, se elige en el inicio) ===== 
 - assets/claves-verificadas.js — Sello "Clave verificada" en los exámenes (Ordinario, CPU, Control)
 - assets/coleccion.js — Mi colección (lo que tienes y te pones); lo que se gana solo (racha, rango, evento, influencer) llega al Correo (alCorreo), ya no sale el cofre en pantalla
-- assets/corazones.js — Corazones, misiones del día y XP (los regalos y packs de temporada ya no salen en pantalla: van al Buzón)
+- assets/corazones.js — Corazones, misiones del día y XP (los regalos y packs de temporada ya no salen en pantalla: van al Buzón; en claro el globo de Nova va en verde hoja)
 - assets/cursos.js — Registro de cursos (assets/cursos.json)
 - assets/datos-nuevo.js — «Completa tus datos» (solo en el inicio)
 - assets/descarga-pdf-anterior.js — RESPALDO del formato anterior del PDF (antes del 01/12/2026). No se carga en nin
