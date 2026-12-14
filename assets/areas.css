@@ -285,3 +285,7 @@ html[data-modo="claro"][data-area]:has(.courses) .coffee { background: color-mix
 html[data-modo="claro"][data-area]:has(.courses) .coffee-text .tag { color: #9B4FD9; }
 html[data-modo="claro"][data-area]:has(.courses) .coffee-text p { color: #3D4F4A; }
 html[data-modo="claro"][data-area]:has(.courses) .qr-box { box-shadow: 0 7px 0 #D9C6EC, 0 14px 30px rgba(155,79,217,.18); }
+
+/* Página de un curso: arriba solo «Volver» y la casita (pedido de Liseth). Corazones, gemas,
+   racha, Correo, perfil y el botón del código siguen en el inicio. Las páginas de área (.mixto) quedan igual. */
+html[data-area]:has(.courses):not(:has(.mixto)) header.top .auth-row { display: none !important; }
