@@ -8,6 +8,7 @@
 --     Si ya tenía ese plan vigente, se suma desde que le vence (igual que antes).
 --   · Ese mensaje no vence nunca (es algo pagado): no se pierde.
 --   · Si la compra se rechaza o se quita antes de que la active, el paquete se borra.
+--   · En el Correo el paquete sale como pase (Amatista = Un área, Leyenda = Total).
 --   · Los diamantes siguen llegando al toque (como antes).
 --   · «Invita a 5»: los días extra del amigo se suman al activar.
 --   · Panel → Yape: «Enviar mensaje al Correo» acepta un enlace (p_enlace).
@@ -91,7 +92,7 @@ begin
             'Recibimos tu pago de ' || monto || '. Tu ' || coalesce(new.detalle, 'plan') || ' te espera aquí: toca «Obtener» para activarlo. ' ||
             'Los días empiezan a contar recién cuando lo actives. ¡Gracias por confiar en Modo Cachimbo!',
             'Modo Cachimbo', 'alumno', new.usuario, 'plan', new.dias,
-            jsonb_build_array(jsonb_build_object('tipo', 'plan', 'nombre', coalesce(new.detalle, 'Plan'), 'dias', new.dias, 'recarga', new.id)),
+            jsonb_build_array(jsonb_build_object('tipo', 'plan', 'plan', new.plan, 'nombre', coalesce(new.detalle, 'Plan'), 'dias', new.dias, 'recarga', new.id)),
             'compra:' || new.id, now() + interval '10 years');
   elsif new.estado = 'aprobada' then
     insert into public.buzon_mensajes (tipo, titulo, cuerpo, de_nombre, destino, usuario, adjuntos, origen)
@@ -164,7 +165,7 @@ begin
         perform public.buzon_dar(u, m.premio_tipo, m.premio_cant, m.id);
       end if;
       res := res || jsonb_build_object('id', m.id,
-        'premio', case when m.premio_tipo = 'plan' then jsonb_build_object('tipo', 'plan', 'cantidad', m.premio_cant, 'nombre', m.adjuntos -> 0 ->> 'nombre', 'hasta', v)
+        'premio', case when m.premio_tipo = 'plan' then jsonb_build_object('tipo', 'plan', 'cantidad', m.premio_cant, 'nombre', m.adjuntos -> 0 ->> 'nombre', 'plan', m.adjuntos -> 0 ->> 'plan', 'hasta', v)
                        when m.premio_tipo is not null and m.premio_tipo <> 'item' then jsonb_build_object('tipo', m.premio_tipo, 'cantidad', m.premio_cant) end,
         'adjuntos', case when m.premio_tipo = 'plan' then null else m.adjuntos end,
         'de', coalesce(m.de_nombre, 'Modo Cachimbo'), 'titulo', m.titulo);
@@ -184,7 +185,7 @@ returns jsonb language sql stable security definer set search_path = '' as $$
       'de', coalesce(m.de_nombre, 'Modo Cachimbo'), 'creado', m.creado, 'enlace', m.enlace,
       'vence', coalesce(m.vence, m.creado + interval '30 days'),
       'clase', split_part(coalesce(m.origen, ''), ':', 1),
-      'premio', case when m.premio_tipo = 'plan' then jsonb_build_object('tipo', 'plan', 'cantidad', m.premio_cant, 'nombre', m.adjuntos -> 0 ->> 'nombre')
+      'premio', case when m.premio_tipo = 'plan' then jsonb_build_object('tipo', 'plan', 'cantidad', m.premio_cant, 'nombre', m.adjuntos -> 0 ->> 'nombre', 'plan', m.adjuntos -> 0 ->> 'plan')
                      when m.premio_tipo is not null and m.premio_tipo <> 'item' then jsonb_build_object('tipo', m.premio_tipo, 'cantidad', m.premio_cant) end,
       'adjuntos', case when m.premio_tipo = 'plan' then null else m.adjuntos end,
       'leido', e.leido is not null, 'recogido', e.recogido is not null)

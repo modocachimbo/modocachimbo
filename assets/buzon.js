@@ -63,6 +63,24 @@
     plan: { nom: 'plan', c: '#C6E000', ic: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 2 7l5.5 4L12 4l4.5 7L22 7l-1 11z" fill="#C6E000" stroke="#5E7000" stroke-width="1.2" stroke-linejoin="round"/><path d="M3 21h18" stroke="#C6E000" stroke-width="2.2" stroke-linecap="round"/></svg>' },
     item: { nom: 'ítem', c: '#1CB0F6', ic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="#1CB0F6" stroke="#0A5A80" stroke-width="1.2"/><path d="m8 12 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' }
   };
+  // Pase de plan (Amatista = Un área, Leyenda = Total): tarjeta premium con chip (diseño elegido por Liseth, C2)
+  function pase(plan) {
+    var am = plan === 'area', k = am ? 'mcpA' : 'mcpL';
+    var fondo = am ? '<stop offset="0" stop-color="#7B3BE0"/><stop offset=".55" stop-color="#4A1A8F"/><stop offset="1" stop-color="#22093F"/>' : '<stop offset="0" stop-color="#2a2a22"/><stop offset=".55" stop-color="#121210"/><stop offset="1" stop-color="#050505"/>';
+    var borde = am ? '#D7A6FF' : 'url(#' + k + 'o)', dibujo = am
+      ? '<path d="M90 40 99 49 90 63 81 49Z" fill="none" stroke="#F0D2FF" stroke-width="2" stroke-linejoin="round"/><path d="M81 49h18M90 40v23" stroke="#F0D2FF" stroke-width="1" stroke-opacity=".7"/>'
+      : '<path d="M80 58 78 42l6 5 6-8 6 8 6-5-2 16z" fill="none" stroke="url(#' + k + 'o)" stroke-width="2" stroke-linejoin="round"/><path d="M80 62h20" stroke="url(#' + k + 'o)" stroke-width="2" stroke-linecap="round"/>';
+    return '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="' + k + 'f" x1="0" y1="0" x2="1" y2="1">' + fondo + '</linearGradient>' +
+      '<linearGradient id="' + k + 'o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C6E000"/><stop offset="1" stop-color="#FFC800"/></linearGradient>' +
+      '<linearGradient id="' + k + 'c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A0"/><stop offset="1" stop-color="#C08400"/></linearGradient>' +
+      '<clipPath id="' + k + 'k"><rect x="10" y="30" width="100" height="64" rx="9"/></clipPath></defs><g transform="rotate(-10 60 62)">' +
+      '<rect x="10" y="34" width="100" height="64" rx="9" fill="#000" opacity=".35"/><rect x="10" y="30" width="100" height="64" rx="9" fill="url(#' + k + 'f)"/>' +
+      '<g clip-path="url(#' + k + 'k)" fill="none" stroke="' + (am ? '#fff' : '#C6E000') + '" stroke-opacity="' + (am ? '.08' : '.1') + '" stroke-width="1"><circle cx="96" cy="40" r="20"/><circle cx="96" cy="40" r="30"/><circle cx="96" cy="40" r="40"/></g>' +
+      '<rect x="10.75" y="30.75" width="98.5" height="62.5" rx="8.5" fill="none" stroke="' + borde + '" stroke-opacity="' + (am ? '.55' : '1') + '" stroke-width="1.5"/>' +
+      '<rect x="20" y="44" width="16" height="12" rx="2.5" fill="url(#' + k + 'c)"/><path d="M20 50h16M28 44v12" stroke="#8a5a00" stroke-width=".8"/>' + dibujo +
+      '<text x="20" y="80" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="12" letter-spacing="2.4" fill="' + (am ? '#fff' : '#E4FF3A') + '">' + (am ? 'AMATISTA' : 'LEYENDA') + '</text>' +
+      '<text x="20" y="88" font-family="Nunito,sans-serif" font-weight="800" font-size="5.5" letter-spacing="1.2" fill="' + (am ? '#D7A6FF' : '#FFC800') + '">' + (am ? 'PLAN UN ÁREA' : 'PLAN TOTAL') + '</text></g></svg>';
+  }
   function fichaPremio(p) {
     var P = PREMIO[p.tipo] || PREMIO.item;
     if (p.tipo === 'item') return '<span class="mcb-fi">' + P.ic + '<b>' + esc(nombreItem(p.id)) + '</b></span>';
@@ -77,9 +95,10 @@
     else cant = 'x' + (+p.cantidad || 0).toLocaleString('es-PE');
     var nom = p.tipo === 'item' ? nombreItem(p.id) : p.tipo === 'plan' ? (p.nombre || 'Tu plan') : P.nom;
     // Ítem de Mi colección (foto, banner, marco, skin…): su dibujo de verdad si la colección está cargada
-    var C = window.MCColeccion, x = p.tipo === 'item' && C && C.item ? C.item(p.id) : null, art = P.ic;
+    var C = window.MCColeccion, x = p.tipo === 'item' && C && C.item ? C.item(p.id) : null, esPase = p.tipo === 'plan' && (p.plan === 'area' || p.plan === 'total'), art = esPase ? pase(p.plan) : P.ic;
     if (x && C.dibujo) { try { if (C.css) C.css(); art = '<span class="mcb-fc-art"><span class="mcc-dib">' + C.dibujo(x) + '</span></span>'; } catch (e) {} }
-    return '<span class="mcb-fc' + (ya ? ' ya' : '') + (grande ? ' gr' : '') + (x ? ' it' : '') + '" style="--pc:' + P.c + '" title="' + esc(cant ? cant.replace(/^x/, '') + ' ' + nom : nom) + '">' + art +
+    if (esPase) P = { c: p.plan === 'area' ? '#CE82FF' : '#C6E000' };
+    return '<span class="mcb-fc' + (ya ? ' ya' : '') + (grande ? ' gr' : '') + (x ? ' it' : '') + (esPase ? ' pase' : '') + '" style="--pc:' + P.c + '" title="' + esc(cant ? cant.replace(/^x/, '') + ' ' + nom : nom) + '">' + art +
       (cant ? '<b>' + cant + '</b>' : '') + (grande || p.tipo === 'item' || p.tipo === 'plan' ? '<small>' + esc(nom) + '</small>' : '') + (ya ? '<em>Obtenido</em>' : '') + '</span>';
   }
   function nombreItem(id) {
@@ -262,6 +281,7 @@
       '.mcb-feliz h3{position:relative;margin:0;padding:0 18px 10px;font:italic 900 44px/1 ' + D + ';text-transform:uppercase;color:#fff;letter-spacing:.02em;background:linear-gradient(#C6E000,#C6E000) left bottom/56px 4px no-repeat}' +
       '.mcb-feliz-fc{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}' +
       '.mcb-fc.gr{width:132px;height:150px;border-radius:6px}.mcb-fc.gr>svg{width:74px;height:74px;margin-bottom:22px}.mcb-fc.gr b{font-size:22px;bottom:12px}' +
+      '.mcb-fc.pase>svg{width:96%!important;height:96%!important;margin:-14px 0 0!important}.mcb-fc.gr.pase>svg{width:100%!important;height:auto!important;margin:-4px 0 0!important}' +
       '.mcb-fc.gr small{display:block!important;bottom:auto;top:8px;font-size:12px;color:#CFC8E6}' +
       '.mcb-feliz .mcb-b{position:relative;min-width:190px;min-height:56px;font-size:26px;border-radius:4px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);border:0}' +
       // Tablet y PC chicas
@@ -473,7 +493,7 @@
       var regalos = [];
       ids.forEach(function (id) { var m = msg(id); if (m) { m.recogido = true; m.leido = true; } });
       r.forEach(function (x) {
-        if (x.premio) regalos.push(x.premio.tipo === 'plan' ? { tipo: 'plan', cantidad: +x.premio.cantidad || 0, nombre: x.premio.nombre } : { tipo: x.premio.tipo, cantidad: +x.premio.cantidad || 0 });
+        if (x.premio) regalos.push(x.premio.tipo === 'plan' ? { tipo: 'plan', cantidad: +x.premio.cantidad || 0, nombre: x.premio.nombre, plan: x.premio.plan } : { tipo: x.premio.tipo, cantidad: +x.premio.cantidad || 0 });
         (x.adjuntos || []).forEach(function (g) { regalos.push(g.tipo === 'item' ? { tipo: 'item', id: g.id } : { tipo: g.tipo, cantidad: +g.cantidad || 0 }); });
       });
       recontarDeLista(); pintar();
