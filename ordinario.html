@@ -87,6 +87,23 @@ html.arcade-no .beta-aviso{display:block}
   .mundo small{display:none}
   .cursos{grid-template-columns:1fr 1fr}
 }
+/* ---------- Modo claro (paleta oficial; cada área con su color) ---------- */
+html[data-modo="claro"]{--bg:#F3F4F6;--card:#FFFFFF;--card2:#F3F4F6;--borde:#E2E4E8;--lima:#16A82B;--lima-osc:#0F7A1F;--sobre-lima:#FFFFFF;--tx:#13322C;--dim:#3D4F4A;--faint:#5B6B67;--azul:#0E8FD6;--morado:#9B4FD9;--naranja:#E07B00;--oro:#D9A800;--rosa:#E0447F;color-scheme:light}
+html[data-modo="claro"] .home-btn{border:2px solid #E2E4E8;border-bottom-width:4px;color:#13322C}
+html[data-modo="claro"] .hero{background:linear-gradient(135deg,#EAF6EC,#FFFFFF);border:2px solid #E2E4E8;border-bottom:5px solid #16A82B}
+html[data-modo="claro"] .hero .ic{background:rgba(22,168,43,.1)}
+html[data-modo="claro"] .modo{border:2px solid #E2E4E8;border-bottom:5px solid var(--c)}
+html[data-modo="claro"] .modo .ic{background:color-mix(in srgb,var(--c) 10%,#FFFFFF)}
+html[data-modo="claro"] .modo.pronto{opacity:.7}
+html[data-modo="claro"] .curso{border:2px solid #E2E4E8;border-bottom-width:4px}
+html[data-modo="claro"] .curso:hover{border-color:var(--ac,#16A82B)}
+html[data-modo="claro"] .curso .ic-m{background:var(--ac,#16A82B)}
+html[data-modo="claro"] #area-ciencia-tecnologia{--ac:#16A82B}
+html[data-modo="claro"] #area-matematica{--ac:#0E8FD6}
+html[data-modo="claro"] #area-comunicacion{--ac:#9B4FD9}
+html[data-modo="claro"] #area-ciencias-sociales{--ac:#E07B00}
+html[data-modo="claro"] .area h3{color:var(--ac,#5B6B67)}
+html[data-modo="claro"] .beta-aviso{border:2px solid #E2E4E8;border-bottom:5px solid #16A82B}
 </style>
 </head>
 <body>
