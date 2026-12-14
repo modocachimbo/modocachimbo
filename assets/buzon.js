@@ -228,8 +228,19 @@
       '.mcb-pie .mcb-b[disabled]{opacity:1;background:#2A2346;color:#6E6889}' +
       // ¡Felicidades!
       '.mcb-feliz{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(6,4,16,.6);animation:mcbFade .2s}' +
-      '.mcb-feliz-banda{width:100%;display:grid;justify-items:center;gap:26px;padding:34px 20px 40px;background:linear-gradient(180deg,rgba(19,16,42,.97),rgba(12,10,28,.97));border-top:3px dashed #3b3555;border-bottom:3px solid #C6E000;position:relative;overflow:hidden;animation:mcbIn .3s cubic-bezier(.2,1.4,.4,1)}' +
-      '.mcb-feliz-banda::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-55deg,rgba(255,255,255,.03) 0 2px,transparent 2px 22px);pointer-events:none}' +
+      '.mcb-feliz-banda{width:100%;display:grid;justify-items:center;gap:26px;padding:34px 20px 40px;background:linear-gradient(180deg,rgba(19,16,42,.97),rgba(12,10,28,.97));border-top:3px dashed #3b3555;border-bottom:3px solid #C6E000;position:relative;overflow:hidden;animation:mcbBarre .45s cubic-bezier(.3,.9,.3,1) both}' +
+      // Rayas que corren de izquierda a derecha y un brillo que cruza la franja
+      '.mcb-feliz-banda::before{content:"";position:absolute;inset:0 -80px 0 -80px;background:repeating-linear-gradient(-55deg,rgba(255,255,255,.045) 0 2px,transparent 2px 22px);animation:mcbRayas 1.4s linear infinite;pointer-events:none}' +
+      '.mcb-feliz-banda::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(198,224,0,.10),transparent);transform:translateX(-100%);animation:mcbBrillo 2.4s ease-in-out .5s infinite;pointer-events:none}' +
+      '@keyframes mcbBarre{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}' +
+      '@keyframes mcbRayas{to{transform:translateX(27px)}}' +
+      '@keyframes mcbBrillo{to{transform:translateX(260%)}}' +
+      '@keyframes mcbEntra{from{opacity:0;transform:translateX(-70px)}60%{opacity:1;transform:translateX(8px)}to{opacity:1;transform:none}}' +
+      '@keyframes mcbRaya{from{background-size:0 4px}}' +
+      '.mcb-feliz h3{animation:mcbEntra .45s cubic-bezier(.3,.9,.3,1) .15s both,mcbRaya .4s ease-out .5s both}' +
+      '.mcb-feliz-fc .mcb-fc{animation:mcbEntra .5s cubic-bezier(.3,.9,.3,1) calc(.4s + var(--i,0) * .14s) both}' +
+      '.mcb-feliz .mcb-b{animation:mcbEntra .4s cubic-bezier(.3,.9,.3,1) calc(.55s + var(--n,1) * .14s) both}' +
+      '@media (prefers-reduced-motion:reduce){.mcb-feliz *,.mcb-feliz-banda,.mcb-feliz-banda::before,.mcb-feliz-banda::after{animation:none!important}}' +
       '.mcb-feliz h3{position:relative;margin:0;padding:0 18px 10px;font:italic 900 44px/1 ' + D + ';text-transform:uppercase;color:#fff;letter-spacing:.02em;background:linear-gradient(#C6E000,#C6E000) left bottom/56px 4px no-repeat}' +
       '.mcb-feliz-fc{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}' +
       '.mcb-fc.gr{width:132px;height:150px;border-radius:6px}.mcb-fc.gr>svg{width:74px;height:74px;margin-bottom:22px}.mcb-fc.gr b{font-size:22px;bottom:12px}' +
@@ -463,9 +474,9 @@
   // «¡Felicidades!»: franja oscura con lo que se recogió y «OK»
   function sobre(regalos) {
     if (!caja) return;
-    var f = document.createElement('div'); f.className = 'mcb-feliz';
-    f.innerHTML = '<div class="mcb-feliz-banda"><h3>¡Felicidades!</h3><div class="mcb-feliz-fc">' + juntar(regalos).map(function (p) { return ficha(p, false, true); }).join('') + '</div>' +
-      '<button type="button" class="mcb-b lima" data-a="feliz-ok">OK</button></div>';
+    var f = document.createElement('div'), js = juntar(regalos); f.className = 'mcb-feliz';
+    f.innerHTML = '<div class="mcb-feliz-banda"><h3>¡Felicidades!</h3><div class="mcb-feliz-fc">' + js.map(function (p, i) { return ficha(p, false, true).replace('style="', 'style="--i:' + i + ';'); }).join('') + '</div>' +
+      '<button type="button" class="mcb-b lima" data-a="feliz-ok" style="--n:' + js.length + '">OK</button></div>';
     caja.querySelector('.mcb-caja').appendChild(f);
     try { if (window.MCSonido && MCSonido.toque) MCSonido.toque(); } catch (e) {}
     setTimeout(function () { var ok = f.querySelector('[data-a="feliz-ok"]'); if (ok) ok.focus(); }, 50);
