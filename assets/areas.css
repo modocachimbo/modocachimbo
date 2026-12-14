@@ -380,21 +380,6 @@ html[data-modo="claro"][data-area]:has(#qlist) .tnav .ant {background:#FFFFFF!im
 html[data-modo="claro"][data-area]:has(#qlist) .tnav .sig {background:var(--ac)!important;border-color:var(--ac)!important;color:#FFFFFF!important;box-shadow:0 5px 0 color-mix(in srgb,var(--ac) 80%,#000)!important}
 html[data-modo="claro"][data-area]:has(#qlist) .tnav .fin {color:#5B6B67!important;border-color:#CBD0D6!important}
 html[data-modo="claro"][data-area]:has(#qlist) .state-msg {color:#5B6B67}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-overlay {background:rgba(19,50,44,.45)}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-card {background:#FFFFFF;border-color:#E2E4E8;color:#13322C;box-shadow:0 30px 80px rgba(19,50,44,.25)}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-card::before {background:linear-gradient(90deg,#FFCD00,#16A82B)}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-x {border-color:#E2E4E8;color:#5B6B67}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-tag {color:#A65400}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-sub,html[data-modo="claro"][data-area]:has(#qlist) .rep-info .marcada,html[data-modo="claro"][data-area]:has(#qlist) .rep-label span {color:#5B6B67}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-info {background:#F3F4F6;border-color:#E2E4E8}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-info .meta {color:#0F7A1F}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-info .q {color:#3D4F4A}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-info .marcada b {color:#13322C}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-letter {background:#FFFFFF;border-color:#E2E4E8;color:#13322C}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-letter.sel {background:#FFCD00;border-color:#FFCD00;color:#13322C}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-text {background:#FFFFFF;border-color:#E2E4E8;color:#13322C}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-text:focus {border-color:#16A82B}
-html[data-modo="claro"][data-area]:has(#qlist) .rep-send {background:#16A82B;color:#FFFFFF}
 
 /* Modo claro: práctica del tema (quiz.html de cada sección; inicio, preguntas, final). El oscuro no cambia. */
 html[data-modo="claro"][data-area]:has(#startScreen) body {background:#F3F4F6}

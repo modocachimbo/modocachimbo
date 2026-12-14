@@ -118,6 +118,49 @@
   .rep-send:not(:disabled):active { transform: translateY(5px); box-shadow: 0 0 0 transparent; }
   .rep-wa { border-width: 2px !important; border-bottom-width: 4px !important; border-radius: 16px !important; font-family: Nunito, Inter, sans-serif !important; font-weight: 900 !important; }
   .rep-close2 { border: 2px solid #322B52; border-bottom-width: 4px; background: #1F1936; font-family: Nunito, Inter, sans-serif; font-weight: 800; }
+  /* Sin barra de desplazamiento visible (sigue bajando con el dedo o la rueda) */
+  .rep-card { scrollbar-width: none; -ms-overflow-style: none; }
+  .rep-card::-webkit-scrollbar { display: none; }
+  /* PC y tablet echada: ventana ancha en dos columnas (pregunta | tu respuesta) para que entre en una sola pantalla */
+  @media (min-width: 860px) {
+    .rep-card { max-width: 860px; padding: 30px 32px 26px; }
+    .rep-body:has(.rep-izq) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
+    .rep-izq .rep-info { margin-bottom: 0; }
+    .rep-izq .rep-info .q { -webkit-line-clamp: 7; }
+    .rep-der { padding-top: 34px; }
+    .rep-der .rep-label:first-child { margin-top: 0; }
+    .rep-der .rep-text { min-height: 110px; }
+    .rep-card .rep-ok { max-width: 440px; margin: 0 auto; }
+  }
+  /* Modo claro (paleta oficial): blanco, verde hoja, amarillo para la letra elegida */
+  html[data-modo="claro"] .rep-overlay { background: rgba(19,50,44,.45); }
+  html[data-modo="claro"] .rep-card { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; color: #13322C; box-shadow: 0 30px 80px rgba(19,50,44,.25); }
+  html[data-modo="claro"] .rep-card::before { background: linear-gradient(90deg, #FFCD00, #16A82B); }
+  html[data-modo="claro"] .rep-x { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; color: #5B6B67; }
+  html[data-modo="claro"] .rep-x:hover { color: #13322C; border-color: #CBD0D6; }
+  html[data-modo="claro"] .rep-tag { color: #A65400; }
+  html[data-modo="claro"] .rep-card h3 { color: #13322C; }
+  html[data-modo="claro"] .rep-sub, html[data-modo="claro"] .rep-info .marcada { color: #5B6B67; }
+  html[data-modo="claro"] .rep-info { background: #F3F4F6; border-color: #E2E4E8; }
+  html[data-modo="claro"] .rep-info .meta { color: #0F7A1F; }
+  html[data-modo="claro"] .rep-info .q { color: #3D4F4A; }
+  html[data-modo="claro"] .rep-info .marcada b { color: #13322C; }
+  html[data-modo="claro"] .rep-label { color: #13322C; }
+  html[data-modo="claro"] .rep-label span { color: #5B6B67; }
+  html[data-modo="claro"] .rep-letter { background: #FFFFFF !important; border-color: #E2E4E8 !important; border-bottom-color: #CBD0D6 !important; color: #13322C !important; }
+  html[data-modo="claro"] .rep-letter:not(:disabled):hover { border-color: #FFCD00 !important; border-bottom-color: #D9AE00 !important; }
+  html[data-modo="claro"] .rep-letter.sel { background: #FFCD00 !important; border-color: #FFCD00 !important; border-bottom-color: #D9AE00 !important; color: #13322C !important; }
+  html[data-modo="claro"] .rep-letter:disabled { background: #F3F4F6 !important; color: #A3ADAA !important; opacity: 1; }
+  html[data-modo="claro"] .rep-text { background: #FFFFFF !important; border-color: #E2E4E8 !important; border-bottom-color: #CBD0D6 !important; color: #13322C; }
+  html[data-modo="claro"] .rep-text::placeholder { color: #A3ADAA; }
+  html[data-modo="claro"] .rep-text:focus { border-color: #16A82B !important; }
+  html[data-modo="claro"] .rep-count { color: #5B6B67; }
+  html[data-modo="claro"] .rep-send { background: #16A82B; border-color: #16A82B !important; color: #FFFFFF !important; box-shadow: 0 5px 0 #0F7A1F; }
+  html[data-modo="claro"] .rep-spin { border-color: rgba(255,255,255,.35); border-top-color: #FFFFFF; }
+  html[data-modo="claro"] .rep-wa { background: rgba(22,168,43,.08); color: #0F7A1F; border-color: rgba(22,168,43,.35) !important; }
+  html[data-modo="claro"] .rep-close2 { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; color: #3D4F4A; }
+  html[data-modo="claro"] .rep-ok .ico { background: rgba(22,168,43,.1); border-color: rgba(22,168,43,.35); color: #16A82B; }
+  html[data-modo="claro"] .rep-ok .ico.warn { background: #FFF8D6; border-color: #FFCD00; color: #A65400; }
   `;
   var styleEl = document.createElement('style');
   styleEl.textContent = css;
@@ -199,6 +242,7 @@
       '<div class="rep-card">' +
         '<button class="rep-x" type="button" aria-label="Cerrar">✕</button>' +
         '<div class="rep-body">' +
+          '<div class="rep-izq">' +
           '<div class="rep-tag">Reportar error</div>' +
           '<h3>¿Encontraste un error?</h3>' +
           '<p class="rep-sub">Avísale al admin para que actualice la clave. ¡Gracias por ayudar a que Modo Cachimbo mejore!</p>' +
@@ -207,6 +251,7 @@
             '<div class="q">' + esc(limpio(q.text)) + '</div>' +
             '<div class="marcada">' + (abierta ? 'Respuesta marcada' : 'Clave marcada') + ': <b>' + esc(marcada) + '</b></div>' +
           '</div>' +
+          '</div><div class="rep-der">' +
           (abierta ? '' : '<label class="rep-label">¿Cuál crees que es la correcta?</label>' +
           '<div class="rep-letters">' +
             letras.map(function (L, i) {
@@ -218,6 +263,7 @@
           '<textarea class="rep-text" maxlength="400" placeholder="' + (abierta ? 'Ej.: según el libro, la respuesta es … porque…' : 'Ej.: según el libro, la respuesta es C porque…') + '"></textarea>' +
           '<div class="rep-count">0/400</div>' +
           '<button type="button" class="rep-send">Enviar reporte</button>' +
+          '</div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(overlay);

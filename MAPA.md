@@ -107,7 +107,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/ranking.js — Ranking semanal del Simulacro
 - assets/referidos.js — «Invita a 5» (BETA) · SQL 191
 - assets/repaso-dia.js — Tu repaso de hoy (solo en el inicio)
-- assets/reportes.js — Reporte de errores en claves
+- assets/reportes.js — Reporte de errores en claves; ventana en dos columnas en PC (≥860px), sin barra de desplazamiento visible, modo claro dentro del css
 - assets/resenas.css — Reseñas (assets/resenas.js)
 - assets/resenas.js — Reseñas de la app
 - assets/siguiente-tema.js — «Siguiente tema» al terminar una práctica
