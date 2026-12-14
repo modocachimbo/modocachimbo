@@ -261,6 +261,10 @@
   .ayuda-pie { display: block; margin: 26px auto 0; width: max-content; max-width: 100%; white-space: nowrap; padding: 12px 22px; border-radius: 16px; background: #151127; border: 2px solid #2A2346; color: #A99FC8; text-align: center; text-decoration: none; font-weight: 700; font-size: 14.5px; }
   .ayuda-pie b { color: #C6E000; }
   @media (max-width: 600px) { .ayuda-pie { white-space: normal; width: auto; } }
+  /* «¿Dudas para comprar?»: caja con borde y la pregunta en pastilla (oscuro: lima; claro: verde hoja, más abajo) */
+  .ayuda-pie { display: flex; align-items: center; gap: 10px; width: max-content; max-width: 100%; padding: 8px 18px 8px 8px; border: 2px solid #C6E000; border-bottom-width: 4px; color: #EEEAF7; box-shadow: 0 4px 16px rgba(198,224,0,.10); }
+  .ayuda-pie b { flex: none; white-space: nowrap; padding: 6px 12px; border-radius: 10px; background: #C6E000; color: #151A03; box-shadow: 0 2px 0 #8fa300; }
+  @media (max-width: 600px) { .ayuda-pie { width: auto; flex-direction: column; gap: 8px; padding: 10px 14px 12px; text-align: center; line-height: 1.35; text-wrap: balance; } }
   /* ---------- Tienda: ofertas, secciones y diamantes (2026-12-06) ---------- */
   .tnav { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
   .tnav a { padding: 7px 14px; border-radius: 99px; border: 1.5px solid var(--b); background: rgba(21,17,39,.7); font: 800 13px Nunito, sans-serif; color: var(--d); transition: border-color .15s, color .15s; }
@@ -418,8 +422,8 @@
   html[data-modo="claro"] .beta { background: color-mix(in srgb, #9B4FD9 12%, #FFFFFF); color: #9B4FD9; }
   html[data-modo="claro"] .amigos { background: #F3F4F6; }
   html[data-modo="claro"] .amigos .ic { background: #0E8FD6; color: #FFFFFF; }
-  html[data-modo="claro"] .ayuda-pie { background: #F3F4F6; border-color: #E2E4E8; color: #3D4F4A; }
-  html[data-modo="claro"] .ayuda-pie b { color: #0F7A1F; }
+  html[data-modo="claro"] .ayuda-pie { background: #FFFFFF; border-color: #16A82B; color: #13322C; box-shadow: 0 4px 12px rgba(19,50,44,.08); }
+  html[data-modo="claro"] .ayuda-pie b { background: #16A82B; color: #FFFFFF; box-shadow: 0 2px 0 #0F7A1F; }
 </style>
 </head>
 <body>
