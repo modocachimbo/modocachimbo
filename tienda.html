@@ -388,7 +388,22 @@
   .toast { position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translateX(-50%); background: #2a2152; border: 1.5px solid #4a3f78; border-radius: 12px; padding: 10px 16px; font: 900 14px var(--cuerpo); animation: ovIn .2s; }
 
   /* ---------- Accesos: ventana con la página Planes (precios.html?embed=1) ---------- */
-  .rail .r.acc:not(.on) { border-color: rgba(198,224,0,.45); color: #E8F77A; }
+  /* Premium: borde dorado que corre, brillo que cruza y título con destello (en claro y oscuro) */
+  .rail .r.acc { border: 2px solid transparent; color: #FFE58A;
+    background: linear-gradient(180deg, #2A1E4A, #170F33) padding-box, linear-gradient(110deg, #FFD84A, #FF9F1C, #E25BFF, #7B5CFF, #FFD84A) border-box; background-size: 100% 100%, 300% 100%;
+    box-shadow: 0 0 14px rgba(255,200,60,.22), 0 3px 0 #7A4A00; animation: accBorde 4s linear infinite; }
+  .rail .r.acc:hover { color: #FFF1B8; box-shadow: 0 0 20px rgba(255,200,60,.4), 0 3px 0 #7A4A00; }
+  .rail .r.acc .tx > span { background: linear-gradient(90deg, #FFC83A 0%, #FFF3C4 25%, #FFB800 50%, #FFC83A 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: accTxt 2.8s linear infinite; }
+  .rail .r.acc .tx small { color: #E9D8A6; }
+  .rail .r.acc svg { stroke: #FFD84A; filter: drop-shadow(0 0 4px rgba(255,200,60,.6)); animation: accIco 2.4s ease-in-out infinite; }
+  .rail .r.acc::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform: translateX(-130%); animation: accBrillo 3.4s ease-in-out 1s infinite; }
+  .rail .r.acc::before { content: ""; position: absolute; top: 7px; right: 12px; width: 10px; height: 10px; background: #FFF3C4; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: accChispa 2.2s ease-in-out infinite; pointer-events: none; }
+  @keyframes accBorde { to { background-position: 0 0, 300% 0; } }
+  @keyframes accTxt { to { background-position: -200% 0; } }
+  @keyframes accBrillo { 0% { transform: translateX(-130%); } 45%, 100% { transform: translateX(130%); } }
+  @keyframes accIco { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.14) rotate(-6deg); } }
+  @keyframes accChispa { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+  @media (prefers-reduced-motion: reduce) { .rail .r.acc, .rail .r.acc *, .rail .r.acc::before, .rail .r.acc::after { animation: none !important; } }
   @media (prefers-reduced-motion: reduce) { .cd *, .rec, .rec *, .rec::after, .ven *, .act * { animation: none !important; } }
   /* ===== Modo claro (paleta oficial; el modo oscuro de arriba no cambia) =====
      Fondo blanco, textos verde noche, verde hoja en vez de lima; cada tarjeta con tinte
@@ -412,7 +427,13 @@
   html[data-modo="claro"] .rail .r.on { background: #16A82B; border-color: #0F7A1F; color: #FFFFFF; }
   html[data-modo="claro"] .rail .r.on .tx small { color: rgba(255,255,255,.85); } html[data-modo="claro"] .rail .r.on .n { background: rgba(255,255,255,.22); color: #FFFFFF; }
   html[data-modo="claro"] .rail .r.mis { border-color: #9B4FD9; border-bottom-color: color-mix(in srgb, #9B4FD9 80%, #000); }
-  html[data-modo="claro"] .rail .r.acc:not(.on) { border-color: color-mix(in srgb, #16A82B 45%, #E2E4E8); color: #0F7A1F; }
+  html[data-modo="claro"] .rail .r.acc { border-color: transparent; color: #7A4A00; background: linear-gradient(180deg, #FFFBEA, #FFF1C2) padding-box, linear-gradient(110deg, #FFCD00, #E07B00, #9B4FD9, #FF5FA2, #FFCD00) border-box; background-size: 100% 100%, 300% 100%; box-shadow: 0 0 12px rgba(255,205,0,.35), 0 3px 0 #C98A00; }
+  html[data-modo="claro"] .rail .r.acc:hover { color: #7A4A00; border-color: transparent; box-shadow: 0 0 18px rgba(255,205,0,.5), 0 3px 0 #C98A00; }
+  html[data-modo="claro"] .rail .r.acc .tx > span { background-image: linear-gradient(90deg, #A65400 0%, #E09B00 25%, #9B4FD9 50%, #A65400 100%); }
+  html[data-modo="claro"] .rail .r.acc .tx small { color: #7A5A1E; }
+  html[data-modo="claro"] .rail .r.acc svg { stroke: #E07B00; filter: drop-shadow(0 0 3px rgba(255,205,0,.7)); }
+  html[data-modo="claro"] .rail .r.acc::after { background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.8) 50%, transparent 65%); }
+  html[data-modo="claro"] .rail .r.acc::before { background: #FFCD00; }
   html[data-modo="claro"] .rail .r small.ren { color: #C25E00; } html[data-modo="claro"] .rail .r.on small.ren { color: #FFF3C4; }
   html[data-modo="claro"] .tc { color: #13322C; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 9%, transparent) 0 14px, transparent 14px 28px), color-mix(in srgb, var(--c) 7%, #FFFFFF);
     border: 2px solid color-mix(in srgb, var(--c) 40%, #E2E4E8); border-bottom: 5px solid color-mix(in srgb, var(--c) 80%, #000); box-shadow: 0 8px 18px rgba(19,50,44,.08); }
@@ -527,7 +548,7 @@
   // Accesos (planes y extras con Yape): solo en el navegador, nunca en la app de Play Store
   var EN_APP = document.documentElement.classList.contains('mc-app') || !!window.MCEnApp;
   var ACC_ON = !EN_APP;
-  var SV_ACC = '<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0"/><circle cx="12" cy="15.5" r="1.6"/></svg>';
+  var SV_ACC = '<svg viewBox="0 0 24 24"><path d="M5 16 3 6l5.5 4L12 4l3.5 6L21 6l-2 10z"/><path d="M5 20h14"/></svg>';
   var cat = 'vid';
   try { cat = localStorage.getItem('mc_tienda_cat') || 'vid'; } catch (e) {}
   // tienda.html?acc=total&p=ciclo&a=matematica → abre Accesos (y la compra de ese plan)
