@@ -98,7 +98,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/populares.js — Cursos populares de la semana (solo en el inicio)
 - assets/pregunta.js — Cómo se ve el enunciado de una pregunta (y alternativas con gráfico o imagen: figAlt, cuadrícula .mcq-figs)
 - assets/progreso.js — Progreso del estudiante
-- assets/prospecto-teoria.js — Temas con teoría del Prospecto (Ordinario, beta): en <curso>/prospecto/temario.
+- assets/prospecto-teoria.js — Temas con teoría del Prospecto (Ordinario, beta): en <curso>/prospecto/temario.; final: búho tamaño normal centrado con su globo
 - assets/push.js — Notificaciones push
 - assets/quiz-ancho.js — Práctica a lo ancho: en tablet y PC la tarjeta del quiz usa casi toda la pantal
 - assets/quiz-barra.css — Barra única del quiz (Práctica, Repaso, Fijas): sin título grande ni pie; cor
