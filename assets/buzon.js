@@ -74,7 +74,10 @@
     else if (p.tipo === 'infinito') { var h = +p.cantidad || 0; cant = '∞ ' + (h % 24 ? h + ' h' : h / 24 + ' d'); }
     else cant = 'x' + (+p.cantidad || 0).toLocaleString('es-PE');
     var nom = p.tipo === 'item' ? nombreItem(p.id) : P.nom;
-    return '<span class="mcb-fc' + (ya ? ' ya' : '') + (grande ? ' gr' : '') + '" style="--pc:' + P.c + '" title="' + esc(cant ? cant.replace(/^x/, '') + ' ' + nom : nom) + '">' + P.ic +
+    // Ítem de Mi colección (foto, banner, marco, skin…): su dibujo de verdad si la colección está cargada
+    var C = window.MCColeccion, x = p.tipo === 'item' && C && C.item ? C.item(p.id) : null, art = P.ic;
+    if (x && C.dibujo) { try { if (C.css) C.css(); art = '<span class="mcb-fc-art"><span class="mcc-dib">' + C.dibujo(x) + '</span></span>'; } catch (e) {} }
+    return '<span class="mcb-fc' + (ya ? ' ya' : '') + (grande ? ' gr' : '') + (x ? ' it' : '') + '" style="--pc:' + P.c + '" title="' + esc(cant ? cant.replace(/^x/, '') + ' ' + nom : nom) + '">' + art +
       (cant ? '<b>' + cant + '</b>' : '') + (grande || p.tipo === 'item' ? '<small>' + esc(nom) + '</small>' : '') + (ya ? '<em>Obtenido</em>' : '') + '</span>';
   }
   function nombreItem(id) {
@@ -85,6 +88,12 @@
   function trae(m) { return m.premio ? [m.premio] : (m.adjuntos || []); }
   function pendiente(m) { return !m.recogido && (m.premio || (m.adjuntos && m.adjuntos.length)); }
 
+  // Todo mensaje dura 30 días (supabase/203-correo-vence.sql); el premio sin reclamar se pierde al vencer
+  function quedan(m) {
+    var v = m.vence ? new Date(m.vence).getTime() : new Date(m.creado).getTime() + 30 * 864e5;
+    return Math.max(0, Math.ceil((v - Date.now()) / 864e5));
+  }
+  function venceTxt(m) { var d = quedan(m); return d <= 1 ? 'Vence hoy' : 'Vence en ' + d + ' días'; }
   function hace(f) {
     var s = Math.max(0, (Date.now() - new Date(f).getTime()) / 1000);
     if (s < 60) return 'Ahora';
@@ -221,6 +230,11 @@
       '.mcb-fc small{position:absolute;left:4px;right:4px;bottom:9px;font:800 11px/1.1 ' + N + ';color:#fff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.mcb-fc b+small{display:none}' +
       '.mcb-fc.ya{filter:grayscale(.85) brightness(.55)}' +
+      '.mcb-it-tx small.ya-vence,.mcb-it-tx small.ya-vence svg{color:#FF6B6B}.mcb-it.on .mcb-it-tx small.ya-vence,.mcb-it.on .mcb-it-tx small.ya-vence svg{color:#B3001B}' +
+      '.mcb-vence{color:#8a6a12;font-weight:800}.mcb-vence.ya{color:#D7263D}' +
+      // El dibujo de la colección se arma a 130 px (como en Mi colección) y se achica con zoom
+      '.mcb-fc-art{position:absolute;left:50%;top:4px;width:130px;zoom:.5;translate:-50% 0;pointer-events:none}.mcb-fc-art .mcc-dib{width:130px}' +
+      '.mcb-fc.it small{display:block}.mcb-fc.gr .mcb-fc-art{zoom:.62;top:44px}' +
       '.mcb-fc em{position:absolute;inset:0;display:grid;place-items:start center;padding-top:6px;font:italic 900 15px/1 ' + D + ';text-transform:uppercase;color:#fff;font-style:normal;background:rgba(10,8,22,.35)}' +
       // Botones del pie: esquina cortada
       '.mcb-pie .mcb-b{border-radius:4px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);min-width:210px;border:0}' +
@@ -379,7 +393,7 @@
     cont.innerHTML = L.length ? L.map(function (m) {
       return '<button type="button" class="mcb-it' + (m.id === sel ? ' on' : '') + (m.leido ? '' : ' nuevo') + '" data-id="' + m.id + '">' +
         '<span class="mcb-ic">' + icoLista(m) + '</span>' +
-        '<span class="mcb-it-tx"><b>' + esc(m.titulo) + '</b><small>' + I_RELOJ + hace(m.creado).replace(/^Hace /, '') + '</small></span>' +
+        '<span class="mcb-it-tx"><b>' + esc(m.titulo) + '</b><small' + (pendiente(m) && quedan(m) <= 3 ? ' class="ya-vence"' : '') + '>' + I_RELOJ + (pendiente(m) ? venceTxt(m) : hace(m.creado).replace(/^Hace /, '')) + '</small></span>' +
         (m.leido && !pendiente(m) ? '' : '<i class="mcb-cuadro" aria-label="' + (m.leido ? 'Premio sin recoger' : 'Sin abrir') + '"></i>') + '</button>';
     }).join('') : '<div class="mcb-vacio"><img src="' + BASE + 'assets/buho/avatar/clasico.webp" alt=""><b>Sin mensajes</b>' +
       '<span>' + (tab === 'aviso' ? 'Aquí llegarán los avisos del equipo de Modo Cachimbo.' : 'Aquí llegarán tus regalos, compras y premios.') + '</span></div>';
@@ -398,7 +412,7 @@
     v.innerHTML = '<button type="button" class="mcb-volver" data-a="volver">‹ Volver a la lista</button>' +
       '<div class="mcb-carta"><span class="mcb-clip">' + I_CLIP + '</span><span class="mcb-marca" aria-hidden="true">MODO CACHIMBO</span><span class="mcb-marca dos" aria-hidden="true">MODO CACHIMBO</span>' +
       '<div class="mcb-papel"><h2>' + esc(m.titulo) + '</h2>' +
-      '<div class="mcb-de">De: <b>' + esc(m.de || 'Modo Cachimbo') + '</b> · ' + hace(m.creado) + '</div>' +
+      '<div class="mcb-de">De: <b>' + esc(m.de || 'Modo Cachimbo') + '</b> · ' + hace(m.creado) + (pend ? ' · <span class="mcb-vence' + (quedan(m) <= 3 ? ' ya' : '') + '">' + venceTxt(m) + ': reclámalo antes o lo pierdes</span>' : '') + '</div>' +
       '<div class="mcb-tx">' + (texto(m.cuerpo) || (m.clase === 'regalo' ? '<p>¡El equipo de Modo Cachimbo te mandó un regalo!</p>' : (t.length ? '<p>Tienes una recompensa por obtener.</p>' : ''))) + '</div>' +
       (m.enlace ? '<a class="mcb-ir" href="' + esc(m.enlace) + '"' + (/^https?:/.test(m.enlace) && m.enlace.indexOf(location.origin) !== 0 ? ' target="_blank" rel="noopener"' : '') + '>Ir ahora ›</a>' : '') +
       '</div>' + fichas + '</div>';

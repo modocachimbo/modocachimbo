@@ -149,7 +149,7 @@
     var cajas = document.querySelectorAll('[data-mc-auth]:not([data-mc-tarjeta])');
     if (!cajas.length || window.MCTarjeta) return;
     Array.prototype.forEach.call(cajas, function (c) { c.setAttribute('data-mc-tarjeta', ''); c.classList.add('mct-chica'); });
-    var cola = ['assets/rango.js?v=185', 'assets/coleccion.js?v=227', 'assets/tarjeta-perfil.js?v=210'];
+    var cola = ['assets/rango.js?v=185', 'assets/coleccion.js?v=228', 'assets/tarjeta-perfil.js?v=210'];
     (function sig() {
       var u = cola.shift(); if (!u) return;
       var s = document.createElement('script'); s.src = BASE + u; s.onload = s.onerror = sig;
@@ -190,7 +190,7 @@
     // y el Buzón: sobre con globito junto a corazones y XP (assets/buzon.js)
     if (pagina.indexOf(BASE + 'panel/') !== 0) {
       var bz = document.createElement('script');
-      bz.src = BASE + 'assets/buzon.js?v=2';
+      bz.src = BASE + 'assets/buzon.js?v=3';
       document.head.appendChild(bz);
       var su = document.createElement('script');
       su.src = BASE + 'assets/suspension.js?v=2';

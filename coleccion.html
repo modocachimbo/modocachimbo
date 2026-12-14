@@ -371,7 +371,7 @@
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/buho.js"></script>
 <script src="assets/rango.js?v=186"></script>
-<script src="assets/coleccion.js?v=227"></script>
+<script src="assets/coleccion.js?v=228"></script>
 <script src="assets/tarjeta-perfil.js?v=211"></script>
 <script src="assets/buho/buho-datos.js"></script>
 <script src="assets/buho/astra-datos.js"></script>
@@ -893,12 +893,10 @@
 
   function todo(pop) { pintarPuesto(pop); pintarTabs(); pintarGrid(); $('aviso').hidden = C.estado().sql; }
 
-  var primera = true;
   C.alCambiar(function () {
     if ($('conSesion').hidden) return;
     todo(false);
-    // Lo nuevo que ganaste desde la última vez: sale el cofre
-    if (primera && C.estado().listo && C.estado().rachaOk) { primera = false; var n = C.nuevos(); if (n.length) setTimeout(function () { C.celebrar(n, function () { todo(true); }); }, 700); }
+    // Lo nuevo que ganaste ya no sale como cofre: llega al Correo (assets/coleccion.js → alCorreo)
   });
   function cargar(u) {
     if (!u) { ver('sin'); return; }

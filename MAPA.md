@@ -51,7 +51,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/areas.css — estilos de la página (ver nombre)
 - assets/auth.js — Cuentas de alumnos (Supabase)
 - assets/avance.js — Avance del temario (Libros)
-- assets/buzon.js — Buzón (estilo correo de juego): sobre con globito junto a corazones y XP en todas las páginas con .mcu-user; ventana estilo correo de juego (sobres cerrado/abierto con paquetito si trae premio, rombo rojo de «Nuevo» (como en el inicio) = sin abrir o sin recoger, carta clara con clip y fichas de premio, «Obtener», franja «¡Felicidades!» animada (entra de izquierda a derecha, premios uno tras otro) al recoger; pestaña vacía = búho al centro) con pestañas Avisos (Panel → Buzón) y Sistema (regalos, compras, premios); Recoger / Borrar leídos; lo carga auth.js; SQL 202
+- assets/buzon.js — Buzón (estilo correo de juego): sobre con globito junto a corazones y XP en todas las páginas con .mcu-user; ventana estilo correo de juego (sobres cerrado/abierto con paquetito si trae premio, rombo rojo de «Nuevo» (como en el inicio) = sin abrir o sin recoger, carta clara con clip y fichas de premio, «Obtener», franja «¡Felicidades!» animada (entra de izquierda a derecha, premios uno tras otro) al recoger; «Vence en X días» en los que tienen premio sin reclamar (rojo los últimos 3); pestaña vacía = búho al centro) con pestañas Avisos (Panel → Buzón) y Sistema (regalos, compras, premios); Recoger / Borrar leídos; lo carga auth.js; SQL 202
 - assets/candado.js — Candados de los paquetes
 - assets/carreras.js — Carreras de la UNJFSC por bloque
 - assets/ciclo-etiqueta.js — Etiqueta «Gratis» / «Con código» en los ciclos
@@ -60,7 +60,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/clanes.js — Clanes: escudos dibujados en código y llamadas
 - assets/claro.css — ===== Modo claro (mc-modo = claro, se elige en el inicio) ===== 
 - assets/claves-verificadas.js — Sello "Clave verificada" en los exámenes (Ordinario, CPU, Control)
-- assets/coleccion.js — Mi colección (lo que tienes y te pones)
+- assets/coleccion.js — Mi colección (lo que tienes y te pones); lo que se gana solo (racha, rango, evento, influencer) llega al Correo (alCorreo), ya no sale el cofre en pantalla
 - assets/corazones.js — Corazones, misiones del día y XP (los regalos y packs de temporada ya no salen en pantalla: van al Buzón)
 - assets/cursos.js — Registro de cursos (assets/cursos.json)
 - assets/datos-nuevo.js — «Completa tus datos» (solo en el inicio)
@@ -174,5 +174,6 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 - 200: volver a bajar gratis un simulacro ya descargado (pedir_descarga + descarga_repetible)
 - 201: ofertas y preventa de Planes/PDF sin redondeo a .90 (yape_plan_precio)
 - 202: Buzón (buzon_mensajes, buzon_estado; regalos y compras dejan su mensaje con triggers; buzon_enviar, buzon_recoger…)
+- 203: Correo: todo mensaje vence a los 30 días (o en su «vence» del panel); buzon_mios manda vence
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
