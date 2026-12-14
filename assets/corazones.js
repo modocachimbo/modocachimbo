@@ -296,8 +296,14 @@
       return rpc('mis_corazones', { p_cursos: lista, p_repaso: conRepaso }).catch(function () {
         return rpc('mis_corazones', { p_cursos: lista });
       });
-    }).then(cambiar, function () { pintar(); });
+    }).then(function (e) { reintentos = 0; cambiar(e); }, function () {
+      pintar();
+      // Si falló (señal mala o la sesión aún renovándose al recargar), se vuelve a pedir: 3 s, 8 s, 20 s, 45 s.
+      // Antes no se reintentaba y los corazones y el XP de arriba no salían hasta la siguiente recarga.
+      if (reintentos < 4) setTimeout(function () { cargar(true); }, [3000, 8000, 20000, 45000][reintentos++]);
+    });
   }
+  var reintentos = 0;
 
   /* ---------- Respuestas: XP y corazones ---------- */
   var racha = 0, tEnvio = null;

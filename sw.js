@@ -2,8 +2,11 @@
    Modo Cachimbo · App instalable (service worker)
    - Páginas, preguntas y scripts del sitio: primero internet;
      sin internet, lo último que se guardó.
-   - Scripts/estilos con ?v= e imágenes: lo guardado al toque y se
-     revisa por detrás (al cambiar un archivo, sube su ?v=).
+   - Imágenes y fuentes del sitio: lo guardado al toque y se revisa por detrás.
+   - Scripts y estilos (con o sin ?v=): primero internet, como las páginas.
+     Antes salían de lo guardado si tenían ?v=, y cuando alguien cambiaba un
+     archivo sin subir su ?v= el alumno veía al recargar la versión vieja
+     (colores de antes, íconos que faltaban) hasta la siguiente recarga.
    - KaTeX, Supabase y fuentes (versiones fijas): se guardan una vez.
    - Apps Script, Supabase (datos) y todo lo demás: no se toca.
    - "Primero internet" pregunta siempre al servidor (cache: 'no-cache'):
@@ -51,8 +54,9 @@ self.addEventListener('fetch', e => {
   if (CDN.test(req.url)) { e.respondWith(primeroGuardado(req)); return; }
   if (url.origin !== location.origin) return;
   if (!url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
-  // Scripts y estilos con ?v= e imágenes: salen de lo guardado al toque y se revisan por detrás
-  if (req.mode !== 'navigate' && (/[?&]v=/.test(url.search) || /\.(webp|png|jpe?g|svg|gif|woff2?)$/i.test(url.pathname))) {
+  // Imágenes y fuentes: salen de lo guardado al toque y se revisan por detrás.
+  // Scripts y estilos van siempre por primeroInternet (no-cache: si no cambiaron, 304 casi sin datos)
+  if (req.mode !== 'navigate' && /\.(webp|png|jpe?g|svg|gif|woff2?)$/i.test(url.pathname)) {
     e.respondWith(guardadoYRevisa(req, e)); return;
   }
   e.respondWith(primeroInternet(req));

@@ -18,7 +18,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - familia.html — Familia Cachimbo (pestañas: Nuestro CEO (abre primero), El proyecto (ícono cohete), Mis cachimbos con podio 1.° y 2.° y tarjetas coloreadas por bloque vía assets/carreras.js; todo se edita en Panel → Familia y se lee de Supabase, ajustes clave 'familia'; ?borrador=1 = vista previa del panel; sin foto sale un búho; modo claro (mc-modo-beta) con bloque al final del <style>) · assets/familia/ — ceo.webp y buho-nova/buho-astra.webp (salen cuando un cachimbo no tiene foto)
 - laboratorio.html — Catálogo del Laboratorio; lab-*.html — un simulador cada uno: atomo, balanceo,
   celula, circuito, funciones, mitosis, mru, optica, parabolico, plano-inclinado, punnett, tabla, triangulos, trigo
-- sw.js — Service worker (app instalable, caché)
+- sw.js — Service worker (app instalable, caché): páginas, scripts y estilos primero internet (nunca una versión vieja al recargar); imágenes de lo guardado
 
 ## Cursos y áreas (generados desde plantilla)
 - assets/plantilla/ — PLANTILLA de cada curso ({{AREA}}, {{NOMBRE}}). Un cambio de curso va aquí y en cada <curso>/.
@@ -61,13 +61,13 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/claro.css — ===== Modo claro (mc-modo = claro, se elige en el inicio) ===== 
 - assets/claves-verificadas.js — Sello "Clave verificada" en los exámenes (Ordinario, CPU, Control)
 - assets/coleccion.js — Mi colección (lo que tienes y te pones); lo que se gana solo (racha, rango, evento, influencer) llega al Correo (alCorreo), ya no sale el cofre en pantalla
-- assets/corazones.js — Corazones, misiones del día y XP (los regalos y packs de temporada ya no salen en pantalla: van al Buzón)
+- assets/corazones.js — Corazones, misiones del día y XP (los regalos y packs de temporada ya no salen en pantalla: van al Buzón); si falla la consulta reintenta sola (3, 8, 20, 45 s)
 - assets/cursos.js — Registro de cursos (assets/cursos.json)
 - assets/datos-nuevo.js — «Completa tus datos» (solo en el inicio)
 - assets/descarga-pdf-anterior.js — RESPALDO del formato anterior del PDF (antes del 01/12/2026). No se carga en nin
 - assets/descarga-pdf.js — Descarga en PDF (con marca de agua y N.º único)
 - assets/duelo-invita.js — Invitaciones a duelos de tus amigos
-- assets/errores.js — Botón de errores de hoy
+- assets/errores.js — Botón de errores de hoy (abajo a la izquierda; avisa con el evento mc:errores-boton al salir)
 - assets/examenes.css — estilos de la página (ver nombre)
 - assets/foco.js — Foco antiguo (BETA, admin + influencers) en el escenario del inicio: jalar la cadenita cambia modo claro/oscuro (localStorage mc-modo-beta)
 - assets/ficha-optica.js — Lector de la ficha óptica (foto → respuestas)
@@ -83,7 +83,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/lab-sonido.js — Laboratorio · Sonidos cortos hechos con código (0 KB de audio).
 - assets/mantenimiento.js — Web en mantenimiento o actualización
 - assets/mc-config.js — Configuración compartida
-- assets/musica.js — Música para estudiar (DEMO): estaciones, canciones, Mis MP3 locales (IndexedDB), Pomodoro configurable, repetir/azar
+- assets/musica.js — Música para estudiar (DEMO): estaciones, canciones, Mis MP3 locales (IndexedDB), Pomodoro configurable, repetir/azar; la burbuja sube sola si choca con el botón de errores de hoy
 - assets/nav-rapida.js — Ojo «Navegación rápida» (páginas de área)
 - assets/novedades.js — Avisos de temas y cursos nuevos
 - assets/ojo-claves.js — Ojo de claves (Modo estudio)

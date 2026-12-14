@@ -179,7 +179,7 @@
     document.head.appendChild(n);
     // Corazones, misiones del día y XP (assets/corazones.js) y el búho que usa
     var cz = document.createElement('script');
-    cz.src = BASE + 'assets/corazones.js?v=26';
+    cz.src = BASE + 'assets/corazones.js?v=28';
     document.head.appendChild(cz);
     // Pantalla echada (PC, tablet o celular en horizontal): la misma tarjeta del inicio (búho, marco,
     // banner y rango), en chiquito, en todas las páginas que tienen el botón de la cuenta.
@@ -190,7 +190,7 @@
     // y el Buzón: sobre con globito junto a corazones y XP (assets/buzon.js)
     if (pagina.indexOf(BASE + 'panel/') !== 0) {
       var bz = document.createElement('script');
-      bz.src = BASE + 'assets/buzon.js?v=12';
+      bz.src = BASE + 'assets/buzon.js?v=13';
       document.head.appendChild(bz);
       var su = document.createElement('script');
       su.src = BASE + 'assets/suspension.js?v=2';

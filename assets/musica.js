@@ -769,6 +769,11 @@
       raiz.style.setProperty('--abajo', h ? (h + 'px') : '0px');
     }
     ajustarAbajo(); addEventListener('resize', function () { ajustarAbajo(); ponerPos(); });
+    // El botón de errores de hoy sale después (cuando llega su número) y la barra cambia al tocar:
+    // se vuelve a revisar que no se encimen
+    addEventListener('mc:errores-boton', ponerPos);
+    var eraActivo = raiz.classList.contains('activo');
+    new MutationObserver(function () { var a = raiz.classList.contains('activo'); if (a !== eraActivo) { eraActivo = a; ponerPos(); } }).observe(raiz, { attributes: true, attributeFilter: ['class'] });
 
     // Venía sonando en la página anterior: intenta seguir solo, en el mismo segundo.
     // Si el navegador no deja (celulares sin toque previo), sigue con el primer toque.
@@ -800,7 +805,15 @@
   function ponerPos() {
     var maxY = Math.max(16, innerHeight - 160);
     raiz.classList.toggle('der', !!POS.der);
-    raiz.style.setProperty('--mx-y', Math.round(Math.min(Math.max(POS.y, 8), maxY)) + 'px');
+    var y = Math.round(Math.min(Math.max(POS.y, 8), maxY));
+    raiz.style.setProperty('--mx-y', y + 'px');
+    // No se encima con el botón de errores de hoy (assets/errores.js, abajo a la izquierda):
+    // si chocan, la burbuja (o el reproductor) sube justo encima; lo guardado no cambia
+    var er = document.querySelector('.mce-btn'), el = raiz.querySelector(raiz.classList.contains('activo') ? '.mx-mini' : '.mx-fab');
+    if (!er || !el || er.hidden || !er.offsetWidth) return;
+    var a = er.getBoundingClientRect(), b = el.getBoundingClientRect();
+    if (b.left >= a.right || b.right <= a.left || b.top >= a.bottom + 10 || b.bottom <= a.top - 10) return;
+    raiz.style.setProperty('--mx-y', Math.round(y + (b.bottom - a.top) + 12) + 'px');
   }
   function arrastrable(el) {
     var x0, y0, r0, id = null;
