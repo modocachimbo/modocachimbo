@@ -65,7 +65,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/cursos.js — Registro de cursos (assets/cursos.json)
 - assets/datos-nuevo.js — «Completa tus datos» (solo en el inicio)
 - assets/descarga-pdf-anterior.js — RESPALDO del formato anterior del PDF (antes del 01/12/2026). No se carga en nin
-- assets/descarga-pdf.js — Descarga en PDF (con marca de agua y N.º único); ventana en dos columnas en PC (≥860px), sin barra visible, modo claro con colores de área claros
+- assets/descarga-pdf.js — Descarga en PDF (con marca de agua y N.º único); ventana en dos columnas en PC (≥860px), sin barra visible, modo claro con colores de área claros; colorArea() da el color del área (claro sin lima) para la ventana y el botón
 - assets/duelo-invita.js — Invitaciones a duelos de tus amigos
 - assets/errores.js — Botón de errores de hoy (modo claro: botón blanco con flecha verde hoja)
 - assets/examenes.css — estilos de la página (ver nombre)
@@ -116,7 +116,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/suspension.js — Cuenta suspendida
 - assets/tarjeta-jugador.css — Tarjeta de jugador (grande) y fotos de alumnos
 - assets/tarjeta-perfil.js — Tarjeta de jugador (estilo juego)
-- assets/tarjetas.css — estilos de la página (ver nombre)
+- assets/tarjetas.css — estilos de la página (ver nombre); en PC y tablet echada «mesa de estudio» (panel a la izquierda, tarjeta grande a la derecha) en ambos modos; modo claro con paleta oficial al final
 - assets/tema-nav.js — «Siguiente tema» en el modo estudio
 - assets/tema.js — Temáticas por fechas (Halloween, …)
 - assets/teoria-barra.js — Barra «Teoría» en el tema de CPU (<curso>/libros/tema.htm

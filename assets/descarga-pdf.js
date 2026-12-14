@@ -1825,13 +1825,16 @@
   }
   function IC_HOJA(h) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="' + (h ? 3 : 6) + '" y="' + (h ? 6 : 3) + '" width="' + (h ? 18 : 12) + '" height="' + (h ? 12 : 18) + '" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>'; }
 
+  // Color del área en pantalla; en modo claro, con la paleta oficial (sin lima)
+  var CLARO_AC = { comunicacion: '#9B4FD9', matematica: '#0E8FD6', 'ciencia-tecnologia': '#16A82B', 'ciencias-sociales': '#E07B00', general: '#16A82B' };
+  function colorArea(area) {
+    var p = document.documentElement.getAttribute('data-modo') === 'claro' ? CLARO_AC : ESTILO.pantalla;
+    return p[area] || p.general;
+  }
   function abrir(reg) {
     if (document.querySelector('.mcd-ov')) return;   // una sola ventana aunque toquen varias veces
     cssVentana();
-    // En modo claro, el color de cada área con la paleta oficial (sin lima)
-    var CLARO = { comunicacion: '#9B4FD9', matematica: '#0E8FD6', 'ciencia-tecnologia': '#16A82B', 'ciencias-sociales': '#E07B00', general: '#16A82B' };
-    var paleta = document.documentElement.getAttribute('data-modo') === 'claro' ? CLARO : ESTILO.pantalla;
-    var ac = paleta[reg.area || areaDePagina()] || paleta.general;
+    var ac = colorArea(reg.area || areaDePagina());
     var ov = document.createElement('div');
     ov.className = 'mcd-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Descargar PDF');
     ov.innerHTML = '<div class="mcd" style="--ac:' + ac + '"><button class="mcd-x" type="button" aria-label="Cerrar">' + IC.x + '</button><div class="mcd-c"><div class="mcd-est">Preparando…</div></div></div>';
@@ -2001,7 +2004,7 @@
       var a = document.createElement(l.solo ? 'button' : 'a');
       if (!l.solo) a.href = '#'; else a.type = 'button';
       a.className = (l.clase || 'alt') + ' mcd-btn';
-      if (l.solo) a.style.setProperty('--mcd-ac', ESTILO.pantalla[reg.area || areaDePagina()] || ESTILO.pantalla.general);
+      if (l.solo) a.style.setProperty('--mcd-ac', colorArea(reg.area || areaDePagina()));
       a.innerHTML = IC.pdf + (l.texto || 'PDF');
       a.setAttribute('aria-label', 'Descargar en PDF');
       // Con sesión pero sin el código: directo a la pantalla del código (sin ventana previa)
