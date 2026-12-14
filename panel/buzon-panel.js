@@ -1,15 +1,17 @@
 /* =========================================================
-   Panel · Buzón (Web) — solo admin
-   Escribe un mensaje que llega al Buzón de los alumnos (assets/buzon.js):
+   Panel · Correo (antes «Buzón»; Web) — solo admin
+   Escribe un mensaje que llega al Correo de los alumnos (assets/buzon.js):
    para todos, para un alumno (ID de 5 dígitos) o para un clan (código de
    4 letras), en la pestaña Avisos o Sistema, con premio opcional
-   (XP, corazones, diamantes o rayos) que el alumno recoge.
+   (XP, corazones, diamantes o rayos) que el alumno reclama con «Obtener».
+   Todo mensaje vence: 7, 15 o 30 días (supabase/203-correo-vence.sql); el premio no reclamado se pierde.
+   La vista previa copia la carta del Correo (carta clara, ficha del premio, botón Obtener).
    Abajo, lo enviado: cuántos lo leyeron y recogieron, y «Quitar».
    Los alumnos solo leen (no responden).
    Datos: supabase/202-buzon.sql (buzon_enviar, buzon_enviados, buzon_quitar).
    Regalos (Panel → Regalos) y compras (Panel → Yape) llegan solos a Sistema.
    ========================================================= */
-const BZ = { para: 'todos', tab: 'aviso', premio: '', cant: 50, dias: 0, enviando: false, seguro: false, lista: null };
+const BZ = { para: 'todos', tab: 'aviso', premio: '', cant: 50, dias: 30, enviando: false, seguro: false, lista: null };
 const BZ_PREMIOS = { '': ['Sin premio', ''], xp: ['XP', '#FFC800', [50, 100, 250, 500]], corazones: ['Corazones', '#FF4B5E', [1, 3, 5, 10]], diamantes: ['Diamantes', '#C64DF0', [20, 50, 100, 300]], rayos: ['Rayos', '#2FA8FF', [10, 20, 50, 100]] };
 
 (function estilosBuzon() {
@@ -29,19 +31,27 @@ const BZ_PREMIOS = { '': ['Sin premio', ''], xp: ['XP', '#FFC800', [50, 100, 250
   .bz-pie { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
   .bz-pie .btn-main.seguro { background: #FF4B5E; color: #fff; box-shadow: 0 4px 0 #8a1020; }
   .bz-msg { font: 800 13.5px Nunito, sans-serif; }
-  /* Vista previa: así lo ve el alumno */
+  /* Vista previa: la carta del Correo (assets/buzon.js) */
   .bz-prev { position: sticky; top: 14px; border: 2px solid #2A2346; border-radius: 16px; background: #13102a; overflow: hidden; }
-  .bz-prev-cab { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #100d24; border-bottom: 2px solid #2A2346; font: italic 900 20px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #fff; }
-  .bz-prev-cab span { padding: 5px 10px; background: var(--accent); color: #141400; clip-path: polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%); padding-right: 16px; }
-  .bz-prev-cab small { margin-left: auto; font: 800 11px Nunito, sans-serif; color: var(--text-faint); text-transform: none; }
-  .bz-prev-in { padding: 18px 20px 22px; }
-  .bz-prev h3 { margin: 0; padding-bottom: 10px; border-bottom: 2px solid #2A2346; font: italic 900 28px/1.05 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #fff; overflow-wrap: anywhere; }
-  .bz-prev .de { margin: 10px 0 14px; font-size: 13px; color: #A99FC8; } .bz-prev .de b { color: var(--accent); }
-  .bz-prev .tx { font-size: 14.5px; line-height: 1.55; color: #E6E1F2; overflow-wrap: anywhere; }
-  .bz-prev .tx p { margin: 0 0 10px; }
-  .bz-prev .pr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding: 12px 14px; border: 2px solid #8a6a12; border-radius: 12px; background: #221b24; font: 700 14px Nunito, sans-serif; }
-  .bz-prev .pr b { font: 900 20px Nunito, sans-serif; }
-  .bz-prev .pr i { margin-left: auto; font: italic 900 16px "Barlow Condensed", sans-serif; text-transform: uppercase; background: var(--accent); color: #141400; padding: 8px 16px; border-radius: 8px; }
+  .bz-prev-cab { display: flex; align-items: stretch; background: #100d24; border-bottom: 2px solid #2A2346; font: italic 900 20px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; color: #A99FC8; min-height: 44px; }
+  .bz-prev-cab span { display: flex; align-items: center; padding: 0 22px 0 14px; clip-path: polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%); }
+  .bz-prev-cab span.on { background: var(--accent); color: #141400; }
+  .bz-prev-cab em { margin-left: auto; display: flex; align-items: center; padding: 0 14px; font-style: normal; color: #fff; }
+  .bz-prev-hint { padding: 8px 14px 0; font: 800 11.5px Nunito, sans-serif; color: var(--text-faint); }
+  .bz-carta { position: relative; margin: 10px 14px 14px; padding: 9px 20px; background: #E4E1EE; color: #2A2540; border-radius: 4px; overflow: hidden; }
+  .bz-carta::before, .bz-carta::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; background: repeating-linear-gradient(-60deg,#3b3555 0 11px,transparent 11px 24px); opacity: .75; }
+  .bz-carta::before { top: 0; } .bz-carta::after { bottom: 0; }
+  .bz-carta .clip { position: absolute; top: -4px; right: 22px; width: 20px; height: 48px; }
+  .bz-carta h3 { margin: 18px 34px 0 0; padding-bottom: 8px; border-bottom: 2px solid #B9B4CA; font: 700 26px/1.05 "Barlow Condensed", sans-serif; color: #3A3452; text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
+  .bz-carta .de { margin: 8px 0 12px; font: 700 12.5px Nunito, sans-serif; color: #6E6889; } .bz-carta .de b { color: #5E7000; } .bz-carta .de i { font-style: normal; color: #8a6a12; }
+  .bz-carta .tx { font: 600 14.5px/1.55 Nunito, sans-serif; color: #2A2540; overflow-wrap: anywhere; }
+  .bz-carta .tx p { margin: 0 0 10px; } .bz-carta .tx a { color: #1C6ED6 !important; }
+  .bz-carta .ir { display: inline-flex; margin: 4px 0 8px; padding: 9px 14px; border-radius: 8px; background: #2A2346; color: #fff; font: 900 13px Nunito, sans-serif; }
+  .bz-adj { display: flex; align-items: flex-end; gap: 12px; margin-top: 10px; padding: 12px 0 16px; border-top: 2px solid #B9B4CA; }
+  .bz-fc { position: relative; width: 66px; height: 66px; display: grid; place-items: center; border-radius: 4px; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--pc) 28%, #2A2346), #16122e 75%); border: 2px solid #2E2752; box-shadow: inset 0 -4px 0 var(--pc); }
+  .bz-fc svg { width: 36px; height: 36px; margin-bottom: 8px; }
+  .bz-fc b { position: absolute; right: 5px; bottom: 6px; font: 900 13px Nunito, sans-serif; color: #fff; text-shadow: 0 1px 0 #000, 0 0 4px #000; }
+  .bz-ob { margin-left: auto; padding: 10px 20px; background: var(--accent); color: #141400; font: italic 900 17px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%); border-radius: 3px; }
   .bz-env { margin-top: 26px; }
   .bz-env h3 { font: 900 17px Nunito, sans-serif; margin: 0 0 10px; }
   .bz-it { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border: 2px solid #2A2346; border-radius: 14px; background: var(--surface); margin-bottom: 8px; }
@@ -51,7 +61,7 @@ const BZ_PREMIOS = { '': ['Sin premio', ''], xp: ['XP', '#FFC800', [50, 100, 250
   .bz-it .n { text-align: right; font: 800 12.5px Nunito, sans-serif; color: var(--text-dim); white-space: nowrap; }
   .bz-it .n b { display: inline; color: var(--text); }
   .bz-tag { display: inline-block; padding: 2px 8px; border-radius: 99px; background: #2A2346; color: var(--text); font: 800 11px Nunito, sans-serif; margin-right: 4px; }
-  @media (max-width: 640px) { .bz-it { flex-wrap: wrap; } .bz-it .n { text-align: left; } }`;
+  @media (max-width: 640px) { .bz-it { flex-wrap: wrap; } .bz-it > div:first-child { flex-basis: 100%; } .bz-it .n { text-align: left; margin-right: auto; } }`;
   document.head.appendChild(st);
 })();
 
@@ -61,6 +71,13 @@ function bzTexto(t) {
   t = t.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)»"'])/g, '<a href="$1" target="_blank" rel="noopener" style="color:#7FD7FF">$1</a>');
   return t.split(/\n{2,}/).map(p => p.trim() ? '<p>' + p.replace(/\n/g, '<br>') + '</p>' : '').join('');
 }
+const BZ_ICO = {
+  xp: '<svg viewBox="0 0 24 24"><path d="M13.5 2 4 13.5h7L9.5 22 20 9.5h-7z" fill="#FFC800" stroke="#B07800" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+  rayos: '<svg viewBox="0 0 24 24"><path d="M13.5 2 4 13.5h7L9.5 22 20 9.5h-7z" fill="#2FA8FF" stroke="#0E4BB0" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+  corazones: '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="#FF4B5E" stroke="#A01828" stroke-width="1.2"/></svg>',
+  diamantes: '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="#C64DF0" stroke="#6A1A8A" stroke-width="1.2" stroke-linejoin="round"/></svg>'
+};
+const BZ_CLIP = '<svg class="clip" viewBox="0 0 40 90" aria-hidden="true"><path d="M27 20V68a9 9 0 0 1-18 0V14a6 6 0 0 1 12 0v50a3 3 0 0 1-6 0V22" fill="none" stroke="#9A95AE" stroke-width="3.4" stroke-linecap="round"/></svg>';
 function bzNom(t) { return t === 'xp' ? 'XP' : BZ_PREMIOS[t][0].toLowerCase(); }
 function bzFecha(f) { return new Date(f).toLocaleString('es-PE', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); }
 
@@ -78,20 +95,20 @@ function pintarBuzonForm() {
       <label class="fld">Para</label>
       ${seg('para', [['todos', 'Todos los alumnos'], ['alumno', 'Un alumno'], ['clan', 'Un clan']])}
       <div class="bz-fila" id="bzCodFila" hidden><input class="inp" id="bzCod" maxlength="5"><span class="hint" id="bzCodHint" style="margin:0"></span></div>
-      <label class="fld">Pestaña del buzón</label>
+      <label class="fld">Pestaña del correo</label>
       ${seg('tab', [['aviso', 'Avisos'], ['sistema', 'Sistema']])}
       <label class="fld">Título</label>
       <input class="inp" id="bzTit" maxlength="80" placeholder="Ej.: ¡Bienvenido al ciclo de verano!">
       <label class="fld">Mensaje <span class="hint" style="text-transform:none;letter-spacing:0">escribe {nombre} y saldrá el nombre de cada alumno · deja una línea en blanco para separar párrafos</span></label>
       <textarea class="inp bz-tx" id="bzTx" maxlength="2000" placeholder="Hola, {nombre}:&#10;&#10;Escribe aquí tu aviso, felicitación o recordatorio."></textarea>
       <div class="bz-cuenta" id="bzCuenta">0/2000</div>
-      <label class="fld">Premio que trae <span class="hint" style="text-transform:none;letter-spacing:0">el alumno lo recoge con «Recoger»</span></label>
+      <label class="fld">Premio que trae <span class="hint" style="text-transform:none;letter-spacing:0">el alumno lo reclama con «Obtener» antes de que venza</span></label>
       ${seg('premio', Object.keys(BZ_PREMIOS).map(k => [k, BZ_PREMIOS[k][0], BZ_PREMIOS[k][1]]))}
       <div class="bz-fila" id="bzCantFila" hidden><div class="bz-seg" id="bzCants"></div><input class="inp" id="bzCant" type="number" min="1" max="10000" style="width:110px"></div>
       <label class="fld">Enlace <span class="hint" style="text-transform:none;letter-spacing:0">opcional · sale un botón «Ir ahora»</span></label>
       <input class="inp" id="bzEnlace" maxlength="300" placeholder="Ej.: /simulacro o https://…">
-      <label class="fld">Se borra solo</label>
-      ${seg('dias', [[0, 'Nunca'], [7, 'En 7 días'], [30, 'En 30 días']])}
+      <label class="fld">Vence <span class="hint" style="text-transform:none;letter-spacing:0">después desaparece y el premio no reclamado se pierde</span></label>
+      ${seg('dias', [[7, 'En 7 días'], [15, 'En 15 días'], [30, 'En 30 días']])}
       <div class="bz-pie"><button class="btn-main" type="submit" id="bzEnviar">Enviar</button><button class="btn-ghost" type="button" id="bzLimpiar">Limpiar</button><span class="bz-msg" id="bzMsg"></span></div>
     </form>
     <div class="bz-prev" id="bzPrev"></div>
@@ -107,7 +124,7 @@ function pintarBuzonForm() {
   });
   f.addEventListener('input', e => { if (e.target.id === 'bzCant') BZ.cant = Math.max(0, +e.target.value || 0); BZ.seguro = false; bzRefrescar(e.target.id === 'bzCant'); });
   f.addEventListener('submit', e => { e.preventDefault(); bzEnviar(); });
-  $('bzLimpiar').addEventListener('click', () => { ['bzTit', 'bzTx', 'bzEnlace', 'bzCod'].forEach(id => $(id).value = ''); Object.assign(BZ, { para: 'todos', tab: 'aviso', premio: '', dias: 0, seguro: false }); $('bzMsg').textContent = ''; bzRefrescar(); });
+  $('bzLimpiar').addEventListener('click', () => { ['bzTit', 'bzTx', 'bzEnlace', 'bzCod'].forEach(id => $(id).value = ''); Object.assign(BZ, { para: 'todos', tab: 'aviso', premio: '', dias: 30, seguro: false }); $('bzMsg').textContent = ''; bzRefrescar(); });
   bzRefrescar();
 }
 
@@ -129,11 +146,13 @@ function bzRefrescar(sinCant) {
   env.textContent = BZ.seguro ? (BZ.para === 'todos' ? '¿Seguro? Enviar a TODOS' : '¿Seguro? Enviar') : 'Enviar';
   // Vista previa
   const P = BZ_PREMIOS[BZ.premio], tit = $('bzTit').value.trim(), tx = $('bzTx').value, en = $('bzEnlace').value.trim();
-  $('bzPrev').innerHTML = `<div class="bz-prev-cab"><span>${BZ.tab === 'aviso' ? 'Avisos' : 'Sistema'}</span>Buzón<small>Así lo ve el alumno</small></div>
-    <div class="bz-prev-in"><h3>${bzEsc(tit || 'Título del mensaje')}</h3><div class="de">De: <b>Modo Cachimbo</b> · Ahora</div>
-    <div class="tx">${bzTexto(tx) || '<p style="color:#6b6585">Aquí sale tu mensaje.</p>'}</div>
-    ${en ? '<p style="margin:8px 0 0"><span class="bz-tag" style="padding:8px 14px;border-radius:8px">Ir ahora ›</span></p>' : ''}
-    ${BZ.premio ? `<div class="pr">🎁 Este mensaje trae <b style="color:${P[1]}">+${BZ.cant || 0} ${bzNom(BZ.premio)}</b><i>Recoger</i></div>` : ''}</div>`;
+  $('bzPrev').innerHTML = `<div class="bz-prev-cab disp"><span class="${BZ.tab === 'aviso' ? 'on' : ''}">Avisos</span><span class="${BZ.tab === 'sistema' ? 'on' : ''}">Sistema</span><em>Correo</em></div>
+    <div class="bz-prev-hint">Así lo ve el alumno</div>
+    <div class="bz-carta">${BZ_CLIP}<h3 class="disp">${bzEsc(tit || 'Título del mensaje')}</h3>
+    <div class="de">De: <b>Modo Cachimbo</b> · Ahora${BZ.premio ? ` · <i>Vence en ${BZ.dias} días</i>` : ''}</div>
+    <div class="tx">${bzTexto(tx) || '<p style="color:#8a85a0">Aquí sale tu mensaje.</p>'}</div>
+    ${en ? '<span class="ir">Ir ahora ›</span>' : ''}
+    ${BZ.premio ? `<div class="bz-adj"><span class="bz-fc" style="--pc:${P[1]}">${BZ_ICO[BZ.premio] || ''}<b>x${BZ.cant || 0}</b></span><span class="bz-ob disp">Obtener</span></div>` : ''}</div>`;
 }
 
 async function bzEnviar() {
@@ -153,8 +172,8 @@ async function bzEnviar() {
     if (r.error) throw r.error;
     ['bzTit', 'bzTx', 'bzEnlace'].forEach(id => $(id).value = '');
     BZ.seguro = false; bzRefrescar();
-    msg.style.color = '#9BE15D'; msg.textContent = '¡Enviado! Ya está en el buzón.';
-    if (typeof toast === 'function') toast('Mensaje enviado al buzón');
+    msg.style.color = '#9BE15D'; msg.textContent = '¡Enviado! Ya está en el Correo.';
+    if (typeof toast === 'function') toast('Mensaje enviado al Correo');
     bzCargarEnviados();
   } catch (e) {
     BZ.seguro = false; bzRefrescar();
@@ -179,7 +198,7 @@ async function bzCargarEnviados() {
   caja.innerHTML = BZ.lista.map(m => {
     const P = m.premio && BZ_PREMIOS[m.premio.tipo];
     return `<div class="bz-it"><div><b>${bzEsc(m.titulo)}</b>
-      <small><span class="bz-tag">${m.tipo === 'aviso' ? 'Avisos' : 'Sistema'}</span><span class="bz-tag">${m.destino === 'todos' ? 'Todos' : m.destino === 'alumno' ? 'Alumno ' + bzEsc(m.para || '') : 'Clan ' + bzEsc(m.para || '')}</span>${P ? `<span class="bz-tag" style="color:${P[1]}">+${m.premio.cantidad} ${bzNom(m.premio.tipo)}</span>` : ''}${bzFecha(m.creado)}${m.vence ? ' · se borra el ' + bzFecha(m.vence) : ''}</small></div>
+      <small><span class="bz-tag">${m.tipo === 'aviso' ? 'Avisos' : 'Sistema'}</span><span class="bz-tag">${m.destino === 'todos' ? 'Todos' : m.destino === 'alumno' ? 'Alumno ' + bzEsc(m.para || '') : 'Clan ' + bzEsc(m.para || '')}</span>${P ? `<span class="bz-tag" style="color:${P[1]}">+${m.premio.cantidad} ${bzNom(m.premio.tipo)}</span>` : ''}${bzFecha(m.creado)}${' · vence el ' + bzFecha(m.vence || new Date(new Date(m.creado).getTime() + 30 * 864e5))}</small></div>
       <div class="n"><b>${m.leidos}</b> lo leyeron${P ? `<br><b>${m.recogidos}</b> recogieron` : ''}</div>
       <button class="btn-ghost" type="button" data-bz-quitar="${m.id}">Quitar</button></div>`;
   }).join('');
@@ -187,11 +206,11 @@ async function bzCargarEnviados() {
 
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-bz-quitar]'); if (!b) return;
-  if (b.dataset.seguro !== '1') { b.dataset.seguro = '1'; b.textContent = '¿Quitar del buzón?'; b.style.color = '#FF6E6E'; return; }
+  if (b.dataset.seguro !== '1') { b.dataset.seguro = '1'; b.textContent = '¿Quitar del Correo?'; b.style.color = '#FF6E6E'; return; }
   b.disabled = true;
   const c = await MCAuth.listo;
   const r = await c.rpc('buzon_quitar', { p_id: +b.dataset.bzQuitar });
   if (r.error) { b.disabled = false; if (typeof toast === 'function') toast(r.error.message || 'No se pudo quitar', true); return; }
-  if (typeof toast === 'function') toast('Se quitó del buzón de los alumnos');
+  if (typeof toast === 'function') toast('Se quitó del Correo de los alumnos');
   bzCargarEnviados();
 });
