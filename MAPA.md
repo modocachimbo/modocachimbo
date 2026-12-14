@@ -51,7 +51,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/areas.css — estilos de la página (ver nombre)
 - assets/auth.js — Cuentas de alumnos (Supabase)
 - assets/avance.js — Avance del temario (Libros)
-- assets/buzon.js — Buzón (estilo correo de juego): sobre con globito junto a corazones y XP en todas las páginas con .mcu-user; ventana con pestañas Avisos (Panel → Buzón) y Sistema (regalos, compras, premios); Recoger / Borrar leídos; lo carga auth.js; SQL 202
+- assets/buzon.js — Buzón (estilo correo de juego): sobre con globito junto a corazones y XP en todas las páginas con .mcu-user; ventana (íconos a color por clase: aviso, regalo, compra, observación, sistema; rombo rojo = sin abrir; pestaña vacía = búho al centro) con pestañas Avisos (Panel → Buzón) y Sistema (regalos, compras, premios); Recoger / Borrar leídos; lo carga auth.js; SQL 202
 - assets/candado.js — Candados de los paquetes
 - assets/carreras.js — Carreras de la UNJFSC por bloque
 - assets/ciclo-etiqueta.js — Etiqueta «Gratis» / «Con código» en los ciclos
