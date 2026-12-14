@@ -88,7 +88,10 @@
       'html body .qa-dos .rp-hero{margin-top:0!important}' +
       'html body .qa-dos .qa-izq .rp-buho{margin:0 auto!important}' +
       'html body .endscreen.qa-dos{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}' +
-      'html body .endscreen.qa-dos .qa-izq .rp-buho{transform:scale(1.35);margin:34px auto!important}' +
+      /* Búho del final: tamaño normal y centrado con su globo (antes se agrandaba 1.35 y quedaba corrido) */
+      'html body .endscreen.qa-dos .qa-izq .rp-hero-fin{margin:0 auto!important;justify-content:center;align-items:center}' +
+      'html body .endscreen.qa-dos .qa-izq .rp-buho{transform:none;margin:0!important}' +
+      'html body .endscreen.qa-dos .qa-izq .rp-hero-fin .rp-globo{flex:0 1 220px;margin-bottom:0!important}' +
     '}' +
     '@media (min-width:1280px){' +
       'html body .card{max-width:980px!important}' +

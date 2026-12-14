@@ -100,7 +100,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/progreso.js — Progreso del estudiante
 - assets/prospecto-teoria.js — Temas con teoría del Prospecto (Ordinario, beta): en <curso>/prospecto/temario.
 - assets/push.js — Notificaciones push
-- assets/quiz-ancho.js — Práctica a lo ancho: en tablet y PC la tarjeta del quiz usa casi toda la pantal
+- assets/quiz-ancho.js — Práctica a lo ancho: en tablet y PC la tarjeta del quiz usa casi toda la pantal; final: búho tamaño normal centrado con su globo
 - assets/quiz-barra.css — Barra única del quiz (Práctica, Repaso, Fijas): sin título grande ni pie; cor
 - assets/racha.js — Racha de estudio
 - assets/rango.js — Rangos de la semana
