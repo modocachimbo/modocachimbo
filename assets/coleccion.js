@@ -317,6 +317,28 @@
   function avisar() {
     guardar(CLAVE, { mias: E.mias, puesto: E.puesto, mejorRacha: E.mejorRacha, maxXp: E.maxXp, xpSem: E.xpSem, tops: E.tops, grupos: E.grupos, sql: E.sql });
     oyentes.forEach(function (fn) { try { fn(E); } catch (e) {} });
+    alCorreo();
+  }
+  // Lo que se gana solo (racha, rango, evento, influencer) ya no sale como cofre en pantalla: llega al
+  // Correo (assets/buzon.js, pestaña Sistema). Los regalos, la tienda, la temporada y la corona tienen su propio mensaje.
+  var K_CO = 'mc_col_correo';
+  function alCorreo() {
+    if (!E.listo || !E.rachaOk || !vistosIniciado() || !(window.MCAuth && MCAuth.usuario && MCAuth.usuario())) return;
+    var ya = leer(K_CO) || {};
+    var ids = nuevos().filter(function (id) {
+      var x = POR_ID[id], r = x && x.regla || {};
+      return !ya[id] && !E.mias[id] && (r.tipo === 'racha' || r.tipo === 'grupo' || r.tipo === 'evento' || (r.tipo === 'rango' && !r.sem));
+    });
+    if (!ids.length) return;
+    ids.forEach(function (id) { ya[id] = 1; }); guardar(K_CO, ya);
+    var n = ids.length;
+    (window.MC_BUZON_COLA = window.MC_BUZON_COLA || []).push({
+      titulo: n === 1 ? '¡Nuevo en tu colección: ' + POR_ID[ids[0]].nom + '!' : '¡' + n + ' cosas nuevas en tu colección!',
+      de: 'Mi colección', origen: 'col:' + ids.join(',').slice(0, 54),
+      cuerpo: ids.map(function (id) { return (n > 1 ? '• ' + POR_ID[id].nom + ': ' : '') + como(POR_ID[id]); }).join('\n') + '\n\nYa es tuyo: póntelo en Mi colección.',
+      adjuntos: ids.map(function (id) { return { tipo: 'item', id: id }; })
+    });
+    if (window.MCBuzon) MCBuzon.cola();
   }
 
   function tiene(id) {
