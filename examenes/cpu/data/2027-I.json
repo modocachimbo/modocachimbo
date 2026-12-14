@@ -2146,5 +2146,275 @@
       }
     ],
     "correct": 2
+  },
+  {
+    "num": "72",
+    "area": "Ciencias Sociales",
+    "asignatura": "Psicología",
+    "topic": "Psicología · 2027-I",
+    "text": "Mientras caminaba por el mercado, Lucía percibió el aroma de un pan recién horneado. Primero, las moléculas odoríferas estimularon sus receptores olfativos y luego ella identificó que se trataba de pan. El proceso de captar el estímulo corresponde a la ________ y el reconocimiento del olor corresponde a la ________.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Percepción – sensación."
+      },
+      {
+        "letter": "B",
+        "text": "Adaptación – sensación."
+      },
+      {
+        "letter": "C",
+        "text": "Sensación – percepción."
+      },
+      {
+        "letter": "D",
+        "text": "Percepción – atención."
+      },
+      {
+        "letter": "E",
+        "text": "Atención – percepción."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "73",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2027-I",
+    "text": "Bartolomé Herrera, representante del sector conservador, consideró que la historia del Perú está determinada por Dios. De ese modo, este intelectual coincide sobre todo con propuestas políticas:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Modernas."
+      },
+      {
+        "letter": "B",
+        "text": "Escolásticas."
+      },
+      {
+        "letter": "C",
+        "text": "Socialistas."
+      },
+      {
+        "letter": "D",
+        "text": "Ilustradas."
+      },
+      {
+        "letter": "E",
+        "text": "Marxistas."
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "74",
+    "area": "Ciencias Sociales",
+    "asignatura": "Filosofía",
+    "topic": "Filosofía · 2027-I",
+    "text": "En un aula de biología, la profesora Díaz plantea que el conocimiento científico se basa en la observación y experimentación para garantizar su validez. Según la gnoseología, este tipo de conocimiento se clasifica como:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Racional"
+      },
+      {
+        "letter": "B",
+        "text": "Empírico"
+      },
+      {
+        "letter": "C",
+        "text": "Intuitivo"
+      },
+      {
+        "letter": "D",
+        "text": "Analítico"
+      },
+      {
+        "letter": "E",
+        "text": "Subjetivo"
+      }
+    ],
+    "correct": 1
+  },
+  {
+    "num": "75",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2027-I",
+    "text": "En una región agrícola, la cantidad de arroz disponible permanece constante debido a problemas climáticos. Sin embargo, la demanda aumenta rápidamente porque más consumidores desean comprar el producto. Como resultado el precio del arroz se incrementa. Según la ley de oferta y demanda, cuando la oferta permanece constante y la demanda aumenta:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "El precio tiende a subir."
+      },
+      {
+        "letter": "B",
+        "text": "El precio disminuye automáticamente."
+      },
+      {
+        "letter": "C",
+        "text": "La cantidad ofrecida desaparece."
+      },
+      {
+        "letter": "D",
+        "text": "La demanda se vuelve inelástica."
+      },
+      {
+        "letter": "E",
+        "text": "El mercado entra en equilibrio perfecto inmediato."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "76",
+    "area": "Ciencias Sociales",
+    "asignatura": "Economía",
+    "topic": "Economía · 2027-I",
+    "text": "Actualmente los billetes y monedas emitidos por el Banco Central son aceptados por la población porque existe confianza en que el Estado garantiza su valor, aunque el papel utilizado tenga escaso valor intrínseco. ¿Qué tipo de dinero describe el texto?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Dinero metálico."
+      },
+      {
+        "letter": "B",
+        "text": "Patrón oro."
+      },
+      {
+        "letter": "C",
+        "text": "Dinero vellón."
+      },
+      {
+        "letter": "D",
+        "text": "Dinero fiduciario."
+      },
+      {
+        "letter": "E",
+        "text": "Dinero mercancía."
+      }
+    ],
+    "correct": 3
+  },
+  {
+    "num": "77",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2027-I",
+    "text": "Pareja divorciada discute quién se queda con el hijo de 8 años. ¿Qué criterio usa el juez?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Quién gana más dinero."
+      },
+      {
+        "letter": "B",
+        "text": "Quién lo pidió primero."
+      },
+      {
+        "letter": "C",
+        "text": "El interés superior del niño."
+      },
+      {
+        "letter": "D",
+        "text": "La voluntad de los padres."
+      },
+      {
+        "letter": "E",
+        "text": "La antigüedad del matrimonio."
+      }
+    ],
+    "correct": 2
+  },
+  {
+    "num": "78",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2027-I",
+    "text": "La parte de la Constitución que contiene los derechos fundamentales se llama:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Parte dogmática."
+      },
+      {
+        "letter": "B",
+        "text": "Parte orgánica."
+      },
+      {
+        "letter": "C",
+        "text": "Parte transitoria."
+      },
+      {
+        "letter": "D",
+        "text": "Parte final."
+      },
+      {
+        "letter": "E",
+        "text": "Parte económica."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "79",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2027-I",
+    "text": "La Constitución permite pena de muerte, solo para traición a la Patria en guerra. El Congreso aprueba ley que lo extiende a corrupción. ¿Qué control se activa y qué órgano lo aplica?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Control de Constitucionalidad: Tribunal Constitucional"
+      },
+      {
+        "letter": "B",
+        "text": "Control político: Congreso."
+      },
+      {
+        "letter": "C",
+        "text": "Control administrativo: Contraloría."
+      },
+      {
+        "letter": "D",
+        "text": "Control difuso: Poder Judicial de Primera Instancia."
+      },
+      {
+        "letter": "E",
+        "text": "Control ciudadano: Defensoría del Pueblo."
+      }
+    ],
+    "correct": 0
+  },
+  {
+    "num": "80",
+    "area": "Ciencias Sociales",
+    "asignatura": "Ciudadanía",
+    "topic": "Ciudadanía · 2027-I",
+    "text": "La UNESCO protege el patrimonio:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Solo Europa."
+      },
+      {
+        "letter": "B",
+        "text": "Solo de América."
+      },
+      {
+        "letter": "C",
+        "text": "Solo de Asia."
+      },
+      {
+        "letter": "D",
+        "text": "Solo de Oceanía."
+      },
+      {
+        "letter": "E",
+        "text": "Mundial de la Humanidad."
+      }
+    ],
+    "correct": 4
   }
 ]
