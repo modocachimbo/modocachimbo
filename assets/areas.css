@@ -239,13 +239,14 @@ html[data-area] .vip-widget:has(#vipToggle.vip-active) { display: none !importan
    Modo claro (beta: mc-modo-beta = claro) en la página de cada curso.
    Paleta oficial; el oscuro no cambia. Lo lee el script «Modo claro» del <head>.
    ========================================================= */
-html[data-modo="claro"][data-area] { --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --text: #13322C; --text-dim: #5B6B67; --text-faint: #A3ADAA; color-scheme: light; }
-html[data-modo="claro"][data-area="ciencia-tecnologia"] { --ac: #16A82B; --ac-rgb: 22,168,43; --ac-d: #0F7A1F; }
-html[data-modo="claro"][data-area="matematica"] { --ac: #0E8FD6; --ac-rgb: 14,143,214; --ac-d: #0A6BA1; }
-html[data-modo="claro"][data-area="comunicacion"] { --ac: #9B4FD9; --ac-rgb: 155,79,217; --ac-d: #733AA3; }
-html[data-modo="claro"][data-area="ciencias-sociales"] { --ac: #E07B00; --ac-rgb: 224,123,0; --ac-d: #A85C00; }
+/* Solo en las páginas ya pasadas a claro (curso, ciclos y temario); las demás siguen oscuras hasta convertirlas */
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) { --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --text: #13322C; --text-dim: #5B6B67; --text-faint: #A3ADAA; color-scheme: light; }
+html[data-modo="claro"][data-area="ciencia-tecnologia"]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) { --ac: #16A82B; --ac-rgb: 22,168,43; --ac-d: #0F7A1F; }
+html[data-modo="claro"][data-area="matematica"]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) { --ac: #0E8FD6; --ac-rgb: 14,143,214; --ac-d: #0A6BA1; }
+html[data-modo="claro"][data-area="comunicacion"]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) { --ac: #9B4FD9; --ac-rgb: 155,79,217; --ac-d: #733AA3; }
+html[data-modo="claro"][data-area="ciencias-sociales"]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) { --ac: #E07B00; --ac-rgb: 224,123,0; --ac-d: #A85C00; }
 html[data-modo="claro"][data-area]:has(.courses) body { background: #FFFFFF; color: #13322C; }
-html[data-modo="claro"][data-area] header.top { background: #FFFFFF; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) header.top { background: #FFFFFF; }
 
 /* Cabecera: botón casa y píldoras blancas con línea abajo (como en el inicio) */
 html[data-modo="claro"][data-area]:has(.courses) .home-btn { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
@@ -289,3 +290,38 @@ html[data-modo="claro"][data-area]:has(.courses) .qr-box { box-shadow: 0 7px 0 #
 /* Página de un curso: arriba solo «Volver» y la casita (pedido de Liseth). Corazones, gemas,
    racha, Correo, perfil y el botón del código siguen en el inicio. Las páginas de área (.mixto) quedan igual. */
 html[data-area]:has(.courses):not(:has(.mixto)) header.top .auth-row { display: none !important; }
+
+/* Modo claro: elegir ciclo (Libros, Seminarios, Banqueo…): tarjetas con tinte 7 % del área y línea abajo */
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)):not(:has(.courses)) .home-btn:not(#z) { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; color: #13322C; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)):not(:has(.courses)) .home-btn:not(#z):hover { border-color: var(--ac); border-bottom-color: var(--ac-d); color: var(--ac); }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)):not(:has(.courses)) .back:not(#z) { color: #13322C; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .logo span { color: #13322C; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .page-title h1, html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .page-head h1 { color: #13322C; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .page-title p, html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .page-head p { color: #3D4F4A; }
+html[data-modo="claro"][data-area] .year-card { color: #13322C; }
+html[data-modo="claro"][data-area] .year-card.active { background: color-mix(in srgb, var(--ac) 7%, #FFFFFF); border-color: color-mix(in srgb, var(--ac) 22%, #E2E4E8); box-shadow: 0 5px 0 color-mix(in srgb, var(--ac) 80%, #000); }
+html[data-modo="claro"][data-area] .year-card.active:hover { background: color-mix(in srgb, var(--ac) 11%, #FFFFFF); border-color: color-mix(in srgb, var(--ac) 45%, #E2E4E8); box-shadow: 0 7px 0 color-mix(in srgb, var(--ac) 80%, #000); }
+html[data-modo="claro"][data-area] .year-card.active:active { box-shadow: 0 0 0 transparent; }
+html[data-modo="claro"][data-area] .year-card.active::after { background: linear-gradient(225deg, color-mix(in srgb, var(--ac) 30%, transparent) 0 26%, transparent 26.5%); }
+html[data-modo="claro"][data-area] .year-card .yr { color: color-mix(in srgb, var(--ac) 80%, #13322C); }
+html[data-modo="claro"][data-area] .year-card.active .count { background: #FFFFFF; color: color-mix(in srgb, var(--ac) 85%, #000); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 30%, #E2E4E8); }
+html[data-modo="claro"][data-area] .year-card.disabled { background: #F3F4F6; border-color: #CBD0D6; }
+html[data-modo="claro"][data-area]:is(:has(.courses), :has(.years-grid), :has(.tema-list)) .state-msg { color: #5B6B67; }
+/* Gratis / Con código: pastillas sólidas (amarillo con letra verde noche, verde hoja con letra blanca) */
+html[data-modo="claro"][data-area] .mc-etq.gratis { background: #16A82B; color: #FFFFFF; box-shadow: inset 0 -2px 0 #0F7A1F; }
+html[data-modo="claro"][data-area] .mc-etq.pago { background: #FFCD00; color: #13322C; box-shadow: inset 0 -2px 0 #D9A800; }
+/* Temario: barra de avance clara con el color del área */
+html[data-modo="claro"][data-area] .mc-avance .barra { background: #F3F4F6; border-color: #E2E4E8; }
+html[data-modo="claro"][data-area] .mc-avance .barra i { box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--ac) 80%, #000); }
+html[data-modo="claro"][data-area] .mc-avance small { color: #5B6B67; }
+
+/* Modo claro: temario (lista de temas) */
+html[data-modo="claro"][data-area] .tema-card { background: color-mix(in srgb, var(--ac) 7%, #FFFFFF); border-color: color-mix(in srgb, var(--ac) 22%, #E2E4E8); box-shadow: 0 5px 0 color-mix(in srgb, var(--ac) 80%, #000); color: #13322C; }
+html[data-modo="claro"][data-area] .tema-card:hover { background: color-mix(in srgb, var(--ac) 11%, #FFFFFF); border-color: color-mix(in srgb, var(--ac) 45%, #E2E4E8); box-shadow: 0 7px 0 color-mix(in srgb, var(--ac) 80%, #000); }
+html[data-modo="claro"][data-area] .tema-card:active { box-shadow: 0 0 0 transparent; }
+html[data-modo="claro"][data-area]:not(:has(.courses)) .tema-card::after { background: linear-gradient(225deg, color-mix(in srgb, var(--ac) 30%, transparent) 0 26%, transparent 26.5%); }
+html[data-modo="claro"][data-area] .tema-num:not(#z) { background: var(--ac); border-color: var(--ac); color: #FFFFFF; }
+html[data-modo="claro"][data-area] .tema-info .name { color: #13322C; }
+html[data-modo="claro"][data-area] .tema-info .count { color: #5B6B67; }
+html[data-modo="claro"][data-area] .tema-card svg.arrow { color: var(--ac); }
+html[data-modo="claro"][data-area] .tema-prof { background: #FFFFFF; color: color-mix(in srgb, var(--ac) 85%, #000); border-color: color-mix(in srgb, var(--ac) 35%, #E2E4E8); }
