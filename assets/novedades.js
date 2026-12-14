@@ -84,7 +84,23 @@
       '.mcn-item{margin-top:8px;padding:10px 12px;border:2px solid #2C2549;border-bottom-width:4px;border-radius:16px;background:#1D1834;transition:transform .08s ease,border-color .15s ease;-webkit-tap-highlight-color:transparent}' +
       '.mcn-item:first-of-type{border-top:2px solid #2C2549}.mcn-item:hover{border-color:#3a4a00}.mcn-item:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}' +
       '.mcn-ico{border:2px solid rgba(198,224,0,.3);font-weight:900}.mcn-tit{font-weight:800;font-size:15px}.mcn-sub{font-weight:700}' +
-      '.mcn-mas{margin-top:10px;border:2px solid #3a4a00;border-bottom-width:4px;border-radius:14px;background:#1D1834;font-weight:900}.mcn-mas:active{transform:translateY(2px);border-bottom-width:2px}';
+      '.mcn-mas{margin-top:10px;border:2px solid #3a4a00;border-bottom-width:4px;border-radius:14px;background:#1D1834;font-weight:900}.mcn-mas:active{transform:translateY(2px);border-bottom-width:2px}' +
+      // Modo claro: cada tarjeta con el color de su área (tinte 7 % sobre blanco, número en sólido
+      // con letra blanca, línea de abajo = color 80 % + negro). Sin lima ni fondos oscuros.
+      'html[data-modo="claro"] .mcn{--mcn-c:#16A82B}' +
+      'html[data-modo="claro"] .mcn [data-area="matematica"]{--mcn-c:#0E8FD6}' +
+      'html[data-modo="claro"] .mcn [data-area="comunicacion"]{--mcn-c:#9B4FD9}' +
+      'html[data-modo="claro"] .mcn [data-area="ciencias-sociales"]{--mcn-c:#E07B00}' +
+      'html[data-modo="claro"] .mcn:not(.mcn-hoja){background:#FFFFFF;border-color:#E2E4E8;border-bottom-color:#D3D6DC;box-shadow:0 2px 8px rgba(19,50,44,.06)}' +
+      'html[data-modo="claro"] .mcn-cab h2{color:#13322C}html[data-modo="claro"] .mcn-cab h2 .mi{stroke:#16A82B}html[data-modo="claro"] .mcn-cab .mcn-n{color:#0F7A1F}' +
+      'html[data-modo="claro"] .mcn-item,html[data-modo="claro"] .mcn-item:first-of-type{background:color-mix(in srgb,var(--mcn-c) 7%,#FFFFFF);border-color:color-mix(in srgb,var(--mcn-c) 22%,#E2E4E8);border-bottom-color:color-mix(in srgb,var(--mcn-c) 80%,#000)}' +
+      'html[data-modo="claro"] .mcn-item:hover{border-color:var(--mcn-c);border-bottom-color:color-mix(in srgb,var(--mcn-c) 80%,#000)}' +
+      'html[data-modo="claro"] .mcn-item:hover .mcn-tit{color:#13322C}' +
+      'html[data-modo="claro"] .mcn-ico{background:var(--mcn-c);color:#FFFFFF;border:0;box-shadow:0 3px 0 color-mix(in srgb,var(--mcn-c) 80%,#000)}' +
+      'html[data-modo="claro"] .mcn-cur{color:color-mix(in srgb,var(--mcn-c) 85%,#000)}' +
+      'html[data-modo="claro"] .mcn-tit{color:#13322C}html[data-modo="claro"] .mcn-sub{color:#5B6B67}' +
+      'html[data-modo="claro"] .mcn-item svg{color:color-mix(in srgb,var(--mcn-c) 85%,#000)}' +
+      'html[data-modo="claro"] .mcn-mas{background:#FFCD00;color:#13322C;border-color:#E0B400}';
     document.head.appendChild(st);
   }
 
@@ -170,7 +186,7 @@
         var cur = esCurso ? 'Curso nuevo' : n.curso;
         var tit = esCurso ? n.curso : (n.nombre || 'Tema ' + pad2(n.tema));
         var sub = esCurso ? 'Ya puedes empezar a estudiarlo' : ({ seminarios: 'Seminario', banqueo: 'Banqueo' }[seccion(n)] || 'Libro') + ' ' + n.anio + ' · Tema ' + pad2(n.tema);
-        return '<a class="mcn-item" href="' + esc(BASE + destino(n)) + '"><span class="mcn-ico">' + (esCurso ? '★' : esc(pad2(n.tema))) + '</span>' +
+        return '<a class="mcn-item"' + (n.area ? ' data-area="' + esc(n.area) + '"' : '') + ' href="' + esc(BASE + destino(n)) + '"><span class="mcn-ico">' + (esCurso ? '★' : esc(pad2(n.tema))) + '</span>' +
           '<span class="mcn-txt"><span class="mcn-cur">' + esc(cur) + '</span><span class="mcn-tit">' + esc(tit) + '</span><span class="mcn-sub">' + esc(sub) + '</span></span>' + FLECHA + '</a>';
       }).join('');
   }
