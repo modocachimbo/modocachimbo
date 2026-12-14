@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="assets/app/icono-180.png">
 <script src="assets/app.js" defer></script>
 <title>Temas fijos · Modo Cachimbo</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800;1,900&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap">
 <style>
 /* Temas fijos: qué temas vinieron en los exámenes de admisión, por curso */
 *{box-sizing:border-box;margin:0;padding:0}
@@ -167,26 +167,53 @@ html[data-modo="claro"] .fila .n{color:#5B6B67}html[data-modo="claro"] .fila.top
 html[data-modo="claro"] .tag.f1{color:var(--ac-d)}
 html[data-modo="claro"] .leyenda i.e{background:#E2E4E8}
 html[data-modo="claro"] .vacio{border:2px dashed #CBD0D6}
+/* ---------- Formato Premium: barra fija de lado a lado y página a todo el ancho ---------- */
+header.tf-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 28px;padding-top:max(12px,env(safe-area-inset-top));background:var(--bg);border-bottom:1px solid var(--border)}
+.tf-top .back.mc-volver{font-size:inherit}
+.tf-top .home-btn{width:40px;height:40px}
+.tf-tit{font:italic 900 28px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px;color:var(--text);margin-left:6px}
+.tf-top .pdf{margin-left:auto}
+.tf-top .pdf .mcd-solo{padding:9px 16px;border-radius:14px;font-size:14px}
+.wrap{max-width:none;padding:18px 28px 60px}
+.areas{margin-bottom:12px;border-bottom:1px solid var(--border);gap:4px}
+.areas button{font:800 14px Nunito,sans-serif;padding:10px 6px;margin-right:16px;margin-bottom:-1px;border-bottom-width:3px}
+.chips{margin-bottom:18px}
+.chip{font:800 14px Nunito,sans-serif;padding:9px 16px}
+.tf-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-bottom:16px}
+.tf-curso{display:flex;flex-direction:column;gap:4px}
+.tf-curso b{font:italic 900 40px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--accent);letter-spacing:.3px}
+.tf-curso span{font:700 14px Nunito,sans-serif;color:var(--text-dim)}
+.tf-cab .barra{margin:0;justify-content:flex-end}
+.kpis{gap:14px}
+.nota{max-width:900px}
+@media (max-width:760px){
+  header.tf-top{padding:10px 16px;gap:8px}
+  .tf-tit{font-size:22px;margin-left:2px}
+  .tf-top .pdf .mcd-solo{padding:8px 12px;font-size:13px}
+  .wrap{padding:12px 16px 40px}
+  .areas button{font-size:13px;margin-right:10px}
+  .tf-curso b{font-size:30px}
+  .tf-cab .barra{justify-content:flex-start}
+}
+html[data-modo="claro"] .tf-top{background:#FFFFFF;border-bottom-color:#E2E4E8}
+html[data-modo="claro"] .tf-tit{color:#13322C}
+html[data-modo="claro"] .tf-curso b{color:var(--ac)}
+html[data-modo="claro"] .areas{border-bottom-color:#E2E4E8}
 </style>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
+<header class="top tf-top">
+  <a class="back mc-volver" href="index.html#mis-cursos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> <span>Mis cursos</span></a>
+  <b class="tf-tit">Temas fijos</b>
+  <div class="pdf" id="pdfLugar"></div>
+</header>
 <div class="wrap">
-  <header class="top">
-    <a class="back mc-volver" href="index.html#mis-cursos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> Mis cursos</a>
-    <a class="home-btn" href="index.html" title="Ir al inicio" aria-label="Ir al inicio"><svg viewBox="0 0 24 24"><path d="M12 2.5 1.8 11.4c-.6.5-.2 1.4.6 1.4H4v8.2c0 .6.4 1 1 1h4.6v-6h4.8v6H19c.6 0 1-.4 1-1v-8.2h1.6c.8 0 1.2-.9.6-1.4z"/></svg></a>
-  </header>
-
-  <div class="hero">
-    <h1>Temas fijos</h1>
-    <p id="sub"></p>
-    <div class="pdf" id="pdfLugar"></div>
-  </div>
-
-
   <div id="contenido">
     <div class="areas" id="areas"></div>
     <div class="chips" id="chips"></div>
+    <div class="tf-cab">
+    <h1 class="tf-curso" id="sub"></h1>
     <div class="barra">
       <div class="filtro"><small>Modalidad</small><div class="seg" id="modalidad"></div></div>
       <div class="filtro"><small>Ordenar</small><div class="seg" id="orden">
@@ -199,6 +226,7 @@ html[data-modo="claro"] .vacio{border:2px dashed #CBD0D6}
         <button type="button" data-r="tiempo">Hace tiempo no viene</button>
       </div></div>
 
+    </div>
     </div>
     <div id="cuerpo"></div>
     <p class="nota">Conteo de los exámenes de admisión desde 2020-I, según la modalidad que elijas. Que un tema haya venido mucho no asegura que venga el próximo, pero te ayuda a decidir qué repasar primero.</p>
@@ -257,10 +285,10 @@ html[data-modo="claro"] .vacio{border:2px dashed #CBD0D6}
     pintarFiltros();
     var datos = D.cursos[S.curso];
     window.MC_TF = null;
-    if (!datos) { $('sub').textContent = nombre(S.curso) + ' · ' + (S.mod === 'cpu' ? 'CPU' : 'Ordinario'); $('cuerpo').innerHTML = '<div class="vacio"><b>Muy pronto</b>Estamos subiendo los temas de este curso.</div>'; return; }
+    if (!datos) { $('sub').innerHTML = '<b>' + esc(nombre(S.curso)) + '</b><span>' + (S.mod === 'cpu' ? 'CPU' : 'Ordinario') + '</span>'; $('cuerpo').innerHTML = '<div class="vacio"><b>Muy pronto</b>Estamos subiendo los temas de este curso.</div>'; return; }
     var idx = ex.map(function (_, i) { return i; });
     var N = idx.length;
-    $('sub').textContent = nombre(S.curso) + ' · ' + (S.mod === 'cpu' ? 'CPU' : 'Ordinario');
+    $('sub').innerHTML = '<b>' + esc(nombre(S.curso)) + '</b><span>' + (S.mod === 'cpu' ? 'CPU' : 'Ordinario') + ' · ' + ex.length + ' exámenes</span>';
     var temas = datos.map(function (t) {
       var veces = idx.filter(function (i) { return t[1][i] === '1'; }).length, u = t[1].lastIndexOf('1');
       return { nombre: t[0], s: t[1], veces: veces, pct: Math.round(veces * 100 / N), ultimo: u >= 0 ? ex[u] : '—', sinVenir: u >= 0 ? ULT - u : ex.length };
