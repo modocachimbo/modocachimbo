@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script>/* Modo claro (beta), igual que el inicio */(function(){var m="oscuro";try{if(localStorage.getItem("mc-modo-beta")==="claro")m="claro"}catch(e){}document.documentElement.setAttribute("data-modo",m)})();</script>
 <script>/* Dirección limpia: modocachimbo.com/perfil (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0B0818">
@@ -109,6 +110,43 @@
     .wa { margin: 6px 0 0; justify-content: center; }
   }
   @media (max-width: 380px) { .hero .pj { height: 56px; } .hero h1 { font-size: 31px; } }
+
+  /* ===== Modo claro (paleta oficial) ===== */
+  html[data-modo="claro"] { --bg: #FFFFFF; --s: #FFFFFF; --s2: #F3F4F6; --b: #E2E4E8; --l: #16A82B; --t: #13322C; --d: #5B6B67; color-scheme: light; }
+  html[data-modo="claro"] a { color: #16A82B; }
+  html[data-modo="claro"] .top { background: #FFFFFF; border-bottom-color: #E2E4E8; }
+  html[data-modo="claro"] .hero { background: radial-gradient(120% 140% at 100% 0%, rgba(22,168,43,.14), transparent 55%), linear-gradient(160deg, #F3FBF4, #FFFFFF 70%); border-color: #E2E4E8; border-bottom-color: #16A82B; }
+  html[data-modo="claro"] .hero .kick { background: #16A82B; border-color: #16A82B; color: #FFFFFF; }
+  html[data-modo="claro"] .hero h1 { color: #13322C; }
+  html[data-modo="claro"] .hero h1 em { color: #16A82B; }
+  html[data-modo="claro"] .hero p { color: #3D4F4A; }
+  html[data-modo="claro"] .hero .pj img { filter: drop-shadow(0 8px 14px rgba(19,50,44,.18)); }
+  html[data-modo="claro"] .buscar input { background: #F3F4F6; color: #13322C; border-color: #E2E4E8; }
+  html[data-modo="claro"] .buscar input:focus { border-color: #16A82B; background: #FFFFFF; }
+  html[data-modo="claro"] .buscar input::placeholder { color: #5B6B67; }
+  html[data-modo="claro"] .chips button { background: #FFFFFF; color: #3D4F4A; border-color: #E2E4E8; }
+  html[data-modo="claro"] .chips button.on { background: #16A82B; border-color: #16A82B; color: #FFFFFF; box-shadow: 0 3px 0 #0F7A1F; }
+  html[data-modo="claro"] h2.sec { color: #13322C; }
+  html[data-modo="claro"] .guia { background: #FFFFFF; border-color: #E2E4E8; box-shadow: 0 4px 12px rgba(19,50,44,.05); }
+  html[data-modo="claro"] .guia.abierta { border-color: #16A82B; border-bottom-color: #0F7A1F; }
+  html[data-modo="claro"] .gi { background: rgba(22,168,43,.10); color: #16A82B; }
+  html[data-modo="claro"] .guia h3, html[data-modo="claro"] .pasos li b, html[data-modo="claro"] .faq b { color: #13322C; }
+  html[data-modo="claro"] .pasos li { background: #F3F4F6; color: #3D4F4A; }
+  html[data-modo="claro"] .pasos li::before { background: #16A82B; color: #FFFFFF; }
+  html[data-modo="claro"] .nota { background: rgba(14,143,214,.07); border-color: rgba(14,143,214,.35); color: #13322C; }
+  html[data-modo="claro"] .nota svg { color: #0E8FD6; }
+  html[data-modo="claro"] .faq { background: #FFFFFF; border-color: #E2E4E8; }
+  html[data-modo="claro"] .faq > button { color: #13322C; }
+  html[data-modo="claro"] .faq .q { background: rgba(22,168,43,.10); color: #16A82B; }
+  html[data-modo="claro"] .faq .r { color: #3D4F4A; }
+  html[data-modo="claro"] .faq.abierta { border-color: #16A82B; }
+  html[data-modo="claro"] mark { background: rgba(255,205,0,.45); color: #13322C; }
+  html[data-modo="claro"] .vacio { background: #F3F4F6; border-color: #E2E4E8; color: #5B6B67; }
+  html[data-modo="claro"] .contacto { background: rgba(37,211,102,.08); border-color: #16A82B; }
+  html[data-modo="claro"] .contacto h3 { color: #13322C; }
+  html[data-modo="claro"] .contacto p { color: #3D4F4A; }
+  html[data-modo="claro"] .wa { color: #FFFFFF; background: #16A82B; box-shadow: 0 5px 0 #0F7A1F; }
+  html[data-modo="claro"] footer { color: #5B6B67; }
 </style>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
