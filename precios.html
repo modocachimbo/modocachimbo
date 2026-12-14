@@ -418,8 +418,9 @@
   html[data-modo="claro"] .beta { background: color-mix(in srgb, #9B4FD9 12%, #FFFFFF); color: #9B4FD9; }
   html[data-modo="claro"] .amigos { background: #F3F4F6; }
   html[data-modo="claro"] .amigos .ic { background: #0E8FD6; color: #FFFFFF; }
-  html[data-modo="claro"] .ayuda-pie { background: #16A82B; border-color: #16A82B; color: #FFFFFF; box-shadow: 0 4px 0 #0F7A1F; }
-  html[data-modo="claro"] .ayuda-pie b { color: #FFCD00; }
+  html[data-modo="claro"] .ayuda-pie { display: flex; align-items: center; gap: 10px; width: max-content; max-width: 100%; padding: 8px 18px 8px 8px; background: #FFFFFF; border: 2px solid #16A82B; border-bottom-width: 4px; color: #13322C; box-shadow: 0 4px 12px rgba(19,50,44,.08); }
+  html[data-modo="claro"] .ayuda-pie b { flex: none; white-space: nowrap; padding: 6px 12px; border-radius: 10px; background: #16A82B; color: #FFFFFF; box-shadow: 0 2px 0 #0F7A1F; }
+  @media (max-width: 600px) { html[data-modo="claro"] .ayuda-pie { width: auto; flex-direction: column; gap: 8px; padding: 10px 14px 12px; text-align: center; line-height: 1.35; text-wrap: balance; } }
 </style>
 </head>
 <body>
