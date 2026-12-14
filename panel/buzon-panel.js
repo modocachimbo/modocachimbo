@@ -11,8 +11,20 @@
    Datos: supabase/202-buzon.sql (buzon_enviar, buzon_enviados, buzon_quitar).
    Regalos (Panel → Regalos) y compras (Panel → Yape) llegan solos a Sistema.
    ========================================================= */
-const BZ = { para: 'todos', tab: 'aviso', premio: '', cant: 50, dias: 30, enviando: false, seguro: false, lista: null };
-const BZ_PREMIOS = { '': ['Sin premio', ''], xp: ['XP', '#FFC800', [50, 100, 250, 500]], corazones: ['Corazones', '#FF4B5E', [1, 3, 5, 10]], diamantes: ['Diamantes', '#C64DF0', [20, 50, 100, 300]], rayos: ['Rayos', '#2FA8FF', [10, 20, 50, 100]] };
+const BZ = { para: 'todos', tab: 'aviso', premio: '', cant: 50, dias: 30, items: [], enviando: false, seguro: false, lista: null };
+// Los mismos regalos de Panel → Regalos (regalos-panel.js): [nombre, color, opciones [valor, texto], unidad]
+const BZ_PREMIOS = {
+  '': ['Sin premio', ''],
+  xp: ['XP', '#FFC800', [[50, '+50'], [100, '+100'], [250, '+250'], [500, '+500']], 'XP'],
+  corazones: ['Corazones', '#FF4B5E', [[1, '+1'], [3, '+3'], [5, '+5'], [10, '+10']], 'corazones'],
+  infinito: ['Infinitos', '#CE82FF', [[1, '1 hora'], [24, '1 día'], [72, '3 días'], [168, '7 días'], [720, '30 días']], 'h de corazones ∞'],
+  diamantes: ['Diamantes', '#C64DF0', [[20, '+20'], [50, '+50'], [100, '+100'], [300, '+300']], 'diamantes'],
+  rayos: ['Rayos', '#2FA8FF', [[10, '+10'], [20, '+20'], [50, '+50'], [100, '+100']], 'rayos'],
+  ticket: ['Tickets de sala', '#C6E000', [[1, '+1'], [3, '+3'], [5, '+5'], [10, '+10']], 'tickets'],
+  item: ['Ítems de colección', '#1CB0F6']
+};
+const BZ_ESP = { racha: 'Banner', avatar: 'Foto de perfil', pines: 'Pin', marco: 'Marco', cuadro: 'Cuadro de racha', titulo: 'Título', buho: 'Búho', escena: 'Escenario' };
+const BZ_REGALO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>';
 
 (function estilosBuzon() {
   const st = document.createElement('style');
@@ -52,6 +64,15 @@ const BZ_PREMIOS = { '': ['Sin premio', ''], xp: ['XP', '#FFC800', [50, 100, 250
   .bz-fc svg { width: 36px; height: 36px; margin-bottom: 8px; }
   .bz-fc b { position: absolute; right: 5px; bottom: 6px; font: 900 13px Nunito, sans-serif; color: #fff; text-shadow: 0 1px 0 #000, 0 0 4px #000; }
   .bz-ob { margin-left: auto; padding: 10px 20px; background: var(--accent); color: #141400; font: italic 900 17px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%); border-radius: 3px; }
+  .bz-reg { display: flex; align-items: center; gap: 8px; margin: 18px 0 8px; }
+  .bz-reg svg { width: 18px; height: 18px; color: #A99FC8; flex: none; }
+  .bz-reg .fld { margin: 0; }
+  .bz-reg a { margin-left: auto; font: 800 12px Nunito, sans-serif; color: #7FD7FF; text-decoration: none; white-space: nowrap; }
+  .bz-items { margin-top: 10px; }
+  .bz-items .rg-it i { background-size: cover; }
+  .bz-fc.it { background: #16122e center/cover; box-shadow: inset 0 -4px 0 var(--pc), inset 0 -40px 30px -20px rgba(0,0,0,.6); }
+  .bz-fc.it b { font-size: 10.5px; left: 4px; right: 4px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bz-fcs { display: flex; flex-wrap: wrap; gap: 8px; }
   .bz-env { margin-top: 26px; }
   .bz-env h3 { font: 900 17px Nunito, sans-serif; margin: 0 0 10px; }
   .bz-it { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border: 2px solid #2A2346; border-radius: 14px; background: var(--surface); margin-bottom: 8px; }
@@ -75,10 +96,25 @@ const BZ_ICO = {
   xp: '<svg viewBox="0 0 24 24"><path d="M13.5 2 4 13.5h7L9.5 22 20 9.5h-7z" fill="#FFC800" stroke="#B07800" stroke-width="1.2" stroke-linejoin="round"/></svg>',
   rayos: '<svg viewBox="0 0 24 24"><path d="M13.5 2 4 13.5h7L9.5 22 20 9.5h-7z" fill="#2FA8FF" stroke="#0E4BB0" stroke-width="1.2" stroke-linejoin="round"/></svg>',
   corazones: '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="#FF4B5E" stroke="#A01828" stroke-width="1.2"/></svg>',
-  diamantes: '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="#C64DF0" stroke="#6A1A8A" stroke-width="1.2" stroke-linejoin="round"/></svg>'
+  diamantes: '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="#C64DF0" stroke="#6A1A8A" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+  infinito: '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="#CE82FF" stroke="#6A2A9A" stroke-width="1.2"/></svg>',
+  ticket: '<svg viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" fill="#C6E000" stroke="#5E7000" stroke-width="1.2"/></svg>'
 };
 const BZ_CLIP = '<svg class="clip" viewBox="0 0 40 90" aria-hidden="true"><path d="M27 20V68a9 9 0 0 1-18 0V14a6 6 0 0 1 12 0v50a3 3 0 0 1-6 0V22" fill="none" stroke="#9A95AE" stroke-width="3.4" stroke-linecap="round"/></svg>';
-function bzNom(t) { return t === 'xp' ? 'XP' : BZ_PREMIOS[t][0].toLowerCase(); }
+function bzNom(t) { return (BZ_PREMIOS[t] || [])[3] || ''; }
+function bzCantTxt(t, n) { return t === 'infinito' ? '∞ ' + (n % 24 ? n + ' h' : n / 24 + (n === 24 ? ' día' : ' días')) : 'x' + n; }
+function bzItem(id) { return (BZ.catalogo || []).find(i => i.id === id); }
+function bzImg(i) { return i && i.img ? (/^https:/.test(i.img) ? i.img : '../' + i.img.replace(/^\//, '')) : ''; }
+// Ítems de Mi colección (los mismos que se regalan en Panel → Regalos)
+async function bzCatalogo() {
+  if (BZ.catalogo) return;
+  if (typeof RG !== 'undefined' && RG.items) { BZ.catalogo = RG.items; return; }
+  try {
+    const c = await MCAuth.listo;
+    const r = await c.from('coleccion_item').select('id,espacio,nom,img,regla,visible').not('nom', 'is', null).order('creado', { ascending: false });
+    BZ.catalogo = (!r.error && r.data) || [];
+  } catch (e) { BZ.catalogo = []; }
+}
 function bzFecha(f) { return new Date(f).toLocaleString('es-PE', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); }
 
 function cargarBuzon() {
@@ -102,9 +138,10 @@ function pintarBuzonForm() {
       <label class="fld">Mensaje <span class="hint" style="text-transform:none;letter-spacing:0">escribe {nombre} y saldrá el nombre de cada alumno · deja una línea en blanco para separar párrafos</span></label>
       <textarea class="inp bz-tx" id="bzTx" maxlength="2000" placeholder="Hola, {nombre}:&#10;&#10;Escribe aquí tu aviso, felicitación o recordatorio."></textarea>
       <div class="bz-cuenta" id="bzCuenta">0/2000</div>
-      <label class="fld">Premio que trae <span class="hint" style="text-transform:none;letter-spacing:0">el alumno lo reclama con «Obtener» antes de que venza</span></label>
+      <div class="bz-reg">${BZ_REGALO}<label class="fld">Regalo que trae <span class="hint" style="text-transform:none;letter-spacing:0">los mismos de la pestaña Regalos · el alumno lo reclama con «Obtener» antes de que venza</span></label></div>
       ${seg('premio', Object.keys(BZ_PREMIOS).map(k => [k, BZ_PREMIOS[k][0], BZ_PREMIOS[k][1]]))}
       <div class="bz-fila" id="bzCantFila" hidden><div class="bz-seg" id="bzCants"></div><input class="inp" id="bzCant" type="number" min="1" max="10000" style="width:110px"></div>
+      <div class="bz-items" id="bzItems" hidden></div>
       <label class="fld">Enlace <span class="hint" style="text-transform:none;letter-spacing:0">opcional · sale un botón «Ir ahora»</span></label>
       <input class="inp" id="bzEnlace" maxlength="300" placeholder="Ej.: /simulacro o https://…">
       <label class="fld">Vence <span class="hint" style="text-transform:none;letter-spacing:0">después desaparece y el premio no reclamado se pierde</span></label>
@@ -118,13 +155,23 @@ function pintarBuzonForm() {
   f.addEventListener('click', e => {
     const b = e.target.closest('.bz-seg button'); if (!b) return;
     const k = b.parentNode.dataset.k;
-    if (k) { BZ[k] = k === 'dias' ? +b.dataset.v : b.dataset.v; if (k === 'premio' && BZ.premio) BZ.cant = BZ_PREMIOS[BZ.premio][2][1]; }
+    if (k) {
+      BZ[k] = k === 'dias' ? +b.dataset.v : b.dataset.v;
+      if (k === 'premio' && BZ.premio && BZ.premio !== 'item') BZ.cant = BZ_PREMIOS[BZ.premio][2][1][0];
+      if (k === 'premio' && BZ.premio === 'item') bzCatalogo().then(() => bzRefrescar());
+    }
     else if (b.dataset.cant) BZ.cant = +b.dataset.cant;
     BZ.seguro = false; bzRefrescar();
   });
   f.addEventListener('input', e => { if (e.target.id === 'bzCant') BZ.cant = Math.max(0, +e.target.value || 0); BZ.seguro = false; bzRefrescar(e.target.id === 'bzCant'); });
+  f.addEventListener('click', e => {
+    const it = e.target.closest('[data-bzi]'); if (!it) return;
+    const id = it.dataset.bzi, k = BZ.items.indexOf(id);
+    if (k >= 0) BZ.items.splice(k, 1); else if (BZ.items.length < 12) BZ.items.push(id);
+    BZ.seguro = false; bzRefrescar();
+  });
   f.addEventListener('submit', e => { e.preventDefault(); bzEnviar(); });
-  $('bzLimpiar').addEventListener('click', () => { ['bzTit', 'bzTx', 'bzEnlace', 'bzCod'].forEach(id => $(id).value = ''); Object.assign(BZ, { para: 'todos', tab: 'aviso', premio: '', dias: 30, seguro: false }); $('bzMsg').textContent = ''; bzRefrescar(); });
+  $('bzLimpiar').addEventListener('click', () => { ['bzTit', 'bzTx', 'bzEnlace', 'bzCod'].forEach(id => $(id).value = ''); Object.assign(BZ, { para: 'todos', tab: 'aviso', premio: '', dias: 30, items: [], seguro: false }); $('bzMsg').textContent = ''; bzRefrescar(); });
   bzRefrescar();
 }
 
@@ -135,10 +182,21 @@ function bzRefrescar(sinCant) {
   cod.placeholder = BZ.para === 'clan' ? 'Ej.: K7PX' : 'Ej.: 12345';
   cod.inputMode = BZ.para === 'clan' ? 'text' : 'numeric';
   $('bzCodHint').textContent = BZ.para === 'clan' ? 'Código del clan (4 letras, sale en su sala). Llega a los que están en el clan.' : 'ID del alumno (5 números, sale en su tarjeta de jugador).';
-  $('bzCantFila').hidden = !BZ.premio;
-  if (BZ.premio) {
-    $('bzCants').innerHTML = BZ_PREMIOS[BZ.premio][2].map(n => `<button type="button" data-cant="${n}" class="${BZ.cant === n ? 'on' : ''}">+${n}</button>`).join('');
+  const esItem = BZ.premio === 'item';
+  $('bzCantFila').hidden = !BZ.premio || esItem;
+  if (BZ.premio && !esItem) {
+    $('bzCants').innerHTML = BZ_PREMIOS[BZ.premio][2].map(([v, l]) => `<button type="button" data-cant="${v}" class="${BZ.cant === v ? 'on' : ''}">${l}</button>`).join('');
+    $('bzCant').placeholder = BZ.premio === 'infinito' ? 'Horas' : 'Otro';
     if (!sinCant) $('bzCant').value = BZ.cant;
+  }
+  const bi = $('bzItems');
+  bi.hidden = !esItem;
+  if (esItem) {
+    const lista = (BZ.catalogo || []).filter(i => i.visible !== false || (i.regla || {}).tipo === 'regalo');
+    bi.innerHTML = !BZ.catalogo ? '<div class="loader">Cargando ítems…</div>' : lista.length
+      ? `<label class="fld" style="margin-top:4px">Elige uno o varios <small style="text-transform:none;letter-spacing:0">${BZ.items.length ? '· ' + BZ.items.length + (BZ.items.length === 1 ? ' elegido' : ' elegidos') + ' (máx. 12)' : '(máx. 12)'}</small></label>
+        <div class="rg-items">${lista.map(i => `<button class="rg-it${BZ.items.includes(i.id) ? ' on' : ''}" type="button" data-bzi="${bzEsc(i.id)}"><i${bzImg(i) ? ` style="background-image:url('${bzEsc(bzImg(i))}')"` : ''}></i><b>${bzEsc(i.nom)}</b><small>${bzEsc(BZ_ESP[i.espacio] || i.espacio)}${(i.regla || {}).tipo === 'regalo' ? ' · solo regalo' : ''}</small></button>`).join('')}</div>`
+      : '<p class="hint">Aún no hay ítems subidos en Recursos.</p>';
   }
   $('bzCuenta').textContent = $('bzTx').value.length + '/2000';
   const env = $('bzEnviar');
@@ -149,10 +207,18 @@ function bzRefrescar(sinCant) {
   $('bzPrev').innerHTML = `<div class="bz-prev-cab disp"><span class="${BZ.tab === 'aviso' ? 'on' : ''}">Avisos</span><span class="${BZ.tab === 'sistema' ? 'on' : ''}">Sistema</span><em>Correo</em></div>
     <div class="bz-prev-hint">Así lo ve el alumno</div>
     <div class="bz-carta">${BZ_CLIP}<h3 class="disp">${bzEsc(tit || 'Título del mensaje')}</h3>
-    <div class="de">De: <b>Modo Cachimbo</b> · Ahora${BZ.premio ? ` · <i>Vence en ${BZ.dias} días</i>` : ''}</div>
+    <div class="de">De: <b>Modo Cachimbo</b> · Ahora${bzTrae() ? ` · <i>Vence en ${BZ.dias} días</i>` : ''}</div>
     <div class="tx">${bzTexto(tx) || '<p style="color:#8a85a0">Aquí sale tu mensaje.</p>'}</div>
     ${en ? '<span class="ir">Ir ahora ›</span>' : ''}
-    ${BZ.premio ? `<div class="bz-adj"><span class="bz-fc" style="--pc:${P[1]}">${BZ_ICO[BZ.premio] || ''}<b>x${BZ.cant || 0}</b></span><span class="bz-ob disp">Obtener</span></div>` : ''}</div>`;
+    ${bzTrae() ? `<div class="bz-adj"><div class="bz-fcs">${esItem
+      ? BZ.items.map(id => { const i = bzItem(id); return `<span class="bz-fc it" style="--pc:${P[1]};background-image:url('${bzEsc(bzImg(i))}')"><b>${bzEsc(i ? i.nom : id)}</b></span>`; }).join('')
+      : `<span class="bz-fc" style="--pc:${P[1]}">${BZ_ICO[BZ.premio] || ''}<b>${bzCantTxt(BZ.premio, BZ.cant || 0)}</b></span>`}</div><span class="bz-ob disp">Obtener</span></div>` : ''}</div>`;
+}
+function bzTrae() { return BZ.premio === 'item' ? BZ.items.length > 0 : !!BZ.premio; }
+function bzRegaloTxt(p, items) {
+  if (!p) return '';
+  if (p.tipo === 'item') { const n = (items || []).length; return n === 1 ? ((bzItem(items[0]) || {}).nom || 'Ítem') : n + ' ítems'; }
+  return p.tipo === 'infinito' ? bzCantTxt('infinito', p.cantidad) + ' corazones' : '+' + p.cantidad + ' ' + bzNom(p.tipo);
 }
 
 async function bzEnviar() {
@@ -161,24 +227,25 @@ async function bzEnviar() {
   msg.style.color = '#FF6E6E';
   if (!tit) { msg.textContent = 'Falta el título.'; $('bzTit').focus(); return; }
   if (BZ.para !== 'todos' && !cod) { msg.textContent = BZ.para === 'clan' ? 'Falta el código del clan.' : 'Falta el ID del alumno.'; $('bzCod').focus(); return; }
-  if (BZ.premio && !(BZ.cant >= 1 && BZ.cant <= 10000)) { msg.textContent = 'La cantidad del premio va de 1 a 10000.'; return; }
+  if (BZ.premio === 'item' && !BZ.items.length) { msg.textContent = 'Elige al menos un ítem de colección.'; return; }
+  if (BZ.premio && BZ.premio !== 'item' && !(BZ.cant >= 1 && BZ.cant <= 10000)) { msg.textContent = 'La cantidad del premio va de 1 a 10000.'; return; }
   // Primer clic: pide confirmar (sobre todo para «Todos»)
   if (!BZ.seguro) { BZ.seguro = true; msg.textContent = ''; bzRefrescar(); return; }
   BZ.enviando = true; msg.style.color = ''; msg.textContent = 'Enviando…';
   try {
     const c = await MCAuth.listo;
     const r = await c.rpc('buzon_enviar', { p_titulo: tit, p_cuerpo: tx, p_destino: BZ.para, p_codigo: BZ.para === 'todos' ? null : cod,
-      p_premio_tipo: BZ.premio || null, p_premio_cant: BZ.premio ? BZ.cant : null, p_dias: BZ.dias || null, p_tipo: BZ.tab, p_enlace: $('bzEnlace').value.trim() || null });
+      p_premio_tipo: BZ.premio || null, p_premio_cant: BZ.premio && BZ.premio !== 'item' ? BZ.cant : null, p_items: BZ.premio === 'item' ? BZ.items : null, p_dias: BZ.dias || null, p_tipo: BZ.tab, p_enlace: $('bzEnlace').value.trim() || null });
     if (r.error) throw r.error;
     ['bzTit', 'bzTx', 'bzEnlace'].forEach(id => $(id).value = '');
-    BZ.seguro = false; bzRefrescar();
+    BZ.seguro = false; BZ.items = []; bzRefrescar();
     msg.style.color = '#9BE15D'; msg.textContent = '¡Enviado! Ya está en el Correo.';
     if (typeof toast === 'function') toast('Mensaje enviado al Correo');
     bzCargarEnviados();
   } catch (e) {
     BZ.seguro = false; bzRefrescar();
     msg.style.color = '#FF6E6E';
-    msg.textContent = /function|does not exist/i.test(e.message || '') ? 'Falta correr supabase/202-buzon.sql en Supabase.' : (e.message || 'No se pudo enviar.');
+    msg.textContent = /function|does not exist|premio_tipo_check/i.test(e.message || '') ? 'Falta correr supabase/204-correo-regalos.sql en Supabase.' : (e.message || 'No se pudo enviar.');
   }
   BZ.enviando = false;
 }
@@ -195,10 +262,11 @@ async function bzCargarEnviados() {
     return;
   }
   if (!BZ.lista.length) { caja.innerHTML = '<p class="hint">Aún no enviaste mensajes.</p>'; return; }
+  if (BZ.lista.some(m => m.items) && !BZ.catalogo) { await bzCatalogo(); }
   caja.innerHTML = BZ.lista.map(m => {
     const P = m.premio && BZ_PREMIOS[m.premio.tipo];
     return `<div class="bz-it"><div><b>${bzEsc(m.titulo)}</b>
-      <small><span class="bz-tag">${m.tipo === 'aviso' ? 'Avisos' : 'Sistema'}</span><span class="bz-tag">${m.destino === 'todos' ? 'Todos' : m.destino === 'alumno' ? 'Alumno ' + bzEsc(m.para || '') : 'Clan ' + bzEsc(m.para || '')}</span>${P ? `<span class="bz-tag" style="color:${P[1]}">+${m.premio.cantidad} ${bzNom(m.premio.tipo)}</span>` : ''}${bzFecha(m.creado)}${' · vence el ' + bzFecha(m.vence || new Date(new Date(m.creado).getTime() + 30 * 864e5))}</small></div>
+      <small><span class="bz-tag">${m.tipo === 'aviso' ? 'Avisos' : 'Sistema'}</span><span class="bz-tag">${m.destino === 'todos' ? 'Todos' : m.destino === 'alumno' ? 'Alumno ' + bzEsc(m.para || '') : 'Clan ' + bzEsc(m.para || '')}</span>${P ? `<span class="bz-tag" style="color:${P[1]}">${bzEsc(bzRegaloTxt(m.premio, m.items))}</span>` : ''}${bzFecha(m.creado)}${' · vence el ' + bzFecha(m.vence || new Date(new Date(m.creado).getTime() + 30 * 864e5))}</small></div>
       <div class="n"><b>${m.leidos}</b> lo leyeron${P ? `<br><b>${m.recogidos}</b> recogieron` : ''}</div>
       <button class="btn-ghost" type="button" data-bz-quitar="${m.id}">Quitar</button></div>`;
   }).join('');

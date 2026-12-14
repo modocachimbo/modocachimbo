@@ -137,7 +137,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 ## Panel (panel/)
 - panel/index.html — Panel admin (menú y permisos) · panel/vista-alumno.html — vista previa del alumno
 - agenda-panel.js: Agenda (Alumnos) · alertas-panel.js: Alertas · alumnos-panel.js: Alumnos (cuentas de Supabase)
-- anuncios-panel.js: Anuncios flotantes (Web) · avance-panel.js: Avance del ciclo (Contenido) · biblioteca-panel.js: Biblioteca · buzon-panel.js: Correo (Web, solo admin): mensaje a todos, un alumno o un clan, pestaña Avisos o Sistema, premio opcional que el alumno reclama con «Obtener», vence en 7/15/30 días (30 por defecto); vista previa igual a la carta del Correo; lista de enviados con fecha de vencimiento
+- anuncios-panel.js: Anuncios flotantes (Web) · avance-panel.js: Avance del ciclo (Contenido) · biblioteca-panel.js: Biblioteca · buzon-panel.js: Correo (Web; pestañas Mensajes y Regalos, Regalos ya no sale aparte en el menú; ayudantes con permiso Regalos solo ven Regalos): mensaje a todos, un alumno o un clan, pestaña Avisos o Sistema, regalo opcional (los mismos de Regalos: XP, corazones, infinitos, diamantes, rayos, tickets o varios ítems de colección) que el alumno reclama con «Obtener», vence en 7/15/30 días (30 por defecto); vista previa igual a la carta del Correo; lista de enviados con fecha de vencimiento
 - ciclos-panel.js: Ciclos académicos (Contenido) · clanes-panel.js: Clanes (solo administradores) · codigos-panel.js: Códigos de acceso
 - cursos-panel.js: Cursos (crear, editar, ordenar, ocultar, años, Repaso y Fijas) · descargas-panel.js: Descargas PDF · equipo-panel.js: Ayudantes e Historial (solo el administrador) · familia-panel.js: Familia (Web, solo admin): proyecto, CEO con foto, ciclos académicos, cachimbos con fotos (o Nova/Astra; los ya llenos salen como tarjetas chicas con lápiz para editar, «Agregar cachimbo» arriba junto a los ciclos), vista previa, «Limpiar» por fila y «Cancelar cambios» (vuelve a lo guardado y borra fotos no guardadas); en celular, barra de guardar fija abajo
 - examen-panel.js: Subir examen (Ordinario, CPU, Examen de control) y Mover examen (Editar → Examen); «Agregar» ordena por número de pregunta · fecha-panel.js: Calendario propio para los campos de fecha · ficha-panel.js: Ficha del alumno y Por vencer (Alumnos)
@@ -146,7 +146,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - musica-panel.js: Subir música · notificaciones-panel.js: Notificaciones push (Web) · novedades-panel.js: Avisos de temas y cursos nuevos
 - ojo-claves-panel.js: Editar preguntas: caja «Ojo de claves (Modo estudio)» · pausa-panel.js: Mantenimiento de la web · perfil-panel.js: Perfil del alumno
 - planes-panel.js: Planes y precios (Web) — solo admin · practica-panel.js: Ajustes de la práctica (Cursos) · prompt-ia.js: "Copiar prompt para IA"
-- recursos-panel.js: Recursos · referidos-panel.js: Referidos («Invita a 5», BETA) · regalos-panel.js: Regalos
+- recursos-panel.js: Recursos · referidos-panel.js: Referidos («Invita a 5», BETA) · regalos-panel.js: Regalos (se abre dentro de Correo → Regalos)
 - reporte-descarga.js: Reportes: descargar la lista filtrada (todo o por curso) en PDF o en P · reportes-alumno.js: Estado de los reportes en "Mi perfil" del alumno · resenas-panel.js: Reseñas
 - simulacro-panel.js: Top 10 semanal del Simulacro (Alumnos) · subir.js: Subir tema · tarjetas-panel.js: Flashcards del profesor (Editar → tema → Tarjetas)
 - temas-fijos-panel.js: Temas fijos · tematicas-panel.js: Temáticas · teoria-panel.js: Teoría interactiva (CPU)
@@ -175,5 +175,6 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 - 201: ofertas y preventa de Planes/PDF sin redondeo a .90 (yape_plan_precio)
 - 202: Buzón (buzon_mensajes, buzon_estado; regalos y compras dejan su mensaje con triggers; buzon_enviar, buzon_recoger…)
 - 203: Correo: todo mensaje vence a los 30 días (o en su «vence» del panel); buzon_mios manda vence
+- 204: Correo: el regalo de un mensaje del panel puede ser infinitos, tickets o ítems de colección (p_items); se entregan al «Obtener»
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
