@@ -182,6 +182,10 @@
   .foto-caja { width: min(420px, 100%); text-align: center; }
   .foto-caja img { width: 100%; border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
   .foto-caja .bt { display: flex; gap: 10px; margin-top: 12px; }
+  /* Modo claro de la ventana de la foto (igual que en Duelos): Compartir verde hoja, Descargar blanco */
+  html[data-modo="claro"] .foto-fondo { background: rgba(19,50,44,.6); }
+  html[data-modo="claro"] .foto-caja .cb { background: #FFFFFF; color: #13322C; border: 2px solid #E2E4E8; border-bottom-width: 5px; }
+  html[data-modo="claro"] .foto-caja .cb.comp { background: #16A82B; color: #FFFFFF; border-color: #0F7A1F; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #241d44; border: 1.5px solid #3a3266; padding: 12px 18px; border-radius: 14px; font-weight: 900; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,.5); max-width: 92vw; }
   /* ===== Sala de espera: arena con el búho de cada jugador, un lado por clan (como la del duelo) ===== */
   .arena { --lima: #C6E000; --dim: #A99FC8; --bh0: 150px; position: relative; margin: 0 0 14px; border-radius: 24px; overflow: hidden; text-align: center; border: 2px solid #2a2350; border-bottom-width: 5px;
@@ -616,12 +620,17 @@
     var W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; var c = cv.getContext('2d');
     return (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { return Promise.all([svgImg(K.escudo(a)), svgImg(K.escudo(b))]); }).then(function (E) {
       var ga = a.color || '#C6E000', gb = b.color || '#1CB0F6', gan = g === a.id ? a : g === b.id ? b : null;
+      // En modo claro la foto sale clara con la paleta oficial (como en Duelos); en oscuro, como siempre
+      var CL = document.documentElement.getAttribute('data-modo') === 'claro';
+      var P = CL ? { lima: '#16A82B', oro: '#16A82B', texto: '#13322C', tenue: '#5B6B67', pie: '#5B6B67', tinte: '33', vsBrillo: null, tarjeta: '#FFFFFF', tarjetaBorde: 'rgba(22,168,43,.5)', pts: '#0F7A1F', rayo: 'rgba(255,205,0,.16)' }
+        : { lima: '#C6E000', oro: '#FFC800', texto: '#FFFFFF', tenue: '#A99FC8', pie: '#6F6690', tinte: '66', vsBrillo: 'rgba(198,224,0,.7)', tarjeta: 'rgba(255,255,255,.06)', tarjetaBorde: 'rgba(255,200,0,.5)', pts: '#FFC800', rayo: 'rgba(255,215,80,.07)' };
       // Fondo
-      c.fillStyle = '#0B0818'; c.fillRect(0, 0, W, H);
-      var r1 = c.createRadialGradient(250, 520, 20, 250, 520, 520); r1.addColorStop(0, ga + '66'); r1.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = r1; c.fillRect(0, 0, W, H);
-      var r2 = c.createRadialGradient(830, 520, 20, 830, 520, 520); r2.addColorStop(0, gb + '66'); r2.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = r2; c.fillRect(0, 0, W, H);
+      if (CL) { var fg = c.createLinearGradient(0, 0, 0, H); fg.addColorStop(0, '#FFFFFF'); fg.addColorStop(.55, '#F6F7F8'); fg.addColorStop(1, '#EEF0F2'); c.fillStyle = fg; } else c.fillStyle = '#0B0818';
+      c.fillRect(0, 0, W, H);
+      var r1 = c.createRadialGradient(250, 520, 20, 250, 520, 520); r1.addColorStop(0, ga + P.tinte); r1.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = r1; c.fillRect(0, 0, W, H);
+      var r2 = c.createRadialGradient(830, 520, 20, 830, 520, 520); r2.addColorStop(0, gb + P.tinte); r2.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = r2; c.fillRect(0, 0, W, H);
       // Rayos de luz detrás del ganador
-      if (gan) { c.save(); c.translate(gan === a ? 250 : 830, 520); for (var k = 0; k < 16; k++) { c.rotate(Math.PI / 8); c.fillStyle = 'rgba(255,215,80,.07)'; c.beginPath(); c.moveTo(0, 0); c.lineTo(-60, -700); c.lineTo(60, -700); c.closePath(); c.fill(); } c.restore(); }
+      if (gan) { c.save(); c.translate(gan === a ? 250 : 830, 520); for (var k = 0; k < 16; k++) { c.rotate(Math.PI / 8); c.fillStyle = P.rayo; c.beginPath(); c.moveTo(0, 0); c.lineTo(-60, -700); c.lineTo(60, -700); c.closePath(); c.fill(); } c.restore(); }
       function txt(t, x, y, font, col, al, sombra) { c.font = font; c.textAlign = al || 'center'; c.fillStyle = col; if (sombra) { c.shadowColor = sombra; c.shadowBlur = 40; } c.fillText(t, x, y); c.shadowBlur = 0; }
       function ajusta(t, max, size, base) { var s = size; c.font = base.replace('{s}', s); while (c.measureText(t).width > max && s > 20) { s -= 2; c.font = base.replace('{s}', s); } return base.replace('{s}', s); }
       var D = '"Barlow Condensed", Impact, sans-serif', N = 'Nunito, sans-serif';
@@ -629,31 +638,31 @@
       function corona(cx, base) { c.save(); c.translate(cx, base); c.fillStyle = '#FFC800'; c.strokeStyle = '#8a5a00'; c.lineWidth = 5; c.lineJoin = 'round'; c.shadowColor = 'rgba(255,200,0,.6)'; c.shadowBlur = 24;
         c.beginPath(); c.moveTo(-60, 0); c.lineTo(-68, -62); c.lineTo(-32, -30); c.lineTo(0, -78); c.lineTo(32, -30); c.lineTo(68, -62); c.lineTo(60, 0); c.closePath(); c.fill(); c.shadowBlur = 0; c.stroke();
         c.fillStyle = '#8a5a00'; c.fillRect(-60, 4, 120, 14); [-68, 0, 68].forEach(function (x, i) { c.fillStyle = '#FFF3B0'; c.beginPath(); c.arc(x, i === 1 ? -82 : -66, 9, 0, 7); c.fill(); }); c.restore(); }
-      function estrella(cx, cy, r) { c.save(); c.fillStyle = '#C6E000'; c.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } c.closePath(); c.fill(); c.restore(); }
-      txt('MODO CACHIMBO · SALA DE CLAN', W / 2, 92, 'italic 900 38px ' + D, '#C6E000');
+      function estrella(cx, cy, r) { c.save(); c.fillStyle = P.lima; c.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } c.closePath(); c.fill(); c.restore(); }
+      txt('MODO CACHIMBO · SALA DE CLAN', W / 2, 92, 'italic 900 38px ' + D, P.lima);
       var tit = gan ? (yo && yo.clan === gan.id ? '¡VICTORIA!' : '¡GANÓ ' + gan.nombre.toUpperCase() + '!') : '¡EMPATE!';
-      txt(tit, W / 2, 230, ajusta(tit, 960, 150, 'italic 900 {s}px ' + D), gan ? '#FFC800' : '#FFFFFF', 'center', gan ? 'rgba(255,200,0,.6)' : null);
+      txt(tit, W / 2, 230, ajusta(tit, 960, 150, 'italic 900 {s}px ' + D), gan ? P.oro : P.texto, 'center', gan && !CL ? 'rgba(255,200,0,.6)' : null);
       // Escudos
       [[a, E[0], 250], [b, E[1], 830]].forEach(function (x) {
         var es = x[0] === gan, w = es ? 300 : 240, h = w * 1.13;
         c.globalAlpha = gan && !es ? .55 : 1; if (x[1]) c.drawImage(x[1], x[2] - w / 2, 520 - h / 2 - 20, w, h); c.globalAlpha = 1;
-        txt(x[0].nombre.toUpperCase(), x[2], 760, ajusta(x[0].nombre.toUpperCase(), 420, 52, 'italic 900 {s}px ' + D), '#FFFFFF');
+        txt(x[0].nombre.toUpperCase(), x[2], 760, ajusta(x[0].nombre.toUpperCase(), 420, 52, 'italic 900 {s}px ' + D), P.texto);
         txt(String(prom(x[0])), x[2], 870, 'italic 900 110px ' + D, x[0].color || '#fff');
-        txt('PROMEDIO', x[2], 912, '900 26px ' + N, '#A99FC8');
+        txt('PROMEDIO', x[2], 912, '900 26px ' + N, P.tenue);
         if (es) corona(x[2], 300);
       });
-      txt('VS', W / 2, 545, 'italic 900 110px ' + D, '#FFFFFF', 'center', 'rgba(198,224,0,.7)');
+      txt('VS', W / 2, 545, 'italic 900 110px ' + D, P.texto, 'center', P.vsBrillo);
       // Tarjeta del jugador
-      c.fillStyle = 'rgba(255,255,255,.06)'; c.strokeStyle = 'rgba(255,200,0,.5)'; c.lineWidth = 3;
+      c.fillStyle = P.tarjeta; c.strokeStyle = P.tarjetaBorde; c.lineWidth = 3;
       c.beginPath(); if (c.roundRect) c.roundRect(110, 980, 860, 200, 32); else c.rect(110, 980, 860, 200); c.fill(); c.stroke();
       var me = (S.jugadores || []).filter(function (j) { return j.yo; })[0];
       var L = (S.jugadores || []).slice().sort(function (x, y) { return y.puntos - x.puntos; }), mvp = L[0];
-      txt(me ? (me.apodo || 'Yo').toUpperCase() : 'MVP: ' + ((mvp && mvp.apodo) || '').toUpperCase(), W / 2, 1050, 'italic 900 56px ' + D, '#FFFFFF');
-      txt(me ? me.puntos + ' pts · ' + me.aciertos + ' de ' + S.n + ' aciertos' + (yo && yo.premio ? ' · +' + yo.premio + ' XP' : '') : '', W / 2, 1105, '900 34px ' + N, '#FFC800');
-      if (mvp && me && mvp.yo) { txt('MVP DE LA SALA', W / 2 + 26, 1155, 'italic 900 38px ' + D, '#C6E000'); c.font = 'italic 900 38px ' + D; estrella(W / 2 - c.measureText('MVP DE LA SALA').width / 2 - 8, 1142, 22); }
-      else txt(S.titulo + ' · ' + S.n + ' preguntas', W / 2, 1155, '800 28px ' + N, '#A99FC8');
-      txt('modocachimbo.com', W / 2, 1270, '900 30px ' + N, '#6F6690');
-      var f = new Date(); txt(f.toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' }), W / 2, 1310, '700 24px ' + N, '#6F6690');
+      txt(me ? (me.apodo || 'Yo').toUpperCase() : 'MVP: ' + ((mvp && mvp.apodo) || '').toUpperCase(), W / 2, 1050, 'italic 900 56px ' + D, P.texto);
+      txt(me ? me.puntos + ' pts · ' + me.aciertos + ' de ' + S.n + ' aciertos' + (yo && yo.premio ? ' · +' + yo.premio + ' XP' : '') : '', W / 2, 1105, '900 34px ' + N, P.pts);
+      if (mvp && me && mvp.yo) { txt('MVP DE LA SALA', W / 2 + 26, 1155, 'italic 900 38px ' + D, P.lima); c.font = 'italic 900 38px ' + D; estrella(W / 2 - c.measureText('MVP DE LA SALA').width / 2 - 8, 1142, 22); }
+      else txt(S.titulo + ' · ' + S.n + ' preguntas', W / 2, 1155, '800 28px ' + N, P.tenue);
+      txt('modocachimbo.com', W / 2, 1270, '900 30px ' + N, P.pie);
+      var f = new Date(); txt(f.toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' }), W / 2, 1310, '700 24px ' + N, P.pie);
       return new Promise(function (ok) { cv.toBlob(function (bl) { ok(bl); }, 'image/png'); });
     });
   }
