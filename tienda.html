@@ -71,6 +71,7 @@
 
   h2 { font: italic 900 26px var(--display); text-transform: uppercase; margin: 22px 0 14px; display: flex; align-items: baseline; gap: 10px; }
   h2 small { font: 800 13px var(--cuerpo); color: var(--text-faint); text-transform: none; }
+  .lay h2::after { content: ""; flex: 1; align-self: center; height: 2px; min-width: 20px; background: linear-gradient(90deg, rgba(198,224,0,.45), rgba(198,224,0,0)); }
 
   /* ---------- Tarjetas (diseño v5). Todo se mide en --u = 1/214 del ancho ---------- */
   .lay { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 34px; align-items: start; margin-top: 6px; }
@@ -404,7 +405,7 @@
   html[data-modo="claro"] .c-volver:hover { border-color: #16A82B; color: #0F7A1F; }
   html[data-modo="claro"] .act span { background: color-mix(in srgb, var(--c) 8%, #FFFFFF); color: #13322C; }
   html[data-modo="claro"] h2 { color: #13322C; }
-  html[data-modo="claro"] .lay h2::after { content: ""; flex: 1; align-self: center; height: 2px; min-width: 20px; background: linear-gradient(90deg, rgba(22,168,43,.45), rgba(22,168,43,0)); }
+  html[data-modo="claro"] .lay h2::after { background: linear-gradient(90deg, rgba(22,168,43,.45), rgba(22,168,43,0)); }
   html[data-modo="claro"] .rail .r { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #D3D6DC; color: #13322C; box-shadow: 0 2px 6px rgba(19,50,44,.05); }
   html[data-modo="claro"] .rail .r:hover { border-color: #16A82B; color: #13322C; }
   html[data-modo="claro"] .rail .r .n { background: #F3F4F6; color: #3D4F4A; }
@@ -678,7 +679,7 @@
     h += planVista();
     if (a) h += '<h2>Activas ahora</h2><div class="g">' + a + '</div>';
     if (ps) h += '<h2>En pausa <small>El tiempo no corre</small></h2><div class="g">' + ps + '</div>';
-    h += '<h2>Guardadas <small>Actívalas cuando quieras</small></h2>' + (g ? '<div class="g">' + g + '</div>' : '<p class="estado" style="text-align:left;padding:6px 0">Aún no tienes compras guardadas. Lo que compres llega aquí.</p>');
+    h += '<h2>Guardadas</h2>' + (g ? '<div class="g">' + g + '</div>' : '<p class="estado" style="text-align:left;padding:6px 0">Aún no tienes compras guardadas. Lo que compres llega aquí.</p>');
     return h;
   }
   function accion(fn, args, btn, despues) {
