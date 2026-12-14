@@ -453,13 +453,13 @@
     font: italic 900 24px/1 var(--display) !important; letter-spacing: .02em; text-transform: uppercase; padding-left: 26px; box-shadow: 0 4px 0 #8fa300 !important; }
   #btnRevancha::before, .res .btn.ir::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: repeating-linear-gradient(135deg, #151a03 0 6px, #FFC800 6px 12px); }
   html body .res .btn.sec:not(#z) { font: italic 900 24px/1 var(--display) !important; letter-spacing: .02em; text-transform: uppercase; }
-  html[data-modo="claro"] .res .podio { background: radial-gradient(70% 60% at 50% 30%, rgba(255,200,0,.2), transparent 70%), #F1EFF6; border-color: #DCD8E8; }
-  html[data-modo="claro"] .res .lugar.l4 .aro { background: linear-gradient(#C9C6D6, #8a84a3); }
-  html[data-modo="claro"] .res .lugar.l4 .cara { background: #DCD8E8; } html[data-modo="claro"] .res .lugar.l4 .frente { background: linear-gradient(#C9C6D6, #9e98b6); }
-  html[data-modo="claro"] .res { border-color: #DCD8E8 !important; }
+  html[data-modo="claro"] .res .podio { background: radial-gradient(70% 60% at 50% 30%, rgba(255,200,0,.2), transparent 70%), #F3F4F6; border-color: #E2E4E8; }
+  html[data-modo="claro"] .res .lugar.l4 .aro { background: linear-gradient(#D5D8DD, #8E979C); }
+  html[data-modo="claro"] .res .lugar.l4 .cara { background: #E2E4E8; } html[data-modo="claro"] .res .lugar.l4 .frente { background: linear-gradient(#D5D8DD, #A3ABB0); }
+  html[data-modo="claro"] .res { border-color: #E2E4E8 !important; }
   html[data-modo="claro"] .res h1 { text-shadow: 0 3px 0 rgba(0,0,0,.08) !important; }
   html[data-modo="claro"] .res .lugar > strong { color: color-mix(in srgb, var(--jc) 75%, #000) !important; }
-  html[data-modo="claro"] .res .lugar.yo .aro { outline-color: #A8BF00; }
+  html[data-modo="claro"] .res .lugar.yo .aro { outline-color: #16A82B; }
 
   /* Aviso de revancha: sale al centro cuando otro jugador la pide */
   .rv-aviso { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; background: rgba(5,4,12,.82); backdrop-filter: blur(3px); animation: rvFondo .25s ease-out both; }
@@ -480,8 +480,8 @@
   .rv-caja .rv-ir::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: repeating-linear-gradient(135deg, #151a03 0 6px, #FFC800 6px 12px); }
   html body .rv-caja .rv-no:not(#z) { margin-top: 12px; background: none; border: 0; color: var(--dim); font: 800 16px/1 var(--display) !important; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; padding: 8px 12px; }
   @keyframes rvFondo { from { opacity: 0; } to { opacity: 1; } }
-  html[data-modo="claro"] .rv-aviso { background: rgba(26,22,38,.55); }
-  html[data-modo="claro"] .rv-caja { border-color: #A8BF00 !important; border-bottom-color: #7A8C00 !important; background: radial-gradient(320px 200px at 50% 0%, rgba(198,224,0,.25), transparent 70%), #fff; }
+  html[data-modo="claro"] .rv-aviso { background: rgba(19,50,44,.55); }
+  html[data-modo="claro"] .rv-caja { border-color: #16A82B !important; border-bottom-color: #0F7A1F !important; background: radial-gradient(320px 200px at 50% 0%, rgba(198,224,0,.25), transparent 70%), #fff; }
   .tabla { list-style: none; display: grid; gap: 8px; max-width: 460px; margin: 20px auto 0; text-align: left; }
   .tabla li { display: flex; align-items: center; gap: 12px; background: #1F1936; border: 2px solid #322B52; border-bottom-width: 4px; border-radius: 14px; padding: 9px 12px; font-variant-numeric: tabular-nums; }
   .tabla li .av { width: 34px; height: 34px; font-size: 14px; }
@@ -538,59 +538,59 @@
 <script src="assets/clanes.js?v=8"></script>
 <style id="mc-claro">
 /* Modo claro de esta página (assets/claro.css trae lo común) */
-html[data-modo="claro"] .eyebrow { color: #6F8000 !important; }
-html[data-modo="claro"] .card { border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .volver:hover { color: #6F8000 !important; }
-html[data-modo="claro"] .btn.sec { background: #F1EFF6 !important; color: #1A1626 !important; border-color: #DCD8E8 !important; box-shadow: 0 5px 0 #DCD8E8 !important; }
-html[data-modo="claro"] .chips button { background: #F1EFF6 !important; color: #1A1626 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .chips button.on { border-bottom-color: color-mix(in srgb, var(--c) 60%, #DCD8E8) !important; background: color-mix(in srgb, var(--c) 12%, #F1EFF6) !important; }
-html[data-modo="claro"] .hero h1 span { color: #6F8000 !important; }
-html[data-modo="claro"] select { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .sel-btn, html[data-modo="claro"] .mt-btn { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .sel-lista { background: #FFFFFF !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .sel-lista button { background: #F1EFF6 !important; color: #1A1626 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .sel-lista button.on { color: #6F8000 !important; }
-html[data-modo="claro"] .mt-list { background: #FFFFFF !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .mt-list button { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; color: #1A1626 !important; }
-html[data-modo="claro"] .mt-btn.cu b { color: #6F8000 !important; }
-html[data-modo="claro"] .fte button { background: #F1EFF6 !important; color: #1A1626 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .fte button.on { border-bottom-color: color-mix(in srgb, var(--c) 60%, #DCD8E8) !important; background: color-mix(in srgb, var(--c) 10%, #F1EFF6) !important; }
-html[data-modo="claro"] .fte button.on small { color: color-mix(in srgb, var(--c) 70%, #1A1626) !important; }
-html[data-modo="claro"] .tiempo { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .rng::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--azul), var(--morado)) 0 / var(--p) 100% no-repeat, #F1EFF6 !important; }
-html[data-modo="claro"] .rng::-moz-range-track { background: linear-gradient(90deg, var(--azul), var(--morado)) 0 / var(--p) 100% no-repeat, #F1EFF6 !important; }
-html[data-modo="claro"] .sw { background: #F1EFF6 !important; }
-html[data-modo="claro"] .cmd { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .cmd .ci { box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 55%, #DCD8E8) !important; }
-html[data-modo="claro"] #codUnirse { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .lista li a { border: 2px solid #DCD8E8 !important; background: #F1EFF6 !important; }
-html[data-modo="claro"] .rank li { border: 2px solid #DCD8E8 !important; background: #F1EFF6 !important; }
-html[data-modo="claro"] .codigo { color: #6F8000 !important; }
-html[data-modo="claro"] .enlace { background: #F1EFF6 !important; border: 2px dashed #DCD8E8 !important; }
-html[data-modo="claro"] .ficha span { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .puesto-sala { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .puesto-sala.libre .av { background: #F1EFF6 !important; border: 2px dashed #DCD8E8 !important; }
-html[data-modo="claro"] .cuenta { background: rgba(246,245,250,.97) !important; }
-html[data-modo="claro"] .cuenta .cmd { border-bottom-color: color-mix(in srgb, var(--c) 55%, #DCD8E8) !important; background: color-mix(in srgb, var(--c) 10%, #F1EFF6) !important; }
-html[data-modo="claro"] .cuenta .num { color: #6F8000 !important; }
-html[data-modo="claro"] .barra { border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .reloj.robado > .menos, html[data-modo="claro"] .reloj > .menos { color: #1A1626 !important; }
-html[data-modo="claro"] .tile { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .tile.yo { background: color-mix(in srgb, var(--jc) 8%, #F1EFF6) !important; }
-html[data-modo="claro"] .tile .pos { background: #F1EFF6 !important; color: #1A1626 !important; }
-html[data-modo="claro"] .camino i { background: #F1EFF6 !important; }
-html[data-modo="claro"] .cbtn { border-bottom: 4px solid color-mix(in srgb, var(--c) 55%, #DCD8E8) !important; background: color-mix(in srgb, var(--c) 14%, #F1EFF6) !important; }
-html[data-modo="claro"] .aviso-j { border-bottom: 4px solid color-mix(in srgb, var(--c) 60%, #DCD8E8) !important; color: color-mix(in srgb, var(--c) 60%, #1A1626) !important; }
-html[data-modo="claro"] .espia .fil div { background: #F1EFF6 !important; }
-html[data-modo="claro"] .alts button { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .reac button { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .toast { background: color-mix(in srgb, var(--c) 18%, #FFFFFF) !important; color: color-mix(in srgb, var(--c) 45%, #1A1626) !important; }
-html[data-modo="claro"] .pod { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .pod.p1 { background: linear-gradient(180deg, rgba(255,200,0,.14), #F1EFF6 70%) !important; }
-html[data-modo="claro"] .cuarto { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .md { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
-html[data-modo="claro"] .md .ci { box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 55%, #DCD8E8) !important; }
-html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px solid #DCD8E8 !important; }
+html[data-modo="claro"] .eyebrow { color: #16A82B !important; }
+html[data-modo="claro"] .card { border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .volver:hover { color: #16A82B !important; }
+html[data-modo="claro"] .btn.sec { background: #F3F4F6 !important; color: #13322C !important; border-color: #E2E4E8 !important; box-shadow: 0 5px 0 #E2E4E8 !important; }
+html[data-modo="claro"] .chips button { background: #F3F4F6 !important; color: #13322C !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .chips button.on { border-bottom-color: color-mix(in srgb, var(--c) 60%, #E2E4E8) !important; background: color-mix(in srgb, var(--c) 12%, #F3F4F6) !important; }
+html[data-modo="claro"] .hero h1 span { color: #16A82B !important; }
+html[data-modo="claro"] select { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .sel-btn, html[data-modo="claro"] .mt-btn { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .sel-lista { background: #FFFFFF !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .sel-lista button { background: #F3F4F6 !important; color: #13322C !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .sel-lista button.on { color: #16A82B !important; }
+html[data-modo="claro"] .mt-list { background: #FFFFFF !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .mt-list button { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; color: #13322C !important; }
+html[data-modo="claro"] .mt-btn.cu b { color: #16A82B !important; }
+html[data-modo="claro"] .fte button { background: #F3F4F6 !important; color: #13322C !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .fte button.on { border-bottom-color: color-mix(in srgb, var(--c) 60%, #E2E4E8) !important; background: color-mix(in srgb, var(--c) 10%, #F3F4F6) !important; }
+html[data-modo="claro"] .fte button.on small { color: color-mix(in srgb, var(--c) 70%, #13322C) !important; }
+html[data-modo="claro"] .tiempo { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .rng::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--azul), var(--morado)) 0 / var(--p) 100% no-repeat, #F3F4F6 !important; }
+html[data-modo="claro"] .rng::-moz-range-track { background: linear-gradient(90deg, var(--azul), var(--morado)) 0 / var(--p) 100% no-repeat, #F3F4F6 !important; }
+html[data-modo="claro"] .sw { background: #F3F4F6 !important; }
+html[data-modo="claro"] .cmd { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .cmd .ci { box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 55%, #E2E4E8) !important; }
+html[data-modo="claro"] #codUnirse { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .lista li a { border: 2px solid #E2E4E8 !important; background: #F3F4F6 !important; }
+html[data-modo="claro"] .rank li { border: 2px solid #E2E4E8 !important; background: #F3F4F6 !important; }
+html[data-modo="claro"] .codigo { color: #16A82B !important; }
+html[data-modo="claro"] .enlace { background: #F3F4F6 !important; border: 2px dashed #E2E4E8 !important; }
+html[data-modo="claro"] .ficha span { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .puesto-sala { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .puesto-sala.libre .av { background: #F3F4F6 !important; border: 2px dashed #E2E4E8 !important; }
+html[data-modo="claro"] .cuenta { background: rgba(255,255,255,.97) !important; }
+html[data-modo="claro"] .cuenta .cmd { border-bottom-color: color-mix(in srgb, var(--c) 55%, #E2E4E8) !important; background: color-mix(in srgb, var(--c) 10%, #F3F4F6) !important; }
+html[data-modo="claro"] .cuenta .num { color: #16A82B !important; }
+html[data-modo="claro"] .barra { border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .reloj.robado > .menos, html[data-modo="claro"] .reloj > .menos { color: #13322C !important; }
+html[data-modo="claro"] .tile { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .tile.yo { background: color-mix(in srgb, var(--jc) 8%, #F3F4F6) !important; }
+html[data-modo="claro"] .tile .pos { background: #F3F4F6 !important; color: #13322C !important; }
+html[data-modo="claro"] .camino i { background: #F3F4F6 !important; }
+html[data-modo="claro"] .cbtn { border-bottom: 4px solid color-mix(in srgb, var(--c) 55%, #E2E4E8) !important; background: color-mix(in srgb, var(--c) 14%, #F3F4F6) !important; }
+html[data-modo="claro"] .aviso-j { border-bottom: 4px solid color-mix(in srgb, var(--c) 60%, #E2E4E8) !important; color: color-mix(in srgb, var(--c) 60%, #13322C) !important; }
+html[data-modo="claro"] .espia .fil div { background: #F3F4F6 !important; }
+html[data-modo="claro"] .alts button { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .reac button { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .toast { background: color-mix(in srgb, var(--c) 18%, #FFFFFF) !important; color: color-mix(in srgb, var(--c) 45%, #13322C) !important; }
+html[data-modo="claro"] .pod { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .pod.p1 { background: linear-gradient(180deg, rgba(255,200,0,.14), #F3F4F6 70%) !important; }
+html[data-modo="claro"] .cuarto { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .md { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
+html[data-modo="claro"] .md .ci { box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 55%, #E2E4E8) !important; }
+html[data-modo="claro"] .tabla li { background: #F3F4F6 !important; border: 2px solid #E2E4E8 !important; }
 </style>
 <style id="duelo-ff">
   /* =========================================================
@@ -599,7 +599,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
      en títulos y etiquetas, tarjetas con borde grueso abajo
      ========================================================= */
   :root { --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; --oro-tx: #FFC800; --lima-tx: #C6E000; --borde-g: #2A2346; }
-  html[data-modo="claro"] { --oro-tx: #B38600; --lima-tx: #6F8000; --borde-g: #DCD8E8; }
+  html[data-modo="claro"] { --oro-tx: #B38600; --lima-tx: #16A82B; --borde-g: #E2E4E8; }
   html:not([data-modo="claro"]) { --bg: #0B0818; --surface: #151127; --surface-2: #1D1834; --border: #2A2346; --text: #EEEAF7; --dim: #A99FC8; --faint: #6F6690; }
   html:not([data-modo="claro"]) body { background: var(--bg); }
   /* Las piezas que traían gris fijo pasan a los morados del inicio */
@@ -627,7 +627,7 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   .logo-h:hover { transform: scale(1.03); }
   .logo-h svg { display: block; width: 210px; height: auto; }
   .logo-h .cls-1 { fill: #c5f209; } .logo-h .cls-2 { fill: var(--text, #fff); }
-  html[data-modo="claro"] .logo-h .cls-1 { fill: #6F8000; }
+  html[data-modo="claro"] .logo-h .cls-1 { fill: #16A82B; }
   @media (max-width: 560px) { .logo-h svg { width: 140px; } }
   header.top .mcu-user { display: none !important; }
   /* Tarjeta del perfil (la misma del inicio): foto con marco dorado, nombre y rango sobre el fondo de estrellas */
@@ -833,23 +833,23 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   /* En PC (dos columnas) el top 10 se ve completo y llena la columna */
   @media (min-width: 821px) { .top-d .sim-lista li.extra { display: grid; } html body .top-d .ver-mas:not(#z) { display: none; } }
   html[data-modo="claro"] .top-d .podio { background: radial-gradient(70% 60% at 50% 30%, rgba(255, 200, 0, .18), transparent 70%), var(--surface-2); }
-  html[data-modo="claro"] .top-d .sim-lista li.tu { background: linear-gradient(90deg, rgba(122, 140, 0, .14), transparent 80%); box-shadow: inset 3px 0 #7A8C00; }
+  html[data-modo="claro"] .top-d .sim-lista li.tu { background: linear-gradient(90deg, rgba(22, 168, 43, .14), transparent 80%); box-shadow: inset 3px 0 #0F7A1F; }
 
   /* Modo claro: lo que cambió de forma en esta ronda */
-  html[data-modo="claro"] .chips button.on, html[data-modo="claro"] .fte button.on { background: color-mix(in srgb, var(--c) 12%, #FFFFFF) !important; border-color: var(--c) !important; border-bottom-color: color-mix(in srgb, var(--c) 60%, #DCD8E8) !important; }
-  html[data-modo="claro"] .lista li a { border-bottom: 4px solid color-mix(in srgb, var(--c) 40%, #DCD8E8) !important; }
-  html[data-modo="claro"] .pj i { border-color: #F1EFF6; }
-  html[data-modo="claro"] .reglas li { background: #F1EFF6; }
-  html[data-modo="claro"] .check.auto { background: #F1EFF6; border-color: #DCD8E8; }
+  html[data-modo="claro"] .chips button.on, html[data-modo="claro"] .fte button.on { background: color-mix(in srgb, var(--c) 12%, #FFFFFF) !important; border-color: var(--c) !important; border-bottom-color: color-mix(in srgb, var(--c) 60%, #E2E4E8) !important; }
+  html[data-modo="claro"] .lista li a { border-bottom: 4px solid color-mix(in srgb, var(--c) 40%, #E2E4E8) !important; }
+  html[data-modo="claro"] .pj i { border-color: #F3F4F6; }
+  html[data-modo="claro"] .reglas li { background: #F3F4F6; }
+  html[data-modo="claro"] .check.auto { background: #F3F4F6; border-color: #E2E4E8; }
   html[data-modo="claro"] .card { border-bottom-width: 5px !important; }
-  html[data-modo="claro"] .h-ic { color: #6F8000; }
+  html[data-modo="claro"] .h-ic { color: #16A82B; }
   html[data-modo="claro"] #btnUnirse { background: var(--azul) !important; color: #fff !important; border-color: var(--azul) !important; }
   html[data-modo="claro"] .mt-btn { border-color: var(--naranja) !important; border-bottom: 4px solid #b36a00 !important; }
-  html[data-modo="claro"] .mt-btn.cu { border-color: #A8BF00 !important; border-bottom-color: #7A8C00 !important; }
-  html[data-modo="claro"] .mt-btn:disabled { border-color: #DCD8E8 !important; }
+  html[data-modo="claro"] .mt-btn.cu { border-color: #16A82B !important; border-bottom-color: #0F7A1F !important; }
+  html[data-modo="claro"] .mt-btn:disabled { border-color: #E2E4E8 !important; }
   html[data-modo="claro"] .sw[aria-checked="true"] { background: var(--oro) !important; }
-  html[data-modo="claro"] .fte button:not(.on), html[data-modo="claro"] .cmd { border-bottom: 4px solid color-mix(in srgb, var(--c) 45%, #DCD8E8) !important; }
-  html[data-modo="claro"] .cmd b, html[data-modo="claro"] .fte button.on .tx { color: color-mix(in srgb, var(--c) 70%, #1A1626) !important; }
+  html[data-modo="claro"] .fte button:not(.on), html[data-modo="claro"] .cmd { border-bottom: 4px solid color-mix(in srgb, var(--c) 45%, #E2E4E8) !important; }
+  html[data-modo="claro"] .cmd b, html[data-modo="claro"] .fte button.on .tx { color: color-mix(in srgb, var(--c) 70%, #13322C) !important; }
   /* ===== Sala de espera: lobby estilo FF ===== */
   #reto .centro { max-width: 660px; margin-top: 4px; padding: 26px 24px 22px; }
   html body #retoEye:not(#z) { display: inline-block; font: 800 15px/1 var(--display) !important; letter-spacing: .08em; text-transform: uppercase; color: #151A03; background: var(--lima); padding: 5px 16px 4px 14px; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
@@ -915,10 +915,10 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   #btnJugar:disabled { opacity: .5; }
   @media (max-width: 480px) { html body #btnJugar:not(#z) { font-size: 22px !important; } }
   #retoNota { text-align: center; font-size: 12.5px; }
-  html[data-modo="claro"] .sala { background: radial-gradient(60% 80% at 50% 50%, rgba(255,200,0,.14), transparent 70%), #F6F5FA; }
-  html[data-modo="claro"] .puesto-sala.yo { background: color-mix(in srgb, var(--jc) 10%, #F1EFF6) !important; border-color: var(--jc) !important; border-bottom: 4px solid var(--jd) !important; }
-  html[data-modo="claro"] .ficha span { border-bottom: 3px solid color-mix(in srgb, var(--c) 40%, #DCD8E8) !important; }
-  html[data-modo="claro"] .ticket .codigo { color: #6F8000 !important; }
+  html[data-modo="claro"] .sala { background: radial-gradient(60% 80% at 50% 50%, rgba(255,200,0,.14), transparent 70%), #F3F4F6; }
+  html[data-modo="claro"] .puesto-sala.yo { background: color-mix(in srgb, var(--jc) 10%, #F3F4F6) !important; border-color: var(--jc) !important; border-bottom: 4px solid var(--jd) !important; }
+  html[data-modo="claro"] .ficha span { border-bottom: 3px solid color-mix(in srgb, var(--c) 40%, #E2E4E8) !important; }
+  html[data-modo="claro"] .ticket .codigo { color: #16A82B !important; }
   html[data-modo="claro"] #btnWa { background: #25D366 !important; color: #06200f !important; border-color: #25D366 !important; box-shadow: 0 5px 0 #1a9e4b !important; }
   html[data-modo="claro"] .puesto-sala.libre { border-style: dashed !important; background: transparent !important; }
   html[data-modo="claro"] .rgo-n { filter: brightness(.62) saturate(1.3); }
@@ -1109,14 +1109,14 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   html body .rc b:not(#z) { font: 800 20px/1 var(--display) !important; letter-spacing: .05em; text-transform: uppercase; color: #111; background: var(--jc, var(--lima)); padding: 5px 14px 4px 12px; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
   @keyframes rcVuela { 0% { transform: scale(.2) rotate(-20deg); opacity: 0; } 14% { transform: scale(1.15) rotate(6deg); opacity: 1; } 24% { transform: scale(1) rotate(-4deg); } 78% { transform: translateY(-10px) rotate(-4deg); opacity: 1; } 100% { transform: translateY(-60px) scale(.85); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .rc { animation: none; } }
-  html[data-modo="claro"] .barra { border-bottom: 5px solid #DCD8E8 !important; }
-  html[data-modo="claro"] .tile .pos:not(.p1) { background: #DCD8E8 !important; color: #1A1626 !important; }
+  html[data-modo="claro"] .barra { border-bottom: 5px solid #E2E4E8 !important; }
+  html[data-modo="claro"] .tile .pos:not(.p1) { background: #E2E4E8 !important; color: #13322C !important; }
   html[data-modo="claro"] .tile .pos.p1 { background: var(--oro) !important; color: #2b2100 !important; }
-  html[data-modo="claro"] .camino i { background: #DCD8E8 !important; }
-  html[data-modo="claro"] .ring .f { stroke: #DCD8E8 !important; }
+  html[data-modo="claro"] .camino i { background: #E2E4E8 !important; }
+  html[data-modo="claro"] .ring .f { stroke: #E2E4E8 !important; }
   html[data-modo="claro"] .camino i.ok { background: var(--verde) !important; }
   html[data-modo="claro"] .camino i.mal { background: var(--rojo) !important; }
-  html[data-modo="claro"] .camino i.ya { background: #1A1626 !important; }
+  html[data-modo="claro"] .camino i.ya { background: #13322C !important; }
   html[data-modo="claro"] .camino i.fin { background: linear-gradient(90deg, var(--oro), var(--naranja)) !important; }
   html[data-modo="claro"] .cbtn { background: color-mix(in srgb, var(--c) 12%, #FFFFFF) !important; }
   html[data-modo="claro"] .reac { background: #FFFFFF; }
@@ -1974,15 +1974,15 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   }
 
   /* Modo claro */
-  html[data-modo="claro"] #crear .barra-top .un, html[data-modo="claro"] #crear .mis-btn { background: #FFFFFF; border-color: #DCD8E8; }
-  html[data-modo="claro"] #crear .cq > button, html[data-modo="claro"] #crear .cq .lbx, html[data-modo="claro"] #crear .tq button { background: #F1EFF6; border-color: #DCD8E8; color: #1A1626; }
+  html[data-modo="claro"] #crear .barra-top .un, html[data-modo="claro"] #crear .mis-btn { background: #FFFFFF; border-color: #E2E4E8; }
+  html[data-modo="claro"] #crear .cq > button, html[data-modo="claro"] #crear .cq .lbx, html[data-modo="claro"] #crear .tq button { background: #F3F4F6; border-color: #E2E4E8; color: #13322C; }
   html[data-modo="claro"] #crear .cq > button.on, html[data-modo="claro"] #crear .cq .lbx.on { background: color-mix(in srgb, var(--naranja) 12%, #FFFFFF); border-color: var(--naranja); }
   html[data-modo="claro"] #crear .tq button.on { background: color-mix(in srgb, var(--c) 12%, #FFFFFF); border-color: var(--c); }
-  html[data-modo="claro"] #crear .lbx .lb-b { background: #FFFFFF; border-color: #DCD8E8; color: #1A1626; }
-  html[data-modo="claro"] #crear .jcc.off { background: #F1EFF6; border-color: #DCD8E8; }
-  html[data-modo="claro"] .md-panel { background: #FFFFFF; border-color: #DCD8E8; }
-  html[data-modo="claro"] .md-x { background: #F1EFF6; border-color: #DCD8E8; color: #1A1626; }
-  html[data-modo="claro"] .camino.largo { background: #DCD8E8 !important; }
+  html[data-modo="claro"] #crear .lbx .lb-b { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
+  html[data-modo="claro"] #crear .jcc.off { background: #F3F4F6; border-color: #E2E4E8; }
+  html[data-modo="claro"] .md-panel { background: #FFFFFF; border-color: #E2E4E8; }
+  html[data-modo="claro"] .md-x { background: #F3F4F6; border-color: #E2E4E8; color: #13322C; }
+  html[data-modo="claro"] .camino.largo { background: #E2E4E8 !important; }
 
   /* ===== Sala v5: cabecera con código al lado, botón «Mis cartas» y panel de cartas ===== */
   .r-izq { min-width: 0; }
@@ -2087,6 +2087,62 @@ html[data-modo="claro"] .tabla li { background: #F1EFF6 !important; border: 2px 
   }
 </style>
 <link rel="stylesheet" href="assets/volver.css">
+<style id="duelo-claro">
+/* ---------- Modo claro con la paleta oficial (2026-12): solo html[data-modo="claro"]; el oscuro no cambia ---------- */
+html[data-modo="claro"] { --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --borde-g: #E2E4E8;
+  --text: #13322C; --dim: #3D4F4A; --faint: #5B6B67; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --on-accent: #FFFFFF;
+  --lima: #16A82B; --lima-tx: #16A82B; --oro-tx: #A66F00; --azul: #0E8FD6; --morado: #9B4FD9; --naranja: #E07800; --rojo: #E5383B; --oro: #FFCD00; --verde: #16A82B;
+  color-scheme: light; }
+html[data-modo="claro"] body { background: #FFFFFF; color: #13322C; }
+/* Botones: verde hoja con letra blanca (lima no va en claro) */
+html[data-modo="claro"] .btn { --bd: #0F7A1F; --bt: #FFFFFF; }
+html[data-modo="claro"] .btn.azul { --bd: #0B6FA6; }
+html body:not(#z) :is(#btnCrear, #btnJugar, #btnRevancha, .res .btn.ir):is(html[data-modo="claro"] *) { background: linear-gradient(100deg, #12962A, #16A82B 45%, #1FBF36) !important; color: #FFFFFF !important; border-color: #16A82B !important; box-shadow: 0 4px 0 #0F7A1F !important; }
+html[data-modo="claro"] :is(#btnCrear, #btnJugar, #btnRevancha, .res .btn.ir, .rv-caja .rv-ir)::before { background: repeating-linear-gradient(135deg, #13322C 0 6px, #FFCD00 6px 12px) !important; }
+/* Título DUELOS en verde noche con su raya amarilla */
+html body .due-tit:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
+html[data-modo="claro"] .due-tit::after { background: linear-gradient(90deg, #FFCD00, rgba(255,205,0,0)); }
+/* Textos que en claro no se leían: Empate en amarillo y el rango del podio */
+html[data-modo="claro"] .estado.empate { background: rgba(255,205,0,.2); color: #A66F00; }
+html[data-modo="claro"] .top-d .rg small { filter: brightness(.55) saturate(1.4); }
+/* Colores de cada jugador, más firmes sobre blanco */
+html[data-modo="claro"] .c0 { --jd: #0F7A1F; } html[data-modo="claro"] .c1 { --jd: #0B6FA6; } html[data-modo="claro"] .c2 { --jd: #A85A00; }
+html[data-modo="claro"] .c3 { --jd: #7A35B5; } html[data-modo="claro"] .c4 { --jc: #E0447F; --jd: #A82A60; } html[data-modo="claro"] .c5 { --jc: #0FB89A; --jd: #0B8A73; }
+/* Sala: cinta verde con letra blanca y título en verde noche */
+html body #retoEye:not(#z):is(html[data-modo="claro"] *) { color: #FFFFFF !important; background: #16A82B; }
+html body #retoTit:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
+/* Sala de espera: escenario claro (blanco a gris, luces suaves y piso verde) */
+html[data-modo="claro"] .arena { border-color: #E2E4E8; background: radial-gradient(120% 70% at 50% 108%, rgba(22,168,43,.16) 0%, transparent 55%), linear-gradient(180deg, #FFFFFF 0%, #F6F7F8 55%, #EEF0F2 100%); }
+html[data-modo="claro"] .arena::before { opacity: .7; background: conic-gradient(from 200deg at 15% -10%, transparent 0 10deg, rgba(22,168,43,.10) 14deg, transparent 22deg),
+  conic-gradient(from 130deg at 85% -10%, transparent 0 10deg, rgba(155,79,217,.10) 14deg, transparent 22deg),
+  conic-gradient(from 165deg at 50% -20%, transparent 0 8deg, rgba(255,205,0,.16) 11deg, transparent 15deg); }
+html[data-modo="claro"] .arena .piso { background: radial-gradient(60% 100% at 50% 0%, #E4F4E7, #EEF0F2 70%); border-top-color: rgba(22,168,43,.35); }
+html[data-modo="claro"] .arena .piso::after { background: repeating-linear-gradient(90deg, rgba(19,50,44,.05) 0 2px, transparent 2px 60px); }
+html body .arena .a-tit:not(#z):is(html[data-modo="claro"] *) { color: #13322C; opacity: 1; }
+html[data-modo="claro"] .sala-foto { background: #FFFFFF; border-color: #E2E4E8; color: #16A82B; }
+html[data-modo="claro"] .arena .placa { background: #FFFFFF; border-color: color-mix(in srgb, var(--jc) 55%, #E2E4E8); }
+html body .arena .placa .nm:not(#z):is(html[data-modo="claro"] *) { color: color-mix(in srgb, var(--jc) 80%, #13322C); }
+html[data-modo="claro"] .arena .placa .r2 { color: #5B6B67; }
+html[data-modo="claro"] .arena .placa .st.ok { color: #16A82B; }
+html[data-modo="claro"] .arena .placa .rn, html[data-modo="claro"] .arena .placa .rg { filter: brightness(.6) saturate(1.3); }
+html[data-modo="claro"] .arena .slot.libre { --jc: #8E979C; --jd: #E2E4E8; }
+html[data-modo="claro"] .arena .slot.libre .bh .mcb { filter: brightness(0); opacity: .07; }
+html[data-modo="claro"] .arena .slot.libre .plat { box-shadow: 0 0 0 2px rgba(91,107,103,.35); }
+html[data-modo="claro"] .arena .slot.libre .placa { background: rgba(255,255,255,.75); }
+html body .arena .slot.libre .placa .nm:not(#z):is(html[data-modo="claro"] *) { color: #5B6B67; }
+html[data-modo="claro"] .arena .inv { border-color: #9AA3A8; color: #3D4F4A; background: rgba(255,255,255,.85); }
+html[data-modo="claro"] .arena .inv:hover { border-color: #16A82B; color: #16A82B; }
+/* Juego: textos finos que en blanco se perdían */
+html[data-modo="claro"] .tile .rs .dif.atras, html[data-modo="claro"] .camino-l .c-mal { color: #D62F33; }
+html[data-modo="claro"] .tile .rs .dif.delante, html[data-modo="claro"] .camino-l .c-ok { color: #16A82B; }
+html[data-modo="claro"] .tile .rs .dif.igual { color: #5B6B67; }
+html[data-modo="claro"] .dl-conexion > span:not(.pt) { color: #A85A00; }
+html[data-modo="claro"] .cancelar-duelo { color: #D62F33; border-color: rgba(214,47,51,.45); background: rgba(214,47,51,.06); }
+html[data-modo="claro"] .barra .plegar { background: #FFFFFF !important; color: #13322C !important; border-color: #E2E4E8 !important; }
+/* Resultado: cinta con letra blanca y título en verde noche */
+html body .res .eyebrow:not(#z):is(html[data-modo="claro"] *) { color: #FFFFFF !important; background: #16A82B; }
+html body .res h1:not(#z):is(html[data-modo="claro"] *) { color: #13322C; }
+</style>
 </head>
 <body>
 <div class="wrap">
