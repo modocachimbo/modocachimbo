@@ -425,6 +425,13 @@
   html[data-modo="claro"] .amigos .ic { background: #0E8FD6; color: #FFFFFF; }
   html[data-modo="claro"] .ayuda-pie { background: #FFFFFF; border-color: #16A82B; color: #13322C; box-shadow: 0 4px 12px rgba(19,50,44,.08); }
   html[data-modo="claro"] .ayuda-pie b { background: #16A82B; color: #FFFFFF; box-shadow: 0 2px 0 #0F7A1F; }
+
+  /* Pase en forma de tarjeta (como en el Correo) y oferta con el color del plan · 2026-12-14 */
+  .plan .cab .ic.pase, html[data-modo="claro"] .plan .cab .ic.pase { width: 84px; height: 69px; margin: -10px -2px -10px -10px; background: none; border-radius: 0; flex: none; }
+  .plan .cab:has(.pase) { margin-bottom: 6px; }
+  .plan .cab .ic.pase svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+  .plan .chips .of { background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+  html[data-modo="claro"] .plan .chips .of { background: color-mix(in srgb, var(--c) 10%, #FFFFFF); color: color-mix(in srgb, var(--c) 80%, #000); border-color: color-mix(in srgb, var(--c) 45%, #FFFFFF); }
 </style>
 <link rel="stylesheet" href="assets/volver.css">
 <script src="assets/volver.js" defer></script>
@@ -530,6 +537,32 @@
   var COLOR = { gratis: '#E8A878', area: '#D79BFF', total: 'var(--l)' };
   var WA = (window.MC_CONFIG && MC_CONFIG.WHATSAPP) || '51917797543';
   var AREAS = [['matematica', 'Matemática'], ['ciencia-tecnologia', 'Ciencia y Tecnología'], ['comunicacion', 'Comunicación'], ['ciencias-sociales', 'Ciencias Sociales']];
+  // Pase de plan en forma de tarjeta (igual al que llega al Correo; Bronce hecho a juego)
+  function PASE(id) {
+    var T = {
+      gratis: { k: 'mcpB', f: '<stop offset="0" stop-color="#D98A4A"/><stop offset=".55" stop-color="#8A4A1A"/><stop offset="1" stop-color="#3A1A06"/>', b: '#F2C397', bo: '.6', ar: '#fff', ao: '.08',
+        d: '<circle cx="90" cy="51" r="10" fill="none" stroke="#FFE3C9" stroke-width="2"/><path d="M90 45.5l1.7 3.5 3.8.5-2.8 2.6.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.6 3.8-.5z" fill="#FFE3C9"/>',
+        n: 'BRONCE', s: 'PLAN GRATIS', nc: '#FFF1E4', sc: '#F2C397' },
+      area: { k: 'mcpA', f: '<stop offset="0" stop-color="#7B3BE0"/><stop offset=".55" stop-color="#4A1A8F"/><stop offset="1" stop-color="#22093F"/>', b: '#D7A6FF', bo: '.55', ar: '#fff', ao: '.08',
+        d: '<path d="M90 40 99 49 90 63 81 49Z" fill="none" stroke="#F0D2FF" stroke-width="2" stroke-linejoin="round"/><path d="M81 49h18M90 40v23" stroke="#F0D2FF" stroke-width="1" stroke-opacity=".7"/>',
+        n: 'AMATISTA', s: 'PLAN UN ÁREA', nc: '#fff', sc: '#D7A6FF' },
+      total: { k: 'mcpL', f: '<stop offset="0" stop-color="#2a2a22"/><stop offset=".55" stop-color="#121210"/><stop offset="1" stop-color="#050505"/>', b: 'url(#mcpLo)', bo: '1', ar: '#C6E000', ao: '.1',
+        d: '<path d="M80 58 78 42l6 5 6-8 6 8 6-5-2 16z" fill="none" stroke="url(#mcpLo)" stroke-width="2" stroke-linejoin="round"/><path d="M80 62h20" stroke="url(#mcpLo)" stroke-width="2" stroke-linecap="round"/>',
+        n: 'LEYENDA', s: 'PLAN TOTAL', nc: '#E4FF3A', sc: '#FFC800' }
+    }[id];
+    if (!T) return '';
+    var k = T.k;
+    return '<svg viewBox="4 18 112 92" aria-hidden="true"><defs><linearGradient id="' + k + 'f" x1="0" y1="0" x2="1" y2="1">' + T.f + '</linearGradient>' +
+      '<linearGradient id="' + k + 'o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C6E000"/><stop offset="1" stop-color="#FFC800"/></linearGradient>' +
+      '<linearGradient id="' + k + 'c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A0"/><stop offset="1" stop-color="#C08400"/></linearGradient>' +
+      '<clipPath id="' + k + 'k"><rect x="10" y="30" width="100" height="64" rx="9"/></clipPath></defs><g transform="rotate(-10 60 62)">' +
+      '<rect x="10" y="34" width="100" height="64" rx="9" fill="#000" opacity=".25"/><rect x="10" y="30" width="100" height="64" rx="9" fill="url(#' + k + 'f)"/>' +
+      '<g clip-path="url(#' + k + 'k)" fill="none" stroke="' + T.ar + '" stroke-opacity="' + T.ao + '" stroke-width="1"><circle cx="96" cy="40" r="20"/><circle cx="96" cy="40" r="30"/><circle cx="96" cy="40" r="40"/></g>' +
+      '<rect x="10.75" y="30.75" width="98.5" height="62.5" rx="8.5" fill="none" stroke="' + T.b + '" stroke-opacity="' + T.bo + '" stroke-width="1.5"/>' +
+      '<rect x="20" y="44" width="16" height="12" rx="2.5" fill="url(#' + k + 'c)"/><path d="M20 50h16M28 44v12" stroke="#8a5a00" stroke-width=".8"/>' + T.d +
+      '<text x="20" y="80" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="12" letter-spacing="2.4" fill="' + T.nc + '">' + T.n + '</text>' +
+      '<text x="20" y="88" font-family="Nunito,sans-serif" font-weight="800" font-size="5.5" letter-spacing="1.2" fill="' + T.sc + '">' + T.s + '</text></g></svg>';
+  }
   var ICO = {
     gratis: '<path d="M4 6.5C4 5.1 5.1 4 6.5 4H11v16H6.5A2.5 2.5 0 014 17.5z"/><path d="M20 6.5C20 5.1 18.9 4 17.5 4H13v16h4.5a2.5 2.5 0 002.5-2.5z"/>',
     area: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
@@ -580,7 +613,7 @@
     else if (p.mes && periodo === 'mes' && PER.ciclo === true) ahorro = 'O ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'ciclo')).monto) + ' por 3 meses';
     return '<article class="plan p-' + esc(p.id) + (p.top ? ' top-plan' : '') + '" style="--c:' + COLOR[p.id] + '">' +
       (p.top ? '<span class="tag">' + (x.preventa ? 'Preventa' : 'El más completo') + '</span>' : '') +
-      '<div class="cab"><span class="ic"><svg class="i" viewBox="0 0 24 24">' + ICO[p.id] + '</svg></span><span class="nom"><h2>' + esc(p.rango || p.nombre) + '</h2>' + (p.rango ? '<small>' + esc(p.nombre) + '</small>' : '') + '</span></div>' +
+      '<div class="cab">' + (PASE(p.id) ? '<span class="ic pase">' + PASE(p.id) + '</span>' : '<span class="ic"><svg class="i" viewBox="0 0 24 24">' + ICO[p.id] + '</svg></span>') + '<span class="nom"><h2>' + esc(p.rango || p.nombre) + '</h2>' + (p.rango ? '<small>' + esc(p.nombre) + '</small>' : '') + '</span></div>' +
       '<p class="sub">' + esc(p.sub) + '</p>' +
       '<div class="precio">' + (precio && x.antes ? '<s>' + sol(x.antes) + '</s>' : '') + '<b>' + (precio ? sol(precio) : 'S/ 0') + '</b><span>' + (precio ? (x.semana ? '/ <s>2 semanas</s> 1 semana' : ({ quince: '/ 2 semanas', mes: '/ mes', ciclo: '/ 3 meses' })[periodo]) : 'para siempre') + '</span></div>' +
       (precio ? '<div class="chips">' + (x.preventa ? '<i class="of">Preventa -' + esc(+CFG.preventa.pct || 20) + '%</i>' : (x.oferta !== false && x.antes && pctOf(p.id) ? '<i class="of">Oferta -' + pctOf(p.id) + '%</i>' : '')) +
