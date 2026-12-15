@@ -321,7 +321,7 @@
           const div = document.createElement('div');
           div.className = 'qcard';
           div.id = 'q' + (allQuestions.indexOf(q) + 1);
-          if (COLOR_AREA[q.area]) div.style.setProperty('--c', COLOR_AREA[q.area]);
+          if (COLOR_AREA[q.area]) { div.style.setProperty('--c', COLOR_AREA[q.area]); div.style.setProperty('--mcq-c', COLOR_AREA[q.area]); }
           let optsHtml = '';
           q.options.forEach((o, i) => {
             const isCorrect = Array.isArray(q.claves) ? q.claves.indexOf(i) >= 0 : i === q.correct;
