@@ -25,8 +25,9 @@
     color-scheme: dark;
   }
   :root[data-modo="claro"] {
-    --bg: #F6F5FA; --s: #FFFFFF; --s2: #EEECF5; --b: #DCD8E8; --l: #7a8f00; --l-d: #5c6b00; --lt: #FFFFFF;
-    --t: #1A1626; --d: #6B6485; --f: #A49DB8; --voc: #0d8f86; color-scheme: light;
+    --bg: #FFFFFF; --s: #FFFFFF; --s2: #F3F4F6; --b: #E2E4E8; --l: #16A82B; --l-d: #0F7A1F; --lt: #FFFFFF;
+    --t: #13322C; --d: #3D4F4A; --f: #5B6B67; --voc: #16A82B; color-scheme: light;
+    --R: #FF7A00; --I: #0E8FD6; --A: #9B4FD9; --S: #E8457F; --E: #E39A00; --C: #16A82B;
   }
   body { background: var(--bg); color: var(--t); font: 500 15px/1.45 Inter, sans-serif; min-height: 100vh; }
   button { font: inherit; color: inherit; cursor: pointer; }
@@ -308,6 +309,27 @@
     .datos div { padding: 9px 6px; }
     .intro .nota { margin-top: 10px; }
   }
+  /* ===== Modo claro, pulido (15-dic-2026): paleta oficial, título en mayúsculas y letra gruesa ===== */
+  :root[data-modo="claro"] .intro h1.tit { font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: 1; color: #13322C; font-size: clamp(34px, min(6.6vh, 10vw), 56px); }
+  :root[data-modo="claro"] .intro h1.tit em { color: #16A82B; }
+  :root[data-modo="claro"] .chip { background: #16A82B; color: #FFFFFF; }
+  :root[data-modo="claro"] .top { background: #FFFFFF; border-bottom-color: #E2E4E8; }
+  :root[data-modo="claro"] .top b { font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 800; font-size: 24px; text-transform: uppercase; letter-spacing: .02em; color: #13322C; }
+  :root[data-modo="claro"] .intro img { filter: drop-shadow(0 10px 24px rgba(22,168,43,.18)); }
+  /* Tarjetas de los 3 tests: tinte 7 % de su color y línea abajo; el botón lleno con letra blanca */
+  :root[data-modo="claro"] .tests .tcard:nth-child(1) { --tc: #16A82B !important; }
+  :root[data-modo="claro"] .tests .tcard:nth-child(2) { --tc: #0E8FD6 !important; }
+  :root[data-modo="claro"] .tests .tcard:nth-child(3) { --tc: #E39A00 !important; }
+  :root[data-modo="claro"] .tcard { background: color-mix(in srgb, var(--tc) 7%, #FFFFFF); border: 2px solid color-mix(in srgb, var(--tc) 30%, #FFFFFF); border-bottom: 4px solid var(--tc); }
+  :root[data-modo="claro"] .tcard .ic { background: #FFFFFF; border: 2px solid color-mix(in srgb, var(--tc) 35%, #FFFFFF); }
+  :root[data-modo="claro"] .tcard .tx b { color: #13322C; }
+  :root[data-modo="claro"] .tcard .est, :root[data-modo="claro"] .tcard .est.hecho { background: var(--tc); color: #FFFFFF; border: 0; box-shadow: 0 3px 0 color-mix(in srgb, var(--tc) 75%, #000); }
+  :root[data-modo="claro"] .tcard .est.medio { background: #FFFFFF; color: color-mix(in srgb, var(--tc) 85%, #000); border: 2px solid var(--tc); box-shadow: none; }
+  :root[data-modo="claro"] .auto { border: 2px solid #E2E4E8; border-bottom-width: 4px; }
+  :root[data-modo="claro"] .auto i::after { background: #FFFFFF; box-shadow: 0 1px 3px rgba(19,50,44,.25); }
+  :root[data-modo="claro"] .auto i { background: #CBD0D6; }
+  :root[data-modo="claro"] .btn { color: #FFFFFF; }
+  :root[data-modo="claro"] #comparar:disabled { background: #F3F4F6; color: #5B6B67; border: 2px solid #E2E4E8; }
 </style>
 <link rel="stylesheet" href="assets/volver.css">
 <script src="assets/volver.js" defer></script>
