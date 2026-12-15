@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800;1,900&family=Nunito:wght@600;700;800;900;1000&family=Lilita+One&display=swap">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* Sin barra de desplazamiento visible: así la página no se corre al cambiar de pestaña */
+  html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
   :root {
     --bg: #0B0818; --surface: #151127; --surface-2: #1D1834; --border: #2A2346;
     --accent: #C6E000; --text: #EEEAF7; --text-dim: #A99FC8; --text-faint: #6F6690;
