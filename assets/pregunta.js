@@ -1427,6 +1427,9 @@
     '.mcq-tabla{overflow-x:auto;margin:12px 0}.mcq-tabla table{border-collapse:collapse;margin:0 auto;font-size:.95em;font-variant-numeric:tabular-nums}' +
     '.mcq-tabla th,.mcq-tabla td{border:1px solid #3A3360;padding:6px 12px;text-align:center;white-space:nowrap}' +
     '.mcq-tabla th{background:rgba(198,224,0,.12);color:#f5ffcc;font-weight:700}' +
+    // Modo claro: encabezado de tabla visible (antes letra casi blanca sobre lima)
+    'html[data-modo="claro"] .mcq-tabla th,html[data-modo="claro"] .mcq-tabla td{border-color:#C9CED6}' +
+    'html[data-modo="claro"] .mcq-tabla th{background:#E8F6EA;color:#0F7A1F;font-weight:800}' +
     '.mcq-int{display:inline-grid;grid-template-columns:auto minmax(1.6em,auto) auto minmax(1.6em,auto) auto;column-gap:.45em;align-items:baseline}.mcq-int-n{text-align:center}' +
     '.mcq-cols{display:grid;gap:6px 28px;margin:10px 0;overflow-x:auto;justify-content:start}.mcq-cols span{white-space:nowrap}' +
     '.mcq-cortas{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}' +
@@ -1454,6 +1457,10 @@
     '.mcq-lec-pos{font-weight:500;letter-spacing:0;opacity:.75}' +
     '.mcq-lec:not([open]) summary::after{content:" · toca para leer";font-weight:400;letter-spacing:0;opacity:.7}' +
     '.mcq-lec p{margin:8px 0 0;line-height:1.6}' +
+    // Modo claro: el lima se perdía sobre blanco; recuadro verde hoja con título visible
+    'html[data-modo="claro"] .mcq-lec{border-left:4px solid #16A82B;background:#EEF8EF;border:1.5px solid #BFE5C5;border-left-width:4px;border-left-color:#16A82B}' +
+    'html[data-modo="claro"] .mcq-lec summary{color:#0F7A1F}' +
+    'html[data-modo="claro"] .mcq-lec-pos{color:#3D4F4A;opacity:1}' +
     '@media (max-width:600px){.mcq-cortas{grid-template-columns:repeat(2,minmax(0,1fr))}html body .mcq-figs.mcq-figs.mcq-figs.mcq-figs.mcq-figs.mcq-figs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mcq-alt-img img,.mcq-alt-graf svg{height:110px!important}' +
     '.mcq-con-der{grid-template-columns:minmax(0,1fr)}.mcq-con-der>.mcq-der{grid-column:1;grid-row:auto!important;order:-1;margin-bottom:12px!important}' +
     // En celular el recuadro de la imagen también es cuadrado (la imagen entra completa, sin deformarse)
