@@ -71,7 +71,7 @@
 <script src="assets/tarjeta-perfil.js?v=211"></script>
 <script src="assets/buho/buho-datos.js"></script>
 <script src="assets/buho/buho-vivo.js"></script>
-<script src="assets/amigos.js?v=5"></script>
+<script src="assets/amigos.js?v=6"></script>
 <script src="assets/poder.js?v=1"></script>
 <link rel="stylesheet" href="assets/volver.css">
 <style>
@@ -207,6 +207,12 @@ html[data-modo="claro"] .ma-pod-rec > span + span { border-left-color: #E2E4E8; 
 html[data-modo="claro"] .ma-pod-rec small { color: #3D4F4A; }
 html[data-modo="claro"] .ma-pod-rec b { color: #13322C; }
 html[data-modo="claro"] .ma-pod-rec em { color: #5B6B67; }
+/* Escenario del búho: en claro, fondo claro teñido con los colores del escenario */
+html[data-modo="claro"] .ma-esc { background: radial-gradient(110% 80% at 50% 32%, color-mix(in srgb, var(--e0, #9B4FD9) 30%, #FFFFFF) 0%, color-mix(in srgb, var(--e3, #9B4FD9) 14%, #FFFFFF) 46%, #F7F8F9 92%) !important; border-color: #E2E4E8 !important; box-shadow: 0 4px 16px rgba(19,50,44,.06); }
+html[data-modo="claro"] .ma-esc::before { background: linear-gradient(to bottom, rgba(255,255,255,.75), transparent) !important; }
+html[data-modo="claro"] .ma-esc .bh img { filter: drop-shadow(0 8px 8px rgba(19,50,44,.25)) !important; }
+html[data-modo="claro"] .ma-esc .piso svg { filter: drop-shadow(0 8px 10px rgba(19,50,44,.18)) !important; }
+html[data-modo="claro"] .ma-esc .lat .ma-ib:not(.on) { background: #FFFFFF !important; border-color: #E2E4E8 !important; color: #13322C !important; }
 /* Nombres de rango con el color vivo de su tono (como en Mi colección) */
 html[data-modo="claro"] :is(b,em)[style*="color:#E8A878" i] { color: #C2661F !important; }
 html[data-modo="claro"] :is(b,em)[style*="color:#D6DEEA" i] { color: #5E7290 !important; }
