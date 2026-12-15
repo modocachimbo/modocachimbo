@@ -329,6 +329,21 @@
   :root[data-modo="claro"] .auto i::after { background: #FFFFFF; box-shadow: 0 1px 3px rgba(19,50,44,.25); }
   :root[data-modo="claro"] .auto i { background: #CBD0D6; }
   :root[data-modo="claro"] .btn { color: #FFFFFF; }
+  /* Pregunta del test Modo Cachimbo: tarjeta del búho de día, letras y opciones como en el resto de la web */
+  :root[data-modo="claro"] #vPreg.mc .ilus { background: radial-gradient(120% 90% at 30% 100%, rgba(22,168,43,.16), transparent 60%), linear-gradient(160deg, #EEF8EF, #FFFFFF) !important; border: 2px solid rgba(22,168,43,.3); border-bottom: 5px solid #16A82B; box-shadow: none; }
+  :root[data-modo="claro"] .opc button { background: #FFFFFF; border: 2px solid #E2E4E8; border-bottom: 4px solid #CBD0D6; color: #13322C; box-shadow: none; }
+  :root[data-modo="claro"] .opc button.sel { background: color-mix(in srgb, var(--oc) 9%, #FFFFFF); border-color: var(--oc); border-bottom-color: color-mix(in srgb, var(--oc) 75%, #000); box-shadow: none; }
+  :root[data-modo="claro"] .opc.cuatro .letra { background: #FFFFFF; color: #16A82B; border: 2px solid #CBD0D6; }
+  :root[data-modo="claro"] .opc.cuatro button.sel .letra { background: #16A82B; border-color: #16A82B; color: #FFFFFF; }
+  :root[data-modo="claro"] .opc button.sel kbd { color: #FFFFFF; }
+  /* Resultado: carreras en tarjetas blancas, % en verde, «Tu carrera ideal» amarillo */
+  :root[data-modo="claro"] .carr button { background: #FFFFFF; border: 2px solid #E2E4E8; border-bottom-width: 4px; }
+  :root[data-modo="claro"] .carr button.sel { border-color: #16A82B; border-bottom-color: #0F7A1F; background: rgba(22,168,43,.06); }
+  :root[data-modo="claro"] .carr .pc { background: #16A82B; color: #FFFFFF; }
+  :root[data-modo="claro"] .carr .ideal { background: #FFCD00; color: #13322C; }
+  :root[data-modo="claro"] .carr .bq { background: #F3F4F6; border: 1px solid #E2E4E8; color: #3D4F4A; }
+  :root[data-modo="claro"] .fila .bar { background: #EEF0F2; }
+  :root[data-modo="claro"] .card { border: 2px solid #E2E4E8; border-bottom-width: 4px; }
   :root[data-modo="claro"] #comparar:disabled { background: #F3F4F6; color: #5B6B67; border: 2px solid #E2E4E8; }
 </style>
 <link rel="stylesheet" href="assets/volver.css">
@@ -444,6 +459,19 @@
 <script>
 (function () {
   var T = window.MCVocTests, $ = function (id) { return document.getElementById(id); };
+  // Modo claro: los colores de los tests y sus tipos pasan a la paleta clara (nada de lima ni pastel)
+  if (document.documentElement.getAttribute('data-modo') === 'claro') (function () {
+    var CL = { '#C6E000': '#16A82B', '#58CC02': '#16A82B', '#FFC800': '#E39A00', '#1CB0F6': '#0E8FD6', '#FF9600': '#FF7A00', '#FF4B4B': '#E53935',
+      '#7C8CFF': '#5563E0', '#CE82FF': '#9B4FD9', '#FF6FA8': '#E8457F', '#2EE6D6': '#0E9F94' }, vistos = [];
+    (function pasar(o) {
+      if (!o || typeof o !== 'object' || vistos.indexOf(o) >= 0) return; vistos.push(o);
+      Object.keys(o).forEach(function (k) {
+        var v = o[k];
+        if (k === 'color' && typeof v === 'string' && CL[v.toUpperCase()]) o[k] = CL[v.toUpperCase()];
+        else if (v && typeof v === 'object') pasar(v);
+      });
+    })(T);
+  })();
   function leer(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function guardar(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
