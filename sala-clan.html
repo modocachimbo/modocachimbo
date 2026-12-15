@@ -286,6 +286,82 @@
   @media (prefers-reduced-motion: reduce) { .arena .bh, .arena .sl.entra .bh-w, .arena .sl.entra .plat, .arena .inv, .arena .espera-rival .e { animation: none; } }
 </style>
 <link rel="stylesheet" href="assets/volver.css">
+<style id="sala-claro">
+html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --borde-g: #E2E4E8;
+  --accent: #16A82B; --text: #13322C; --text-dim: #3D4F4A; --dim: #3D4F4A; --text-faint: #5B6B67; --faint: #5B6B67; color-scheme: light; }
+html[data-modo="claro"] body { background: #F3F4F6 !important; color: #13322C; }
+html[data-modo="claro"] header.top h1::after{background:linear-gradient(90deg, rgba(22,168,43,.45), rgba(22,168,43,0)) !important}
+html[data-modo="claro"] .c-volver{border:2px solid #E2E4E8 !important}
+html[data-modo="claro"] .card{background:linear-gradient(180deg, #FFFFFF, #FFFFFF) !important;border:1.5px solid #EEF0F2 !important}
+html[data-modo="claro"] .h2{color:#13322C !important}
+html[data-modo="claro"] .sc-ch span{background:#FFFFFF !important;border:1.5px solid #EEF0F2 !important}
+html[data-modo="claro"] .sc-gu b{color:#C98500 !important}
+html[data-modo="claro"] .cb.l{background:linear-gradient(180deg, #22C23A, #16A82B) !important;color:#FFFFFF !important}
+html[data-modo="claro"] .cb.g{background:#F3F4F6 !important;color:#13322C !important;border:2px solid #E2E4E8 !important}
+html[data-modo="claro"] .cb.r{background:#FDECEC !important;color:#C62828 !important}
+html[data-modo="claro"] .cb.wa{color:#13322C !important}
+html[data-modo="claro"] .inp{background:#F3F4F6 !important;border:2px solid #E2E4E8 !important;color:#13322C !important}
+html[data-modo="claro"] .err{color:#C62828 !important}
+html[data-modo="claro"] .ticket{background:linear-gradient(110deg, #FFF8D6, #FFFFFF 60%) !important;border:1.5px solid rgba(22,168,43,.45) !important}
+html[data-modo="claro"] .chip{background:#FFFFFF !important;border:2px solid #EEF0F2 !important}
+html[data-modo="claro"] .chip.on{background:rgba(22,168,43,.12) !important;color:#13322C !important;box-shadow:0 0 0 3px rgba(22,168,43,.12) !important}
+html[data-modo="claro"] .vs{background:radial-gradient(260px 160px at 18% 50%, color-mix(in srgb, var(--ca) 22%, transparent), transparent 70%), radial-gradient(260px 160px at 82% 50%, color-mix(in srgb, var(--cb) 22%, transparent), transparent 70%), linear-gradient(180deg, #FFFFFF, #FFFFFF) !important;border:1.5px solid #EEF0F2 !important}
+html[data-modo="claro"] .vs .nm{color:#13322C !important}
+html[data-modo="claro"] .vs .x{color:#13322C !important;text-shadow:0 0 22px rgba(22,168,43,.5) !important}
+html[data-modo="claro"] .info span{background:#F3F4F6 !important;border:1px solid #E2E4E8 !important}
+html[data-modo="claro"] .eq{background:#FFFFFF !important;border:1.5px solid #EEF0F2 !important}
+html[data-modo="claro"] .slot{border:2px dashed #EEF0F2 !important}
+html[data-modo="claro"] .marca{background:rgba(255,255,255,0.92) !important;border:1.5px solid #EEF0F2 !important}
+html[data-modo="claro"] .reloj .f{stroke:#E2E4E8 !important}
+html[data-modo="claro"] .barra-q i{background:#EEF0F2 !important}
+html[data-modo="claro"] .alts button{background:#FFFFFF !important;border:2px solid #EEF0F2 !important}
+html[data-modo="claro"] .alts button i{background:#EEF0F2 !important}
+html[data-modo="claro"] .alts button.sel{background:rgba(22,168,43,.1) !important}
+html[data-modo="claro"] .alts button.ok i{color:#FFFFFF !important}
+html[data-modo="claro"] .alts button.mal i{color:#13322C !important}
+html[data-modo="claro"] .cuenta b{text-shadow:0 0 40px rgba(22,168,43,.45) !important}
+html[data-modo="claro"] .gana .tit.emp{color:#13322C !important}
+html[data-modo="claro"] .cb.comp{color:#13322C !important}
+html[data-modo="claro"] .toast{background:#F3F4F6 !important}
+html[data-modo="claro"] .arena{border:2px solid #E2E4E8 !important;background:radial-gradient(120% 70% at 50% 108%, #EADCF8 0%, transparent 55%), linear-gradient(180deg, #FFFFFF 0%, #F7F3FD 55%, #F3F4F6 100%) !important}
+html[data-modo="claro"] .arena::before{background:conic-gradient(from 200deg at 15% -10%, transparent 0 10deg, color-mix(in srgb, var(--ca) 22%, transparent) 14deg, transparent 22deg),
+                conic-gradient(from 130deg at 85% -10%, transparent 0 10deg, color-mix(in srgb, var(--cb) 22%, transparent) 14deg, transparent 22deg),
+                conic-gradient(from 165deg at 50% -20%, transparent 0 8deg, rgba(19,50,44,.10) 11deg, transparent 15deg) !important}
+html[data-modo="claro"] .arena .piso{background:radial-gradient(60% 100% at 50% 0%, #EADCF8, #FFFFFF 70%) !important;border-top:2px solid rgba(22,168,43,.22) !important}
+html[data-modo="claro"] .arena .piso::after{background:repeating-linear-gradient(90deg, rgba(19,50,44,.05) 0 2px, transparent 2px 60px) !important}
+html[data-modo="claro"] .arena .a-tit{color:#13322C !important}
+html[data-modo="claro"] .arena .lcab small i{color:#16A82B !important}
+html[data-modo="claro"] .arena .vsx{color:#13322C !important;text-shadow:0 0 24px rgba(22,168,43,.7), 0 4px 0 rgba(0,0,0,.5) !important}
+html[data-modo="claro"] .arena .placa{border:2px solid color-mix(in srgb, var(--jc) 55%, #E2E4E8) !important}
+html[data-modo="claro"] .arena .placa .st{color:#16A82B !important}
+html[data-modo="claro"] .arena .sl.libre .placa .nm{color:#3D4F4A !important}
+html[data-modo="claro"] .inp.code{color:var(--accent) !important}
+html[data-modo="claro"] .ticket::before{background:var(--bg) !important}
+html[data-modo="claro"] .ticket::after{background:var(--bg) !important}
+html[data-modo="claro"] .barra-q i.ok{background:var(--ok) !important}
+html[data-modo="claro"] .barra-q i.mal{background:var(--rojo) !important}
+html[data-modo="claro"] .barra-q i.ya{background:#5b5480 !important}
+html[data-modo="claro"] .barra-q i.act{background:var(--accent) !important}
+html[data-modo="claro"] .alts button.ok{background:rgba(88,204,2,.14) !important}
+html[data-modo="claro"] .alts button.ok i{background:var(--ok) !important}
+html[data-modo="claro"] .alts button.mal{background:rgba(255,75,75,.12) !important}
+html[data-modo="claro"] .alts button.mal i{background:var(--rojo) !important}
+/*MANUAL*/
+html[data-modo="claro"] { --accent: #16A82B; --oro: #E39A00; --rojo: #E53935; --azul: #0E8FD6; --nar: #E07800; --ok: #16A82B; --borde: #E2E4E8; }
+html[data-modo="claro"] body b[style*="color:#fff"], html[data-modo="claro"] body b[style*="color: #fff"] { color: #13322C !important; }
+html[data-modo="claro"] .sc-gu { color: #3D4F4A !important; }
+html[data-modo="claro"] .arena .a-tit { color: #13322C !important; }
+html[data-modo="claro"] .arena .vsx { color: #13322C !important; text-shadow: 0 0 18px rgba(22,168,43,.35) !important; }
+html[data-modo="claro"] .arena .placa { background: #FFFFFF !important; border-color: color-mix(in srgb, var(--jc) 55%, #E2E4E8) !important; border-bottom-color: color-mix(in srgb, var(--jc) 70%, #13322C) !important; }
+html[data-modo="claro"] .arena .sl.libre .placa { background: rgba(255,255,255,.7) !important; border-color: #C4C9CE !important; }
+html[data-modo="claro"] .arena .sl.libre .placa .nm { color: #5B6B67 !important; }
+html[data-modo="claro"] .arena .placa .st, html[data-modo="claro"] .arena .lcab small i { color: #16A82B !important; }
+html[data-modo="claro"] .arena .lcab small { color: #5B6B67 !important; }
+html[data-modo="claro"] .cb.wa { background: #16A82B !important; color: #FFFFFF !important; }
+html[data-modo="claro"] .cb.r { border-color: rgba(229,57,53,.45) !important; }
+html[data-modo="claro"] .arena .inv  { border-color: #16A82B !important; color: #16A82B !important; background: rgba(255,255,255,.85) !important; }
+html[data-modo="claro"] .slot { border-color: #C4C9CE !important; }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -697,10 +773,16 @@
     if (!QS) cargarRefs(S.preguntas).then(function (L) { QS = L; if (window.MCPregunta) MCPregunta.rangos(L.map(function (q) { return q || {}; })); seguir(); }); else seguir();
     var m = document.getElementById('marca'); if (m) m.innerHTML = marca();
   }
+  // En modo claro, los colores de clan muy claros (lima, amarillo) se cambian por su tono de la paleta clara
+  function claroColores(d) {
+    if (document.documentElement.getAttribute('data-modo') !== 'claro' || !d) return;
+    var M = { '#C6E000': '#16A82B', '#1CB0F6': '#0E8FD6', '#CE82FF': '#9B4FD9', '#FF9600': '#E07800', '#FF4B4B': '#E53935', '#FFC800': '#E39A00', '#58CC02': '#16A82B' };
+    (d.clanes || []).forEach(function (c) { if (c && c.color && M[c.color.toUpperCase()]) c.color = M[c.color.toUpperCase()]; });
+  }
   function visible(fn) { return function () { if (!document.hidden) fn(); }; }
   function refrescar() {
     return rpc('clan_sala_ver', { p_codigo: COD }).then(function (d) {
-      var antes = S && S.estado; S = d; desfase = new Date(d.ahora).getTime() - Date.now();
+      var antes = S && S.estado; S = d; claroColores(d); desfase = new Date(d.ahora).getTime() - Date.now();
       Object.keys((d.yo && d.yo.resp) || {}).forEach(function (i) { var r = d.yo.resp[i]; mios[i] = { k: r[0], ok: r[1], p: r[2] }; });
       if (antes === 'juego' && d.estado === 'juego') { var m = document.getElementById('marca'); if (m) m.innerHTML = marca(); return; }
       pintarSala();

@@ -233,7 +233,7 @@
   }
   var css = document.createElement('style');
   css.textContent = '.mc-son{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-left:10px;border-radius:9px;border:2px solid #322B52;border-bottom-width:3px;background:#1F1936;color:#e6e6e6;cursor:pointer;padding:0;vertical-align:middle}' +
-    '.mc-son:active{transform:translateY(1px);border-bottom-width:2px}.mc-son svg{width:16px;height:16px}.mc-son.mudo{color:#6b6b6b}';
+    '.mc-son:active{transform:translateY(1px);border-bottom-width:2px}.mc-son svg{width:16px;height:16px}.mc-son.mudo{color:#6b6b6b}html[data-modo="claro"] .mc-son{background:#FFFFFF;border-color:#E2E4E8;color:#13322C}html[data-modo="claro"] .mc-son.mudo{color:#9AA3A8}';
   (document.head || document.documentElement).appendChild(css);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintar); else pintar();
 

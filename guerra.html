@@ -125,6 +125,64 @@
 <script src="assets/sonido.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/guerra-emblema.js?v=1"></script>
+<style id="guerra-claro">
+html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --borde-g: #E2E4E8;
+  --accent: #16A82B; --text: #13322C; --text-dim: #3D4F4A; --dim: #3D4F4A; --text-faint: #5B6B67; --faint: #5B6B67; color-scheme: light; }
+html[data-modo="claro"] body { background: #F3F4F6 !important; color: #13322C; }
+html[data-modo="claro"] .vol{color:#13322C !important}
+html[data-modo="claro"] .ini h2{color:#13322C !important}
+html[data-modo="claro"] .vidas i{box-shadow:0 0 10px rgba(22,168,43,.5) !important}
+html[data-modo="claro"] .vidas i.usada{background:#EEF0F2 !important}
+html[data-modo="claro"] .big{background:linear-gradient(180deg, #e7fb62, #16A82B) !important;color:#FFFFFF !important}
+html[data-modo="claro"] .big.gris{color:#13322C !important}
+html[data-modo="claro"] .err{color:#C62828 !important}
+html[data-modo="claro"] .cuenta b{text-shadow:0 0 40px rgba(22,168,43,.6) !important}
+html[data-modo="claro"] .hud .n b{color:#13322C !important}
+html[data-modo="claro"] .pasos i{background:#F3F4F6 !important}
+html[data-modo="claro"] .reloj{background:#FFFFFF !important}
+html[data-modo="claro"] .combo .cur b{color:#13322C !important}
+html[data-modo="claro"] .preg{color:#13322C !important}
+html[data-modo="claro"] .opt{color:#13322C !important}
+html[data-modo="claro"] .opt:hover:not(.locked){border-color:#C4C9CE !important}
+html[data-modo="claro"] .opt .letter{background:#EEF0F2 !important}
+html[data-modo="claro"] .opt.correct .letter{color:#13322C !important}
+html[data-modo="claro"] .opt.wrong .letter{color:#13322C !important}
+html[data-modo="claro"] .stats b{color:#13322C !important}
+html[data-modo="claro"] .aporte{background:linear-gradient(90deg, rgba(22,168,43,.14), rgba(138,92,240,.12)) !important;border:1.5px solid rgba(22,168,43,.4) !important}
+html[data-modo="claro"] .vidas i.usada{box-shadow:none !important}
+html[data-modo="claro"] .big.gris{background:var(--surface-2) !important}
+html[data-modo="claro"] .pasos i.hecha{background:#6b6390 !important}
+html[data-modo="claro"] .pasos i.ok{background:var(--ok) !important}
+html[data-modo="claro"] .pasos i.no{background:var(--rojo) !important}
+html[data-modo="claro"] .pasos i.ya{background:#fff !important}
+html[data-modo="claro"] .reloj.poco i{background:linear-gradient(90deg, var(--rojo), #ff8a5c) !important}
+/*MANUAL*/
+html[data-modo="claro"] { --accent: #16A82B; --oro: #E39A00; --rojo: #E53935; --azul: #0E8FD6; --nar: #E07800; --ok: #16A82B; --mor: #9B4FD9; }
+html[data-modo="claro"] body { background: radial-gradient(90% 60% at 50% -10%, rgba(22,168,43,.14), transparent 70%), #F3F4F6 !important; }
+html[data-modo="claro"] .vol { background: #FFFFFF !important; }
+html[data-modo="claro"] .vol svg { stroke: #16A82B !important; }
+html[data-modo="claro"] .ini h2 { text-shadow: none !important; }
+html[data-modo="claro"] .big { background: linear-gradient(180deg, #22C23A, #16A82B) !important; border-bottom-color: #0F7A1F !important; color: #FFFFFF !important; }
+html[data-modo="claro"] .big.gris { background: #FFFFFF !important; color: #13322C !important; border: 2px solid #E2E4E8 !important; border-bottom: 5px solid #C4C9CE !important; }
+html[data-modo="claro"] .cuenta { background: rgba(243,244,246,.9) !important; }
+html[data-modo="claro"] .pasos i.hecha { background: #9AA3A8 !important; }
+html[data-modo="claro"] .pasos i.ya { background: #13322C !important; }
+html[data-modo="claro"] .reloj { border-color: #E2E4E8 !important; }
+html[data-modo="claro"] .reloj i { background: linear-gradient(90deg, #16A82B, #22C23A) !important; }
+html[data-modo="claro"] .opt { background: #FFFFFF !important; }
+html[data-modo="claro"] .opt.correct { background: #E8F6EA !important; }
+html[data-modo="claro"] .opt.wrong { background: #FDECEC !important; }
+html[data-modo="claro"] .opt.correct .letter, html[data-modo="claro"] .opt.wrong .letter { color: #FFFFFF !important; }
+html[data-modo="claro"] .opt.correct .letter { background: #16A82B !important; }
+html[data-modo="claro"] .opt.wrong .letter { background: #E53935 !important; }
+html[data-modo="claro"] .flot, html[data-modo="claro"] .fin .pt { text-shadow: none !important; }
+html[data-modo="claro"] .aporte { background: linear-gradient(90deg, rgba(22,168,43,.1), rgba(155,79,217,.08)) !important; color: #3D4F4A !important; }
+html[data-modo="claro"] .combo .x { background: rgba(224,120,0,.1) !important; border-color: rgba(224,120,0,.5) !important; }
+html[data-modo="claro"] .ini p b[style*="#fff"], html[data-modo="claro"] .nota b[style*="#fff"] { color: #13322C !important; }
+html[data-modo="claro"] .nota b[style*="#FFC800"] { color: #C98500 !important; }
+html[data-modo="claro"] .vidas i.usada { background: #D5D9DE !important; }
+html[data-modo="claro"] .pasos i:not([class]), html[data-modo="claro"] .pasos i[class=""] { background: #E2E4E8 !important; }
+</style>
 </head>
 <body>
 <div class="wrap">

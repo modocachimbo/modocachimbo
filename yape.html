@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>/* Modo claro (beta), igual que el inicio */(function(){var m="oscuro";try{if(localStorage.getItem("mc-modo-beta")==="claro")m="claro"}catch(e){}document.documentElement.setAttribute("data-modo",m)})();</script>
 <meta charset="UTF-8">
 <script>/* Dirección limpia: modocachimbo.com/perfil (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,6 +39,27 @@
   .msg { margin-top: 16px; font-size: 15px; }
   .err { color: #ff8aa0; }
   .ok svg { width: 64px; height: 64px; }
+</style>
+<style id="yape-claro">
+html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --borde-g: #E2E4E8;
+  --accent: #16A82B; --text: #13322C; --text-dim: #3D4F4A; --dim: #3D4F4A; --text-faint: #5B6B67; --faint: #5B6B67; color-scheme: light; }
+html[data-modo="claro"] body { background: #F3F4F6 !important; color: #13322C; }
+html[data-modo="claro"] .c{background:linear-gradient(180deg, #1F1840, #FFFFFF) !important;border:2px solid #EDE3F8 !important}
+html[data-modo="claro"] .tag.revision,html[data-modo="claro"] .tag.esperando{color:#C98500 !important}
+html[data-modo="claro"] .datos div{background:rgba(19,50,44,.04) !important;border:1px solid rgba(19,50,44,.1) !important}
+html[data-modo="claro"] .si{color:#FFFFFF !important;box-shadow:0 4px 0 #0F7A1F !important}
+/*MANUAL*/
+html[data-modo="claro"] { --bg: #F3F4F6; --s: #FFFFFF; --b: #E2E4E8; --l: #16A82B; --t: #13322C; --d: #3D4F4A; }
+html[data-modo="claro"] .c { background: #FFFFFF !important; border-color: #E2E4E8 !important; border-bottom-color: #C4C9CE !important; }
+html[data-modo="claro"] .logo { content: url("assets/img/logo-modo-cachimbo-horizontal-hoja.svg"); }
+html[data-modo="claro"] .tag.revision, html[data-modo="claro"] .tag.esperando { background: #FFF6D6 !important; color: #A65400 !important; }
+html[data-modo="claro"] .tag.aprobada { background: #E8F6EA !important; color: #0F7A1F !important; }
+html[data-modo="claro"] .tag.rechazada { background: #FDECEC !important; color: #C62828 !important; }
+html[data-modo="claro"] .datos div { background: #F3F4F6 !important; border-color: #E2E4E8 !important; }
+html[data-modo="claro"] .cod i { background: #13322C !important; color: #FFFFFF !important; }
+html[data-modo="claro"] .si { background: linear-gradient(180deg, #22C23A, #16A82B) !important; color: #FFFFFF !important; box-shadow: 0 4px 0 #0F7A1F !important; }
+html[data-modo="claro"] .no { background: #FFFFFF !important; color: #C62828 !important; border-color: rgba(229,57,53,.45) !important; }
+html[data-modo="claro"] .err { color: #C62828 !important; }
 </style>
 </head>
 <body>
