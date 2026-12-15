@@ -1159,8 +1159,8 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
 <style id="sim-claro">
 /* Simulacro en modo claro (paleta oficial). Solo html[data-modo="claro"]; el oscuro no cambia.
    Generado desde los estilos de la página + ajustes a mano al final. */
-html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --on-accent: #FFFFFF; --text: #13322C; --dim: #3D4F4A; --faint: #5B6B67; --ok: #16A82B; --bad: #E53935; --warn: #E39A00; --com: #9B4FD9; --mat: #0E8FD6; --cta: #16A82B; --ccss: #E07800; --borde-g: #E2E4E8; --acc-d: #0F7A1F; color-scheme: light; }
-html[data-modo="claro"] body { background: #F3F4F6; color: #13322C; }
+html[data-modo="claro"] { --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --on-accent: #FFFFFF; --text: #13322C; --dim: #3D4F4A; --faint: #5B6B67; --ok: #16A82B; --bad: #E53935; --warn: #E39A00; --com: #9B4FD9; --mat: #0E8FD6; --cta: #16A82B; --ccss: #E07800; --borde-g: #E2E4E8; --acc-d: #0F7A1F; color-scheme: light; }
+html[data-modo="claro"] body { background: #FFFFFF; color: #13322C; }
 html[data-modo="claro"] #lockInput{background:#F3F4F6 !important;border:1px solid #EEF0F2 !important}
 html[data-modo="claro"] .lock-error{color:#C62828 !important}
 html[data-modo="claro"] .rank li.yo{border:1px solid rgba(22,168,43,.3) !important}
@@ -1224,13 +1224,41 @@ html[data-modo="claro"] body #topSim .podio:not(#z) { background: radial-gradien
 html[data-modo="claro"] body #topSim .podio .foco:not(#z) { background: linear-gradient(rgba(255,205,0,.42), rgba(255,205,0,.12) 70%, transparent) !important; }
 html[data-modo="claro"] body #topSim .sim-lista li.tu:not(#z) { background: linear-gradient(90deg, rgba(22,168,43,.14), transparent 80%) !important; box-shadow: inset 3px 0 #16A82B !important; }
 </style>
+<style id="sim-barra">
+  /* Barra fija de lado a lado, como Premium: Inicio + título del simulacro (sin casita) */
+  header.top { position: sticky; top: 0; z-index: 30; padding: 12px 0 !important; margin-bottom: 10px; background: var(--bg);
+    box-shadow: 0 0 0 100vmax var(--bg), 0 1px 0 100vmax var(--border); clip-path: inset(0 -100vmax -1px); flex-wrap: nowrap; }
+  header.top .back-row { min-width: 0; }
+  .bar-tit { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: italic 900 30px/1 var(--display) !important; text-transform: uppercase; letter-spacing: .01em; color: var(--oro-tx, #FFC800); }
+  #crear > .sim-tit { display: none; }
+  .sim-sub { margin-top: 6px; }
+  @media (max-width: 520px) { .bar-tit { font-size: 22px !important; } header.top .mejor-top { height: 40px; } }
+  html[data-modo="claro"] .bar-tit { color: #13322C; }
+  html body header.top .mejor-top b:not(#z) { white-space: nowrap; }
+  /* Tu mejor (claro): amarillo vivo, recto y redondeado, puesto en verde hoja */
+  html[data-modo="claro"] body .mejor-top:not(#z) { background: linear-gradient(135deg, #FFDD33, #FFC400); color: #13322C !important; clip-path: none; border: 2px solid #E6B000; border-bottom: 4px solid #C98F00; border-radius: 14px; padding: 0 8px 0 12px; height: 48px; box-shadow: 0 4px 12px rgba(230,176,0,.25); }
+  html[data-modo="claro"] body .mejor-top:not(#z) svg { stroke: #13322C; }
+  html[data-modo="claro"] body .mejor-top small:not(#z) { color: #7A4E00; }
+  html[data-modo="claro"] body .mejor-top b:not(#z) { color: #13322C; }
+  html[data-modo="claro"] body .mejor-top em:not(#z) { background: #16A82B; color: #FFFFFF; clip-path: none; border-radius: 9px; padding: 5px 9px 4px; }
+  @media (max-width: 520px) {
+    header.top { gap: 8px; }
+    .bar-tit { font-size: 19px !important; flex: 1; white-space: normal; line-height: 1 !important; }
+    html body header.top .mejor-top svg { display: none; }
+    html body header.top .mejor-top { flex: none; }
+    html body header.top .mejor-top small:not(#z) { display: none; }
+    html body header.top .mejor-top:not(#z) { height: 40px; padding: 0 6px 0 8px; gap: 6px; }
+    html body header.top .mejor-top b:not(#z), html body header.top .mejor-top em:not(#z) { font-size: 18px !important; }
+    html body header.top .mejor-top svg { width: 20px; height: 20px; }
+  }
+</style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <div class="back-row">
       <a class="back mc-volver" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> Inicio</a>
-      <a class="home-btn" href="index.html" title="Ir al inicio" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.9 1.2a1.5 1.5 0 0 1 .2 0l.2.1 9.6 9.6a1.3 1.3 0 0 1-.9 2.2H20v7.4a2.5 2.5 0 0 1-2.5 2.5H15v-5.3a1.2 1.2 0 0 0-1.2-1.2h-3.6A1.2 1.2 0 0 0 9 17.7V23H6.5A2.5 2.5 0 0 1 4 20.5v-7.4h-1a1.3 1.3 0 0 1-.9-2.2l9.6-9.6z"/></svg></a>
+      <b class="bar-tit" id="barTit">Crea tu simulacro</b>
     </div>
     <div class="mejor-top" id="mejorTop" hidden></div>
   </header>
@@ -1511,6 +1539,7 @@ html[data-modo="claro"] body #topSim .sim-lista li.tu:not(#z) { background: line
   function ver(id) {
     ['cargando', 'lock', 'crear', 'examen', 'resultado'].forEach(x => { $(x).hidden = x !== id; });
     document.body.classList.toggle('sim-crear', id === 'crear');
+    $('barTit').textContent = id === 'crear' ? $('crearTit').textContent : 'Simulacro';   // título en la barra fija de arriba
     document.body.classList.toggle('sim-ex', id === 'examen');
     if (id === 'examen') { const m = $('mejorTop'), x = $('exMejor'); x.innerHTML = m.innerHTML; x.hidden = m.hidden || !m.innerHTML; } // el botón "?" del tutorial solo al crear
     if (id === 'crear') { try { localStorage.setItem('mc_sim_visto', '1'); } catch (e) {} }
@@ -2646,6 +2675,7 @@ html[data-modo="claro"] body #topSim .sim-lista li.tu:not(#z) { background: line
     else { tc.insertBefore(tf, tc.querySelector('.temas-cab').nextSibling); tc.after(cu); }
     $('topSim').hidden = pers; // el personalizado y el libre no entran al ranking
     $('crearTit').textContent = libre ? 'Arma tu simulacro libre' : pers ? 'Personaliza tu simulacro' : 'Crea tu simulacro';
+    $('barTit').textContent = $('crearTit').textContent;
     $('crearSub').textContent = libre ? 'Elige las áreas, cursos y temas que quieras. Te sugerimos cuántas preguntas y cuánto tiempo, y tú decides. Los puntos son los de tu carrera.'
       : pers ? 'Elige los temas que quieres reforzar y cuántas preguntas. Los cursos y los puntos son los mismos del examen de admisión.' : '80 preguntas al azar de cada curso, repartidas como en el examen de admisión: 80% de los libros y 20% de banqueo, seminarios y Vocabulario.';
     $('ciclosNota').textContent = pers ? 'Los temas que ves abajo son de los ciclos que marques.' : 'Con un ciclo, las preguntas salen solo de ese ciclo. Con dos o más, salen al azar de los ciclos que elijas, con la misma cantidad por curso.';
