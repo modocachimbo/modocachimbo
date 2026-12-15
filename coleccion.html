@@ -436,6 +436,28 @@
   html[data-modo="claro"] .rg-sem .xp { border-top-color: #EADFC4; background: repeating-linear-gradient(135deg, rgba(255,200,0,.14) 0 8px, transparent 8px 16px); }
   html[data-modo="claro"] .rg-sem.sin { border-color: #E2E4E8; }
   html[data-modo="claro"] .rg-sem .cab .tp { color: #A66F00; border-color: rgba(166,111,0,.5); }
+  html[data-modo="claro"] .rg-pel.no .em, html[data-modo="claro"] .rg-hero .em.sin { filter: grayscale(.85) opacity(.5); }
+  html[data-modo="claro"] .rg-hero .em:not(.sin), html[data-modo="claro"] .rg-pel:not(.no) .em, html[data-modo="claro"] .rg-sem .em:not(.vacio) { filter: brightness(1.3) saturate(1.2) drop-shadow(0 4px 8px rgba(19,50,44,.18)); }
+  html[data-modo="claro"] .modo .m-em { filter: brightness(1.35) saturate(1.2) drop-shadow(0 0 3px rgba(255,255,255,.7)); }
+  html[data-modo="claro"] .rg-pel .pz { filter: grayscale(.85) opacity(.55); }
+  html[data-modo="claro"] .rg-pel .pz.ok { filter: none; }
+  /* Nombres de rango con color vivo de su tono */
+  html[data-modo="claro"] [style*="--c:#E8A878" i], html[data-modo="claro"] [style*="--rc:#E8A878" i], html[data-modo="claro"] [style*="--rc: #E8A878" i] { --cv: #C2661F; }
+  html[data-modo="claro"] [style*="--c:#D6DEEA" i], html[data-modo="claro"] [style*="--rc:#D6DEEA" i], html[data-modo="claro"] [style*="--rc: #D6DEEA" i] { --cv: #5E7290; }
+  html[data-modo="claro"] [style*="--c:#5FF59A" i], html[data-modo="claro"] [style*="--rc:#5FF59A" i], html[data-modo="claro"] [style*="--rc: #5FF59A" i] { --cv: #0BA84A; }
+  html[data-modo="claro"] [style*="--c:#5FDAFF" i], html[data-modo="claro"] [style*="--rc:#5FDAFF" i], html[data-modo="claro"] [style*="--rc: #5FDAFF" i] { --cv: #0E8FD6; }
+  html[data-modo="claro"] [style*="--c:#D79BFF" i], html[data-modo="claro"] [style*="--rc:#D79BFF" i], html[data-modo="claro"] [style*="--rc: #D79BFF" i] { --cv: #9B4FD9; }
+  html[data-modo="claro"] [style*="--c:#FF7AD9" i], html[data-modo="claro"] [style*="--rc:#FF7AD9" i], html[data-modo="claro"] [style*="--rc: #FF7AD9" i] { --cv: #E0359E; }
+  html[data-modo="claro"] [style*="--c:#FFC800" i], html[data-modo="claro"] [style*="--rc:#FFC800" i], html[data-modo="claro"] [style*="--rc: #FFC800" i] { --cv: #E39A00; }
+  html[data-modo="claro"] .rg-pel b, html[data-modo="claro"] .rg-pel.no b, html[data-modo="claro"] .rg-sem .nm { color: var(--cv, #13322C); }
+  html[data-modo="claro"] .rg-hero h2 { color: var(--cv, #9B4FD9); }
+  html[data-modo="claro"] .rg-pel.no b { opacity: .8; }
+  html[data-modo="claro"] .rg-pel.yo::before { background: var(--cv); }
+  html[data-modo="claro"] .rg-pel i, html[data-modo="claro"] .rg-pel.no i { border-color: var(--cv); }
+  html[data-modo="claro"] .rg-pel:not(.no) i { background: color-mix(in srgb, var(--cv) 45%, #fff); }
+  html[data-modo="claro"] .rg-pel .pts u.on { background: var(--cv); }
+  html[data-modo="claro"] .rg-pel { border-color: color-mix(in srgb, var(--cv) 35%, transparent); }
+  html[data-modo="claro"] .rg-pel.yo { border-color: var(--cv); }
   /* Nova y sus amigos */
   html[data-modo="claro"] .am-hero { background: radial-gradient(500px 200px at 50% 0%, rgba(224,68,127,.16), transparent 70%), linear-gradient(180deg, #FFFFFF, #FDF1F5); border-color: #F4CADA; }
   html[data-modo="claro"] .am-hero h2 { color: #C2306A; text-shadow: none; }
