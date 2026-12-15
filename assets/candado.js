@@ -189,6 +189,33 @@
         '#mckHoja .mck-a{text-align:center}#mckHoja .mck-a .mck-sub{margin-bottom:0}' +
         '#mckHoja .mck-ico{width:72px;height:72px;margin:0 auto 10px}#mckHoja .mck-ico svg{width:40px;height:40px}' +
         '#mckHoja:has(.mck-x){padding-top:52px}#mckHoja .mck-b{padding-left:30px;border-left:2px dashed #2A2346}#mckHoja .mck-b .mck-btn:first-of-type{margin-top:12px}}' +
+      // Modo claro (paleta oficial): hoja blanca, colores vivos del paquete y rayas claras en las tarjetas con candado
+      'html[data-modo="claro"] .mck-cerrado::after{background:repeating-linear-gradient(-45deg,rgba(243,244,246,.5) 0 10px,rgba(226,228,232,.62) 10px 20px)}' +
+      'html[data-modo="claro"] #mckFondo{background:rgba(19,50,44,.4)}' +
+      'html[data-modo="claro"] #mckFondo.pagina{background:#F3F4F6}' +
+      'html[data-modo="claro"] #mckHoja{background:#FFFFFF;border-color:#E2E4E8;color:#13322C;box-shadow:0 18px 50px rgba(19,50,44,.15)}' +
+      'html[data-modo="claro"] #mckFondo.pagina #mckHoja{border-bottom:4px solid #E2E4E8}' +
+      'html[data-modo="claro"] #mckHoja::before{background:repeating-linear-gradient(-45deg,var(--kc) 0 12px,#FFFFFF 12px 24px)}' +
+      'html[data-modo="claro"] #mckHoja[style*="--kc:#C6E000" i]{--kc:#16A82B!important}html[data-modo="claro"] #mckHoja[style*="--kc:#CE82FF" i]{--kc:#9B4FD9!important}' +
+      'html[data-modo="claro"] #mckHoja[style*="--kc:#1CB0F6" i]{--kc:#0E8FD6!important}html[data-modo="claro"] #mckHoja[style*="--kc:#FF9600" i]{--kc:#E07800!important}' +
+      'html[data-modo="claro"] #mckHoja[style*="--kc:#FF4B4B" i]{--kc:#E53935!important}html[data-modo="claro"] #mckHoja[style*="--kc:#FFC800" i]{--kc:#FFCD00!important}' +
+      'html[data-modo="claro"] #mckHoja .mck-x{background:#F3F4F6;color:#3D4F4A}' +
+      'html[data-modo="claro"] #mckHoja .mck-ico svg{filter:drop-shadow(0 3px 0 rgba(19,50,44,.15))}' +
+      'html[data-modo="claro"] #mckHoja .mck-paq{background:color-mix(in srgb,var(--kc) 12%,#FFFFFF);color:color-mix(in srgb,var(--kc) 80%,#13322C)}' +
+      'html[data-modo="claro"] #mckHoja h2{color:#13322C}html[data-modo="claro"] #mckHoja h2 span{color:var(--kc)}' +
+      'html[data-modo="claro"] #mckHoja[style*="--kc:#FFC800" i] h2 span,html[data-modo="claro"] #mckHoja[style*="--kc:#FFC800" i] .mck-paq{color:#E39A00}' +
+      'html[data-modo="claro"] #mckHoja .mck-sub{color:#3D4F4A}' +
+      'html[data-modo="claro"] #mckHoja ul{background:#F3F4F6;border-color:#E2E4E8}html[data-modo="claro"] #mckHoja li{color:#13322C}html[data-modo="claro"] #mckHoja li svg{color:#16A82B}' +
+      'html[data-modo="claro"] #mckHoja input{background:#FFFFFF;border-color:#E2E4E8;color:#13322C}html[data-modo="claro"] #mckHoja input::placeholder{color:#9AA3A8}' +
+      'html[data-modo="claro"] #mckHoja .mck-btn{color:#FFFFFF;box-shadow:0 4px 0 color-mix(in srgb,var(--kc) 70%,#13322C)}' +
+      'html[data-modo="claro"] #mckHoja[style*="--kc:#FFC800" i] .mck-btn{color:#13322C}' +
+      'html[data-modo="claro"] #mckHoja .mck-lleno{background:#E8F6EA;border-color:#9ED9A8}html[data-modo="claro"] #mckHoja .mck-lleno b{color:#13322C}html[data-modo="claro"] #mckHoja .mck-lleno span{color:#3D4F4A}' +
+      'html[data-modo="claro"] #mckHoja .mck-lleno button{background:#16A82B;color:#FFFFFF;border-bottom-color:#0F7A1F}' +
+      'html[data-modo="claro"] #mckHoja .mck-err{background:#FDECEC;color:#C62828}html[data-modo="claro"] #mckHoja .mck-err.ok{background:#E8F6EA;color:#0F7A1F}' +
+      'html[data-modo="claro"] #mckHoja :is(.mck-wa,.mck-soporte){background:#E9F9EF;border-color:#9EE2B8;color:#128C4A}' +
+      'html[data-modo="claro"] #mckHoja .mck-verif-tx{color:#13322C}html[data-modo="claro"] #mckHoja .mck-verif-tx i{border-color:rgba(19,50,44,.15);border-top-color:var(--kc)}' +
+      'html[data-modo="claro"] #mckHoja :is(.mck-ayuda,.mck-luego){color:#5B6B67}' +
+      '@media (min-width:860px){html[data-modo="claro"] #mckHoja .mck-b{border-left-color:#E2E4E8}}' +
       'html.mc-cerrado body>*:not(#mckFondo){visibility:hidden}';
     document.head.appendChild(st);
   }
