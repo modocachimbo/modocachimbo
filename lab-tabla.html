@@ -117,6 +117,35 @@ html[data-modo="claro"] .hoja{background:#F3F4F6 !important}
 html[data-modo="claro"] .el.lleno{background:var(--c) !important}
 html[data-modo="claro"] .el.hueco{background:transparent !important}
 html[data-modo="claro"] .dos button.on{background:rgba(58,180,240,.14) !important}
+
+/* Modo claro: acentos más oscuros para que se lean sobre blanco */
+html[data-modo="claro"] .ttl small{color:#0B7FC4 !important}
+html[data-modo="claro"] .preg small{color:#0B6FA6 !important}
+html[data-modo="claro"] .dos button.on{color:#0B6FA6 !important}
+html[data-modo="claro"] .tend b{color:#0B6FA6 !important}
+html[data-modo="claro"] .ver-sim{color:#0B6FA6 !important}
+
+/* Modo claro: color de familia más oscuro en las casillas sin relleno */
+html[data-modo="claro"] :is(.el:not(.lleno),.chipsC button)[style*="--c:#3AB4F0" i]{--c:#0B7FC4 !important}
+html[data-modo="claro"] [style*="color:#3AB4F0" i]:not([style*="background" i]){color:#0B7FC4 !important}
+html[data-modo="claro"] :is(.el:not(.lleno),.chipsC button)[style*="--c:#7C8CFF" i]{--c:#4A5BD6 !important}
+html[data-modo="claro"] [style*="color:#7C8CFF" i]:not([style*="background" i]){color:#4A5BD6 !important}
+html[data-modo="claro"] :is(.el:not(.lleno),.chipsC button)[style*="--c:#B99CFF" i]{--c:#7A35B5 !important}
+html[data-modo="claro"] [style*="color:#B99CFF" i]:not([style*="background" i]){color:#7A35B5 !important}
+html[data-modo="claro"] :is(.el:not(.lleno),.chipsC button)[style*="--c:#FF5C8A" i]{--c:#D6336C !important}
+html[data-modo="claro"] [style*="color:#FF5C8A" i]:not([style*="background" i]){color:#D6336C !important}
+html[data-modo="claro"] :is(.el:not(.lleno),.chipsC button)[style*="--c:#FF9600" i]{--c:#D46A00 !important}
+html[data-modo="claro"] [style*="color:#FF9600" i]:not([style*="background" i]){color:#D46A00 !important}
+html[data-modo="claro"] :is(.el:not(.lleno),.chipsC button)[style*="--c:#FFC800" i]{--c:#B07A00 !important}
+html[data-modo="claro"] [style*="color:#FFC800" i]:not([style*="background" i]){color:#B07A00 !important}
+html[data-modo="claro"] :is(.el:not(.lleno),.chipsC button)[style*="--c:#55C23A" i]{--c:#2E8F1F !important}
+html[data-modo="claro"] [style*="color:#55C23A" i]:not([style*="background" i]){color:#2E8F1F !important}
+html[data-modo="claro"] :is(.el:not(.lleno),.chipsC button)[style*="--c:#2FD4C8" i]{--c:#0E8F86 !important}
+html[data-modo="claro"] [style*="color:#2FD4C8" i]:not([style*="background" i]){color:#0E8F86 !important}
+html[data-modo="claro"] :is(.el:not(.lleno),.chipsC button)[style*="--c:#E07BFF" i]{--c:#A03FD0 !important}
+html[data-modo="claro"] [style*="color:#E07BFF" i]:not([style*="background" i]){color:#A03FD0 !important}
+html[data-modo="claro"] :is(.el:not(.lleno),.chipsC button)[style*="--c:#FF8FC8" i]{--c:#C23A8E !important}
+html[data-modo="claro"] [style*="color:#FF8FC8" i]:not([style*="background" i]){color:#C23A8E !important}
 </style>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
