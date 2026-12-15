@@ -155,7 +155,7 @@
     var c = C(), mio = !!op.mio, p = puesto(d);
     var eid = c.item(p.escena) ? p.escena : c.defecto.escena, et = c.escena(eid), b = it(p.buho, 'buho'), t = it(p.titulo, 'titulo');
     var total = c.contar().total, mx = +d.mi_xp_semana || 0, sx = +d.xp_semana || 0;
-    var stage = '<div class="ma-esc" style="--esc:radial-gradient(110% 80% at 50% 32%, ' + et[0] + ' 0%, ' + et[3] + ' 46%, #0b0818 92%)">' +
+    var stage = '<div class="ma-esc" style="--e0:' + et[0] + ';--e3:' + et[3] + ';--esc:radial-gradient(110% 80% at 50% 32%, ' + et[0] + ' 0%, ' + et[3] + ' 46%, #0b0818 92%)">' +
       (mio ? '<div class="marcas"><a class="em" href="coleccion.html#rangos" title="Rango de la semana">' + emb(sx) + '</a></div>'
         : '<div class="vs"><div class="ma-vsb"><div class="l"><span style="color:var(--accent,#C6E000)">' + nf(mx) + '<small>Tú</small></span><i>VS</i><span style="color:#FF6E84;text-align:right">' + nf(sx) + '<small>' + esc(d.apodo) + '</small></span></div>' +
           '<div class="bar"><u style="width:' + (mx + sx ? Math.round(mx / (mx + sx) * 100) : 50) + '%"></u></div></div></div>') +

@@ -536,7 +536,7 @@
 <script src="assets/rango.js?v=186"></script>
 <script src="assets/buho/buho-datos.js"></script>
 <script src="assets/buho/buho-vivo.js"></script>
-<script src="assets/amigos.js?v=5"></script>
+<script src="assets/amigos.js?v=6"></script>
 <script>
   // Burbuja roja en «Amigos»: solicitudes pendientes (llega con mi_tarjeta, sin llamadas nuevas)
   if (window.MCTarjeta) MCTarjeta.alJugador(function (y) {
@@ -988,6 +988,12 @@ html[data-modo="claro"] :is(b,em)[style*="color:#FF7AD9" i] { color: #E0359E !im
 html[data-modo="claro"] :is(b,em)[style*="color:#FFC800" i] { color: #E39A00 !important; }
 html[data-modo="claro"] :is(b,em)[style*="color:#cfc8e6" i] { color: #5B6B67 !important; }
 /*MANUAL*/
+/* Escenario del búho: en claro, fondo claro teñido con los colores del escenario */
+html[data-modo="claro"] .ma-esc { background: radial-gradient(110% 80% at 50% 32%, color-mix(in srgb, var(--e0, #9B4FD9) 30%, #FFFFFF) 0%, color-mix(in srgb, var(--e3, #9B4FD9) 14%, #FFFFFF) 46%, #F7F8F9 92%) !important; border-color: #E2E4E8 !important; box-shadow: 0 4px 16px rgba(19,50,44,.06); }
+html[data-modo="claro"] .ma-esc::before { background: linear-gradient(to bottom, rgba(255,255,255,.75), transparent) !important; }
+html[data-modo="claro"] .ma-esc .bh img { filter: drop-shadow(0 8px 8px rgba(19,50,44,.25)) !important; }
+html[data-modo="claro"] .ma-esc .piso svg { filter: drop-shadow(0 8px 10px rgba(19,50,44,.18)) !important; }
+html[data-modo="claro"] .ma-esc .lat .ma-ib:not(.on) { background: #FFFFFF !important; border-color: #E2E4E8 !important; color: #13322C !important; }
 html[data-modo="claro"] .ma-card .lg img { content: url("assets/img/logo-modo-cachimbo-horizontal-hoja.svg"); }
 /* Racha: capas oscuras → tinte suave */
 html[data-modo="claro"] .racha-card { color: #13322C !important; }
