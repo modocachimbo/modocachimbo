@@ -1278,6 +1278,24 @@ html[data-modo="claro"] body #contador b:not(#z) { font: 800 18px/1 'Sora', sans
     #crear .barra-top .mejor-top { justify-self: start; }
   }
 </style>
+<style id="sim-encurso">
+  .en-curso { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 0 0 12px; border-radius: 14px; border: 2px solid var(--accent); border-bottom-width: 4px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .en-curso[hidden] { display: none; }
+  .ec-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .ec-txt small { font: 800 11px/1.2 var(--display, sans-serif); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+  .ec-txt b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ec-txt span { font-size: 12px; font-weight: 700; color: var(--dim); }
+  .ec-reloj { font: 800 18px/1 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #13322C; background: #FFCD00; border-bottom: 3px solid #D9A800; border-radius: 10px; padding: 7px 10px 5px; white-space: nowrap; }
+  .ec-reloj.poco { background: #FF7A00; border-bottom-color: #C25C00; color: #FFFFFF; }
+  .ec-reloj.critico { background: #E5383B; border-bottom-color: #A8262A; color: #FFFFFF; }
+  #ecSeguir { flex-shrink: 0; }
+  html[data-modo="claro"] body #ecSeguir:not(#z) { color: #FFFFFF !important; }
+  html[data-modo="claro"] .en-curso { border-color: #16A82B; background: #E8F6EA; }
+  html[data-modo="claro"] .ec-txt small { color: #0F7A1F; }
+  html[data-modo="claro"] .ec-txt b { color: #13322C; }
+  html[data-modo="claro"] .ec-txt span { color: #5B6B67; }
+  @media (max-width: 420px) { .en-curso { flex-wrap: wrap; } .ec-txt { flex-basis: 100%; } .ec-reloj { margin-right: auto; } }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1411,6 +1429,11 @@ html[data-modo="claro"] body #contador b:not(#z) { font: 800 18px/1 'Sora', sans
         </div>
         <div class="card mis-sim">
           <h3><i class="h-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></i>Mis simulacros</h3>
+          <div class="en-curso" id="enCurso" hidden>
+            <div class="ec-txt"><small>Simulacro en curso</small><b id="ecNom"></b><span id="ecResp"></span></div>
+            <span class="ec-reloj" id="ecReloj">0:00:00</span>
+            <button class="btn mini" type="button" id="ecSeguir">Continuar</button>
+          </div>
           <ul class="lista" id="misSim"><li class="vacia">Cargando…</li></ul>
         </div>
         <dialog class="ver-sim" id="verSim"><div class="ver-sim-cab"><b id="verSimTit"></b><button type="button" class="sel-x" id="verSimX" aria-label="Cerrar">×</button></div>
@@ -2830,6 +2853,37 @@ html[data-modo="claro"] body #contador b:not(#z) { font: 800 18px/1 'Sora', sans
   });
   $('btnMarcar').addEventListener('click', () => { if (S.rev[S.act]) delete S.rev[S.act]; else S.rev[S.act] = 1; guardarEstado(); $('btnMarcar').classList.toggle('on', !!S.rev[S.act]); pintarMapa(); });
   $('btnTerminar').addEventListener('click', confirmarFin);
+  // Flecha atrás del examen: sale sin perder el simulacro; queda en «Mis simulacros» con su cronómetro y botón Continuar
+  document.querySelector('#examen .ex-home').addEventListener('click', e => {
+    if (!S || S.terminado) return;
+    e.preventDefault();
+    clearInterval(reloj); S.fuera = 1; guardarEstado();
+    location.href = 'simulacro.html';
+  });
+  // Simulacro en curso (salió con la flecha): el tiempo sigue corriendo; al acabarse se califica solo
+  let EC_T = null;
+  function mostrarEnCurso() {
+    const obj = S, caja = $('enCurso'); if (!obj || !caja) return;
+    $('ecNom').textContent = obj.nombre || 'Simulacro';
+    $('ecResp').textContent = Object.keys(obj.resp || {}).length + ' de ' + PREGS.length + ' respondidas';
+    caja.hidden = false;
+    const t = () => {
+      if (S !== obj || obj.terminado || !obj.fuera) { clearInterval(EC_T); if (S !== obj) caja.hidden = true; return; }
+      const seg = Math.max(0, Math.round((obj.fin - Date.now()) / 1000));
+      const h = Math.floor(seg / 3600), m = Math.floor(seg % 3600 / 60), x = seg % 60;
+      $('ecReloj').textContent = h + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0');
+      $('ecReloj').classList.toggle('poco', seg < 600);
+      $('ecReloj').classList.toggle('critico', seg < 300);
+      if (seg <= 0) { clearInterval(EC_T); caja.hidden = true; terminar(true); }
+    };
+    clearInterval(EC_T); EC_T = setInterval(t, 1000); t();
+    setTimeout(() => caja.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
+  }
+  $('ecSeguir').addEventListener('click', () => {
+    if (!S || S.terminado) return;
+    clearInterval(EC_T); $('enCurso').hidden = true;
+    S.fuera = 0; guardarEstado(); empezarExamen();
+  });
   // Celular: el mapa se abre encima con el botón "Mapa"
   function mapaMovil(abrir) { $('mapaCard').classList.toggle('abierto', abrir); document.body.classList.toggle('sin-scroll', abrir); }
   $('btnMapa').addEventListener('click', () => mapaMovil(true));
@@ -3214,6 +3268,7 @@ html[data-modo="claro"] body #contador b:not(#z) { font: 800 18px/1 'Sora', sans
         if (S.terminado && !S.guardado) { mostrarResultado(); ls(null); return; } // se muestra una vez y ya no se queda atascado
         if (S.terminado) { S = null; ls(null); abrirCrear(); return; }
         if (Date.now() >= S.fin) { terminar(true); return; }
+        if (S.fuera) { await abrirCrear(); mostrarEnCurso(); return; }
         empezarExamen();
         return;
       }
