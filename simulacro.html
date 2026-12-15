@@ -336,7 +336,7 @@
      ========================================================= */
   :root { --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
     --com: #CE82FF; --mat: #1CB0F6; --cta: #C6E000; --ccss: #FF9600; --borde-g: #322B52; --acc-d: #8fa300; }
-  html[data-modo="claro"] { --com: #9B4FD9; --mat: #0E8FD6; --cta: #7A8C00; --ccss: #E07B00; --borde-g: #DCD8E8; --acc-d: #8fa300; }
+  html[data-modo="claro"] { --com: #9B4FD9; --mat: #0E8FD6; --cta: #16A82B; --ccss: #E07B00; --borde-g: #E2E4E8; --acc-d: #8fa300; }
   body, body :not(.pj):not(.pj *):not(.mct):not(.mct *):not(.katex):not(.katex *):not(code):not(pre):not(.sim-tit) { font-family: 'Nunito', 'Inter', system-ui, sans-serif; }
   body { font-weight: 600; }
   h1, h2, h3 { font-family: 'Nunito', sans-serif; font-weight: 900; }
@@ -623,7 +623,7 @@
   /* ===== Top simulacro: copia del inicio (index.html), con sus mismos colores ===== */
   #topSim { --tarjeta: var(--surface); --tarjeta2: var(--surface-2); --borde: var(--border); --suave: var(--dim); --amarillo: #FFC800; --amarillo-tx: var(--oro-tx);
     --lima: #C6E000; --lima-tx: #C6E000; --racha: #FF9600; --cuerpo: 'Nunito', system-ui, sans-serif; margin-top: 30px; display: grid; gap: 14px; }
-  html[data-modo="claro"] #topSim { --lima-tx: #7A8C00; --racha: #E07B00; }
+  html[data-modo="claro"] #topSim { --lima-tx: #16A82B; --racha: #E07B00; }
   #topSim .disp { font-family: var(--display) !important; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; line-height: 1; }
   #topSim .tit:not(#z) { font-family: var(--display) !important; font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; line-height: 1; }
   #topSim .sec-cab { display: flex; align-items: center; gap: 14px; }
@@ -776,7 +776,7 @@
      amarillo acompañan.
      ========================================================= */
   #resultado { --cel: #1CB0F6; --nar: #FF9600; --yo: #C6E000; --yo-tx: #C6E000; }
-  html[data-modo="claro"] #resultado { --yo-tx: #6F8000; --nar: #E07B00; --cel: #0E8FD6; }
+  html[data-modo="claro"] #resultado { --yo-tx: #16A82B; --nar: #E07B00; --cel: #0E8FD6; }
   #resultado > .card { margin-top: 16px; }
   html body .res-tit:not(#z) { font: italic 900 clamp(34px, 6vw, 48px)/1 var(--display) !important; text-transform: uppercase; letter-spacing: .01em; margin-top: 6px; text-wrap: balance; }
   html body #resultado .card > h3:not(#z) { margin-bottom: 14px; }
@@ -944,7 +944,7 @@
   .sel-op > svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
   .sel-op.on { background: var(--accent-soft); border-color: var(--accent); }
   .sel-op.on > svg { visibility: visible; }
-  html[data-modo="claro"] .sel-op.on > svg { stroke: #6F8000; }
+  html[data-modo="claro"] .sel-op.on > svg { stroke: #16A82B; }
   html body .sel-tag:not(#z) { font: italic 900 14px/1 var(--display) !important; color: #1a1400; background: var(--oro); padding: 3px 8px 2px 7px; clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); }
   .sel-vacio { color: var(--dim); font-size: 14px; padding: 14px 8px; text-align: center; }
   /* Celular: hoja que sube desde abajo */
@@ -970,7 +970,7 @@
   html body .temas-cab h3:not(#z) { font-size: 30px; }
   .temas-res { font-weight: 800; margin-top: 5px; }
   .temas-res b { color: var(--yo-tx, var(--accent)); font-weight: 900; }
-  html[data-modo="claro"] .temas-res b { color: #6F8000; }
+  html[data-modo="claro"] .temas-res b { color: #16A82B; }
   .temas-acc .btn { display: inline-flex; align-items: center; }
   .temas-acc .ico-btn { width: 15px; height: 15px; }
   html body .temas-card .lbl-t:not(#z) { margin: 20px 0 10px; font-size: 15px; color: var(--dim); }
@@ -1092,29 +1092,29 @@ html[data-modo="claro"] #topSim .lugar .pts { background: #FFCD00 !important; co
 html[data-modo="claro"] #topSim .lugar.l1 .pts { background: #FFCD00 !important; color: #13322C !important; border-color: #FFCD00; }
 html[data-modo="claro"] #topSim .podio { background: radial-gradient(70% 60% at 50% 30%, rgba(255,205,0,.18), transparent 70%), repeating-linear-gradient(115deg, transparent 0 22px, rgba(19,50,44,.06) 22px 44px) !important; }
 html[data-modo="claro"] #topSim .podio .foco { background: linear-gradient(rgba(255,205,0,.42), rgba(255,205,0,.12) 70%, transparent) !important; }
-html[data-modo="claro"] .eyebrow { color: #6F8000 !important; }
-html[data-modo="claro"] .rank li b { color: #6F8000 !important; }
-html[data-modo="claro"] .card .btn:not(.sec):not(#z), html[data-modo="claro"] .barra .btn:not(.sec):not(#z) { background: var(--accent) !important; border: 0 !important; color: #1A1626 !important; }
+html[data-modo="claro"] .eyebrow { color: #16A82B !important; }
+html[data-modo="claro"] .rank li b { color: #16A82B !important; }
+html[data-modo="claro"] .card .btn:not(.sec):not(#z), html[data-modo="claro"] .barra .btn:not(.sec):not(#z) { background: var(--accent) !important; border: 0 !important; color: #13322C !important; }
 
-html[data-modo="claro"] .h-ic, html[data-modo="claro"] .li, html[data-modo="claro"] .lista .mejor { color: #6F8000 !important; }
-html[data-modo="claro"] .volver:hover { color: #6F8000 !important; }
-html[data-modo="claro"] .lock-icon { color: #6F8000 !important; }
-html[data-modo="claro"] .lock h1 { color: #1A1626 !important; }
-html[data-modo="claro"] .lock h1 span { color: #6F8000 !important; }
+html[data-modo="claro"] .h-ic, html[data-modo="claro"] .li, html[data-modo="claro"] .lista .mejor { color: #16A82B !important; }
+html[data-modo="claro"] .volver:hover { color: #16A82B !important; }
+html[data-modo="claro"] .lock-icon { color: #16A82B !important; }
+html[data-modo="claro"] .lock h1 { color: #13322C !important; }
+html[data-modo="claro"] .lock h1 span { color: #16A82B !important; }
 html[data-modo="claro"] .lock p { color: #6B6485 !important; }
-html[data-modo="claro"] #lockInput { background: #F1EFF6 !important; border: 1px solid #DCD8E8 !important; color: #1A1626 !important; }
-html[data-modo="claro"] .tiempos button.on { color: #6F8000 !important; }
-html[data-modo="claro"] .rank li.yo .p { color: #6F8000 !important; }
-html[data-modo="claro"] .cantidad button.on { color: #6F8000 !important; }
-html[data-modo="claro"] .temas-res b { color: #6F8000 !important; }
-html[data-modo="claro"] .chip.on { box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 55%, #DCD8E8) !important; }
-html[data-modo="claro"] .etq { color: #6F8000 !important; }
-html[data-modo="claro"] .fuente.on { color: #6F8000 !important; }
-html[data-modo="claro"] .reloj { color: #6F8000 !important; }
-html[data-modo="claro"] .puntaje .num { color: #6F8000 !important; }
-html[data-modo="claro"] .guardado.ok { color: #6F8000 !important; }
-html[data-modo="claro"] .cmp-pista i { border: 4px solid #DCD8E8 !important; }
-html[data-modo="claro"] .filtros button.on { color: #6F8000 !important; }
+html[data-modo="claro"] #lockInput { background: #F3F4F6 !important; border: 1px solid #E2E4E8 !important; color: #13322C !important; }
+html[data-modo="claro"] .tiempos button.on { color: #16A82B !important; }
+html[data-modo="claro"] .rank li.yo .p { color: #16A82B !important; }
+html[data-modo="claro"] .cantidad button.on { color: #16A82B !important; }
+html[data-modo="claro"] .temas-res b { color: #16A82B !important; }
+html[data-modo="claro"] .chip.on { box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 55%, #E2E4E8) !important; }
+html[data-modo="claro"] .etq { color: #16A82B !important; }
+html[data-modo="claro"] .fuente.on { color: #16A82B !important; }
+html[data-modo="claro"] .reloj { color: #16A82B !important; }
+html[data-modo="claro"] .puntaje .num { color: #16A82B !important; }
+html[data-modo="claro"] .guardado.ok { color: #16A82B !important; }
+html[data-modo="claro"] .cmp-pista i { border: 4px solid #E2E4E8 !important; }
+html[data-modo="claro"] .filtros button.on { color: #16A82B !important; }
 html[data-modo="claro"] .ins.n svg { stroke: #6B6485 !important; }
 
 /* =========================================================
@@ -1156,6 +1156,52 @@ html body .cursos-card h3:not(#z) { font-family: var(--display) !important; font
 }
 </style>
 <link rel="stylesheet" href="assets/volver.css">
+<style id="sim-claro">
+/* Simulacro en modo claro (paleta oficial). Solo html[data-modo="claro"]; el oscuro no cambia.
+   Generado desde los estilos de la página + ajustes a mano al final. */
+html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --on-accent: #FFFFFF; --text: #13322C; --dim: #3D4F4A; --faint: #5B6B67; --ok: #16A82B; --bad: #E53935; --warn: #E39A00; --com: #9B4FD9; --mat: #0E8FD6; --cta: #16A82B; --ccss: #E07800; --borde-g: #E2E4E8; --acc-d: #0F7A1F; color-scheme: light; }
+html[data-modo="claro"] body { background: #F3F4F6; color: #13322C; }
+html[data-modo="claro"] #lockInput{background:#F3F4F6 !important;border:1px solid #EEF0F2 !important}
+html[data-modo="claro"] .lock-error{color:#C62828 !important}
+html[data-modo="claro"] .rank li.yo{border:1px solid rgba(22,168,43,.3) !important}
+html[data-modo="claro"] .consejo b{color:#0E8FD6 !important}
+html[data-modo="claro"] .alts button i{background:rgba(19,50,44,.06) !important}
+html[data-modo="claro"] .alts button.ok i{color:#13322C !important}
+html[data-modo="claro"] .puntaje{background:radial-gradient(400px 200px at 50% 0%, rgba(22,168,43,.12), transparent 70%), var(--surface) !important}
+html[data-modo="claro"] .av-eb{color:#0E8FD6 !important}
+html[data-modo="claro"] .av-meta{color:#C98500 !important}
+html[data-modo="claro"] .cmp-eb{color:#9B4FD9 !important}
+html[data-modo="claro"] .cmp-pista i{border:4px solid #FFFFFF !important}
+html[data-modo="claro"] .sim-tit::after{background:linear-gradient(90deg, rgba(22,168,43,.45), rgba(22,168,43,0)) !important}
+html[data-modo="claro"] .modo.on::after{background:linear-gradient(225deg, rgba(22,168,43,.25) 0 26%, transparent 26.5%) !important}
+html[data-modo="claro"] #escFoto{color:#13322C !important}
+html[data-modo="claro"] .vs-cib .g{color:var(--good, #16A82B) !important}
+html[data-modo="claro"] .modo.on:not(#z){color:#13322C !important}
+html[data-modo="claro"] body #btnEmpezar:not(#z){background:linear-gradient(100deg, #b4cc00, #16A82B 40%, #d8f02a) !important;color:#FFFFFF !important}
+html[data-modo="claro"] .rank li.p1 .p{color:#C98500 !important}
+html[data-modo="claro"] .mejor-top{color:#13322C !important}
+html[data-modo="claro"] #topSim .podio{background:radial-gradient(70% 60% at 50% 30%, rgba(255, 200, 0, .14), transparent 70%), repeating-linear-gradient(115deg, transparent 0 22px, rgba(19,50,44,.02) 22px 44px) !important}
+html[data-modo="claro"] .res-hero{background:linear-gradient(115deg, rgba(22,168,43,.13), transparent 45%), repeating-linear-gradient(135deg, transparent 0 22px, rgba(19,50,44,.018) 22px 44px), var(--surface) !important}
+html[data-modo="claro"] body .res-hero .num:not(#z){text-shadow:0 0 34px rgba(22,168,43,.25) !important}
+html[data-modo="claro"] .ra-dif.sube{color:#16A82B !important}
+html[data-modo="claro"] .rd-yo{filter:drop-shadow(0 0 8px rgba(22,168,43,.45)) !important}
+html[data-modo="claro"] .rd-yo-a{stop-color:#16A82B !important}
+html[data-modo="claro"] .rd-yo-b{stop-color:#16A82B !important}
+html[data-modo="claro"] .cmp-pista i{box-shadow:0 0 0 2px var(--yo), 0 0 14px rgba(22,168,43,.6) !important}
+html[data-modo="claro"] .res-hero::before{background:repeating-linear-gradient(135deg, #151a03 0 6px, var(--oro) 6px 12px) !important}
+/*MANUAL*/
+/* Modo elegido (Ranking): dorado claro en vez de marrón oscuro */
+html[data-modo="claro"] .modo.on:not(#z) { background: linear-gradient(160deg, #FFF6D6, #FFE9A8) !important; border-color: #FFCD00 !important; border-bottom-color: #E39A00 !important; color: #13322C !important; }
+html[data-modo="claro"] .modo.on small { color: #3D4F4A !important; }
+html[data-modo="claro"] .modo.on .mi, html[data-modo="claro"] .modo.on .chip-ff { background: #FFCD00 !important; color: #13322C !important; }
+/* Empezar: verde hoja con letra blanca */
+html[data-modo="claro"] body #btnEmpezar:not(#z) { background: linear-gradient(100deg, #139A27, #16A82B 40%, #22C23A) !important; color: #FFFFFF !important; box-shadow: 0 4px 0 #0F7A1F !important; }
+html[data-modo="claro"] #btnEmpezar::before { background: repeating-linear-gradient(135deg, #0F7A1F 0 6px, #FFCD00 6px 12px) !important; }
+html[data-modo="claro"] body .sim-tit:not(#z) { color: #16A82B !important; }
+html[data-modo="claro"] #btnTerminar, html[data-modo="claro"] .btn:not(.sec):not(:disabled) { color: #FFFFFF !important; }
+html[data-modo="claro"] .res-acc .btn:not(.sec):not(#z){color:#FFFFFF !important}
+html[data-modo="claro"] body .a-pts:not(#z), html[data-modo="claro"] body .a-pts small:not(#z){color:#FFFFFF !important}
+</style>
 </head>
 <body>
 <div class="wrap">
