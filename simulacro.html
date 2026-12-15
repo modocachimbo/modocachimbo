@@ -2830,6 +2830,13 @@ html[data-modo="claro"] body #contador b:not(#z) { font: 800 18px/1 'Sora', sans
   });
   $('btnMarcar').addEventListener('click', () => { if (S.rev[S.act]) delete S.rev[S.act]; else S.rev[S.act] = 1; guardarEstado(); $('btnMarcar').classList.toggle('on', !!S.rev[S.act]); pintarMapa(); });
   $('btnTerminar').addEventListener('click', confirmarFin);
+  // Flecha atrás del examen: pregunta antes de salir (si no, al volver se retoma el examen guardado)
+  document.querySelector('#examen .ex-home').addEventListener('click', e => {
+    if (!S || S.terminado) return;
+    e.preventDefault();
+    dialogo('¿Salir del simulacro?', 'Si sales sin terminar, este simulacro se borra y no cuenta.',
+      [['Seguir', 'sec', null], ['Salir', '', () => { clearInterval(reloj); S = null; ls(null); location.href = 'simulacro.html'; }]]);
+  });
   // Celular: el mapa se abre encima con el botón "Mapa"
   function mapaMovil(abrir) { $('mapaCard').classList.toggle('abierto', abrir); document.body.classList.toggle('sin-scroll', abrir); }
   $('btnMapa').addEventListener('click', () => mapaMovil(true));
