@@ -1427,17 +1427,17 @@
     '.mcq-tabla{overflow-x:auto;margin:12px 0}.mcq-tabla table{border-collapse:collapse;margin:0 auto;font-size:.95em;font-variant-numeric:tabular-nums}' +
     '.mcq-tabla th,.mcq-tabla td{border:1px solid #3A3360;padding:6px 12px;text-align:center;white-space:nowrap}' +
     '.mcq-tabla th{background:rgba(198,224,0,.12);color:#f5ffcc;font-weight:700}' +
-    // Modo claro (A+B de Liseth): encabezado lleno del color del área + línea más oscura abajo, filas blancas
-    // con líneas finas y tinte alterno, borde gris con base gruesa. Color: --mcq-c (simulacro) o --ac (cursos).
+    // Modo claro (modelo B1 de Liseth): encabezado con tinte y letra del color del área + línea gruesa abajo,
+    // filas alternas blanca / tinte del área, borde gris con base gruesa. Color: --mcq-c (simulacro) o --ac (cursos).
     'html[data-modo="claro"] .mcq-tabla{--tc:var(--mcq-c,var(--ac,#16A82B))}' +
     'html[data-modo="claro"] .mcq-tabla table{border-collapse:separate;border-spacing:0;border:1.5px solid #E2E4E8;border-bottom-width:4px;border-radius:14px;overflow:hidden;background:#fff}' +
     'html[data-modo="claro"] .mcq-tabla th,html[data-modo="claro"] .mcq-tabla td{border:0;padding:8px 14px}' +
-    'html[data-modo="claro"] .mcq-tabla th{background:var(--tc);color:#fff;font-weight:900;font-size:1em;letter-spacing:0;text-transform:none;text-align:center;border-bottom:3px solid color-mix(in srgb,var(--tc) 72%,#000)}' +
-    'html[data-modo="claro"] .mcq-tabla th+th{border-left:1px solid rgba(255,255,255,.35)}' +
-    'html[data-modo="claro"] .mcq-tabla th *,html[data-modo="claro"] .mcq-tabla th .katex{color:#fff!important}' +
+    'html[data-modo="claro"] .mcq-tabla th{background:color-mix(in srgb,var(--tc) 9%,#fff);color:var(--tc);font-weight:900;font-size:1em;letter-spacing:0;text-transform:none;text-align:center;border-bottom:3px solid var(--tc)}' +
+    'html[data-modo="claro"] .mcq-tabla th *,html[data-modo="claro"] .mcq-tabla th .katex{color:var(--tc)!important}' +
     'html[data-modo="claro"] .mcq-tabla td{color:#13322C;border-top:1px solid #E2E4E8}' +
-    'html[data-modo="claro"] .mcq-tabla td+td{border-left:1px solid #EEF0F3}' +
-    'html[data-modo="claro"] .mcq-tabla tr:nth-child(even) td{background:color-mix(in srgb,var(--tc) 6%,#fff)}' +
+    'html[data-modo="claro"] .mcq-tabla tr:nth-child(2) td{border-top:0}' +
+    'html[data-modo="claro"] .mcq-tabla td+td{border-left:1px solid color-mix(in srgb,var(--tc) 12%,#fff)}' +
+    'html[data-modo="claro"] .mcq-tabla tr:nth-child(odd) td{background:color-mix(in srgb,var(--tc) 7%,#fff)}' +
     '.mcq-int{display:inline-grid;grid-template-columns:auto minmax(1.6em,auto) auto minmax(1.6em,auto) auto;column-gap:.45em;align-items:baseline}.mcq-int-n{text-align:center}' +
     '.mcq-cols{display:grid;gap:6px 28px;margin:10px 0;overflow-x:auto;justify-content:start}.mcq-cols span{white-space:nowrap}' +
     '.mcq-cortas{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}' +
