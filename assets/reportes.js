@@ -54,6 +54,9 @@
   .rep-info .meta { color: #C6E000; font-weight: 700; font-size: 11.5px; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 6px; }
   .rep-info .q { color: #cfcfcf; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .rep-info .marcada { margin-top: 10px; color: #9a9a9a; }
+  .rep-info .q.rica, .rep-izq .rep-info .q.rica { display: block; -webkit-line-clamp: unset; overflow: auto; max-height: 46vh; overflow-wrap: anywhere; }
+  .rep-info .q.rica .mcq-tabla, .rep-info .q.rica table { font-size: 12.5px; margin: 8px auto; }
+  .rep-info .q.rica img, .rep-info .q.rica svg { max-width: 100%; height: auto; }
   .rep-info .marcada b { color: #f5ffcc; }
   .rep-label { display: block; font-size: 13px; font-weight: 600; margin: 16px 0 10px; }
   .rep-label span { color: #6a6a6a; font-weight: 500; }
@@ -219,6 +222,22 @@
     document.body.classList.remove('rep-open');
   }
 
+  // La pregunta del reporte se ve igual que en el modo estudio: tablas, fórmulas y gráfico (assets/pregunta.js)
+  function pintarPregunta(info, q) {
+    var caja = info && info.querySelector('.q');
+    if (!caja || !window.MCPregunta || !MCPregunta.armar) return;
+    try {
+      var texto = MCPregunta.sinLectura ? MCPregunta.sinLectura(q.text) : q.text;
+      caja.innerHTML = MCPregunta.armar(texto, { lecPos: q.lecPos }).html + (q.graphic ? '<div class="q-graphic">' + q.graphic + '</div>' : '');
+      caja.classList.add('rica');
+      // El color del área de la tarjeta de donde se abrió (tablas modelo B1)
+      var card = document.activeElement && document.activeElement.closest && document.activeElement.closest('.qcard');
+      var c = card && getComputedStyle(card).getPropertyValue('--mcq-c').trim();
+      if (c) info.style.setProperty('--mcq-c', c);
+    } catch (e) { caja.textContent = limpio(q.text); caja.classList.remove('rica'); return; }
+    try { if (window.renderMathInElement) renderMathInElement(info, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch (e) {}
+  }
+
   function abrirReporte(idx) {
     var T = info();
     if (!T || !T.questions || !T.questions[idx]) return;
@@ -268,6 +287,7 @@
       '</div>';
     document.body.appendChild(overlay);
     document.body.classList.add('rep-open');
+    pintarPregunta(overlay.querySelector('.rep-info'), q);
 
     var sugerida = '';
     var body = overlay.querySelector('.rep-body');
