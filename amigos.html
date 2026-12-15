@@ -74,6 +74,12 @@
 <script src="assets/amigos.js?v=5"></script>
 <script src="assets/poder.js?v=1"></script>
 <link rel="stylesheet" href="assets/volver.css">
+<style>
+/* Ficha del amigo: líneas entre Rango, XP y Racha (ambos modos) */
+.ma-ficha .ma-tres { gap: 0; }
+.ma-ficha .ma-tres > div + div { border-left: 1.5px solid #463C78; }
+html[data-modo="claro"] .ma-ficha .ma-tres > div + div { border-left-color: #E2E4E8; }
+</style>
 <style id="amigos-claro">
 /* Amigos en modo claro (paleta oficial). Solo html[data-modo="claro"]; el oscuro no cambia.
    Los banners y escenarios son dibujos: se quedan como están. */
