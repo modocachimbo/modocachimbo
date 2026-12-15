@@ -150,6 +150,9 @@
   .pjc .piso { position: absolute; left: 50%; bottom: 84px; width: 62%; height: 46px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--cc, #C6E000) 45%, transparent), transparent); }
   .pjc .bh { position: relative; width: 44%; max-width: 230px; margin-bottom: 96px; z-index: 1; }
   .pjc .bh > img { width: 100%; display: block; }
+  /* Búhos con atuendo (cuerpo entero): se miden por el alto para que no se salgan de la tarjeta */
+  .pjc .bh .mcb { width: auto; height: 250px; max-width: 100%; margin: 0 auto; }
+  @media (max-width: 899px) { .pjc .bh .mcb { height: 190px; } }
   .pjc .cab { position: absolute; left: 0; right: 0; top: 0; z-index: 2; padding: 14px 16px; display: flex; align-items: flex-start; gap: 10px; background: linear-gradient(180deg, rgba(10,7,22,.85), transparent); }
   .pjc .cab .n { font: italic 900 24px/1 var(--display); text-transform: uppercase; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pjc .pj-id { display: inline-flex; align-items: center; gap: 6px; margin-top: 7px; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.35); color: var(--text-dim); font: 800 12px/1 Nunito, sans-serif; cursor: pointer; }
