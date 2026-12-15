@@ -74,6 +74,149 @@
 <script src="assets/amigos.js?v=5"></script>
 <script src="assets/poder.js?v=1"></script>
 <link rel="stylesheet" href="assets/volver.css">
+<style>
+/* Ficha del amigo: líneas entre Rango, XP y Racha (ambos modos) */
+.ma-ficha .ma-tres { gap: 0; }
+.ma-ficha .ma-tres > div + div { border-left: 1.5px solid #463C78; }
+html[data-modo="claro"] .ma-ficha .ma-tres > div + div { border-left-color: #E2E4E8; }
+</style>
+<style id="amigos-claro">
+/* Amigos en modo claro (paleta oficial). Solo html[data-modo="claro"]; el oscuro no cambia.
+   Los banners y escenarios son dibujos: se quedan como están. */
+html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --borde: #E2E4E8; --accent: #16A82B; --text: #13322C; --text-dim: #3D4F4A; --text-faint: #5B6B67; }
+html[data-modo="claro"] header.top h1 { color: #16A82B; text-shadow: none; }
+html[data-modo="claro"] header.top h1::after { background: linear-gradient(90deg, rgba(22,168,43,.45), rgba(22,168,43,0)); }
+html[data-modo="claro"] .btn { background: #16A82B; color: #FFFFFF; border-color: #0F7A1F; }
+html[data-modo="claro"] .btn.gris { background: #F3F4F6; color: #3D4F4A; border-color: #E2E4E8; }
+/* Menú */
+html[data-modo="claro"] .ma-rail .r { background: #FFFFFF; border-color: #E2E4E8; color: #3D4F4A; box-shadow: 0 2px 6px rgba(19,50,44,.05); }
+html[data-modo="claro"] .ma-rail .r svg { background: #F3F4F6; border-color: #E2E4E8; color: #16A82B; }
+html[data-modo="claro"] .ma-rail .r:hover { border-color: #16A82B; color: #13322C; }
+html[data-modo="claro"] .ma-rail .r.on { background: linear-gradient(180deg, #22C23A, #16A82B); border-color: #0F7A1F; color: #FFFFFF; box-shadow: 0 6px 18px rgba(22,168,43,.25); }
+html[data-modo="claro"] .ma-rail .r.on svg { background: #FFFFFF; border-color: #FFFFFF; color: #16A82B; }
+html[data-modo="claro"] .ma-rail .r.on::after { border-color: #FFFFFF; }
+html[data-modo="claro"] .ma-rail .r.on::before { border-left-color: #16A82B; }
+html[data-modo="claro"] .ma-rail .r .bdg { background: #E53935; box-shadow: 0 2px 0 #A11F1F; }
+html[data-modo="claro"] .ma-rail .mi { border-color: #C4C9CE; color: #3D4F4A; }
+html[data-modo="claro"] .ma-rail .mi b { color: #13322C; }
+html[data-modo="claro"] .ma-mini { background: #F3F4F6; border-color: #E2E4E8; color: #13322C; }
+/* Lista */
+html[data-modo="claro"] .ma-cab h2 { color: #13322C; }
+html[data-modo="claro"] .ma-cab h2 em { color: #16A82B; }
+html[data-modo="claro"] .ma-buscar { background: #FFFFFF; border-color: #E2E4E8; }
+html[data-modo="claro"] .ma-buscar input { color: #13322C; }
+html[data-modo="claro"] .ma-buscar input::placeholder { color: #5B6B67; }
+html[data-modo="claro"] .ma-vacia { border-color: #C4C9CE; }
+html[data-modo="claro"] .ma-fila { background: #FFFFFF; border-color: #E2E4E8; box-shadow: 0 2px 8px rgba(19,50,44,.05); }
+html[data-modo="claro"] .ma-fila:hover, html[data-modo="claro"] .ma-fila.sel { background: #F2FBF3; border-color: #16A82B; }
+html[data-modo="claro"] .ma-fila.sel { box-shadow: 0 0 0 1px #16A82B, 0 6px 18px rgba(22,168,43,.15); }
+html[data-modo="claro"] .ma-fila .xp { color: #13322C; }
+html[data-modo="claro"] .ma-fila .est.hoy { color: #16A82B; }
+html[data-modo="claro"] .ma-fila .est.hoy::before { background: #16A82B; box-shadow: 0 0 6px rgba(22,168,43,.6); }
+html[data-modo="claro"] .ma-fila .com b { color: #13322C; }
+html[data-modo="claro"] .ma-ib { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
+html[data-modo="claro"] .ma-ib:hover { border-color: #16A82B; }
+html[data-modo="claro"] .ma-ib.duelo { color: #E53935; }
+html[data-modo="claro"] .ma-ib.add, html[data-modo="claro"] .ma-ib.on { background: #16A82B; border-color: #0F7A1F; color: #FFFFFF; }
+html[data-modo="claro"] .ma-ib.listo { color: #16A82B; }
+html[data-modo="claro"] .ma-toast { background: #FFFFFF; border-color: #16A82B; color: #13322C; box-shadow: 0 8px 24px rgba(19,50,44,.15); }
+/* Ficha al tocar un amigo */
+html[data-modo="claro"] .ma-ficha { background: #FFFFFF; border-color: #FFCD00; box-shadow: 0 0 0 4px rgba(255,205,0,.2), 0 24px 60px rgba(19,50,44,.2); color: #13322C; }
+html[data-modo="claro"] .ma-k { background: #13322C; color: #FFFFFF; }
+html[data-modo="claro"] .ma-lazo { background: linear-gradient(90deg, rgba(22,168,43,.10), rgba(22,168,43,.02), rgba(22,168,43,.10)); border-color: rgba(22,168,43,.3); }
+html[data-modo="claro"] .ma-lazo .m b { color: #16A82B; }
+html[data-modo="claro"] .ma-lazo .m svg { fill: #E0447F; }
+html[data-modo="claro"] .ma-vitr .hueco { border-color: #C4C9CE; }
+html[data-modo="claro"] .ma-gb { background: linear-gradient(180deg, #FFDA40, #FFCD00); color: #13322C; }
+html[data-modo="claro"] .ma-gb.lim { background: linear-gradient(180deg, #22C23A, #16A82B); color: #FFFFFF; }
+html[data-modo="claro"] .ma-gb.osc { background: #F3F4F6; color: #13322C; box-shadow: inset 0 -4px 0 #E2E4E8; }
+html[data-modo="claro"] .ma-gb.osc.on { color: #A66F00; }
+html[data-modo="claro"] .ma-gb.rojo { background: #FDECEC; color: #C62828; }
+html[data-modo="claro"] .ma-gb.rojo.seguro { background: #E53935; color: #FFFFFF; }
+html[data-modo="claro"] .ma-velo { background: rgba(19,50,44,.35); }
+/* Añadir */
+html[data-modo="claro"] .ma-busca { background: radial-gradient(circle at 0 0, rgba(22,168,43,.10), transparent 50%), #FFFFFF; }
+html[data-modo="claro"] .ma-busca label { background: #F3F4F6; border-color: #E2E4E8; }
+html[data-modo="claro"] .ma-busca label:focus-within { border-color: #16A82B; }
+html[data-modo="claro"] .ma-busca input { color: #13322C; }
+html[data-modo="claro"] .ma-busca p.mal { color: #C62828; }
+html[data-modo="claro"] .ma-res { background: rgba(22,168,43,.07); border-color: rgba(22,168,43,.45); }
+html[data-modo="claro"] .ma-vac { border-color: #C4C9CE; background: radial-gradient(60% 60% at 50% 40%, rgba(22,168,43,.10), transparent 70%), #FFFFFF; }
+html[data-modo="claro"] .ma-vac h3 { color: #13322C; }
+html[data-modo="claro"] .ma-vac .bb img { filter: drop-shadow(0 8px 10px rgba(19,50,44,.2)); }
+/* Perfil del amigo: tarjeta */
+html[data-modo="claro"] .ma-esc { border-color: #E2E4E8; }
+html[data-modo="claro"] .ma-card { background: #FFFFFF; color: #13322C; border-color: #16A82B; box-shadow: 0 0 0 4px rgba(22,168,43,.12), 0 16px 40px rgba(19,50,44,.15); }
+html[data-modo="claro"] .ma-card::after { background: #16A82B; }
+html[data-modo="claro"] .ma-card.amigo { border-color: #FFCD00; box-shadow: 0 0 0 4px rgba(255,205,0,.18), 0 16px 40px rgba(19,50,44,.15); }
+html[data-modo="claro"] .ma-card.amigo::after { background: #FFCD00; }
+html[data-modo="claro"] .ma-card .c-head { color: #FFFFFF; background: #13322C; }
+html[data-modo="claro"] .ma-card .c-sec { border-top-color: #E2E4E8; }
+html[data-modo="claro"] .ma-card .c-sec .ma-k svg { stroke: #FFCD00; }
+html[data-modo="claro"] .ma-cuatro > * + * { border-left-color: #E2E4E8; }
+html[data-modo="claro"] .ma-cuatro .mai { filter: drop-shadow(0 2px 0 rgba(19,50,44,.15)); }
+html[data-modo="claro"] .ma-cuatro .col small { color: #13322C; }
+html[data-modo="claro"] .ma-cuatro a.col:hover { background: rgba(22,168,43,.06); }
+html[data-modo="claro"] .ma-meta .cal { border: 2px solid #E2E4E8; }
+html[data-modo="claro"] .ma-meta .cal small { background: #E53935; }
+html[data-modo="claro"] .ma-meta .cal.sin b { color: #9AA3A8; }
+html[data-modo="claro"] .ma-meta .t b { color: #13322C; }
+html[data-modo="claro"] .ma-dest { border-top-color: #E2E4E8; }
+html[data-modo="claro"] .ma-dest > * { color: #13322C; background: radial-gradient(70% 70% at 50% 45%, rgba(var(--c), .22), transparent 70%), #FFFFFF; }
+html[data-modo="claro"] .ma-dest > * + * { border-left-color: #E2E4E8; }
+html[data-modo="claro"] .ma-dest small { color: #13322C; text-shadow: none; }
+html[data-modo="claro"] .ma-dest u { filter: brightness(.75) saturate(1.3); }
+html[data-modo="claro"] .ma-card .edit svg { stroke: #FFFFFF; }
+/* Su colección */
+html[data-modo="claro"] .ma-chips button { background: #FFFFFF; border-color: #E2E4E8; color: #3D4F4A; }
+html[data-modo="claro"] .ma-chips button.on { background: #16A82B; border-color: #0F7A1F; color: #FFFFFF; }
+html[data-modo="claro"] .ma-grid .mcc-it { background: repeating-linear-gradient(135deg, rgba(19,50,44,.03) 0 10px, transparent 10px 20px), radial-gradient(90% 70% at 50% 30%, rgba(var(--c), .18), transparent 70%), #FFFFFF; border-color: #E2E4E8; color: #13322C; }
+html[data-modo="claro"] .ma-grid .mcc-it b { color: #13322C; }
+html[data-modo="claro"] .ma-grid .mcc-it.mcc-on { box-shadow: inset 0 0 0 2px #FFCD00, 0 0 18px rgba(255,205,0,.3); }
+html[data-modo="claro"] .ma-grid .lleva { background: #FFCD00; color: #13322C; }
+html[data-modo="claro"] .ma-grid .tu.si { color: #16A82B; }
+/* Estadísticas: VS y barras */
+html[data-modo="claro"] .ma-pod-esc { border-color: #E2E4E8; background: radial-gradient(60% 55% at 30% 55%, rgba(22,168,43,.08), transparent 70%), radial-gradient(55% 50% at 72% 50%, rgba(224,68,127,.08), transparent 70%), #FFFFFF; }
+html[data-modo="claro"] .ma-pod-esc::before { background: repeating-linear-gradient(135deg, rgba(19,50,44,.025) 0 2px, transparent 2px 14px); }
+html[data-modo="claro"] .ma-pod-vs { background: #F3F4F6; border-color: #E2E4E8; }
+html[data-modo="claro"] .ma-pod-vs small { color: #3D4F4A; }
+html[data-modo="claro"] .ma-pod-vs b { text-shadow: none; }
+html[data-modo="claro"] .ma-pod-vs .yo b { color: #16A82B; } html[data-modo="claro"] .ma-pod-vs .el b { color: #E0447F; }
+html[data-modo="claro"] .ma-pod-vs em { color: #13322C; }
+html[data-modo="claro"] .ma-pod-radar .an { fill: rgba(19,50,44,.02); stroke: #D5D9DE; }
+html[data-modo="claro"] .ma-pod-radar .an.par { fill: rgba(19,50,44,.045); }
+html[data-modo="claro"] .ma-pod-radar .ej { stroke: #D5D9DE; }
+html[data-modo="claro"] .ma-pod-radar .yo { stroke: #16A82B; filter: drop-shadow(0 0 6px rgba(22,168,43,.35)); }
+html[data-modo="claro"] .ma-pod-radar .el { stroke: #E0447F; filter: drop-shadow(0 0 6px rgba(224,68,127,.35)); }
+html[data-modo="claro"] .ma-pod-radar .pt { stroke: #FFFFFF; }
+html[data-modo="claro"] .ma-pod-radar .nm { fill: #13322C; }
+html[data-modo="claro"] .ma-pod-ley { color: #3D4F4A; }
+html[data-modo="claro"] .ma-pod-ley .pw { color: #5B6B67; }
+html[data-modo="claro"] .ma-pod-lado { background: #FFFFFF; border-color: #E2E4E8; }
+html[data-modo="claro"] .ma-pod-lado .ma-k svg { stroke: #FFCD00; }
+html[data-modo="claro"] .ma-pod-cab .ley { color: #3D4F4A; }
+html[data-modo="claro"] .ma-pod-cab .ley .yo { background: #16A82B; } html[data-modo="claro"] .ma-pod-cab .ley .el { background: #E0447F; }
+html[data-modo="claro"] .ma-pod-fil { border-top-color: #EEF0F2; }
+html[data-modo="claro"] .ma-pod-fil .t b { color: #13322C; }
+html[data-modo="claro"] .ma-pod-fil .t small { color: #5B6B67; }
+html[data-modo="claro"] .ma-pod-fil .br i { background: #EEF0F2; }
+html[data-modo="claro"] .ma-pod-fil .br .yo u { background: linear-gradient(90deg, #0F7A1F, #22C23A); }
+html[data-modo="claro"] .ma-pod-fil .br .el u { background: linear-gradient(90deg, #B8325A, #E0447F); }
+html[data-modo="claro"] .ma-pod-ver { background: #F3F4F6; border-color: #C4C9CE; color: #13322C; }
+html[data-modo="claro"] .ma-pod-rec > span + span { border-left-color: #E2E4E8; }
+html[data-modo="claro"] .ma-pod-rec small { color: #3D4F4A; }
+html[data-modo="claro"] .ma-pod-rec b { color: #13322C; }
+html[data-modo="claro"] .ma-pod-rec em { color: #5B6B67; }
+/* Nombres de rango con el color vivo de su tono (como en Mi colección) */
+html[data-modo="claro"] :is(b,em)[style*="color:#E8A878" i] { color: #C2661F !important; }
+html[data-modo="claro"] :is(b,em)[style*="color:#D6DEEA" i] { color: #5E7290 !important; }
+html[data-modo="claro"] :is(b,em)[style*="color:#5FF59A" i] { color: #0BA84A !important; }
+html[data-modo="claro"] :is(b,em)[style*="color:#5FDAFF" i] { color: #0E8FD6 !important; }
+html[data-modo="claro"] :is(b,em)[style*="color:#D79BFF" i] { color: #9B4FD9 !important; }
+html[data-modo="claro"] :is(b,em)[style*="color:#FF7AD9" i] { color: #E0359E !important; }
+html[data-modo="claro"] :is(b,em)[style*="color:#FFC800" i] { color: #E39A00 !important; }
+html[data-modo="claro"] :is(b,em)[style*="color:#cfc8e6" i] { color: #5B6B67 !important; }
+</style>
 </head>
 <body>
   <div class="wrap">
