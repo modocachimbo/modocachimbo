@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>/* Modo claro (beta), igual que el inicio */(function(){var m="oscuro";try{if(localStorage.getItem("mc-modo-beta")==="claro")m="claro"}catch(e){}document.documentElement.setAttribute("data-modo",m)})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B0818">
@@ -22,6 +23,16 @@
   /* Letra gruesita en toda la web (Nunito); las fórmulas y el código conservan su letra */
   body, body :not(.katex):not(.katex *):not(code):not(pre):not(kbd):not(samp):not(.formato):not(.ta.big):not(.cdnuevos code) { font-family: 'Nunito', 'Inter', system-ui, sans-serif !important; }
   body { font-weight: 600; }
+</style>
+<style id="offline-claro">
+html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --borde-g: #E2E4E8;
+  --accent: #16A82B; --text: #13322C; --text-dim: #3D4F4A; --dim: #3D4F4A; --text-faint: #5B6B67; --faint: #5B6B67; color-scheme: light; }
+html[data-modo="claro"] body { background: #F3F4F6 !important; color: #13322C; }
+
+/*MANUAL*/
+html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --border: #E2E4E8; --accent: #16A82B; --text: #13322C; --text-dim: #3D4F4A; }
+html[data-modo="claro"] button { background: #16A82B !important; color: #FFFFFF !important; box-shadow: 0 3px 0 #0F7A1F; }
+html[data-modo="claro"] a { background: #FFFFFF; }
 </style>
 </head>
 <body>

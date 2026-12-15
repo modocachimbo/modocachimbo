@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>/* Modo claro (beta), igual que el inicio */(function(){var m="oscuro";try{if(localStorage.getItem("mc-modo-beta")==="claro")m="claro"}catch(e){}document.documentElement.setAttribute("data-modo",m)})();</script>
 <meta charset="UTF-8">
 <script>/* Dirección limpia: modocachimbo.com/perfil (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,6 +30,16 @@
   a { color: var(--l); }
   #eliminar { border-color: rgba(198, 224, 0, .45); }
   footer { margin-top: 26px; color: var(--d); font-size: 13px; text-align: center; }
+</style>
+<style id="privacidad-claro">
+html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --borde-g: #E2E4E8;
+  --accent: #16A82B; --text: #13322C; --text-dim: #3D4F4A; --dim: #3D4F4A; --text-faint: #5B6B67; --faint: #5B6B67; color-scheme: light; }
+html[data-modo="claro"] body { background: #F3F4F6 !important; color: #13322C; }
+html[data-modo="claro"] li b,html[data-modo="claro"] p b{color:#13322C !important}
+/*MANUAL*/
+html[data-modo="claro"] { --bg: #F3F4F6; --s: #FFFFFF; --b: #E2E4E8; --l: #16A82B; --t: #13322C; --d: #3D4F4A; }
+html[data-modo="claro"] li b, html[data-modo="claro"] p b { color: #13322C !important; }
+html[data-modo="claro"] #eliminar { border-color: rgba(22,168,43,.45) !important; }
 </style>
 </head>
 <body>
