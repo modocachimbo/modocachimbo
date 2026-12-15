@@ -420,7 +420,7 @@
   function renderQuestion() {
     answered = false;
     const q = activeQuestions[current];
-    document.getElementById('topicBadge').style.setProperty('--c', COLOR_AREA[q.area] || 'var(--ex)');
+    document.getElementById('topicBadge').style.setProperty('--c', COLOR_AREA[q.area] || 'var(--ex)'); questionText.closest('.card, body').style.setProperty('--mcq-c', COLOR_AREA[q.area] || 'var(--ex)');
     // Curso y, debajo, el tema (en dos líneas para que en celular se lea bien)
     const escT = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     topicText.innerHTML = q.asignatura ? escT(q.asignatura) + (q.tema && q.tema !== q.asignatura ? '<small class="tt">' + escT(q.tema) + '</small>' : '') : escT(q.tema || q.topic || 'Ordinario');
