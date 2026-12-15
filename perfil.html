@@ -693,7 +693,7 @@
 <style id="perfil-claro">
 /* Mi perfil en modo claro (paleta oficial). Solo html[data-modo="claro"]; el oscuro no cambia.
    Generado desde los estilos de la página + reglas de Amigos (assets/amigos.css) + ajustes a mano. */
-html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --borde: #E2E4E8; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --text: #13322C; --text-dim: #3D4F4A; --text-faint: #5B6B67; }
+html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --borde: #E2E4E8; --accent: #16A82B; --accent-soft: rgba(22,168,43,.1); --text: #13322C; --text-dim: #3D4F4A; --text-faint: #5B6B67; --cel: #0E8FD6; --cel-d: #0B6FA6; --mor: #9B4FD9; --mor-d: #7A35B5; --nar: #E07800; --amb: #E39A00; --roj: #E53935; }
 html[data-modo="claro"] body { background: #F3F4F6; color: #13322C; }
 html[data-modo="claro"] .racha-dato b svg{color:#D96A00 !important}
 html[data-modo="claro"] .tabs button.on{background:#F3F4F6 !important}
@@ -836,6 +836,27 @@ html[data-modo="claro"] .rsf-enviar{color:#C98500 !important}
 html[data-modo="claro"] .rsf-tx{border:2px solid #E2E4E8 !important}
 html[data-modo="claro"] .rsf-n.falta{color:#D96A00 !important}
 html[data-modo="claro"] .rsf-msg.ok{color:#16A82B !important}
+html[data-modo="claro"] .acc li{border:2px solid #EEF0F2 !important}
+html[data-modo="claro"] .acc .meta i{background:#F3F4F6 !important}
+html[data-modo="claro"] .acc .meta i.ok{background:rgba(22,168,43,.12) !important;color:#16A82B !important}
+html[data-modo="claro"] .acc .quitar{border:2px solid #E2E4E8 !important}
+html[data-modo="claro"] .acc .aviso{color:#C62828 !important}
+html[data-modo="claro"] .acc .rojo{color:#13322C !important}
+html[data-modo="claro"] .acc .gris{border:2px solid #E2E4E8 !important}
+html[data-modo="claro"] .acc-btn{color:#0E8FD6 !important}
+html[data-modo="claro"] .acc-limpiar span strong{color:#13322C !important}
+html[data-modo="claro"] .acc-limpiar .rojo{color:#13322C !important}
+html[data-modo="claro"] .acc-limpiar .gris{border:2px solid #E2E4E8 !important}
+html[data-modo="claro"] .acc-eq b{color:#13322C !important}
+html[data-modo="claro"] .acc-hero{border:2px solid rgba(22,168,43,.4) !important;background:radial-gradient(60% 130% at 0% 0%,rgba(22,168,43,.2),transparent 70%),linear-gradient(180deg,#FFFFFF,#FFFFFF) !important}
+html[data-modo="claro"] .acc-hero.cero{border-color:#EEF0F2 !important;background:linear-gradient(180deg,#FFFFFF,#FFFFFF) !important}
+html[data-modo="claro"] .acc-hero .cand{filter:drop-shadow(0 0 10px rgba(22,168,43,.45)) !important}
+html[data-modo="claro"] .acc-hero .num{color:#16A82B !important}
+html[data-modo="claro"] .acc-hero .tx b{color:#13322C !important}
+html[data-modo="claro"] .acc li.pase{border:2px solid color-mix(in srgb,var(--c) 45%,#EEF0F2) !important;background:radial-gradient(70% 120% at 0% 0%,color-mix(in srgb,var(--c) 24%,transparent),transparent 70%),linear-gradient(180deg,#FFFFFF,#FFFFFF) !important}
+html[data-modo="claro"] .acc li.pase.on::before{background:linear-gradient(105deg,transparent 38%,rgba(19,50,44,.10) 50%,transparent 62%) !important}
+html[data-modo="claro"] .acc li.pase b{color:#13322C !important}
+html[data-modo="claro"] .acc .meta i.ok::before{background:#16A82B !important;box-shadow:0 0 0 0 rgba(22,168,43,.6) !important}
 html[data-modo="claro"] #rkLista .rk-fila.p1::before{background-size:250% 100% !important}
 html[data-modo="claro"] #rkLista .rk-fila.p2::before{background-size:250% 100% !important}
 html[data-modo="claro"] #rkLista .rk-fila.p3::before{background-size:250% 100% !important}
@@ -858,6 +879,9 @@ html[data-modo="claro"] .ag-d.ev.fuego{background:radial-gradient(circle at 50% 
 html[data-modo="claro"] .ag-d.hoy{background:var(--accent) !important}
 html[data-modo="claro"] .rs-bv .rs-puntos i.on{background:var(--accent) !important}
 html[data-modo="claro"] .rsf-barra.listo i{background:#58CC02 !important}
+html[data-modo="claro"] .acc .meta i.mal{background:rgba(255,75,75,.14) !important}
+html[data-modo="claro"] .acc li.pase.on::before{background-size:260% 100% !important}
+html[data-modo="claro"] .acc .meta i.pronto{background:rgba(255,150,0,.16) !important}
 /* Amigos (mismas piezas ma-*) */
 /* Menú */
 html[data-modo="claro"] .ma-rail .r { background: #FFFFFF; border-color: #E2E4E8; color: #3D4F4A; box-shadow: 0 2px 6px rgba(19,50,44,.05); }
@@ -1061,6 +1085,33 @@ html[data-modo="claro"] .pd-debil { background: #FDECEC !important; border-color
 html[data-modo="claro"] .pd-debil strong { color: #C62828 !important; }
 html[data-modo="claro"] .pd-debil span:last-child { background: #16A82B !important; color: #FFFFFF !important; }
 html[data-modo="claro"] .rc-dia > span { background-color: #E2E4E8 !important; }
+/* Test vocacional: códigos con color vivo */
+html[data-modo="claro"] #vocTx b[style*="rgb(198, 224, 0)"] { color: #16A82B !important; }
+html[data-modo="claro"] #vocTx b[style*="rgb(46, 230, 214)"] { color: #0B9C8F !important; }
+html[data-modo="claro"] #vocTx b[style*="rgb(255, 200, 0)"] { color: #E39A00 !important; }
+/* Mis accesos: pases claros con el color vivo de cada paquete */
+html[data-modo="claro"] .acc li.pase[style*="--c:#C6E000" i] { --c: #16A82B !important; } html[data-modo="claro"] .acc li.pase[style*="--c:#CE82FF" i] { --c: #9B4FD9 !important; }
+html[data-modo="claro"] .acc li.pase[style*="--c:#FFC800" i] { --c: #E39A00 !important; } html[data-modo="claro"] .acc li.pase[style*="--c:#FF9600" i] { --c: #E07800 !important; }
+html[data-modo="claro"] .acc li.pase[style*="--c:#1CB0F6" i] { --c: #0E8FD6 !important; } html[data-modo="claro"] .acc li.pase[style*="--c:#FF4B4B" i] { --c: #E53935 !important; }
+html[data-modo="claro"] .acc li.pase { background: radial-gradient(70% 120% at 0% 0%, color-mix(in srgb, var(--c) 10%, transparent), transparent 70%), #FFFFFF !important; border-color: color-mix(in srgb, var(--c) 55%, #FFFFFF) !important; border-bottom-color: var(--c) !important; }
+html[data-modo="claro"] .acc li.pase b { color: #13322C !important; }
+html[data-modo="claro"] .acc li.pase code { color: #5B6B67 !important; }
+html[data-modo="claro"] .acc .meta i { background: #F3F4F6 !important; color: #3D4F4A !important; }
+html[data-modo="claro"] .acc .meta i.ok { background: #E8F6EA !important; color: #0F7A1F !important; }
+html[data-modo="claro"] .acc .meta i.ok::before { background: #16A82B !important; }
+html[data-modo="claro"] .acc i.id { background: #E3F2FC !important; color: #0B6FA6 !important; }
+html[data-modo="claro"] .acc-hero { background: radial-gradient(60% 130% at 0% 0%, rgba(22,168,43,.14), transparent 70%), #FFFFFF !important; border-color: #9ED9A8 !important; border-bottom-color: #16A82B !important; }
+html[data-modo="claro"] .acc-hero.cero { background: #FFFFFF !important; border-color: #E2E4E8 !important; }
+html[data-modo="claro"] .acc-hero .num { color: #16A82B !important; text-shadow: none !important; }
+html[data-modo="claro"] .acc-hero.cero .num { color: #9AA3A8 !important; }
+html[data-modo="claro"] .acc-hero .tx b { color: #13322C !important; }
+html[data-modo="claro"] .acc-hero .tx span { color: #3D4F4A !important; }
+html[data-modo="claro"] .acc-hero .cand .arco { stroke: #9AA3A8; }
+html[data-modo="claro"] .acc-eq, html[data-modo="claro"] .acc-eq b { color: #13322C !important; }
+html[data-modo="claro"] .acc-btn { background: #E3F2FC !important; border-color: #0E8FD6 !important; color: #0B6FA6 !important; }
+html[data-modo="claro"] .btn { color: #FFFFFF !important; box-shadow: 0 5px 0 #0F7A1F !important; }
+html[data-modo="claro"] #accG stop:first-child { stop-color: #5FD66F; } html[data-modo="claro"] #accG stop:last-child { stop-color: #16A82B; }
+html[data-modo="claro"] .acc-hero .cand { filter: drop-shadow(0 0 8px rgba(22,168,43,.35)) !important; }
 </style>
 </head>
 <body>
