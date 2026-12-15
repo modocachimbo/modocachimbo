@@ -150,6 +150,9 @@
   .pjc .piso { position: absolute; left: 50%; bottom: 84px; width: 62%; height: 46px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--cc, #C6E000) 45%, transparent), transparent); }
   .pjc .bh { position: relative; width: 44%; max-width: 230px; margin-bottom: 96px; z-index: 1; }
   .pjc .bh > img { width: 100%; display: block; }
+  /* Búhos con atuendo (cuerpo entero): se miden por el alto para que no se salgan de la tarjeta */
+  .pjc .bh .mcb { width: auto; height: 250px; max-width: 100%; margin: 0 auto; }
+  @media (max-width: 899px) { .pjc .bh .mcb { height: 190px; } }
   .pjc .cab { position: absolute; left: 0; right: 0; top: 0; z-index: 2; padding: 14px 16px; display: flex; align-items: flex-start; gap: 10px; background: linear-gradient(180deg, rgba(10,7,22,.85), transparent); }
   .pjc .cab .n { font: italic 900 24px/1 var(--display); text-transform: uppercase; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pjc .pj-id { display: inline-flex; align-items: center; gap: 6px; margin-top: 7px; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.35); color: var(--text-dim); font: 800 12px/1 Nunito, sans-serif; cursor: pointer; }
@@ -555,6 +558,7 @@
   .reglas { display: grid; gap: 8px; font-size: 13px; color: #d9d3ef; }
   .reglas > div:not(.h2) { display: flex; gap: 8px; align-items: flex-start; }
   .reglas svg.i { width: 18px; height: 18px; color: var(--accent); margin-top: 1px; }
+  .reglas svg.gdia { width: 16px; height: 16px; vertical-align: -3px; }
   /* Pulido: animaciones */
   .cl-rail .r .vivo { animation: clLat 1.6s ease-in-out infinite; }
   @keyframes clLat { 50% { box-shadow: 0 0 0 6px rgba(255,75,75,0); } }
@@ -1267,6 +1271,26 @@ html[data-modo="claro"] .pjc .dat small { color: #5B6B67; }
 html[data-modo="claro"] .pjn { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; box-shadow: 0 2px 6px rgba(19,50,44,.08); }
 html[data-modo="claro"] .pjn:hover { border-color: #16A82B; color: #16A82B; }
 html[data-modo="claro"] .pjd button:not(.on) { background: rgba(19,50,44,.18) !important; }
+/* ===== Mis misiones (tarjetas) y cofres personales en claro ===== */
+html[data-modo="claro"] .fnt[style*="--c:#C6E000" i] { --c: #16A82B !important; }
+html[data-modo="claro"] .fnt[style*="--c:#FF9600" i] { --c: #E07800 !important; }
+html[data-modo="claro"] .fnt[style*="--c:#FF4B4B" i] { --c: #E53935 !important; }
+html[data-modo="claro"] .fnt[style*="--c:#1CB0F6" i] { --c: #0E8FD6 !important; }
+html[data-modo="claro"] .fnt { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 7%, #fff), #FFFFFF 60%) !important; border-color: #E2E4E8 !important; border-left-color: var(--c) !important; box-shadow: 0 2px 8px rgba(19,50,44,.05); }
+html[data-modo="claro"] .fnt.lleno { border-color: rgba(22,168,43,.4) !important; border-left-color: var(--c) !important; }
+html[data-modo="claro"] .fnt .i2 { background: color-mix(in srgb, var(--c) 14%, #fff) !important; color: var(--c) !important; }
+html[data-modo="claro"] .fnt .tx b { color: #13322C !important; }
+html[data-modo="claro"] .fnt .tx small { color: #3D4F4A !important; }
+html[data-modo="claro"] .fnt .tx small.pg { color: #13322C !important; }
+html[data-modo="claro"] .fnt .bb { background: #E9EBEF !important; }
+html[data-modo="claro"] .fnt .pt b { color: var(--c) !important; }
+html[data-modo="claro"] .fnt .pt span { color: #5B6B67 !important; }
+html[data-modo="claro"] .fnt .ir { background: #16A82B !important; border-bottom-color: #0F7A1F !important; color: #FFFFFF !important; }
+html[data-modo="claro"] .cfc .pzm i { color: #13322C !important; }
+html[data-modo="claro"] .cf-fo { background: #F6EEFD !important; border-color: #B98AE6 !important; color: #3D4F4A !important; }
+html[data-modo="claro"] .cf-fo b { color: #9B4FD9 !important; }
+html[data-modo="claro"] .cf-fo.on { background: #E8F6EA !important; border-color: #16A82B !important; }
+html[data-modo="claro"] .cf-fo.on b { color: #0F7A1F !important; }
 </style>
 </head>
 <body>
@@ -2087,13 +2111,13 @@ html[data-modo="claro"] .pjd button:not(.on) { background: rgba(19,50,44,.18) !i
     h += '<div class="g2"><div class="card gprem"><div class="h2">Premios <em>al terminar la temporada</em></div><div class="gpr-l">' +
       [['1', '#FFC800', 150, 'Copa de oro', '1 000 XP · 30 rayos'], ['2', '#C9C6D6', 80, 'Copa de plata', '700 XP · 20 rayos'], ['3', '#E58A45', 40, 'Copa de bronce', '500 XP · 15 rayos']].map(function (x) {
         return '<div class="gpr" style="--c:' + x[1] + '"><span class="ps">' + x[0] + '°</span><svg viewBox="0 0 40 40"><use href="#cl-copa"/></svg><b>' + x[2] + ' ' + SV.dia + '</b><small>+ ' + x[4] + '<br>a cada miembro que jugó · ' + x[3] + ' en el escudo</small></div>';
-      }).join('') + '</div><div class="gpr-x"><div><b>Los demás clanes que jugaron</b><small>20 ' + SV.dia + ' + 200 XP + 5 rayos a cada miembro que jugó: nadie juega en vano. El XP sube el nivel y el Top de tu clan.</small></div><div><b>Top 3 jugadores</b><small>80, 50 y 30 ' + SV.dia + '</small></div><div><b>Emblema de temporada</b><small>Pin «Guerrero T' + g.temporada + '» para todos los que jueguen; «Campeón T' + g.temporada + '» para el clan ganador</small></div><div><b>Cofre de guerra</b><small>Al cerrar cada ronda: Bronce, Plata (3 000 pts), Oro (6 000) o Leyenda (10 000)</small></div></div></div>';
+      }).join('') + '</div><div class="gpr-x"><div><b>Los demás clanes que jugaron</b><small>20 ' + SV.dia + ' + 200 XP + 5 rayos a cada miembro que jugó: nadie juega en vano. El XP sube el nivel y el Top de tu clan.</small></div><div><b>Top 3 jugadores</b><small>80, 50 y 30 ' + SV.dia + '</small></div><div><b>Emblema de temporada</b><small>Pin «Guerrero T' + g.temporada + '» para todos los que jueguen; «Campeón T' + g.temporada + '» para el clan ganador</small></div><div><b>Cofre de guerra</b><small>Al cerrar cada ronda, cada miembro abre: Bronce 3 ' + SV.dia + ', Plata 5 ' + SV.dia + ' (3 000 pts), Oro 10 ' + SV.dia + ' (6 000) o Leyenda 15 ' + SV.dia + ' (10 000)</small></div></div></div>';
     h += '<div class="card reglas"><div class="h2">Cómo funciona</div>' +
       '<div>' + SV.check + 'Cada temporada dura 4 semanas: 8 rondas, martes y jueves de 8:00 a 20:00.</div>' +
       '<div>' + SV.check + 'En cada ronda juegas hasta 5 partidas de 10 preguntas al azar del ciclo más nuevo.</div>' +
       '<div>' + SV.check + 'Acierto = 100 pts + rapidez (hasta 50) + combo por aciertos seguidos (hasta 100).</div>' +
       '<div>' + SV.check + 'Duelo en la Sala de clan (gratis, hasta 6 vs 6, de 10 a 40 preguntas): cada jugador suma según las preguntas, hasta 5 000 si gana con 40 (empate 3 000, pierde 2 000). Hasta 3 duelos por ronda.</div>' +
-      '<div>' + SV.check + 'MVP de la Sala de clan: el que más puntos hace en el clan ganador gana 10 ' + SV.dia + ' (hasta 3 al día, en cualquier horario).</div>' +
+      '<div>' + SV.check + '<span>MVP de la Sala de clan: el que más puntos hace en el clan ganador gana 10 ' + SV.dia + ' (hasta 3 al día, en cualquier horario).</span></div>' +
       '<div>' + SV.check + 'Tus puntos suman para tu clan. Gana el clan con más puntos en la temporada.</div></div></div>';
     return h;
   }
