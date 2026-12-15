@@ -1427,6 +1427,9 @@
     '.mcq-tabla{overflow-x:auto;margin:12px 0}.mcq-tabla table{border-collapse:collapse;margin:0 auto;font-size:.95em;font-variant-numeric:tabular-nums}' +
     '.mcq-tabla th,.mcq-tabla td{border:1px solid #3A3360;padding:6px 12px;text-align:center;white-space:nowrap}' +
     '.mcq-tabla th{background:rgba(198,224,0,.12);color:#f5ffcc;font-weight:700}' +
+    // Modo claro: encabezado de tabla visible (antes letra casi blanca sobre lima)
+    'html[data-modo="claro"] .mcq-tabla th,html[data-modo="claro"] .mcq-tabla td{border-color:#C9CED6}' +
+    'html[data-modo="claro"] .mcq-tabla th{background:#E8F6EA;color:#0F7A1F;font-weight:800}' +
     '.mcq-int{display:inline-grid;grid-template-columns:auto minmax(1.6em,auto) auto minmax(1.6em,auto) auto;column-gap:.45em;align-items:baseline}.mcq-int-n{text-align:center}' +
     '.mcq-cols{display:grid;gap:6px 28px;margin:10px 0;overflow-x:auto;justify-content:start}.mcq-cols span{white-space:nowrap}' +
     '.mcq-cortas{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}' +
