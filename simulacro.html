@@ -1249,6 +1249,46 @@ html[data-modo="claro"] body .ex-home:not(#z) { background: #FFFFFF; color: #16A
 @media (max-width: 520px) { html[data-modo="claro"] body #examen .reloj:not(#z) { font-size: 19px !important; padding: 7px 9px 5px 29px; } html[data-modo="claro"] body #examen .reloj:not(#z)::before { left: 8px; width: 15px; height: 15px; margin-top: -8px; } }
 html[data-modo="claro"] body #contador b:not(#z) { font: 800 18px/1 'Sora', sans-serif !important; color: #13322C; }
 html[data-modo="claro"] body .ov .btn:not(.sec):not(#z) { color: #FFFFFF !important; }
+/* ===== Resultado en claro: colores vivos (pedido de Liseth 15-dic) ===== */
+html[data-modo="claro"] body #resultado:not(#z) { --yo: #16A82B; --yo-tx: #16A82B; --oro: #F5A000; --oro-tx: #E39A00; }
+/* Correctas / Incorrectas / En blanco: íconos llenos con trazo blanco */
+html[data-modo="claro"] body .ct-ic path:not(#z) { stroke: #FFFFFF !important; }
+html[data-modo="claro"] body .ct.bl:not(#z) { --k: #8A9499; }
+html[data-modo="claro"] body .ct.bl .ct-ic rect:not(#z) { stroke: none !important; }
+html[data-modo="claro"] body .ct:not(#z) { background: #FFFFFF !important; border-color: #E2E4E8 !important; }
+html[data-modo="claro"] body .ct.ok:not(#z) { border-bottom-color: #16A82B !important; }
+html[data-modo="claro"] body .ct.mal:not(#z) { border-bottom-color: #E53935 !important; }
+html[data-modo="claro"] body .ct.bl:not(#z) { border-bottom-color: #8A9499 !important; }
+html[data-modo="claro"] body .ct.ok b:not(#z) { color: #16A82B !important; }
+html[data-modo="claro"] body .ct.mal b:not(#z) { color: #E53935 !important; }
+html[data-modo="claro"] body .ct.bl b:not(#z) { color: #5B6B67 !important; }
+html[data-modo="claro"] body #resultado .ins svg:not(#z) { stroke: #FFFFFF !important; }
+html[data-modo="claro"] body #resultado .ins.n:not(#z), html[data-modo="claro"] body #revisar .ins.n:not(#z) { background: #8A9499 !important; }
+html[data-modo="claro"] body #revisar .ins svg:not(#z) { stroke: #FFFFFF !important; }
+/* Puntaje: tarjeta blanca con barra de avance gruesa y visible */
+html[data-modo="claro"] body .res-hero:not(#z) { background: linear-gradient(115deg, rgba(22,168,43,.10), transparent 50%), #FFFFFF !important; }
+html[data-modo="claro"] body .rh-pts:not(#z) { background: #FFFFFF; border: 2px solid #E2E4E8; border-bottom-width: 5px; border-bottom-color: #16A82B; border-radius: 18px; padding: 14px 18px 12px; justify-items: stretch; }
+html[data-modo="claro"] body .res-hero .num:not(#z) { text-shadow: none !important; color: #16A82B !important; }
+html[data-modo="claro"] body .rh-de:not(#z)::before { width: 100%; height: 14px; border-radius: 8px; clip-path: none; margin: 10px 0 8px; box-shadow: inset 0 0 0 1.5px #D5DAD8; background: linear-gradient(90deg, #16A82B var(--pct, 0%), #EEF0F3 var(--pct, 0%)); }
+html[data-modo="claro"] body .res-hero .num.neg:not(#z) { color: #E53935 !important; }
+/* Puesto, pista, barras y estrella */
+html[data-modo="claro"] body .cmp-puesto b:not(#z) { color: #E39A00 !important; }
+html[data-modo="claro"] body .cmp-pista i:not(#z) { width: 26px; height: 26px; background: #FFFFFF !important; border: 6px solid #16A82B !important; box-shadow: 0 0 0 3px #FFFFFF, 0 2px 8px rgba(19,50,44,.45) !important; }
+html[data-modo="claro"] body .rd-yo:not(#z) { stroke: #16A82B; filter: drop-shadow(0 0 6px rgba(22,168,43,.35)); }
+html[data-modo="claro"] body .rd-yo-a:not(#z), html[data-modo="claro"] body .rd-yo-b:not(#z) { stop-color: #16A82B; }
+/* Tu avance: meta ámbar, línea azul viva, punto final verde con borde blanco (sin negro) */
+html[data-modo="claro"] body .av-mline:not(#z) { stroke: #E39A00; }
+html[data-modo="claro"] body .av-mtx:not(#z) { fill: #E39A00; }
+html[data-modo="claro"] body .av-lin:not(#z) { stroke: #0E8FD6; }
+html[data-modo="claro"] body .av-area:not(#z) { fill: rgba(14,143,214,.12); }
+html[data-modo="claro"] body .av-pt:not(#z) { fill: #0E8FD6; stroke: #FFFFFF; stroke-width: 2.5; }
+html[data-modo="claro"] body .av-pt.ult:not(#z) { fill: #16A82B; }
+html[data-modo="claro"] body .av-ulttx:not(#z) { fill: #16A82B; }
+html[data-modo="claro"] body .av-meta:not(#z) { color: #E39A00 !important; }
+html[data-modo="claro"] body .av-meta-f input:not(#z) { background: #FFFFFF; border: 2px solid #16A82B; color: #13322C; }
+html[data-modo="claro"] body .av-meta-f .btn:not(#z) { color: #FFFFFF !important; }
+html[data-modo="claro"] body #resultado .av-foco .btn:not(.sec):not(#z) { color: #FFFFFF !important; box-shadow: 0 4px 0 #C25C00 !important; }
+html[data-modo="claro"] body .cmp-pista:not(#z) { clip-path: none !important; border-radius: 8px; overflow: visible; }
 </style>
 <style id="sim-cab">
   /* Arriba como en Duelos: Inicio + casita, logo a la derecha; título grande con línea amarilla y «Tu mejor» como tarjeta al lado */
@@ -3089,11 +3129,11 @@ html[data-modo="claro"] body .ov .btn:not(.sec):not(#z) { color: #FFFFFF !import
     const y = n => H - 14 - (n - lo) / Math.max(1, hi - lo) * (H - 30), x = i => 16 + i * (W - 32) / Math.max(1, v.length - 1);
     const linea = v.map((n, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(n).toFixed(1)).join(' ');
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Puntajes: ' + v.map(num1).join(', ') + '">' +
-      (meta ? '<line x1="8" x2="' + (W - 8) + '" y1="' + y(meta) + '" y2="' + y(meta) + '" stroke="#FFC800" stroke-width="2" stroke-dasharray="5 5"/><text x="10" y="' + (y(meta) - 6) + '" fill="#FFC800" font-size="11" font-weight="800">Meta ' + fmtNum(meta) + '</text>' : '') +
-      '<path d="' + linea + ' L' + x(v.length - 1).toFixed(1) + ' ' + (H - 4) + ' L' + x(0).toFixed(1) + ' ' + (H - 4) + 'Z" fill="rgba(28,176,246,.14)"/>' +
-      '<path d="' + linea + '" fill="none" stroke="#1CB0F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
-      v.map((n, i) => '<circle cx="' + x(i) + '" cy="' + y(n) + '" r="' + (i === v.length - 1 ? 7 : 5) + '" fill="' + (i === v.length - 1 ? '#C6E000' : '#1CB0F6') + '" stroke="#0e0e0e" stroke-width="2"/>').join('') +
-      '<text x="' + x(v.length - 1) + '" y="' + (y(v[v.length - 1]) + 22 > H ? y(v[v.length - 1]) - 12 : y(v[v.length - 1]) + 22) + '" fill="#C6E000" font-size="12" font-weight="800" text-anchor="end">' + fmtNum(v[v.length - 1]) + '</text></svg>';
+      (meta ? '<line x1="8" x2="' + (W - 8) + '" y1="' + y(meta) + '" y2="' + y(meta) + '" class="av-mline" stroke="#FFC800" stroke-width="2" stroke-dasharray="5 5"/><text x="10" y="' + (y(meta) - 6) + '" class="av-mtx" fill="#FFC800" font-size="11" font-weight="800">Meta ' + fmtNum(meta) + '</text>' : '') +
+      '<path d="' + linea + ' L' + x(v.length - 1).toFixed(1) + ' ' + (H - 4) + ' L' + x(0).toFixed(1) + ' ' + (H - 4) + 'Z" class="av-area" fill="rgba(28,176,246,.14)"/>' +
+      '<path d="' + linea + '" class="av-lin" fill="none" stroke="#1CB0F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      v.map((n, i) => '<circle class="av-pt' + (i === v.length - 1 ? ' ult' : '') + '" cx="' + x(i) + '" cy="' + y(n) + '" r="' + (i === v.length - 1 ? 7 : 5) + '" fill="' + (i === v.length - 1 ? '#C6E000' : '#1CB0F6') + '" stroke="#0e0e0e" stroke-width="2"/>').join('') +
+      '<text x="' + x(v.length - 1) + '" y="' + (y(v[v.length - 1]) + 22 > H ? y(v[v.length - 1]) - 12 : y(v[v.length - 1]) + 22) + '" class="av-ulttx" fill="#C6E000" font-size="12" font-weight="800" text-anchor="end">' + fmtNum(v[v.length - 1]) + '</text></svg>';
   }
   function pintarComparar(R) {
     const caja = $('rComparar');
