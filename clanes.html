@@ -964,7 +964,7 @@
 /* Clanes en modo claro (paleta oficial). Solo html[data-modo="claro"]; el oscuro no cambia.
    El estandarte del clan, la portada de la guerra y la ventana del cofre son «dibujos»: se quedan oscuros. */
 html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --borde: #E2E4E8; --accent: #16A82B; --text: #13322C; --text-dim: #3D4F4A; --text-faint: #5B6B67; --oro: #E39A00; --rojo: #E53935; --azul: #0E8FD6; --nar: #E07800; --ok: #16A82B; }
-html[data-modo="claro"] :is(.estd, .hero, .gport, .gmini, .cfv, .pjc, .gbig) { --bg: #0B0818; --surface: #151127; --surface-2: #1D1834; --border: #2A2346; --borde: #2C2549; --accent: var(--cc, #C6E000); --text: #EEEAF7; --text-dim: #A99FC8; --text-faint: #6F6690; --oro: #FFC800; --rojo: #FF4B4B; --azul: #1CB0F6; --nar: #FF9600; --ok: #58CC02; color: #EEEAF7; }
+html[data-modo="claro"] :is(.hero, .gmini, .cfv, .pjc, .gbig) { --bg: #0B0818; --surface: #151127; --surface-2: #1D1834; --border: #2A2346; --borde: #2C2549; --accent: var(--cc, #C6E000); --text: #EEEAF7; --text-dim: #A99FC8; --text-faint: #6F6690; --oro: #FFC800; --rojo: #FF4B4B; --azul: #1CB0F6; --nar: #FF9600; --ok: #58CC02; color: #EEEAF7; }
 html[data-modo="claro"] header.top h1::after{background:linear-gradient(90deg, rgba(22,168,43,.45), rgba(22,168,43,0)) !important}
 html[data-modo="claro"] .c-volver{border:2px solid #E2E4E8 !important}
 html[data-modo="claro"] .cb.l{background:linear-gradient(180deg, #22C23A, #16A82B) !important}
@@ -1189,8 +1189,6 @@ html[data-modo="claro"] .cl-rail .r.on { color: #FFFFFF !important; }
 html[data-modo="claro"] .seg button.on { background: #16A82B !important; border-color: #0F7A1F !important; color: #FFFFFF !important; }
 html[data-modo="claro"] .mb.yo { background: #F2FBF3 !important; }
 html[data-modo="claro"] .puerta { background: #FDECEC !important; border-color: rgba(229,57,53,.35) !important; color: #C62828 !important; }
-/* Portada de la Guerra: se queda como el dibujo oscuro */
-html[data-modo="claro"] .gport { background: radial-gradient(60% 90% at 20% 50%, rgba(138,92,240,.45), transparent 70%), linear-gradient(135deg, #2a1660, #160f30 55%, #1a1233) !important; border-color: rgba(198,224,0,.4) !important; }
 html[data-modo="claro"] .cb.l { color: #FFFFFF !important; }
 html[data-modo="claro"] .cb.r { background: #FDECEC !important; border-color: rgba(229,57,53,.35) !important; }
 html[data-modo="claro"] .hist-caja { background: #FFFFFF !important; border-color: #E2E4E8 !important; box-shadow: 0 20px 60px rgba(19,50,44,.25) !important; }
@@ -1207,6 +1205,52 @@ html[data-modo="claro"] .cf-cajas .cfc:nth-child(2) .nm { color: #5E7290 !import
 html[data-modo="claro"] .cf-cajas .cfc:nth-child(3) .nm { color: #E39A00 !important; }
 html[data-modo="claro"] .cf-cajas .cfc:nth-child(4) .nm { color: #9B4FD9 !important; }
 html[data-modo="claro"] .cf-cajas .cfc:nth-child(5) .nm { color: #E53935 !important; }
+/* ===== Estandarte del clan en claro: tela clara teñida con el color del clan ===== */
+html[data-modo="claro"] .estd { filter: drop-shadow(0 14px 24px rgba(19,50,44,.16)); }
+html[data-modo="claro"] .estd .marco { background: linear-gradient(180deg, var(--cc), color-mix(in srgb, var(--cc) 45%, #fff) 26%, color-mix(in srgb, var(--cc) 45%, #fff) 72%, var(--cc)); }
+html[data-modo="claro"] .estd .tela { background: radial-gradient(220px 190px at 50% 30%, color-mix(in srgb, var(--cc) 26%, transparent), transparent 70%), linear-gradient(180deg, #FFFFFF 0%, color-mix(in srgb, var(--cc) 7%, #fff) 60%, color-mix(in srgb, var(--cc) 14%, #fff) 100%); }
+html[data-modo="claro"] .estd .tela::before { background: repeating-linear-gradient(135deg, rgba(19,50,44,.035) 0 2px, transparent 2px 16px); }
+html[data-modo="claro"] .estd .tela::after { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--cc) 22%, transparent)); }
+html[data-modo="claro"] .estd .nm { color: #13322C; text-shadow: 0 2px 0 color-mix(in srgb, var(--cc) 25%, transparent); }
+html[data-modo="claro"] .estd .aj { background: #FFFFFF; border-color: color-mix(in srgb, var(--cc) 45%, #fff); color: color-mix(in srgb, var(--cc) 75%, #13322C); box-shadow: 0 2px 6px rgba(19,50,44,.08); }
+html[data-modo="claro"] .estd .aj.ed { background: #FFFFFF; border-color: color-mix(in srgb, var(--cc) 70%, #fff); color: color-mix(in srgb, var(--cc) 75%, #13322C); box-shadow: 0 3px 10px color-mix(in srgb, var(--cc) 30%, transparent); }
+html[data-modo="claro"] .estd .aj.ed:hover { background: var(--cc); color: #FFFFFF; }
+html[data-modo="claro"] .estd .cod { background: #FFFFFF; border-color: #E2E4E8; color: #3D4F4A; }
+html[data-modo="claro"] .estd .cod b { color: #13322C; }
+html[data-modo="claro"] .estd .chips span { background: #FFFFFF; border-color: #E2E4E8; color: #3D4F4A; box-shadow: 0 1px 3px rgba(19,50,44,.06); }
+html[data-modo="claro"] .estd .chips b { color: #13322C; }
+html[data-modo="claro"] .estd .esl { color: #3D4F4A; }
+html[data-modo="claro"] .estd .ing { background: #FFFFFF !important; border-color: #E2E4E8 !important; color: #3D4F4A !important; }
+html[data-modo="claro"] .estd .ing.ab { color: #16A82B !important; border-color: rgba(22,168,43,.4) !important; }
+html[data-modo="claro"] .estd .ing.ap { color: #A66F00 !important; border-color: rgba(227,154,0,.45) !important; }
+html[data-modo="claro"] .estd .etq span { color: #13322C; background: color-mix(in srgb, var(--cc) 14%, #fff); }
+/* Barra de nivel */
+html[data-modo="claro"] .lvl .lvt span { color: #13322C; }
+html[data-modo="claro"] .lvl .lvt b { color: color-mix(in srgb, var(--cc) 82%, #13322C); text-shadow: none; }
+html[data-modo="claro"] .lvl .lvf { color: #5B6B67; }
+html[data-modo="claro"] .lvl .lvf b { color: #13322C; }
+html[data-modo="claro"] .lvl .lvr { height: 12px; background: #E9EBEF; box-shadow: inset 0 1px 2px rgba(19,50,44,.15), 0 0 0 1px #FFFFFF; }
+html[data-modo="claro"] .lvl .lvr i { background: linear-gradient(90deg, color-mix(in srgb, var(--cc) 75%, #13322C), var(--cc) 60%, color-mix(in srgb, var(--cc) 60%, #fff)); box-shadow: 0 2px 8px color-mix(in srgb, var(--cc) 45%, transparent); }
+html[data-modo="claro"] .lvl .lvr s { background: #FFFFFF; border-color: #C4C9CE; }
+html[data-modo="claro"] .lvl .lvr s.ok { background: linear-gradient(135deg, color-mix(in srgb, var(--cc) 30%, #fff), var(--cc)); border-color: #FFFFFF; box-shadow: 0 0 0 1.5px var(--cc), 0 2px 6px color-mix(in srgb, var(--cc) 50%, transparent); }
+html[data-modo="claro"] .lvl .lvp em { color: #FFFFFF; background: linear-gradient(180deg, color-mix(in srgb, var(--cc) 75%, #fff), color-mix(in srgb, var(--cc) 85%, #13322C)); }
+html[data-modo="claro"] .lvl .lvl5 span { color: #5B6B67; }
+html[data-modo="claro"] .lvl .lvl5 span b { color: #9AA3A8; }
+html[data-modo="claro"] .lvl .lvl5 span.ok { color: #3D4F4A; }
+html[data-modo="claro"] .lvl .lvl5 span.ok b { color: color-mix(in srgb, var(--cc) 82%, #13322C); }
+/* ===== Portada de la Guerra en claro ===== */
+html[data-modo="claro"] .gport { background: radial-gradient(60% 90% at 20% 50%, rgba(155,79,217,.18), transparent 70%), linear-gradient(135deg, #F6F0FF, #FFFFFF 55%, #F2FBF3) !important; border-color: rgba(155,79,217,.3) !important; }
+html[data-modo="claro"] .gport .gp-ray { background: repeating-conic-gradient(rgba(155,79,217,.07) 0 8deg, transparent 8deg 18deg); }
+html[data-modo="claro"] .gport .gp-emb { filter: drop-shadow(0 12px 18px rgba(19,50,44,.22)); }
+html[data-modo="claro"] .gport .gp-t { background: linear-gradient(180deg, #13322C 40%, #0F7A1F); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 3px 0 rgba(22,168,43,.18)); }
+html[data-modo="claro"] .gport .gp-s { color: #9B4FD9; }
+html[data-modo="claro"] .gport .gp-hor, html[data-modo="claro"] .gport .gp-vid, html[data-modo="claro"] .gport .gp-cuenta { color: #3D4F4A; }
+html[data-modo="claro"] .gport .gp-cuenta b { color: #13322C; }
+html[data-modo="claro"] .gport .gp-vivo { background: #FDECEC; border-color: rgba(229,57,53,.45); color: #C62828; }
+html[data-modo="claro"] .gport .gp-prox { background: #E8F6EA; border-color: rgba(22,168,43,.4); color: #0F7A1F; }
+html[data-modo="claro"] .gport .gp-vid i { background: #16A82B; box-shadow: 0 0 6px rgba(22,168,43,.4); }
+html[data-modo="claro"] .gport .gp-b.cl { background: linear-gradient(180deg, #22C23A, #16A82B); color: #FFFFFF; }
+html[data-modo="claro"] .gport .gp-b.jg { background: linear-gradient(180deg, #FFDA40, #FFCD00); color: #13322C; }
 </style>
 </head>
 <body>
