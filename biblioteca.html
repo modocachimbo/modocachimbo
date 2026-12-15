@@ -466,6 +466,14 @@ html[data-modo="claro"] .hero .meta, html[data-modo="claro"] .hero .anillo { col
 html[data-modo="claro"] .hero p { color: #3D4F4A; }
 html[data-modo="claro"] .hero .tag { background: #FFCD00; color: #13322C; }
 html[data-modo="claro"] .hero .bt { color: #FFFFFF; }
+/* Ficha del libro: etiquetas llenas con letra blanca y título en mayúsculas */
+html[data-modo="claro"] .ficha .ch { background: var(--c); color: #FFFFFF; }
+html[data-modo="claro"] .ficha .ch[style*="#A99FC8"] { --c: #5B6B67 !important; }
+html[data-modo="claro"] .ficha .ch[style*="#FFC800"], html[data-modo="claro"] .ficha .ch[style*="#ffc800"], html[data-modo="claro"] .ficha .ch[style*="#FFCD00"] { --c: #E39A00 !important; }
+html[data-modo="claro"] .ficha h2 { font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 36px; letter-spacing: .01em; color: #13322C; }
+html[data-modo="claro"] .ficha .dato { background: #FFFFFF; border: 2px solid #E2E4E8; border-bottom-width: 4px; }
+html[data-modo="claro"] .ficha .leer { color: #FFFFFF; }
+@media (max-width: 640px) { html[data-modo="claro"] .ficha h2 { font-size: 26px; } }
 </style>
 </head>
 <body>
