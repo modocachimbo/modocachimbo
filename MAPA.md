@@ -179,5 +179,6 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 - 203: Correo: todo mensaje vence a los 30 días (o en su «vence» del panel); buzon_mios manda vence
 - 204: Correo: el regalo de un mensaje del panel puede ser infinitos, tickets o ítems de colección (p_items); se entregan al «Obtener»
 - 205: Yape → Correo: el plan aprobado llega como paquete al Correo y sus días cuentan desde que el alumno toca «Obtener» (yape_plan_activar); el mensaje no vence; buzon_sobre_compra con p_enlace
+- 206: quita de Mi colección los perfiles y banners de la mascota antigua (Búho espectral, Genio de la física, Caballero andante, Sabiduría del inca, Geometría áurea) a todos
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
