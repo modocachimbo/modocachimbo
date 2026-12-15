@@ -344,3 +344,35 @@ html[data-modo="claro"] body svg[fill="#C6E000"][stroke="#C6E000"] { fill: #E539
 html[data-modo="claro"] body svg[stroke="#C6E000"] { stroke: #16A82B !important; }
 html[data-modo="claro"] body svg[stroke="#3a3a3a"] { stroke: #C4C9CE !important; }
 html[data-modo="claro"] body :is(.ex-go, .quiz-cta a, .ex-quiz #btnStart, .ex-quiz #btnRestart)::before { background: repeating-linear-gradient(135deg, #0F7A1F 0 6px, #FFCD00 6px 12px) !important; }
+
+/* ===== Modo claro, pulido (15-dic-2026): fondo blanco, naranja vivo en CPU, tira y filtros más claros,
+   opciones y «¿Error en la clave?» iguales al modo estudio de los cursos (assets/areas.css) ===== */
+html[data-modo="claro"][data-examen="cpu"] { --ex: #FF7A00; --ex-rgb: 255,122,0; --ex-d: #C25C00; }
+html[data-modo="claro"] { --a-soc: #FF7A00; }
+html[data-modo="claro"][data-examen] body:not(#y) { background: #FFFFFF !important; }
+html[data-modo="claro"][data-examen] body .ex-badge:not(#z) { color: var(--ex); }
+html[data-modo="claro"][data-examen] body .ex-ic:not(#z) { background: var(--ex); color: #FFFFFF; }
+html[data-modo="claro"][data-examen] body .ex-tit:not(#z)::after { height: 3px; background: linear-gradient(90deg, var(--ex), rgba(var(--ex-rgb), 0)); }
+html[data-modo="claro"][data-examen] body .ex-meta span:not(#z) { background: #F3F4F6; color: #5B6B67; }
+html[data-modo="claro"][data-examen] body .ex-meta b:not(#z) { color: #13322C; }
+/* Tira «¿Ya las repasaste?»: tinte 7 % del examen y línea de su color */
+html[data-modo="claro"][data-examen] body:not(#y) .quiz-cta:not(#z) { background: rgba(var(--ex-rgb), .07) !important; border: 2px solid rgba(var(--ex-rgb), .3) !important; border-bottom: 5px solid var(--ex) !important; }
+html[data-modo="claro"][data-examen] body .quiz-cta span:not(#z) { color: #13322C; }
+html[data-modo="claro"][data-examen] body .quiz-cta span small:not(#z) { color: #3D4F4A; }
+html[data-modo="claro"][data-examen] body:not(#y) .quiz-cta a:not(#z) { background: #16A82B !important; box-shadow: 0 4px 0 #0F7A1F !important; color: #FFFFFF !important; }
+/* Filtros: el elegido va lleno con su color y letra blanca */
+html[data-modo="claro"][data-examen] body .ex-f:not(#z) { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
+html[data-modo="claro"][data-examen] body .ex-f .n:not(#z) { color: #5B6B67; }
+html[data-modo="claro"][data-examen] body .ex-f.on:not(#z) { background: var(--c); border-color: var(--c); border-bottom-color: color-mix(in srgb, var(--c) 75%, #000); color: #FFFFFF; }
+html[data-modo="claro"][data-examen] body .ex-f.on .n:not(#z) { color: rgba(255,255,255,.85); }
+html[data-modo="claro"][data-examen] body .ex-f.on:not(#z)::before { background: #FFFFFF; }
+/* Preguntas: como el modo estudio de los cursos */
+html[data-modo="claro"][data-examen] body:not(#y) .qcard .qtext { color: #13322C !important; }
+html[data-modo="claro"][data-examen] body:not(#y) .opt-row:not(#z), html[data-modo="claro"][data-examen] body:not(#y) .opt-row:first-of-type:not(#z) { background: #FFFFFF !important; border: 2px solid #E2E4E8 !important; border-bottom: 4px solid #CBD0D6 !important; color: #3D4F4A !important; }
+html[data-modo="claro"][data-examen] body:not(#y) .opt-row .letter:not(#z) { background: #FFFFFF !important; border: 2px solid #CBD0D6 !important; color: #5B6B67 !important; }
+html[data-modo="claro"][data-examen] body:not(#y) .opt-row.correct:not(#z) { background: rgba(22,168,43,.08) !important; border-color: #16A82B !important; border-bottom-color: #0F7A1F !important; color: #0F7A1F !important; box-shadow: none !important; }
+html[data-modo="claro"][data-examen] body:not(#y) .opt-row.correct .letter:not(#z) { background: #16A82B !important; border-color: #16A82B !important; color: #FFFFFF !important; }
+html[data-modo="claro"][data-examen] body:not(#y) .qcard .rep-row:not(#z) { border-top: 2px dashed #E2E4E8 !important; }
+html[data-modo="claro"][data-examen] body:not(#y) .rep-btn:not(#z) { color: #A65400 !important; border-color: #FFCD00 !important; background: #FFF8D6 !important; }
+html[data-modo="claro"][data-examen] body:not(#y) .rep-btn:not(#z):hover { background: #FFF1B8 !important; }
+html[data-modo="claro"][data-examen] body:not(#y) .qcard.rep-highlight:not(#z) { border-color: #FFCD00 !important; }
