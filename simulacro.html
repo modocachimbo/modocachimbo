@@ -2801,6 +2801,7 @@ html[data-modo="claro"] body .ov .btn:not(.sec):not(#z) { color: #FFFFFF !import
   function pintarPregunta() {
     const i = S.act, q = PREGS[i], a = AREA_DE[q._curso];
     $('pTag').style.setProperty('--c', a.c);
+    $('pTxt').style.setProperty('--mcq-c', a.c);
     $('pTag').innerHTML = tagHtml(a, q); $('pTag').classList.toggle('con-t', !!temaDe(q));
     $('pNum').textContent = 'Pregunta ' + (i + 1) + ' de ' + PREGS.length;
     const r = MCPregunta.armar(q.text, { lecPos: q.lecPos, lecSigue: q.lecSigue });
