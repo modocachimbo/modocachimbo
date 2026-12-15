@@ -190,12 +190,13 @@ function elemento(k,x,y,vert){
     var r=17;
     if(b>.02) s+='<circle cx="'+x+'" cy="'+y+'" r="'+(r+8+b*30)+'" fill="url(#gBrillo)" opacity="'+(.25+.75*b).toFixed(2)+'"/>';
     s+=vert?'<path d="M'+x+' '+(y-h)+'V'+(y-r+2)+'M'+x+' '+(y+h)+'V'+(y+r-2)+'" stroke="#7A6CB0" stroke-width="3"/>':'<path d="M'+(x-h)+' '+y+'H'+(x-r+2)+'M'+(x+h)+' '+y+'H'+(x+r-2)+'" stroke="#7A6CB0" stroke-width="3"/>';
-    var vidrio=fun?'#2A2346':'rgb('+Math.round(40+215*b)+','+Math.round(34+186*b)+','+Math.round(70+20*b)+')';
-    s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+vidrio+'" stroke="'+(fun?'#6F6690':b>.05?'#FFE48A':'#8A80B0')+'" stroke-width="2.5"/>';
+    var claro=document.documentElement.getAttribute('data-modo')==='claro', bb=Math.min(1,b*1.6);
+    var vidrio=fun?'#2A2346':claro?'rgb(255,'+Math.round(255-41*bb)+','+Math.round(255-200*bb)+')':'rgb('+Math.round(40+215*b)+','+Math.round(34+186*b)+','+Math.round(70+20*b)+')';
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+vidrio+'" stroke="'+(fun?'#6F6690':claro?(b>.05?'#E39A00':'#9AA3A8'):b>.05?'#FFE48A':'#8A80B0')+'" stroke-width="2.5"/>';
     /* filamento */
     var rot=vert?'':' transform="rotate(90 '+x+' '+y+')"';
     if(fun) s+='<path d="M'+(x-6)+' '+(y+9)+'L'+(x-3)+' '+(y-1)+'M'+(x+6)+' '+(y+9)+'L'+(x+3)+' '+(y+2)+'" stroke="#8A80B0" stroke-width="2" fill="none"'+rot+'/><path d="M'+(x-9)+' '+(y-9)+'L'+(x+9)+' '+(y+9)+'M'+(x+9)+' '+(y-9)+'L'+(x-9)+' '+(y+9)+'" stroke="'+C.rosa+'" stroke-width="2.5" stroke-linecap="round"/>';
-    else s+='<path d="M'+(x-6)+' '+(y+10)+'L'+(x-5)+' '+(y-2)+'Q'+(x-3)+' '+(y-8)+' '+(x-1)+' '+(y-2)+'Q'+(x+1)+' '+(y-8)+' '+(x+3)+' '+(y-2)+'Q'+(x+5)+' '+(y-8)+' '+(x+5)+' '+(y-2)+'L'+(x+6)+' '+(y+10)+'" stroke="'+(b>.05?'#FFFFFF':'#A99FC8')+'" stroke-width="2" fill="none"'+rot+'/>';
+    else s+='<path d="M'+(x-6)+' '+(y+10)+'L'+(x-5)+' '+(y-2)+'Q'+(x-3)+' '+(y-8)+' '+(x-1)+' '+(y-2)+'Q'+(x+1)+' '+(y-8)+' '+(x+3)+' '+(y-2)+'Q'+(x+5)+' '+(y-8)+' '+(x+5)+' '+(y-2)+'L'+(x+6)+' '+(y+10)+'" stroke="'+(claro?(b>.05?'#C46A00':'#5B6B67'):b>.05?'#FFFFFF':'#A99FC8')+'" stroke-width="2" fill="none"'+rot+'/>';
   } else {
     var z='', m=6, L=2*h-16, col=fun?'#6F6690':'rgb('+Math.round(200+55*b)+','+Math.round(190-90*b)+','+Math.round(220-180*b)+')';
     for(var i=0;i<=m;i++){ var t=-h+8+L*i/m, w=i===0||i===m?0:(i%2?9:-9); z+=(i?'L':'M')+(vert?(x+w)+' '+(y+t):(x+t)+' '+(y+w)); }
