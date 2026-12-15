@@ -964,7 +964,7 @@
 /* Clanes en modo claro (paleta oficial). Solo html[data-modo="claro"]; el oscuro no cambia.
    El estandarte del clan, la portada de la guerra y la ventana del cofre son «dibujos»: se quedan oscuros. */
 html[data-modo="claro"] { --bg: #F3F4F6; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #E2E4E8; --borde: #E2E4E8; --accent: #16A82B; --text: #13322C; --text-dim: #3D4F4A; --text-faint: #5B6B67; --oro: #E39A00; --rojo: #E53935; --azul: #0E8FD6; --nar: #E07800; --ok: #16A82B; }
-html[data-modo="claro"] :is(.hero, .gmini, .cfv, .pjc, .gbig) { --bg: #0B0818; --surface: #151127; --surface-2: #1D1834; --border: #2A2346; --borde: #2C2549; --accent: var(--cc, #C6E000); --text: #EEEAF7; --text-dim: #A99FC8; --text-faint: #6F6690; --oro: #FFC800; --rojo: #FF4B4B; --azul: #1CB0F6; --nar: #FF9600; --ok: #58CC02; color: #EEEAF7; }
+html[data-modo="claro"] :is(.hero, .gmini, .cfv, .gbig) { --bg: #0B0818; --surface: #151127; --surface-2: #1D1834; --border: #2A2346; --borde: #2C2549; --accent: var(--cc, #C6E000); --text: #EEEAF7; --text-dim: #A99FC8; --text-faint: #6F6690; --oro: #FFC800; --rojo: #FF4B4B; --azul: #1CB0F6; --nar: #FF9600; --ok: #58CC02; color: #EEEAF7; }
 html[data-modo="claro"] header.top h1::after{background:linear-gradient(90deg, rgba(22,168,43,.45), rgba(22,168,43,0)) !important}
 html[data-modo="claro"] .c-volver{border:2px solid #E2E4E8 !important}
 html[data-modo="claro"] .cb.l{background:linear-gradient(180deg, #22C23A, #16A82B) !important}
@@ -1251,6 +1251,22 @@ html[data-modo="claro"] .gport .gp-prox { background: #E8F6EA; border-color: rgb
 html[data-modo="claro"] .gport .gp-vid i { background: #16A82B; box-shadow: 0 0 6px rgba(22,168,43,.4); }
 html[data-modo="claro"] .gport .gp-b.cl { background: linear-gradient(180deg, #22C23A, #16A82B); color: #FFFFFF; }
 html[data-modo="claro"] .gport .gp-b.jg { background: linear-gradient(180deg, #FFDA40, #FFCD00); color: #13322C; }
+/* ===== Tarjeta del miembro (búho) en claro ===== */
+html[data-modo="claro"] .pjc { border-color: #E2E4E8; }
+html[data-modo="claro"] .pjc .esc { background: radial-gradient(120% 80% at 50% 100%, color-mix(in srgb, var(--cc, #16A82B) 22%, #fff), #FFFFFF 70%); }
+html[data-modo="claro"] .pjc .esc::before { background: linear-gradient(180deg, color-mix(in srgb, var(--cc, #16A82B) 16%, transparent), transparent 85%); }
+html[data-modo="claro"] .pjc .piso { background: radial-gradient(closest-side, color-mix(in srgb, var(--cc, #16A82B) 40%, transparent), transparent); }
+html[data-modo="claro"] .pjc .bh { filter: drop-shadow(0 8px 10px rgba(19,50,44,.18)); }
+html[data-modo="claro"] .pjc .cab { background: linear-gradient(180deg, rgba(255,255,255,.9), transparent); }
+html[data-modo="claro"] .pjc .cab .n { color: #13322C; }
+html[data-modo="claro"] .pjc .pj-id { background: #FFFFFF; border-color: #E2E4E8; color: #3D4F4A; }
+html[data-modo="claro"] .pjc .pj-id b { color: #13322C; }
+html[data-modo="claro"] .pjc .rgc { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
+html[data-modo="claro"] .pjc .dat span { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; box-shadow: 0 2px 6px rgba(19,50,44,.06); }
+html[data-modo="claro"] .pjc .dat small { color: #5B6B67; }
+html[data-modo="claro"] .pjn { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; box-shadow: 0 2px 6px rgba(19,50,44,.08); }
+html[data-modo="claro"] .pjn:hover { border-color: #16A82B; color: #16A82B; }
+html[data-modo="claro"] .pjd button:not(.on) { background: rgba(19,50,44,.18) !important; }
 </style>
 </head>
 <body>
