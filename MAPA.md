@@ -22,6 +22,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 
 ## Cursos y áreas (generados desde plantilla)
 - assets/plantilla/ — PLANTILLA de cada curso ({{AREA}}, {{NOMBRE}}). Un cambio de curso va aquí y en cada <curso>/.
+- assets/img/logo-mc-horizontal-oscuro.svg / logo-mc-horizontal-claro.svg — Logo horizontal nuevo (inicio, simulacro, duelo, perfil, yape, panel; oscuro = negativo, claro = positivo). Los PDF siguen con logo-modo-cachimbo-horizontal*.svg
 - <curso>/ (algebra, anatomia, aritmetica, biologia, ciudadania, economia, estadistica, filosofia, fisica,
   geografia, geometria, historia-peru, historia-universal, lenguaje, literatura, psicologia, quimica,
   raz-verbal, trigonometria) — copia de la plantilla con nombre/área ya puestos; data/ = preguntas:

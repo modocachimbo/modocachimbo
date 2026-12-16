@@ -173,7 +173,7 @@
       return '<' + (mio ? 'a href="coleccion.html#' + x.espacio + '"' : 'span') + ' style="--c:' + Rr.c + '"><u>' + Rr.nom + '</u><span class="mcc-dib">' + c.dibujo(x) + '</span><small>' + esc(x.nom) + '</small></' + (mio ? 'a' : 'span') + '>';
     }).join('');
     var card = '<div class="ma-card' + (mio ? '' : ' amigo') + '"><div class="c-head">' + T().arte(tema(d), fondo(d)) +
-      '<div class="lg"><img src="' + BASE + 'assets/img/logo-modo-cachimbo-horizontal.svg" alt="Modo Cachimbo"></div>' +
+      '<div class="lg"><img src="' + BASE + 'assets/img/logo-mc-horizontal-oscuro.svg" alt="Modo Cachimbo"></div>' +
       '<div class="yo">' + foto(d) + '<div><div class="nm">' + esc(d.apodo || 'Cachimbo') + '</div>' +
         (t ? '<div class="ttl">' + c.titulo(t) + '</div>' : '') +
         (d.carrera ? '<div class="ca">' + esc(d.carrera) + '</div>' : '') +
