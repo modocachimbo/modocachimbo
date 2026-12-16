@@ -46,6 +46,13 @@
     '.mcan-btn svg{width:21px;height:21px;flex-shrink:0}' +
     '@keyframes mcanF{from{opacity:0}}@keyframes mcanFo{to{opacity:0}}' +
     '@keyframes mcanP{from{opacity:0;transform:scale(.88) translateY(14px)}}@keyframes mcanPo{to{opacity:0;transform:scale(.94)}}' +
+    // Modo claro
+    'html[data-modo="claro"] .mcan-ov{background:rgba(19,50,44,.45)}' +
+    'html[data-modo="claro"] .mcan-img{background:#FFFFFF;box-shadow:0 24px 60px rgba(19,50,44,.3),0 0 0 1px #E2E4E8}' +
+    'html[data-modo="claro"] .mcan-x{background:#FFFFFF;border-color:#E2E4E8;box-shadow:0 6px 18px rgba(19,50,44,.22)}' +
+    'html[data-modo="claro"] .mcan-x:hover{background:#F3F4F6}' +
+    'html[data-modo="claro"] .mcan-x svg{stroke:#13322C}' +
+    'html[data-modo="claro"] .mcan-tag{background:#FFFFFF;color:#13322C;box-shadow:0 0 0 1px #E2E4E8}' +
     '@media (prefers-reduced-motion:reduce){.mcan-ov,.mcan-caja{animation:none!important}}';
 
   function hoyLima() { return new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10); }
@@ -159,6 +166,8 @@
     }
     var link = /^https:\/\//.test(a.link || '') ? a.link : '';
     var ic = ICONOS[a.icono] ? a.icono : 'web', col = COLOR[ic];
+    // Modo claro: el botón «web» va en verde hoja con letra blanca (no lima)
+    if (ic === 'web' && document.documentElement.getAttribute('data-modo') === 'claro') col = ['#16A82B', '#0B6B1C', '#FFFFFF'];
     var ov = document.createElement('div');
     ov.className = 'mcan-ov';
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Anuncio');
