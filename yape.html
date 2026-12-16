@@ -51,7 +51,7 @@ html[data-modo="claro"] .si{color:#FFFFFF !important;box-shadow:0 4px 0 #0F7A1F 
 /*MANUAL*/
 html[data-modo="claro"] { --bg: #F3F4F6; --s: #FFFFFF; --b: #E2E4E8; --l: #16A82B; --t: #13322C; --d: #3D4F4A; }
 html[data-modo="claro"] .c { background: #FFFFFF !important; border-color: #E2E4E8 !important; border-bottom-color: #C4C9CE !important; }
-html[data-modo="claro"] .logo { content: url("assets/img/logo-modo-cachimbo-horizontal-hoja.svg"); }
+html[data-modo="claro"] .logo { content: url("assets/img/logo-mc-horizontal-claro.svg"); }
 html[data-modo="claro"] .tag.revision, html[data-modo="claro"] .tag.esperando { background: #FFF6D6 !important; color: #A65400 !important; }
 html[data-modo="claro"] .tag.aprobada { background: #E8F6EA !important; color: #0F7A1F !important; }
 html[data-modo="claro"] .tag.rechazada { background: #FDECEC !important; color: #C62828 !important; }
@@ -63,13 +63,13 @@ html[data-modo="claro"] .err { color: #C62828 !important; }
 </style>
 </head>
 <body>
-  <div class="c" id="c"><img class="logo" src="assets/img/logo-modo-cachimbo-horizontal.svg" alt="Modo Cachimbo"><p class="msg">Cargando…</p></div>
+  <div class="c" id="c"><img class="logo" src="assets/img/logo-mc-horizontal-oscuro.svg" alt="Modo Cachimbo"><p class="msg">Cargando…</p></div>
 <script>
 (function () {
   var URL_SB = 'https://tvcrhogybfxphpzpjnis.supabase.co/rest/v1/rpc/';
   var KEY = 'sb_publishable_clm6obUTs_391NA7FGG1YA_-eNuj7dU';
   var Q = new URLSearchParams(location.search), tok = Q.get('t') || '', a = Q.get('a') || '';
-  var c = document.getElementById('c'), LOGO = '<img class="logo" src="assets/img/logo-modo-cachimbo-horizontal.svg" alt="Modo Cachimbo">';
+  var c = document.getElementById('c'), LOGO = '<img class="logo" src="assets/img/logo-mc-horizontal-oscuro.svg" alt="Modo Cachimbo">';
   var EST = { esperando: 'Verificando', revision: 'En revisión', aprobada: 'Aprobada', rechazada: 'Rechazada' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]; }); }
   function rpc(n, b) {

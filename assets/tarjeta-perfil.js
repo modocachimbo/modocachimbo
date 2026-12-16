@@ -399,7 +399,7 @@
     var ft = foto({ apodo: d.apodo, codigo: 0, xp_total: d.xp_total, foto: d.foto, puesto: p, pin: pinId }, 'mcp-ft');
     var st = function (ic, val, lab) { return '<span class="mcp-st">' + icono(ic) + '<b>' + val + '</b><small>' + lab + '</small></span>'; };
     return '<section class="mcp" style="--rc:' + rc + '">' +
-      '<div class="mcp-cab">' + arte(v.tema, v.fondo) + '<img class="mcp-lg" src="' + BASE + 'assets/img/logo-modo-cachimbo-horizontal.svg" alt="Modo Cachimbo"></div>' +
+      '<div class="mcp-cab">' + arte(v.tema, v.fondo) + '<img class="mcp-lg" src="' + BASE + 'assets/img/logo-mc-horizontal-oscuro.svg" alt="Modo Cachimbo"></div>' +
       '<div class="mcp-yo">' + ft + '<div class="mcp-tx"><div class="mcp-nom">' + esc(d.apodo || 'Cachimbo') + '</div>' +
         (tit ? '<div class="mcp-tit' + (tit.svg ? ' con-svg' : '') + '">' + C.titulo(tit) + '</div>' : '') +
         '<span class="mcp-id">ID ' + esc(d.codigo) + '</span></div></div>' +
