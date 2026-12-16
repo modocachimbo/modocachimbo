@@ -1,6 +1,6 @@
 /* =========================================================
    Modo Cachimbo · Comprar un plan con Yape (solo web)
-   MCYapePlan.abrir({ plan: 'area'|'total', periodo: 'quince'|'mes'|'ciclo', area, nombre, precio, color, cupon })
+   MCYapePlan.abrir({ plan: 'area'|'total', periodo: 'quince'|'mes'|'ciclo', area, nombre, precio, color, cupon, pase })   pase = SVG de la tarjeta del plan
    MCYapePlan.abrir({ paquete: 0..5, nombre: '300 diamantes', precio, color, img })  → recarga de diamantes (yape_pedir)
    cupon: código de descuento ya revisado en precios.html (supabase/169-cupones.sql)
    1. Yapea  2. Sube tu captura  3. Código de seguridad  → yape_pedir_plan
@@ -25,6 +25,9 @@
     '.ypl-top{display:flex;align-items:center;gap:12px;padding-right:40px}' +
     '.ypl-top .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#1D1834;color:var(--yc,#C6E000)}' +
     '.ypl-top .ic svg{width:26px;height:26px}' +
+    // Tarjeta del plan (pase Amatista/Leyenda, como en Premium y el Correo)
+    '.ypl-top .ic.pase,html[data-modo="claro"] .ypl-top .ic.pase{width:66px;height:54px;background:none;border-radius:0;margin:-4px 0 -4px -6px}' +
+    '.ypl-top .ic.pase svg{width:100%;height:100%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}' +
     '.ypl-top b{display:block;font:900 19px/1.15 Nunito,sans-serif}' +
     '.ypl-top small{color:#A99FC8;font-size:12.5px}' +
     '.ypl-precio{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(198,224,0,.07);border:1px solid rgba(198,224,0,.35)}' +
@@ -93,6 +96,38 @@
     '}' +
     '@media (max-width:819px){.ypl-izq .ypl-nota{display:none}}' +
     '@media (min-width:820px){.ypl-der .ypl-nota{display:none}}' +
+    // Modo claro: blanco, texto verde noche y verde hoja con letra blanca
+    'html[data-modo="claro"] .ypl-ov{background:rgba(19,50,44,.45)}' +
+    'html[data-modo="claro"] .ypl{background:#FFFFFF;border-color:#E2E4E8;color:#13322C;box-shadow:0 24px 60px rgba(19,50,44,.25)}' +
+    'html[data-modo="claro"] .ypl-x{background:#F3F4F6;color:#5B6B67}' +
+    'html[data-modo="claro"] .ypl-top .ic{background:#F3F4F6}' +
+    'html[data-modo="claro"] .ypl-top small,html[data-modo="claro"] .ypl-precio span,html[data-modo="claro"] .ypl-num small,html[data-modo="claro"] .ypl-ej,html[data-modo="claro"] .ypl-nota,html[data-modo="claro"] .ypl-ayuda,html[data-modo="claro"] .ypl-est p{color:#5B6B67}' +
+    'html[data-modo="claro"] .ypl-precio{background:#E9F6EB;border-color:rgba(22,168,43,.45)}' +
+    'html[data-modo="claro"] .ypl-precio b,html[data-modo="claro"] .ypl-cu,html[data-modo="claro"] .ypl-ayuda a,html[data-modo="claro"] .ypl-est h3 em{color:#16A82B}' +
+    'html[data-modo="claro"] .ypl-precio s{color:#8A9693}' +
+    'html[data-modo="claro"] .ypl-paso{background:#F7F8FA;border-color:#E2E4E8}' +
+    'html[data-modo="claro"] .ypl-paso.ok{border-color:#16A82B}' +
+    'html[data-modo="claro"] .ypl-n{background:#E2E4E8;color:#13322C}' +
+    'html[data-modo="claro"] .ypl-paso.ok .ypl-n{background:#16A82B;color:#FFFFFF}' +
+    'html[data-modo="claro"] .ypl-num{background:linear-gradient(135deg,#F3E8FB,#FBF6FE);border-color:#9B4DCA}' +
+    'html[data-modo="claro"] .ypl-num b{color:#5B1F87}' +
+    'html[data-modo="claro"] .ypl-num button{background:#7421A3;color:#FFFFFF}' +
+    'html[data-modo="claro"] .ypl-sube{background:#FFFFFF;border-color:#C9CED4;color:#5B6B67}' +
+    'html[data-modo="claro"] .ypl-sube.con{border-color:#16A82B;color:#13322C}' +
+    'html[data-modo="claro"] .ypl-cod input{background:#FFFFFF;border-color:#E2E4E8;color:#13322C}' +
+    'html[data-modo="claro"] .ypl-cod input:focus{border-color:#16A82B}' +
+    'html[data-modo="claro"] .ypl-ej i span{background:#F3F4F6;color:#13322C;box-shadow:inset 0 0 0 1px #E2E4E8}' +
+    'html[data-modo="claro"] .ypl-bt{background:#16A82B;color:#FFFFFF;box-shadow:0 4px 0 #0B6B1C}' +
+    'html[data-modo="claro"] .ypl-bt:active{box-shadow:0 1px 0 #0B6B1C}' +
+    'html[data-modo="claro"] .ypl-bt:disabled{box-shadow:0 4px 0 #0B6B1C}' +
+    'html[data-modo="claro"] .ypl-bt.gris{background:#F3F4F6;color:#13322C;box-shadow:0 4px 0 #D5D9DE}' +
+    'html[data-modo="claro"] .ypl-est .ic{background:#E9F6EB;color:#16A82B}' +
+    'html[data-modo="claro"] .ypl-est .ic.oro{background:#FFF6D6;color:#C98500}' +
+    'html[data-modo="claro"] .ypl-est .ic.rojo{background:#FDECEC;color:#D42F2F}' +
+    'html[data-modo="claro"] .ypl-est p b{color:#13322C}' +
+    'html[data-modo="claro"] .ypl-chip{background:#E5F5FE;color:#0A6EB4}' +
+    'html[data-modo="claro"] .ypl-gira{border-color:#E2E4E8;border-top-color:#16A82B}' +
+    'html[data-modo="claro"] .ypl-toast{background:#13322C;color:#FFFFFF}' +
     '@media (prefers-reduced-motion:reduce){.ypl-ov,.ypl,.ypl-gira{animation:none}}';
 
   var IC = {
@@ -218,7 +253,7 @@
     var archivo = null;
     var o = ventana(
       '<div class="ypl-dos"><div class="ypl-izq">' +
-      '<div class="ypl-top"><span class="ic">' + (DIA && P.img ? '<img src="' + esc(P.img) + '" alt="" style="width:100%;height:100%;object-fit:contain">' : P.plan === 'total' ? IC.total : IC.area) + '</span><span><b>' + esc(nombre) + '</b><small>' + per + (DIA ? '' : ' · se activa en tu cuenta') + '</small></span></div>' +
+      '<div class="ypl-top"><span class="ic' + (P.pase ? ' pase' : '') + '">' + (P.pase ? P.pase : DIA && P.img ? '<img src="' + esc(P.img) + '" alt="" style="width:100%;height:100%;object-fit:contain">' : P.plan === 'total' ? IC.total : IC.area) + '</span><span><b>' + esc(nombre) + '</b><small>' + per + (DIA ? '' : ' · se activa en tu cuenta') + '</small></span></div>' +
       '<div class="ypl-precio"><span>Total a pagar</span><span><s id="yplAntes"></s><b id="yplPrecio">' + sol(precio) + '</b></span></div>' +
       (cupon ? '<div class="ypl-cu" id="yplCu">' + IC.cupon + '<span>Cupón <b>' + esc(cupon) + '</b> aplicado</span></div>' : '') +
       '<div class="ypl-paso" id="yplP1"><span class="ypl-n">1</span><div class="ypl-c"><h4 id="yplH1">Yapea <span data-monto>' + sol(precio) + '</span></h4><div class="ypl-num"><div><b>' + YAPE + '</b><small>A nombre de ' + YAPE_NOMBRE + '</small></div><button type="button" data-copiar>Copiar</button></div><div class="pm-nota" id="yplNota"></div></div></div>' +

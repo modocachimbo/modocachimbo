@@ -90,7 +90,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/novedades.js — Avisos de temas y cursos nuevos (en claro la marca «Nuevo» va con letra blanca; nunca en botones volver)
 - assets/ojo-claves.js — Ojo de claves (Modo estudio)
 - assets/opticheck-omr.js — Motor OMR de OptiCheck (github.com/opticheck16-a11y/opticheck, index.html)
-- assets/pago-medio.js — ¿Con qué pagaste? (Yape · Plin · Lemon · B. Nación)
+- assets/pago-medio.js — ¿Con qué pagaste? (Yape · Plin · Otros bancos) · modo claro
 - assets/paquetes.js — Paquetes de descarga (descargas.html)
 - assets/partida.js — Partida a medias (Repaso y Fijas)
 - assets/pase.js — El sobre del acceso («¡Acceso activado!»)
@@ -132,7 +132,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/vocacional.js — Test vocacional (modelo RIASEC de Holland)
 - assets/volver.css — Botón «volver» único de toda la web (clases .mc-volver y .c-volver; oscuro/claro/celular)
 - assets/volver.js — Botón volver con data-atras: regresa a la pantalla anterior si vienes de la web
-- assets/yape-plan.js — Comprar un plan con Yape (solo web; aprobado = «Tu plan te espera en tu Correo», botón Abrir mi Correo)
+- assets/yape-plan.js — Comprar un plan con Yape (solo web; aprobado = «Tu plan te espera en tu Correo», botón Abrir mi Correo) · modo claro
 - assets/buho/ — mascota animada: buho-vivo.js (motor), escena.js/.css (pantallas inicio/final),
   buho.css (generado), *-datos.js = capas de cada skin (Nova, Astra y sus aspectos)
 - assets/laboratorio/ — datos: celula-animal.js, celula-vegetal.js, tabla-datos.js (118 elementos)
