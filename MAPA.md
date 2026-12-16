@@ -40,7 +40,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/alertas.js — Alertas (se administran desde el panel)
 - assets/amigos.css — Amigos y perfil estilo juego
 - assets/amigos.js — Amigos (lo usan amigos.html y perfil.html)
-- assets/anuncios.js — Anuncios flotantes (solo en el inicio)
+- assets/anuncios.js — Anuncios flotantes (solo en el inicio) · modo claro
 - assets/app.js — App instalable
 - assets/arcade-beta.js — Arcade en beta (supabase/80-arcade-beta.sql)
 - assets/arcade-islas.js — Arcade · Mapa de niveles en islas flotantes (hecho con cód
@@ -83,7 +83,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/lab-rayos.js — Rayos del Laboratorio (supabase/97-laboratorio-rayos.sql)
 - assets/lab-reto.js — Laboratorio · Modo Reto (simuladores de Matemática)
 - assets/lab-sonido.js — Laboratorio · Sonidos cortos hechos con código (0 KB de audio).
-- assets/mantenimiento.js — Web en mantenimiento o actualización
+- assets/mantenimiento.js — Web en mantenimiento o actualización · modo claro
 - assets/mc-config.js — Configuración compartida
 - assets/musica.js — Música para estudiar (DEMO): estaciones, canciones, Mis MP3 locales (IndexedDB), Pomodoro configurable, repetir/azar; modo claro propio (todas las páginas); música continua: al sonar, la página queda de marco y las demás se abren adentro (iframe)
 - assets/nav-rapida.js — Ojo «Navegación rápida» (páginas de área)

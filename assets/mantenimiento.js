@@ -171,6 +171,36 @@
       '#mcMantAviso .mcm-ya small{display:block;font-size:11px;color:#3b4500;margin:0}',
       '#mcMant .mcm-sec{display:block;width:100%;margin-top:14px;border:2px solid #2A2346;border-bottom-width:4px;border-radius:14px;padding:12px;background:#151127;color:#EEEAF7;font:900 14px Nunito,sans-serif;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;cursor:pointer}',
       '@media (max-height:640px){#mcMant .mcm-esc{width:140px;height:140px;margin-bottom:14px}#mcMant .mcm-buho{width:86px;height:86px;margin:-43px 0 0 -43px}#mcMant .mcm-logo{margin-bottom:12px;width:50px}#mcMant h2{font-size:24px}}',
+      /* modo claro: blanco, verde noche y verde hoja con letra blanca */
+      'html[data-modo="claro"] #mcMantAviso{color:#13322C}',
+      'html[data-modo="claro"] #mcMantAviso .mcm-a{background:#FFFFFF;border-color:#16A82B;box-shadow:0 14px 40px rgba(19,50,44,.22)}',
+      'html[data-modo="claro"] #mcMantAviso .mcm-ico{background:#E9F6EB;color:#16A82B}',
+      'html[data-modo="claro"] #mcMantAviso small{color:#5B6B67}',
+      'html[data-modo="claro"] #mcMantAviso .mcm-reloj,html[data-modo="claro"] #mcMantAviso .mcm-ya{background:#16A82B;color:#FFFFFF}',
+      'html[data-modo="claro"] #mcMantAviso .mcm-ya{box-shadow:0 3px 0 #0B6B1C}',
+      'html[data-modo="claro"] #mcMantAviso .mcm-ya small{color:#E9F6EB}',
+      'html[data-modo="claro"] #mcMantAviso .mcm-barra{background:#E2E4E8}',
+      'html[data-modo="claro"] #mcMantAviso .mcm-barra i{background:#16A82B}',
+      'html[data-modo="claro"] #mcMantAviso.suave .mcm-a{border-color:#7B3FBF}',
+      'html[data-modo="claro"] #mcMantAviso.suave .mcm-ico{background:#F1E4FF;color:#7B3FBF}',
+      'html[data-modo="claro"] #mcMantAviso .mcm-x{background:#F3F4F6;color:#5B6B67}',
+      'html[data-modo="claro"] #mcMant{background:radial-gradient(120% 80% at 50% 0%,#E9F6EB 0%,#FFFFFF 60%);color:#13322C}',
+      'html[data-modo="claro"] #mcMant .mcm-g1{color:#16A82B}',
+      'html[data-modo="claro"] #mcMant .mcm-buho{border-color:#FFFFFF}',
+      'html[data-modo="claro"] #mcMant .mcm-eti{color:#16A82B;background:#E9F6EB;border-color:rgba(22,168,43,.35)}',
+      'html[data-modo="claro"] #mcMant p,html[data-modo="claro"] #mcMant .mcm-vuelve,html[data-modo="claro"] #mcMant .mcm-nt{color:#5B6B67}',
+      'html[data-modo="claro"] #mcMant p b,html[data-modo="claro"] #mcMant .mcm-vuelve b{color:#13322C}',
+      'html[data-modo="claro"] #mcMant .mcm-carga,html[data-modo="claro"] #mcMant .mcm-notas,html[data-modo="claro"] #mcMant .mcm-sec{background:#FFFFFF;border-color:#E2E4E8;color:#13322C}',
+      'html[data-modo="claro"] #mcMant .mcm-paso svg,html[data-modo="claro"] #mcMant .mcm-vuelve svg{color:#16A82B}',
+      'html[data-modo="claro"] #mcMant .mcm-pista{background:#E2E4E8}',
+      'html[data-modo="claro"] #mcMant .mcm-pista i{background:linear-gradient(90deg,#0F7A1F,#16A82B,#2BC447)}',
+      'html[data-modo="claro"] #mcMant .mcm-btn,html[data-modo="claro"] #mcMant .mcm-sello{background:#16A82B;color:#FFFFFF;box-shadow:0 4px 0 #0B6B1C}',
+      'html[data-modo="claro"] #mcMant .mcm-sello{box-shadow:0 6px 0 #0B6B1C,0 0 0 10px rgba(22,168,43,.12)}',
+      'html[data-modo="claro"] #mcMant .mcm-btn:active{box-shadow:0 1px 0 #0B6B1C}',
+      'html[data-modo="claro"] #mcMant .mcm-adm{border-color:#C9CED4;color:#5B6B67}',
+      'html[data-modo="claro"] #mcMant .mcm-notas li{color:#13322C;border-top-color:#E2E4E8}',
+      'html[data-modo="claro"] #mcMant .mcm-notas li svg{background:#E9F6EB;color:#16A82B}',
+      'html[data-modo="claro"] #mcMant .mcm-fecha{color:#8A9693}',
       '@media (prefers-reduced-motion:reduce){#mcMant *,#mcMantAviso *{animation-duration:20s!important}}'
     ].join('');
     document.head.appendChild(st);
@@ -272,7 +302,7 @@
       ? '<div class="mcm-vuelve">' + ICO_RELOJ + '<span>Volvemos aprox. a las <b>' + esc(hora(cfg.vuelve)) + '</b></span></div>' : '';
     o.className = '';
     o.innerHTML = '<div class="mcm-c">' +
-      '<img class="mcm-logo" src="' + BASE + 'assets/img/logo-modo-cachimbo.svg" alt="Modo Cachimbo">' +
+      '<img class="mcm-logo" src="' + BASE + 'assets/img/' + (document.documentElement.getAttribute('data-modo') === 'claro' ? 'logo-mc-vertical-claro.svg' : 'logo-modo-cachimbo.svg') + '" alt="Modo Cachimbo">' +
       '<div class="mcm-esc"><div class="mcm-g1">' + engranaje(14, 47, 40, 31) + '</div><div class="mcm-g3">' + engranaje(8, 48, 36, 16) + '</div>' +
       '<div class="mcm-g2">' + engranaje(10, 48, 38, 18) + '</div>' +
       '<div class="mcm-buho"><img src="' + BASE + 'assets/buho/avatar/clasico.webp" alt=""></div></div>' +
@@ -305,7 +335,7 @@
   function htmlParche(p, recargar) {
     var notas = (p && p.notas || []).filter(Boolean).slice(0, 12);
     return '<div class="mcm-c mcm-parche">' +
-      '<img class="mcm-logo" src="' + BASE + 'assets/img/logo-modo-cachimbo.svg" alt="Modo Cachimbo">' +
+      '<img class="mcm-logo" src="' + BASE + 'assets/img/' + (document.documentElement.getAttribute('data-modo') === 'claro' ? 'logo-mc-vertical-claro.svg' : 'logo-modo-cachimbo.svg') + '" alt="Modo Cachimbo">' +
       '<div class="mcm-sello">' + ICO_OK + '</div>' +
       '<div class="mcm-eti"><i style="animation:none"></i>Parche completado</div>' +
       '<h2>' + esc(p && p.titulo || '¡Ya volvimos con novedades!') + '</h2>' +
