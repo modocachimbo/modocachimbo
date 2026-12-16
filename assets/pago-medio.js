@@ -1,10 +1,10 @@
 /* =========================================================
-   Modo Cachimbo · ¿Con qué pagaste? (Yape · Plin · Lemon · B. Nación)
+   Modo Cachimbo · ¿Con qué pagaste? (Yape · Plin · Otros bancos)
    Lo usan la compra de planes (assets/yape-plan.js) y de diamantes (tienda.html).
    El pago siempre llega a nuestro Yape; desde Plin y otros bancos (Banco de la
    Nación, etc.) también se puede pagar a un número de Yape.
    - Yape: el alumno escribe el «Código de seguridad» (3 dígitos).
-   - Plin / Lemon / bancos: no hay código de seguridad → escribe los últimos 3
+   - Plin / otros bancos (Lemon, B. Nación…; se guarda como 'banco'): no hay código de seguridad → escribe los últimos 3
      números del N.º de operación. La IA (leer-yape) verifica el número completo.
    MCPagoMedio.poner(antes, cambio) → pone las pestañas antes del elemento «antes»
    y llama cambio(medio, textos) al elegir. MCPagoMedio.textos(medio, monto).
@@ -13,8 +13,7 @@
   var MEDIOS = [
     { id: 'yape', nom: 'Yape', c: '#A23BEC' },
     { id: 'plin', nom: 'Plin', c: '#00BFD8' },
-    { id: 'lemon', nom: 'Lemon', c: '#00E676' },
-    { id: 'banco', nom: 'B. Nación', c: '#E8493A' }
+    { id: 'banco', nom: 'Otros bancos', c: '#E8493A' }
   ];
   function textos(medio, monto) {
     if (medio === 'plin') return {
@@ -26,8 +25,8 @@
       ej: 'Los 3 <b>últimos</b> números de «N.º de operación» en tu comprobante de Lemon.', nota: 'Desde Lemon, envía a este número de Yape.'
     };
     if (medio === 'banco') return {
-      paso1: 'Paga ' + monto + ' desde B. Nación a este Yape', paso3: 'Últimos 3 números de la operación',
-      ej: 'Los 3 <b>últimos</b> números de «N.º de operación» en la constancia de tu banco.', nota: 'Desde la app del Banco de la Nación (u otro banco), paga a este número de Yape.'
+      paso1: 'Paga ' + monto + ' desde tu banco a este Yape', paso3: 'Últimos 3 números de la operación',
+      ej: 'Los 3 <b>últimos</b> números de «N.º de operación» en la constancia de tu banco.', nota: 'Desde la app de tu banco (B. Nación, Lemon, BCP…), paga a este número de Yape.'
     };
     return {
       paso1: 'Yapea ' + monto, paso3: 'Código de seguridad',
@@ -39,7 +38,7 @@
     if (css) return; css = true;
     var s = document.createElement('style');
     s.textContent =
-      '.pm-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 2px}' +
+      '.pm-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 2px}' +
       '.pm-tabs button{--mc:#A23BEC;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 4px;border-radius:12px;border:1.5px solid #2A2346;background:#1A1530;color:#A99FC8;font:900 12.5px Nunito,sans-serif;white-space:nowrap;cursor:pointer;transition:border-color .15s,background .15s,color .15s}' +
       '.pm-tabs button i{width:9px;height:9px;border-radius:50%;background:var(--mc);flex:none}' +
       '.pm-tabs button.on{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 18%,#1A1530);color:#fff}' +

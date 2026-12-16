@@ -1,6 +1,6 @@
 /* =========================================================
    Modo Cachimbo · Comprar un plan con Yape (solo web)
-   MCYapePlan.abrir({ plan: 'area'|'total', periodo: 'quince'|'mes'|'ciclo', area, nombre, precio, color, cupon })
+   MCYapePlan.abrir({ plan: 'area'|'total', periodo: 'quince'|'mes'|'ciclo', area, nombre, precio, color, cupon, pase })   pase = SVG de la tarjeta del plan
    MCYapePlan.abrir({ paquete: 0..5, nombre: '300 diamantes', precio, color, img })  → recarga de diamantes (yape_pedir)
    cupon: código de descuento ya revisado en precios.html (supabase/169-cupones.sql)
    1. Yapea  2. Sube tu captura  3. Código de seguridad  → yape_pedir_plan
@@ -25,6 +25,9 @@
     '.ypl-top{display:flex;align-items:center;gap:12px;padding-right:40px}' +
     '.ypl-top .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#1D1834;color:var(--yc,#C6E000)}' +
     '.ypl-top .ic svg{width:26px;height:26px}' +
+    // Tarjeta del plan (pase Amatista/Leyenda, como en Premium y el Correo)
+    '.ypl-top .ic.pase,html[data-modo="claro"] .ypl-top .ic.pase{width:66px;height:54px;background:none;border-radius:0;margin:-4px 0 -4px -6px}' +
+    '.ypl-top .ic.pase svg{width:100%;height:100%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}' +
     '.ypl-top b{display:block;font:900 19px/1.15 Nunito,sans-serif}' +
     '.ypl-top small{color:#A99FC8;font-size:12.5px}' +
     '.ypl-precio{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(198,224,0,.07);border:1px solid rgba(198,224,0,.35)}' +
@@ -250,7 +253,7 @@
     var archivo = null;
     var o = ventana(
       '<div class="ypl-dos"><div class="ypl-izq">' +
-      '<div class="ypl-top"><span class="ic">' + (DIA && P.img ? '<img src="' + esc(P.img) + '" alt="" style="width:100%;height:100%;object-fit:contain">' : P.plan === 'total' ? IC.total : IC.area) + '</span><span><b>' + esc(nombre) + '</b><small>' + per + (DIA ? '' : ' · se activa en tu cuenta') + '</small></span></div>' +
+      '<div class="ypl-top"><span class="ic' + (P.pase ? ' pase' : '') + '">' + (P.pase ? P.pase : DIA && P.img ? '<img src="' + esc(P.img) + '" alt="" style="width:100%;height:100%;object-fit:contain">' : P.plan === 'total' ? IC.total : IC.area) + '</span><span><b>' + esc(nombre) + '</b><small>' + per + (DIA ? '' : ' · se activa en tu cuenta') + '</small></span></div>' +
       '<div class="ypl-precio"><span>Total a pagar</span><span><s id="yplAntes"></s><b id="yplPrecio">' + sol(precio) + '</b></span></div>' +
       (cupon ? '<div class="ypl-cu" id="yplCu">' + IC.cupon + '<span>Cupón <b>' + esc(cupon) + '</b> aplicado</span></div>' : '') +
       '<div class="ypl-paso" id="yplP1"><span class="ypl-n">1</span><div class="ypl-c"><h4 id="yplH1">Yapea <span data-monto>' + sol(precio) + '</span></h4><div class="ypl-num"><div><b>' + YAPE + '</b><small>A nombre de ' + YAPE_NOMBRE + '</small></div><button type="button" data-copiar>Copiar</button></div><div class="pm-nota" id="yplNota"></div></div></div>' +

@@ -90,7 +90,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/novedades.js — Avisos de temas y cursos nuevos (en claro la marca «Nuevo» va con letra blanca; nunca en botones volver)
 - assets/ojo-claves.js — Ojo de claves (Modo estudio)
 - assets/opticheck-omr.js — Motor OMR de OptiCheck (github.com/opticheck16-a11y/opticheck, index.html)
-- assets/pago-medio.js — ¿Con qué pagaste? (Yape · Plin · Lemon · B. Nación) · modo claro
+- assets/pago-medio.js — ¿Con qué pagaste? (Yape · Plin · Otros bancos) · modo claro
 - assets/paquetes.js — Paquetes de descarga (descargas.html)
 - assets/partida.js — Partida a medias (Repaso y Fijas)
 - assets/pase.js — El sobre del acceso («¡Acceso activado!»)

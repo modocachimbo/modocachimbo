@@ -748,7 +748,7 @@
     var an = AREAS.filter(function (x) { return x[0] === area; })[0];
     var cu = vale(id) ? CUP.codigo : null;
     if (per) return MCYapePlan.abrir({ plan: id, periodo: per, color: COLOR_X[id], nombre: p.nombre + ' · ' + per.slice(1) + ' al día', precio: cupo(id, MCPlanes.precio(CFG, id, per)).monto, cupon: cu }), true;
-    MCYapePlan.abrir({ plan: id, periodo: periodo, area: id === 'area' ? area : null, color: COLOR[id] || COLOR_X[id], cupon: cu, semana: MCPlanes.semana(CFG, id, periodo),
+    MCYapePlan.abrir({ plan: id, periodo: periodo, area: id === 'area' ? area : null, color: COLOR[id] || COLOR_X[id], cupon: cu, semana: MCPlanes.semana(CFG, id, periodo), pase: PASE(id),
       nombre: id === 'area' ? 'Plan ' + (p.rango || '') + ' · ' + an[1] : id === 'total' ? 'Plan ' + (p.rango ? p.rango + ' · ' : '') + p.nombre : p.nombre, precio: pr(id).monto });
     return true;
   }
