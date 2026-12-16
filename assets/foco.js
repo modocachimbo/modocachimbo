@@ -87,7 +87,8 @@
   }
   function quitar() {
     if (foco) { foco.remove(); foco = null; }
-    if (modo() === 'claro') ponerModo('oscuro');   // sin acceso a la beta: siempre oscuro
+    // sin acceso a la beta: siempre oscuro (sin sesión aún no se sabe: se respeta lo guardado)
+    if (modo() === 'claro' && !raiz.classList.contains('mc-fuera')) ponerModo('oscuro');
   }
   function revisar(ok) { if (ok) crear(); else quitar(); }
 

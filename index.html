@@ -289,6 +289,44 @@
   .bv-emblemas img:nth-child(5) { animation-delay: .6s; } .bv-emblemas img:nth-child(6) { animation-delay: .75s; } .bv-emblemas img:nth-child(7) { animation-delay: .9s; }
   @media (prefers-reduced-motion: reduce) { .bienvenida *, .bienvenida *::before, .bienvenida *::after { animation: none !important; } }
 
+
+  /* Bienvenida: logo vertical nuevo (uno por modo) y versión clara */
+  .bv-arte .bv-logo-cla, :root[data-modo="claro"] .bv-arte .bv-logo-osc { display: none; }
+  :root[data-modo="claro"] .bv-arte .bv-logo-cla { display: block; }
+  :root[data-modo="claro"] .bienvenida {
+    --bg: #F3F4F6; --surface: #FFFFFF; --border: #E2E4E8; --text: #13322C; --text-dim: #3D4F4A; --text-faint: #5B6B67;
+    --accent: #16A82B; --accent-soft: rgba(22,168,43,.10); --lima: #16A82B;
+    color: #13322C;
+    background: radial-gradient(900px 500px at 15% 20%, rgba(22,168,43,.07), transparent 60%), radial-gradient(700px 500px at 90% 90%, rgba(255,205,0,.10), transparent 60%), #F3F4F6;
+  }
+  :root[data-modo="claro"] .bv-card { background: #FFFFFF; border-color: #E2E4E8; box-shadow: 0 24px 60px rgba(19,50,44,.12); }
+  :root[data-modo="claro"] .bv-arte, :root[data-modo="claro"] .bv-dentro { background: #F7F8F9; border-color: #E2E4E8; }
+  :root[data-modo="claro"] .bv-arte::before { background-image: linear-gradient(rgba(19,50,44,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(19,50,44,.05) 1px, transparent 1px); }
+  :root[data-modo="claro"] .bv-arte::after { background: radial-gradient(circle, rgba(22,168,43,.14), transparent 65%); }
+  :root[data-modo="claro"] .bv-lema { color: #0F7A1F; background: rgba(22,168,43,.12); font-weight: 800; }
+  :root[data-modo="claro"] .bv-form h1 { color: #13322C; }
+  :root[data-modo="claro"] .bv-form h1 .accent { background-image: linear-gradient(90deg, #16A82B 0%, #16A82B 40%, #6EE07E 50%, #16A82B 60%, #16A82B 100%); }
+  :root[data-modo="claro"] .bv-form > p { color: #3D4F4A; }
+  :root[data-modo="claro"] .bv-google { background: #FFFFFF; color: #13322C; border: 2px solid #E2E4E8; box-shadow: 0 3px 0 #E2E4E8; }
+  :root[data-modo="claro"] .bv-google:hover { background: #F3F4F6; }
+  :root[data-modo="claro"] .bv-otro { background: #16A82B; color: #FFFFFF; border-color: #16A82B; box-shadow: 0 3px 0 #0F7A1F; }
+  :root[data-modo="claro"] .bv-otro:hover { background: #139725; }
+  :root[data-modo="claro"] .bv-ayuda, :root[data-modo="claro"] .bv-ayuda a { color: #3D4F4A; }
+  :root[data-modo="claro"] .bv-ayuda a:hover { color: #16A82B; }
+  :root[data-modo="claro"] .bv-correo input { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
+  :root[data-modo="claro"] .bv-correo button { background: #16A82B; color: #FFFFFF; }
+  :root[data-modo="claro"] .bv-msg { color: #C62828; background: #FDECEC; }
+  :root[data-modo="claro"] .bv-dentro > h2 { color: #3D4F4A; }
+  :root[data-modo="claro"] .bv-dentro > h2 span { color: #16A82B; }
+  :root[data-modo="claro"] .bv-mod { background: color-mix(in srgb, var(--c) 7%, #FFFFFF); border-color: #E2E4E8; border-left-color: var(--c); }
+  :root[data-modo="claro"] .bv-mod .bv-ico { background: color-mix(in srgb, var(--c) 14%, #FFFFFF); }
+  :root[data-modo="claro"] .bv-mod b, :root[data-modo="claro"] .bv-rangos-tx b { color: #13322C; }
+  :root[data-modo="claro"] .bv-mod p, :root[data-modo="claro"] .bv-rangos-tx span { color: #3D4F4A; }
+  :root[data-modo="claro"] .bv-rangos { background: linear-gradient(90deg, #FFF8D6, #F4ECFB); border-color: #E2E4E8; }
+  :root[data-modo="claro"] .bv-emblemas img { filter: drop-shadow(0 3px 4px rgba(19,50,44,.25)); }
+  :root[data-modo="claro"] .bv-pie { color: #5B6B67; }
+  :root[data-modo="claro"] .bv-mod:first-child { --c: #16A82B !important; }
+
   /* ===== Código al primer ingreso ===== */
   /* Activar código: mismo diseño que la hoja de candado de los cursos */
   .cod-fondo { position: fixed; inset: 0; z-index: 210; display: none; align-items: flex-end; justify-content: center; background: rgba(5,3,14,.72); backdrop-filter: blur(3px); }
@@ -1884,7 +1922,7 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <section class="bienvenida" id="bienvenida" aria-label="Bienvenida">
     <div class="bv-card">
       <div class="bv-arte">
-        <img src="assets/img/logo-modo-cachimbo.svg" alt="Modo Cachimbo" width="320" height="264">
+        <img class="bv-logo-osc" src="assets/img/logo-mc-vertical-oscuro.svg" alt="Modo Cachimbo" width="320" height="279"><img class="bv-logo-cla" src="assets/img/logo-mc-vertical-claro.svg" alt="Modo Cachimbo" width="320" height="283">
         <span class="bv-lema">Preparación admisión</span>
       </div>
       <div class="bv-form">
@@ -2164,7 +2202,7 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <script src="assets/buho/buho-vivo.js"></script>
 <script src="assets/buho.js"></script>
 <script src="assets/inicio.js?v=218"></script>
-<script src="assets/foco.js?v=2"></script>
+<script src="assets/foco.js?v=3"></script>
 <script src="assets/clanes.js?v=8"></script>
 <script src="assets/clanes-inicio.js?v=217"></script>
 <script>
