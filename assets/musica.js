@@ -726,7 +726,7 @@
     var st = document.createElement('style'); st.id = 'mxCss'; st.textContent = css; document.head.appendChild(st);
     raiz = document.createElement('div'); raiz.className = 'mx'; raiz.id = 'mcMusica';
     raiz.innerHTML =
-      '<button class="mx-fab" type="button" aria-label="Cachimbo Music">' + ic('buho') + '<span class="mx-demo">DEMO</span></button>' +
+      '<button class="mx-fab" type="button" aria-label="Cachimbo Music">' + ic('buho') + '</button>' +
       '<div class="mx-mini" role="region" aria-label="Música">' +
         '<span data-r="miniCov"></span>' +
         '<button class="mx-tx" type="button" data-a="abrir"><b data-r="miniT"></b><small data-r="miniS"></small></button>' +
@@ -737,7 +737,7 @@
       '<div class="mx-velo" data-a="cerrar"></div>' +
       '<section class="mx-panel" role="dialog" aria-label="Cachimbo Music">' +
         '<div class="mx-asa"></div>' +
-        '<div class="mx-cab"><button type="button" data-a="cerrar" aria-label="Cerrar">' + ic('down') + '</button><span>Cachimbo Music<b data-r="cabT"></b></span><button type="button" class="mx-demo2" data-a="nada">DEMO</button></div>' +
+        '<div class="mx-cab"><button type="button" data-a="cerrar" aria-label="Cerrar">' + ic('down') + '</button><span>Cachimbo Music<b data-r="cabT"></b></span><span style="width:34px" aria-hidden="true"></span></div>' +
         '<div class="mx-vista on" data-v="ahora">' +
           '<span data-r="arte"></span>' +
           '<div class="mx-tit"><div><b data-r="titT"></b><small data-r="titS"></small></div><span class="mx-envivo" data-r="vivo">EN VIVO</span></div>' +
