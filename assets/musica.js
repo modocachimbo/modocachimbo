@@ -8,19 +8,21 @@
    - Toda la música y los sonidos se generan en el navegador con Web
      Audio: no hay archivos, no gasta datos y funciona sin internet.
    - Lo que eliges (estación, sonidos, volumen, Pomodoro) se guarda en
-     el teléfono. Al cambiar de página el navegador corta el audio; sigue
-     solo con el primer toque en la página nueva.
+     el teléfono. Al cambiar de página sigue sonando: ver «Música continua»
+     (la página donde empezó queda de marco y las demás se abren adentro).
    - Lo carga assets/app.js en todas las páginas menos el panel y los juegos.
    ========================================================= */
 (function () {
   if (window.MCMusica) return;
   window.MCMusica = true;
+  // Dentro del marco de música continua (ver «Música continua» abajo): el reproductor vive arriba
+  try { if (window.top !== window && window.top.MCMusicaMarco) { window.MCMusicaDemo = window.top.MCMusicaDemo; return; } } catch (e) {}
   var script = document.currentScript;
   var BASE = script && script.src ? script.src.replace(/assets\/musica\.js(\?.*)?$/, '') : '../';
   var IMG = BASE + 'assets/buho/';
   var K = 'mc_musica';
 
-  var montado = false;
+  var montado = false, docAbajo = null, alturaAbajo = null;
 
   // ---------- Estado guardado ----------
   function leer() { try { return JSON.parse(localStorage.getItem(K) || 'null') || {}; } catch (e) { return {}; } }
@@ -419,10 +421,11 @@
         contar(p.c.id);
       }
       a.volume = E.vol;
-      var pr = a.play(); if (pr && pr.catch) pr.catch(function () {});
+      var pr = a.play(); if (pr && pr.then) pr.then(entrarMarco, function () {});
     } else {
       if (au) au.pause();
       motor = MOTORES[E.est]();
+      if (ctx.state === 'running') entrarMarco(); else ctx.resume().then(entrarMarco, function () {});
     }
     medios(info());
     sonando = true; E.son = true; E.t = Date.now(); guardar();
@@ -632,6 +635,50 @@
   '.mx-aviso{position:fixed;z-index:63;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);opacity:0;background:#1D1834;border:1px solid var(--linea);color:var(--t);padding:11px 16px;border-radius:14px;font:800 13.5px Nunito,sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:.3s;pointer-events:none;white-space:nowrap}' +
   '.mx-aviso.on{opacity:1;transform:translate(-50%,0)}' +
   '@media (prefers-reduced-motion:reduce){.mx *{animation:none!important;transition:none!important}}';
+  // Modo claro (todas las páginas): blanco, texto verde noche #13322C y verde hoja #16A82B con íconos blancos
+  var C = 'html[data-modo="claro"] .mx';
+  css += [
+    C + '{--lima:#16A82B;--fondo:#FFFFFF;--vidrio:rgba(255,255,255,.96);--linea:#E2E4E8;--t:#13322C;--t2:#3D4F4A;--t3:#5B6B67}',
+    C + ' .mx-fab{background:linear-gradient(160deg,#2BC447,#12922A)!important;color:#FFFFFF!important;border:2px solid #FFFFFF;box-shadow:0 4px 0 #0B6B1C,0 10px 22px rgba(22,168,43,.3)}',
+    C + ' .mx-fab:active{box-shadow:0 1px 0 #0B6B1C}',
+    C + ' .mx-fab .mx-demo,' + C + ' .mx-demo2{background:#FFCD00!important;color:#13322C!important}',
+    C + ' .mx-fab .mx-demo{border:2px solid #FFFFFF}',
+    C + ' .mx-mini{background:#FFFFFF;color:#13322C;border:1px solid #E2E4E8;box-shadow:0 10px 26px rgba(19,50,44,.18)}',
+    C + ' .mx-fab.mx-mueve,' + C + ' .mx-mini.mx-mueve{box-shadow:0 18px 40px rgba(19,50,44,.28)}',
+    C + '.chico.sonando .mx-mini{animation-name:mxLateC;box-shadow:0 0 0 3px #16A82B,0 10px 22px rgba(19,50,44,.18)}',
+    '@keyframes mxLateC{50%{box-shadow:0 0 0 6px rgba(22,168,43,.35),0 10px 22px rgba(19,50,44,.18)}}',
+    C + ' .mx-velo{background:rgba(19,50,44,.28)}',
+    C + ' .mx-panel{background:linear-gradient(180deg,color-mix(in srgb,var(--tinte,#16A82B) 10%,#FFFFFF) 0%,#FFFFFF 38%);border:1px solid #E2E4E8;box-shadow:0 20px 50px rgba(19,50,44,.22)}',
+    C + ' .mx-asa{background:#D5D9DE}',
+    C + ' .mx-cab button,' + C + ' .mx-seg,' + C + ' .mx-amb button span,' + C + ' .mx-paso,' + C + ' .mx-alb{background:#F3F4F6}',
+    C + ' .mx-alb:hover,' + C + ' .mx-alb.ab{background:#E9F6EB}',
+    C + ' .mx-seg button.on{background:#FFFFFF;color:#16A82B;box-shadow:0 1px 4px rgba(19,50,44,.14)}',
+    C + ' .mx-ctl .g,' + C + ' .mx-mi button{background:#16A82B!important;color:#FFFFFF!important;box-shadow:0 4px 0 #0B6B1C,0 8px 20px rgba(22,168,43,.28)}',
+    C + ' .mx-arte{box-shadow:0 16px 34px rgba(19,50,44,.22)}',
+    C + ' .mx-envivo{background:rgba(22,168,43,.12)}',
+    C + ' .mx-fila.on{background:rgba(22,168,43,.10)}',
+    C + ' .mx-bar,' + C + ' .mx-vol input{background:#E2E4E8}',
+    C + ' .mx-vol input{background:linear-gradient(90deg,#16A82B var(--p,70%),#E2E4E8 var(--p,70%))}',
+    C + ' .mx-bar i{background:#16A82B}',
+    C + ' .mx-vol input::-webkit-slider-thumb{background:#FFFFFF;box-shadow:0 0 0 2px #16A82B,0 2px 6px rgba(19,50,44,.25)}',
+    C + ' .mx-vol input::-moz-range-thumb{background:#FFFFFF;box-shadow:0 0 0 2px #16A82B}',
+    C + ' .mx-amb button.on span{background:#1CB0F6;color:#FFFFFF;box-shadow:none}',
+    C + ' .mx-pomo{background:#FFF4E5}',
+    C + ' .mx-pomo .mx-i{color:#E07B00}',
+    C + ' .mx-pomo button{background:#FF9600!important;color:#FFFFFF!important}',
+    C + ' .mx-pomo button.parar{background:#FFFFFF!important;color:#13322C!important;box-shadow:inset 0 0 0 1px #E2E4E8}',
+    C + ' .mx-paso button{background:#FFFFFF!important;color:#13322C!important;box-shadow:inset 0 0 0 1px #E2E4E8}',
+    C + ' .mx-pmus button.on{background:#16A82B;color:#FFFFFF}',
+    C + ' .mx-pronto,' + C + ' .mx-solo{background:#F1E4FF;color:#7B3FBF}',
+    C + ' .mx-loc-add{border-color:rgba(22,168,43,.5);color:#16A82B}',
+    C + ' .mx-cov img{filter:drop-shadow(0 4px 8px rgba(19,50,44,.25))}',
+    C + ' .mx-vacio .mx-cov{box-shadow:0 12px 26px rgba(19,50,44,.2)}',
+    C + ' .mx-letra p,' + C + ' .mx-letra.sinc[data-r="letra"] p{color:#B4BCBA}',
+    C + ' .mx-letra.sinc[data-r="letra"] p.ya{color:#8A9693}',
+    C + ' .mx-letra p.on,' + C + ' .mx-letra.sinc[data-r="letra"] p.on{color:#13322C;text-shadow:none}',
+    C + ' .mx-letra[data-r="letra"]:not(.sinc) p{color:#13322C}',
+    C + ' .mx-aviso{background:#13322C;color:#FFFFFF;border-color:#13322C}'
+  ].join('');
 
   var raiz, refs = {}, albAbierto;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -764,11 +811,12 @@
 
     // Encima de la barra de abajo del inicio (celular / app instalada)
     function ajustarAbajo() {
-      var tb = document.querySelector('.tabbar'), h = 0;
-      if (tb && getComputedStyle(tb).display !== 'none' && getComputedStyle(tb).position === 'fixed') h = tb.offsetHeight;
+      var tb = (docAbajo || document).querySelector('.tabbar'), h = 0, cs = tb && tb.ownerDocument.defaultView.getComputedStyle(tb);
+      if (tb && cs.display !== 'none' && cs.position === 'fixed') h = tb.offsetHeight;
       raiz.style.setProperty('--abajo', h ? (h + 'px') : '0px');
     }
     ajustarAbajo(); addEventListener('resize', function () { ajustarAbajo(); ponerPos(); });
+    alturaAbajo = function (d) { docAbajo = d; ajustarAbajo(); ponerPos(); };
 
     // Venía sonando en la página anterior: intenta seguir solo, en el mismo segundo.
     // Si el navegador no deja (celulares sin toque previo), sigue con el primer toque.
@@ -954,6 +1002,61 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revisarPermiso); else revisarPermiso();
   if (window.MCAuth && MCAuth.alCambiar) try { MCAuth.alCambiar(function (u) { if (!u || !gp || gp.u !== u.id) { gp = null; try { localStorage.removeItem(KP); } catch (e) {} } revisarPermiso(); }); } catch (e) {}
+
+
+  // ---------- Música continua al cambiar de página ----------
+  // La web tiene muchas páginas y al cambiar de una a otra el navegador corta el audio.
+  // Para que no se corte: cuando empieza a sonar, esta página se vuelve el «marco» y las
+  // páginas siguientes se abren adentro, a pantalla completa (iframe). Arriba se copian la
+  // dirección, el título y el modo claro/oscuro. Si se recarga la página, sale del marco y
+  // la música sigue como antes (desde el segundo guardado).
+  var FUERA = /\/panel\/|\/(arcade|arcade-retos|duelo|guerra)(\.html)?$/;
+  var marco = null, obsModo = null;
+  function entrarMarco() {
+    if (marco || window.top !== window || !montado || !history.replaceState) return;
+    window.MCMusicaMarco = true;
+    var st = document.createElement('style'); st.id = 'mxMarcoCss';
+    st.textContent = 'html.mx-marco,html.mx-marco body{overflow:hidden!important;height:100%!important}' +
+      'html.mx-marco body>*:not(.mx):not(#mxMarco){display:none!important}' +
+      '#mxMarco{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:59;background:transparent;opacity:0;pointer-events:none}' +
+      'html.mx-marco #mxMarco{opacity:1;pointer-events:auto}';
+    document.head.appendChild(st);
+    marco = document.createElement('iframe'); marco.id = 'mxMarco'; marco.title = document.title;
+    marco.setAttribute('allow', 'fullscreen; autoplay; clipboard-write; web-share; camera; microphone');
+    marco.setAttribute('allowfullscreen', '');
+    marco.addEventListener('load', cargoMarco);
+    marco.src = location.href;
+    document.body.appendChild(marco);
+  }
+  function cargoMarco() {
+    var w, d, href;
+    try { w = marco.contentWindow; d = marco.contentDocument; href = w.location.href; } catch (e) { location.href = marco.src; return; }
+    if (!href || href === 'about:blank') return;
+    // Panel y juegos con sonido propio: se abren normal (sin música)
+    if (FUERA.test(w.location.pathname)) { pausar(); location.replace(href); return; }
+    document.documentElement.classList.add('mx-marco');
+    try { history.replaceState(history.state, '', href); } catch (e) {}
+    document.title = d.title || document.title;
+    var copiar = function () {
+      var m = d.documentElement.getAttribute('data-modo');
+      if (m) document.documentElement.setAttribute('data-modo', m); else document.documentElement.removeAttribute('data-modo');
+    };
+    copiar();
+    if (obsModo) obsModo.disconnect();
+    try { obsModo = new MutationObserver(copiar); obsModo.observe(d.documentElement, { attributes: true, attributeFilter: ['data-modo'] }); } catch (e) {}
+    // Enlaces a otros sitios (WhatsApp, Yape…) y al panel o juegos: se abren arriba, no dentro del marco
+    d.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
+      if (!a || a.hasAttribute('download')) return;
+      var t = (a.getAttribute('target') || '').toLowerCase();
+      if (t && t !== '_self') return;
+      var u; try { u = new URL(a.getAttribute('href'), href); } catch (e) { return; }
+      if (u.origin !== location.origin || FUERA.test(u.pathname)) { ev.preventDefault(); location.href = u.href; }
+    });
+    // La barra de abajo (celular) de la página de adentro también empuja al reproductor
+    try { if (alturaAbajo) alturaAbajo(d); } catch (e) {}
+  }
 
   window.MCMusicaDemo = { abrir: function (v, s) { abrir(); if (v) vista(v); if (s) seg(s); }, tocar: tocar, pausar: pausar, montar: montar };
 })();
