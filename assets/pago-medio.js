@@ -44,7 +44,11 @@
       '.pm-tabs button i{width:9px;height:9px;border-radius:50%;background:var(--mc);flex:none}' +
       '.pm-tabs button.on{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 18%,#1A1530);color:#fff}' +
       '.pm-tabs-t{font:800 12px Nunito,sans-serif;color:#A99FC8;margin-top:8px}' +
-      '.pm-nota{margin-top:6px;font:700 12px/1.35 Nunito,sans-serif;color:#A99FC8}.pm-nota:empty{display:none}';
+      '.pm-nota{margin-top:6px;font:700 12px/1.35 Nunito,sans-serif;color:#A99FC8}.pm-nota:empty{display:none}' +
+      // Modo claro
+      'html[data-modo="claro"] .pm-tabs button{border-color:#E2E4E8;background:#FFFFFF;color:#3D4F4A}' +
+      'html[data-modo="claro"] .pm-tabs button.on{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 12%,#FFFFFF);color:#13322C}' +
+      'html[data-modo="claro"] .pm-tabs-t,html[data-modo="claro"] .pm-nota{color:#5B6B67}';
     document.head.appendChild(s);
   }
   function poner(antes, cambio) {

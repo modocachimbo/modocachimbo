@@ -93,6 +93,38 @@
     '}' +
     '@media (max-width:819px){.ypl-izq .ypl-nota{display:none}}' +
     '@media (min-width:820px){.ypl-der .ypl-nota{display:none}}' +
+    // Modo claro: blanco, texto verde noche y verde hoja con letra blanca
+    'html[data-modo="claro"] .ypl-ov{background:rgba(19,50,44,.45)}' +
+    'html[data-modo="claro"] .ypl{background:#FFFFFF;border-color:#E2E4E8;color:#13322C;box-shadow:0 24px 60px rgba(19,50,44,.25)}' +
+    'html[data-modo="claro"] .ypl-x{background:#F3F4F6;color:#5B6B67}' +
+    'html[data-modo="claro"] .ypl-top .ic{background:#F3F4F6}' +
+    'html[data-modo="claro"] .ypl-top small,html[data-modo="claro"] .ypl-precio span,html[data-modo="claro"] .ypl-num small,html[data-modo="claro"] .ypl-ej,html[data-modo="claro"] .ypl-nota,html[data-modo="claro"] .ypl-ayuda,html[data-modo="claro"] .ypl-est p{color:#5B6B67}' +
+    'html[data-modo="claro"] .ypl-precio{background:#E9F6EB;border-color:rgba(22,168,43,.45)}' +
+    'html[data-modo="claro"] .ypl-precio b,html[data-modo="claro"] .ypl-cu,html[data-modo="claro"] .ypl-ayuda a,html[data-modo="claro"] .ypl-est h3 em{color:#16A82B}' +
+    'html[data-modo="claro"] .ypl-precio s{color:#8A9693}' +
+    'html[data-modo="claro"] .ypl-paso{background:#F7F8FA;border-color:#E2E4E8}' +
+    'html[data-modo="claro"] .ypl-paso.ok{border-color:#16A82B}' +
+    'html[data-modo="claro"] .ypl-n{background:#E2E4E8;color:#13322C}' +
+    'html[data-modo="claro"] .ypl-paso.ok .ypl-n{background:#16A82B;color:#FFFFFF}' +
+    'html[data-modo="claro"] .ypl-num{background:linear-gradient(135deg,#F3E8FB,#FBF6FE);border-color:#9B4DCA}' +
+    'html[data-modo="claro"] .ypl-num b{color:#5B1F87}' +
+    'html[data-modo="claro"] .ypl-num button{background:#7421A3;color:#FFFFFF}' +
+    'html[data-modo="claro"] .ypl-sube{background:#FFFFFF;border-color:#C9CED4;color:#5B6B67}' +
+    'html[data-modo="claro"] .ypl-sube.con{border-color:#16A82B;color:#13322C}' +
+    'html[data-modo="claro"] .ypl-cod input{background:#FFFFFF;border-color:#E2E4E8;color:#13322C}' +
+    'html[data-modo="claro"] .ypl-cod input:focus{border-color:#16A82B}' +
+    'html[data-modo="claro"] .ypl-ej i span{background:#F3F4F6;color:#13322C;box-shadow:inset 0 0 0 1px #E2E4E8}' +
+    'html[data-modo="claro"] .ypl-bt{background:#16A82B;color:#FFFFFF;box-shadow:0 4px 0 #0B6B1C}' +
+    'html[data-modo="claro"] .ypl-bt:active{box-shadow:0 1px 0 #0B6B1C}' +
+    'html[data-modo="claro"] .ypl-bt:disabled{box-shadow:0 4px 0 #0B6B1C}' +
+    'html[data-modo="claro"] .ypl-bt.gris{background:#F3F4F6;color:#13322C;box-shadow:0 4px 0 #D5D9DE}' +
+    'html[data-modo="claro"] .ypl-est .ic{background:#E9F6EB;color:#16A82B}' +
+    'html[data-modo="claro"] .ypl-est .ic.oro{background:#FFF6D6;color:#C98500}' +
+    'html[data-modo="claro"] .ypl-est .ic.rojo{background:#FDECEC;color:#D42F2F}' +
+    'html[data-modo="claro"] .ypl-est p b{color:#13322C}' +
+    'html[data-modo="claro"] .ypl-chip{background:#E5F5FE;color:#0A6EB4}' +
+    'html[data-modo="claro"] .ypl-gira{border-color:#E2E4E8;border-top-color:#16A82B}' +
+    'html[data-modo="claro"] .ypl-toast{background:#13322C;color:#FFFFFF}' +
     '@media (prefers-reduced-motion:reduce){.ypl-ov,.ypl,.ypl-gira{animation:none}}';
 
   var IC = {
