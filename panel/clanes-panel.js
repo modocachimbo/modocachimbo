@@ -16,7 +16,13 @@ const CLP = { guerra: null, gSeguro: null, datos: null, filtro: 'todos', abierto
   .clp-res .mal b { color: var(--red); }
   .clp-esc { width: 40px; height: 46px; flex: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
   .clp-esc svg { width: 100%; height: 100%; display: block; }
-  .clp-nom { display: flex; align-items: center; gap: 10px; min-width: 210px; }
+  .clp-nom { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  #tab-clanes .al-tabla-wrap { overflow-x: visible; }
+  .al-tabla.clp-tabla { min-width: 0; width: 100%; table-layout: auto; }
+  .clp-tabla th, .clp-tabla td { padding: 9px 8px; }
+  .clp-tabla td.num, .clp-tabla th.num { white-space: nowrap; width: 1%; }
+  .clp-tabla td:last-child { width: 1%; }
+  .clp-lid small { display: block; color: var(--text-dim); font-size: 12px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .clp-nom b { font-size: 14px; }
   .clp-nom small { display: block; font-size: 12px; color: var(--text-dim); margin-top: 2px; }
   .clp-chip { display: inline-block; font: 900 10.5px Nunito, sans-serif; letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; margin: 3px 4px 0 0; }
@@ -117,7 +123,7 @@ function clpFila(c) {
   let h = `<tr class="${c.feo ? 'clp-feo' : ''}">
     <td><div class="clp-nom"><span class="clp-esc">${K ? K.escudo(c) : ''}</span><div><b>${esc(c.nombre)}</b> <small>[${esc(c.tag)}] · código ${esc(c.codigo)}</small>${chips}
       ${ed ? `<div class="clp-edit"><input name="n" id="clpEdN" maxlength="24" value="${esc(c.nombre)}"><input name="t" id="clpEdT" maxlength="5" value="${esc(c.tag)}"><button class="btn-main" type="button" data-clpguardar="${c.id}">Guardar</button><button class="btn-ghost" type="button" data-clpcancel>Cancelar</button></div>` : ''}</div></div></td>
-    <td>${esc(c.lider || '—')}<small style="display:block;color:var(--text-dim);font-size:12px">${c.lider_id ? 'ID ' + c.lider_id : ''}${c.lider_email ? ' · ' + esc(c.lider_email) : ''}</small></td>
+    <td class="clp-lid">${esc(c.lider || '—')}<small title="${esc(c.lider_email || '')}">${c.lider_id ? 'ID ' + c.lider_id : ''}${c.lider_email ? ' · ' + esc(c.lider_email) : ''}</small></td>
     <td class="num">${c.miembros}/${c.cupo || 20}</td>
     <td class="num">${clpMil(c.xp)}</td>
     <td class="num">${c.victorias || 0}</td>
@@ -152,7 +158,7 @@ function pintarClanes() {
     </div>
     ${!ver.length ? '<div class="state-msg">' + (L.length ? 'No hay clanes en este filtro.' : 'Aún no hay clanes. Los alumnos los crean desde la página Clanes.') + '</div>' :
       `<div class="al-tabla-wrap"><table class="al-tabla clp-tabla">
-      <thead><tr><th>Clan</th><th>Líder</th><th class="num">Miembros</th><th class="num">XP semana</th><th class="num">Victorias</th><th></th></tr></thead>
+      <thead><tr><th>Clan</th><th>Líder</th><th class="num">Miembros</th><th class="num">XP sem.</th><th class="num">Vict.</th><th></th></tr></thead>
       <tbody>${ver.map(clpFila).join('')}</tbody></table></div>`}
     <p class="hint" style="margin:8px 0 18px">«Revisar nombre» sale cuando el nombre o la sigla parecen una grosería. «Nuevo» = creado en las últimas 48 horas. Cerrar un clan deja libres a sus miembros (pueden entrar a otro al instante) y cancela su guerra.</p>
     ${clpFormulario()}
