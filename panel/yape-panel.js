@@ -142,15 +142,15 @@ const YP_LLAVE = 'sb_publishable_clm6obUTs_391NA7FGG1YA_-eNuj7dU';
   .yp-ver { position: fixed; inset: 0; z-index: 200; background: rgba(5,4,12,.9); display: grid; place-items: center; padding: 16px; cursor: zoom-out; }
   .yp-ver img { display: block; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); width: auto; height: auto; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
   /* Modelo 1 (igual que Reportes): franja por estado, etiquetas sólidas */
-  html .yp-card.r1y { --ca: #FFCD00; border-left: 6px solid var(--ca) !important; }
-  html .yp-card.r1y.aprobada { --ca: #16A82B; } html .yp-card.r1y.rechazada { --ca: #D42F2F; }
-  html .yp-card.r1y .yp-tag { display: inline-flex; align-items: center; gap: 4px; border: 0 !important; border-radius: 8px; padding: 4px 10px; font-size: 11.5px; }
-  html .yp-card.r1y .yp-tag svg { width: 12px; height: 12px; }
-  html .yp-card.r1y .yp-tag.revision, html .yp-card.r1y .yp-tag.esperando { background: #FFCD00 !important; color: #13322C !important; }
-  html .yp-card.r1y .yp-tag.aprobada { background: #16A82B !important; color: #fff !important; }
-  html .yp-card.r1y .yp-tag.rechazada { background: #D42F2F !important; color: #fff !important; }
-  html .yp-card.r1y .yp-tag.plan { background: #0A6EB4 !important; color: #fff !important; }
-  html .yp-card.r1y .yp-acc .rech { color: #D42F2F !important; }
+  html[data-modo="claro"] .yp-card.r1y { --ca: #FFCD00; border-left: 6px solid var(--ca) !important; }
+  html[data-modo="claro"] .yp-card.r1y.aprobada { --ca: #16A82B; } html[data-modo="claro"] .yp-card.r1y.rechazada { --ca: #D42F2F; }
+  html[data-modo="claro"] .yp-card.r1y .yp-tag { display: inline-flex; align-items: center; gap: 4px; border: 0 !important; border-radius: 8px; padding: 4px 10px; font-size: 11.5px; }
+  html[data-modo="claro"] .yp-card.r1y .yp-tag svg { width: 12px; height: 12px; }
+  html[data-modo="claro"] .yp-card.r1y .yp-tag.revision, html[data-modo="claro"] .yp-card.r1y .yp-tag.esperando { background: #FFCD00 !important; color: #13322C !important; }
+  html[data-modo="claro"] .yp-card.r1y .yp-tag.aprobada { background: #16A82B !important; color: #fff !important; }
+  html[data-modo="claro"] .yp-card.r1y .yp-tag.rechazada { background: #D42F2F !important; color: #fff !important; }
+  html[data-modo="claro"] .yp-card.r1y .yp-tag.plan { background: #0A6EB4 !important; color: #fff !important; }
+  html[data-modo="claro"] .yp-card.r1y .yp-acc .rech { color: #D42F2F !important; }
   html[data-modo="claro"] .yp-card.r1y .yp-monto { color: #13322C !important; }
   html[data-modo="claro"] .yp-card.r1y .yp-cod span { background: #F3F4F6 !important; color: #1C1C1C !important; border: 1px solid #E2E4E8; }
   html[data-modo="claro"] .yp-card.r1y .yp-avtx { background: #F7F8FA !important; border-color: #F7F8FA !important; color: #3A3A3A !important; }
