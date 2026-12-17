@@ -387,8 +387,8 @@ function initSubir(modo) {
   }
   const ex = modo === 'examen';
   $('subTitulo').textContent = ex ? 'Subir examen' : 'Subir tema';
-  $('subIntro').textContent = ex ? 'Pega el examen completo (Ordinario, CPU o Examen de control). Revisas la vista previa, agregas imágenes y publicas.'
-    : 'Pega las preguntas en tu formato de siempre. Revisas la vista previa, agregas imágenes y publicas.';
+  $('subIntro').textContent = ex ? 'Pega el examen (Ordinario, CPU o Control), revisa y publica.'
+    : 'Pega las preguntas, revisa la vista previa y publica.';
   ta.placeholder = ex ? 'EXAMEN: Ordinario\nCICLO: 2027-I\n\nCURSO: Lenguaje\nTEMA: Lenguaje audiovisual\n\nPREGUNTA 1:\nEnunciado…\nA) Alternativa\nB) Alternativa correcta ✅\nC) Alternativa\nD) Alternativa\nE) Alternativa\n\nCURSO: Literatura\n\nPREGUNTA 6:\n…' : PLACE_TEMA;
   // En examen se ve la guía del examen y, debajo, la misma guía de formato de las preguntas (sin el encabezado del tema)
   $('exAyuda').hidden = !ex; $('temaEncabezado').hidden = ex;
