@@ -644,6 +644,14 @@
     .subtabs .stab { font-size: 12.5px; padding: 10px 7px 9px; gap: 5px; letter-spacing: .04em; }
     :is(#tab-reportes, #tab-verif) .page-head .eyebrow { display: none; }
   }
+  /* Secciones con pestañas: la cabecera mide lo mismo en todas, así las pestañas no saltan al cambiar */
+  html { scrollbar-gutter: stable; }
+  @media (min-width: 901px) {
+    body.con-subtabs .page-head { min-height: 164px; flex-wrap: nowrap; align-items: flex-end; box-sizing: border-box; }
+    body.con-subtabs .page-head > div:first-child { min-width: 0; flex: 1; }
+    body.con-subtabs .page-head > div:first-child > p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 0; }
+    body.con-subtabs .page-head > div:not(:first-child) { flex: 0 1 auto; max-width: 55%; justify-content: flex-end; }
+  }
   /* Menú agrupado: hijos ocultos en el lateral, pestañas arriba */
   .menu .tab.sub { display: none !important; }
   .subtabs { display: flex; gap: 4px; padding: 0; margin: 0 0 20px; border-bottom: 2px solid var(--border); }
