@@ -1212,3 +1212,6 @@ html[data-modo="claro"] .rbtn.link:hover { background: #E9F6EB !important; }
 html[data-modo="claro"] .rbtn.primary { color: #FFFFFF !important; }
 html[data-modo="claro"] .rbtn.danger { color: #C62828 !important; background: #FFFFFF !important; border-color: #F3B4B4 !important; }
 html[data-modo="claro"] .rbtn.danger.confirm { background: #C62828 !important; color: #FFFFFF !important; }
+/* Verdes de texto sobre fondos verdes suaves: siempre el verde oscuro */
+html[data-modo="claro"] .pill.Corregido, html[data-modo="claro"] .pill.Vigente { background: #DDF3E2 !important; color: #0F6B1C !important; }
+html[data-modo="claro"] .rbox.new .v { color: #0F6B1C !important; }
