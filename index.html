@@ -17,6 +17,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="assets/app.js" defer></script>
+<script src="assets/intro.js?v=1"></script>
 <title>Modo Cachimbo</title>
 <script>
   // Sin sesión guardada: se muestra la bienvenida en vez del inicio (sin parpadeo)
@@ -134,198 +135,157 @@
     font-size: 12px;
   }
 
-  /* ===== Bienvenida (sin sesión) ===== */
-  
+  /* ===== Bienvenida (sin sesión): una sola pantalla estilo juego =====
+     Celular: logo arriba y tarjeta de vidrio al centro. PC (≥900): logo y etiquetas a la
+     izquierda, tarjeta a la derecha. «Entrar con correo» cambia la tarjeta al formulario
+     con pestañas Entrar / Crear cuenta (assets/inicio.js). */
   html:not(.mc-fuera) .bienvenida { display: none; }
   html.mc-fuera .mce-btn, html.mc-fuera .mce-tip, html.mc-fuera .mct-capa, html.mc-fuera .mct-foco, html.mc-fuera .mct-burbuja,
   html.mc-fuera .mca-franja, html.mc-fuera .mca-ov { display: none !important; }
 
   .bienvenida {
-    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 32px 16px 20px;
-    background:
-      radial-gradient(900px 500px at 15% 20%, color-mix(in srgb, var(--lima) 7%, transparent), transparent 60%),
-      radial-gradient(700px 500px at 90% 90%, color-mix(in srgb, var(--lima) 5%, transparent), transparent 60%),
-      var(--bg);
+    position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
+    padding: max(24px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+    background: radial-gradient(120% 60% at 50% 30%, #2a1d63 0, #120c2b 45%, #07050f 78%);
   }
-  .bv-card {
-    width: 100%; max-width: 920px; display: grid; grid-template-columns: 1.05fr 1fr;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 26px; overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+  .bienvenida::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(1.5px 1.5px at 12% 20%, #fff8, transparent), radial-gradient(1px 1px at 80% 12%, #fff9, transparent), radial-gradient(1.5px 1.5px at 70% 30%, #c6e00099, transparent), radial-gradient(1px 1px at 25% 62%, #fff6, transparent), radial-gradient(1.5px 1.5px at 90% 55%, #fff7, transparent), radial-gradient(1px 1px at 8% 80%, #c6e00088, transparent), radial-gradient(1px 1px at 60% 88%, #fff6, transparent);
   }
-  .bv-arte {
-    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
-    padding: 48px 36px; background: #0D0A1B; border-right: 1px solid var(--border); overflow: hidden;
+  .bv-rayos {
+    position: absolute; left: 50%; top: 26%; width: 170vmax; height: 170vmax; translate: -50% -50%; pointer-events: none;
+    background: repeating-conic-gradient(from 0deg, rgba(198,224,0,.055) 0 5deg, transparent 5deg 15deg);
+    -webkit-mask: radial-gradient(circle, #000 0, transparent 40%); mask: radial-gradient(circle, #000 0, transparent 40%);
+    animation: bvGira 80s linear infinite;
   }
-  .bv-arte::before {
-    content: ""; position: absolute; inset: 0;
-    background-image: linear-gradient(color-mix(in srgb, var(--lima) 5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--lima) 5%, transparent) 1px, transparent 1px);
-    background-size: 34px 34px;
-    -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
-            mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
-  }
-  .bv-arte::after {
-    content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--lima) 16%, transparent), transparent 65%); top: 50%; left: 50%; transform: translate(-50%, -58%);
-  }
-  .bv-arte img { position: relative; z-index: 1; width: 100%; max-width: 320px; height: auto; display: block; }
+  .bv-arte { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .bv-arte img { width: 200px; height: auto; display: block; filter: drop-shadow(0 6px 24px rgba(198,224,0,.3)); animation: bvFlota 4s ease-in-out infinite; }
+  .bv-logo-cla, :root[data-modo="claro"] .bv-logo-osc { display: none !important; }
+  :root[data-modo="claro"] .bv-logo-cla { display: block !important; }
   .bv-lema {
-    position: relative; z-index: 1; font-size: 11.5px; letter-spacing: 3px; text-transform: uppercase;
-    color: var(--accent); font-weight: 600; background: var(--accent-soft); padding: 7px 14px; border-radius: 100px;
+    font: 700 11px/1 Nunito, system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #e9f6a0;
+    padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(198,224,0,.35); background: linear-gradient(180deg, rgba(198,224,0,.12), rgba(198,224,0,.02));
   }
-  .bv-form { padding: 52px 44px; display: flex; flex-direction: column; justify-content: center; }
-  .bv-form h1 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: clamp(26px, 4vw, 34px); line-height: 1.15; letter-spacing: -0.5px; }
-  .bv-form h1 .accent { color: var(--accent); }
-  .bv-form > p { color: var(--text-dim); font-size: 14px; line-height: 1.65; margin: 14px 0 28px; }
-  .bv-google {
-    width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px;
-    background: #fff; color: #1f1f1f; border: none; border-radius: 100px; padding: 15px 18px;
-    font: 600 15px 'Inter', sans-serif; cursor: pointer; transition: transform .15s ease, background .15s ease;
+  .bv-chips { display: none; }
+  .bv-card {
+    position: relative; width: 100%; max-width: 420px; padding: 24px 20px 18px; border-radius: 26px;
+    background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.12);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15);
+    animation: bvEntra .6s ease-out both;
   }
-  .bv-google:hover { background: #ececec; transform: translateY(-1px); }
-  .bv-google:disabled { opacity: .6; cursor: default; transform: none; }
+  .bv-card h1 { font: 800 27px/1.12 'Sora', sans-serif; letter-spacing: -.5px; text-align: center; color: #fff; }
+  .bv-card h1 .accent { background: linear-gradient(90deg, #C6E000, #7CFF6B); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bv-sub { text-align: center; color: #bdb6dd; font-size: 14px; margin: 8px 0 18px; }
+  .bv-google, .bv-otro {
+    width: 100%; height: 54px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 16px;
+    font: 800 16px Nunito, system-ui, sans-serif; cursor: pointer; transition: transform .15s, filter .15s;
+  }
+  .bv-google { background: #fff; color: #1b1530; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
   .bv-google svg { width: 20px; height: 20px; }
-  .bv-msg { display: none; margin-top: 12px; font-size: 12.5px; color: #ff8a8a; background: rgba(224,60,60,0.08); border-radius: 10px; padding: 10px 12px; line-height: 1.5; }
+  .bv-otro { margin-top: 10px; background: linear-gradient(180deg, #d4ef1a, #a9c400); color: #14210a; box-shadow: 0 6px 0 #6f8100, 0 12px 24px rgba(198,224,0,.28); }
+  .bv-otro svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .bv-google:hover, .bv-otro:hover { transform: translateY(-1px); filter: brightness(1.04); }
+  .bv-otro:active { transform: translateY(4px); box-shadow: 0 2px 0 #6f8100; }
+  .bv-google:disabled, .bv-otro:disabled { opacity: .6; cursor: default; transform: none; }
+  /* Formulario de correo */
+  .bv-vista[hidden], .bv-correo[hidden] { display: none; }
+  .bv-correo { display: block; animation: bvEntra .35s ease-out both; }
+  .bv-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 14px; background: rgba(0,0,0,.35); margin: 2px 0 16px; }
+  .bv-tabs button { border: 0; background: none; padding: 10px; border-radius: 11px; font: 800 14px Nunito, system-ui, sans-serif; color: #a39cc8; cursor: pointer; }
+  .bv-tabs button.on { background: linear-gradient(180deg, #d4ef1a, #a9c400); color: #14210a; }
+  .bv-campo {
+    display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 6px 0 14px; margin-bottom: 10px; border-radius: 14px;
+    background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.14); transition: border-color .15s, box-shadow .15s;
+  }
+  .bv-campo:focus-within { border-color: #C6E000; box-shadow: 0 0 0 3px rgba(198,224,0,.18); }
+  .bv-campo > svg { width: 18px; height: 18px; flex: none; fill: none; stroke: #C6E000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bv-campo input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: #fff; font: 600 15px Nunito, system-ui, sans-serif; }
+  .bv-campo input::placeholder { color: #8f88b5; }
+  .bv-ojo { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 0; background: none; border-radius: 10px; cursor: pointer; color: #C6E000; }
+  .bv-ojo svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bv-ojo .o-ver, .bv-ojo.ver .o-tapa { display: none; } .bv-ojo.ver .o-ver { display: block; }
+  .bv-olvide { display: block; margin: -2px 0 14px auto; border: 0; background: none; padding: 2px; color: #C6E000; font: 700 13px Nunito, system-ui, sans-serif; cursor: pointer; }
+  .bv-enviar { margin-top: 4px; }
+  .bv-nota-crear { font-size: 12px; color: #8f88b5; text-align: center; margin-top: 12px; }
+  .bv-o { display: flex; align-items: center; gap: 10px; color: #6f6896; font-size: 12px; margin: 14px 0; }
+  .bv-o::before, .bv-o::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,.12); }
+  .bv-correo:not(.crear) .bv-solo-crear, .bv-correo.crear .bv-solo-entrar { display: none; }
+  .bv-msg { display: none; margin-top: 12px; font-size: 13px; color: #ff9a9a; background: rgba(224,60,60,.1); border-radius: 12px; padding: 10px 12px; line-height: 1.45; text-align: center; }
+  .bv-msg.ok { color: #dff58a; background: rgba(198,224,0,.1); }
   .bv-msg.show { display: block; }
-  .bv-lista { list-style: none; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); display: grid; gap: 10px; }
-  .bv-lista li { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text-dim); line-height: 1.5; }
-  .bv-lista li::before { content: ""; width: 7px; height: 7px; margin-top: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-  .bv-lista b { color: var(--text); font-weight: 600; }
-  .bv-ayuda { margin-top: 22px; font-size: 12.5px; color: var(--text-faint); }
-  .bv-ayuda a { color: var(--text-dim); }
-  .bv-ayuda a:hover { color: var(--accent); }
-  .bv-otro { margin-top: 12px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 16px; border-radius: 999px; border: 2px solid color-mix(in srgb, var(--lima) 55%, transparent); background: color-mix(in srgb, var(--lima) 8%, transparent); color: var(--accent); font: 800 15px Nunito, system-ui, sans-serif; cursor: pointer; transition: background .15s, transform .15s; }
-  .bv-otro:hover { background: color-mix(in srgb, var(--lima) 16%, transparent); transform: translateY(-1px); }
-  .bv-otro svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .bv-correo { display: grid; gap: 8px; margin-top: 12px; }
-  .bv-correo[hidden] { display: none; }
-  .bv-correo input { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 14px Nunito, system-ui, sans-serif; }
-  .bv-correo input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
-  .bv-correo button { padding: 12px; border: 0; border-radius: 12px; background: var(--accent); color: #0B0818; font: 900 14px Nunito, system-ui, sans-serif; cursor: pointer; }
-  .bv-correo button:disabled { opacity: .6; cursor: default; }
-  .bv-pie { margin-top: 22px; color: var(--text-faint); font-size: 12px; font-family: 'Sora', sans-serif; font-weight: 700; }
-  /* Lo que hay adentro: debajo del ingreso */
-  .bv-dentro { width: 100%; max-width: 920px; margin-top: 34px; }
-  .bv-dentro > h2 { margin: 0 0 14px; padding: 0 4px; font: 800 20px/1.2 'Sora', sans-serif; color: var(--text); }
-  .bv-dentro > h2 span { color: var(--accent); }
-  .bv-mods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .bv-mod { display: flex; flex-direction: column; gap: 8px; padding: 18px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
-  .bv-mod .bv-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--c-soft); color: var(--c); margin-bottom: 4px; }
-  .bv-mod .bv-ico svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .bv-mod .bv-ico img { width: 64px; height: 64px; margin-top: -10px; object-fit: contain; }
-  .bv-mod b { font: 800 15px/1.25 'Sora', sans-serif; color: var(--text); }
-  .bv-mod p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-dim); }
-  .bv-rangos { display: flex; align-items: center; gap: 18px; margin-top: 12px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
-  .bv-rangos-tx { flex: 1; min-width: 0; }
-  .bv-rangos-tx b { display: block; font: 800 15px/1.25 'Sora', sans-serif; color: var(--text); }
-  .bv-rangos-tx span { font-size: 13px; line-height: 1.5; color: var(--text-dim); }
-  .bv-emblemas { display: flex; align-items: center; }
-  .bv-emblemas img { width: 54px; height: 54px; margin-left: -8px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
-  .bv-emblemas img:first-child { margin-left: 0; }
-  .bv-emblemas img:last-child { width: 66px; height: 66px; }
-
-  @media (max-width: 760px) {
-    .bv-card { grid-template-columns: 1fr; border-radius: 22px; }
-    .bv-arte { border-right: none; border-bottom: 1px solid var(--border); padding: 34px 24px 26px; gap: 16px; }
-    .bv-arte img { max-width: 210px; }
-    .bv-arte::after { width: 260px; height: 260px; }
-    .bv-form { padding: 30px 22px 28px; }
-    .bv-form > p { margin: 10px 0 22px; }
-    .bv-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .bv-mod { padding: 16px 14px; }
-    .bv-rangos { flex-direction: column; align-items: flex-start; gap: 12px; }
-    .bv-emblemas img { width: 42px; height: 42px; }
-    .bv-emblemas img:last-child { width: 52px; height: 52px; }
-  }
-
-
-  /* ===== Bienvenida en una sola pantalla (PC/tablet): logo y «adentro» a la izquierda, ingreso a la derecha ===== */
-  .bienvenida { padding: 20px 16px 16px; }
-  .bv-card { max-width: 1160px; grid-template-columns: 1.15fr 1fr; grid-template-areas: "arte form" "dentro form"; }
-  .bv-arte { grid-area: arte; padding: 30px 32px 8px; gap: 12px; border-right: 1px solid var(--border); }
-  .bv-arte img { max-width: 200px; }
-  .bv-arte::after { width: 300px; height: 300px; }
-  .bv-form { grid-area: form; padding: 40px 48px; }
-  .bv-form h1 { font-size: clamp(28px, 3.4vw, 40px); }
-  .bv-dentro { grid-area: dentro; max-width: none; margin: 0; padding: 14px 28px 26px; background: #0D0A1B; border-right: 1px solid var(--border); }
-  .bv-dentro > h2 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-dim); text-align: center; }
-  .bv-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .bv-mod { flex-direction: row; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: linear-gradient(135deg, var(--c-soft), rgba(255,255,255,.02)); border-color: rgba(255,255,255,.06); border-left: 3px solid var(--c); }
-  .bv-mod .bv-ico { width: 42px; height: 42px; border-radius: 12px; margin: 0; flex: none; }
-  .bv-mod .bv-ico svg { width: 22px; height: 22px; }
-  .bv-mod .bv-ico img { width: 50px; height: 50px; margin-top: -8px; }
-  .bv-mod b { font-size: 14px; }
-  .bv-mod p { font-size: 12px; line-height: 1.4; margin-top: 2px; }
-  .bv-tx { min-width: 0; } .bv-tx b, .bv-tx p { display: block; }
-  .bv-rangos { margin-top: 8px; padding: 10px 14px; gap: 12px; border-radius: 16px; background: linear-gradient(90deg, rgba(255,200,0,.08), rgba(206,130,255,.08)); }
-  .bv-rangos-tx b { font-size: 14px; }
-  .bv-rangos-tx span { font-size: 12px; line-height: 1.4; }
-  .bv-emblemas img { width: 38px; height: 38px; }
-  .bv-emblemas img:last-child { width: 46px; height: 46px; }
-  @media (max-width: 760px) {
-    .bv-card { grid-template-columns: 1fr; grid-template-areas: "arte" "form" "dentro"; }
-    .bv-arte { padding: 28px 22px 22px; border-right: 0; }
-    .bv-arte img { max-width: 170px; }
-    .bv-form { padding: 26px 22px; }
-    .bv-dentro { border-right: 0; border-top: 1px solid var(--border); padding: 18px 14px 20px; }
-    .bv-mods { grid-template-columns: 1fr; }
-  }
-
-
-  /* Bienvenida animada: título que entra, «cachimbo» con brillo, logo que flota, tarjetas que aparecen y rangos que saltan */
-  @keyframes bvEntra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  @keyframes bvBrillo { to { background-position: -200% 0; } }
-  @keyframes bvFlota { 50% { transform: translateY(-8px); } }
-  @keyframes bvSalta { 0%, 70%, 100% { transform: translateY(0) scale(1); } 80% { transform: translateY(-10px) scale(1.12); } 90% { transform: translateY(0) scale(.96); } }
-  .bv-arte img { animation: bvFlota 4s ease-in-out infinite; }
-  .bv-form h1 { animation: bvEntra .6s ease-out both; }
-  .bv-form h1 .accent { background: linear-gradient(90deg, var(--lima) 0%, var(--lima) 40%, #F4FF9A 50%, var(--lima) 60%, var(--lima) 100%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bvBrillo 3s linear infinite; }
-  .bv-form > p, .bv-google, .bv-otro, .bv-ayuda { animation: bvEntra .6s ease-out both; }
-  .bv-form > p { animation-delay: .12s; } .bv-google { animation-delay: .22s; } .bv-otro { animation-delay: .3s; } .bv-ayuda { animation-delay: .38s; }
-  .bv-mod, .bv-rangos { animation: bvEntra .5s ease-out both; }
-  .bv-mod:nth-child(1) { animation-delay: .2s; } .bv-mod:nth-child(2) { animation-delay: .3s; } .bv-mod:nth-child(3) { animation-delay: .4s; } .bv-mod:nth-child(4) { animation-delay: .5s; } .bv-rangos { animation-delay: .6s; }
-  .bv-emblemas img { animation: bvSalta 3.5s ease-in-out infinite; }
+  /* Pie de la tarjeta: reseñas en una línea, WhatsApp y rangos */
+  .bv-pie2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px; white-space: nowrap; font-size: 12px; color: #a39cc8; }
+  .bv-pie2:has(.bv-nota[hidden]) { justify-content: center; }
+  .bv-nota .rs-cuerpo { display: none; }
+  .bv-nota .rs-prom { display: flex; align-items: center; gap: 4px; }
+  .bv-nota .rs-prom b { color: #fff; font-size: 13px; order: 2; }
+  .bv-nota .rs-prom > span:last-child { order: 3; }
+  .bv-nota .rs-prom .rs-est { order: 1; display: inline-flex; gap: 1px; letter-spacing: 0; }
+  .bv-nota .rs-prom .rs-est i { font-style: normal; font-size: 12px; color: rgba(255,255,255,.25); }
+  .bv-nota .rs-prom .rs-est i.on { color: #FFD23F; }
+  .bv-nota.rs-bv { width: auto; max-width: none; margin: 0; }
+  .bv-nota.rs-bv .rs-prom { gap: 4px; font-size: 12px; font-weight: 600; color: inherit; }
+  .bv-nota.rs-bv .rs-prom b { font: 800 13px 'Sora', sans-serif; color: #fff; }
+  .bv-nota.rs-bv .rs-prom .rs-est i { font-size: 12px; }
+  :root[data-modo="claro"] .bv-nota.rs-bv .rs-prom b { color: #13322C; }
+  .bv-wa { color: #a39cc8; text-decoration: none; }
+  .bv-wa:hover { color: #C6E000; }
+  .bv-emblemas { display: flex; justify-content: center; align-items: flex-end; gap: 2px; margin-top: 12px; }
+  .bv-emblemas img { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); animation: bvSalta 3.5s ease-in-out infinite; }
+  .bv-emblemas img:last-child { width: 38px; height: 38px; }
   .bv-emblemas img:nth-child(2) { animation-delay: .15s; } .bv-emblemas img:nth-child(3) { animation-delay: .3s; } .bv-emblemas img:nth-child(4) { animation-delay: .45s; }
   .bv-emblemas img:nth-child(5) { animation-delay: .6s; } .bv-emblemas img:nth-child(6) { animation-delay: .75s; } .bv-emblemas img:nth-child(7) { animation-delay: .9s; }
+  .bv-pie { position: relative; color: rgba(255,255,255,.35); font: 700 12px 'Sora', sans-serif; margin-top: -12px; }
+  @keyframes bvGira { to { rotate: 360deg; } }
+  @keyframes bvFlota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes bvEntra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes bvSalta { 0%, 80%, 100% { transform: none; } 88% { transform: translateY(-5px); } }
+  @media (max-height: 640px) { .bv-arte img { width: 150px; } .bienvenida { gap: 18px; } }
+  @media (min-width: 900px) {
+    .bienvenida { flex-direction: row; gap: clamp(40px, 8vw, 130px); padding: 40px; }
+    .bv-rayos { left: 30%; top: 50%; }
+    .bv-arte { gap: 16px; }
+    .bv-arte img { width: 260px; }
+    .bv-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 440px; margin-top: 18px; }
+    .bv-chips span { white-space: nowrap; font: 700 13px Nunito, system-ui, sans-serif; color: #d8d2f5; padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+    .bv-chips span::before { content: "✦ "; color: #C6E000; }
+    .bv-card { max-width: 440px; padding: 34px 30px 24px; }
+    .bv-card h1 { font-size: 34px; }
+    .bv-pie { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; margin: 0; }
+  }
   @media (prefers-reduced-motion: reduce) { .bienvenida *, .bienvenida *::before, .bienvenida *::after { animation: none !important; } }
 
-
-  /* Bienvenida: logo vertical nuevo (uno por modo) y versión clara */
-  .bv-arte .bv-logo-cla, :root[data-modo="claro"] .bv-arte .bv-logo-osc { display: none; }
-  :root[data-modo="claro"] .bv-arte .bv-logo-cla { display: block; }
-  :root[data-modo="claro"] .bienvenida {
-    --bg: #F3F4F6; --surface: #FFFFFF; --border: #E2E4E8; --text: #13322C; --text-dim: #3D4F4A; --text-faint: #5B6B67;
-    --accent: #16A82B; --accent-soft: rgba(22,168,43,.10); --lima: #16A82B;
-    color: #13322C;
-    background: radial-gradient(900px 500px at 15% 20%, rgba(22,168,43,.07), transparent 60%), radial-gradient(700px 500px at 90% 90%, rgba(255,205,0,.10), transparent 60%), #F3F4F6;
-  }
+  /* Modo claro (beta): blanco y verde hoja; no toca el oscuro */
+  :root[data-modo="claro"] .bienvenida { background: radial-gradient(120% 60% at 50% 30%, #EAF8EC 0, #FFFFFF 60%); }
+  :root[data-modo="claro"] .bienvenida::before { display: none; }
+  :root[data-modo="claro"] .bv-rayos { background: repeating-conic-gradient(from 0deg, rgba(22,168,43,.07) 0 5deg, transparent 5deg 15deg); }
+  :root[data-modo="claro"] .bv-arte img { filter: drop-shadow(0 6px 18px rgba(19,50,44,.15)); }
+  :root[data-modo="claro"] .bv-lema { color: #0F7A1F; border-color: rgba(22,168,43,.35); background: rgba(22,168,43,.1); }
+  :root[data-modo="claro"] .bv-chips span { color: #13322C; background: #FFFFFF; border-color: #E2E4E8; }
+  :root[data-modo="claro"] .bv-chips span::before { color: #16A82B; }
   :root[data-modo="claro"] .bv-card { background: #FFFFFF; border-color: #E2E4E8; box-shadow: 0 24px 60px rgba(19,50,44,.12); }
-  :root[data-modo="claro"] .bv-arte, :root[data-modo="claro"] .bv-dentro { background: #F7F8F9; border-color: #E2E4E8; }
-  :root[data-modo="claro"] .bv-arte::before { background-image: linear-gradient(rgba(19,50,44,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(19,50,44,.05) 1px, transparent 1px); }
-  :root[data-modo="claro"] .bv-arte::after { background: radial-gradient(circle, rgba(22,168,43,.14), transparent 65%); }
-  :root[data-modo="claro"] .bv-lema { color: #0F7A1F; background: rgba(22,168,43,.12); font-weight: 800; }
-  :root[data-modo="claro"] .bv-form h1 { color: #13322C; }
-  :root[data-modo="claro"] .bv-form h1 .accent { background-image: linear-gradient(90deg, #16A82B 0%, #16A82B 40%, #6EE07E 50%, #16A82B 60%, #16A82B 100%); }
-  :root[data-modo="claro"] .bv-form > p { color: #3D4F4A; }
-  :root[data-modo="claro"] .bv-google { background: #FFFFFF; color: #13322C; border: 2px solid #E2E4E8; box-shadow: 0 3px 0 #E2E4E8; }
-  :root[data-modo="claro"] .bv-google:hover { background: #F3F4F6; }
-  :root[data-modo="claro"] .bv-otro { background: #16A82B; color: #FFFFFF; border-color: #16A82B; box-shadow: 0 3px 0 #0F7A1F; }
-  :root[data-modo="claro"] .bv-otro:hover { background: #139725; }
-  :root[data-modo="claro"] .bv-ayuda, :root[data-modo="claro"] .bv-ayuda a { color: #3D4F4A; }
-  :root[data-modo="claro"] .bv-ayuda a:hover { color: #16A82B; }
-  :root[data-modo="claro"] .bv-correo input { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
-  :root[data-modo="claro"] .bv-correo button { background: #16A82B; color: #FFFFFF; }
+  :root[data-modo="claro"] .bv-card h1 { color: #13322C; }
+  :root[data-modo="claro"] .bv-card h1 .accent { background: none; color: #16A82B; }
+  :root[data-modo="claro"] .bv-sub, :root[data-modo="claro"] .bv-pie2, :root[data-modo="claro"] .bv-wa { color: #3D4F4A; }
+  :root[data-modo="claro"] .bv-nota .rs-prom b { color: #13322C; }
+  :root[data-modo="claro"] .bv-google { border: 2px solid #E2E4E8; color: #13322C; box-shadow: 0 3px 0 #E2E4E8; }
+  :root[data-modo="claro"] .bv-otro, :root[data-modo="claro"] .bv-tabs button.on { background: #16A82B; color: #FFFFFF; box-shadow: 0 5px 0 #0F7A1F; }
+  :root[data-modo="claro"] .bv-tabs button.on { box-shadow: none; }
+  :root[data-modo="claro"] .bv-tabs { background: #F1F3F4; }
+  :root[data-modo="claro"] .bv-tabs button { color: #3D4F4A; }
+  :root[data-modo="claro"] .bv-campo { background: #FFFFFF; border-color: #E2E4E8; }
+  :root[data-modo="claro"] .bv-campo:focus-within { border-color: #16A82B; box-shadow: 0 0 0 3px rgba(22,168,43,.15); }
+  :root[data-modo="claro"] .bv-campo > svg { stroke: #16A82B; }
+  :root[data-modo="claro"] .bv-campo input { color: #13322C; }
+  :root[data-modo="claro"] .bv-campo input::placeholder { color: #6B7A76; }
+  :root[data-modo="claro"] .bv-ojo, :root[data-modo="claro"] .bv-olvide, :root[data-modo="claro"] .bv-wa:hover { color: #16A82B; }
+  :root[data-modo="claro"] .bv-nota-crear, :root[data-modo="claro"] .bv-o { color: #5B6B67; }
+  :root[data-modo="claro"] .bv-o::before, :root[data-modo="claro"] .bv-o::after { background: #E2E4E8; }
   :root[data-modo="claro"] .bv-msg { color: #C62828; background: #FDECEC; }
-  :root[data-modo="claro"] .bv-dentro > h2 { color: #3D4F4A; }
-  :root[data-modo="claro"] .bv-dentro > h2 span { color: #16A82B; }
-  :root[data-modo="claro"] .bv-mod { background: color-mix(in srgb, var(--c) 7%, #FFFFFF); border-color: #E2E4E8; border-left-color: var(--c); }
-  :root[data-modo="claro"] .bv-mod .bv-ico { background: color-mix(in srgb, var(--c) 14%, #FFFFFF); }
-  :root[data-modo="claro"] .bv-mod b, :root[data-modo="claro"] .bv-rangos-tx b { color: #13322C; }
-  :root[data-modo="claro"] .bv-mod p, :root[data-modo="claro"] .bv-rangos-tx span { color: #3D4F4A; }
-  :root[data-modo="claro"] .bv-rangos { background: linear-gradient(90deg, #FFF8D6, #F4ECFB); border-color: #E2E4E8; }
-  :root[data-modo="claro"] .bv-emblemas img { filter: drop-shadow(0 3px 4px rgba(19,50,44,.25)); }
+  :root[data-modo="claro"] .bv-msg.ok { color: #0F7A1F; background: #E7F6E9; }
   :root[data-modo="claro"] .bv-pie { color: #5B6B67; }
-  :root[data-modo="claro"] .bv-mod:first-child { --c: #16A82B !important; }
 
   /* ===== Código al primer ingreso ===== */
   /* Activar código: mismo diseño que la hoja de candado de los cursos */
@@ -1892,7 +1852,7 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <script src="assets/acceso.js?v=176"></script>
 <script src="assets/aviso-plan.js?v=1" defer></script>
 <script src="assets/candado.js?v=183"></script>
-<script src="assets/auth.js?v=17"></script>
+<script src="assets/auth.js?v=18"></script>
 <script src="assets/referidos.js?v=3"></script>
 <script src="assets/datos-nuevo.js?v=3"></script>
 <script src="assets/vip-grupo.js?v=1" defer></script>
@@ -1903,49 +1863,43 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <body>
 
 <section class="bienvenida" id="bienvenida" aria-label="Bienvenida">
-    <div class="bv-card">
-      <div class="bv-arte">
-        <img class="bv-logo-osc" src="assets/img/logo-mc-vertical-oscuro.svg" alt="Modo Cachimbo" width="320" height="279"><img class="bv-logo-cla" src="assets/img/logo-mc-vertical-claro.svg" alt="Modo Cachimbo" width="320" height="283">
-        <span class="bv-lema">Preparación admisión</span>
-      </div>
-      <div class="bv-form">
-        <h1>¡Bienvenido,<br><span class="accent">cachimbo</span>!</h1>
-        <p>Ingresa con tu cuenta de Google para estudiar con libros, exámenes pasados, repasos y fijas.</p>
-        <button class="bv-google" type="button" id="bvGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Continuar con Google</span></button>
-        <button class="bv-otro" type="button" id="bvCorreoAbrir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>Entrar con correo y contraseña</span></button>
-        <form class="bv-correo" id="bvCorreo" hidden>
-          <input type="email" id="bvCorreoMail" placeholder="Correo" autocomplete="username" required>
-          <input type="password" id="bvCorreoClave" placeholder="Contraseña" autocomplete="current-password" required>
-          <button type="submit" id="bvCorreoBtn">Entrar</button>
-        </form>
-        <div class="bv-msg" id="bvMsg" role="status"></div>
-        <p class="bv-ayuda">¿Problemas para entrar? <a id="bvWhatsapp" href="#" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a></p>
-      </div>
-      <section class="bv-dentro" aria-label="Lo que hay adentro">
-        <h2>Lo que te espera <span>adentro</span></h2>
-        <div class="bv-mods">
-          <div class="bv-mod" style="--c:#C6E000;--c-soft:rgba(198,224,0,.12)"><span class="bv-ico"><img src="assets/buho/poses/nova-1.webp" style="object-fit:contain" alt="" width="64" height="64" loading="lazy"></span><span class="bv-tx"><b>Tu búho</b><p>Te acompaña en cada curso, cambia de traje y reacciona a tus respuestas.</p></span></div>
-          <div class="bv-mod" style="--c:#FF4B4B;--c-soft:rgba(255,75,75,.13)"><span class="bv-ico"><svg viewBox="0 0 24 24"><path d="M3 3h3l9 9-3 3-9-9z"/><path d="M21 3h-3l-9 9 3 3 9-9z"/><path d="M16 16l4 4M8 16l-4 4"/></svg></span><span class="bv-tx"><b>Duelos en vivo</b><p>Reta hasta a 5 amigos con las mismas preguntas, al mismo tiempo.</p></span></div>
-          <div class="bv-mod" style="--c:#1CB0F6;--c-soft:rgba(28,176,246,.13)"><span class="bv-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg></span><span class="bv-tx"><b>Simulacro</b><p>Como el examen real, con tiempo y un top de la semana.</p></span></div>
-          <div class="bv-mod" style="--c:#FF9600;--c-soft:rgba(255,150,0,.13)"><span class="bv-ico"><svg viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/></svg></span><span class="bv-tx"><b>Libros y exámenes</b><p>Ordinario, CPU y Control de la UNJFSC, con sus respuestas.</p></span></div>
-        </div>
-        <div class="bv-rangos">
-          <div class="bv-rangos-tx"><b>Sube de Bronce a Leyenda</b><span>Cada pregunta te da XP. Compite en la liga de la semana y desbloquea marcos y banners para tu tarjeta.</span></div>
-          <div class="bv-emblemas" aria-hidden="true">
-            <img src="assets/rangos/bronce-1.webp" alt="" loading="lazy"><img src="assets/rangos/plata-1.webp" alt="" loading="lazy"><img src="assets/rangos/esmeralda-1.webp" alt="" loading="lazy"><img src="assets/rangos/zafiro-1.webp" alt="" loading="lazy"><img src="assets/rangos/amatista-1.webp" alt="" loading="lazy"><img src="assets/rangos/leyenda-1.webp" alt="" loading="lazy"><img src="assets/rangos/mitico-1.webp" alt="" loading="lazy">
-          </div>
-        </div>
-      </section>
+    <div class="bv-rayos" aria-hidden="true"></div>
+    <div class="bv-arte">
+      <img class="bv-logo-osc" src="assets/img/logo-mc-vertical-oscuro.svg" alt="Modo Cachimbo" width="320" height="279"><img class="bv-logo-cla" src="assets/img/logo-mc-vertical-claro.svg" alt="Modo Cachimbo" width="320" height="283">
+      <span class="bv-lema">Preparación admisión · UNJFSC</span>
+      <div class="bv-chips" aria-hidden="true"><span>Duelos en vivo</span><span>Simulacro con top semanal</span><span>Exámenes pasados</span><span>Sube a Leyenda</span></div>
     </div>
-    <section class="rs" id="resenasBv" hidden aria-label="Reseñas de alumnos">
-      <div class="rs-cab"><h2>Lo que dicen los <span>cachimbos</span></h2><span class="rs-prom"></span></div>
-      <div class="rs-cuerpo"></div>
-    </section>
+    <div class="bv-card">
+      <div class="bv-vista" id="bvInicio">
+        <h1>¡Bienvenido, <span class="accent">cachimbo</span>!</h1>
+        <p class="bv-sub">Tu ingreso a la UNJFSC empieza aquí.</p>
+        <button class="bv-google" type="button" id="bvGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Continuar con Google</span></button>
+        <button class="bv-otro" type="button" id="bvCorreoAbrir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>Entrar con correo</span></button>
+      </div>
+      <form class="bv-correo" id="bvCorreo" hidden novalidate>
+        <h1 id="bvCorTit">Entra a tu <span class="accent">cuenta</span></h1>
+        <p class="bv-sub" id="bvCorSub">Con el correo con que te registraste.</p>
+        <div class="bv-tabs" role="tablist"><button type="button" role="tab" data-bv="entrar" class="on" aria-selected="true">Entrar</button><button type="button" role="tab" data-bv="crear" aria-selected="false">Crear cuenta</button></div>
+        <label class="bv-campo bv-solo-crear"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><input type="text" id="bvCorreoNombre" placeholder="Tu nombre" autocomplete="name" maxlength="60"></label>
+        <label class="bv-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><input type="email" id="bvCorreoMail" placeholder="Correo" autocomplete="username" required></label>
+        <label class="bv-campo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input type="password" id="bvCorreoClave" placeholder="Contraseña" autocomplete="current-password" required minlength="6"><button type="button" class="bv-ojo" id="bvOjo" aria-label="Mostrar contraseña"><svg class="o-ver" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="o-tapa" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></label>
+        <button type="button" class="bv-olvide bv-solo-entrar" id="bvOlvide">¿Olvidaste tu contraseña?</button>
+        <button type="submit" class="bv-otro bv-enviar" id="bvCorreoBtn">Entrar</button>
+        <p class="bv-nota-crear bv-solo-crear">Te enviamos un correo para confirmar tu cuenta.</p>
+        <div class="bv-o bv-solo-entrar"><span>o</span></div>
+        <button class="bv-google bv-solo-entrar" type="button" id="bvGoogle2"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Continuar con Google</span></button>
+      </form>
+      <div class="bv-msg" id="bvMsg" role="status"></div>
+      <div class="bv-pie2">
+          <section class="bv-nota" id="resenasBv" hidden aria-label="Reseñas de alumnos"><span class="rs-prom"></span><div class="rs-cuerpo"></div></section>
+          <a class="bv-wa" id="bvWhatsapp" href="#" target="_blank" rel="noopener noreferrer">¿Problemas? WhatsApp</a>
+        </div>
+        <div class="bv-emblemas" aria-hidden="true"><img src="assets/rangos/bronce-1.webp" alt="" loading="lazy"><img src="assets/rangos/plata-1.webp" alt="" loading="lazy"><img src="assets/rangos/esmeralda-1.webp" alt="" loading="lazy"><img src="assets/rangos/zafiro-1.webp" alt="" loading="lazy"><img src="assets/rangos/amatista-1.webp" alt="" loading="lazy"><img src="assets/rangos/leyenda-1.webp" alt="" loading="lazy"><img src="assets/rangos/mitico-1.webp" alt="" loading="lazy"></div>
+    </div>
     <div class="bv-pie">@ProfeRojitas</div>
   </section>
 
-  <!-- Activar código: mismo diseño que la hoja de candado de los cursos (assets/candado.js) -->
-  <div class="cod-fondo" id="codFondo">
+<div class="cod-fondo" id="codFondo">
     <div class="cod-caja" role="dialog" aria-modal="true" aria-labelledby="codTitulo">
       <button class="cod-x" type="button" id="codX" aria-label="Cerrar">✕</button>
       <div class="cod-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="5" fill="currentColor"/><circle cx="8" cy="15" r="2" fill="#0b2a3a"/><path d="M11.5 11.5 20 3m-4 4 3 3m-5.5-.5 2 2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></div>
@@ -2184,7 +2138,7 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <script src="assets/buho/rosa-antigua-datos.js"></script>
 <script src="assets/buho/buho-vivo.js"></script>
 <script src="assets/buho.js"></script>
-<script src="assets/inicio.js?v=218"></script>
+<script src="assets/inicio.js?v=219"></script>
 <script src="assets/foco.js?v=3"></script>
 <script src="assets/clanes.js?v=8"></script>
 <script src="assets/clanes-inicio.js?v=217"></script>

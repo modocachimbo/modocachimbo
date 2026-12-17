@@ -95,6 +95,8 @@
         global: { fetch: fetchConRenovar }
       });
       cliente.auth.onAuthStateChange(function (evento, s) {
+        // Llegó del enlace «Olvidé mi contraseña»: el inicio pide la nueva (inicio.js)
+        if (evento === 'PASSWORD_RECOVERY') { try { sessionStorage.setItem('mc_nueva_clave', '1'); } catch (e) {} window.dispatchEvent(new Event('mc-nueva-clave')); }
         // Sin señal con la sesión guardada: un «sin sesión» por falta de internet no la borra
         if (!s && sinRedConCuenta && evento !== 'SIGNED_OUT') return;
         if (s) sinRedConCuenta = false;
@@ -268,6 +270,22 @@
   // (Authentication → Add user), por ejemplo la de los revisores de Google Play
   function entrarClave(correo, clave) {
     return listo.then(function (c) { return c.auth.signInWithPassword({ email: correo, password: clave }); });
+  }
+
+  // Crear cuenta con correo: Supabase manda un correo para confirmar (si está activado);
+  // el nombre va en full_name para que el perfil lo tome (supabase/01-perfiles.sql)
+  function crearCuenta(nombre, correo, clave) {
+    return listo.then(function (c) {
+      return c.auth.signUp({ email: correo, password: clave, options: { data: { full_name: nombre }, emailRedirectTo: volverAqui() } });
+    });
+  }
+
+  // «¿Olvidaste tu contraseña?»: correo con enlace; al volver, el inicio pide la nueva
+  function recuperarClave(correo) {
+    return listo.then(function (c) { return c.auth.resetPasswordForEmail(correo, { redirectTo: volverAqui() }); });
+  }
+  function cambiarClave(clave) {
+    return listo.then(function (c) { return c.auth.updateUser({ password: clave }); });
   }
 
   // Si el servidor no responde (internet lento o sesión ya vencida),
@@ -597,6 +615,9 @@
     entrarGoogle: entrarGoogle,
     entrarCorreo: entrarCorreo,
     entrarClave: entrarClave,
+    crearCuenta: crearCuenta,
+    recuperarClave: recuperarClave,
+    cambiarClave: cambiarClave,
     salir: salir,
     alCambiar: alCambiar,
     abrirIngreso: abrirIngreso,
