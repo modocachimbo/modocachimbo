@@ -140,6 +140,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 
 ## Panel (panel/)
 - panel/index.html — Panel admin (menú y permisos) · panel/vista-alumno.html — vista previa del alumno
+- panel/claro.css — Modo claro del panel (botón «Modo claro» en el pie del menú; guarda mc-modo-beta). Reglas generadas desde los colores oscuros del panel: si agregas estilos oscuros nuevos, suma su versión clara aquí
 - agenda-panel.js: Agenda (Alumnos) · alertas-panel.js: Alertas · alumnos-panel.js: Alumnos (cuentas de Supabase)
 - anuncios-panel.js: Anuncios flotantes (Web) · avance-panel.js: Avance del ciclo (Contenido) · biblioteca-panel.js: Biblioteca · buzon-panel.js: Correo (menú Alumnos, donde estaba Regalos; al poner el ID de un alumno sale su nombre al lado (regalo_buscar) y la vista previa lo usa en {nombre}; pestañas Mensajes y Regalos, Regalos ya no sale aparte en el menú; ayudantes con permiso Regalos solo ven Regalos): mensaje a todos, un alumno o un clan, pestaña Avisos o Sistema, regalo opcional (los mismos de Regalos: XP, corazones, infinitos, diamantes, rayos, tickets o varios ítems de colección) que el alumno reclama con «Obtener», vence en 7/15/30 días (30 por defecto); vista previa igual a la carta del Correo; lista de enviados con fecha de vencimiento
 - ciclos-panel.js: Ciclos académicos (Contenido) · clanes-panel.js: Clanes (solo administradores) · codigos-panel.js: Códigos de acceso
