@@ -242,7 +242,7 @@ function cxVence(v, vencido) {
   return `<b>${esc(cxFecha(v))}</b><small style="color:${col}">${txt}</small>`;
 }
 const CX_EST = { Activo: '#C6E000', Lleno: '#38BDF8', Vencido: '#9A9A9A', Desactivado: '#9A9A9A', Vencidos: '#9A9A9A', Activos: '#C6E000' };
-const cxEstado = e => `<span class="cx-e" style="background:${CX_EST[e] || '#9A9A9A'}22;color:${CX_EST[e] || '#9A9A9A'}">${esc(e === 'Desactivado' ? 'Apagado' : e)}</span>`;
+const cxEstado = e => `<span class="cx-e e-${esc(e)}" style="background:${CX_EST[e] || '#9A9A9A'}22;color:${CX_EST[e] || '#9A9A9A'}">${esc(e === 'Desactivado' ? 'Apagado' : e)}</span>`;
 
 (function estilosLista() {
   const st = document.createElement('style');
@@ -281,6 +281,18 @@ const cxEstado = e => `<span class="cx-e" style="background:${CX_EST[e] || '#9A9
   .cx-eq i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
   .cx-v b { display: block; font-weight: 800; }
   .cx-v small { font: 800 11.5px Nunito, sans-serif; }
+  /* Modelo 1 (igual que Reportes): franja por estado y estados sólidos */
+  html .cx-t tr[style*="--ca"] td:first-child { box-shadow: inset 6px 0 0 var(--ca); }
+  html body .cx-t .cx-e, html body .cx-e[style] { color: #fff !important; font-weight: 900; }
+  html body .cx-t .cx-e.e-Activo { background: #16A82B !important; } html body .cx-t .cx-e.e-Lleno { background: #0A6EB4 !important; }
+  html body .cx-t .cx-e.e-Vencido, html body .cx-t .cx-e.e-Desactivado { background: #6B7280 !important; }
+  html body #cdRes > div:nth-child(1) { border-left: 6px solid #16A82B !important; } html body .cx-res > div:nth-child(2) { border-left-color: #0A6EB4 !important; }
+  html body .cx-res > div:nth-child(3) { border-left-color: #E07B00 !important; } html body .cx-res > div:nth-child(4) { border-left-color: #6B7280 !important; }
+  html[data-modo="claro"] .cx-t tr.dim td { opacity: .85; }
+  html[data-modo="claro"] .cx-ck { border-color: #B8BEC6 !important; }
+  html[data-modo="claro"] .cx-ck.on { background: #16A82B !important; border-color: #16A82B !important; }
+  html[data-modo="claro"] .cx-ck.on::after { border-color: #fff !important; }
+  html[data-modo="claro"] .cx-sub button.on { color: #0F7A1F !important; border-bottom-color: #16A82B !important; }
   .cx-e { font: 900 10.5px Nunito, sans-serif; letter-spacing: .06em; text-transform: uppercase; border-radius: 8px; padding: 3px 7px; margin-right: 8px; vertical-align: middle; }
   .cx-ext { padding: 7px 10px; font-size: 12.5px; color: var(--accent); border-color: rgba(198,224,0,.45); vertical-align: middle; }
   .cx-mas { width: 34px; height: 34px; border-radius: 10px; border: 2px solid #2F284E; background: none; color: var(--text); display: inline-grid; place-items: center; vertical-align: middle; cursor: pointer; margin-left: 4px; }
@@ -399,7 +411,7 @@ function renderCodigos() {
         : CD.det === 'e:' + c.codigo ? `<tr class="cx-det"><td colspan="7">${c.dispositivos.length ? c.dispositivos.map(x => `<div class="cx-dev"><span>${cxIcoEquipo(x.equipo)}<span><b>${esc(x.equipo || 'Cuenta')}</b> · canjeado ${esc(fechaCorta(x.alta))}</span></span>
             <button class="rbtn" type="button" data-lib="${esc(c.codigo)}" data-id="${esc(x.id)}">Quitar</button></div>`).join('') : '<div class="hint">Aún nadie canjeó este código.</div>'}
           <div class="rfoot" style="margin-top:8px;">${c.usosAnt ? `<button class="rbtn" type="button" data-lib="${esc(c.codigo)}" data-id="anteriores">Reiniciar usos anteriores (${c.usosAnt})</button>` : ''}${usados ? `<button class="rbtn danger" type="button" data-lib="${esc(c.codigo)}" data-id="todos">Quitar a todos</button>` : ''}</div></td></tr>` : '';
-      return `<tr class="${sel ? 'sel' : ''}${['Vencido', 'Desactivado'].includes(c.estado) ? ' dim' : ''}">
+      return `<tr class="${sel ? 'sel' : ''}${['Vencido', 'Desactivado'].includes(c.estado) ? ' dim' : ''}" style="--ca:${c.estado === 'Activo' ? (pronto(c) ? '#E07B00' : '#16A82B') : c.estado === 'Lleno' ? '#0A6EB4' : '#9CA3AF'}">
         <td><button type="button" class="cx-ck${sel ? ' on' : ''}" data-cx-sel="${esc(c.codigo)}" aria-label="Elegir"></button></td>
         <td><button class="cx-cod" type="button" data-copy="${esc(c.codigo)}" title="Copiar código">${esc(c.codigo)} ${CX_ICO.copiar}</button></td>
         <td class="cx-pq">${esc(etiquetaProd(c.producto))}${lim ? `<small>${esc(lim)}</small>` : ''}</td>

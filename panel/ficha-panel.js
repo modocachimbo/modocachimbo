@@ -105,7 +105,6 @@ const fxSvg = (k, extra) => `<svg viewBox="0 0 24 24" ${k === 'wa' || k === 'est
   html body .pv-res div { border-left: 6px solid #D42F2F !important; } html body .pv-res div:nth-child(2) { border-left-color: #E07B00 !important; } html body .pv-res div:nth-child(3) { border-left-color: #6B7280 !important; }
   html .pv-n { box-shadow: none !important; }
   html body .pv-b .btn-ghost.mini.lima, html body .pv-b .btn-ghost.mini.lima * { background: #16A82B !important; border-color: #16A82B !important; color: #fff !important; }
-  html[data-modo="claro"] #pvChips select { background: #fff !important; color: #1C1C1C !important; border: 1.5px solid #E2E4E8 !important; }
   @media (max-width: 700px) { .fx-acc, .pv-f { flex-wrap: wrap; } .fx-acc .b, .pv-b { width: 100%; } .pv-res b { font-size: 20px; } }`;
   document.head.appendChild(st);
 })();
