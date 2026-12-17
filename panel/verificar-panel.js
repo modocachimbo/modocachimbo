@@ -55,16 +55,16 @@ const VF_SELLO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curren
   .vf-btn svg path:last-child, .vf-tabic path:last-child { stroke: currentColor; }
   .vf-sub { margin: 16px 0 8px; color: var(--text-dim); font-size: 12.5px; font-weight: 700; }
   /* Modelo 1 (igual que Reportes): franja del área, número en pastilla sólida, estados sólidos */
-  html .vf-row.r1v { --ca: #16A82B; border: 1px solid var(--border) !important; border-left: 6px solid var(--ca) !important; border-radius: 16px; align-items: center; }
-  html .vf-row.r1v[data-a="m"] { --ca: #0A6EB4; } html .vf-row.r1v[data-a="c"] { --ca: #7B3FBF; } html .vf-row.r1v[data-a="s"] { --ca: #E07B00; } html .vf-row.r1v[data-a="n"] { --ca: #0F7A1F; }
-  html body .vf-row.r1v, html body .vf-row.r1v.ok, html body .vf-row.r1v.cambio { border-color: var(--border) !important; border-left-color: var(--ca) !important; }
-  html .vf-row.r1v .num { background: var(--ca) !important; color: #fff !important; min-width: 42px; height: 30px; border-radius: 8px; font-size: 13px; }
-  html .vf-row.r1v .q { font-weight: 600; }
-  html .vf-row.r1v .pill { font-weight: 800 !important; }
-  html .vf-row.r1v .pill.vok { background: #16A82B !important; color: #fff !important; }
-  html .vf-row.r1v .pill.vok svg { color: #fff !important; }
-  html .vf-row.r1v .pill.vcam, html .vf-row.r1v .pill.vrep { background: #FFCD00 !important; color: #13322C !important; }
-  html .vf-row.r1v.ok { background: var(--surface) !important; }
+  html[data-modo="claro"] .vf-row.r1v { --ca: #16A82B; border: 1px solid var(--border) !important; border-left: 6px solid var(--ca) !important; border-radius: 16px; align-items: center; }
+  html[data-modo="claro"] .vf-row.r1v[data-a="m"] { --ca: #0A6EB4; } html[data-modo="claro"] .vf-row.r1v[data-a="c"] { --ca: #7B3FBF; } html[data-modo="claro"] .vf-row.r1v[data-a="s"] { --ca: #E07B00; } html[data-modo="claro"] .vf-row.r1v[data-a="n"] { --ca: #0F7A1F; }
+  html[data-modo="claro"] body .vf-row.r1v, html[data-modo="claro"] body .vf-row.r1v.ok, html[data-modo="claro"] body .vf-row.r1v.cambio { border-color: var(--border) !important; border-left-color: var(--ca) !important; }
+  html[data-modo="claro"] .vf-row.r1v .num { background: var(--ca) !important; color: #fff !important; min-width: 42px; height: 30px; border-radius: 8px; font-size: 13px; }
+  html[data-modo="claro"] .vf-row.r1v .q { font-weight: 600; }
+  html[data-modo="claro"] .vf-row.r1v .pill { font-weight: 800 !important; }
+  html[data-modo="claro"] .vf-row.r1v .pill.vok { background: #16A82B !important; color: #fff !important; }
+  html[data-modo="claro"] .vf-row.r1v .pill.vok svg { color: #fff !important; }
+  html[data-modo="claro"] .vf-row.r1v .pill.vcam, html[data-modo="claro"] .vf-row.r1v .pill.vrep { background: #FFCD00 !important; color: #13322C !important; }
+  html[data-modo="claro"] .vf-row.r1v.ok { background: var(--surface) !important; }
   @media (max-width: 700px) {
     .vf-row { flex-wrap: wrap; }
     .vf-row .acc { width: 100%; justify-content: flex-start; padding-left: 48px; }

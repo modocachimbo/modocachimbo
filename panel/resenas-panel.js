@@ -42,25 +42,27 @@ const RSP = { lista: [], cuenta: {}, ver: 'pendiente', ocupado: false };
   .rsp-datos div { padding: 9px 12px; border-radius: 12px; background: #120e22; border: 1px solid #2A2346; font-size: 12px; color: var(--text-dim); overflow-wrap: anywhere; }
   .rsp-datos b { display: block; font: 900 14.5px Nunito, sans-serif; color: var(--text); }
   /* Modelo 1 (igual que Reportes): franja por estado, etiquetas sólidas */
-  html .rsp-card.r1s { --ca: #FFCD00; border-left: 6px solid var(--ca) !important; opacity: 1 !important; }
-  html .rsp-card.r1s.publicada { --ca: #16A82B; } html .rsp-card.r1s.oculta { --ca: #9CA3AF; } html .rsp-card.r1s.dest { --ca: #FFCD00; }
-  html .rsp-card.r1s.dest { display: grid !important; max-width: none !important; margin-top: 0 !important; font-weight: inherit !important; gap: 12px !important; font-size: inherit !important; letter-spacing: normal !important; text-transform: none !important; color: inherit !important; }
-  html .rsp-est { text-shadow: 0 0 1px #B8860B; }
-  html .rsp-card.r1s .rsp-num { background: #6B7280; color: #fff !important; border-radius: 7px; padding: 3px 8px; font-size: 12px; }
-  html .rsp-card.r1s .rsp-est { color: #FFCD00 !important; font-size: 19px; }
-  html .rsp-card.r1s .rsp-tag { display: inline-flex; align-items: center; gap: 4px; border: 0 !important; border-radius: 8px; padding: 4px 10px; font-size: 11.5px; }
-  html .rsp-card.r1s .rsp-tag svg { width: 12px; height: 12px; }
-  html .rsp-card.r1s .rsp-tag.pendiente { background: #FFCD00 !important; color: #13322C !important; }
-  html .rsp-card.r1s .rsp-tag.publicada { background: #16A82B !important; color: #fff !important; }
-  html .rsp-card.r1s .rsp-tag.oculta { background: #6B7280 !important; color: #fff !important; }
-  html .rsp-card.r1s .rsp-tag.dest { margin-top: 0 !important; max-width: none !important; display: inline-flex !important; flex-direction: row !important; letter-spacing: .5px !important; font-size: 11.5px !important; background: #13322C !important; color: #FFCD00 !important; }
-  html .rsp-card.r1s .rsp-tx { font-weight: 600; }
+  html[data-modo="claro"] .rsp-card.r1s { --ca: #FFCD00; border-left: 6px solid var(--ca) !important; opacity: 1 !important; }
+  html[data-modo="claro"] .rsp-card.r1s.publicada { --ca: #16A82B; } html[data-modo="claro"] .rsp-card.r1s.oculta { --ca: #9CA3AF; } html[data-modo="claro"] .rsp-card.r1s.dest { --ca: #FFCD00; }
+  .rsp-card.r1s.dest { display: grid !important; max-width: none !important; margin-top: 0 !important; font-weight: inherit !important; gap: 12px !important; font-size: inherit !important; letter-spacing: normal !important; text-transform: none !important; color: inherit !important; }
+  html[data-modo="claro"] .rsp-est { text-shadow: 0 0 1px #B8860B; }
+  html[data-modo="claro"] .rsp-card.r1s .rsp-num { background: #6B7280; color: #fff !important; border-radius: 7px; padding: 3px 8px; font-size: 12px; }
+  html[data-modo="claro"] .rsp-card.r1s .rsp-est { color: #FFCD00 !important; font-size: 19px; }
+  html[data-modo="claro"] .rsp-card.r1s .rsp-tag { display: inline-flex; align-items: center; gap: 4px; border: 0 !important; border-radius: 8px; padding: 4px 10px; font-size: 11.5px; }
+  .rsp-tag svg { width: 12px; height: 12px; vertical-align: -1px; margin-right: 3px; }
+  .rsp-card.r1s .rsp-tag.dest { margin-top: 0; max-width: none; display: inline-block; letter-spacing: .5px; font-size: 11px; }
+  html[data-modo="claro"] .rsp-card.r1s .rsp-tag svg { width: 12px; height: 12px; }
+  html[data-modo="claro"] .rsp-card.r1s .rsp-tag.pendiente { background: #FFCD00 !important; color: #13322C !important; }
+  html[data-modo="claro"] .rsp-card.r1s .rsp-tag.publicada { background: #16A82B !important; color: #fff !important; }
+  html[data-modo="claro"] .rsp-card.r1s .rsp-tag.oculta { background: #6B7280 !important; color: #fff !important; }
+  html[data-modo="claro"] .rsp-card.r1s .rsp-tag.dest { margin-top: 0 !important; max-width: none !important; display: inline-flex !important; flex-direction: row !important; letter-spacing: .5px !important; font-size: 11.5px !important; background: #13322C !important; color: #FFCD00 !important; }
+  html[data-modo="claro"] .rsp-card.r1s .rsp-tx { font-weight: 600; }
   html[data-modo="claro"] .rsp-card.r1s .rsp-est i { color: #E2E4E8 !important; }
   html[data-modo="claro"] .rsp-card.r1s .rsp-al { background: #F3F4F6 !important; border: 1.5px solid #F3F4F6 !important; }
   html[data-modo="claro"] .rsp-card.r1s .rsp-al:hover { border-color: #16A82B !important; }
   html[data-modo="claro"] .rsp-card.r1s .rsp-al .ver { color: #0F7A1F !important; }
   html[data-modo="claro"] .rsp-card.r1s .rsp-foto { background-color: #16A82B !important; color: #fff !important; }
-  html .rsp-card.r1s [data-acc="borrar"] { color: #D42F2F !important; border-color: #F5C2C2 !important; }
+  html[data-modo="claro"] .rsp-card.r1s [data-acc="borrar"] { color: #D42F2F !important; border-color: #F5C2C2 !important; }
   @media (max-width: 560px) { .rsp-fecha { margin-left: 0; width: 100%; } .rsp-acc .orden { margin-left: 0; } }`;
   document.head.appendChild(st);
 })();

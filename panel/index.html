@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script>try{if(localStorage.getItem('mc-modo-beta')==='claro')document.documentElement.setAttribute('data-modo','claro')}catch(e){}</script>
-<link rel="stylesheet" href="claro.css?v=7">
+<link rel="stylesheet" href="claro.css?v=8">
 <script src="claro-guardia.js?v=3" defer></script>
 <script src="../assets/app.js" defer></script>
 <meta name="robots" content="noindex, nofollow">
@@ -756,50 +756,58 @@
   .ed-ayuda { margin-top: 6px; } .ed-ayuda summary { cursor: pointer; color: var(--text-dim); font-weight: 800; } .ed-ayuda[open] summary { margin-bottom: 4px; }
 
   /* Etiqueta del curso: color sólido del área + letra blanca (ambos modos) */
-  html .pill.pc{color:#fff !important;border:0 !important;font-weight:800}
-  html .pill.pc[data-a="m"]{background:#0A6EB4 !important}
-  html .pill.pc[data-a="c"]{background:#7B3FBF !important}
-  html .pill.pc[data-a="s"]{background:#E07B00 !important}
-  html .pill.pc[data-a="n"]{background:#0F7A1F !important}
+  html[data-modo="claro"] .pill.pc{color:#fff !important;border:0 !important;font-weight:800}
+  html[data-modo="claro"] .pill.pc[data-a="m"]{background:#0A6EB4 !important}
+  html[data-modo="claro"] .pill.pc[data-a="c"]{background:#7B3FBF !important}
+  html[data-modo="claro"] .pill.pc[data-a="s"]{background:#E07B00 !important}
+  html[data-modo="claro"] .pill.pc[data-a="n"]{background:#0F7A1F !important}
   /* «P1», «P2»… en pastilla del color de su curso (como la etiqueta) */
-  html .rcard .rq b[data-a]{color:#fff !important;padding:1px 7px;border-radius:7px;margin-right:6px;font-size:.9em}
-  html .rcard .rq b[data-a="m"]{background:#0A6EB4 !important} html .rcard .rq b[data-a="c"]{background:#7B3FBF !important}
-  html .rcard .rq b[data-a="s"]{background:#E07B00 !important} html .rcard .rq b[data-a="n"]{background:#0F7A1F !important}
+  html[data-modo="claro"] .rcard .rq b[data-a]{color:#fff !important;padding:1px 7px;border-radius:7px;margin-right:6px;font-size:.9em}
+  html[data-modo="claro"] .rcard .rq b[data-a="m"]{background:#0A6EB4 !important} html[data-modo="claro"] .rcard .rq b[data-a="c"]{background:#7B3FBF !important}
+  html[data-modo="claro"] .rcard .rq b[data-a="s"]{background:#E07B00 !important} html[data-modo="claro"] .rcard .rq b[data-a="n"]{background:#0F7A1F !important}
 
+  /* Estructura de la tarjeta (ambos modos; colores solo en claro) */
+  .rcard.r1 .rcmp{grid-template-columns:1fr auto 1fr;align-items:stretch;gap:10px}
+  .rcard.r1 .rflecha{align-self:center;font:900 20px Arial,sans-serif;color:var(--accent)}
+  .rcard.r1 .rfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .rcard.r1 .rcom{flex:1 1 260px;margin:0}
+  .rcard.r1 .rcom + *{margin-left:auto}
+  .rmeta .pill.est svg{width:12px;height:12px;vertical-align:-1px;margin-right:3px}
+  @media (max-width: 640px){ .rcard.r1 .rcmp{grid-template-columns:1fr} .rcard.r1 .rflecha{transform:rotate(90deg);justify-self:center;line-height:1} }
   /* Tarjeta de reporte · modelo 1 (franja del curso, comparación con flecha) */
-  html .rcard.r1{--ca:#58CC02;border-left:6px solid var(--ca) !important;opacity:1 !important}
-  html .rcard.r1[data-a="m"]{--ca:#0A6EB4} html .rcard.r1[data-a="c"]{--ca:#7B3FBF} html .rcard.r1[data-a="s"]{--ca:#E07B00} html .rcard.r1[data-a="n"]{--ca:#0F7A1F}
-  html .rcard.r1 .rtop{margin-bottom:8px}
-  html .rcard.r1 .rmeta .pill.est{display:inline-flex;align-items:center;gap:4px;font-weight:800 !important;border:0 !important}
-  html .rcard.r1 .rmeta .pill.est svg{width:12px;height:12px}
-  html .rcard.r1 .rmeta .pill.Corregido{background:#16A82B !important;color:#fff !important}
-  html .rcard.r1 .rmeta .pill.Pendiente{background:#FFCD00 !important;color:#13322C !important}
-  html .rcard.r1 .rmeta .pill.Vigente{background:#16A82B !important;color:#fff !important}
-  html .rcard.r1 .rmeta .pill.Reemplazada,html .rcard.r1 .rmeta .pill.No-encontrada,html .rcard.r1 .rmeta .pill.Sin-datos{background:#6B7280 !important;color:#fff !important}
-  html .rcard.r1 .rbox.new{background:rgba(22,168,43,.12) !important;border:1.5px solid #16A82B !important}
-  html .rcard.r1 .rbox.new .k{color:#58CC02 !important} html .rcard.r1 .rbox.new .v{color:#9BE86A !important}
+  html[data-modo="claro"] .rcard.r1{--ca:#58CC02;border-left:6px solid var(--ca) !important;opacity:1 !important}
+  html[data-modo="claro"] .rcard.r1[data-a="m"]{--ca:#0A6EB4} html[data-modo="claro"] .rcard.r1[data-a="c"]{--ca:#7B3FBF} html[data-modo="claro"] .rcard.r1[data-a="s"]{--ca:#E07B00} html[data-modo="claro"] .rcard.r1[data-a="n"]{--ca:#0F7A1F}
+  html[data-modo="claro"] .rcard.r1 .rtop{margin-bottom:8px}
+  html[data-modo="claro"] .rcard.r1 .rmeta .pill.est{display:inline-flex;align-items:center;gap:4px;font-weight:800 !important;border:0 !important}
+  html[data-modo="claro"] .rcard.r1 .rmeta .pill.est svg{width:12px;height:12px}
+  html[data-modo="claro"] .rcard.r1 .rmeta .pill.Corregido{background:#16A82B !important;color:#fff !important}
+  html[data-modo="claro"] .rcard.r1 .rmeta .pill.Pendiente{background:#FFCD00 !important;color:#13322C !important}
+  html[data-modo="claro"] .rcard.r1 .rmeta .pill.Vigente{background:#16A82B !important;color:#fff !important}
+  html[data-modo="claro"] .rcard.r1 .rmeta .pill.Reemplazada,html[data-modo="claro"] .rcard.r1 .rmeta .pill.No-encontrada,html[data-modo="claro"] .rcard.r1 .rmeta .pill.Sin-datos{background:#6B7280 !important;color:#fff !important}
+  html[data-modo="claro"] .rcard.r1 .rbox.new{background:rgba(22,168,43,.12) !important;border:1.5px solid #16A82B !important}
+  html[data-modo="claro"] .rcard.r1 .rbox.new .k{color:#58CC02 !important} html[data-modo="claro"] .rcard.r1 .rbox.new .v{color:#9BE86A !important}
   html[data-modo="claro"] .rcard.r1 .rbox.new{background:#E9F6EB !important}
   html[data-modo="claro"] .rcard.r1 .rbox.new .k,html[data-modo="claro"] .rcard.r1 .rbox.new .v{color:#0F6B1C !important}
-  html .rcard.r1 .rmeta .pill.Descartado{background:#6B7280 !important;color:#fff !important}
-  html .rcard.r1 .rq{margin-bottom:6px}
-  html .rcard.r1 .rautor{margin:4px 0 10px}
-  html .rcard.r1 .rcmp{grid-template-columns:1fr auto 1fr;align-items:stretch;gap:10px}
-  html .rcard.r1 .rflecha{align-self:center;font:900 20px Arial,sans-serif;color:var(--ca)}
-  html .rcard.r1 .rbox{border-radius:12px !important}
-  html .rcard.r1 .rbox .v{font-weight:700 !important;font-size:14px}
-  html .rcard.r1 .rbox.sug{background:rgba(28,176,246,.12) !important;border:1.5px solid #1CB0F6 !important}
-  html .rcard.r1 .rbox.sug .k{color:#1CB0F6 !important}
-  html .rcard.r1 .rbox.sug .v{color:#8FD8FB !important}
-  html .rcard.r1 .rfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-  html .rcard.r1 .rcom{flex:1 1 260px;margin:0 !important;border-left:0 !important;border-radius:10px !important}
-  html .rcard.r1 .rcom + *{margin-left:auto}
-  html .rcard.r1 .rweb{background:#16A82B !important;border:1.5px solid #16A82B !important;color:#fff !important;padding:8px 14px !important}
+  html[data-modo="claro"] .rcard.r1 .rmeta .pill.Descartado{background:#6B7280 !important;color:#fff !important}
+  html[data-modo="claro"] .rcard.r1 .rq{margin-bottom:6px}
+  html[data-modo="claro"] .rcard.r1 .rautor{margin:4px 0 10px}
+  html[data-modo="claro"] .rcard.r1 .rcmp{grid-template-columns:1fr auto 1fr;align-items:stretch;gap:10px}
+  html[data-modo="claro"] .rcard.r1 .rflecha{align-self:center;font:900 20px Arial,sans-serif;color:var(--ca)}
+  html[data-modo="claro"] .rcard.r1 .rbox{border-radius:12px !important}
+  html[data-modo="claro"] .rcard.r1 .rbox .v{font-weight:700 !important;font-size:14px}
+  html[data-modo="claro"] .rcard.r1 .rbox.sug{background:rgba(28,176,246,.12) !important;border:1.5px solid #1CB0F6 !important}
+  html[data-modo="claro"] .rcard.r1 .rbox.sug .k{color:#1CB0F6 !important}
+  html[data-modo="claro"] .rcard.r1 .rbox.sug .v{color:#8FD8FB !important}
+  html[data-modo="claro"] .rcard.r1 .rfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  html[data-modo="claro"] .rcard.r1 .rcom{flex:1 1 260px;margin:0 !important;border-left:0 !important;border-radius:10px !important}
+  html[data-modo="claro"] .rcard.r1 .rcom + *{margin-left:auto}
+  html[data-modo="claro"] .rcard.r1 .rweb{background:#16A82B !important;border:1.5px solid #16A82B !important;color:#fff !important;padding:8px 14px !important}
   html[data-modo="claro"] .rcard.r1 .rbox:not(.sug):not(.new){background:#F3F4F6 !important;border:1.5px solid #F3F4F6 !important}
   html[data-modo="claro"] .rcard.r1 .rbox.sug{background:#E8F6FE !important}
   html[data-modo="claro"] .rcard.r1 .rbox.sug .k{color:#0A6EB4 !important}
   html[data-modo="claro"] .rcard.r1 .rbox.sug .v{color:#0B4F80 !important}
   html[data-modo="claro"] .rcard.r1 .rcom{background:#F7F8FA !important;color:#3A3A3A !important}
-  @media (max-width: 640px){ html .rcard.r1 .rcmp{grid-template-columns:1fr} html .rcard.r1 .rflecha{transform:rotate(90deg);justify-self:center;line-height:1} }
+  @media (max-width: 640px){ html[data-modo="claro"] .rcard.r1 .rcmp{grid-template-columns:1fr} html[data-modo="claro"] .rcard.r1 .rflecha{transform:rotate(90deg);justify-self:center;line-height:1} }
 </style>
 </head>
 <body>
@@ -3125,7 +3133,7 @@ E) Alternativa"></textarea>
 <script src="examen-panel.js"></script>
 <script src="../assets/alertas.js" data-solo-previa></script>
 <script src="alertas-panel.js"></script>
-<script src="codigos-panel.js?v=179"></script>
+<script src="codigos-panel.js?v=180"></script>
 <script src="../assets/auth.js?v=5"></script>
 <script src="alumnos-panel.js?v=6"></script>
 <script src="../assets/ranking.js"></script>
@@ -3147,12 +3155,12 @@ E) Alternativa"></textarea>
 <script src="musica-panel.js?v=3"></script>
 <script src="biblioteca-panel.js"></script>
 <script src="regalos-panel.js?v=11"></script>
-<script src="ficha-panel.js?v=9"></script>
+<script src="ficha-panel.js?v=10"></script>
 <script src="../assets/resenas.js?v=5"></script>
-<script src="resenas-panel.js?v=2"></script>
-<script src="yape-panel.js?v=12"></script>
+<script src="resenas-panel.js?v=4"></script>
+<script src="yape-panel.js?v=13"></script>
 <script src="descargas-panel.js?v=169"></script>
-<script src="verificar-panel.js?v=2"></script>
+<script src="verificar-panel.js?v=3"></script>
 <script src="ojo-claves-panel.js?v=1"></script>
 <script src="reportes-alumno.js"></script>
 <script src="../assets/carreras.js"></script>
