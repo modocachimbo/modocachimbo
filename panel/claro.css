@@ -1177,3 +1177,4 @@ html[data-modo="claro"] [style*="solid #f5ffcc" i]{border-color:#E9F6EB !importa
 html[data-modo="claro"] { --sobre-lima: #FFFFFF; --borde-g: #E2E4E8; }
 html[data-modo="claro"] .tab .badge, html[data-modo="claro"] .barra-movil .badge { background: #16A82B !important; color: #FFFFFF !important; }
 html[data-modo="claro"] .tab.on .badge { background: #FFFFFF !important; color: #16A82B !important; }
+html[data-modo="claro"] .big-count .n { color: #1CB0F6 !important; -webkit-text-fill-color: #1CB0F6; background: none !important; text-shadow: 0 3px 0 #0A6EB4 !important; }
