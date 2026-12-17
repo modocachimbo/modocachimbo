@@ -30,11 +30,12 @@ function pintarRevision(r) {
   }
   box.innerHTML =
     (H.length ? `<div class="banner warn"><div><b>${H.length} archivo${H.length > 1 ? 's' : ''} con cambios del panel que se perdieron</b> por una subida manual a GitHub. Revisa cada uno y restaura la versión del panel si es la correcta.</div></div>` : '') +
-    H.map((h, i) => `<article class="rcard">
-      <div class="rtop"><div class="rmeta"><span class="pill">${esc(h.cursoNombre || 'Sitio')}</span><span class="pill gray">${esc(nombreArchivo(h))}</span></div>
+    H.map((h, i) => `<article class="rcard r1" data-a="${window.areaCurso ? areaCurso(h.cursoNombre) : 'n'}">
+      <div class="rtop"><div class="rmeta"><span class="pill pc" data-a="${window.areaCurso ? areaCurso(h.cursoNombre) : 'n'}">${esc(h.cursoNombre || 'Sitio')}</span><span class="pill gray">${esc(nombreArchivo(h))}</span></div>
         <span class="rdate">subida manual: ${esc(fechaHora(h.fechaManual))}</span></div>
-      <div class="rgrid">
+      <div class="rgrid rcmp">
         <div class="rbox"><div class="k">Ahora en la web</div><div class="v">${esc(h.ahora)}</div></div>
+        <div class="rflecha" aria-hidden="true">→</div>
         <div class="rbox new"><div class="k">Versión del panel · ${esc(fechaHora(h.fechaPanel))}</div><div class="v">${esc(h.delPanel)}${h.distintas ? ` <span style="font-weight:500;opacity:.8">· ${h.distintas} pregunta${h.distintas > 1 ? 's' : ''} con cambios</span>` : ''}</div></div>
       </div>
       <div class="rfoot"><button class="rbtn primary" type="button" data-rest="${i}">Restaurar versión del panel</button></div>
