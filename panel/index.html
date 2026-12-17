@@ -2116,7 +2116,8 @@ E) Alternativa"></textarea>
   // Correo → Mensajes / Regalos: Regalos es una pestaña dentro de Correo; en el menú queda marcado Correo.
   // Un ayudante con el permiso «Regalos» solo ve Regalos.
   document.querySelectorAll('[data-cr]').forEach(b => b.addEventListener('click', () => {
-    const t = document.querySelector(`.tab[data-tab="${b.dataset.cr}"]`); if (t && !t.classList.contains('on')) t.click();
+    // Ojo: en Regalos el menú deja «on» también a Correo; por eso se mira si su pantalla está abierta, no la clase
+    const t = document.querySelector(`.tab[data-tab="${b.dataset.cr}"]`), sec = $('tab-' + b.dataset.cr); if (t && sec && sec.hidden) t.click();
   }));
   (() => {
     const tc = document.querySelector('.tab[data-tab="buzon"]'), tr = document.querySelector('.tab[data-tab="regalos"]');
