@@ -243,7 +243,7 @@ function pintarYape() {
         <label>Máximo por alumno al día <span>S/</span><input id="ypTopeDia" type="number" min="0" max="500" step="1" value="${+A.tope_dia || 0}"></label></div>
       <button class="btn-ghost" type="button" id="ypGuardarTope" style="justify-self:start">Guardar montos</button>
     </div>
-    <div class="rcard">
+    <div class="rcard" style="display:none">
       <div class="yp-sw"><h3>Revisar captura con IA</h3><button type="button" class="${A.ia ? 'on' : ''}" id="ypIa" aria-label="Revisar captura con IA"></button></div>
       <p>${A.ia ? 'Encendido: antes de aprobar sola una compra, la IA lee la captura (monto, código de seguridad, fecha, a quién se yapeó y N.º de operación). Si algo no coincide o la captura ya se usó, pasa a revisión.' : 'Apagado: las compras bajas se aprueban solas sin mirar la captura.'}</p>
       ${A.ia !== undefined ? `<div class="yp-md${A.ia_hoy ? ' ok' : ''}"><i></i>${A.ia_hoy ? A.ia_hoy + ' captura' + (A.ia_hoy === 1 ? '' : 's') + ' leída' + (A.ia_hoy === 1 ? '' : 's') + ' en 24 h' : 'Sin lecturas en 24 h'}</div>` : '<p>Falta correr <b>supabase/155-yape-lectura-ia.sql</b>.</p>'}

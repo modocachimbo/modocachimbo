@@ -24,7 +24,7 @@ const EQ_PERMISOS = [
     ['regalos', 'Regalos', 'Dar corazones, corazones infinitos, XP, rayos o ítems a un alumno por su ID'],
     ['descargas', 'Descargas PDF', 'Prender o apagar las descargas, sus límites, ver quién descargó qué y bloquear alumnos'],
     ['resenas', 'Reseñas', 'Publicar, ocultar, destacar y ordenar las reseñas de la app que dejan los alumnos'],
-    ['yape', 'Recargas Yape', 'Aprobar o rechazar pagos por Yape y registrar pagos a mano. Ojo: da planes y diamantes'],
+    ['yape', 'Tienda Premium (Yape)', 'Aprobar o rechazar pagos por Yape y registrar pagos a mano. Ojo: da planes y diamantes'],
     ['referidos', 'Referidos', 'Ver quién invitó a quién, cambiar los premios y anular referidos'],
     ['clanes', 'Clanes', 'Crear, editar y cerrar clanes y anular partidas de guerra'],
   ]],
