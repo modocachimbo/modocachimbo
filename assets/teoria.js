@@ -20,12 +20,12 @@
    [DATO] ¿Sabías que…?
    [GRÁFICO: tipo] … [/GRÁFICO]  (mismos gráficos que en las preguntas)
    [IMAGEN] https://…         → la línea de abajo es el pie
-   [FIGURA] glucosa           → figuras animadas: glucosa, enlace, trigliceridos
+   [FIGURA] glucosa           → figuras animadas: glucosa, enlace, trigliceridos, fotosintesis, fischer, haworth, anomeros, reserva, estructural (si va justo después de un bloque, se pone al lado)
    [LABORATORIO] lab-celula   → botón al simulador; abajo, el texto
    [ENTENDISTE] pregunta + A) B) C) + CLAVE + POR QUÉ
    --- bloques del kit (2026-12) ---
    [DEFINICIÓN] Término        → ORIGEN: del griego… (opcional) y párrafos
-   [COMPARA] Almidón vs Celulosa → una fila por línea: izquierda | derecha
+   [COMPARA] Título: A vs B   → (título opcional) una fila por línea: izquierda | derecha
    [TABLA] Título             → filas con | ; la 1.ª es el encabezado
    [CIFRAS]                   → una por línea: 4 | kcal por gramo
    [TRUCO] CHONPS             → abajo, qué significa
@@ -44,7 +44,7 @@
     'DEFINICIÓN': 'definicion', 'DEFINICION': 'definicion', 'COMPARA': 'compara', 'TABLA': 'tabla', 'CIFRAS': 'cifras',
     'TRUCO': 'truco', 'GLOSARIO': 'glosario', 'LÍNEA': 'linea', 'LINEA': 'linea', 'VF': 'vf'
   };
-  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos'];
+  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural'];
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
   var RX_OPC = /^\s*([A-Ea-e])\s*[\)\.]\s+(.+)$/;
 
@@ -128,10 +128,12 @@
       return { tipo: t, termino: b.resto, origen: org, parrafos: ps2 };
     }
     if (t === 'compara') {
-      var lados = (b.resto || '').split(/\s+vs\.?\s+/i), filas = L.filter(function (l) { return l.trim(); }).map(function (l) { return l.split('|').map(function (c) { return c.trim(); }); });
+      var tit = '', rr = b.resto || '', kk = rr.lastIndexOf(':');
+      if (kk > 0) { tit = rr.slice(0, kk).trim(); rr = rr.slice(kk + 1).trim(); }
+      var lados = rr.split(/\s+vs\.?\s+/i), filas = L.filter(function (l) { return l.trim(); }).map(function (l) { return l.split('|').map(function (c) { return c.trim(); }); });
       if (lados.length !== 2) errores.push('[COMPARA] escribe «A vs B» al lado (línea ' + n + ')');
       if (!filas.length) errores.push('[COMPARA] sin filas (línea ' + n + ')');
-      return { tipo: t, a: lados[0] || '', b: lados[1] || '', filas: filas };
+      return { tipo: t, titulo: tit, a: lados[0] || '', b: lados[1] || '', filas: filas };
     }
     if (t === 'tabla') {
       var fs = L.filter(function (l) { return l.trim() && !/^\s*\|?\s*:?-{2,}/.test(l); }).map(function (l) { return l.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|').map(function (c) { return c.trim(); }); });
