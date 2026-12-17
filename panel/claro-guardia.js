@@ -42,7 +42,7 @@
     if (!c || c.a < 0.5 || cs.visibility === 'hidden') return;
     var bg = fondo(el); if (!bg || lum(bg) < 0.45) return;   // solo textos sobre fondos claros
     var grande = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.5 && +cs.fontWeight >= 700);
-    var meta = grande ? 3 : 4.5;
+    var meta = grande ? 4 : 5;
     if (contraste(c, bg) >= meta) return;
     // Oscurece el mismo tono hasta que se lea
     var k = 1, n = c;
