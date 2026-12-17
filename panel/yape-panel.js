@@ -141,6 +141,20 @@ const YP_LLAVE = 'sb_publishable_clm6obUTs_391NA7FGG1YA_-eNuj7dU';
   .yp-av .yp-avtx { flex: 1; }
   .yp-ver { position: fixed; inset: 0; z-index: 200; background: rgba(5,4,12,.9); display: grid; place-items: center; padding: 16px; cursor: zoom-out; }
   .yp-ver img { display: block; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); width: auto; height: auto; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  /* Modelo 1 (igual que Reportes): franja por estado, etiquetas sólidas */
+  html .yp-card.r1y { --ca: #FFCD00; border-left: 6px solid var(--ca) !important; }
+  html .yp-card.r1y.aprobada { --ca: #16A82B; } html .yp-card.r1y.rechazada { --ca: #D42F2F; }
+  html .yp-card.r1y .yp-tag { display: inline-flex; align-items: center; gap: 4px; border: 0 !important; border-radius: 8px; padding: 4px 10px; font-size: 11.5px; }
+  html .yp-card.r1y .yp-tag svg { width: 12px; height: 12px; }
+  html .yp-card.r1y .yp-tag.revision, html .yp-card.r1y .yp-tag.esperando { background: #FFCD00 !important; color: #13322C !important; }
+  html .yp-card.r1y .yp-tag.aprobada { background: #16A82B !important; color: #fff !important; }
+  html .yp-card.r1y .yp-tag.rechazada { background: #D42F2F !important; color: #fff !important; }
+  html .yp-card.r1y .yp-tag.plan { background: #0A6EB4 !important; color: #fff !important; }
+  html .yp-card.r1y .yp-acc .rech { color: #D42F2F !important; }
+  html[data-modo="claro"] .yp-card.r1y .yp-monto { color: #13322C !important; }
+  html[data-modo="claro"] .yp-card.r1y .yp-cod span { background: #F3F4F6 !important; color: #1C1C1C !important; border: 1px solid #E2E4E8; }
+  html[data-modo="claro"] .yp-card.r1y .yp-avtx { background: #F7F8FA !important; border-color: #F7F8FA !important; color: #3A3A3A !important; }
+  html[data-modo="claro"] .yp-card.r1y .yp-cap { background-color: #F3F4F6 !important; border-color: #E2E4E8 !important; }
   @media (max-width: 560px) { .yp-card { grid-template-columns: 64px 1fr; } .yp-cap { width: 64px; height: 108px; } .yp-hora { margin-left: 0; width: 100%; } }`;
   document.head.appendChild(st);
 })();
@@ -297,11 +311,12 @@ function pintarYape() {
     cabeza = barra + (B && B.error ? `<div class="state-msg" style="color:#FFC800;padding:8px 0">${esc(B.error)}</div>` : '<div class="state-msg" style="padding:8px 0">Buscando en todas las compras…</div>');
   }
   if (!F.length) { caja.innerHTML = cabeza + `<div class="state-msg">${B && B.lista ? 'Ninguna compra coincide con «' + esc(q) + '» (busqué en todas).' : porMes ? (q ? 'Ninguna compra de ' + esc(ypMesNom(YP.mes).toLowerCase()) + ' coincide con «' + esc(q) + '».' : 'No hubo compras en ' + esc(ypMesNom(YP.mes).toLowerCase()) + '.') : q ? 'Ninguna de las últimas 80 compras coincide con «' + esc(q) + '». Búscalo en Alumnos y fichas.' : YP.ver === 'revision' ? 'No hay recargas por revisar.' : YP.ver === 'solas' ? 'No hay recargas aprobadas solas esta semana.' : YP.ver === 'rechazadas' ? 'No hay compras rechazadas.' : 'Aún no hay recargas.'}</div>`; return; }
-  const tarjeta = x => `<div class="rcard yp-card" data-id="${x.id}">
+  const YP_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg>';
+  const tarjeta = x => `<div class="rcard yp-card r1y ${esc(x.estado)}" data-id="${x.id}">
       <div class="yp-cap" data-cap="${esc(x.captura || '')}">${x.captura ? 'Cargando…' : 'Sin captura'}</div>
       <div class="yp-info">
         <div class="yp-l1"><span class="yp-monto">${ypSol(x.monto)} <small>→ ${x.plan ? esc(x.detalle || 'Plan') : (+x.diamantes).toLocaleString('es-PE') + ' diamantes'}</small></span>${x.plan ? '<span class="yp-tag plan">Plan</span>' : ''}
-          <span class="yp-tag ${x.estado}">${ypEst[x.estado] || x.estado}${x.como === 'auto' ? ' · verificada' : x.como === 'confianza' ? ' · sola' : x.como === 'ia' ? ' · IA' : x.como === 'admin' ? ' · por ti' : ''}</span>
+          <span class="yp-tag ${x.estado}">${x.estado === 'aprobada' ? YP_OK : ''}${ypEst[x.estado] || x.estado}${x.como === 'auto' ? ' · verificada' : x.como === 'confianza' ? ' · sola' : x.como === 'ia' ? ' · IA' : x.como === 'admin' ? ' · por ti' : ''}</span>
           <span class="yp-hora">#${x.id} · ${ypHora(x.creado)}</span></div>
         <div class="yp-al"><b>${esc(x.apodo || 'Sin apodo')}</b>${x.jid ? ' · ID ' + x.jid : ''} · ${esc(x.email || '')}</div>
         <div class="yp-al">Código de seguridad: <span class="yp-cod">${String(x.codigo || '').split('').map(d => '<span>' + esc(d) + '</span>').join('')}</span></div>

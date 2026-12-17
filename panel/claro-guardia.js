@@ -36,6 +36,7 @@
   }
   function arreglar(el) {
     if (!tieneTexto(el)) return;
+    if (el.closest('[data-mcg-no]')) return;   // colores de marca a propósito (p. ej. estrellas)
     // Lo arreglado antes se vuelve a medir (el elemento pudo cambiar de estado, p. ej. a elegido)
     if (el.dataset.mcg) { el.style.removeProperty('color'); delete el.dataset.mcg; }
     var cs = getComputedStyle(el), c = rgb(cs.color);
