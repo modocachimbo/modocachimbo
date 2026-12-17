@@ -599,19 +599,18 @@
   .cr-sub { display: flex; gap: 6px; margin: 0 0 18px; border-bottom: 2px solid #2A2346; }
   /* Menú agrupado: hijos ocultos en el lateral, pestañas arriba */
   .menu .tab.sub { display: none !important; }
-  .subtabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 22px 0 0; }
+  .subtabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 0 18px; }
   .subtabs[hidden] { display: none; }
   .stab { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 100px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text-dim); font: 800 14px/1.2 'Nunito', sans-serif; cursor: pointer; }
   .stab:hover { color: var(--text); }
   .stab.on { background: var(--accent); border-color: var(--accent); color: var(--sobre-lima); }
   .stab .badge { background: var(--amber); color: #111; border-radius: 100px; font: 900 11px/1.3 'Nunito', sans-serif; padding: 1px 7px; }
   .stab.on .badge { background: var(--sobre-lima); color: var(--accent); }
-  body.con-subtabs .page-head { padding-top: 14px; }
   html[data-modo="claro"] .stab { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
   html[data-modo="claro"] .stab:hover { border-color: #16A82B; }
   html[data-modo="claro"] .stab.on { background: #16A82B; border-color: #16A82B; color: #FFFFFF; }
   html[data-modo="claro"] .stab.on .badge { background: #FFFFFF; color: #16A82B; }
-  @media (max-width: 900px) { .subtabs { padding-top: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .stab { flex-shrink: 0; } }
+  @media (max-width: 900px) { .subtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .stab { flex-shrink: 0; } }
   .cr-sub-b { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; margin-bottom: -2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--text-dim); font: 900 14.5px Nunito, sans-serif; cursor: pointer; }
   .cr-sub-b svg { width: 18px; height: 18px; }
   .cr-sub-b.on { color: var(--text); border-bottom-color: var(--accent); }
@@ -2111,6 +2110,11 @@ E) Alternativa"></textarea>
     const nav = $('subTabs');
     const subs = activo ? activo.g.hijos.filter(h => !h.hidden && !SUB_FUERA.includes(h.dataset.tab)) : [];
     nav.hidden = subs.length < 2;
+    if (activo && !nav.hidden) { // va debajo del título grande de la sección
+      const sec = $('tab-' + (activo.on.dataset.tab === 'examen' ? 'subir' : activo.on.dataset.tab));
+      const ph = sec && sec.querySelector('.page-head');
+      if (ph) { if (ph.nextElementSibling !== nav) ph.after(nav); } else if (sec && sec.firstElementChild !== nav) sec.prepend(nav);
+    }
     document.body.classList.toggle('con-subtabs', !nav.hidden);
     nav.innerHTML = nav.hidden ? '' : subs.map(h => {
       const bd = h.querySelector('.badge[id]'), n = bd && !bd.hidden ? parseInt(bd.textContent, 10) || 0 : 0;
