@@ -11,7 +11,7 @@
    A) opción  B) opción  C) opción   (una por línea)
    CLAVE: B
    POR QUÉ: explicación que se muestra al final de la parte
-   [CONCEPTO] Título          → párrafos; **negrita**, ==resaltado==, $fórmula$
+   [CONCEPTO] Título          → párrafos; «- » viñeta, «-- » sub-viñeta; **negrita**, ==resaltado==, $fórmula$
    [FÓRMULA] $E = \rho g V$   → la línea de abajo es la nota
    [TARJETAS] Título          → una por línea: Nombre | detalle
    [ÁRBOL] Raíz               → una rama por línea: Nombre | detalle
@@ -44,7 +44,7 @@
     'DEFINICIÓN': 'definicion', 'DEFINICION': 'definicion', 'COMPARA': 'compara', 'TABLA': 'tabla', 'CIFRAS': 'cifras',
     'TRUCO': 'truco', 'GLOSARIO': 'glosario', 'LÍNEA': 'linea', 'LINEA': 'linea', 'VF': 'vf'
   };
-  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural'];
+  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento'];
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
   var RX_OPC = /^\s*([A-Ea-e])\s*[\)\.]\s+(.+)$/;
 
@@ -52,12 +52,13 @@
   function limpiar(l) { return String(l || '').replace(/\s+$/, ''); }
 
   function pregunta(b, n, errores) {
-    var preg = [], opciones = [], clave = null, explica = [], modo = 'preg';
+    var preg = [], opciones = [], clave = null, explica = [], modo = 'preg', fuente = '';
     if (b.resto) preg.push(b.resto);
     b.lineas.forEach(function (l) {
       var t = l.trim(), m;
       if (!t) { if (modo === 'explica') explica.push(''); return; }
       if ((m = t.match(/^CLAVE\s*:\s*([A-Ea-e])\b/i))) { clave = LETRAS.indexOf(m[1].toUpperCase()); modo = 'fin'; return; }
+      if ((m = t.match(/^FUENTE\s*:\s*(.+)$/i))) { fuente = m[1].trim(); return; }
       if ((m = t.match(/^POR\s*QU[EÉ]\s*:\s*(.*)$/i))) { if (m[1]) explica.push(m[1]); modo = 'explica'; return; }
       if (modo === 'explica') { explica.push(t); return; }
       if ((m = t.match(RX_OPC)) && modo !== 'fin') { opciones.push(m[2].trim()); modo = 'opc'; return; }
@@ -70,7 +71,7 @@
     if (opciones.length < 2) errores.push(nombre + ' necesita al menos 2 opciones (A) … B) …)' + donde);
     if (clave == null || clave < 0) errores.push(nombre + ' no tiene CLAVE: (por ejemplo CLAVE: B)' + donde);
     else if (clave >= opciones.length) errores.push(nombre + ': la CLAVE ' + LETRAS[clave] + ' no está entre las opciones' + donde);
-    return { tipo: b.tipo, pregunta: preg.join(' ').trim(), opciones: opciones, correcta: clave, explica: explica.join('\n').trim() };
+    return { tipo: b.tipo, pregunta: preg.join(' ').trim(), opciones: opciones, correcta: clave, explica: explica.join('\n').trim(), fuente: fuente };
   }
 
   function items(lineas) {
@@ -81,7 +82,12 @@
   }
   function parrafos(lineas) {
     var out = [], cur = [];
-    lineas.forEach(function (l) { if (l.trim()) cur.push(l.trim()); else if (cur.length) { out.push(cur.join(' ')); cur = []; } });
+    // Viñetas: «- texto» (y «-- texto» para una sub-viñeta) quedan como líneas sueltas
+    lineas.forEach(function (l) {
+      var t = l.trim();
+      if (/^(--|[-•])\s+/.test(t)) { if (cur.length) { out.push(cur.join(' ')); cur = []; } out.push(t.replace(/^•/, '-')); return; }
+      if (t) cur.push(t); else if (cur.length) { out.push(cur.join(' ')); cur = []; }
+    });
     if (cur.length) out.push(cur.join(' '));
     return out;
   }

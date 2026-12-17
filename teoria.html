@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .disp{font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.95}
 .hl{color:var(--lima)}
 b,strong{font-weight:900}
-mark{background:none;color:var(--lima);font-weight:900}
+mark{background:linear-gradient(transparent 52%,rgba(199,226,0,.38) 52%,rgba(199,226,0,.38) 92%,transparent 92%);color:#fff;font-weight:900;padding:0 2px}
 /* inicio del tema */
 .hero{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:linear-gradient(135deg,#1F1840,#151127);border:2px solid var(--b);border-bottom-width:5px;border-radius:24px;padding:18px;position:relative;overflow:hidden}
 .hero .num{color:var(--lima);font-size:22px}
@@ -107,6 +107,18 @@ html.mc-astra .globo{border-bottom-color:#FF4FA3}html.mc-astra .globo b{color:#F
 .nav button,.nav a{text-align:center;padding:13px;border-radius:16px;font:900 14px Nunito;text-transform:uppercase;border:2px solid #322B52;border-bottom-width:5px;color:#cfcfcf;background:#1F1936}
 .nav .p{background:var(--lima);color:#151A03;border-color:var(--lima);border-bottom-color:#8fa300}
 .nav button:disabled{opacity:.35}
+/* viñetas (2026-12-17) */
+@media(min-width:900px){.tjs.n6,.tjs.n9{grid-template-columns:repeat(3,1fr)}.tjs.n4,.tjs.n8{grid-template-columns:repeat(4,1fr)}}
+.tj small{font-size:13px}
+@media(min-width:900px){.flips.n6,.flips.n9{grid-template-columns:repeat(3,1fr)}.flips.n4,.flips.n8{grid-template-columns:repeat(4,1fr)}}
+.vi{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:7px}
+.vi li{position:relative;padding-left:24px;font-size:15.5px;line-height:1.5;font-weight:700;color:#e9e6ff}
+.vi li::before{content:'';position:absolute;left:5px;top:.5em;width:9px;height:9px;border-radius:3px;background:var(--lima);transform:rotate(45deg)}
+.vi li.sub{margin-left:22px;font-size:14.5px;color:#cfc9ec}
+.vi li.sub::before{background:none;border:2px solid #8b84b3;border-radius:50%;transform:none;width:7px;height:7px}
+.vi li b{color:#fff}
+.ver .vi li{animation:sube .4s ease both;animation-delay:calc(var(--i) * .07s)}
+.blk p+.vi{margin-top:6px}
 /* RUTA (2026-12-17): pasos numerados en cuadros unidos por una línea; mapa de la parte a la izquierda en PC */
 .lienzo{display:grid;gap:14px}
 .mapa{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:-4px 0 2px}
@@ -343,6 +355,17 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // **negrita**, ==resaltado== (lima); las fórmulas $…$ las dibuja KaTeX después
   function tx(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\n/g, '<br>'); }
+  // Párrafos y viñetas («- » y «-- »), las viñetas aparecen una tras otra
+  function pars(ps) {
+    var H = '', ul = '', k = 0;
+    ps.forEach(function (x) {
+      var m = /^(--|-)\s+(.*)$/.exec(x);
+      if (m) { ul += '<li' + (m[1] === '--' ? ' class="sub"' : '') + ' style="--i:' + (k++) + '">' + tx(m[2]) + '</li>'; return; }
+      if (ul) { H += '<ul class="vi">' + ul + '</ul>'; ul = ''; }
+      H += '<p>' + tx(x) + '</p>';
+    });
+    return H + (ul ? '<ul class="vi">' + ul + '</ul>' : '');
+  }
   function son(n) { try { if (window.MCSonido && MCSonido[n]) MCSonido[n](); } catch (e) {} }
   function buho(c) { return 'assets/buho/disfraces/' + (window.MCAuth && MCAuth.mascota ? MCAuth.mascota() : 'nova') + '-' + AREA + '-' + c + '.webp'; }
   function av() { return BORRADOR ? (window.__avBorrador = window.__avBorrador || {}) : MCTeoria.avance(CURSO, COD); }
@@ -468,6 +491,14 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
       for (i = 0; i < 9; i++) s += '<g' + ap(2.1 + .07 * i) + '><path d="M' + (20 + i * 46) + ' 178 l12 -9 h18 l12 9 l-12 9 h-18z" fill="#FF9600" fill-opacity=".2" stroke="#FF9600" stroke-width="2.5"/><text x="' + (41 + i * 46) + '" y="182" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="10" fill="#FFC87A">N</text></g>';
       return s + '</svg>';
     },
+    reconocimiento: function () {
+      function tubo(x, ini, fin, nom, res, d) {
+        return '<g transform="translate(' + x + ' 20)"><path d="M-18 0 V112 a18 18 0 0 0 36 0 V0" fill="none" stroke="#EEEAF7" stroke-width="3"/>' +
+          '<path d="M-15 50 V112 a15 15 0 0 0 30 0 V50 Z" fill="' + ini + '"/><path d="M-15 50 V112 a15 15 0 0 0 30 0 V50 Z" fill="' + fin + '"' + ap(d) + '/>' +
+          '<text y="158" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="13" fill="#EEEAF7">' + nom + '</text><text y="176" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="11" fill="#A99FC8"' + ap(d) + '>' + res + '</text></g>';
+      }
+      return '<svg viewBox="0 0 440 190" role="img" aria-label="Reacciones de reconocimiento de glúcidos">' + tubo(80, '#1C6FF6', '#C0392B', 'Fehling', 'azul → rojo ladrillo', 1) + tubo(220, '#1C9BF6', '#D35400', 'Benedict', 'azul → rojo naranja', 1.6) + tubo(360, '#E6B422', '#3B1F6B', 'Lugol', 'amarillo → azul violeta', 2.2) + '</svg>';
+    },
     trigliceridos: function () {
       var s = '<svg viewBox="0 0 440 200" role="img" aria-label="Glicerol unido a tres ácidos grasos">';
       s += '<g' + ap(0) + '><rect x="30" y="30" width="70" height="140" rx="14" fill="#FF9600" fill-opacity=".18" stroke="#FF9600" stroke-width="4"/><text x="65" y="105" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="13" fill="#FFC87A">Glicerol</text></g>';
@@ -499,16 +530,16 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
     }).join('');
   }
   function bloque(b, i, n) {
-    if (b.tipo === 'ojo') return '<div class="blk ojo">' + et('!', 'Ojo, cae en el examen') + b.parrafos.map(function (x) { return '<p>' + tx(x) + '</p>'; }).join('') + '</div>';
-    if (b.tipo === 'dato') return '<div class="blk dato">' + et('i', '¿Sabías que…?') + b.parrafos.map(function (x) { return '<p>' + tx(x) + '</p>'; }).join('') + '</div>';
+    if (b.tipo === 'ojo') return '<div class="blk ojo">' + et('!', 'Ojo, cae en el examen') + pars(b.parrafos) + '</div>';
+    if (b.tipo === 'dato') return '<div class="blk dato">' + et('i', '¿Sabías que…?') + pars(b.parrafos) + '</div>';
     if (b.tipo === 'check' || b.tipo === 'enganche') {
       var id = b.tipo === 'enganche' ? 'e' : String(i), r = (av().res || {})[CUR + '-' + id], ya = r == null ? null : r;
-      return '<div class="blk" data-check="' + id + '">' + et('?', b.tipo === 'enganche' ? 'Pregunta de la lección' : '¿Entendiste?') + '<div class="check"><img src="' + buho('pensativo') + '" alt=""><div><div class="q">' + tx(b.pregunta) + '</div>' +
+      return '<div class="blk" data-check="' + id + '">' + et('?', b.fuente ? 'Pregunta de examen · ' + b.fuente : b.tipo === 'enganche' ? 'Pregunta de la lección' : '¿Entendiste?') + '<div class="check"><img src="' + buho('pensativo') + '" alt=""><div><div class="q">' + tx(b.pregunta) + '</div>' +
         pregBtns(b, ya, b.correcta) + '</div></div><div class="fb' + (ya == null ? '' : ya === b.correcta ? ' si' : ' no') + '">' + (ya == null ? '' : (ya === b.correcta ? '<b>¡Bien!</b> ' : '<b>Casi.</b> ') + tx(b.explica || '')) + '</div></div>';
     }
-    if (b.tipo === 'concepto') return '<div class="blk">' + et(n, b.titulo) + b.parrafos.map(function (x) { return '<p>' + tx(x) + '</p>'; }).join('') + '</div>';
+    if (b.tipo === 'concepto') return '<div class="blk">' + et(n, b.titulo) + pars(b.parrafos) + '</div>';
     if (b.tipo === 'formula') return '<div class="blk">' + et(n, 'Fórmula') + '<div class="formula">' + tx(b.f) + (b.nota ? '<small>' + tx(b.nota) + '</small>' : '') + '</div></div>';
-    if (b.tipo === 'tarjetas') return '<div class="blk">' + et(n, b.titulo || 'Recuerda') + '<div class="tjs">' + b.items.map(function (t, k) { return '<div class="tj" style="--c:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.12 * k) + 's"><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + tx(t.d) + '</small>' : '') + '</div>'; }).join('') + '</div></div>';
+    if (b.tipo === 'tarjetas') return '<div class="blk">' + et(n, b.titulo || 'Recuerda') + '<div class="tjs n' + b.items.length + '">' + b.items.map(function (t, k) { return '<div class="tj" style="--c:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.12 * k) + 's"><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + tx(t.d) + '</small>' : '') + '</div>'; }).join('') + '</div></div>';
     if (b.tipo === 'arbol') return '<div class="blk">' + et(n, 'Clasificación') + '<div class="arbol"><span class="raiz">' + tx(b.raiz) + '</span><div class="ramas n' + b.items.length + '">' + b.items.map(function (t, k) { return '<div class="tj" style="--c:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.5 + .15 * k) + 's"><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + tx(t.d) + '</small>' : '') + '</div>'; }).join('') + '</div></div></div>';
     if (b.tipo === 'pasos') return '<div class="blk">' + et(n, b.titulo || 'Paso a paso') + '<div class="pasos-l">' + b.items.map(function (t) { return '<div><span>' + tx(t.d ? t.t + ': ' + t.d : t.t) + '</span></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'grafico') {
@@ -517,12 +548,12 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
     }
     if (b.tipo === 'imagen') return '<div class="blk">' + et(n, 'Míralo') + '<div class="img"><img src="' + esc(b.src) + '" alt="" loading="lazy"></div>' + (b.pie ? '<div class="pie">' + tx(b.pie) + '</div>' : '') + '</div>';
     if (b.tipo === 'figura') return '<div class="blk">' + et(n, 'Míralo') + (FIG[b.figura] ? '<div class="fig">' + FIG[b.figura]() + '</div>' : '') + (b.pie ? '<div class="pie">' + tx(b.pie) + '</div>' : '') + '</div>';
-    if (b.tipo === 'definicion') return '<div class="blk">' + et(n, 'Definición') + '<div class="defi"><span class="term">' + tx(b.termino) + '</span>' + (b.origen ? '<span class="etim">' + tx(b.origen) + '</span>' : '') + '</div>' + b.parrafos.map(function (x) { return '<p>' + tx(x) + '</p>'; }).join('') + '</div>';
+    if (b.tipo === 'definicion') return '<div class="blk">' + et(n, 'Definición') + '<div class="defi"><span class="term">' + tx(b.termino) + '</span>' + (b.origen ? '<span class="etim">' + tx(b.origen) + '</span>' : '') + '</div>' + pars(b.parrafos) + '</div>';
     if (b.tipo === 'compara') return '<div class="blk">' + et(n, b.titulo || 'Compara') + '<div class="vs"><div class="lado" style="--c:var(--azul)"><b>' + tx(b.a) + '</b><ul>' + b.filas.map(function (f) { return '<li>' + tx(f[0] || '') + '</li>'; }).join('') + '</ul></div><span class="x">VS</span><div class="lado" style="--c:var(--rosa)"><b>' + tx(b.b) + '</b><ul>' + b.filas.map(function (f) { return '<li>' + tx(f[1] || '') + '</li>'; }).join('') + '</ul></div></div></div>';
     if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
     if (b.tipo === 'cifras') return '<div class="blk">' + et(n, b.titulo || 'Cifras clave') + '<div class="cifras">' + b.items.map(function (t, k) { return '<div class="cifra" style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
-    if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + b.parrafos.map(function (x) { return '<p class="mne-p">' + tx(x) + '</p>'; }).join('') + '</div>';
-    if (b.tipo === 'glosario') return '<div class="blk">' + et(n, b.titulo || 'Glosario · toca para girar') + '<div class="flips">' + b.items.map(function (t, k) { return '<button class="flip" style="--c:' + COLORES[k % COLORES.length] + '"><div><div class="a">' + tx(t.t) + '<small>toca</small></div><div class="r">' + tx(t.d) + '</div></div></button>'; }).join('') + '</div></div>';
+    if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
+    if (b.tipo === 'glosario') return '<div class="blk">' + et(n, b.titulo || 'Glosario · toca para girar') + '<div class="flips n' + b.items.length + '">' + b.items.map(function (t, k) { return '<button class="flip" style="--c:' + COLORES[k % COLORES.length] + '"><div><div class="a">' + tx(t.t) + '<small>toca</small></div><div class="r">' + tx(t.d) + '</div></div></button>'; }).join('') + '</div></div>';
     if (b.tipo === 'linea') return '<div class="blk">' + et(n, b.titulo || 'Línea de tiempo') + '<div class="linea">' + b.items.map(function (t, k) { return '<div style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'vf') return '<div class="blk">' + et('?', 'Verdadero o falso') + b.items.map(function (t, k) { return '<div class="vf" data-v="' + (t.v ? 1 : 0) + '"><div class="vf-f"><span>' + tx(t.t) + '</span><div class="bb"><button class="vfb" data-r="1">V</button><button class="vfb" data-r="0">F</button></div></div>' + (t.d ? '<small class="vf-d">' + tx(t.d) + '</small>' : '') + '</div>'; }).join('') + '</div>';
     if (b.tipo === 'laboratorio') return '<div class="blk lab">' + et(n, 'Pruébalo tú') + (b.texto ? '<p>' + tx(b.texto) + '</p>' : '<p>Juega con el simulador y mira cómo cambia.</p>') + '<a href="lab-' + esc(b.sim) + '.html">' + MATRAZ + 'Abrir en el Laboratorio</a></div>';
