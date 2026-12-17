@@ -49,26 +49,110 @@
     });
   });
 
-  // Correo y contraseña (cuentas creadas a mano, como la de los revisores de Google Play)
-  var bvCorreo = $('bvCorreo');
+  // Correo: «Entrar con correo» cambia la tarjeta al formulario con pestañas Entrar / Crear cuenta.
+  // El botón atrás del celular vuelve a la tarjeta inicial.
+  var bvCorreo = $('bvCorreo'), bvInicio = $('bvInicio'), bvBtn = $('bvCorreoBtn'), bvModo = 'entrar';
+  function bvAviso(t, ok) { bvMsg.textContent = t; bvMsg.classList.toggle('ok', !!ok); bvMsg.classList.toggle('show', !!t); }
+  function bvVista(correo) {
+    bvInicio.hidden = correo; bvCorreo.hidden = !correo; bvAviso('');
+    if (correo) setTimeout(function () { $(bvModo === 'crear' ? 'bvCorreoNombre' : 'bvCorreoMail').focus(); }, 50);
+  }
+  function bvPestana(m) {
+    bvModo = m; bvAviso('');
+    bvCorreo.classList.toggle('crear', m === 'crear');
+    [].forEach.call(bvCorreo.querySelectorAll('.bv-tabs button'), function (t) { var on = t.dataset.bv === m; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+    $('bvCorTit').innerHTML = m === 'crear' ? 'Crea tu <span class="accent">cuenta</span>' : 'Entra a tu <span class="accent">cuenta</span>';
+    $('bvCorSub').textContent = m === 'crear' ? 'Gratis. Empieza a practicar en 1 minuto.' : 'Con el correo con que te registraste.';
+    $('bvCorreoClave').setAttribute('autocomplete', m === 'crear' ? 'new-password' : 'current-password');
+    $('bvCorreoClave').placeholder = m === 'crear' ? 'Contraseña (mín. 6)' : 'Contraseña';
+    bvBtn.textContent = m === 'crear' ? 'Crear cuenta' : 'Entrar';
+  }
   $('bvCorreoAbrir').addEventListener('click', function () {
-    bvCorreo.hidden = !bvCorreo.hidden;
-    if (!bvCorreo.hidden) $('bvCorreoMail').focus();
+    bvVista(true);
+    try { history.pushState({ bvCorreo: 1 }, ''); } catch (e) {}
+  });
+  window.addEventListener('popstate', function () { if (!bvCorreo.hidden) bvVista(false); });
+  [].forEach.call(bvCorreo.querySelectorAll('.bv-tabs button'), function (t) { t.addEventListener('click', function () { bvPestana(t.dataset.bv); }); });
+  $('bvOjo').addEventListener('click', function () {
+    var c = $('bvCorreoClave'), ver = c.type === 'password';
+    c.type = ver ? 'text' : 'password';
+    this.classList.toggle('ver', ver);
+    this.setAttribute('aria-label', ver ? 'Ocultar contraseña' : 'Mostrar contraseña');
+  });
+  $('bvGoogle2').addEventListener('click', function () { bvGoogle.click(); });
+  $('bvOlvide').addEventListener('click', function () {
+    var mail = $('bvCorreoMail').value.trim(), b = this;
+    if (!/^\S+@\S+\.\S+$/.test(mail)) { bvAviso('Escribe tu correo arriba y vuelve a tocar «¿Olvidaste tu contraseña?».'); $('bvCorreoMail').focus(); return; }
+    b.disabled = true;
+    MCAuth.recuperarClave(mail).then(function (r) {
+      if (r && r.error) throw r.error;
+      bvAviso('Te enviamos un correo a ' + mail + ' para crear una nueva contraseña. Revisa también Spam.', true);
+    }).catch(function () { bvAviso('No se pudo enviar el correo. Espera un minuto e inténtalo otra vez.'); })
+      .then(function () { b.disabled = false; });
   });
   bvCorreo.addEventListener('submit', function (e) {
     e.preventDefault();
-    var b = $('bvCorreoBtn');
-    b.disabled = true; b.textContent = 'Entrando…';
-    bvMsg.classList.remove('show');
-    MCAuth.entrarClave($('bvCorreoMail').value.trim(), $('bvCorreoClave').value).then(function (r) {
+    var mail = $('bvCorreoMail').value.trim(), clave = $('bvCorreoClave').value, nombre = $('bvCorreoNombre').value.trim();
+    if (bvModo === 'crear' && nombre.length < 2) { bvAviso('Escribe tu nombre.'); $('bvCorreoNombre').focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(mail)) { bvAviso('Escribe un correo válido.'); $('bvCorreoMail').focus(); return; }
+    if (clave.length < 6) { bvAviso('La contraseña debe tener al menos 6 letras o números.'); $('bvCorreoClave').focus(); return; }
+    var txt = bvBtn.textContent;
+    bvBtn.disabled = true; bvBtn.textContent = bvModo === 'crear' ? 'Creando…' : 'Entrando…';
+    bvAviso('');
+    if (bvModo === 'crear') {
+      MCAuth.crearCuenta(nombre, mail, clave).then(function (r) {
+        if (r && r.error) throw r.error;
+        if (r && r.data && r.data.session) { location.reload(); return; }
+        // Correo ya registrado: Supabase responde sin error pero sin identidades
+        if (r && r.data && r.data.user && r.data.user.identities && !r.data.user.identities.length) throw { message: 'already registered' };
+        bvBtn.disabled = false; bvBtn.textContent = txt;
+        bvAviso('¡Listo! Te enviamos un correo a ' + mail + '. Ábrelo y toca el enlace para activar tu cuenta (revisa también Spam).', true);
+      }).catch(function (er) {
+        bvBtn.disabled = false; bvBtn.textContent = txt;
+        var m = (er && er.message) || '';
+        bvAviso(/already|registered|exists/i.test(m) ? 'Ese correo ya tiene cuenta. Ve a «Entrar» o entra con Google.'
+          : /signups? not allowed|disabled/i.test(m) ? 'Por ahora no se pueden crear cuentas con correo. Entra con Google.'
+          : /rate|seconds/i.test(m) ? 'Espera un minuto e inténtalo otra vez.'
+          : 'No se pudo crear la cuenta. Revisa tu conexión e inténtalo otra vez.');
+      });
+      return;
+    }
+    MCAuth.entrarClave(mail, clave).then(function (r) {
       if (r && r.error) throw r.error;
       location.reload();
-    }).catch(function () {
-      b.disabled = false; b.textContent = 'Entrar';
-      bvMsg.textContent = 'Correo o contraseña incorrectos. Si eres alumno, entra con Google.';
-      bvMsg.classList.add('show');
+    }).catch(function (er) {
+      bvBtn.disabled = false; bvBtn.textContent = txt;
+      bvAviso(/not confirmed/i.test((er && er.message) || '') ? 'Primero confirma tu cuenta con el enlace que te llegó al correo.' : 'Correo o contraseña incorrectos.');
     });
   });
+
+  // Volvió del enlace «Olvidé mi contraseña» (auth.js marca mc_nueva_clave): pide la nueva
+  function nuevaClave() {
+    try { if (sessionStorage.getItem('mc_nueva_clave') !== '1' || document.getElementById('mcNuevaClave')) return; } catch (e) { return; }
+    var o = document.createElement('div');
+    o.id = 'mcNuevaClave';
+    o.setAttribute('style', 'position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:18px;background:rgba(7,5,15,.75);backdrop-filter:blur(6px)');
+    o.innerHTML = '<form style="width:100%;max-width:380px;padding:24px 20px;border-radius:22px;background:#1a1336;border:1px solid rgba(255,255,255,.12);color:#fff;font-family:Nunito,system-ui,sans-serif;text-align:center">' +
+      '<h2 style="font:800 22px Sora,sans-serif;margin:0 0 6px">Nueva contraseña</h2><p style="color:#bdb6dd;font-size:14px;margin:0 0 16px">Escríbela para entrar la próxima vez.</p>' +
+      '<input type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6" style="width:100%;box-sizing:border-box;height:50px;padding:0 14px;border-radius:14px;border:1px solid #C6E000;background:rgba(0,0,0,.3);color:#fff;font:600 15px Nunito,sans-serif">' +
+      '<p class="nc-msg" style="min-height:18px;font-size:13px;color:#ff9a9a;margin:8px 0"></p>' +
+      '<button style="width:100%;height:50px;border:0;border-radius:14px;background:linear-gradient(180deg,#d4ef1a,#a9c400);color:#14210a;font:800 16px Nunito,sans-serif">Guardar</button></form>';
+    document.body.appendChild(o);
+    var f = o.querySelector('form'), inp = o.querySelector('input'), msg = o.querySelector('.nc-msg'), b = o.querySelector('button');
+    inp.focus();
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (inp.value.length < 6) { msg.textContent = 'Debe tener al menos 6 letras o números.'; return; }
+      b.disabled = true;
+      MCAuth.cambiarClave(inp.value).then(function (r) {
+        if (r && r.error) throw r.error;
+        try { sessionStorage.removeItem('mc_nueva_clave'); } catch (e2) {}
+        o.remove();
+      }).catch(function () { b.disabled = false; msg.textContent = 'No se pudo guardar. Inténtalo otra vez.'; });
+    });
+  }
+  window.addEventListener('mc-nueva-clave', nuevaClave);
+  nuevaClave();
 
   // Solo rutas internas del sitio (evita mandar a otra web)
   function destino() {

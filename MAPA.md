@@ -4,7 +4,7 @@
 Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 
 ## Páginas (raíz)
-- index.html — Inicio (lógica en assets/inicio.js)
+- index.html — Inicio (lógica en assets/inicio.js). Sin sesión: bienvenida en una pantalla (logo + tarjeta de vidrio; PC en 2 mitades) con formulario de correo Entrar / Crear cuenta / Olvidé contraseña
 - perfil.html — Mi perfil · amigos.html — Amigos · coleccion.html — Mi colección
 - tienda.html — Tienda (diamantes, skins; Mis compras con Mi plan y aviso de renovar) · precios.html — Planes Premium · yape.html — Recarga Yape
 - descargas.html — Descargas PDF · biblioteca.html — Biblioteca
@@ -51,7 +51,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/arcade-valle.js — Arcade · Mapa de niveles sobre un fondo pintado ("valle")
 - assets/area-ordinario.js — Página del área en modo Ordinario (beta): areas/<area>.html?mod=ordinario
 - assets/areas.css — color por área en páginas de área y curso; al final, modo claro de la página de cada curso (<curso>/index.html y la plantilla leen mc-modo-beta); en la página de cada curso arriba solo Volver y la casita (sin corazones, racha, Correo ni perfil); claro también en elegir ciclo (.years-grid) y temario (.tema-list) y página del tema en modo estudio (#qlist: teoría, preguntas, claves, reportes, siguiente tema) y práctica (quiz.html, #startScreen: inicio con búho, preguntas, final)
-- assets/auth.js — Cuentas de alumnos (Supabase)
+- assets/auth.js — Cuentas de alumnos (Supabase): Google, correo+clave, crearCuenta, recuperarClave/cambiarClave (evento PASSWORD_RECOVERY → mc_nueva_clave)
 - assets/avance.js — Avance del temario (Libros)
 - assets/buzon.js — Buzón (estilo correo de juego): sobre siempre cerrado (rombo rojo solo si hay algo sin abrir o por recoger) junto a corazones y XP en todas las páginas con .mcu-user; ventana estilo correo de juego (sobres cerrado/abierto con paquetito si trae premio, rombo rojo de «Nuevo» (como en el inicio) = sin abrir o sin recoger, carta clara con clip y fichas de premio, «Obtener», franja «¡Felicidades!» de lado a lado de la pantalla con el fondo difuminado y bordes con rayas diagonales lima/morado como el papel de la carta que corren (arriba →, abajo ←), como la captura de Liseth (fichas cuadradas con su barrita de color; entra de izquierda a derecha, premios uno tras otro) al recoger; «Vence en X días» en los que tienen premio sin reclamar (rojo los últimos 3; un plan comprado sale «Por activar», no vence y su ficha es un pase tipo tarjeta: Amatista morado, Leyenda negro con lima y oro); pestaña vacía = búho al centro) con pestañas Avisos (Panel → Buzón) y Sistema (regalos, compras, premios); Recoger / Borrar leídos; lo carga auth.js; modo claro (html[data-modo="claro"], bloque al final de css(): blanco, verde hoja, carta con rayas verde/amarillo); SQL 202; la ventana es .mcb[role="dialog"] (el búho también usa la clase .mcb)
 - assets/candado.js — Candados de los paquetes
@@ -76,7 +76,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/frases.js — Frase del día en el saludo del inicio
 - assets/guardia.js — Páginas solo para alumnos con sesión
 - assets/guerra-emblema.js — Emblema de la Guerra de clanes (dibujo propio)
-- assets/inicio.js — Inicio (index.html)
+- assets/inicio.js — Inicio (index.html); bienvenida: pestañas Entrar/Crear cuenta, ojo de contraseña, ventana «Nueva contraseña»
 - assets/intro.js — Intro animada al abrir la app (logo, rayos, barra; ~2 s, 1 vez por apertura, solo en la app; ?intro=1 la fuerza). La carga index.html
 - assets/lab-catalogo.js — Catálogo del Laboratorio
 - assets/lab-mate.css — Laboratorio · Simuladores de Matemática (lab-funciones, lab-trigo, lab-triangu
