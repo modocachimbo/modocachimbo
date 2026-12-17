@@ -32,6 +32,7 @@ const BZ_REGALO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
   .bz-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 22px; align-items: start; }
   @media (max-width: 980px) { .bz-grid { grid-template-columns: 1fr; } }
   .bz-card { border: 2px solid #2A2346; border-radius: 18px; background: var(--surface); padding: 6px 18px 18px; }
+  [data-bztab] { cursor: pointer; }
   .bz-seg { display: flex; flex-wrap: wrap; gap: 8px; }
   .bz-seg button { padding: 9px 14px; border-radius: 12px; border: 2px solid #2A2346; background: #0c0a16; color: var(--text-dim); font: 800 13.5px Nunito, sans-serif; cursor: pointer; }
   .bz-seg button.on { border-color: var(--accent); color: var(--text); background: rgba(198,224,0,.1); }
@@ -227,7 +228,7 @@ function bzRefrescar(sinCant) {
   env.textContent = BZ.seguro ? (BZ.para === 'todos' ? '¿Seguro? Enviar a TODOS' : '¿Seguro? Enviar') : 'Enviar';
   // Vista previa
   const P = BZ_PREMIOS[BZ.premio], tit = $('bzTit').value.trim(), tx = $('bzTx').value, en = $('bzEnlace').value.trim();
-  $('bzPrev').innerHTML = `<div class="bz-prev-cab disp"><span class="${BZ.tab === 'aviso' ? 'on' : ''}">Avisos</span><span class="${BZ.tab === 'sistema' ? 'on' : ''}">Sistema</span><em>Correo</em></div>
+  $('bzPrev').innerHTML = `<div class="bz-prev-cab disp"><span class="${BZ.tab === 'aviso' ? 'on' : ''}" data-bztab="aviso" role="button" tabindex="0">Avisos</span><span class="${BZ.tab === 'sistema' ? 'on' : ''}" data-bztab="sistema" role="button" tabindex="0">Sistema</span><em>Correo</em></div>
     <div class="bz-prev-hint">Así lo ve el alumno</div>
     <div class="bz-carta">${BZ_CLIP}<h3 class="disp">${bzEsc(tit || 'Título del mensaje')}</h3>
     <div class="de">De: <b>Modo Cachimbo</b> · Ahora${bzTrae() ? ` · <i>Vence en ${BZ.dias} días</i>` : ''}</div>
@@ -295,6 +296,8 @@ async function bzCargarEnviados() {
   }).join('');
 }
 
+// Las pestañas de la vista previa también cambian la pestaña del correo
+document.addEventListener('click', e => { const t = e.target.closest('[data-bztab]'); if (!t) return; BZ.tab = t.dataset.bztab; BZ.seguro = false; bzRefrescar(); });
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-bz-quitar]'); if (!b) return;
   if (b.dataset.seguro !== '1') { b.dataset.seguro = '1'; b.textContent = '¿Quitar del Correo?'; b.style.color = '#FF6E6E'; return; }

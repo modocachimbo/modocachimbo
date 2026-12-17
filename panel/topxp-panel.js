@@ -83,7 +83,7 @@ async function cargarTopXp() {
   const lunes = simLunes(TXP.dia);
   const dom = new Date(lunes + 'T12:00:00'); dom.setDate(dom.getDate() + 6);
   const esta = lunes === simLunes(null);
-  $('txpSemana').textContent = 'Semana del ' + simCorta(lunes) + ' al ' + simCorta(simIso(dom)) + (esta ? ' (esta semana)' : '') + ' · XP ganado respondiendo en Práctica, Vocabulario, Flashcards, Duelos y Simulacro.';
+  $('txpSemana').textContent = 'Semana ' + simCorta(lunes) + ' – ' + simCorta(simIso(dom)) + (esta ? ' (esta semana)' : '') + ' · XP ganado respondiendo.';
   $('txpSig').disabled = esta;
   let cliente;
   try { cliente = await MCAuth.listo; }
@@ -129,7 +129,7 @@ async function cargarRevision() {
   const lunes = simLunes(TXP.dia);
   const dom = new Date(lunes + 'T12:00:00'); dom.setDate(dom.getDate() + 6);
   const esta = lunes === simLunes(null);
-  $('txpSemana').textContent = 'Semana del ' + simCorta(lunes) + ' al ' + simCorta(simIso(dom)) + (esta ? ' (esta semana)' : '') + ' · Lo que ganaron frente a lo que de verdad hicieron.';
+  $('txpSemana').textContent = 'Semana ' + simCorta(lunes) + ' – ' + simCorta(simIso(dom)) + (esta ? ' (esta semana)' : '') + ' · lo que ganaron frente a lo que hicieron.';
   $('txpSig').disabled = esta;
   let cliente;
   try { cliente = await MCAuth.listo; }
