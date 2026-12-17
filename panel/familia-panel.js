@@ -45,7 +45,7 @@ const FAM_BASE = {
   .fam-tabs button { padding: 9px 18px; border-radius: 99px; border: 1.5px solid rgba(255,255,255,.12); background: transparent; color: inherit; font: 800 14px Nunito, sans-serif; cursor: pointer; }
   .fam-tabs button.on { background: #C6E000; border-color: #C6E000; color: #151A03; }
   #famBody[data-ft="proyecto"] [data-ft]:not([data-ft="proyecto"]), #famBody[data-ft="ceo"] [data-ft]:not([data-ft="ceo"]), #famBody[data-ft="cachimbos"] [data-ft]:not([data-ft="cachimbos"]) { display: none !important; }
-  #famBody textarea.inp { resize: vertical; font-family: inherit; line-height: 1.45; min-height: 84px; }
+  #famBody textarea.inp { resize: vertical; font-family: inherit; line-height: 1.45; min-height: 84px; overflow: hidden; }
   .fam-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .fam-tres { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; gap: 8px; margin-top: 8px; }
   .fam-ceo { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -339,7 +339,16 @@ function pintarFamilia() {
     </div>
 `;
   famEventos();
+  famCrecer();
 }
+// Textos largos: el cuadro crece con el texto (sin barra de desplazamiento)
+function famCrecer() {
+  requestAnimationFrame(() => document.querySelectorAll('#famBody textarea.inp').forEach(t => {
+    if (!t.offsetParent) return; t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px';
+  }));
+}
+document.addEventListener('input', e => { if (e.target.matches && e.target.matches('#famBody textarea.inp')) famCrecer(); });
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#famBody, [data-tab="familia"], [data-ir="familia"]')) setTimeout(famCrecer, 30); });
 
 // Sin foto: Nova o Astra (como en familia.html: si no se elige, van alternando)
 function famBuho(x, i) { const b = x.buho === 'astra' || x.buho === 'nova' ? x.buho : (i % 2 ? 'astra' : 'nova'); return '../assets/familia/buho-' + b + '.webp'; }
