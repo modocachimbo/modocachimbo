@@ -27,6 +27,14 @@ const ALU = { lista: [], cargado: false, extras: [] };
   .al-rg svg { stroke: #fff; }
   .al-rg:hover { border-color: var(--accent); }
   .al-nv b { font-size: 16px; }
+  html[data-modo="claro"] .al-tabla th { background: #F7F8FA !important; color: #555 !important; }
+  html[data-modo="claro"] .al-tabla tbody tr:hover td { background: #F3FBF4 !important; }
+  html[data-modo="claro"] .al-tabla td { border-bottom-color: #EEF0F2 !important; }
+  html[data-modo="claro"] .al-quien b { font-weight: 800; color: #13322C !important; }
+  html[data-modo="claro"] .al-rg { border-color: #D5D9DE !important; background: #fff !important; }
+  html[data-modo="claro"] .al-rg svg { stroke: #16A82B !important; }
+  html[data-modo="claro"] .al-rg:hover { border-color: #16A82B !important; background: #E9F6EB !important; }
+  html[data-modo="claro"] .al-racha.on { color: #0F7A1F !important; }
   .al-login { display: grid; justify-items: center; gap: 14px; }`;
   document.head.appendChild(st);
 })();

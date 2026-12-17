@@ -100,6 +100,12 @@ const fxSvg = (k, extra) => `<svg viewBox="0 0 24 24" ${k === 'wa' || k === 'est
   .pv-t small { color: var(--text-dim); font-size: 12.5px; }
   .pv-b { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
   @media (max-width: 900px) { .fx-grid, .fx-2 { grid-template-columns: 1fr; } }
+  /* Modelo 1 (igual que Reportes): franja de color por urgencia */
+  html .pv-f[style*="--ca"] { border-left: 6px solid var(--ca) !important; }
+  html body .pv-res div { border-left: 6px solid #D42F2F !important; } html body .pv-res div:nth-child(2) { border-left-color: #E07B00 !important; } html body .pv-res div:nth-child(3) { border-left-color: #6B7280 !important; }
+  html .pv-n { box-shadow: none !important; }
+  html body .pv-b .btn-ghost.mini.lima, html body .pv-b .btn-ghost.mini.lima * { background: #16A82B !important; border-color: #16A82B !important; color: #fff !important; }
+  html[data-modo="claro"] #pvChips select { background: #fff !important; color: #1C1C1C !important; border: 1.5px solid #E2E4E8 !important; }
   @media (max-width: 700px) { .fx-acc, .pv-f { flex-wrap: wrap; } .fx-acc .b, .pv-b { width: 100%; } .pv-res b { font-size: 20px; } }`;
   document.head.appendChild(st);
 })();
@@ -567,7 +573,7 @@ async function cargarPorVencer(forzar) {
 function pintarPorVencer() {
   const L = FX.pv || [];
   const hoy = L.filter(x => x.dias === 0), prox = L.filter(x => x.dias >= 0), ven = L.filter(x => x.dias < 0);
-  $('pvRes').innerHTML = `<div><small>Vencen hoy</small><b style="color:#FF4B4B">${hoy.length}</b></div><div><small>Próximos 7 días</small><b style="color:#FF9600">${prox.length}</b></div><div><small>Vencieron (7 días)</small><b style="color:#9A9A9A">${ven.length}</b></div>`;
+  $('pvRes').innerHTML = `<div><small>Vencen hoy</small><b style="color:#D42F2F">${hoy.length}</b></div><div><small>Próximos 7 días</small><b style="color:#E07B00">${prox.length}</b></div><div><small>Vencieron (7 días)</small><b style="color:#6B7280">${ven.length}</b></div>`;
   const prods = [...new Set(L.map(x => fxProd(x.producto)))].sort();
   $('pvChips').innerHTML = [['prox', 'Próximos 7 días', prox.length], ['hoy', 'Hoy', hoy.length], ['ven', 'Ya vencidos', ven.length]]
     .map(([k, l, n]) => `<button type="button" class="chip${FX.pvVer === k ? ' on' : ''}" data-v="${k}">${l} <span class="c">${n}</span></button>`).join('') +
@@ -577,10 +583,10 @@ function pintarPorVencer() {
   if (FX.pvProd) V = V.filter(x => fxProd(x.producto) === FX.pvProd);
   if (!V.length) { $('pvList').innerHTML = `<div class="state-msg">${FX.pvVer === 'ven' ? 'Nadie venció en los últimos 7 días.' : 'Nadie vence en estos días.'}</div>`; return; }
   $('pvList').innerHTML = V.map((x, i) => {
-    const c = x.dias < 0 ? ['#9A9A9A', 'VENCIÓ'] : x.dias === 0 ? ['#FF4B4B', 'HOY'] : x.dias <= 3 ? ['#FF9600', x.dias] : ['#FBBF24', x.dias];
+    const c = x.dias < 0 ? ['#6B7280', 'VENCIÓ'] : x.dias === 0 ? ['#D42F2F', 'HOY'] : x.dias <= 3 ? ['#E07B00', x.dias] : ['#FFCD00', x.dias];
     const num = typeof c[1] === 'number' ? c[1] + '<small>' + (c[1] === 1 ? 'día' : 'días') + '</small>' : c[1] === 'VENCIÓ' ? '<small style="margin:0">venció</small>' : c[1];
     const puedeExt = x.origen === 'id' ? puedeTab('codigos') : !!(x.hoja && PASS);
-    return `<div class="pv-f"><span class="pv-n" style="background:${c[0]}26;color:${c[0]}">${num}</span>
+    return `<div class="pv-f" style="--ca:${c[0]}"><span class="pv-n" style="background:${c[0]};color:${c[0] === '#FFCD00' ? '#13322C' : '#fff'}">${num}</span>
       <div class="pv-t"><b>${esc(x.apodo || 'Sin apodo')}${x.jid ? ' · ID ' + x.jid : ''}</b>
         <small>${esc(fxProd(x.producto))} · ${x.origen === 'id' ? 'por ID' : 'por código ' + esc(x.codigo)} · ${x.dias < 0 ? 'venció el ' : 'vence el '}${fxFecha(x.vence)}${x.escribiste ? ' · le escribiste ' + esc(fxHace(x.escribiste)) : ''}${x.celular ? '' : ' · sin celular'}</small></div>
       <div class="pv-b"><button class="btn-ghost mini wa" type="button" data-pv-wa="${i}">${fxSvg('wa')} WhatsApp</button>
