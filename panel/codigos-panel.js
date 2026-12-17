@@ -282,11 +282,11 @@ const cxEstado = e => `<span class="cx-e e-${esc(e)}" style="background:${CX_EST
   .cx-v b { display: block; font-weight: 800; }
   .cx-v small { font: 800 11.5px Nunito, sans-serif; }
   /* Modelo 1 (igual que Reportes): franja por estado y estados sólidos */
-  html[data-modo="claro"] .cx-t tr[style*="--ca"] td:first-child { box-shadow: inset 6px 0 0 var(--ca); }
+  html[data-modo="claro"] .cx-t tr[style*="--ca"] td:first-child { box-shadow: inset 3px 0 0 var(--ca); }
   html[data-modo="claro"] body .cx-t .cx-e, html[data-modo="claro"] body .cx-e[style] { color: #fff !important; font-weight: 900; }
   html[data-modo="claro"] body .cx-t .cx-e.e-Activo { background: #16A82B !important; } html[data-modo="claro"] body .cx-t .cx-e.e-Lleno { background: #0A6EB4 !important; }
   html[data-modo="claro"] body .cx-t .cx-e.e-Vencido, html[data-modo="claro"] body .cx-t .cx-e.e-Desactivado { background: #6B7280 !important; }
-  html[data-modo="claro"] body #cdRes > div:nth-child(1) { border-left: 6px solid #16A82B !important; } html[data-modo="claro"] body .cx-res > div:nth-child(2) { border-left-color: #0A6EB4 !important; }
+  html[data-modo="claro"] body .cx-res > div { border-left-width: 4px !important; } html[data-modo="claro"] body .cx-res > div:nth-child(1) { border-left-color: #16A82B !important; } html[data-modo="claro"] body .cx-res > div:nth-child(2) { border-left-color: #0A6EB4 !important; }
   html[data-modo="claro"] body .cx-res > div:nth-child(3) { border-left-color: #E07B00 !important; } html[data-modo="claro"] body .cx-res > div:nth-child(4) { border-left-color: #6B7280 !important; }
   html[data-modo="claro"] .cx-t tr.dim td { opacity: .85; }
   html[data-modo="claro"] .cx-ck { border-color: #B8BEC6 !important; }
