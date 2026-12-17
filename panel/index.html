@@ -597,6 +597,32 @@
   /* Correo: Mensajes y Regalos son dos pestañas de la misma sección (Regalos ya no sale en el menú) */
   .tab[data-tab="regalos"] { display: none !important; }
   .cr-sub { display: flex; gap: 6px; margin: 0 0 18px; border-bottom: 2px solid #2A2346; }
+  /* Jerarquía de filtros: 1) pestañas subrayadas, 2) estado = control segmentado + buscador a la derecha, 3) cursos = chips chicos */
+  .filtro-fila { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .filtro-fila .chips, .filtro-fila .toolbar { margin: 0; }
+  .filtro-fila .toolbar { flex: 1; min-width: 220px; justify-content: flex-end; position: relative; }
+  .lupa-in { position: relative; display: flex; flex: 1; max-width: 340px; }
+  .lupa-in svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-dim); pointer-events: none; }
+  .lupa-in .search { padding-left: 38px; min-width: 0; }
+  #chipsEstado { display: inline-flex; gap: 2px; flex-wrap: nowrap; padding: 4px; border-radius: 14px; background: #120E22; border: 2px solid #2F284E; }
+  #chipsEstado .chip { border: 0 !important; background: none; border-radius: 10px; padding: 8px 14px; margin: 0 !important; transform: none !important; color: var(--text-dim); }
+  #chipsEstado .chip:hover { color: var(--text); background: #1D1834; }
+  #chipsEstado .chip.on { background: var(--accent); color: var(--sobre-lima); }
+  .chips.last .chip { border: 1.5px solid #2F284E !important; background: transparent; border-radius: 100px; padding: 5px 11px; font-size: 12px; color: var(--text-dim); margin: 0 !important; transform: none !important; }
+  .chips.last .chip:hover { border-color: #3A3360 !important; color: var(--text); }
+  .chips.last .chip.on { background: rgba(198,224,0,.1); border-color: var(--accent) !important; color: var(--accent); }
+  .chips.last .chip.on .c { background: var(--accent); color: var(--sobre-lima); }
+  html[data-modo="claro"] #chipsEstado { background: #F3F4F6; border-color: #E2E4E8; }
+  html[data-modo="claro"] #chipsEstado .chip { background: transparent !important; border: 0 !important; color: #4B5563 !important; }
+  html[data-modo="claro"] #chipsEstado .chip:hover { background: #FFFFFF !important; color: #13322C !important; }
+  html[data-modo="claro"] #chipsEstado .chip.on { background: #16A82B !important; color: #FFFFFF !important; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  html[data-modo="claro"] #chipsEstado .chip .c { background: #E5E7EB !important; color: #13322C !important; }
+  html[data-modo="claro"] #chipsEstado .chip.on .c { background: rgba(255,255,255,.25) !important; color: #FFFFFF !important; }
+  html[data-modo="claro"] .chips.last .chip { background: #FFFFFF !important; border: 1.5px solid #E2E4E8 !important; color: #4B5563 !important; }
+  html[data-modo="claro"] .chips.last .chip:hover { border-color: #16A82B !important; color: #13322C !important; }
+  html[data-modo="claro"] .chips.last .chip.on { background: rgba(22,168,43,.08) !important; border-color: #16A82B !important; color: #0F7A1F !important; }
+  html[data-modo="claro"] .chips.last .chip.on .c { background: #16A82B !important; color: #FFFFFF !important; }
+  @media (max-width: 700px) { .filtro-fila .toolbar { flex-basis: 100%; } .lupa-in { max-width: none; } #chipsEstado { overflow-x: auto; max-width: 100%; } }
   /* Menú agrupado: hijos ocultos en el lateral, pestañas arriba */
   .menu .tab.sub { display: none !important; }
   .subtabs { display: flex; gap: 4px; padding: 0; margin: 0 0 20px; border-bottom: 2px solid var(--border); }
@@ -935,8 +961,10 @@
             <div class="big-count"><div class="n disp" id="totalN">0</div><div class="l" id="totalL">reportes</div></div>
           </div>
         </div>
-        <div class="chips" id="chipsEstado"></div>
-        <div class="toolbar"><input class="search" id="search" type="search" placeholder="Buscar por pregunta, tema o comentario…"></div>
+        <div class="filtro-fila">
+          <div class="chips" id="chipsEstado" role="tablist" aria-label="Estado"></div>
+          <div class="toolbar"><label class="lupa-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="search" type="search" placeholder="Buscar pregunta, tema o comentario…"></label></div>
+        </div>
         <div class="chips last" id="chips"></div>
         <div id="list"></div>
       </div>
