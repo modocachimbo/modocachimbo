@@ -12,7 +12,8 @@ const NOV = { admin: null };
   st.textContent = `
   .nv-aviso { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; font-size: 13.5px; color: var(--text-dim); line-height: 1.5; }
   .nv-aviso[hidden] { display: none; }
-  .nv-aviso.ok { border-color: rgba(198,224,0,.3); }
+  .nv-aviso.ok { border: 0; background: none; padding: 0 0 0 14px; margin-bottom: 12px; font-size: 12.5px; position: relative; }
+  .nv-aviso.ok::before { content: ''; position: absolute; left: 0; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #58CC02; }
   .nv-aviso.mal { border-color: rgba(224,60,60,.35); }
   .nv-aviso span { flex: 1; min-width: 200px; }
   .nv-aviso b { color: var(--text); }
@@ -42,7 +43,7 @@ async function pintarAvisoNovedades() {
   const e = await novEstado();
   const u = MCAuth.usuario();
   el.className = 'nv-aviso ' + (e === 'ok' ? 'ok' : 'mal');
-  if (e === 'ok') el.innerHTML = `<span>🔔 Cuando publiques un tema nuevo, los alumnos verán el aviso <b>“Nuevo”</b>. Conectado como <b>${esc(u.email)}</b>.</span>`;
+  if (e === 'ok') el.innerHTML = `<span title="Conectado como ${esc(u.email)}"><b>Aviso «Nuevo» activo:</b> los alumnos lo verán al publicar.</span>`;
   else if (e === 'sin-sesion') el.innerHTML = `<span>🔔 Para que los alumnos vean el aviso de temas nuevos, entra con tu cuenta de Google de administrador.</span><button type="button" class="btn-main" id="nvEntrar">Entrar con Google</button>`;
   else if (e === 'no-admin') el.innerHTML = `<span>🔔 Tu correo <b>${esc(u.email)}</b> no tiene permiso de Subir tema, así que los temas nuevos no avisarán a los alumnos. Entra con la cuenta de Modo Cachimbo.</span>`;
   else el.innerHTML = `<span>🔔 No se pudo revisar los avisos. ¿Ya corriste el archivo <b>supabase/03-novedades.sql</b>?</span>`;
