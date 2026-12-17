@@ -120,6 +120,8 @@
   /* Podio: 1.er y 2.º puesto (cómputo general), animados */
   .podio { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
   .podio:empty { display: none; }
+  .grilla .lugar.solo { grid-column: span 2; align-self: stretch; }
+  .grilla .lugar.solo .top-in { aspect-ratio: auto; min-height: 100%; }
   .lugar { --m1: #FFE58A; --m2: #FFB800; --m3: #B97800; position: relative; border-radius: 24px; padding: 3px; isolation: isolate; overflow: hidden; }
   .lugar.plata { --m1: #FFFFFF; --m2: #C9CFE0; --m3: #7D86A3; }
   .lugar::before { content: ""; position: absolute; inset: -60%; z-index: -2; background: conic-gradient(from 0deg, var(--m3), var(--m1), var(--m2), var(--m3), var(--m1), var(--m3)); animation: girar 4s linear infinite; }
@@ -422,7 +424,9 @@ var CACHIMBOS = [];
     lista = lista.filter(function (c) { return podio.indexOf(c) < 0; }).sort(function (a, b) {
       return (b.ciclo > a.ciclo) - (b.ciclo < a.ciclo) || (+a.general || 1e9) - (+b.general || 1e9) || (+a.puesto || 1e9) - (+b.puesto || 1e9) || String(a.nombre).localeCompare(b.nombre);
     });
-    document.getElementById('podio').innerHTML = podio.map(function (c) {
+    // Si hay un solo 1.° del cómputo general, va dentro de la grilla (ocupa 2 columnas) y las siguientes tarjetas llenan el espacio a su lado
+    var podioSolo = podio.length === 1;
+    var podioHtml = podio.map(function (c) {
       var n = CACHIMBOS.indexOf(c), uno = String(c.general) === '1';
       var partes = String(c.nombre).trim().split(/\s+/);
       var nombre = esc(partes[0]) + (partes.length > 1 ? ' ' + esc(partes.slice(1).join(' ')) : '');
@@ -436,7 +440,8 @@ var CACHIMBOS = [];
         '<div class="top-datos"><span>Ciclo<b>' + esc(c.ciclo) + '</b></span>' + (c.puntaje ? '<span>Puntaje<b>' + esc(c.puntaje) + '</b></span>' : '') + (c.puesto ? '<span>En carrera<b>' + esc(c.puesto) + '°</b></span>' : '') + '</div>' +
         '</div></div></article>';
     }).join('');
-    document.getElementById('grilla').innerHTML = lista.length ? lista.map(function (c) {
+    document.getElementById('podio').innerHTML = podioSolo ? '' : podioHtml;
+    document.getElementById('grilla').innerHTML = (podioSolo ? podioHtml.replace('<article class="lugar ', '<article class="lugar solo ') : '') + (lista.length ? lista.map(function (c) {
       var n = CACHIMBOS.indexOf(c);
       var partes = String(c.nombre).trim().split(/\s+/);
       var nombre = esc(partes[0]) + (partes.length > 1 ? ' ' + esc(partes.slice(1).join(' ')) : '');
@@ -449,7 +454,7 @@ var CACHIMBOS = [];
         '<div class="pie"><b class="nombre bc">' + nombre + '</b>' +
         '<span class="carrera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v6"/></svg>' + esc(c.carrera) + '</span>' +
         '<div class="datos">' + datos + '</div>' + '</div></article>';
-    }).join('') : (CACHIMBOS.length ? (podio.length ? '' : '<div class="vacio">No hay cachimbos con ese filtro.</div>') : '<div class="vacio pronto"><img src="assets/buho/poses/nova-3.webp" alt="" width="120"><b class="bc">¡Pronto, nuestros primeros ingresantes!</b><span>Después del examen de admisión, aquí aparecerán los cachimbos de Modo Cachimbo que lograron su vacante. ¿Serás tú el primero?</span></div>');
+    }).join('') : (CACHIMBOS.length ? (podio.length ? '' : '<div class="vacio">No hay cachimbos con ese filtro.</div>') : '<div class="vacio pronto"><img src="assets/buho/poses/nova-3.webp" alt="" width="120"><b class="bc">¡Pronto, nuestros primeros ingresantes!</b><span>Después del examen de admisión, aquí aparecerán los cachimbos de Modo Cachimbo que lograron su vacante. ¿Serás tú el primero?</span></div>'));
   }
   pintarCiclos(); pintar();
 
