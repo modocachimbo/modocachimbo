@@ -1698,7 +1698,7 @@ E) Alternativa"></textarea>
       <div id="tab-biblioteca" hidden>
         <div class="page-head">
           <div>
-            <div class="eyebrow">Web</div>
+            <div class="eyebrow">Contenido · Estudio</div>
             <h1 class="disp">Biblioteca</h1>
             <p>Agrega libros en PDF pegando su link de Google Drive. Los alumnos los leen en la web, en el visor de Modo Cachimbo, y siguen donde se quedaron.</p>
           </div>
@@ -2172,8 +2172,8 @@ E) Alternativa"></textarea>
     ['reportes', 'Reportes', 'reportes corr verif'], ['resenas', 'Reseñas', 'resenas'],
     ['pagos', 'Pagos', 'yape'], ['planes', 'Planes', 'planes'], ['accesos', 'Accesos', 'codigos porvencer descargas'], ['promos', 'Promociones', 'influencers referidos'],
     ['alumnos', 'Alumnos', 'alumnos'], ['correo', 'Correo', 'buzon regalos'], ['rankings', 'Rankings', 'simulacro topxp clanes'],
-    ['preguntas', 'Preguntas', 'subir examen editar'], ['cursos', 'Cursos', 'cursos ciclos avance temasfijos'], ['estudio', 'Estudio', 'teoria vocab musica'],
-    ['avisos', 'Avisos', 'anuncios alertas notif agenda pausa'], ['recursos', 'Recursos', 'tematicas recursos biblioteca tutorial'], ['paginas', 'Páginas', 'familia perfil'],
+    ['preguntas', 'Preguntas', 'subir examen editar'], ['cursos', 'Cursos', 'cursos ciclos avance temasfijos'], ['estudio', 'Estudio', 'teoria vocab biblioteca musica'],
+    ['avisos', 'Avisos', 'anuncios alertas notif agenda pausa'], ['recursos', 'Recursos', 'tematicas recursos tutorial'], ['paginas', 'Páginas', 'familia perfil'],
     ['equipo', 'Equipo', 'equipo historial']
   ].map(([id, n, h]) => ({ id, n, hijos: h.split(' ').map(t => document.querySelector(`.tab[data-tab="${t}"]`)).filter(Boolean) }));
   const SUB_FUERA = ['regalos']; // Regalos ya tiene sus propias pestañas dentro de Correo
