@@ -1227,3 +1227,6 @@ html[data-modo="claro"] .vf-prog{background:#E2E4E8 !important}
 html[data-modo="claro"] .vf-row .num{background:#E3F4E6 !important;color:#0F6B1C !important}
 html[data-modo="claro"] .vf-alts button.on,html[data-modo="claro"] .vf-btn{background:#16A82B !important;color:#FFFFFF !important;border-color:#0F7A1F !important}
 html[data-modo="claro"] .vf-form{background:#FAFAFB !important;border-color:#D5D9DE !important}
+
+/* Desplegables de filtro (select.inp) siempre claros */
+html[data-modo="claro"] select.inp{background-color:#FFFFFF !important;color:#1C1C1C !important;border:1.5px solid #E2E4E8 !important;background-position:calc(100% - 16px) 50%, calc(100% - 11px) 50% !important;background-size:5px 5px !important;background-repeat:no-repeat !important;padding-right:28px !important}
