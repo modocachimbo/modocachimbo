@@ -610,20 +610,20 @@
   .lupa-in { position: relative; display: flex; flex: 1; max-width: 340px; }
   .lupa-in svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-dim); pointer-events: none; }
   .lupa-in .search { padding-left: 38px; min-width: 0; }
-  :is(#chipsEstado, #vfTipos, #vfFiltros) { display: inline-flex; gap: 2px; flex-wrap: wrap; max-width: 100%; padding: 4px; border-radius: 14px; background: #120E22; border: 2px solid #2F284E; }
-  :is(#chipsEstado, #vfTipos, #vfFiltros) .chip { white-space: nowrap; border: 0 !important; background: none; border-radius: 10px; padding: 8px 14px; margin: 0 !important; transform: none !important; color: var(--text-dim); }
-  :is(#chipsEstado, #vfTipos, #vfFiltros) .chip:hover { color: var(--text); background: #1D1834; }
-  :is(#chipsEstado, #vfTipos, #vfFiltros) .chip.on { background: var(--accent); color: var(--sobre-lima); }
+  :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) { display: inline-flex; gap: 2px; flex-wrap: wrap; max-width: 100%; padding: 4px; border-radius: 14px; background: #120E22; border: 2px solid #2F284E; }
+  :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip { white-space: nowrap; border: 0 !important; background: none; border-radius: 10px; padding: 8px 14px; margin: 0 !important; transform: none !important; color: var(--text-dim); }
+  :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip:hover { color: var(--text); background: #1D1834; }
+  :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip.on { background: var(--accent); color: var(--sobre-lima); }
   :is(.chips.last, #vfIds, #vfCursos) .chip { border: 1.5px solid #2F284E !important; background: transparent; border-radius: 100px; padding: 5px 11px; font-size: 12px; color: var(--text-dim); margin: 0 !important; transform: none !important; }
   :is(.chips.last, #vfIds, #vfCursos) .chip:hover { border-color: #3A3360 !important; color: var(--text); }
   :is(.chips.last, #vfIds, #vfCursos) .chip.on { background: rgba(198,224,0,.1); border-color: var(--accent) !important; color: var(--accent); }
   :is(.chips.last, #vfIds, #vfCursos) .chip.on .c { background: var(--accent); color: var(--sobre-lima); }
-  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros) { background: #F3F4F6; border-color: #E2E4E8; }
-  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros) .chip { background: transparent !important; border: 0 !important; color: #4B5563 !important; }
-  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros) .chip:hover { background: #FFFFFF !important; color: #13322C !important; }
-  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros) .chip.on { background: #16A82B !important; color: #FFFFFF !important; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros) .chip .c { background: #E5E7EB !important; color: #13322C !important; }
-  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros) .chip.on .c { background: rgba(255,255,255,.25) !important; color: #FFFFFF !important; }
+  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) { background: #F3F4F6; border-color: #E2E4E8; }
+  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip { background: transparent !important; border: 0 !important; color: #4B5563 !important; }
+  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip:hover { background: #FFFFFF !important; color: #13322C !important; }
+  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip.on { background: #16A82B !important; color: #FFFFFF !important; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip .c { background: #E5E7EB !important; color: #13322C !important; }
+  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip.on .c { background: rgba(255,255,255,.25) !important; color: #FFFFFF !important; }
   html[data-modo="claro"] :is(.chips.last, #vfIds, #vfCursos) .chip { background: #FFFFFF !important; border: 1.5px solid #E2E4E8 !important; color: #4B5563 !important; }
   html[data-modo="claro"] :is(.chips.last, #vfIds, #vfCursos) .chip:hover { border-color: #16A82B !important; color: #13322C !important; }
   html[data-modo="claro"] :is(.chips.last, #vfIds, #vfCursos) .chip.on { background: rgba(22,168,43,.08) !important; border-color: #16A82B !important; color: #0F7A1F !important; }
@@ -632,14 +632,14 @@
     .filtro-fila { gap: 10px; }
     .filtro-fila .toolbar { flex-basis: 100%; }
     .lupa-in { max-width: none; min-width: 0; }
-    html :is(#vfTipos, #vfFiltros) { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-left: 0; margin-right: 0; padding: 4px; }
-    html :is(#vfTipos, #vfFiltros) .chip { flex-shrink: 0; }
+    html :is(#vfTipos, #vfFiltros, #pvSeg) { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-left: 0; margin-right: 0; padding: 4px; }
+    html :is(#vfTipos, #vfFiltros, #pvSeg) .chip { flex-shrink: 0; }
     #vfIds, #vfCursos { flex-wrap: nowrap; overflow-x: auto; margin-left: -16px; margin-right: -16px; padding: 0 16px 4px; scrollbar-width: none; }
     :is(#vfIds, #vfCursos) .chip { flex-shrink: 0; }
     .filtro-fila #chipsEstado { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 100%; margin: 0 !important; padding: 4px !important; overflow: visible; }
     .filtro-fila #chipsEstado .chip { min-width: 0; justify-content: center; padding: 9px 6px !important; }
     .btn-mini { padding: 9px 11px !important; }
-    .btn-mini svg + * , .btn-mini { font-size: 0 !important; }
+    .filtro-fila .btn-mini svg + * , .filtro-fila .btn-mini { font-size: 0 !important; }
     .btn-mini svg { width: 18px; height: 18px; }
     .subtabs .stab { font-size: 12.5px; padding: 10px 7px 9px; gap: 5px; letter-spacing: .04em; }
     :is(#tab-reportes, #tab-verif) .page-head .eyebrow { display: none; }
@@ -652,6 +652,37 @@
     body.con-subtabs .page-head > div:first-child > p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 0; }
     body.con-subtabs .page-head > div:not(:first-child) { flex: 0 1 auto; max-width: 55%; justify-content: flex-end; }
   }
+  /* Cabecera de secciones: título arriba siempre a la misma altura, 1 línea de descripción, botones chicos a la derecha */
+  @media (min-width: 901px) {
+    body.con-subtabs .page-head { align-items: flex-start !important; min-height: 0 !important; height: 138px; }
+    body.con-subtabs .page-head > div:first-child > p { -webkit-line-clamp: 1 !important; }
+  }
+  .cab-acc { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; }
+  .cab-acc .btn-main.btn-mini { padding: 10px 16px !important; font-size: 13.5px !important; }
+  .mas { position: relative; }
+  .mas > summary { list-style: none; cursor: pointer; }
+  .mas > summary::-webkit-details-marker { display: none; }
+  .mas > summary svg { width: 18px; height: 18px; display: block; }
+  .mas-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 190px; padding: 6px; border-radius: 14px; background: #1A1530; border: 2px solid #2F284E; box-shadow: 0 12px 30px rgba(0,0,0,.45); display: flex; flex-direction: column; }
+  .mas-menu button { text-align: left; background: none; border: 0; color: var(--text); font: 800 13.5px 'Nunito', sans-serif; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
+  .mas-menu button:hover { background: #241E3E; }
+  html[data-modo="claro"] .mas-menu { background: #FFFFFF; border-color: #E2E4E8; box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+  html[data-modo="claro"] .mas-menu button { color: #13322C; }
+  html[data-modo="claro"] .mas-menu button:hover { background: #F3F4F6; }
+  /* Nivel 2 también: vistas internas de Códigos y estado de Por vencer */
+  #tab-codigos .cx-sub { display: inline-flex; gap: 2px; border: 2px solid #2F284E; background: #120E22; border-radius: 14px; padding: 4px; margin: 4px 0 18px; max-width: 100%; }
+  #tab-codigos .cx-sub button { border: 0; margin: 0; border-radius: 10px; padding: 8px 14px; font: 800 13px 'Nunito', sans-serif; }
+  #tab-codigos .cx-sub button:hover { color: var(--text); background: #1D1834; }
+  #tab-codigos .cx-sub button.on { background: var(--accent); color: var(--sobre-lima); }
+  #tab-codigos .cx-sub button.on .c { background: rgba(0,0,0,.15); color: var(--sobre-lima); }
+  html[data-modo="claro"] #tab-codigos .cx-sub { background: #F3F4F6; border-color: #E2E4E8; }
+  html[data-modo="claro"] #tab-codigos .cx-sub button { color: #4B5563 !important; }
+  html[data-modo="claro"] #tab-codigos .cx-sub button:hover { background: #FFFFFF; color: #13322C !important; }
+  html[data-modo="claro"] #tab-codigos .cx-sub button.on { background: #16A82B !important; color: #FFFFFF !important; border: 0 !important; }
+  html[data-modo="claro"] #tab-codigos .cx-sub .c { background: #E5E7EB !important; color: #13322C !important; }
+  html[data-modo="claro"] #tab-codigos .cx-sub button.on .c { background: rgba(255,255,255,.25) !important; color: #FFFFFF !important; }
+  #pvSeg { margin: 0; }
+  @media (max-width: 700px) { #tab-codigos .cx-sub { display: flex; overflow-x: auto; } #tab-codigos .cx-sub button { flex-shrink: 0; } .cab-acc { flex-wrap: wrap; } }
   /* Menú agrupado: hijos ocultos en el lateral, pestañas arriba */
   .menu .tab.sub { display: none !important; }
   .subtabs { display: flex; gap: 4px; padding: 0; margin: 0 0 20px; border-bottom: 2px solid var(--border); }
@@ -1379,15 +1410,19 @@ E) Alternativa"></textarea>
       <div id="tab-codigos" hidden>
         <div class="page-head">
           <div>
-            <div class="eyebrow">Candados y paquetes</div>
+            <div class="eyebrow">Ventas · Accesos</div>
             <h1 class="disp">Códigos de acceso</h1>
             <p id="cdStats"></p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-ghost" id="btnLimpiarCuentas" type="button" title="Quita de Perfil · Mis accesos de los alumnos los códigos que ya no sirven">Limpiar cuentas</button>
-            <button class="btn-ghost" id="btnImportar" type="button">Importar</button>
-            <button class="btn-ghost" id="btnDarId" type="button" title="Sin código: el paquete va directo a la cuenta del alumno">＋ Dar por ID</button>
-            <button class="btn-main" id="btnCrearCod" type="button">＋ Crear códigos</button>
+          <div class="cab-acc">
+            <details class="mas"><summary class="btn-ghost btn-mini" title="Más opciones" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></summary>
+              <div class="mas-menu">
+                <button id="btnImportar" type="button">Importar códigos</button>
+                <button id="btnLimpiarCuentas" type="button" title="Quita de Perfil · Mis accesos de los alumnos los códigos que ya no sirven">Limpiar cuentas</button>
+              </div>
+            </details>
+            <button class="btn-ghost btn-mini" id="btnDarId" type="button" title="Sin código: el paquete va directo a la cuenta del alumno">＋ Dar por ID</button>
+            <button class="btn-main btn-mini" id="btnCrearCod" type="button">＋ Crear códigos</button>
           </div>
         </div>
         <div id="cdPorId"></div>
@@ -1588,9 +1623,9 @@ E) Alternativa"></textarea>
       <div id="tab-descargas" hidden>
         <div class="page-head">
           <div>
-            <div class="eyebrow">Alumnos</div>
+            <div class="eyebrow">Ventas · Accesos</div>
             <h1 class="disp">Descargas PDF</h1>
-            <p>Los alumnos descargan sus temas, Fijas, simulacros y exámenes en PDF con su apodo y correo como marca de agua y un N.º único en cada hoja. Aquí decides qué se puede descargar, cuánto y por quién.</p>
+            <p title="Cada PDF lleva el apodo y correo del alumno como marca de agua y un N.º único en cada hoja.">Qué se puede descargar en PDF, cuánto y por quién.</p>
           </div>
         </div>
         <div id="dscCuerpo"><div class="loader">Cargando…</div></div>
@@ -1676,11 +1711,11 @@ E) Alternativa"></textarea>
       <div id="tab-porvencer" hidden>
         <div class="page-head">
           <div>
-            <div class="eyebrow">Alumnos · Renovaciones</div>
+            <div class="eyebrow">Ventas · Accesos</div>
             <h1 class="disp">Por vencer</h1>
-            <p>Escríbeles antes de que se les acabe el acceso. El número del menú son los que vencen en 7 días y aún no les escribiste.</p>
+            <p title="El número del menú son los que vencen en 7 días y aún no les escribiste.">Escríbeles antes de que se les acabe el acceso.</p>
           </div>
-          <button class="btn-ghost" id="pvRecargar" type="button">Actualizar</button>
+          <div class="cab-acc"><button class="btn-ghost btn-mini" id="pvRecargar" type="button" title="Actualizar" aria-label="Actualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button></div>
         </div>
         <div class="pv-res" id="pvRes"></div>
         <div class="chips" id="pvChips" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px"></div>
@@ -2178,6 +2213,7 @@ E) Alternativa"></textarea>
     const t = document.querySelector(`.tab[data-tab="${b.dataset.ir}"]`); if (t && !t.classList.contains('on')) t.click();
   });
   $('menuBuscar').addEventListener('input', refrescarMenu);
+  document.addEventListener('click', e => { document.querySelectorAll('details.mas[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.mas-menu button')) d.open = false; }); });
   refrescarMenu();
 
   /* ---------- REPORTES ---------- */
@@ -3272,7 +3308,7 @@ E) Alternativa"></textarea>
 <script src="examen-panel.js"></script>
 <script src="../assets/alertas.js" data-solo-previa></script>
 <script src="alertas-panel.js"></script>
-<script src="codigos-panel.js?v=180"></script>
+<script src="codigos-panel.js?v=181"></script>
 <script src="../assets/auth.js?v=5"></script>
 <script src="alumnos-panel.js?v=6"></script>
 <script src="../assets/ranking.js"></script>
@@ -3294,7 +3330,7 @@ E) Alternativa"></textarea>
 <script src="musica-panel.js?v=3"></script>
 <script src="biblioteca-panel.js"></script>
 <script src="regalos-panel.js?v=11"></script>
-<script src="ficha-panel.js?v=10"></script>
+<script src="ficha-panel.js?v=11"></script>
 <script src="../assets/resenas.js?v=5"></script>
 <script src="resenas-panel.js?v=5"></script>
 <script src="yape-panel.js?v=14"></script>
