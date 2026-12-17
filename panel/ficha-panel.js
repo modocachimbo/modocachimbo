@@ -578,8 +578,8 @@ function pintarPorVencer() {
   const hoy = L.filter(x => x.dias === 0), prox = L.filter(x => x.dias >= 0), ven = L.filter(x => x.dias < 0);
   $('pvRes').innerHTML = `<div><small>Vencen hoy</small><b style="color:#FF4B4B">${hoy.length}</b></div><div><small>Próximos 7 días</small><b style="color:#FF9600">${prox.length}</b></div><div><small>Vencieron (7 días)</small><b style="color:#9A9A9A">${ven.length}</b></div>`;
   const prods = [...new Set(L.map(x => fxProd(x.producto)))].sort();
-  $('pvChips').innerHTML = [['prox', 'Próximos 7 días', prox.length], ['hoy', 'Hoy', hoy.length], ['ven', 'Ya vencidos', ven.length]]
-    .map(([k, l, n]) => `<button type="button" class="chip${FX.pvVer === k ? ' on' : ''}" data-v="${k}">${l} <span class="c">${n}</span></button>`).join('') +
+  $('pvChips').innerHTML = '<span class="chips" id="pvSeg">' + [['prox', 'Próximos 7 días', prox.length], ['hoy', 'Hoy', hoy.length], ['ven', 'Ya vencidos', ven.length]]
+    .map(([k, l, n]) => `<button type="button" class="chip${FX.pvVer === k ? ' on' : ''}" data-v="${k}">${l} <span class="c">${n}</span></button>`).join('') + '</span>' +
     (prods.length > 1 ? `<select class="inp" id="pvProd" style="width:auto;padding:7px 12px"><option value="">Todos los productos</option>${prods.map(p => `<option${FX.pvProd === p ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select>` : '');
   const sel = $('pvProd'); if (sel) sel.addEventListener('change', () => { FX.pvProd = sel.value; pintarPorVencer(); });
   let V = FX.pvVer === 'hoy' ? hoy : FX.pvVer === 'ven' ? ven.slice().reverse() : prox;

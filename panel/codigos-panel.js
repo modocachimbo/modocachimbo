@@ -370,7 +370,7 @@ const cxAcciones = (key, estado, ext, extTxt) => `<td class="cx-acc">${cxEstado(
 
 function renderCodigos() {
   renderVista();
-  if (CD.vista === 'ajustes') { $('cdStats').innerHTML = 'Lo que se abre para todos sin código y los ajustes de equipos.'; return; }
+  if (CD.vista === 'ajustes') { $('cdStats').innerHTML = 'Lo que se abre sin código y los equipos por cuenta.'; return; }
   if (CD.vista === 'id') { renderPorId(); return; }
   const L = CD.lista, hoy = cxHoy();
   CD.sel = CD.sel || new Set();
@@ -843,7 +843,7 @@ function renderPorId() {
   const FILTROS = ['Todos', 'Compras', 'Codigos', 'Panel', 'Activos', 'Pronto', 'Vencidos', 'Descargas'];
   if (!FILTROS.includes(PID.filtro)) PID.filtro = 'Todos';
   const eqUso = L.reduce((s, a) => s + pidEquipos(a).length, 0);
-  $('cdStats').innerHTML = PID.err ? '' : `${PID.mes ? pidMesTxt(PID.mes) + ': ' : ''}<b>${L.length}</b> planes en cuentas · <b>${cuenta('Compras')}</b> comprados con Yape · <b>${cuenta('Codigos')}</b> por código · <b>${cuenta('Panel')}</b> dados en el panel`;
+  $('cdStats').innerHTML = PID.err ? '' : `${PID.mes ? pidMesTxt(PID.mes) + ': ' : ''}<b>${L.length}</b> planes · <b>${cuenta('Compras')}</b> por Yape · <b>${cuenta('Codigos')}</b> por código · <b>${cuenta('Panel')}</b> del panel`;
   $('cdRes').innerHTML = PID.err ? '' : `<div><small>Activos</small><b style="color:#C6E000">${cuenta('Activos')}</b></div>
     <div><small>Vencen en 7 días</small><b style="color:#FF9600">${cuenta('Pronto')}</b>${puedeTab('porvencer') ? '<button type="button" data-ir="porvencer">Ver en Por vencer ›</button>' : ''}</div>
     <div><small>Vencidos</small><b style="color:#9A9A9A">${cuenta('Vencidos')}</b></div>
