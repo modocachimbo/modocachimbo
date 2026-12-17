@@ -1,6 +1,6 @@
 /* =========================================================
    Panel · Modo claro (fondo blanco, verde noche #13322C y verde hoja #16A82B)
-   Se activa con el botón «Modo claro» del menú del panel (guarda
+   Sigue al foco del inicio (lee
    localStorage 'mc-modo-beta', el mismo del foco del inicio).
    Reglas generadas a partir de los colores oscuros de panel/index.html y
    panel/*.js. Si agregas estilos nuevos al panel con colores oscuros,
