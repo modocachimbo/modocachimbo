@@ -1,5 +1,6 @@
 /* =========================================================
    Modo Cachimbo · Intro animada al abrir la app
+   Fondo liso, logo que entra con rebote suave, barrita y frase (sin brillos).
    Solo dentro de la app (Play Store o instalada) y 1 vez por apertura
    (sessionStorage). Fondo #0B0818 igual al de la pantalla de inicio de
    Android para que el paso sea suave. Dura ~2 s; tocar la salta.
@@ -18,12 +19,9 @@
   st.textContent =
     '#mcIntro{position:fixed;inset:0;z-index:2147483000;background:#0B0818;display:grid;place-items:center;overflow:hidden;transition:opacity .45s ease,transform .45s ease}' +
     '#mcIntro.fuera{opacity:0;transform:scale(1.06);pointer-events:none}' +
-    '#mcIntro .halo{position:absolute;width:140vmax;height:140vmax;border-radius:50%;background:radial-gradient(circle,rgba(198,224,0,.22) 0,rgba(124,92,255,.16) 28%,transparent 55%);animation:mciHalo 2.2s ease-out both}' +
-    '#mcIntro .rayos{position:absolute;width:160vmax;height:160vmax;background:repeating-conic-gradient(from 0deg,rgba(198,224,0,.07) 0 6deg,transparent 6deg 18deg);animation:mciGiro 9s linear infinite,mciAparece 1s .3s ease both;-webkit-mask:radial-gradient(circle,#000 0,transparent 45%);mask:radial-gradient(circle,#000 0,transparent 45%)}' +
     '#mcIntro .caja{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}' +
     '#mcIntro .logo{position:relative;width:min(56vw,260px);animation:mciLogo .9s cubic-bezier(.2,1.5,.4,1) .1s both}' +
-    '#mcIntro .logo img{width:100%;display:block;filter:drop-shadow(0 8px 30px rgba(198,224,0,.25))}' +
-    '#mcIntro .brillo{position:absolute;inset:0;-webkit-mask:url(' + src + ') center/contain no-repeat;mask:url(' + src + ') center/contain no-repeat;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:mciBrillo 1s .95s ease-in-out both}' +
+    '#mcIntro .logo img{width:100%;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}' +
     '#mcIntro .carga{width:min(40vw,160px);height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;animation:mciAparece .4s .7s both}' +
     '#mcIntro .carga i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#C6E000,#7CFF6B);animation:mciCarga 1.2s .8s ease-in-out both}' +
     '#mcIntro .frase{color:#cfc8ef;font:600 14px/1.2 system-ui,sans-serif;letter-spacing:.06em;animation:mciAparece .5s .9s both}' +
@@ -38,8 +36,11 @@
   var d = document.createElement('div');
   d.id = 'mcIntro';
   d.setAttribute('aria-hidden', 'true');
-  d.innerHTML = '<div class="halo"></div><div class="rayos"></div><div class="caja"><div class="logo"><img src="' + src + '" alt=""><span class="brillo"></span></div><div class="carga"><i></i></div><div class="frase">¡Tu ingreso empieza aquí!</div></div>';
+  d.innerHTML = '<div class="caja"><div class="logo"><img src="' + src + '" alt=""></div><div class="carga"><i></i></div><div class="frase">Cargando tus cursos…</div></div>';
   document.documentElement.appendChild(d);
+  // Textos que van cambiando mientras se llena la barra
+  var frases = ['Cargando tus cursos…', 'Preparando tus retos…', '¡Tu ingreso empieza aquí!'], fr = d.querySelector('.frase');
+  [700, 1350].forEach(function (t, k) { setTimeout(function () { fr.style.animation = 'none'; fr.offsetWidth; fr.style.animation = 'mciAparece .3s both'; fr.textContent = frases[k + 1]; }, t + 300); });
   var hecho = false;
   function quitar() { if (hecho) return; hecho = true; d.classList.add('fuera'); setTimeout(function () { d.remove(); st.remove(); }, 500); }
   setTimeout(quitar, 2200);

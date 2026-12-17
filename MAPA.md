@@ -77,7 +77,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/guardia.js — Páginas solo para alumnos con sesión
 - assets/guerra-emblema.js — Emblema de la Guerra de clanes (dibujo propio)
 - assets/inicio.js — Inicio (index.html); bienvenida: pestañas Entrar/Crear cuenta, ojo de contraseña, ventana «Nueva contraseña»
-- assets/intro.js — Intro animada al abrir la app (logo, rayos, barra; ~2 s, 1 vez por apertura, solo en la app; ?intro=1 la fuerza). La carga index.html
+- assets/intro.js — Intro animada al abrir la app (fondo liso, logo con rebote, barra y textos que cambian; sin brillo; ~2 s, 1 vez por apertura, solo en la app; ?intro=1 la fuerza). La carga index.html
 - assets/lab-catalogo.js — Catálogo del Laboratorio
 - assets/lab-mate.css — Laboratorio · Simuladores de Matemática (lab-funciones, lab-trigo, lab-triangu
 - assets/lab-plano.js — Laboratorio · Plano cartesiano en SVG
