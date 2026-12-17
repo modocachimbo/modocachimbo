@@ -38,6 +38,22 @@ const REF = { datos: null, filtro: 'todos', buscar: '', anular: null, ocupado: f
   .ref-gc { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: #120e22; border: 0; color: #fff; cursor: pointer; text-align: left; }
   .ref-gn { flex: 1; min-width: 0; } .ref-gn b { display: block; font: 900 15px Nunito, sans-serif; } .ref-gn small { color: var(--text-dim); font: 700 12.5px Nunito, sans-serif; }
   .ref-av { width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: #3B2F6B; display: grid; place-items: center; font: 1000 15px Nunito, sans-serif; color: #fff; }
+  .ref-anu { color: #fda4af; font-weight: 900; }
+  /* Claro pulido: franjas, elegidos verde sólido, estados sólidos */
+  html[data-modo="claro"] .ref-num { border-left: 6px solid #16A82B !important; }
+  html[data-modo="claro"] .ref-num:nth-child(2) { border-left-color: #FFCD00 !important; } html[data-modo="claro"] .ref-num:nth-child(3) { border-left-color: #E07B00 !important; } html[data-modo="claro"] .ref-num:nth-child(4) { border-left-color: #7B3FBF !important; }
+  html[data-modo="claro"] .ref-num b { color: #13322C !important; }
+  html[data-modo="claro"] .ref-fil button.on { background: #16A82B !important; border-color: #16A82B !important; color: #fff !important; }
+  html[data-modo="claro"] .ref-gc { background: #fff !important; color: #1C1C1C !important; }
+  html[data-modo="claro"] .ref-g { border-left: 6px solid #7B3FBF !important; }
+  html[data-modo="claro"] .ref-gn b, html[data-modo="claro"] .ref-fila b { color: #13322C !important; }
+  html[data-modo="claro"] .ref-av { background: #7B3FBF !important; color: #fff !important; }
+  html[data-modo="claro"] .ref-av.chico { background: #16A82B !important; }
+  html[data-modo="claro"] .ref-chip.valido { background: #16A82B !important; color: #fff !important; }
+  html[data-modo="claro"] .ref-chip.pendiente { background: #FFCD00 !important; color: #13322C !important; }
+  html[data-modo="claro"] .ref-chip.anulado, html[data-modo="claro"] .ref-chip.tope { background: #D42F2F !important; color: #fff !important; }
+  html[data-modo="claro"] .ref-anu { color: #D42F2F !important; }
+  html[data-modo="claro"] .ref-h b { color: #13322C !important; }
   .ref-av.chico { width: 30px; height: 30px; font-size: 12.5px; }
   .ref-cont { font: italic 900 24px/1 'Barlow Condensed', sans-serif; color: #C084FC; }
   .ref-flc { color: var(--text-dim); font-size: 12px; }
@@ -110,7 +126,7 @@ function pintarReferidos() {
     hist.push({ t: x.creado, txt: `${i} se registró con el código de ${a}` });
     if (x.validado && x.estado !== 'tope') hist.push({ t: x.validado, txt: `${i} pagó ${REF_PLAN[x.plan] || 'su plan'} → ${a} ${x.dias_anf ? 'ganó <b>+' + x.dias_anf + ' días</b>' : 'suma 1 amigo'}` });
     if (x.estado === 'tope') hist.push({ t: x.validado || x.creado, txt: `${i} pagó, pero ${a} ya tenía el tope del ciclo` });
-    if (x.estado === 'anulado') hist.push({ t: x.validado || x.creado, txt: `<span style="color:#fda4af">Anulado</span>: ${i} (de ${a})${x.nota ? ' · ' + esc(x.nota) : ''}` });
+    if (x.estado === 'anulado') hist.push({ t: x.validado || x.creado, txt: `<span class="ref-anu">Anulado</span>: ${i} (de ${a})${x.nota ? ' · ' + esc(x.nota) : ''}` });
   });
   hist.sort((a, b) => (b.t > a.t ? 1 : -1));
   const conInv = grupos.length;
