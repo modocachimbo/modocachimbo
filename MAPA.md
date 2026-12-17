@@ -139,7 +139,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/temas/halloween.js — temática Halloween · assets/temas-fijos/datos.js — Temas fijos (beta)
 
 ## Panel (panel/)
-- panel/index.html — Panel admin (menú y permisos) · panel/vista-alumno.html — vista previa del alumno
+- panel/index.html — Panel admin (menú y permisos; menú agrupado en 16 opciones con pestañas arriba #subTabs: MENU_GRUPOS) · panel/vista-alumno.html — vista previa del alumno
 - panel/claro.css — Modo claro del panel (sigue al foco del inicio: localStorage mc-modo-beta; sin botón propio). Reglas generadas desde los colores oscuros del panel: si agregas estilos oscuros nuevos, suma su versión clara aquí. Al cambiarlo, sube el ?v= del enlace en panel/index.html (si no, el navegador usa el viejo)
 - panel/claro-guardia.js — Red de seguridad del modo claro del panel: oscurece (mismo tono) cualquier texto con poco contraste sobre fondo claro, también en secciones o estilos nuevos
 - agenda-panel.js: Agenda (Alumnos) · alertas-panel.js: Alertas · alumnos-panel.js: Alumnos (cuentas de Supabase)
