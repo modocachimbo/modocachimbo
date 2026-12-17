@@ -761,6 +761,10 @@
   html .pill.pc[data-a="c"]{background:#7B3FBF !important}
   html .pill.pc[data-a="s"]{background:#E07B00 !important}
   html .pill.pc[data-a="n"]{background:#0F7A1F !important}
+  /* «P1», «P2»… en pastilla del color de su curso (como la etiqueta) */
+  html .rcard .rq b[data-a]{color:#fff !important;padding:1px 7px;border-radius:7px;margin-right:6px;font-size:.9em}
+  html .rcard .rq b[data-a="m"]{background:#0A6EB4 !important} html .rcard .rq b[data-a="c"]{background:#7B3FBF !important}
+  html .rcard .rq b[data-a="s"]{background:#E07B00 !important} html .rcard .rq b[data-a="n"]{background:#0F7A1F !important}
 </style>
 </head>
 <body>
@@ -2058,7 +2062,7 @@ E) Alternativa"></textarea>
           </div>
           <span class="rdate">${fecha(r.fecha)}</span>
         </div>
-        <div class="rq"><b>P${esc(r.pregunta)}</b>${esc(r.extracto)}</div>
+        <div class="rq"><b data-a="${areaCurso(r.curso)}">P${esc(r.pregunta)}</b>${esc(r.extracto)}</div>
         ${autorHtml(r)}
         <div class="rgrid">
           <div class="rbox"><div class="k">Clave marcada</div><div class="v">${esc(r.marcada) || '—'}</div></div>
