@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script>try{if(localStorage.getItem('mc-modo-beta')==='claro')document.documentElement.setAttribute('data-modo','claro')}catch(e){}</script>
-<link rel="stylesheet" href="claro.css?v=4">
+<link rel="stylesheet" href="claro.css?v=5">
 <script src="claro-guardia.js?v=2" defer></script>
 <script src="../assets/app.js" defer></script>
 <meta name="robots" content="noindex, nofollow">
@@ -754,6 +754,13 @@
     .mbody > #edPrev { grid-column: 2; grid-row: 2 / span 40; align-self: start; position: sticky; top: 0; max-height: calc(100vh - 120px); overflow-y: auto; }
   }
   .ed-ayuda { margin-top: 6px; } .ed-ayuda summary { cursor: pointer; color: var(--text-dim); font-weight: 800; } .ed-ayuda[open] summary { margin-bottom: 4px; }
+
+  /* Etiqueta del curso: color sólido del área + letra blanca (ambos modos) */
+  html .pill.pc{color:#fff !important;border:0 !important;font-weight:800}
+  html .pill.pc[data-a="m"]{background:#0A6EB4 !important}
+  html .pill.pc[data-a="c"]{background:#7B3FBF !important}
+  html .pill.pc[data-a="s"]{background:#E07B00 !important}
+  html .pill.pc[data-a="n"]{background:#0F7A1F !important}
 </style>
 </head>
 <body>
@@ -1672,6 +1679,12 @@ E) Alternativa"></textarea>
 
   /* ---------- utilidades ---------- */
   function ss(action, k, v) { try { if (action === 'get') return sessionStorage.getItem(k); if (action === 'set') sessionStorage.setItem(k, v); if (action === 'del') sessionStorage.removeItem(k); } catch (e) {} return null; }
+  // Área del curso → color sólido de su etiqueta (m mate, c comunicación, s sociales, n ciencia)
+  function areaCurso(c) { const t = String(c || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    if (/algebra|aritmet|geometr|trigonom|raz.*matem|estadist/.test(t)) return 'm';
+    if (/literat|lenguaj|verbal|comunicac|ingles/.test(t)) return 'c';
+    if (/biolog|quimic|fisic|anatom|ciencia/.test(t)) return 'n';
+    return 's'; }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function plano(s) { return norm(String(s || '').replace(/<\/?u>/g, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(.+?)\*/g, '$1')); }
@@ -2039,7 +2052,7 @@ E) Alternativa"></textarea>
       <article class="rcard ${r.estado !== 'Pendiente' ? 'dim' : ''}">
         <div class="rtop">
           <div class="rmeta">
-            <span class="pill">${esc(r.curso)}</span>
+            <span class="pill pc" data-a="${areaCurso(r.curso)}">${esc(r.curso)}</span>
             <span class="pill gray">${/^examenes\//.test(r.carpeta || '') ? esc(r.anio) : `${esc(r.anio)} · Tema ${esc(r.tema)}${r.temaNombre ? ' – ' + esc(r.temaNombre) : ''}`}</span>
             <span class="pill ${esc(r.estado)}">${esc(r.estado)}</span>
           </div>
@@ -3003,7 +3016,7 @@ E) Alternativa"></textarea>
       <article class="rcard ${['Reemplazada', 'No encontrada', 'Sin datos'].includes(c.estado) ? 'dim' : ''}">
         <div class="rtop">
           <div class="rmeta">
-            <span class="pill">${esc(c.curso)}</span>
+            <span class="pill pc" data-a="${areaCurso(c.curso)}">${esc(c.curso)}</span>
             <span class="pill gray">${esc(c.anio)} · Tema ${esc(c.tema)} · P${esc(c.n)}</span>
             <span class="pill ${esc(String(c.estado).replace(/ /g, '-'))}">${esc(c.estado)}</span>
           </div>
