@@ -54,6 +54,17 @@ const VF_SELLO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curren
   .vf-btn svg path:first-child, .vf-tabic path:first-child { fill: none; stroke: currentColor; stroke-width: 1.8; }
   .vf-btn svg path:last-child, .vf-tabic path:last-child { stroke: currentColor; }
   .vf-sub { margin: 16px 0 8px; color: var(--text-dim); font-size: 12.5px; font-weight: 700; }
+  /* Modelo 1 (igual que Reportes): franja del área, número en pastilla sólida, estados sólidos */
+  html .vf-row.r1v { --ca: #16A82B; border: 1px solid var(--border) !important; border-left: 6px solid var(--ca) !important; border-radius: 16px; align-items: center; }
+  html .vf-row.r1v[data-a="m"] { --ca: #0A6EB4; } html .vf-row.r1v[data-a="c"] { --ca: #7B3FBF; } html .vf-row.r1v[data-a="s"] { --ca: #E07B00; } html .vf-row.r1v[data-a="n"] { --ca: #0F7A1F; }
+  html body .vf-row.r1v, html body .vf-row.r1v.ok, html body .vf-row.r1v.cambio { border-color: var(--border) !important; border-left-color: var(--ca) !important; }
+  html .vf-row.r1v .num { background: var(--ca) !important; color: #fff !important; min-width: 42px; height: 30px; border-radius: 8px; font-size: 13px; }
+  html .vf-row.r1v .q { font-weight: 600; }
+  html .vf-row.r1v .pill { font-weight: 800 !important; }
+  html .vf-row.r1v .pill.vok { background: #16A82B !important; color: #fff !important; }
+  html .vf-row.r1v .pill.vok svg { color: #fff !important; }
+  html .vf-row.r1v .pill.vcam, html .vf-row.r1v .pill.vrep { background: #FFCD00 !important; color: #13322C !important; }
+  html .vf-row.r1v.ok { background: var(--surface) !important; }
   @media (max-width: 700px) {
     .vf-row { flex-wrap: wrap; }
     .vf-row .acc { width: 100%; justify-content: flex-start; padding-left: 48px; }
@@ -172,8 +183,9 @@ function vfFila({ q, i, e, r }) {
   const acc = abierta ? '' : e === 'ok'
     ? `<button class="rbtn" type="button" data-vf-editar="${i + 1}">Abrir</button><button class="rbtn" type="button" data-vf-abrir="${i + 1}">Editar datos</button><button class="rbtn" type="button" data-vf-quitar="${i + 1}">Quitar sello</button>`
     : `<button class="rbtn" type="button" data-vf-editar="${i + 1}">Abrir</button><button class="rbtn primary vf-btn" type="button" data-vf-abrir="${i + 1}">${VF_SELLO}${e === 'cambio' ? 'Verificar de nuevo' : 'Verificar'}</button>`;
-  return `<div class="vf-row ${e}" data-i="${i}">
-    <div class="num">${esc(q.num || i + 1)}</div>
+  const area = q.asignatura && window.areaCurso ? areaCurso(q.asignatura) : '';
+  return `<div class="vf-row r1v ${e}" data-i="${i}"${area ? ` data-a="${area}"` : ''}>
+    <div class="num">P${esc(q.num || i + 1)}</div>
     <div class="b">${q.asignatura ? `<div class="cur">${esc(q.asignatura)}${q.tema ? ' · ' + esc(q.tema) : ''}</div>` : ''}<div class="q">${esc(plano(MCPregunta && MCPregunta.sinLectura ? MCPregunta.sinLectura(q.text) : q.text))}</div>
       <div class="m"><span class="pill gray">Clave ${o ? esc(o.letter + ' · ' + plano(o.text).slice(0, 60)) : '—'}</span>${estado}</div>
       ${m && m.nota && !abierta ? `<div class="nota">Nota: ${esc(m.nota)}</div>` : ''}
