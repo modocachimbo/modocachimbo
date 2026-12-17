@@ -288,8 +288,8 @@ async function bzCargarEnviados() {
   if (BZ.lista.some(m => m.items) && !BZ.catalogo) { await bzCatalogo(); }
   caja.innerHTML = BZ.lista.map(m => {
     const P = m.premio && BZ_PREMIOS[m.premio.tipo];
-    return `<div class="bz-it"><div><b>${bzEsc(m.titulo)}</b>
-      <small><span class="bz-tag">${m.tipo === 'aviso' ? 'Avisos' : 'Sistema'}</span><span class="bz-tag">${m.destino === 'todos' ? 'Todos' : m.destino === 'alumno' ? 'Alumno ' + bzEsc(m.para || '') : 'Clan ' + bzEsc(m.para || '')}</span>${P ? `<span class="bz-tag" style="color:${P[1]}">${bzEsc(bzRegaloTxt(m.premio, m.items))}</span>` : ''}${bzFecha(m.creado)}${' · vence el ' + bzFecha(m.vence || new Date(new Date(m.creado).getTime() + 30 * 864e5))}</small></div>
+    return `<div class="bz-it t-${m.tipo === 'aviso' ? 'aviso' : 'sistema'}"><div><b>${bzEsc(m.titulo)}</b>
+      <small><span class="bz-tag tp">${m.tipo === 'aviso' ? 'Avisos' : 'Sistema'}</span><span class="bz-tag">${m.destino === 'todos' ? 'Todos' : m.destino === 'alumno' ? 'Alumno ' + bzEsc(m.para || '') : 'Clan ' + bzEsc(m.para || '')}</span>${P ? `<span class="bz-tag" style="color:${P[1]}">${bzEsc(bzRegaloTxt(m.premio, m.items))}</span>` : ''}${bzFecha(m.creado)}${' · vence el ' + bzFecha(m.vence || new Date(new Date(m.creado).getTime() + 30 * 864e5))}</small></div>
       <div class="n"><b>${m.leidos}</b> lo leyeron${P ? `<br><b>${m.recogidos}</b> recogieron` : ''}</div>
       <button class="btn-ghost" type="button" data-bz-quitar="${m.id}">Quitar</button></div>`;
   }).join('');
