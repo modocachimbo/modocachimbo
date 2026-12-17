@@ -28,6 +28,13 @@ const INF = { datos: null, quitar: null, enviando: false };
   .inf-fila small { display: block; color: var(--text-dim); font-size: 12.5px; overflow-wrap: anywhere; }
   .inf-tag { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 7px; background: rgba(206,130,255,.16); color: #CE82FF; font: 1000 10.5px Nunito, sans-serif; letter-spacing: .5px; vertical-align: 2px; }
   .inf-res { font: 800 14px Nunito, sans-serif; color: var(--text-dim); }
+  /* Claro pulido: color de influencers = morado sólido */
+  html[data-modo="claro"] .inf-tag { background: #7B3FBF !important; color: #fff !important; padding: 2px 8px; }
+  html[data-modo="claro"] .inf-foto { background-color: #7B3FBF !important; color: #fff !important; border: 0 !important; }
+  html[data-modo="claro"] .inf-fila { border: 1px solid #E2E4E8 !important; border-left: 6px solid #7B3FBF !important; border-radius: 14px; padding: 10px 14px !important; margin-bottom: 8px; }
+  html[data-modo="claro"] .inf-it { background: #F5F0FC !important; border: 1.5px solid #E4D6F7 !important; color: #1C1C1C !important; }
+  html[data-modo="claro"] .inf-it i { background-color: #fff !important; }
+  html[data-modo="claro"] .inf-it small { color: #7B3FBF !important; }
   @media (max-width: 560px) { .inf-fila { flex-wrap: wrap; } .inf-fila .btn-ghost { margin-left: 58px; } }`;
   document.head.appendChild(st);
 })();
