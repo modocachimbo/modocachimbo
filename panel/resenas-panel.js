@@ -119,7 +119,7 @@ function pintarResenas() {
     L.map((x, i) => `<div class="rcard rsp-card r1s ${x.estado}${x.destacada ? ' dest' : ''}" data-id="${x.id}">
       <div class="rsp-top">
         <span class="rsp-num">#${x.id}</span>${rspEst(x.estrellas)}
-        <span class="rsp-tag ${x.estado}">${x.estado === 'publicada' ? RSP_OK : ''}${x.estado}</span>${x.destacada ? '<span class="rsp-tag dest">★ Destacada</span>' : ''}
+        <span class="rsp-tag ${x.estado}">${x.estado === 'publicada' ? RSP_OK : ''}${x.estado}</span>${x.destacada ? '<span class="rsp-tag dest"><span class="pP">★ </span>Destacada</span>' : ''}
         <span class="rsp-fecha">${x.editada && x.creada && x.editada !== x.creada && new Date(x.editada) - new Date(x.creada) > 60000 ? 'Editada el ' + rspFecha(x.editada) : rspFecha(x.creada)}${x.revisor ? ' · revisó ' + esc(x.revisor.split('@')[0]) : ''}</span>
       </div>
       <div class="rsp-tx">“${esc(x.texto)}”</div>

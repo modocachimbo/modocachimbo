@@ -766,14 +766,16 @@
   html[data-modo="claro"] .rcard .rq b[data-a="m"]{background:#0A6EB4 !important} html[data-modo="claro"] .rcard .rq b[data-a="c"]{background:#7B3FBF !important}
   html[data-modo="claro"] .rcard .rq b[data-a="s"]{background:#E07B00 !important} html[data-modo="claro"] .rcard .rq b[data-a="n"]{background:#0F7A1F !important}
 
-  /* Estructura de la tarjeta (ambos modos; colores solo en claro) */
-  .rcard.r1 .rcmp{grid-template-columns:1fr auto 1fr;align-items:stretch;gap:10px}
-  .rcard.r1 .rflecha{align-self:center;font:900 20px Arial,sans-serif;color:var(--accent)}
-  .rcard.r1 .rfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .rcard.r1 .rcom{flex:1 1 260px;margin:0}
-  .rcard.r1 .rcom + *{margin-left:auto}
-  .rmeta .pill.est svg{width:12px;height:12px;vertical-align:-1px;margin-right:3px}
-  @media (max-width: 640px){ .rcard.r1 .rcmp{grid-template-columns:1fr} .rcard.r1 .rflecha{transform:rotate(90deg);justify-self:center;line-height:1} }
+  /* Modelo 1 solo en claro: en oscuro se oculta lo nuevo y queda como antes */
+  html:not([data-modo="claro"]) .pP, html:not([data-modo="claro"]) .rflecha, html:not([data-modo="claro"]) .pill.est svg, html:not([data-modo="claro"]) .rsp-tag svg, html:not([data-modo="claro"]) .yp-tag svg { display: none !important; }
+  html[data-modo="claro"] .pq { display: none !important; }
+  html:not([data-modo="claro"]) .rcard.r1 .rfoot .rcom { order: -2; flex-basis: 100%; margin: 0 0 6px; }
+  html:not([data-modo="claro"]) .rcard.r1 .rfoot .rweb { order: -1; }
+  html[data-modo="claro"] .rcard.r1 .rcmp{grid-template-columns:1fr auto 1fr;align-items:stretch;gap:10px}
+  html[data-modo="claro"] .rcard.r1 .rfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  html[data-modo="claro"] .rcard.r1 .rcom{flex:1 1 260px;margin:0}
+  html[data-modo="claro"] .rcard.r1 .rcom + *{margin-left:auto}
+  html[data-modo="claro"] .rmeta .pill.est svg{width:12px;height:12px;vertical-align:-1px;margin-right:3px}
   /* Tarjeta de reporte · modelo 1 (franja del curso, comparación con flecha) */
   html[data-modo="claro"] .rcard.r1{--ca:#58CC02;border-left:6px solid var(--ca) !important;opacity:1 !important}
   html[data-modo="claro"] .rcard.r1[data-a="m"]{--ca:#0A6EB4} html[data-modo="claro"] .rcard.r1[data-a="c"]{--ca:#7B3FBF} html[data-modo="claro"] .rcard.r1[data-a="s"]{--ca:#E07B00} html[data-modo="claro"] .rcard.r1[data-a="n"]{--ca:#0F7A1F}
@@ -2100,13 +2102,13 @@ E) Alternativa"></textarea>
       <article class="rcard r1 ${r.estado !== 'Pendiente' ? 'dim' : ''}" data-a="${areaCurso(r.curso)}">
         <div class="rtop">
           <div class="rmeta">
-            <span class="pill pc" data-a="${areaCurso(r.curso)}">P${esc(r.pregunta)} · ${esc(r.curso)}</span>
+            <span class="pill pc" data-a="${areaCurso(r.curso)}"><span class="pP">P${esc(r.pregunta)} · </span>${esc(r.curso)}</span>
             <span class="pill gray">${/^examenes\//.test(r.carpeta || '') ? esc(r.anio) : `${esc(r.anio)} · Tema ${esc(r.tema)}${r.temaNombre ? ' – ' + esc(r.temaNombre) : ''}`}</span>
             <span class="pill est ${esc(r.estado)}">${r.estado === 'Corregido' ? ICON_OK : ''}${esc(r.estado)}</span>
           </div>
           <span class="rdate">${fecha(r.fecha)}</span>
         </div>
-        <div class="rq">${esc(r.extracto)}</div>
+        <div class="rq"><b class="pq">P${esc(r.pregunta)}</b>${esc(r.extracto)}</div>
         ${autorHtml(r)}
         <div class="rgrid rcmp">
           <div class="rbox"><div class="k">Clave marcada</div><div class="v">${esc(r.marcada) || '—'}</div></div>
@@ -2114,7 +2116,7 @@ E) Alternativa"></textarea>
           <div class="rbox sug"><div class="k">Alumno sugiere</div><div class="v">${esc(r.sugerida) || '—'}</div></div>
         </div>
         <div class="rfoot">
-          ${r.comentario ? `<div class="rcom">💬 ${esc(r.comentario)}</div>` : ''}
+          ${r.comentario ? `<div class="rcom">📝 ${esc(r.comentario)}</div>` : ''}
           ${r.estado === 'Pendiente'
             ? `<button class="rbtn" type="button" data-accion="Descartado" data-fila="${r.fila}">Descartar</button>
                <button class="rbtn primary" type="button" data-corregir="${r.fila}">${ICON_EDIT} Corregir</button>`
@@ -3065,8 +3067,8 @@ E) Alternativa"></textarea>
       <article class="rcard r1 ${['Reemplazada', 'No encontrada', 'Sin datos'].includes(c.estado) ? 'dim' : ''}" data-a="${areaCurso(c.curso)}">
         <div class="rtop">
           <div class="rmeta">
-            <span class="pill pc" data-a="${areaCurso(c.curso)}">P${esc(c.n)} · ${esc(c.curso)}</span>
-            <span class="pill gray">${esc(c.anio)} · Tema ${esc(c.tema)}</span>
+            <span class="pill pc" data-a="${areaCurso(c.curso)}"><span class="pP">P${esc(c.n)} · </span>${esc(c.curso)}</span>
+            <span class="pill gray">${esc(c.anio)} · Tema ${esc(c.tema)}<span class="pq"> · P${esc(c.n)}</span></span>
             <span class="pill est ${esc(String(c.estado).replace(/ /g, '-'))}">${c.estado === 'Vigente' ? ICON_OK : ''}${esc(c.estado)}</span>
           </div>
           <span class="rdate">${fecha(c.fecha)}</span>
@@ -3157,10 +3159,10 @@ E) Alternativa"></textarea>
 <script src="regalos-panel.js?v=11"></script>
 <script src="ficha-panel.js?v=10"></script>
 <script src="../assets/resenas.js?v=5"></script>
-<script src="resenas-panel.js?v=4"></script>
+<script src="resenas-panel.js?v=5"></script>
 <script src="yape-panel.js?v=13"></script>
 <script src="descargas-panel.js?v=169"></script>
-<script src="verificar-panel.js?v=3"></script>
+<script src="verificar-panel.js?v=4"></script>
 <script src="ojo-claves-panel.js?v=1"></script>
 <script src="reportes-alumno.js"></script>
 <script src="../assets/carreras.js"></script>

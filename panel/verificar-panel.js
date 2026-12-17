@@ -185,7 +185,7 @@ function vfFila({ q, i, e, r }) {
     : `<button class="rbtn" type="button" data-vf-editar="${i + 1}">Abrir</button><button class="rbtn primary vf-btn" type="button" data-vf-abrir="${i + 1}">${VF_SELLO}${e === 'cambio' ? 'Verificar de nuevo' : 'Verificar'}</button>`;
   const area = q.asignatura && window.areaCurso ? areaCurso(q.asignatura) : '';
   return `<div class="vf-row r1v ${e}" data-i="${i}"${area ? ` data-a="${area}"` : ''}>
-    <div class="num">P${esc(q.num || i + 1)}</div>
+    <div class="num"><span class="pP">P</span>${esc(q.num || i + 1)}</div>
     <div class="b">${q.asignatura ? `<div class="cur">${esc(q.asignatura)}${q.tema ? ' · ' + esc(q.tema) : ''}</div>` : ''}<div class="q">${esc(plano(MCPregunta && MCPregunta.sinLectura ? MCPregunta.sinLectura(q.text) : q.text))}</div>
       <div class="m"><span class="pill gray">Clave ${o ? esc(o.letter + ' · ' + plano(o.text).slice(0, 60)) : '—'}</span>${estado}</div>
       ${m && m.nota && !abierta ? `<div class="nota">Nota: ${esc(m.nota)}</div>` : ''}
