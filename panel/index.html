@@ -774,6 +774,12 @@
   html .rcard.r1 .rmeta .pill.est svg{width:12px;height:12px}
   html .rcard.r1 .rmeta .pill.Corregido{background:#16A82B !important;color:#fff !important}
   html .rcard.r1 .rmeta .pill.Pendiente{background:#FFCD00 !important;color:#13322C !important}
+  html .rcard.r1 .rmeta .pill.Vigente{background:#16A82B !important;color:#fff !important}
+  html .rcard.r1 .rmeta .pill.Reemplazada,html .rcard.r1 .rmeta .pill.No-encontrada,html .rcard.r1 .rmeta .pill.Sin-datos{background:#6B7280 !important;color:#fff !important}
+  html .rcard.r1 .rbox.new{background:rgba(22,168,43,.12) !important;border:1.5px solid #16A82B !important}
+  html .rcard.r1 .rbox.new .k{color:#58CC02 !important} html .rcard.r1 .rbox.new .v{color:#9BE86A !important}
+  html[data-modo="claro"] .rcard.r1 .rbox.new{background:#E9F6EB !important}
+  html[data-modo="claro"] .rcard.r1 .rbox.new .k,html[data-modo="claro"] .rcard.r1 .rbox.new .v{color:#0F6B1C !important}
   html .rcard.r1 .rmeta .pill.Descartado{background:#6B7280 !important;color:#fff !important}
   html .rcard.r1 .rq{margin-bottom:6px}
   html .rcard.r1 .rautor{margin:4px 0 10px}
@@ -788,7 +794,7 @@
   html .rcard.r1 .rcom{flex:1 1 260px;margin:0 !important;border-left:0 !important;border-radius:10px !important}
   html .rcard.r1 .rcom + *{margin-left:auto}
   html .rcard.r1 .rweb{background:#16A82B !important;border:1.5px solid #16A82B !important;color:#fff !important;padding:8px 14px !important}
-  html[data-modo="claro"] .rcard.r1 .rbox:not(.sug){background:#F3F4F6 !important;border:1.5px solid #F3F4F6 !important}
+  html[data-modo="claro"] .rcard.r1 .rbox:not(.sug):not(.new){background:#F3F4F6 !important;border:1.5px solid #F3F4F6 !important}
   html[data-modo="claro"] .rcard.r1 .rbox.sug{background:#E8F6FE !important}
   html[data-modo="claro"] .rcard.r1 .rbox.sug .k{color:#0A6EB4 !important}
   html[data-modo="claro"] .rcard.r1 .rbox.sug .v{color:#0B4F80 !important}
@@ -1718,6 +1724,7 @@ E) Alternativa"></textarea>
     if (/literat|lenguaj|verbal|comunicac|ingles/.test(t)) return 'c';
     if (/biolog|quimic|fisic|anatom|ciencia/.test(t)) return 'n';
     return 's'; }
+  window.areaCurso = areaCurso;
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function plano(s) { return norm(String(s || '').replace(/<\/?u>/g, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(.+?)\*/g, '$1')); }
@@ -3047,20 +3054,21 @@ E) Alternativa"></textarea>
     if ($('btnReaplicar')) $('btnReaplicar').addEventListener('click', reaplicar);
     if (!CORR.length) { $('corrList').innerHTML = '<div class="state-msg">Aún no has hecho correcciones. Cuando corrijas una pregunta, aparecerá aquí.</div>'; return; }
     $('corrList').innerHTML = CORR.map(c => `
-      <article class="rcard ${['Reemplazada', 'No encontrada', 'Sin datos'].includes(c.estado) ? 'dim' : ''}">
+      <article class="rcard r1 ${['Reemplazada', 'No encontrada', 'Sin datos'].includes(c.estado) ? 'dim' : ''}" data-a="${areaCurso(c.curso)}">
         <div class="rtop">
           <div class="rmeta">
-            <span class="pill pc" data-a="${areaCurso(c.curso)}">${esc(c.curso)}</span>
-            <span class="pill gray">${esc(c.anio)} · Tema ${esc(c.tema)} · P${esc(c.n)}</span>
-            <span class="pill ${esc(String(c.estado).replace(/ /g, '-'))}">${esc(c.estado)}</span>
+            <span class="pill pc" data-a="${areaCurso(c.curso)}">P${esc(c.n)} · ${esc(c.curso)}</span>
+            <span class="pill gray">${esc(c.anio)} · Tema ${esc(c.tema)}</span>
+            <span class="pill est ${esc(String(c.estado).replace(/ /g, '-'))}">${c.estado === 'Vigente' ? ICON_OK : ''}${esc(c.estado)}</span>
           </div>
           <span class="rdate">${fecha(c.fecha)}</span>
         </div>
         <div class="rq">${esc(plano(c.textoNuevo || c.textoAntes)).slice(0, 220)}</div>
         ${c.claveAntes === c.claveNueva && c.cambioTexto === 'Sí'
           ? `<div class="rgrid"><div class="rbox new" style="grid-column:1/-1;"><div class="k">Se corrigió el texto o la imagen</div><div class="v">La clave sigue siendo ${esc(plano(c.claveNueva))}</div></div></div>`
-          : `<div class="rgrid">
+          : `<div class="rgrid rcmp">
               <div class="rbox"><div class="k">Clave antes</div><div class="v">${esc(plano(c.claveAntes))}</div></div>
+              <div class="rflecha" aria-hidden="true">→</div>
               <div class="rbox new"><div class="k">Clave ahora</div><div class="v">${esc(plano(c.claveNueva))}</div></div>
             </div>
             ${c.cambioTexto === 'Sí' ? '<div class="hint" style="margin-top:8px;">También se corrigió el texto.</div>' : ''}`}
