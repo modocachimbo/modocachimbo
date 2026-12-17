@@ -24,7 +24,7 @@
 body{background:var(--bg);color:var(--t);font-family:Nunito,system-ui,sans-serif;font-weight:700;min-height:100vh}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:1080px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));padding-top:max(18px,env(safe-area-inset-top))}
+.wrap{max-width:1240px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));padding-top:max(18px,env(safe-area-inset-top))}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .top .back{font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px;min-width:0}
 .top .back span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -107,6 +107,11 @@ html.mc-astra .globo{border-bottom-color:#FF4FA3}html.mc-astra .globo b{color:#F
 .nav button,.nav a{text-align:center;padding:13px;border-radius:16px;font:900 14px Nunito;text-transform:uppercase;border:2px solid #322B52;border-bottom-width:5px;color:#cfcfcf;background:#1F1936}
 .nav .p{background:var(--lima);color:#151A03;border-color:var(--lima);border-bottom-color:#8fa300}
 .nav button:disabled{opacity:.35}
+/* lección en mosaico */
+.flujo>.blk{break-inside:avoid;page-break-inside:avoid}
+@media(min-width:900px){.flujo{columns:2;column-gap:16px}.flujo>.blk{display:inline-block;width:100%}}
+@media(min-width:1500px){.wrap{max-width:1400px}}
+@media(max-width:520px){.wrap{padding-left:12px;padding-right:12px}.blk{padding:14px;border-radius:18px;margin-bottom:12px}.lec{font-size:26px;margin:8px 0 12px}.vs{gap:5px}.vs .lado{padding:8px}.vs ul{font-size:12.5px}.t th,.t td{padding:7px 6px;font-size:12.5px}.t td:not(:last-child){white-space:nowrap}}
 /* preguntas al final de la parte */
 .reto{margin-top:8px}.reto h3{font-size:26px;margin:6px 0 12px}
 .reto-g{display:grid;gap:14px;align-items:start}
@@ -399,17 +404,18 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
     H += '<h2 class="disp lec"><small>Parte ' + (n + 1) + ' de ' + P.length + '</small>' + esc(p.titulo) + '</h2>';
     // Como en el Ordinario: primero la lección; en PC «Ojo» y «¿Sabías que?» a la derecha
     // y, después de la lección, las preguntas (la de la lección y los «¿Entendiste?»).
-    var izq = [], der = [], preg = [], num = 0;
+    var todo = [], preg = [], num = 0;
     p.bloques.forEach(function (b, k) {
       var esNum = ['ojo', 'dato', 'check', 'vf'].indexOf(b.tipo) < 0;
       var html = bloque(b, k, esNum ? ++num : 0);
-      (b.tipo === 'check' || b.tipo === 'vf' ? preg : b.tipo === 'ojo' || b.tipo === 'dato' ? der : izq).push(html);
+      (b.tipo === 'check' || b.tipo === 'vf' ? preg : todo).push(html);
     });
     if (p.enganche) preg.unshift(bloque(p.enganche, 'e', 0));
     var ult = n === P.length - 1;
     var nav = '<div class="nav"><button data-ir="' + (n - 1) + '"' + (n ? '' : ' disabled') + '>Anterior</button>' + (ult ? '<a class="p" href="#fin">Terminar</a>' : '<button class="p" data-ir="' + (n + 1) + '">Siguiente parte</button>') + '</div>';
     // Primero se entiende la teoría; las preguntas van después, todas juntas (pedido de ella, 2026-12-17)
-    H += '<div class="cols"><div>' + izq.join('') + '</div><div>' + der.join('') + '</div></div>';
+    // Toda la lección en un solo flujo: en PC se reparte en 2 columnas tipo mosaico (sin huecos); en celular, 1
+    H += '<div class="flujo">' + todo.join('') + '</div>';
     if (preg.length) H += '<div class="reto"><h3 class="disp">Ahora ponte <span class="hl">a prueba</span></h3><div class="reto-g">' + preg.join('') + '</div></div>';
     H += '<div class="nav-fin">' + nav + '</div>';
     return H;
