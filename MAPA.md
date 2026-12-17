@@ -12,7 +12,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - clanes.html — Clanes · sala-clan.html — Sala de clan · guerra.html — Guerra de clanes
 - arcade.html — Arcade (mapa de niveles) · arcade-retos.html — Retos de un nivel
 - repaso-mixto.html — Repaso mixto por ciclos (claro: data-area por JS + areas.css :has(#elegir), colores claros del área) · falladas.html — Repasar mis falladas (modo claro vía areas.css)
-- tarjetas.html — Flashcards · vocabulario.html — Vocabulario · teoria.html — Teoría interactiva · teoria-kit.html — Muestra del kit de componentes de la Teoría (para aprobar, sin enlazar) · teoria-juego.html — Prototipo de teoría tipo juego (Glúcidos parte 1, sin enlazar)
+- tarjetas.html — Flashcards · vocabulario.html — Vocabulario · teoria.html — Teoría interactiva
 - ordinario.html — Modo Ordinario (beta; modo claro) · tema-ord.html — Tema Ordinario (modo claro; colores de los JSON pasados a la paleta clara) · temas-fijos.html — Temas fijos (formato Premium: barra fija Mis cursos + TEMAS FIJOS + PDF, todo el ancho; modo claro con el color del área elegida vía data-area)
 - vocacional.html — Test vocacional · ayuda.html — Ayuda · privacidad.html · offline.html — Sin conexión
 - familia.html — Familia Cachimbo (pestañas: Nuestro CEO (abre primero), El proyecto (ícono cohete), Mis cachimbos con podio 1.° y 2.° y tarjetas coloreadas por bloque vía assets/carreras.js; todo se edita en Panel → Familia y se lee de Supabase, ajustes clave 'familia'; ?borrador=1 = vista previa del panel; sin foto sale un búho; modo claro (mc-modo-beta) con bloque al final del <style>) · assets/familia/ — ceo.webp y buho-nova/buho-astra.webp (salen cuando un cachimbo no tiene foto)
@@ -125,7 +125,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/tema-nav.js — «Siguiente tema» en el modo estudio
 - assets/tema.js — Temáticas por fechas (Halloween, …)
 - assets/teoria-barra.js — Barra «Teoría» en el tema de CPU (<curso>/libros/tema.htm
-- assets/teoria.js — Teoría interactiva: formato de texto → partes
+- assets/teoria.js — Teoría interactiva: formato de texto → partes (bloques: concepto, tarjetas, árbol, definición, compara, tabla, cifras, truco, glosario, línea, V/F…)
 - assets/tienda-iconos.js — Dibujos de las tarjetas de la Tienda (generados; ver tienda.html) 
 - assets/tutorial.js — Tutorial de primera visita
 - assets/vip-grupo.js — «Únete al grupo VIP Leyenda» (WhatsApp)

@@ -79,7 +79,15 @@ const TE_PLANTILLAS = {
   imagen: '[IMAGEN] https://…\nPie de la imagen\n',
   figura: '[FIGURA] glucosa\nPie de la figura\n',
   laboratorio: '[LABORATORIO] lab-celula\nJuega con el simulador y mira…\n',
-  entendiste: '[ENTENDISTE] Pregunta para comprobar\nA) …\nB) …\nC) …\nCLAVE: A\nPOR QUÉ: …\n'
+  entendiste: '[ENTENDISTE] Pregunta para comprobar\nA) …\nB) …\nC) …\nCLAVE: A\nPOR QUÉ: …\n',
+  definicion: '[DEFINICIÓN] Término\nORIGEN: Del griego …\nQué es, en 1 o 2 líneas.\n',
+  compara: '[COMPARA] A vs B\ndato de A | dato de B\ndato de A | dato de B\n',
+  tabla: '[TABLA] Título\n| Columna 1 | Columna 2 |\n|---|---|\n| … | … |\n',
+  cifras: '[CIFRAS] Cifras clave\n46 | cromosomas humanos\n4 | kcal por gramo\n',
+  truco: '[TRUCO] CHONPS\nQué significa cada letra.\n',
+  glosario: '[GLOSARIO] Glosario\nTérmino | definición\nTérmino | definición\n',
+  linea: '[LÍNEA] Línea de tiempo\n1532 | hecho\n1821 | hecho\n',
+  vf: '[VF]\nV: enunciado verdadero | por qué\nF: enunciado falso | por qué\n'
 };
 const TE_AYUDA = `Cada marca va al inicio de una línea; lo que sigue hasta la próxima marca es su contenido.
 
@@ -100,6 +108,15 @@ POR QUÉ: …                → se muestra cuando el alumno responde
 [FIGURA] glucosa          → figuras animadas: glucosa, enlace, trigliceridos
 [LABORATORIO] lab-celula  → botón al simulador (lab-celula, lab-mitosis, lab-tabla…)
 [ENTENDISTE] Pregunta     → al final de la parte, con A) B) C), CLAVE y POR QUÉ
+[DEFINICIÓN] Término      → término grande; ORIGEN: … (opcional) y párrafos
+[COMPARA] A vs B          → dos columnas: «dato de A | dato de B», una fila por línea
+[TABLA] Título            → filas con | ; la 1.ª es el encabezado (pintado)
+[CIFRAS] Título           → números grandes: «46 | cromosomas humanos»
+[TRUCO] PALABRA           → letras de colores + qué significa
+[GLOSARIO] Título         → tarjetas que giran: «Término | definición»
+[LÍNEA] Título            → línea de tiempo: «1532 | hecho»
+[VF]                      → «V: enunciado | por qué» o «F: …» (va con las preguntas)
+Las preguntas (ENGANCHE, ENTENDISTE, VF) se muestran al final de cada parte.
 
 Texto: **negrita**  ==resaltado en lima==  $fórmula$`;
 
@@ -184,7 +201,7 @@ function renderEditorTeoria() {
           <label>Código${E.nuevo ? '' : ' (no cambia)'}<input class="inp" id="teCodigo" maxlength="50" placeholder="bio-glucidos" value="${esc(E.codigo)}"${E.nuevo ? '' : ' disabled'}></label>
         </div>
         <div class="te-barra" id="teMarcas">
-          ${Object.keys(TE_PLANTILLAS).map(k => `<button type="button" data-m="${k}" class="${k === 'enganche' ? 'eng' : ''}">${{ parte: '+ Parte', enganche: '+ Enganche', concepto: 'Concepto', formula: 'Fórmula', tarjetas: 'Tarjetas', arbol: 'Árbol', pasos: 'Pasos', ojo: 'Ojo', dato: 'Dato', grafico: 'Gráfico', imagen: 'Imagen', figura: 'Figura', laboratorio: 'Laboratorio', entendiste: '¿Entendiste?' }[k]}</button>`).join('')}
+          ${Object.keys(TE_PLANTILLAS).map(k => `<button type="button" data-m="${k}" class="${k === 'enganche' ? 'eng' : ''}">${{ parte: '+ Parte', enganche: '+ Enganche', concepto: 'Concepto', formula: 'Fórmula', tarjetas: 'Tarjetas', arbol: 'Árbol', pasos: 'Pasos', ojo: 'Ojo', dato: 'Dato', grafico: 'Gráfico', imagen: 'Imagen', figura: 'Figura', laboratorio: 'Laboratorio', entendiste: '¿Entendiste?', definicion: 'Definición', compara: 'Compara', tabla: 'Tabla', cifras: 'Cifras', truco: 'Truco', glosario: 'Glosario', linea: 'Línea de tiempo', vf: 'V o F' }[k]}</button>`).join('')}
         </div>
         <textarea class="inp" id="teTexto" spellcheck="true" placeholder="[PARTE] …">${esc(E.texto)}</textarea>
         <div id="teErr"></div>
@@ -354,6 +371,14 @@ Opcionales:
 [FIGURA] glucosa   (figuras animadas que ya existen: glucosa, enlace, trigliceridos)
 [LABORATORIO] lab-celula   (simuladores: lab-celula, lab-mitosis, lab-punnett, lab-tabla, lab-atomo, lab-balanceo, lab-parabolico, lab-plano-inclinado, lab-mru, lab-circuito, lab-optica, lab-funciones, lab-trigo, lab-triangulos) y abajo una línea que diga qué probar
 [GRÁFICO: tipo] … [/GRÁFICO]   (solo si el tema lo necesita)
+[DEFINICIÓN] Término + ORIGEN: … + párrafo
+[COMPARA] A vs B  (filas «dato A | dato B»)
+[TABLA] Título  (filas con |, la 1.ª es encabezado)
+[CIFRAS]  («46 | cromosomas humanos»)
+[TRUCO] PALABRA  + qué significa
+[GLOSARIO] Título  («Término | definición»)
+[LÍNEA] Título  («año | hecho»)
+[VF]  («V: enunciado | por qué» o «F: …»)
 
 ${typeof IA_GRAFICOS !== 'undefined' ? IA_GRAFICOS : ''}`;
 }
