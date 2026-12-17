@@ -610,20 +610,20 @@
   .lupa-in { position: relative; display: flex; flex: 1; max-width: 340px; }
   .lupa-in svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-dim); pointer-events: none; }
   .lupa-in .search { padding-left: 38px; min-width: 0; }
-  :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) { display: inline-flex; gap: 2px; flex-wrap: wrap; max-width: 100%; padding: 4px; border-radius: 14px; background: #120E22; border: 2px solid #2F284E; }
-  :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip { white-space: nowrap; border: 0 !important; background: none; border-radius: 10px; padding: 8px 14px; margin: 0 !important; transform: none !important; color: var(--text-dim); }
-  :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip:hover { color: var(--text); background: #1D1834; }
-  :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip.on { background: var(--accent); color: var(--sobre-lima); }
+  :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg, #aluEstado) { display: inline-flex; gap: 2px; flex-wrap: wrap; max-width: 100%; padding: 4px; border-radius: 14px; background: #120E22; border: 2px solid #2F284E; }
+  :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg, #aluEstado) .chip { white-space: nowrap; border: 0 !important; background: none; border-radius: 10px; padding: 8px 14px; margin: 0 !important; transform: none !important; color: var(--text-dim); }
+  :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg, #aluEstado) .chip:hover { color: var(--text); background: #1D1834; }
+  :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg, #aluEstado) .chip.on { background: var(--accent); color: var(--sobre-lima); }
   :is(.chips.last, #vfIds, #vfCursos) .chip { border: 1.5px solid #2F284E !important; background: transparent; border-radius: 100px; padding: 5px 11px; font-size: 12px; color: var(--text-dim); margin: 0 !important; transform: none !important; }
   :is(.chips.last, #vfIds, #vfCursos) .chip:hover { border-color: #3A3360 !important; color: var(--text); }
   :is(.chips.last, #vfIds, #vfCursos) .chip.on { background: rgba(198,224,0,.1); border-color: var(--accent) !important; color: var(--accent); }
   :is(.chips.last, #vfIds, #vfCursos) .chip.on .c { background: var(--accent); color: var(--sobre-lima); }
-  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) { background: #F3F4F6; border-color: #E2E4E8; }
-  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip { background: transparent !important; border: 0 !important; color: #4B5563 !important; }
-  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip:hover { background: #FFFFFF !important; color: #13322C !important; }
-  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip.on { background: #16A82B !important; color: #FFFFFF !important; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip .c { background: #E5E7EB !important; color: #13322C !important; }
-  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg) .chip.on .c { background: rgba(255,255,255,.25) !important; color: #FFFFFF !important; }
+  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg, #aluEstado) { background: #F3F4F6; border-color: #E2E4E8; }
+  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg, #aluEstado) .chip { background: transparent !important; border: 0 !important; color: #4B5563 !important; }
+  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg, #aluEstado) .chip:hover { background: #FFFFFF !important; color: #13322C !important; }
+  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg, #aluEstado) .chip.on { background: #16A82B !important; color: #FFFFFF !important; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg, #aluEstado) .chip .c { background: #E5E7EB !important; color: #13322C !important; }
+  html[data-modo="claro"] :is(#chipsEstado, #vfTipos, #vfFiltros, #pvSeg, #aluEstado) .chip.on .c { background: rgba(255,255,255,.25) !important; color: #FFFFFF !important; }
   html[data-modo="claro"] :is(.chips.last, #vfIds, #vfCursos) .chip { background: #FFFFFF !important; border: 1.5px solid #E2E4E8 !important; color: #4B5563 !important; }
   html[data-modo="claro"] :is(.chips.last, #vfIds, #vfCursos) .chip:hover { border-color: #16A82B !important; color: #13322C !important; }
   html[data-modo="claro"] :is(.chips.last, #vfIds, #vfCursos) .chip.on { background: rgba(22,168,43,.08) !important; border-color: #16A82B !important; color: #0F7A1F !important; }
@@ -632,8 +632,8 @@
     .filtro-fila { gap: 10px; }
     .filtro-fila .toolbar { flex-basis: 100%; }
     .lupa-in { max-width: none; min-width: 0; }
-    html :is(#vfTipos, #vfFiltros, #pvSeg) { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-left: 0; margin-right: 0; padding: 4px; }
-    html :is(#vfTipos, #vfFiltros, #pvSeg) .chip { flex-shrink: 0; }
+    html :is(#vfTipos, #vfFiltros, #pvSeg, #aluEstado) { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-left: 0; margin-right: 0; padding: 4px; }
+    html :is(#vfTipos, #vfFiltros, #pvSeg, #aluEstado) .chip { flex-shrink: 0; }
     #vfIds, #vfCursos { flex-wrap: nowrap; overflow-x: auto; margin-left: -16px; margin-right: -16px; padding: 0 16px 4px; scrollbar-width: none; }
     :is(#vfIds, #vfCursos) .chip { flex-shrink: 0; }
     .filtro-fila #chipsEstado { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 100%; margin: 0 !important; padding: 4px !important; overflow: visible; }
@@ -1697,13 +1697,17 @@ E) Alternativa"></textarea>
       <div id="tab-alumnos" hidden>
         <div class="page-head">
           <div>
-            <div class="eyebrow">Cuentas con Google</div>
+            <div class="eyebrow">Alumnos</div>
             <h1 class="disp">Alumnos y fichas</h1>
             <p id="aluStats">Racha de estudio de cada alumno.</p>
           </div>
-          <button class="btn-ghost" id="aluRecargar" type="button">Actualizar</button>
+          <div class="cab-acc"><button class="btn-ghost btn-mini" id="aluRecargar" type="button" title="Actualizar" aria-label="Actualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button></div>
         </div>
-        <div class="toolbar"><input class="search" id="aluBuscar" type="search" placeholder="Buscar por nombre, apodo, correo o carrera…"></div>
+        <div class="filtro-fila">
+          <div class="chips" id="aluEstado" role="tablist" aria-label="Actividad"></div>
+          <div class="toolbar"><label class="lupa-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" id="aluBuscar" type="search" placeholder="Nombre, ID, correo, celular o código…" autocomplete="off"></label></div>
+        </div>
+        <div class="al-fil3"><select class="inp" id="aluCarrera" aria-label="Carrera"></select><select class="inp" id="aluOrden" aria-label="Ordenar"><option value="racha">Ordenar: racha</option><option value="nivel">Ordenar: nivel</option><option value="ultima">Ordenar: última vez</option><option value="nuevos">Ordenar: más nuevos</option></select><span class="al-cuenta" id="aluCuenta"></span></div>
         <div id="aluList"></div>
       </div>
 
@@ -3310,7 +3314,7 @@ E) Alternativa"></textarea>
 <script src="alertas-panel.js"></script>
 <script src="codigos-panel.js?v=181"></script>
 <script src="../assets/auth.js?v=5"></script>
-<script src="alumnos-panel.js?v=6"></script>
+<script src="alumnos-panel.js?v=7"></script>
 <script src="../assets/ranking.js"></script>
 <script src="simulacro-panel.js"></script>
 <script src="../assets/rango.js"></script>
@@ -3330,7 +3334,7 @@ E) Alternativa"></textarea>
 <script src="musica-panel.js?v=3"></script>
 <script src="biblioteca-panel.js"></script>
 <script src="regalos-panel.js?v=11"></script>
-<script src="ficha-panel.js?v=11"></script>
+<script src="ficha-panel.js?v=12"></script>
 <script src="../assets/resenas.js?v=5"></script>
 <script src="resenas-panel.js?v=5"></script>
 <script src="yape-panel.js?v=14"></script>

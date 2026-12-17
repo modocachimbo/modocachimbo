@@ -184,19 +184,18 @@ function fxPrepararAlumnos() {
   const v = document.createElement('div'); v.id = 'fxVista'; v.hidden = true; tab.appendChild(v);
   // Buscar ficha desde la cabecera de la lista
   const head = lista.querySelector('.page-head');
-  const caja = document.createElement('div');
-  caja.className = 'toolbar';
-  caja.innerHTML = `<input class="search" id="fxBuscarLista" type="search" placeholder="Abrir ficha: ID, correo, nombre, celular o código…" autocomplete="off"><div class="fx-res" id="fxResLista"></div>`;
-  head.after(caja);
-  fxBuscador($('fxBuscarLista'), $('fxResLista'));
-  $('aluStats').insertAdjacentHTML('afterend', '<p style="margin-top:4px;color:var(--text-faint);font-size:12.5px">Toca un alumno para abrir su ficha.</p>');
+  // Un solo buscador: filtra la tabla y, si no hay nadie en la lista (o con Enter), busca la ficha por ID, celular o código
+  const res = document.createElement('div'); res.className = 'fx-res'; res.id = 'fxResLista';
+  const fila = $('aluBuscar').closest('.filtro-fila') || head;
+  fila.after(res);
+  fxBuscador($('aluBuscar'), res, () => !document.querySelector('#aluList .al-tabla'));
 }
 
-function fxBuscador(inp, res) {
+function fxBuscador(inp, res, siVacio) {
   let t = null, n = 0;
-  const buscar = async () => {
+  const buscar = async (forzar) => {
     const q = inp.value.trim(), mio = ++n;
-    if (q.length < 2) { res.innerHTML = ''; return; }
+    if (q.length < 2 || (siVacio && forzar !== true && !siVacio())) { res.innerHTML = ''; return; }
     res.innerHTML = '<div class="loader">Buscando…</div>';
     try {
       const L = await fxRpc('ficha_buscar', { p_q: q });
@@ -207,8 +206,8 @@ function fxBuscador(inp, res) {
     } catch (e) { res.innerHTML = `<div class="state-msg error">${esc(fxErr(e))}</div>`; }
   };
   inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(buscar, 350); });
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(t); buscar(); } });
-  res.addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b) { inp.value = ''; res.innerHTML = ''; abrirFicha(b.dataset.u); } });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(t); buscar(true); } });
+  res.addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b) { inp.value = ''; res.innerHTML = ''; inp.dispatchEvent(new Event('input')); abrirFicha(b.dataset.u); } });
 }
 
 function fxIrAlumnos() {
