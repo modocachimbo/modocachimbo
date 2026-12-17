@@ -25,7 +25,7 @@ const CLP = { guerra: null, gSeguro: null, datos: null, filtro: 'todos', abierto
   .clp-chip.ofi { background: rgba(28,176,246,.16); color: #5fc8ff; }
   .clp-chip.gue { background: rgba(255,150,0,.16); color: #ffb04d; }
   tr.clp-feo td { background: rgba(224,60,60,.06); }
-  .clp-acc { display: grid; grid-template-columns: auto auto; gap: 6px; justify-content: end; }
+  .clp-acc { display: flex; gap: 6px; justify-content: flex-end; align-items: center; }
   .clp-acc button { white-space: nowrap; padding: 6px 10px; font-size: 12.5px; }
   .clp-acc .peligro { border-color: var(--red); color: var(--red); }
   .clp-acc .peligro.seguro { background: var(--red); color: #1a0606; }
@@ -122,10 +122,14 @@ function clpFila(c) {
     <td class="num">${clpMil(c.xp)}</td>
     <td class="num">${c.victorias || 0}</td>
     <td><div class="clp-acc">
-      <button class="btn-ghost" type="button" data-clpver="${c.id}">${CLP.abierto === c.id ? 'Ocultar' : 'Miembros'}</button>
-      <button class="btn-ghost" type="button" data-clpedit="${c.id}">Renombrar</button>
-      <button class="btn-ghost" type="button" data-clpofi="${c.id}" data-si="${c.oficial ? 0 : 1}">${c.oficial ? 'Quitar oficial' : 'Hacer oficial'}</button>
-      <button class="btn-ghost peligro${seguro ? ' seguro' : ''}" type="button" data-clpcerrar="${c.id}">${seguro ? '¿Seguro? Cerrar' : 'Cerrar clan'}</button>
+      <button class="btn-ghost btn-mini" type="button" data-clpver="${c.id}">${CLP.abierto === c.id ? 'Ocultar' : 'Miembros'}</button>
+      <details class="mas"${seguro ? ' open' : ''}><summary class="btn-ghost btn-mini" title="Más opciones" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></summary>
+        <div class="mas-menu">
+          <button type="button" data-clpedit="${c.id}">Renombrar</button>
+          <button type="button" data-clpofi="${c.id}" data-si="${c.oficial ? 0 : 1}">${c.oficial ? 'Quitar oficial' : 'Hacer oficial'}</button>
+          <button class="peligro${seguro ? ' seguro' : ''}" type="button" data-clpcerrar="${c.id}">${seguro ? '¿Seguro? Cerrar clan' : 'Cerrar clan'}</button>
+        </div>
+      </details>
     </div></td></tr>`;
   if (CLP.abierto === c.id) h += `<tr class="clp-mi"><td colspan="6" id="clpMi${c.id}"><div class="loader">Cargando miembros…</div></td></tr>`;
   return h;
@@ -141,10 +145,10 @@ function pintarClanes() {
       <div><b>${clpMil(d.guerras_semana)}</b>guerras esta semana</div>
       <div class="${feos ? 'mal' : ''}"><b>${feos}</b>nombres por revisar</div>
     </div>
-    <div class="chips" style="margin-bottom:12px">
-      <button class="chip${CLP.filtro === 'todos' ? ' on' : ''}" type="button" data-clpfiltro="todos">Todos (${L.length})</button>
-      <button class="chip${CLP.filtro === 'revisar' ? ' on' : ''}" type="button" data-clpfiltro="revisar">Por revisar (${L.filter(c => c.feo || c.nuevo).length})</button>
-      <button class="chip${CLP.filtro === 'oficiales' ? ' on' : ''}" type="button" data-clpfiltro="oficiales">Oficiales (${ofis})</button>
+    <div class="chips" id="clpFil">
+      <button class="chip${CLP.filtro === 'todos' ? ' on' : ''}" type="button" data-clpfiltro="todos">Todos <span class="c">${L.length}</span></button>
+      <button class="chip${CLP.filtro === 'revisar' ? ' on' : ''}" type="button" data-clpfiltro="revisar">Por revisar <span class="c">${L.filter(c => c.feo || c.nuevo).length}</span></button>
+      <button class="chip${CLP.filtro === 'oficiales' ? ' on' : ''}" type="button" data-clpfiltro="oficiales">Oficiales <span class="c">${ofis}</span></button>
     </div>
     ${!ver.length ? '<div class="state-msg">' + (L.length ? 'No hay clanes en este filtro.' : 'Aún no hay clanes. Los alumnos los crean desde la página Clanes.') + '</div>' :
       `<div class="al-tabla-wrap"><table class="al-tabla clp-tabla">

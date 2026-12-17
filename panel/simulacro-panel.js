@@ -28,7 +28,7 @@ async function cargarTopSimulacro() {
   const lunes = simLunes(SIM.dia);
   const dom = new Date(lunes + 'T12:00:00'); dom.setDate(dom.getDate() + 6);
   const esta = lunes === simLunes(null);
-  $('simSemana').textContent = 'Semana del ' + simCorta(lunes) + ' al ' + simCorta(simIso(dom)) + (esta ? ' (esta semana)' : '') + ' · mejor puntaje del primer intento de cada alumno.';
+  $('simSemana').textContent = 'Semana ' + simCorta(lunes) + ' – ' + simCorta(simIso(dom)) + (esta ? ' (esta semana)' : '') + ' · primer intento de cada alumno.';
   $('simSig').disabled = esta;
   let cliente;
   try { cliente = await MCAuth.listo; }
