@@ -1181,3 +1181,5 @@ html[data-modo="claro"] .big-count .n { color: #1CB0F6 !important; -webkit-text-
 /* Letra negra / gris oscuro y sin transparencias que la apagan */
 html[data-modo="claro"] { --text: #1C1C1C; --text-dim: #3A3A3A; --text-faint: #555555; }
 html[data-modo="claro"] .rcard.dim, html[data-modo="claro"] .rautor span, html[data-modo="claro"] .cu-row.oculto, html[data-modo="claro"] .af-ck.ya { opacity: 1 !important; }
+/* Sección elegida del menú como en el inicio: verde hoja lleno, sin contorno */
+html[data-modo="claro"] .tab.on { border-color: transparent !important; box-shadow: none !important; outline: none !important; }
