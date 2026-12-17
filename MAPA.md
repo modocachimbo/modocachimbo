@@ -125,7 +125,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/tema-nav.js — «Siguiente tema» en el modo estudio
 - assets/tema.js — Temáticas por fechas (Halloween, …)
 - assets/teoria-barra.js — Barra «Teoría» en el tema de CPU (<curso>/libros/tema.htm
-- assets/teoria.js — Teoría interactiva: formato de texto → partes (bloques: concepto, tarjetas, árbol, definición, compara, tabla, cifras, truco, glosario, línea, V/F…; figuras animadas). teoria.html la muestra por bloques con «Continuar»
+- assets/teoria.js — Teoría interactiva: formato de texto → partes (bloques: concepto, tarjetas, árbol, definición, compara, tabla, cifras, truco, glosario, línea, V/F…; figuras animadas). teoria.html la muestra como ruta de pasos numerados (mapa de la parte a la izquierda en PC, «Continuar» dice qué sigue)
 - assets/tienda-iconos.js — Dibujos de las tarjetas de la Tienda (generados; ver tienda.html) 
 - assets/tutorial.js — Tutorial de primera visita
 - assets/vip-grupo.js — «Únete al grupo VIP Leyenda» (WhatsApp)

@@ -107,25 +107,60 @@ html.mc-astra .globo{border-bottom-color:#FF4FA3}html.mc-astra .globo b{color:#F
 .nav button,.nav a{text-align:center;padding:13px;border-radius:16px;font:900 14px Nunito;text-transform:uppercase;border:2px solid #322B52;border-bottom-width:5px;color:#cfcfcf;background:#1F1936}
 .nav .p{background:var(--lima);color:#151A03;border-color:var(--lima);border-bottom-color:#8fa300}
 .nav button:disabled{opacity:.35}
-/* lección por bloques: uno a la vez con «Continuar»; una figura va al lado de su bloque */
-.flujo{max-width:1040px;margin:0 auto}
+/* RUTA (2026-12-17): pasos numerados en cuadros unidos por una línea; mapa de la parte a la izquierda en PC */
+.lienzo{display:grid;gap:14px}
+.mapa{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:-4px 0 2px}
+.mapa::-webkit-scrollbar{display:none}
+.mapa small{display:none}
+.mp{flex:none;display:flex;align-items:center;gap:8px;border-radius:12px;padding:0;color:var(--dim);font:900 13px Nunito;text-align:left}
+.mp b{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#211B3A;border:2px solid #3A3360;color:#7d76a3;font-size:13px;transition:.3s}
+.mp span{display:none}
+.mp.hecho b{background:var(--lima);border-color:var(--lima);color:#151A03}
+.mp.actual b{background:var(--lima);border-color:#efff8a;color:#151A03;box-shadow:0 0 0 4px rgba(199,226,0,.25)}
+.mp.esp b{border-radius:50%}
+.mp:disabled{cursor:default}
+.flujo{position:relative}
+.u,.sigue{display:grid;grid-template-columns:34px 1fr;gap:10px;position:relative}
 .u.oculto,.sigue.oculto,.reto.oculto,.nav-fin.oculto{display:none}
-.u.nuevo{animation:sube .45s ease}
-.duo{display:grid;gap:0}
-.duo>.blk:first-child{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-width:2px;margin-bottom:0}
-.duo>.blk+.blk{border-top:0;border-top-left-radius:0;border-top-right-radius:0}
-.duo .fig{margin-top:0}
+.u::before,.sigue::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:3px;background:#2B2448;border-radius:3px}
+.u:first-child::before{top:18px}
+.u.hecho::before{background:linear-gradient(var(--lima),var(--lima))}
+.nodo{position:relative;z-index:1;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:1000 15px Nunito;background:var(--lima);color:#151A03;border-bottom:3px solid #8fa300}
+.u.actual .nodo{box-shadow:0 0 0 5px rgba(199,226,0,.22)}
+.u.esp .nodo{background:var(--nar);border-bottom-color:#a35c00;border-radius:50%}
+.sigue .nodo{background:#211B3A;color:#7d76a3;border:2px dashed #4a4270}
+.cu{min-width:0}
+.u.nuevo .cu{animation:sube .45s ease}
+.blk .et{min-height:22px}
+/* figura dentro de la misma tarjeta, sin «Míralo» */
+.duo{background:var(--s);border:2px solid var(--b);border-bottom-width:5px;border-radius:22px;margin-bottom:14px;display:grid;overflow:hidden}
+.duo>.blk{background:none;border:0;border-radius:0;margin:0}
+.duo>.blk+.blk{padding-top:0}
+.duo>.blk+.blk>.et{display:none}
+.duo .fig{margin-top:0;background:#100C22}
+.duo .fig svg{max-width:360px}
+.duo .pie{font-size:12.5px}
 @media(min-width:900px){
- .duo{grid-template-columns:1.1fr 1fr;align-items:stretch}
- .duo>.blk:first-child{border-radius:22px 0 0 22px;border-bottom-width:5px;border-right-width:1px;margin-bottom:14px}
- .duo>.blk+.blk{border-radius:0 22px 22px 0;border-top:2px solid var(--b);border-left:0;display:flex;flex-direction:column;justify-content:center}
+ .lienzo{grid-template-columns:210px 1fr;gap:22px;align-items:start}
+ .mapa{position:sticky;top:14px;flex-direction:column;gap:2px;overflow:visible;margin:0;padding:12px;background:var(--s);border:2px solid var(--b);border-radius:18px}
+ .mapa small{display:block;font:900 11px Nunito;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 4px 6px}
+ .mp{width:100%;padding:5px 6px;border-radius:10px}
+ .mp span{display:block;font-size:13px;line-height:1.2}
+ .mp.hecho span,.mp.actual span{color:#e9e6ff}
+ .mp.actual{background:#262043}
+ .mp:not(:disabled):hover{background:#211B3A}
+ .u,.sigue{grid-template-columns:40px 1fr;gap:14px}
+ .u::before,.sigue::before{left:19px}
+ .nodo{width:40px;height:40px;font-size:17px;border-radius:12px}
+ .duo{grid-template-columns:1.25fr 1fr;align-items:center}
+ .duo>.blk+.blk{padding:14px 14px 14px 0}
 }
-.sigue{max-width:1040px;margin:2px auto 14px;display:grid;gap:8px;justify-items:center}
-.cont{width:min(420px,100%);padding:15px;border-radius:16px;font:1000 15px Nunito;text-transform:uppercase;letter-spacing:.04em;background:var(--lima);color:#151A03;border:2px solid var(--lima);border-bottom:5px solid #8fa300;}
+.sigue .cu{display:grid;gap:8px;justify-items:start;padding-bottom:16px}
+.prox{font-size:13px;color:var(--dim);font-weight:800}.prox b{color:#e9e6ff}
+.cont{width:min(380px,100%);padding:14px;border-radius:16px;font:1000 15px Nunito;text-transform:uppercase;letter-spacing:.04em;background:var(--lima);color:#151A03;border:2px solid var(--lima);border-bottom:5px solid #8fa300;}
 .cont:active{transform:translateY(3px);border-bottom-width:2px}
-.sigue small{font-size:12.5px;color:var(--dim);background:var(--bg);padding:3px 10px;border-radius:99px}.sigue small b{color:var(--lima)}
+.cuenta{font-size:12.5px;color:var(--dim)}.cuenta b{color:var(--lima)}
 .vt{color:var(--dim);text-decoration:underline;font-size:12.5px}
-.reto,.nav-fin{max-width:1040px;margin-left:auto;margin-right:auto}
 @media(max-width:520px){.wrap{padding-left:12px;padding-right:12px}.blk{padding:14px;border-radius:18px;margin-bottom:12px}.lec{font-size:26px;margin:8px 0 12px}.vs{gap:5px}.vs .lado{padding:8px}.vs ul{font-size:12.5px}.t th,.t td{padding:7px 6px;font-size:12.5px}.t td:not(:last-child){white-space:nowrap}}
 /* preguntas al final de la parte */
 .reto{margin-top:8px}.reto h3{font-size:26px;margin:6px 0 12px}
@@ -456,7 +491,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
   }
 
   // ---------- Bloques ----------
-  function et(n, t) { return '<div class="et"><b>' + n + '</b>' + esc(t) + '</div>'; }
+  function et(n, t) { return '<div class="et">' + (n === '' ? '' : '<b>' + n + '</b>') + esc(t) + '</div>'; }
   function pregBtns(b, ya, correcta) {
     return b.opciones.map(function (o, k) {
       var cl = ya != null ? (k === correcta ? ' ok' : k === ya ? ' mal' : '') : '';
@@ -507,23 +542,30 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
     // Como en el Ordinario: primero la lección; en PC «Ojo» y «¿Sabías que?» a la derecha
     // y, después de la lección, las preguntas (la de la lección y los «¿Entendiste?»).
     var uni = [], preg = [], num = 0;
+    var NOMBRE = { formula: 'Fórmula', definicion: 'Definición', arbol: 'Clasificación', figura: 'Míralo', imagen: 'Míralo', grafico: 'Míralo', truco: 'Truco para recordar', glosario: 'Glosario', ojo: 'Ojo, cae en el examen', dato: '¿Sabías que…?', laboratorio: 'Pruébalo tú' };
     p.bloques.forEach(function (b, k) {
       if (b.tipo === 'check' || b.tipo === 'vf') { preg.push(bloque(b, k, 0)); return; }
       var ult0 = uni[uni.length - 1];
-      // Una [FIGURA] justo después de un bloque va a su lado (en celular, debajo)
-      if (b.tipo === 'figura' && ult0 && !ult0.fig) { ult0.html = '<div class="duo">' + ult0.html + bloque(b, k, '◉') + '</div>'; ult0.fig = true; return; }
-      uni.push({ html: bloque(b, k, ['ojo', 'dato'].indexOf(b.tipo) < 0 ? ++num : 0) });
+      // Una [FIGURA] justo después de un bloque va dentro de su tarjeta (al lado en PC, debajo en celular)
+      if (b.tipo === 'figura' && ult0 && !ult0.fig) { ult0.html = '<div class="duo">' + ult0.html + bloque(b, k, '') + '</div>'; ult0.fig = true; return; }
+      var esp = ['ojo', 'dato'].indexOf(b.tipo) >= 0;
+      var tit = String(b.titulo || b.termino || NOMBRE[b.tipo] || '').replace(/\*\*/g, '').replace(/^\d+\s*[·.]\s*/, '');
+      uni.push({ html: bloque(b, k, esp ? 0 : ''), n: esp ? (b.tipo === 'ojo' ? '!' : 'i') : ++num, t: tit, esp: esp });
     });
     if (p.enganche) preg.unshift(bloque(p.enganche, 'e', 0));
-    // Por bloques: se ve uno y «Continuar» muestra el siguiente (pedido de ella, 2026-12-17)
+    // RUTA (2026-12-17): los bloques son pasos de una ruta con su número en un cuadro;
+    // se ve uno a la vez («Continuar» dice cuál sigue) y en PC el mapa de la parte va a la izquierda.
     var aR = av(), rv = Math.min(uni.length, Math.max(1, ((aR.rev || {})[n]) || 1));
     var listo = rv >= uni.length;
     var ult = n === P.length - 1;
     var nav = '<div class="nav"><button data-ir="' + (n - 1) + '"' + (n ? '' : ' disabled') + '>Anterior</button>' + (ult ? '<a class="p" href="#fin">Terminar</a>' : '<button class="p" data-ir="' + (n + 1) + '">Siguiente parte</button>') + '</div>';
-    H += '<div class="flujo">' + uni.map(function (u, i) { return '<div class="u' + (i < rv ? '' : ' oculto') + '">' + u.html + '</div>'; }).join('') + '</div>';
-    H += '<div class="sigue' + (listo ? ' oculto' : '') + '"><button class="cont" data-cont>Continuar</button><small><b>' + rv + '</b> de ' + uni.length + ' bloques · <button class="vt" data-todo>ver todo</button></small></div>';
+    var est = function (i) { return i < rv - 1 ? ' hecho' : i === rv - 1 ? ' actual' : ''; };
+    H += '<div class="lienzo"><nav class="mapa"><small>En esta parte</small>' + uni.map(function (u, i) { return '<button class="mp' + est(i) + (u.esp ? ' esp' : '') + '" data-mp="' + i + '"' + (i < rv ? '' : ' disabled') + '><b>' + u.n + '</b><span>' + esc(u.t) + '</span></button>'; }).join('') + '</nav><div class="col">';
+    H += '<div class="flujo">' + uni.map(function (u, i) { return '<div class="u' + est(i) + (i < rv ? '' : ' oculto') + (u.esp ? ' esp' : '') + '" data-t="' + esc(u.t) + '" data-n="' + u.n + '"><span class="nodo">' + u.n + '</span><div class="cu">' + u.html + '</div></div>'; }).join('');
+    var sig = uni[rv];
+    H += '<div class="sigue' + (listo ? ' oculto' : '') + '"><span class="nodo">' + (sig ? sig.n : '') + '</span><div class="cu"><small class="prox">Sigue: <b>' + esc(sig ? sig.t : '') + '</b></small><button class="cont" data-cont>Continuar</button><small class="cuenta"><b>' + rv + '</b> de ' + uni.length + ' · <button class="vt" data-todo>ver todo</button></small></div></div></div>';
     if (preg.length) H += '<div class="reto' + (listo ? '' : ' oculto') + '"><h3 class="disp">Ahora ponte <span class="hl">a prueba</span></h3><div class="reto-g">' + preg.join('') + '</div></div>';
-    H += '<div class="nav-fin' + (listo ? '' : ' oculto') + '">' + nav + '</div>';
+    H += '<div class="nav-fin' + (listo ? '' : ' oculto') + '">' + nav + '</div></div></div>';
     return H;
   }
 
@@ -577,7 +619,10 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
       }
       var vistos = us.length - app.querySelectorAll('.flujo > .u.oculto').length;
       var ar = av(); ar.rev = ar.rev || {}; ar.rev[CUR] = vistos; guardarAv(ar);
-      var sg = app.querySelector('.sigue'); if (sg) sg.querySelector('small b').textContent = vistos;
+      us.forEach(function (x, j) { x.classList.toggle('hecho', j < vistos - 1); x.classList.toggle('actual', j === vistos - 1); });
+      app.querySelectorAll('.mp').forEach(function (x, j) { x.disabled = j >= vistos; x.classList.toggle('hecho', j < vistos - 1); x.classList.toggle('actual', j === vistos - 1); });
+      var sg = app.querySelector('.sigue'), nx = us[vistos];
+      if (sg) { sg.querySelector('.cuenta b').textContent = vistos; if (nx) { sg.querySelector('.nodo').textContent = nx.getAttribute('data-n'); sg.querySelector('.prox b').textContent = nx.getAttribute('data-t'); } }
       if (vistos >= us.length) { ['.sigue', '.reto', '.nav-fin'].forEach(function (c) { var e2 = app.querySelector(c); if (e2) e2.classList.toggle('oculto', c === '.sigue'); }); }
       katex(app); son('toque');
       if (primero) setTimeout(function () { primero.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
@@ -590,6 +635,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
       son(bien ? 'bien' : 'mal'); return;
     }
     if (t.matches('.top .back') && t.getAttribute('href') === '#') { ev.preventDefault(); location.hash = ''; return; }
+    if (t.hasAttribute('data-mp')) { var dst = app.querySelectorAll('.flujo > .u')[+t.getAttribute('data-mp')]; if (dst) dst.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (t.hasAttribute('data-ir')) { location.hash = 'p/' + t.getAttribute('data-ir'); son('toque'); return; }
     var n = CUR;
     var blk = t.closest('.blk');
