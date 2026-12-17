@@ -599,18 +599,18 @@
   .cr-sub { display: flex; gap: 6px; margin: 0 0 18px; border-bottom: 2px solid #2A2346; }
   /* Menú agrupado: hijos ocultos en el lateral, pestañas arriba */
   .menu .tab.sub { display: none !important; }
-  .subtabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 0 18px; }
+  .subtabs { display: flex; gap: 4px; padding: 0; margin: 0 0 20px; border-bottom: 2px solid var(--border); }
   .subtabs[hidden] { display: none; }
-  .stab { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 100px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text-dim); font: 800 14px/1.2 'Nunito', sans-serif; cursor: pointer; }
+  .stab { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px 11px; margin-bottom: -2px; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--text-dim); font: 900 15px/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
   .stab:hover { color: var(--text); }
-  .stab.on { background: var(--accent); border-color: var(--accent); color: var(--sobre-lima); }
-  .stab .badge { background: var(--amber); color: #111; border-radius: 100px; font: 900 11px/1.3 'Nunito', sans-serif; padding: 1px 7px; }
-  .stab.on .badge { background: var(--sobre-lima); color: var(--accent); }
-  html[data-modo="claro"] .stab { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
-  html[data-modo="claro"] .stab:hover { border-color: #16A82B; }
-  html[data-modo="claro"] .stab.on { background: #16A82B; border-color: #16A82B; color: #FFFFFF; }
-  html[data-modo="claro"] .stab.on .badge { background: #FFFFFF; color: #16A82B; }
-  @media (max-width: 900px) { .subtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .stab { flex-shrink: 0; } }
+  .stab.on { color: var(--accent); border-bottom-color: var(--accent); }
+  .stab .badge { background: var(--amber); color: #111; border-radius: 100px; font: 900 11px/1.3 'Nunito', sans-serif; letter-spacing: 0; padding: 1px 7px; }
+  html[data-modo="claro"] .subtabs { border-bottom-color: #E2E4E8; }
+  html[data-modo="claro"] .stab { color: #6B7280; }
+  html[data-modo="claro"] .stab:hover { color: #13322C; }
+  html[data-modo="claro"] .stab.on { color: #16A82B; border-bottom-color: #16A82B; }
+  html[data-modo="claro"] .stab .badge { background: #FFCD00 !important; color: #13322C !important; }
+  @media (max-width: 900px) { .subtabs { overflow-x: auto; scrollbar-width: none; } .stab { flex-shrink: 0; padding: 10px 12px 9px; } }
   .cr-sub-b { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; margin-bottom: -2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--text-dim); font: 900 14.5px Nunito, sans-serif; cursor: pointer; }
   .cr-sub-b svg { width: 18px; height: 18px; }
   .cr-sub-b.on { color: var(--text); border-bottom-color: var(--accent); }
@@ -2118,7 +2118,7 @@ E) Alternativa"></textarea>
     document.body.classList.toggle('con-subtabs', !nav.hidden);
     nav.innerHTML = nav.hidden ? '' : subs.map(h => {
       const bd = h.querySelector('.badge[id]'), n = bd && !bd.hidden ? parseInt(bd.textContent, 10) || 0 : 0;
-      return `<button type="button" role="tab" class="stab${h.classList.contains('on') ? ' on' : ''}" data-ir="${h.dataset.tab}" aria-selected="${h.classList.contains('on')}">${h.querySelector('span').textContent}${n ? `<span class="badge">${n}</span>` : ''}</button>`;
+      return `<button type="button" role="tab" class="stab${h.classList.contains('on') ? ' on' : ''}" data-ir="${h.dataset.tab}" aria-selected="${h.classList.contains('on')}">${h.querySelector('span').textContent}${n ? `<span class="badge" data-mcg-no>${n}</span>` : ''}</button>`;
     }).join('');
   }
   $('subTabs').addEventListener('click', e => {
