@@ -23,6 +23,15 @@
    [FIGURA] glucosa           → figuras animadas: glucosa, enlace, trigliceridos
    [LABORATORIO] lab-celula   → botón al simulador; abajo, el texto
    [ENTENDISTE] pregunta + A) B) C) + CLAVE + POR QUÉ
+   --- bloques del kit (2026-12) ---
+   [DEFINICIÓN] Término        → ORIGEN: del griego… (opcional) y párrafos
+   [COMPARA] Almidón vs Celulosa → una fila por línea: izquierda | derecha
+   [TABLA] Título             → filas con | ; la 1.ª es el encabezado
+   [CIFRAS]                   → una por línea: 4 | kcal por gramo
+   [TRUCO] CHONPS             → abajo, qué significa
+   [GLOSARIO] Título          → tarjetas que giran: Término | definición
+   [LÍNEA] Título             → línea de tiempo: 1532 | hecho
+   [VF]                       → una por línea: V: enunciado | por qué  (o F:)
    ========================================================= */
 (function () {
   if (window.MCTeoria) return;
@@ -31,7 +40,9 @@
     'PARTE': 'parte', 'ENGANCHE': 'enganche', 'CONCEPTO': 'concepto', 'FÓRMULA': 'formula', 'FORMULA': 'formula',
     'TARJETAS': 'tarjetas', 'ÁRBOL': 'arbol', 'ARBOL': 'arbol', 'PASOS': 'pasos', 'OJO': 'ojo', 'DATO': 'dato',
     'GRÁFICO': 'grafico', 'GRAFICO': 'grafico', 'IMAGEN': 'imagen', 'FIGURA': 'figura', 'LABORATORIO': 'laboratorio',
-    'ENTENDISTE': 'check', '¿ENTENDISTE?': 'check'
+    'ENTENDISTE': 'check', '¿ENTENDISTE?': 'check',
+    'DEFINICIÓN': 'definicion', 'DEFINICION': 'definicion', 'COMPARA': 'compara', 'TABLA': 'tabla', 'CIFRAS': 'cifras',
+    'TRUCO': 'truco', 'GLOSARIO': 'glosario', 'LÍNEA': 'linea', 'LINEA': 'linea', 'VF': 'vf'
   };
   var FIGURAS = ['glucosa', 'enlace', 'trigliceridos'];
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
@@ -110,6 +121,42 @@
       var nom = (b.resto || '').trim().toLowerCase().replace(/[^a-z]/g, '');
       if (FIGURAS.indexOf(nom) < 0) errores.push('[FIGURA] «' + b.resto + '» no existe. Hay: ' + FIGURAS.join(', ') + ' (línea ' + n + ')');
       return { tipo: t, figura: nom, pie: parrafos(L).join(' ') };
+    }
+    if (t === 'definicion') {
+      var org = '', ps2 = parrafos(L.filter(function (x) { var m2 = x.trim().match(/^ORIGEN\s*:\s*(.*)$/i); if (m2) { org = m2[1]; return false; } return true; }));
+      if (!b.resto) errores.push('[DEFINICIÓN] escribe el término al lado (línea ' + n + ')');
+      return { tipo: t, termino: b.resto, origen: org, parrafos: ps2 };
+    }
+    if (t === 'compara') {
+      var lados = (b.resto || '').split(/\s+vs\.?\s+/i), filas = L.filter(function (l) { return l.trim(); }).map(function (l) { return l.split('|').map(function (c) { return c.trim(); }); });
+      if (lados.length !== 2) errores.push('[COMPARA] escribe «A vs B» al lado (línea ' + n + ')');
+      if (!filas.length) errores.push('[COMPARA] sin filas (línea ' + n + ')');
+      return { tipo: t, a: lados[0] || '', b: lados[1] || '', filas: filas };
+    }
+    if (t === 'tabla') {
+      var fs = L.filter(function (l) { return l.trim() && !/^\s*\|?\s*:?-{2,}/.test(l); }).map(function (l) { return l.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|').map(function (c) { return c.trim(); }); });
+      if (fs.length < 2) errores.push('[TABLA] necesita encabezado y al menos 1 fila (línea ' + n + ')');
+      return { tipo: t, titulo: b.resto || '', filas: fs };
+    }
+    if (t === 'cifras' || t === 'glosario' || t === 'linea') {
+      var it2 = items(L);
+      if (!it2.length) errores.push('[' + mayus(t) + '] sin elementos (línea ' + n + ')');
+      return { tipo: t, titulo: b.resto || '', items: it2 };
+    }
+    if (t === 'truco') {
+      if (!b.resto) errores.push('[TRUCO] escribe la palabra clave al lado, por ejemplo [TRUCO] CHONPS (línea ' + n + ')');
+      return { tipo: t, palabra: b.resto, parrafos: parrafos(L) };
+    }
+    if (t === 'vf') {
+      var af = [];
+      L.forEach(function (l, j) {
+        var m3 = l.trim().match(/^([VF])\s*[:\)]\s*(.+)$/i); if (!l.trim()) return;
+        if (!m3) { errores.push('[VF] cada línea empieza con V: o F: (línea ' + (n + j + 1) + ')'); return; }
+        var k2 = m3[2].indexOf('|');
+        af.push({ v: m3[1].toUpperCase() === 'V', t: (k2 < 0 ? m3[2] : m3[2].slice(0, k2)).trim(), d: k2 < 0 ? '' : m3[2].slice(k2 + 1).trim() });
+      });
+      if (!af.length) errores.push('[VF] sin enunciados (línea ' + n + ')');
+      return { tipo: t, items: af };
     }
     if (t === 'laboratorio') {
       var sim = (b.resto || '').trim().toLowerCase().replace(/\.html$/, '').replace(/^lab-/, '');
