@@ -29,6 +29,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
   raz-verbal, trigonometria) — copia de la plantilla con nombre/área ya puestos; data/ = preguntas:
   - index.html (portada curso) · repaso.html / repaso-ord.html · fijas.html / fijas-ord.html · ordinario.html (repaso/fijas llevan data-area + areas.css para el modo claro y botón mc-volver)
   - libros/ seminarios/ banqueo/ banqueo-ord/ prospecto/ → index.html, temario.html, tema.html, quiz.html
+  - teoria/ → index.json + <código>.json (texto de la Teoría interactiva; el tema lo enlaza con "teoria": "<código>" en libros/data/<ciclo>.json). Hay en biologia (bio-glucidos-lipidos) e historia-peru (hp-poblamiento)
 - areas/ — ciencia-tecnologia, ciencias-sociales, comunicacion, matematica (.html): página de cada área (arriba solo Volver y casita; claro: navegación rápida y repaso mixto con color del área + blanco)
 - examenes/ordinario|cpu|control-cpu/ — index.html (lista), quiz.html (resolver), ver.html (ver examen)
 
