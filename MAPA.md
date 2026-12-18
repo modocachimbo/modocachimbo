@@ -188,5 +188,6 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 - 204: Correo: el regalo de un mensaje del panel puede ser infinitos, tickets o ítems de colección (p_items); se entregan al «Obtener»
 - 205: Yape → Correo: el plan aprobado llega como paquete al Correo y sus días cuentan desde que el alumno toca «Obtener» (yape_plan_activar); el mensaje no vence; buzon_sobre_compra con p_enlace
 - 206: quita de Mi colección los perfiles y banners de la mascota antigua (Búho espectral, Genio de la física, Caballero andante, Sabiduría del inca, Geometría áurea) a todos
+- 207: bot de Telegram (bot_tg_chats; bot_tg_pedir usa yape_pedir_plan como el alumno; yape_recargas.tg_chat; trigger bot_tg_aviso le avisa al alumno al aprobar/rechazar)
 - revisar-funciones.sql — consulta para revisar funciones existentes
-- funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
+- funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas, bot-telegram (bot de alumnos: pagar plan con captura leída por Gemini, Mi pago, preguntas a la IA, /persona, grupo con bienvenida/reglas/borra enlaces; lo que sabe = const SABER; instalar con ?instalar=TELEGRAM_SECRETO)
