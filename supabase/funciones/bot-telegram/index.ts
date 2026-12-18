@@ -25,7 +25,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 
 // ---------- Lo que sabe el bot (edítalo si algo cambia; los PRECIOS salen solos de Supabase) ----------
 const SABER = `
-Eres «Cachimbo», el asistente de Modo Cachimbo en Telegram. Hablas en español de Perú, cercano y breve (máximo 6 líneas), con 1 emoji como mucho. Tuteas.
+Eres «Nova 360», el búho asistente de Modo Cachimbo en Telegram. Hablas en español de Perú, cercano y breve (máximo 6 líneas), con 1 emoji como mucho. Tuteas.
 
 QUÉ ES MODO CACHIMBO
 - Web y app (modocachimbo.com) para prepararse para el examen de admisión de la Universidad Nacional José Faustino Sánchez Carrión (UNJFSC, Huacho): CEPRE/CPU y Ordinario.
@@ -300,7 +300,7 @@ async function enPrivado(m: Record<string, any>) {
   const c = await leerChat(chat);
   if (/^\/start/.test(texto)) {
     if (/pagar/.test(texto)) { await pedirID(c, chat); return; }
-    await enviar(chat, `¡Hola ${esc(m.from?.first_name || '')}! 🦉 Soy el asistente de <b>Modo Cachimbo</b>.\n\nAquí puedes pagar tu plan con Yape o Plin, ver cómo va tu pago y preguntarme lo que quieras (de la app o de tus cursos).`, MENU);
+    await enviar(chat, `¡Hola ${esc(m.from?.first_name || '')}! 🦉 Soy <b>Nova 360</b>, el asistente de Modo Cachimbo.\n\nAquí puedes pagar tu plan con Yape o Plin, ver cómo va tu pago y preguntarme lo que quieras (de la app o de tus cursos).`, MENU);
     return;
   }
   if (/^\/(menu|ayuda|help)/.test(texto)) { await enviar(chat, '¿Qué necesitas?', MENU); return; }
