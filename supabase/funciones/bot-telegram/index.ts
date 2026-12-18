@@ -77,9 +77,11 @@ async function tg(metodo: string, datos: Record<string, unknown>) {
   });
   return r.json();
 }
+let hilo: number | undefined;   // tema del grupo (Temas) donde escribió el alumno
 const enviar = (chat: number, texto: string, botones?: Btn[][], responder?: number) =>
   tg('sendMessage', {
     chat_id: chat, text: texto, parse_mode: 'HTML', disable_web_page_preview: true,
+    ...(hilo ? { message_thread_id: hilo } : {}),
     ...(botones ? { reply_markup: { inline_keyboard: botones } } : {}),
     ...(responder ? { reply_parameters: { message_id: responder, allow_sending_without_reply: true } } : {}),
   });
@@ -147,7 +149,7 @@ async function responderIA(c: Chat, chat: number, pregunta: string, quien: strin
   if (c.dia !== hoy) { c.dia = hoy; c.preguntas = 0; }
   if (c.preguntas >= PREGUNTAS_DIA) { await enviar(chat, 'Por hoy ya usaste tus preguntas 🙈 Mañana seguimos. Si es urgente, escribe /persona.', undefined, responder); return; }
   if (!GEMINI) { await enviar(chat, 'La IA no está activa todavía. Escribe /persona y te ayudamos.', undefined, responder); return; }
-  await tg('sendChatAction', { chat_id: chat, action: 'typing' });
+  await tg('sendChatAction', { chat_id: chat, action: 'typing', ...(hilo ? { message_thread_id: hilo } : {}) });
   const sistema = SABER + '\nPRECIOS DE HOY (los únicos válidos):\n' + await preciosDeHoy();
   const hist = (c.historial || []).slice(-6).map((h) => ({ role: h.r, parts: [{ text: h.t }] }));
   let texto = '';
@@ -158,7 +160,7 @@ async function responderIA(c: Chat, chat: number, pregunta: string, quien: strin
   c.preguntas++;
   c.historial = [...(c.historial || []), { r: 'user', t: pregunta.slice(0, 500) }, { r: 'model', t: texto.slice(0, 800) }].slice(-8);
   await guardar(c);
-  await tg('sendMessage', { chat_id: chat, text: texto.slice(0, 3900), disable_web_page_preview: true,
+  await tg('sendMessage', { chat_id: chat, text: texto.slice(0, 3900), disable_web_page_preview: true, ...(hilo ? { message_thread_id: hilo } : {}),
     ...(responder ? { reply_parameters: { message_id: responder, allow_sending_without_reply: true } } : {}) });
 }
 
@@ -268,6 +270,7 @@ async function persona(chat: number, de: { first_name?: string; username?: strin
 // ---------- Grupo ----------
 async function enGrupo(m: Record<string, any>, yo: string) {
   const chat = m.chat.id as number;
+  hilo = m.is_topic_message ? m.message_thread_id : undefined;
   if (m.new_chat_members) {
     const n = (m.new_chat_members as { first_name: string; is_bot: boolean }[]).filter((x) => !x.is_bot).map((x) => esc(x.first_name)).join(', ');
     if (n) await enviar(chat, `👋 ¡Bienvenid@ ${n} a Modo Cachimbo! Lee las reglas con /reglas. Para pagos o dudas de tu cuenta, escríbeme por privado.`, [[{ text: '💬 Escribirme por privado', url: `https://t.me/${yo}?start=grupo` }]]);
