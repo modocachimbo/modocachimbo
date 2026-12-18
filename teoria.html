@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script>/* Modo claro (beta), igual que el inicio */(function(){var m="oscuro";try{if(localStorage.getItem("mc-modo-beta")==="claro")m="claro"}catch(e){}document.documentElement.setAttribute("data-modo",m)})();</script>
 <script>/* Dirección limpia: modocachimbo.com/perfil (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
 <script src="assets/guardia.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -352,6 +353,54 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
 .borrador{background:var(--rosa);color:#fff;font:900 12px Nunito;text-align:center;padding:6px;border-radius:10px;margin-bottom:12px;letter-spacing:.04em}
 .katex{font-size:1.05em}
 @media(min-width:900px){.ruta{max-width:760px}.fin{max-width:640px;margin:0 auto}}
+
+/* ===== Modo claro (beta: mc-modo-beta = claro). Paleta oficial; el oscuro no cambia ===== */
+html[data-modo="claro"]{--bg:#FFFFFF;--s:#FFFFFF;--s2:#F3F4F6;--b:#E2E4E8;--t:#13322C;--dim:#5B6B67;--faint:#8A9894;--lima:#16A82B;color-scheme:light}
+html[data-modo="claro"] body{background:#fff;color:#13322C}
+html[data-modo="claro"] .top .back{color:#13322C}html[data-modo="claro"] .top .back svg{stroke:#13322C}
+html[data-modo="claro"] .home{background:#F3F4F6;border-color:#E2E4E8}html[data-modo="claro"] .home svg{fill:#13322C}
+html[data-modo="claro"] .lec{color:#13322C}html[data-modo="claro"] .lec small{color:#5B6B67}
+html[data-modo="claro"] .pasos i{background:#E2E4E8}html[data-modo="claro"] .pasos i.on{background:var(--tc,#16A82B)}
+html[data-modo="claro"] .blk{background:#fff;border-color:#E2E4E8;border-bottom-color:#D3D8DE;box-shadow:0 2px 10px rgba(19,50,44,.04)}
+html[data-modo="claro"] .blk .et{color:#16A82B}html[data-modo="claro"] .blk .et b{background:#16A82B;color:#fff}
+html[data-modo="claro"] .blk p,html[data-modo="claro"] .vi li{color:#13322C}html[data-modo="claro"] .blk p b,html[data-modo="claro"] .vi li b{color:#13322C}html[data-modo="claro"] .vi li.sub{color:#4A5A56}
+html[data-modo="claro"] .vi li::before{box-shadow:0 2px 0 #0F7A1F}
+html[data-modo="claro"] .u::before,html[data-modo="claro"] .sigue::before{background:#E2E4E8}
+html[data-modo="claro"] .nodo{background:#16A82B;color:#fff;border-bottom-color:#0F7A1F}
+html[data-modo="claro"] .u.actual .nodo{box-shadow:0 0 0 5px rgba(22,168,43,.18)}
+html[data-modo="claro"] .u.esp .nodo{background:#FF9600;border-bottom-color:#C46F00}
+html[data-modo="claro"] .sigue .nodo{background:#F3F4F6;color:#8A9894;border-color:#CBD0D6}
+html[data-modo="claro"] .prox b{color:#13322C}
+html[data-modo="claro"] .cont,html[data-modo="claro"] .nav .p{background:#16A82B;border-color:#16A82B;border-bottom-color:#0F7A1F;color:#fff}
+html[data-modo="claro"] .nav button,html[data-modo="claro"] .nav a{background:#F3F4F6;border-color:#E2E4E8;color:#13322C}
+html[data-modo="claro"] .reini{border-color:#CBD0D6;color:#5B6B67}
+html[data-modo="claro"] .mapa{background:#fff;border-color:#E2E4E8}
+html[data-modo="claro"] .mp b{background:#F3F4F6;border-color:#CBD0D6;color:#8A9894}
+html[data-modo="claro"] .mp.hecho b,html[data-modo="claro"] .mp.actual b{background:#16A82B;border-color:#16A82B;color:#fff}
+html[data-modo="claro"] .mp.actual b{box-shadow:0 0 0 4px rgba(22,168,43,.18)}
+html[data-modo="claro"] .mp.hecho span,html[data-modo="claro"] .mp.actual span{color:#13322C}html[data-modo="claro"] .mp.actual{background:#EAF7EC}
+html[data-modo="claro"] .mp:not(:disabled):hover{background:#F3F4F6}
+html[data-modo="claro"] .defi .term{color:#16A82B}
+html[data-modo="claro"] .tj,html[data-modo="claro"] .cifra,html[data-modo="claro"] .flip .a,html[data-modo="claro"] .flip .r,html[data-modo="claro"] .vf,html[data-modo="claro"] .cmp-f{background:#F7F8FA;border-color:#E2E4E8}
+html[data-modo="claro"] .tj b,html[data-modo="claro"] .cifra b,html[data-modo="claro"] .flip .a,html[data-modo="claro"] .linea b{color:color-mix(in srgb,var(--c) 72%,#13322C)}
+html[data-modo="claro"] .flip .r{color:#13322C}
+html[data-modo="claro"] .cmp-f::after{background:#D3D8DE}
+html[data-modo="claro"] .raiz{color:#fff}
+html[data-modo="claro"] .ramas::before,html[data-modo="claro"] .linea::before{background:#E2E4E8}
+html[data-modo="claro"] .t th{color:#fff}html[data-modo="claro"] .t td{color:#13322C}
+html[data-modo="claro"] .mne span{color:#13322C}
+html[data-modo="claro"] .formula{background:#EAF7EC;color:#0F7A1F}
+html[data-modo="claro"] .fig,html[data-modo="claro"] .duo .fig{background:#13322C}
+html[data-modo="claro"] .pie{color:#5B6B67}
+html[data-modo="claro"] .duo{background:#fff;border-color:#E2E4E8;border-bottom-color:#D3D8DE}
+html[data-modo="claro"] .ojo{background:#FFF6E8;border-color:#FFD9A8;border-bottom-color:#FF9600}html[data-modo="claro"] .ojo .et{color:#C46F00}html[data-modo="claro"] .ojo p{color:#5A3A10}
+html[data-modo="claro"] .dato{background:#EAF5FD;border-color:#BFE3FA;border-bottom-color:#1CB0F6}html[data-modo="claro"] .dato .et{color:#0A6EB4}
+html[data-modo="claro"] .op{background:#fff;border-color:#E2E4E8;color:#13322C}html[data-modo="claro"] .op .l{border-color:#CBD0D6}
+html[data-modo="claro"] .check .q{color:#13322C}
+html[data-modo="claro"] .vfb{border-color:#CBD0D6;color:#13322C;background:#fff}
+html[data-modo="claro"] .vf-f{color:#13322C}
+html[data-modo="claro"] .fb.si{color:#287A00}html[data-modo="claro"] .fb.no{color:#B32424}
+html[data-modo="claro"] .reto h3{color:#13322C}
 </style>
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
