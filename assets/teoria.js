@@ -11,6 +11,7 @@
    A) opción  B) opción  C) opción   (una por línea)
    CLAVE: B
    POR QUÉ: explicación que se muestra al final de la parte
+   [TEMA] Nombre              → las partes siguientes son de otro tema (barra de otro color)
    [CONCEPTO] Título          → párrafos; «- » viñeta, «-- » sub-viñeta; **negrita**, ==resaltado==, $fórmula$
    [FÓRMULA] $E = \rho g V$   → la línea de abajo es la nota
    [TARJETAS] Título          → una por línea: Nombre | detalle
@@ -37,14 +38,14 @@
   if (window.MCTeoria) return;
   var LETRAS = 'ABCDE';
   var NOMBRES = {
-    'PARTE': 'parte', 'ENGANCHE': 'enganche', 'CONCEPTO': 'concepto', 'FÓRMULA': 'formula', 'FORMULA': 'formula',
+    'PARTE': 'parte', 'TEMA': 'tema', 'ENGANCHE': 'enganche', 'CONCEPTO': 'concepto', 'FÓRMULA': 'formula', 'FORMULA': 'formula',
     'TARJETAS': 'tarjetas', 'ÁRBOL': 'arbol', 'ARBOL': 'arbol', 'PASOS': 'pasos', 'OJO': 'ojo', 'DATO': 'dato',
     'GRÁFICO': 'grafico', 'GRAFICO': 'grafico', 'IMAGEN': 'imagen', 'FIGURA': 'figura', 'LABORATORIO': 'laboratorio',
     'ENTENDISTE': 'check', '¿ENTENDISTE?': 'check',
     'DEFINICIÓN': 'definicion', 'DEFINICION': 'definicion', 'COMPARA': 'compara', 'TABLA': 'tabla', 'CIFRAS': 'cifras',
     'TRUCO': 'truco', 'GLOSARIO': 'glosario', 'LÍNEA': 'linea', 'LINEA': 'linea', 'VF': 'vf'
   };
-  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento'];
+  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento', 'acidograso', 'bicapa', 'esteroide'];
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
   var RX_OPC = /^\s*([A-Ea-e])\s*[\)\.]\s+(.+)$/;
 
@@ -176,7 +177,7 @@
 
   function parsear(texto) {
     var lineas = String(texto || '').replace(/\r/g, '').split('\n');
-    var partes = [], errores = [], parte = null, blk = null, graf = false;
+    var partes = [], errores = [], parte = null, blk = null, graf = false, tema = '', ti = 0;
     function cerrar() {
       if (!blk) return;
       if (blk.tipo === 'parte') { blk = null; return; }
@@ -204,8 +205,10 @@
         return;
       }
       cerrar();
+      // [TEMA] Nombre: las partes que siguen son de otro tema (su barra va de otro color)
+      if (tipo === 'tema') { if (tema || partes.length) ti++; tema = (m[4] || '').trim(); blk = null; return; }
       if (tipo === 'parte') {
-        parte = { titulo: (m[4] || '').trim() || 'Parte ' + (partes.length + 1), enganche: null, bloques: [], linea: n };
+        parte = { titulo: (m[4] || '').trim() || 'Parte ' + (partes.length + 1), enganche: null, bloques: [], linea: n, tema: tema, ti: ti };
         partes.push(parte);
         blk = { tipo: 'parte' };
         return;
