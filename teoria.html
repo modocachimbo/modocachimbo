@@ -107,6 +107,9 @@ html.mc-astra .globo{border-bottom-color:#FF4FA3}html.mc-astra .globo b{color:#F
 .nav button,.nav a{text-align:center;padding:13px;border-radius:16px;font:900 14px Nunito;text-transform:uppercase;border:2px solid #322B52;border-bottom-width:5px;color:#cfcfcf;background:#1F1936}
 .nav .p{background:var(--lima);color:#151A03;border-color:var(--lima);border-bottom-color:#8fa300}
 .nav button:disabled{opacity:.35}
+/* temas: barra de otro color por [TEMA] */
+.pasos i.on{background:var(--tc,var(--lima))}
+.lec .tema{color:var(--tc,var(--lima))}
 /* viñetas (2026-12-17) */
 @media(min-width:900px){.tjs.n6,.tjs.n9{grid-template-columns:repeat(3,1fr)}.tjs.n4,.tjs.n8{grid-template-columns:repeat(4,1fr)}}
 .tj small{font-size:13px}
@@ -140,7 +143,7 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .ver .cmp-f{animation:sube .4s ease both;animation-delay:calc(var(--i) * .08s)}
 .reini{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;border:2px dashed #3A3360;color:var(--dim);font:900 14px Nunito;background:transparent}.reini:hover{color:#fff;border-color:var(--lima)}
 /* RUTA (2026-12-17): pasos numerados en cuadros unidos por una línea; mapa de la parte a la izquierda en PC */
-.lienzo{display:grid;gap:14px}
+.lienzo{display:grid;gap:14px}.lienzo>*,.check>div,.reto-g>*{min-width:0}.blk{overflow-wrap:anywhere}
 .mapa{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:-4px 0 2px}
 .mapa::-webkit-scrollbar{display:none}
 .mapa small{display:none}
@@ -161,7 +164,7 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .u.actual .nodo{box-shadow:0 0 0 5px rgba(199,226,0,.22)}
 .u.esp .nodo{background:var(--nar);border-bottom-color:#a35c00;border-radius:50%}
 .sigue .nodo{background:#211B3A;color:#7d76a3;border:2px dashed #4a4270}
-.cu{min-width:0}
+.cu{min-width:0;overflow-wrap:anywhere}
 .u.nuevo .cu{animation:sube .45s ease}
 .blk .et{min-height:22px}
 /* figura dentro de la misma tarjeta, sin «Míralo» */
@@ -533,6 +536,53 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
       }
       return '<svg viewBox="0 0 440 190" role="img" aria-label="Reacciones de reconocimiento de glúcidos">' + tubo(80, '#1C6FF6', '#C0392B', 'Fehling', 'azul → rojo ladrillo', 1) + tubo(220, '#1C9BF6', '#D35400', 'Benedict', 'azul → rojo naranja', 1.6) + tubo(360, '#E6B422', '#3B1F6B', 'Lugol', 'amarillo → azul violeta', 2.2) + '</svg>';
     },
+    acidograso: function () {
+      var T = '<text font-family="Nunito" font-weight="900" font-size="12" ';
+      function cadena(x0, y0, n, col, kink, d) {
+        var pts = [], x = x0, y = y0, dx = 22, dy = 0;
+        for (var i = 0; i <= n; i++) {
+          pts.push([x, y + (i % 2 ? 9 : -9)]);
+          if (kink && i === 5) { dx = 20; dy = 7; }
+          x += dx; y += dy;
+        }
+        var dP = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+        var s = '<g' + ap(d) + '><rect x="' + (x0 - 62) + '" y="' + (y0 - 16) + '" width="52" height="30" rx="10" fill="#FF5FA2"/>' + T + 'x="' + (x0 - 36) + '" y="' + (y0 + 4) + '" text-anchor="middle" fill="#fff">COOH</text></g>';
+        s += '<path class="dib" style="animation-delay:' + (d + .2) + 's" d="M' + (x0 - 10) + ' ' + y0 + ' L' + dP.slice(1) + '" fill="none" stroke="' + col + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+        if (kink) { var a = pts[5], b = pts[6]; s += '<path d="M' + (a[0] + 4) + ' ' + (a[1] + 6) + ' L' + (b[0] + 4) + ' ' + (b[1] + 6) + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round"' + ap(d + 1.2) + '/>' + T + 'x="' + (a[0] + 16) + '" y="' + (a[1] - 16) + '" fill="#FFC87A"' + ap(d + 1.3) + '>doble enlace (cis): la cadena se dobla</text>'; }
+        return s;
+      }
+      return '<svg viewBox="0 0 440 230" role="img" aria-label="Ácido graso saturado recto e insaturado doblado">' +
+        T + 'x="74" y="22" fill="#C6E000"' + ap(0) + '>Saturado · sin dobles enlaces · recto</text>' + cadena(90, 52, 14, '#C6E000', false, 0) +
+        T + 'x="74" y="112" fill="#FF9600"' + ap(1) + '>Insaturado · con doble enlace · doblado</text>' + cadena(90, 142, 12, '#FF9600', true, 1) + '</svg>';
+    },
+    bicapa: function () {
+      var s = '<svg viewBox="0 0 440 220" role="img" aria-label="Bicapa de fosfolípidos: cabezas polares afuera y colas apolares adentro">', T = '<text font-family="Nunito" font-weight="900" font-size="12" ';
+      for (var i = 0; i < 11; i++) {
+        var x = 40 + i * 33;
+        [[60, 1], [160, -1]].forEach(function (c, k) {
+          var y = c[0], v = c[1], d = .1 * i + k * .5;
+          s += '<g' + ap(d) + '><path d="M' + (x - 5) + ' ' + (y + v * 10) + ' q -5 ' + (v * 14) + ' 0 ' + (v * 28) + ' q 5 ' + (v * 8) + ' 0 ' + (v * 12) + 'M' + (x + 5) + ' ' + (y + v * 10) + ' v ' + (v * 40) + '" stroke="#FF9600" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="' + x + '" cy="' + y + '" r="11" fill="#1CB0F6"/></g>';
+        });
+      }
+      s += T + 'x="20" y="30" fill="#7FD8FF"' + ap(1.6) + '>agua · cabezas polares (fosfato)</text>' + T + 'x="20" y="205" fill="#7FD8FF"' + ap(1.6) + '>agua · cabezas polares</text>';
+      s += '<rect x="300" y="96" width="128" height="26" rx="9" fill="#100C22"' + ap(1.8) + '/>' + T + 'x="364" y="114" text-anchor="middle" fill="#FFC87A"' + ap(1.8) + '>colas apolares</text></svg>';
+      return s;
+    },
+    esteroide: function () {
+      var r = 26, h = r * Math.sqrt(3) / 2;
+      function hexa(cx, cy) { var p = []; for (var k = 0; k < 6; k++) { var a = Math.PI / 180 * (60 * k - 90); p.push((cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1)); } return 'M' + p.join(' L') + ' Z'; }
+      var A = [110, 130], B = [110 + 2 * h, 130], C = [110 + 3 * h, 130 - 1.5 * r], ex = C[0] + h, ey = C[1];
+      var D = 'M' + ex + ' ' + (ey - r / 2) + ' L' + ex + ' ' + (ey + r / 2) + ' L' + (ex + 24.7) + ' ' + (ey + 21) + ' L' + (ex + 40) + ' ' + ey + ' L' + (ex + 24.7) + ' ' + (ey - 21) + ' Z';
+      var T = '<text font-family="Nunito" font-weight="1000" font-size="14" text-anchor="middle" ';
+      var s = '<svg viewBox="0 0 440 230" role="img" aria-label="Núcleo esteroide de cuatro anillos y colesterol">';
+      [[hexa(A[0], A[1]), '#C6E000', 0], [hexa(B[0], B[1]), '#1CB0F6', .4], [hexa(C[0], C[1]), '#A560FF', .8], [D, '#FF9600', 1.2]].forEach(function (z) { s += '<path class="dib" style="animation-delay:' + z[2] + 's" d="' + z[0] + '" fill="none" stroke="' + z[1] + '" stroke-width="4" stroke-linejoin="round"/>'; });
+      s += '<g' + ap(1.6) + '>' + T + 'x="' + A[0] + '" y="' + (A[1] + 5) + '" fill="#C6E000">A</text>' + T + 'x="' + B[0] + '" y="' + (B[1] + 5) + '" fill="#1CB0F6">B</text>' + T + 'x="' + C[0] + '" y="' + (C[1] + 5) + '" fill="#A560FF">C</text>' + T + 'x="' + (ex + 20) + '" y="' + (ey + 5) + '" fill="#FF9600">D</text></g>';
+      var ox = A[0] - h, oy = A[1] + r / 2;
+      s += '<g' + ap(2) + '><path d="M' + ox + ' ' + oy + ' l -22 12" stroke="#FF5FA2" stroke-width="3"/>' + T + 'x="' + (ox - 36) + '" y="' + (oy + 22) + '" fill="#FF5FA2">HO</text></g>';
+      s += '<path class="dib" style="animation-delay:2.2s" d="M' + (ex + 40) + ' ' + ey + ' l 20 -12 l 20 12 l 20 -12 l 20 12 l 18 -10" fill="none" stroke="#EEEAF7" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<g font-family="Nunito" font-weight="900" font-size="12" fill="#A99FC8"' + ap(2.6) + '><text x="20" y="24">Núcleo: ciclopentanoperhidrofenantreno</text><text x="20" y="210">Colesterol = núcleo + OH en el C3 + cadena lateral</text></g></svg>';
+      return s;
+    },
     trigliceridos: function () {
       var s = '<svg viewBox="0 0 440 200" role="img" aria-label="Glicerol unido a tres ácidos grasos">';
       s += '<g' + ap(0) + '><rect x="30" y="30" width="70" height="140" rx="14" fill="#FF9600" fill-opacity=".18" stroke="#FF9600" stroke-width="4"/><text x="65" y="105" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="13" fill="#FFC87A">Glicerol</text></g>';
@@ -602,8 +652,9 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
     var a = av();
     if ((a.vista || 0) < n + 1) { a.vista = n + 1; guardarAv(a); }
     var H = cab('Teoría · ' + D.titulo, BORRADOR ? '#' : VOLVER);
-    H += '<div class="pasos">' + P.map(function (x, k) { return '<i class="' + (k <= n ? 'on' : '') + '"></i>'; }).join('') + '</div>';
-    H += '<h2 class="disp lec"><small>Parte ' + (n + 1) + ' de ' + P.length + '</small>' + esc(p.titulo) + '</h2>';
+    var TC = ['var(--lima)', '#FF9600', '#1CB0F6', '#FF5FA2', '#A560FF'];
+    H += '<div class="pasos">' + P.map(function (x, k) { return '<i class="' + (k <= n ? 'on' : '') + '" style="--tc:' + TC[(x.ti || 0) % TC.length] + '"></i>'; }).join('') + '</div>';
+    H += '<h2 class="disp lec" style="--tc:' + TC[(p.ti || 0) % TC.length] + '"><small>' + (p.tema ? '<span class="tema">' + esc(p.tema) + '</span> · ' : '') + 'Parte ' + (n + 1) + ' de ' + P.length + '</small>' + esc(p.titulo) + '</h2>';
     // Como en el Ordinario: primero la lección; en PC «Ojo» y «¿Sabías que?» a la derecha
     // y, después de la lección, las preguntas (la de la lección y los «¿Entendiste?»).
     var uni = [], preg = [], num = 0;
