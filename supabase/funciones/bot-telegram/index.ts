@@ -355,7 +355,7 @@ Deno.serve(async (req) => {
   // Instalar: conecta Telegram con esta función y pone el menú de comandos
   if (url.searchParams.has('instalar')) {
     if (!SECRETO || url.searchParams.get('instalar') !== SECRETO) return new Response('clave incorrecta', { status: 403 });
-    const w = await tg('setWebhook', { url: url.origin + url.pathname, secret_token: SECRETO, allowed_updates: ['message', 'callback_query'] });
+    const w = await tg('setWebhook', { url: Deno.env.get('SUPABASE_URL')!.replace(/^http:/, 'https:') + '/functions/v1/bot-telegram', secret_token: SECRETO, allowed_updates: ['message', 'callback_query'] });
     await tg('setMyCommands', { commands: [
       { command: 'pagar', description: 'Pagar un plan' }, { command: 'mipago', description: 'Ver cómo va mi pago' },
       { command: 'persona', description: 'Hablar con una persona' }, { command: 'reglas', description: 'Reglas del grupo' },
