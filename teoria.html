@@ -119,6 +119,26 @@ html.mc-astra .globo{border-bottom-color:#FF4FA3}html.mc-astra .globo b{color:#F
 .vi li b{color:#fff}
 .ver .vi li{animation:sube .4s ease both;animation-delay:calc(var(--i) * .07s)}
 .blk p+.vi{margin-top:6px}
+/* PLANTILLA (2026-12-17): una sola letra (Nunito), resaltado verde con letra blanca, viñetas propias, comparación en filas */
+.vista .disp,.lec,.reto h3,.fin h1{font-family:Nunito,system-ui,sans-serif;font-style:normal;text-transform:none;letter-spacing:-.01em;font-weight:1000;line-height:1.1}
+.lec{font-size:26px}.reto h3{font-size:22px}.fin h1{font-size:34px}
+.blk p{font-size:15.5px;font-weight:700;line-height:1.55}
+.blk p b,.vi li b{font-weight:900;color:#fff}
+mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius:7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ojo mark{background:#C96A00;color:#fff}
+.vi{gap:8px}
+.vi li{padding-left:30px;font-size:15.5px;font-weight:700;line-height:1.45}
+.vi li::before{left:0;top:.12em;width:20px;height:20px;border-radius:7px;transform:none;background:#16A82B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 2px 0 #0d6b1b}
+.vi li.sub{margin-left:30px;padding-left:22px;font-size:14.5px}
+.vi li.sub::before{top:.55em;width:12px;height:4px;border-radius:3px;background:var(--lima);border:0;box-shadow:none}
+.cmp{display:grid;gap:6px;margin-top:4px}
+.cmp-h{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:6px}
+.cmp-h span{background:var(--c);color:#fff;font-weight:1000;font-size:16px;text-align:center;padding:9px 8px;border-radius:12px;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.cmp-h i{font-style:normal;font-weight:1000;font-size:12px;color:var(--dim);text-align:center;text-transform:uppercase}
+.cmp-f{display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative;padding:9px 12px;border-radius:12px;background:var(--s2);font-size:14.5px;font-weight:700;line-height:1.4}
+.cmp-f::after{content:'';position:absolute;left:50%;top:8px;bottom:8px;width:2px;background:#3A3360;transform:translateX(-1px)}
+.ver .cmp-f{animation:sube .4s ease both;animation-delay:calc(var(--i) * .08s)}
+.reini{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;border:2px dashed #3A3360;color:var(--dim);font:900 14px Nunito;background:transparent}.reini:hover{color:#fff;border-color:var(--lima)}
 /* RUTA (2026-12-17): pasos numerados en cuadros unidos por una línea; mapa de la parte a la izquierda en PC */
 .lienzo{display:grid;gap:14px}
 .mapa{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:-4px 0 2px}
@@ -377,6 +397,34 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
   var MATRAZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>';
 
   function ap(d) { return ' class="ap" style="animation-delay:' + d + 's"'; }
+  // Dibuja un anillo de Haworth. sus = [arriba, abajo] por carbono, empezando por el anomérico (C1 o C2) y en sentido horario visto de frente.
+  // marca = índice del carbono cuyo –OH se pinta en lima (el anomérico); -1 = ninguno.
+  function HAW(cx, cy, tipo, sus, col, d, marca) {
+    var P = tipo === 'pir'
+      ? { O: [42, -28], C: [[72, 0], [42, 28], [-42, 28], [-72, 0], [-42, -28]] }
+      : { O: [0, -32], C: [[56, -6], [34, 28], [-34, 28], [-56, -6]] };
+    var pts = [P.O].concat(P.C), s = '<g transform="translate(' + cx + ' ' + cy + ') scale(1.08)"' + ap(d) + '>';
+    var anillo = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0] + ' ' + p[1]; }).join(' ') + ' Z';
+    s += '<path d="' + anillo + '" fill="' + col + '" fill-opacity=".12" stroke="' + col + '" stroke-width="3" stroke-linejoin="round"/>';
+    var c = P.C;
+    s += '<path d="M' + c[1][0] + ' ' + c[1][1] + ' L' + c[2][0] + ' ' + c[2][1] + '" stroke="' + col + '" stroke-width="8" stroke-linecap="round"/>';
+    s += '<circle cx="' + P.O[0] + '" cy="' + P.O[1] + '" r="11" fill="#FF5FA2"/><text x="' + P.O[0] + '" y="' + (P.O[1] + 4) + '" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="12" fill="#fff">O</text>';
+    var T = 'font-family="Nunito" font-weight="900" font-size="12" text-anchor="middle"';
+    c.forEach(function (p, i) {
+      var sb = sus[i] || ['', ''], L = 24;
+      [0, 1].forEach(function (k) {
+        var g = sb[k]; if (!g) return;
+        if (k && p[1] < -10) return; // detrás del anillo: el de abajo quedaría encima del anillo
+        var y2 = k ? p[1] + L : p[1] - L, esOH = g === 'OH', lim = i === marca && esOH;
+        var cl = lim ? '#C6E000' : esOH ? '#EEEAF7' : g === 'H' ? '#8B84B3' : '#FFC87A';
+        var x2 = p[0] + (Math.abs(p[0]) >= 50 ? (p[0] > 0 ? 12 : -12) : 0);
+        s += '<g' + ap(d + .8 + .08 * i) + '><path d="M' + p[0] + ' ' + p[1] + ' L' + x2 + ' ' + y2 + '" stroke="' + (lim ? '#C6E000' : '#5A5385') + '" stroke-width="' + (lim ? 3.5 : 2.5) + '"/>' +
+          '<text x="' + x2 + '" y="' + (k ? y2 + 13 : y2 - 4) + '" ' + T + ' fill="' + cl + '">' + g + '</text></g>';
+      });
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="' + col + '"/>';
+    });
+    return s + '</g>';
+  }
   var FIG = {
     glucosa: function () {
       var ys = [50, 72, 94, 116, 138, 160], s = '<svg viewBox="0 0 440 210" role="img" aria-label="La glucosa pasa de cadena abierta a anillo">';
@@ -439,34 +487,20 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
       s += '<text x="220" y="224" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#C6E000"' + ap(1.2) + '>Fischer: cadena lineal · ambas C₆H₁₂O₆</text></svg>';
       return s;
     },
+    // Haworth bien dibujado (2026-12-17): anillo en perspectiva, borde de adelante grueso y cada –OH/H en su lugar
     haworth: function () {
-      function poli(cx, n, r, col, d) {
-        var p = []; for (var i = 0; i < n; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / n + (n === 6 ? Math.PI / 6 : 0); p.push((cx + r * Math.cos(a)).toFixed(1) + ' ' + (100 + r * Math.sin(a)).toFixed(1)); }
-        var o = p[n === 6 ? 5 : 0].split(' ');
-        return '<path class="dib" style="animation-delay:' + d + 's" d="M' + p.join(' L') + ' Z" fill="' + col + '" fill-opacity=".14" stroke="' + col + '" stroke-width="5" stroke-linejoin="round"/>' +
-          '<g' + ap(d + 1) + '><circle cx="' + o[0] + '" cy="' + o[1] + '" r="11" fill="#FF5FA2"/><text x="' + o[0] + '" y="' + (+o[1] + 4) + '" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="12" fill="#fff">O</text></g>';
-      }
-      var s = '<svg viewBox="0 0 440 210" role="img" aria-label="Anillo de pirano (6 lados) y de furano (5 lados)">';
-      s += poli(110, 6, 58, '#1CB0F6', 0) + poli(330, 5, 56, '#FF9600', .4);
-      s += '<g font-family="Nunito" font-weight="1000" font-size="14" text-anchor="middle"' + ap(1.4) + '><text x="110" y="186" fill="#1CB0F6">Pirano · piranosa</text><text x="330" y="186" fill="#FF9600">Furano · furanosa</text></g>';
-      s += '<g font-family="Nunito" font-weight="900" font-size="11.5" text-anchor="middle" fill="#A99FC8"' + ap(1.6) + '><text x="110" y="204">hexosas (menos la fructosa)</text><text x="330" y="204">pentosas y fructosa</text></g></svg>';
-      return s;
+      return '<svg viewBox="0 0 440 240" role="img" aria-label="Proyección de Haworth de la alfa glucopiranosa y la beta fructofuranosa">' +
+        HAW(106, 118, 'pir', [['H', 'OH'], ['H', 'OH'], ['OH', 'H'], ['H', 'OH'], ['CH₂OH', 'H']], '#1CB0F6', 0, -1) +
+        HAW(334, 118, 'fur', [['OH', 'CH₂OH'], ['OH', 'H'], ['H', 'OH'], ['CH₂OH', 'H']], '#FF9600', .5, -1) +
+        '<g font-family="Nunito" font-weight="1000" font-size="14" text-anchor="middle"' + ap(1.6) + '><text x="115" y="222" fill="#1CB0F6">α-D-glucopiranosa</text><text x="330" y="222" fill="#FF9600">β-D-fructofuranosa</text></g>' +
+        '<g font-family="Nunito" font-weight="800" font-size="11" text-anchor="middle" fill="#A99FC8"' + ap(1.7) + '><text x="115" y="237">anillo de 6 (5 C + O)</text><text x="330" y="237">anillo de 5 (4 C + O)</text></g></svg>';
     },
     anomeros: function () {
-      function anillo(cx, arriba, col, tit, d) {
-        var s = '<g' + ap(d) + '><path d="M' + (cx - 60) + ' 100 L' + (cx - 30) + ' 70 L' + (cx + 30) + ' 70 L' + (cx + 60) + ' 100 L' + (cx + 30) + ' 130 L' + (cx - 30) + ' 130 Z" fill="' + col + '" fill-opacity=".14" stroke="' + col + '" stroke-width="5" stroke-linejoin="round"/>';
-        s += '<circle cx="' + (cx + 30) + '" cy="70" r="10" fill="#FF5FA2"/><text x="' + (cx + 30) + '" y="74" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="11" fill="#fff">O</text>';
-        s += '<circle cx="' + (cx + 60) + '" cy="100" r="8" fill="#FFC800"/><text x="' + (cx + 74) + '" y="104" font-family="Nunito" font-weight="900" font-size="11" fill="#FFC800">C1</text>';
-        var y2 = arriba ? 52 : 150;
-        s += '</g><path class="dib" style="animation-delay:' + (d + .6) + 's" d="M' + (cx + 60) + ' 100 V' + y2 + '" stroke="#C6E000" stroke-width="4" fill="none"/>';
-        s += '<g' + ap(d + 1.2) + '><text x="' + (cx + 60) + '" y="' + (arriba ? 44 : 168) + '" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="15" fill="#C6E000">OH</text>';
-        s += '<text x="' + cx + '" y="200" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="15" fill="' + col + '">' + tit + '</text></g>';
-        return s;
-      }
-      var s = '<svg viewBox="0 0 440 210" role="img" aria-label="Anómero alfa con OH abajo y beta con OH arriba">';
-      s += anillo(100, false, '#1CB0F6', 'α · OH abajo', 0) + anillo(310, true, '#9B6BFF', 'β · OH arriba', .5);
-      s += '<text x="220" y="20" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#A99FC8"' + ap(1.8) + '>Carbono anomérico = C1</text></svg>';
-      return s;
+      return '<svg viewBox="0 0 440 240" role="img" aria-label="Alfa glucosa con OH del C1 abajo y beta glucosa con OH del C1 arriba">' +
+        HAW(106, 112, 'pir', [['H', 'OH'], ['H', 'OH'], ['OH', 'H'], ['H', 'OH'], ['CH₂OH', 'H']], '#1CB0F6', 0, 0) +
+        HAW(334, 112, 'pir', [['OH', 'H'], ['H', 'OH'], ['OH', 'H'], ['H', 'OH'], ['CH₂OH', 'H']], '#A560FF', .5, 0) +
+        '<g font-family="Nunito" font-weight="1000" font-size="14" text-anchor="middle"' + ap(1.6) + '><text x="115" y="222" fill="#1CB0F6">α-glucosa · OH del C1 abajo</text><text x="330" y="222" fill="#A560FF">β-glucosa · OH del C1 arriba</text></g>' +
+        '<text x="220" y="237" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#A99FC8"' + ap(1.7) + '>El C1 es el carbono anomérico</text></svg>';
     },
     reserva: function () {
       function bola(x, y, c, d) { return '<circle cx="' + x + '" cy="' + y + '" r="7" fill="' + c + '"' + ap(d) + '/>'; }
@@ -549,7 +583,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
     if (b.tipo === 'imagen') return '<div class="blk">' + et(n, 'Míralo') + '<div class="img"><img src="' + esc(b.src) + '" alt="" loading="lazy"></div>' + (b.pie ? '<div class="pie">' + tx(b.pie) + '</div>' : '') + '</div>';
     if (b.tipo === 'figura') return '<div class="blk">' + et(n, 'Míralo') + (FIG[b.figura] ? '<div class="fig">' + FIG[b.figura]() + '</div>' : '') + (b.pie ? '<div class="pie">' + tx(b.pie) + '</div>' : '') + '</div>';
     if (b.tipo === 'definicion') return '<div class="blk">' + et(n, 'Definición') + '<div class="defi"><span class="term">' + tx(b.termino) + '</span>' + (b.origen ? '<span class="etim">' + tx(b.origen) + '</span>' : '') + '</div>' + pars(b.parrafos) + '</div>';
-    if (b.tipo === 'compara') return '<div class="blk">' + et(n, b.titulo || 'Compara') + '<div class="vs"><div class="lado" style="--c:var(--azul)"><b>' + tx(b.a) + '</b><ul>' + b.filas.map(function (f) { return '<li>' + tx(f[0] || '') + '</li>'; }).join('') + '</ul></div><span class="x">VS</span><div class="lado" style="--c:var(--rosa)"><b>' + tx(b.b) + '</b><ul>' + b.filas.map(function (f) { return '<li>' + tx(f[1] || '') + '</li>'; }).join('') + '</ul></div></div></div>';
+    if (b.tipo === 'compara') return '<div class="blk">' + et(n, b.titulo || 'Compara') + '<div class="cmp"><div class="cmp-h"><span style="--c:var(--azul)">' + tx(b.a) + '</span><i>vs</i><span style="--c:var(--rosa)">' + tx(b.b) + '</span></div>' + b.filas.map(function (f, k) { return '<div class="cmp-f" style="--i:' + k + '"><div>' + tx(f[0] || '') + '</div><div>' + tx(f[1] || '') + '</div></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
     if (b.tipo === 'cifras') return '<div class="blk">' + et(n, b.titulo || 'Cifras clave') + '<div class="cifras">' + b.items.map(function (t, k) { return '<div class="cifra" style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
@@ -589,7 +623,8 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
     var aR = av(), rv = Math.min(uni.length, Math.max(1, ((aR.rev || {})[n]) || 1));
     var listo = rv >= uni.length;
     var ult = n === P.length - 1;
-    var nav = '<div class="nav"><button data-ir="' + (n - 1) + '"' + (n ? '' : ' disabled') + '>Anterior</button>' + (ult ? '<a class="p" href="#fin">Terminar</a>' : '<button class="p" data-ir="' + (n + 1) + '">Siguiente parte</button>') + '</div>';
+    var nav = '<div class="nav"><button data-ir="' + (n - 1) + '"' + (n ? '' : ' disabled') + '>Anterior</button>' + (ult ? '<a class="p" href="#fin">Terminar</a>' : '<button class="p" data-ir="' + (n + 1) + '">Siguiente parte</button>') + '</div>'
+    if (n) nav += '<button class="reini" data-reinicio>\u21BA Volver al inicio de la teoría</button>';
     var est = function (i) { return i < rv - 1 ? ' hecho' : i === rv - 1 ? ' actual' : ''; };
     H += '<div class="lienzo"><nav class="mapa"><small>En esta parte</small>' + uni.map(function (u, i) { return '<button class="mp' + est(i) + (u.esp ? ' esp' : '') + '" data-mp="' + i + '"' + (i < rv ? '' : ' disabled') + '><b>' + u.n + '</b><span>' + esc(u.t) + '</span></button>'; }).join('') + '</nav><div class="col">';
     H += '<div class="flujo">' + uni.map(function (u, i) { return '<div class="u' + est(i) + (i < rv ? '' : ' oculto') + (u.esp ? ' esp' : '') + '" data-t="' + esc(u.t) + '" data-n="' + u.n + '"><span class="nodo">' + u.n + '</span><div class="cu">' + u.html + '</div></div>'; }).join('');
@@ -612,7 +647,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
     H += '<div class="fin"><img src="' + buho('feliz') + '" alt=""><h1 class="disp">¡Teoría <span class="hl">completa</span>!</h1><p>Ya sabes ' + esc(D.titulo) + '. Ahora ponlo a prueba con las preguntas del tema.</p>';
     H += '<div class="premio"><div><b>' + P.length + '/' + P.length + '</b><small>partes</small></div>' + (con ? '<div><b style="color:var(--rosa)">' + ok + '/' + con + '</b><small>preguntas acertadas</small></div>' : '') + '</div>';
     if (!BORRADOR) H += '<a class="cta" href="' + esc(VOLVER.replace('/tema.html', '/quiz.html')) + '">Practicar el tema</a><a class="cta o" href="' + esc(VOLVER) + '">Volver al tema</a>';
-    H += '<a class="cta o" href="#p/0">Repasar desde el inicio</a></div>';
+    H += '<button class="cta o" data-reinicio>\u21BA Repasar desde el inicio</button></div>';
     return H;
   }
 
@@ -666,6 +701,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
       son(bien ? 'bien' : 'mal'); return;
     }
     if (t.matches('.top .back') && t.getAttribute('href') === '#') { ev.preventDefault(); location.hash = ''; return; }
+    if (t.hasAttribute('data-reinicio')) { var a3 = av(); a3.rev = {}; a3.res = {}; a3.fin = false; a3.vista = 1; guardarAv(a3); if (location.hash === '#p/0') mostrar(); else location.hash = 'p/0'; son('toque'); return; }
     if (t.hasAttribute('data-mp')) { var dst = app.querySelectorAll('.flujo > .u')[+t.getAttribute('data-mp')]; if (dst) dst.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (t.hasAttribute('data-ir')) { location.hash = 'p/' + t.getAttribute('data-ir'); son('toque'); return; }
     var n = CUR;
