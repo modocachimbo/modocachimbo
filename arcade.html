@@ -1,360 +1,397 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modo Cachimbo · Arcade Beta</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse,#352263,#080617);color:white;font:600 clamp(13px,1.7vw,22px) system-ui;height:100dvh;display:grid;place-items:center;overflow:hidden}
-main{width:min(100vw,200dvh);aspect-ratio:2;position:relative;border-radius:1vw;overflow:hidden}
-button,input{font:inherit;color:inherit;padding:.55em .9em;border:1px solid #ac8aff77;border-radius:.8em;background:#32235e;cursor:pointer;touch-action:manipulation}button:hover,button:focus-visible{filter:brightness(1.24);outline:2px solid #e3ff64;z-index:2}button:active{transform:scale(.96)}.sprite{position:absolute;border:0;border-radius:1.6vw;background:transparent;padding:0;transition:.16s}.sprite:hover{background:#ffffff14}
-dialog{width:min(880px,90vw);max-height:92dvh;background:linear-gradient(140deg,#2b1952,#0f0c26);color:white;padding:1em;border-radius:1.2em;border:1px solid #ad8afd;box-shadow:0 0 4em #6e2bb666}dialog::backdrop{background:#070421b8;backdrop-filter:blur(7px)}header,nav{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:.7em}h2{margin:0;font-size:1.4em}.on{background:#dcff22;color:#191132}section{display:grid;grid-template-columns:repeat(2,1fr);gap:.7em;margin-top:.7em}section button{text-align:left;padding:.45em}small{display:block;color:#d9ccff}canvas{display:block;width:100%;height:auto;border-radius:.6em;margin-bottom:.35em}input{min-width:0;width:10em;flex:1;cursor:text}p{line-height:1.5}#play{position:fixed;inset:0;background:#100c20}iframe{border:0;width:100%;height:calc(100% - 38px);display:block}#back{height:36px;font-size:14px}aside{display:none}@media(orientation:portrait){aside{display:grid;place-content:center;text-align:center;position:fixed;inset:0;background:#100a25;z-index:9;font-size:20px;color:#deff35}}
-</style>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>/* Dirección limpia: modocachimbo.com/arcade (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
 <script src="assets/guardia.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120a2e">
+<title>Modo Cachimbo · Arcade Beta</title>
+<link rel="preload" as="image" href="assets/lobby-v13/sky.webp">
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=17"></script>
 <style>
-html:not(.allowed) main,html:not(.allowed) #play,html:not(.allowed) aside,html.allowed #access{display:none!important}
-#access{background:#180e36f5;padding:2em;border-radius:1em;text-align:center;max-width:90vw}
-#access a{color:#ceff25}
-main [aria-label="Perfil"]{background:#140c32e8;color:white;font-weight:bold;font-size:1.7cqw;border:1px solid #cdaaff88;white-space:nowrap;text-overflow:ellipsis;padding:0 1em}
-</style>
-<div id="access"><strong>Arcade Beta</strong><p role="status">Verificando acceso…</p><a href="/">Volver al inicio</a></div>
-<main aria-label="Arcade"><img id="scene" alt="Arcade Modo Cachimbo" style="display:block;width:100%;height:auto" src="assets/lobby-v13/campus.webp"></main><dialog><header><h2></h2><button onclick="panel.close()" aria-label="Cerrar">✕</button></header><article></article></dialog>
-<div hidden id="play"><button id="back">← Volver al lobby</button></div><aside>↻ Gira tu celular para jugar en horizontal</aside>
-<script>
-const $=s=>document.querySelector(s),panel=$('dialog'),body=$('article');
-const games=[
- {name:'Nova Adventure',mode:'En solitario',rect:[761,245,560,279],ready:true,desc:'Explora las plataformas con el joystick y el botón de salto.'},
- {name:'Atom Rush',mode:'En solitario',rect:[673,551,337,178],desc:'Carrera de química para formar moléculas.'},
- {name:'Nova Kart',mode:'Multijugador',rect:[1024,551,364,178],desc:'Carreras con desafíos académicos.'},
- {name:'Duelo',mode:'Multijugador',rect:[1402,551,354,178],desc:'Competencia de preguntas entre dos estudiantes.'}
-];
-function sprite(el,[x,y,w,h]){
- el.width=w;el.height=h;
- const img=$('#scene'),paint=()=>el.getContext('2d').drawImage(img,x,y,w,h,0,0,w,h);
- if(img.naturalWidth)paint();else img.addEventListener('load',paint,{once:true});
-}
-function control(label,rect,fn){
- const [x,y,w,h]=rect,b=document.createElement('button');
- b.className='sprite';b.setAttribute('aria-label',label);b.onclick=fn;
- Object.assign(b.style,{left:x/17.74+'%',top:y/8.87+'%',width:w/17.74+'%',height:h/8.87+'%'});
- $('main').append(b)
-}
-function openPanel(title,html){
- $('h2').textContent=title;body.innerHTML=html;if(!panel.open)panel.showModal();panel.scrollTop=0
-}
-function catalog(mode='Todos'){
- openPanel('Todos los juegos','<nav></nav><section></section>');
- for(const m of ['Todos','En solitario','Multijugador','Instalados']){
- const b=document.createElement('button');b.textContent=m;b.className=m===mode?'on':'';b.onclick=()=>catalog(m);$('nav').append(b)}
- const q=document.createElement('input');q.placeholder='Buscar juego';q.type='search';$('nav').append(q);
- function show(){
- const grid=$('section');grid.replaceChildren();
- games.forEach((g,id)=>{
- if(!(mode==='Todos'||mode===g.mode||mode==='Instalados'&&g.ready)||!g.name.toLowerCase().includes(q.value.trim().toLowerCase()))return;
- const b=document.createElement('button');b.innerHTML='<canvas></canvas>'+g.name+'<small>'+g.mode+' · '+(g.ready?'Jugar sin conexión':id===4?'Abrir beta en línea':'Próximamente')+'</small>';if(g.rect)sprite(b.firstChild,g.rect);else b.firstChild.outerHTML='<img class="island" src="'+island+'" alt="">';b.onclick=()=>detail(id);grid.append(b)
- });if(!grid.children.length)grid.textContent='No hay coincidencias.'
- }q.oninput=show;show()
-}
-function detail(id){
- const g=games[id];openPanel(g.name,'<small>'+g.mode+'</small><p>'+g.desc+'</p>'+(g.ready?'<button class="on" onclick="launch()">▶ Jugar</button>':id===4?'<p><a target="_blank" rel="noopener" href="islas-del-saber.html">Abrir Islas del Saber ↗</a></p>':'<p>Próximamente · Descarga aún no disponible</p>')+' <button onclick="catalog()">Ver catálogo</button>')
-}
-function launch(){
- panel.close();const f=document.createElement('iframe');f.title=games[0].name;f.allowFullscreen=true;
- f.srcdoc=new TextDecoder().decode(Uint8Array.from(atob('PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iZXMiPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSx2aWV3cG9ydC1maXQ9Y292ZXIiPjx0aXRsZT5Ob3ZhIEFkdmVudHVyZTwvdGl0bGU+PHN0eWxlPip7Ym94LXNpemluZzpib3JkZXItYm94fWJvZHl7bWFyZ2luOjA7YmFja2dyb3VuZDojMTAxNzExO2NvbG9yOiNlZWY2ZTk7Zm9udDoxNXB4IHN5c3RlbS11aSxzYW5zLXNlcmlmfW1haW57aGVpZ2h0OjEwMGR2aDtkaXNwbGF5OmZsZXg7ZmxleC1kaXJlY3Rpb246Y29sdW1uO21heC13aWR0aDoxMjAwcHg7bWFyZ2luOmF1dG87cGFkZGluZzo4cHg7Z2FwOjVweH1oZWFkZXJ7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6OHB4O2ZsZXgtd3JhcDp3cmFwO2NvbG9yOiNiNmY2NWF9aGVhZGVyIHN0cm9uZ3ttYXJnaW4tcmlnaHQ6YXV0b31idXR0b24sc2VsZWN0e2ZvbnQ6aW5oZXJpdDtib3JkZXI6MXB4IHNvbGlkICM0OTYxM2Q7Ym9yZGVyLXJhZGl1czoxMHB4O3BhZGRpbmc6N3B4IDEycHg7YmFja2dyb3VuZDojMjYzYzI1O2NvbG9yOndoaXRlO2N1cnNvcjpwb2ludGVyfWJ1dHRvbjpmb2N1cy12aXNpYmxle291dGxpbmU6MnB4IHNvbGlkICNiNmY2NWF9I3N0YWdle3Bvc2l0aW9uOnJlbGF0aXZlO2ZsZXg6MTttaW4taGVpZ2h0OjA7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO292ZXJmbG93OmhpZGRlbn1jYW52YXN7d2lkdGg6MTAwJTtoZWlnaHQ6MTAwJTtvYmplY3QtZml0OmNvbnRhaW47ZGlzcGxheTpibG9ja30jaHVke2NvbG9yOiNiNmY2NWE7Zm9udC13ZWlnaHQ6Ym9sZH0jY29udHJvbHN7cG9zaXRpb246YWJzb2x1dGU7aW5zZXQ6YXV0byAxMnB4IDhweDtkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47cG9pbnRlci1ldmVudHM6bm9uZTt0b3VjaC1hY3Rpb246bm9uZX0jc3RpY2ssI2NvbnRyb2xzIGJ1dHRvbntwb2ludGVyLWV2ZW50czphdXRvO3RvdWNoLWFjdGlvbjpub25lO3VzZXItc2VsZWN0Om5vbmU7d2lkdGg6NzZweDtoZWlnaHQ6NzZweDtib3JkZXItcmFkaXVzOjUwJTtiYWNrZ3JvdW5kOiMxNTI5MWNiMDtib3JkZXI6MnB4IHNvbGlkICNlNGY3Yzk7cG9zaXRpb246cmVsYXRpdmV9I2tub2J7cG9zaXRpb246YWJzb2x1dGU7bGVmdDoyMXB4O3RvcDoyMXB4O3dpZHRoOjMwcHg7aGVpZ2h0OjMwcHg7YmFja2dyb3VuZDojYjZmNjVhO2JvcmRlci1yYWRpdXM6NTAlO3BvaW50ZXItZXZlbnRzOm5vbmV9I2NvbnRyb2xzIGJ1dHRvbntmb250LXNpemU6MzJweH0jY2hhbGxlbmdlLCNyZXN1bHR7cG9zaXRpb246YWJzb2x1dGU7aW5zZXQ6MDtvdmVyZmxvdzphdXRvO2JhY2tncm91bmQ6IzE0MjUxZmY1O3BhZGRpbmc6MTJweDtkaXNwbGF5OmZsZXg7ZmxleC1kaXJlY3Rpb246Y29sdW1uO2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO3RleHQtYWxpZ246Y2VudGVyfSNjaGFsbGVuZ2UgaDJ7Zm9udC1zaXplOmNsYW1wKDE2cHgsM3Z3LDI4cHgpO21hcmdpbjo0cHh9I2Fuc3dlcnN7ZGlzcGxheTpmbGV4O2dhcDo4cHg7ZmxleC13cmFwOndyYXA7anVzdGlmeS1jb250ZW50OmNlbnRlcn0jZmVlZGJhY2t7bWFyZ2luOjhweH1mb290ZXJ7Zm9udC1zaXplOjExcHg7Y29sb3I6I2E4YjlhN30jcm90YXRle2Rpc3BsYXk6bm9uZX1baGlkZGVuXXtkaXNwbGF5Om5vbmUhaW1wb3J0YW50fUBtZWRpYShwb2ludGVyOmZpbmUpeyNjb250cm9sc3tkaXNwbGF5Om5vbmV9fUBtZWRpYShvcmllbnRhdGlvbjpwb3J0cmFpdCkgYW5kIChtYXgtd2lkdGg6MTAyNHB4KXttYWlue2Rpc3BsYXk6bm9uZX0jcm90YXRle2Rpc3BsYXk6Z3JpZDtwbGFjZS1jb250ZW50OmNlbnRlcjt0ZXh0LWFsaWduOmNlbnRlcjtoZWlnaHQ6MTAwZHZoO3BhZGRpbmc6MjVweDtmb250LXNpemU6MjRweDtjb2xvcjojYjZmNjVhfX0KPC9zdHlsZT48L2hlYWQ+PGJvZHk+PG1haW4+PGhlYWRlcj48c3Ryb25nPvCfpokgTk9WQSBBRFZFTlRVUkU8L3N0cm9uZz48c2VsZWN0IGlkPSJsZXZlbCIgYXJpYS1sYWJlbD0iRGlmaWN1bHRhZCI+PG9wdGlvbiB2YWx1ZT0ic2Nob29sIj5TZWN1bmRhcmlhPC9vcHRpb24+PG9wdGlvbiB2YWx1ZT0icHJlIj5QcmV1bml2ZXJzaXRhcmlvPC9vcHRpb24+PC9zZWxlY3Q+PGJ1dHRvbiBpZD0ic3RhcnQiPlJlaW5pY2lhcjwvYnV0dG9uPjxidXR0b24gaWQ9ImZ1bGwiPlBhbnRhbGxhIGNvbXBsZXRhPC9idXR0b24+PC9oZWFkZXI+PHNlY3Rpb24gaWQ9Imh1ZCI+PC9zZWN0aW9uPjxkaXYgaWQ9InN0YWdlIj48Y2FudmFzIGlkPSJ3b3JsZCIgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI0MjAiIGFyaWEtbGFiZWw9IkJvc3F1ZSBkZSBsb3MgbsO6bWVyb3MiPjwvY2FudmFzPjxkaXYgaWQ9ImNvbnRyb2xzIj48ZGl2IGlkPSJzdGljayIgYXJpYS1sYWJlbD0iSm95c3RpY2sgaG9yaXpvbnRhbCI+PGRpdiBpZD0ia25vYiI+PC9kaXY+PC9kaXY+PGJ1dHRvbiBkYXRhLWtleT0ianVtcCIgYXJpYS1sYWJlbD0iU2FsdGFyIj7ihpE8L2J1dHRvbj48L2Rpdj48c2VjdGlvbiBpZD0iY2hhbGxlbmdlIiBoaWRkZW4+PGgyIGlkPSJxdWVzdGlvbiI+PC9oMj48ZGl2IGlkPSJhbnN3ZXJzIj48L2Rpdj48cCBpZD0iZmVlZGJhY2siIHJvbGU9InN0YXR1cyI+PC9wPjxidXR0b24gaWQ9ImNvbnRpbnVlIiBoaWRkZW4+Q29udGludWFyPC9idXR0b24+PC9zZWN0aW9uPjxzZWN0aW9uIGlkPSJyZXN1bHQiIGhpZGRlbiByb2xlPSJzdGF0dXMiPjwvc2VjdGlvbj48L2Rpdj48Zm9vdGVyPuKGkCDihpIgLyBBIEQgwrcgRXNwYWNpbyBwYXJhIHNhbHRhciDCtyBDcnV6YSBsb3MgdHJlcyBwdWVudGVzIHkgc2FsdGEgbG9zIG9ic3TDoWN1bG9zLjwvZm9vdGVyPjwvbWFpbj48YXNpZGUgaWQ9InJvdGF0ZSI+4oa7PGJyPkdpcmEgdHUgZGlzcG9zaXRpdm8gcGFyYSBqdWdhciBlbiBob3Jpem9udGFsLjwvYXNpZGU+PHNjcmlwdD5jb25zdCBiYW5rcz17c2Nob29sOlt7aWQ6J3MxJyx0b3BpYzonUG90ZW5jaWFzJyxxOifCv0N1w6FudG8gZXMgMsKzICsgM8KyPycsYTpbJzE3JywnMjUnLCcxMyddLGNvcnJlY3Q6MCx3aHk6JzLCsyA9IDggeSAzwrIgPSA5OyA4ICsgOSA9IDE3Lid9LHtpZDonczInLHRvcGljOidGcmFjY2lvbmVzJyxxOifCv0N1w6FudG8gZXMgMS8yICsgMS80PycsYTpbJzIvNicsJzMvNCcsJzEvOCddLGNvcnJlY3Q6MSx3aHk6JzEvMiBlcXVpdmFsZSBhIDIvNDsgc3VtYW1vcyAyLzQgKyAxLzQuJ30se2lkOidzMycsdG9waWM6J0VjdWFjaW9uZXMnLHE6J1NpIDN4ICsgNSA9IDIwLCDCv2N1w6FudG8gdmFsZSB4PycsYTpbJzMnLCcxNScsJzUnXSxjb3JyZWN0OjIsd2h5OidSZXN0YW1vcyA1IHkgZGl2aWRpbW9zIGVudHJlIDMuJ31dLHByZTpbe2lkOidwMScsdG9waWM6J1BvdGVuY2lhcycscTonU2ltcGxpZmljYSAy4oG1IMOXIDLigbvCsi4nLGE6Wyc4JywnMzInLCc0J10sY29ycmVjdDowLHdoeTonU3VtYW1vcyBleHBvbmVudGVzOiA1IOKIkiAyID0gMy4nfSx7aWQ6J3AyJyx0b3BpYzonRnJhY2Npb25lcycscTonQ2FsY3VsYSAoMy80KSDDtyAoOS84KS4nLGE6WycyNy8zMicsJzIvMycsJzMvMiddLGNvcnJlY3Q6MSx3aHk6J011bHRpcGxpY2EgMy80IHBvciA4LzkgeSBzaW1wbGlmaWNhLid9LHtpZDoncDMnLHRvcGljOidFY3VhY2lvbmVzJyxxOidTaSAyKHgg4oiSIDMpID0gM3ggKyAxLCBoYWxsYSB4LicsYTpbJzcnLCfiiJI1Jywn4oiSNyddLGNvcnJlY3Q6Mix3aHk6JzJ4IOKIkiA2ID0gM3ggKyAxLCBlbnRvbmNlcyB4ID0g4oiSNy4nfV19OwoKY2xhc3MgU2Vzc2lvbntjb25zdHJ1Y3RvcihiYW5rKXt0aGlzLmJhbms9YmFuazt0aGlzLmluZGV4PTA7dGhpcy5hdHRlbXB0cz1bXX1hbnN3ZXIoY2hvaWNlKXtjb25zdCBxPXRoaXMuYmFua1t0aGlzLmluZGV4XTtjb25zdCBjb3JyZWN0PWNob2ljZT09PXEuY29ycmVjdDt0aGlzLmF0dGVtcHRzLnB1c2goe3F1ZXN0aW9uSWQ6cS5pZCx0b3BpYzpxLnRvcGljLGNvcnJlY3R9KTtpZihjb3JyZWN0KXRoaXMuaW5kZXgrKztyZXR1cm4gY29ycmVjdH1zdW1tYXJ5KCl7Y29uc3QgY29ycmVjdD10aGlzLmF0dGVtcHRzLmZpbHRlcihhPT5hLmNvcnJlY3QpLmxlbmd0aDtyZXR1cm4ge2NvbXBsZXRlZDp0aGlzLmluZGV4PT09dGhpcy5iYW5rLmxlbmd0aCxjb3JyZWN0LGF0dGVtcHRzOnRoaXMuYXR0ZW1wdHMubGVuZ3RoLGFjY3VyYWN5OnRoaXMuYXR0ZW1wdHMubGVuZ3RoP01hdGgucm91bmQoMTAwKmNvcnJlY3QvdGhpcy5hdHRlbXB0cy5sZW5ndGgpOjB9fX0KCmNvbnN0ICQ9aWQ9PmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKSxjYW52YXM9JCgnd29ybGQnKSxjPWNhbnZhcy5nZXRDb250ZXh0KCcyZCcpO2NvbnN0IG9ic3RhY2xlcz1bMTI1LDQwMCw2ODBdO2xldCBqb3k9MDtjb25zdCBnYXBzPVt7eDoyMzAsdzo5NX0se3g6NTEwLHc6OTV9LHt4Ojc5MCx3Ojk1fV0sa2V5cz1uZXcgU2V0KCk7bGV0IHNlc3Npb24scCxwYXVzZWQsZG9uZSxhY3RpdmUsbGV2ZWwsbGFzdD0wOwpmdW5jdGlvbiByZXNldCgpe2xldmVsPSQoJ2xldmVsJykudmFsdWU7c2Vzc2lvbj1uZXcgU2Vzc2lvbihiYW5rc1tsZXZlbF0pO3A9e3g6NDUseTozMzAsdnk6MCxncm91bmQ6dHJ1ZX07cGF1c2VkPWZhbHNlO2RvbmU9ZmFsc2U7YWN0aXZlPS0xO2tleXMuY2xlYXIoKTtqb3k9MDskKCdjaGFsbGVuZ2UnKS5oaWRkZW49dHJ1ZTskKCdyZXN1bHQnKS5oaWRkZW49dHJ1ZTtodWQoKX0KZnVuY3Rpb24gaHVkKCl7ICQoJ2h1ZCcpLnRleHRDb250ZW50PWBQdWVudGVzOiAke3Nlc3Npb24uaW5kZXh9LzMgwrcgSW50ZW50b3M6ICR7c2Vzc2lvbi5hdHRlbXB0cy5sZW5ndGh9YCB9CmZ1bmN0aW9uIGNoYWxsZW5nZShpKXtwYXVzZWQ9dHJ1ZTthY3RpdmU9aTtrZXlzLmNsZWFyKCk7Y29uc3QgcT1zZXNzaW9uLmJhbmtbaV07JCgnY2hhbGxlbmdlJykuaGlkZGVuPWZhbHNlOyQoJ3F1ZXN0aW9uJykudGV4dENvbnRlbnQ9cS5xOyQoJ2ZlZWRiYWNrJykudGV4dENvbnRlbnQ9Jyc7JCgnY29udGludWUnKS5oaWRkZW49dHJ1ZTskKCdhbnN3ZXJzJykucmVwbGFjZUNoaWxkcmVuKCk7cS5hLmZvckVhY2goKGEsaik9Pntjb25zdCBiPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2J1dHRvbicpO2IudGV4dENvbnRlbnQ9YTtiLm9uY2xpY2s9KCk9PntpZihhY3RpdmUhPT1pfHxzZXNzaW9uLmluZGV4IT09aSlyZXR1cm47Y29uc3Qgb2s9c2Vzc2lvbi5hbnN3ZXIoaik7aHVkKCk7JCgnZmVlZGJhY2snKS50ZXh0Q29udGVudD0ob2s/J8KhQ29ycmVjdG8hICc6J1JldmlzYTogJykrcS53aHk7aWYob2speyQoJ2Fuc3dlcnMnKS5xdWVyeVNlbGVjdG9yQWxsKCdidXR0b24nKS5mb3JFYWNoKGI9PmIuZGlzYWJsZWQ9dHJ1ZSk7JCgnY29udGludWUnKS5oaWRkZW49ZmFsc2U7JCgnY29udGludWUnKS5mb2N1cygpfX07JCgnYW5zd2VycycpLmFwcGVuZChiKX0pOyQoJ2Fuc3dlcnMnKS5maXJzdENoaWxkLmZvY3VzKCl9CiQoJ2NvbnRpbnVlJykub25jbGljaz0oKT0+eyQoJ2NoYWxsZW5nZScpLmhpZGRlbj10cnVlO3BhdXNlZD1mYWxzZTthY3RpdmU9LTE7a2V5cy5jbGVhcigpO2RvY3VtZW50LmFjdGl2ZUVsZW1lbnQuYmx1cigpfTskKCdzdGFydCcpLm9uY2xpY2s9cmVzZXQ7CmNvbnN0IG1hcD17QXJyb3dMZWZ0OidsZWZ0JyxhOidsZWZ0JyxBcnJvd1JpZ2h0OidyaWdodCcsZDoncmlnaHQnLEFycm93VXA6J2p1bXAnLHc6J2p1bXAnLCcgJzonanVtcCd9O3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdrZXlkb3duJyxlPT57aWYoZS50YXJnZXQubWF0Y2hlcygnYnV0dG9uLHNlbGVjdCcpJiZlLmtleT09PScgJylyZXR1cm47aWYobWFwW2Uua2V5XSl7ZS5wcmV2ZW50RGVmYXVsdCgpO2tleXMuYWRkKG1hcFtlLmtleV0pfX0pO3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdrZXl1cCcsZT0+a2V5cy5kZWxldGUobWFwW2Uua2V5XSkpO3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdibHVyJywoKT0+a2V5cy5jbGVhcigpKTtkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCdbZGF0YS1rZXldJykuZm9yRWFjaChiPT57Yi5vbnBvaW50ZXJkb3duPWU9PntlLnByZXZlbnREZWZhdWx0KCk7Yi5zZXRQb2ludGVyQ2FwdHVyZShlLnBvaW50ZXJJZCk7a2V5cy5hZGQoYi5kYXRhc2V0LmtleSl9O2Zvcihjb25zdCBldiBvZiBbJ3BvaW50ZXJ1cCcsJ3BvaW50ZXJjYW5jZWwnLCdsb3N0cG9pbnRlcmNhcHR1cmUnXSliLmFkZEV2ZW50TGlzdGVuZXIoZXYsKCk9PmtleXMuZGVsZXRlKGIuZGF0YXNldC5rZXkpKX0pOwpmdW5jdGlvbiB1cGRhdGUoZHQpe2lmKHBhdXNlZHx8ZG9uZXx8bWF0Y2hNZWRpYSgnKG9yaWVudGF0aW9uOnBvcnRyYWl0KSBhbmQgKG1heC13aWR0aDoxMDI0cHgpJykubWF0Y2hlcylyZXR1cm47bGV0IGR4PShOdW1iZXIoa2V5cy5oYXMoJ3JpZ2h0JykpLU51bWJlcihrZXlzLmhhcygnbGVmdCcpKXx8am95KSoyMzAqZHQ7bGV0IG54PU1hdGgubWF4KDIwLE1hdGgubWluKDk0MCxwLngrZHgpKTtmb3IoY29uc3QgeCBvZiBvYnN0YWNsZXMpe2lmKHAueT4zMDIgJiYgTWF0aC5hYnMobngteCk8MzIgJiYgTWF0aC5hYnMobngteCk8TWF0aC5hYnMocC54LXgpKW54PXAueDt9cC54PW54O2NvbnN0IGc9Z2Fwc1tzZXNzaW9uLmluZGV4XTtpZihnJiZwLng+PWcueC0zMCl7cC54PWcueC0zMDtjaGFsbGVuZ2Uoc2Vzc2lvbi5pbmRleCk7cmV0dXJufWlmKGtleXMuaGFzKCdqdW1wJykmJnAuZ3JvdW5kKXtwLnZ5PS0zOTA7cC5ncm91bmQ9ZmFsc2U7a2V5cy5kZWxldGUoJ2p1bXAnKX1wLnZ5Kz05NTAqZHQ7cC55Kz1wLnZ5KmR0O2lmKHAueT49MzMwKXtwLnk9MzMwO3Audnk9MDtwLmdyb3VuZD10cnVlfWlmKHAueD49OTI1JiZzZXNzaW9uLmluZGV4PT09Myl7ZG9uZT10cnVlO2NvbnN0IHM9c2Vzc2lvbi5zdW1tYXJ5KCk7JCgncmVzdWx0JykuaGlkZGVuPWZhbHNlO3dpbmRvdy5kaXNwYXRjaEV2ZW50KG5ldyBDdXN0b21FdmVudCgnYXJjYWRlOmNvbXBsZXRlJyx7ZGV0YWlsOntnYW1lOidub3ZhLWFkdmVudHVyZScsbGV2ZWwsLi4uc319KSk7JCgncmVzdWx0JykudGV4dENvbnRlbnQ9YMKhTWlzacOzbiBjb21wbGV0YWRhISBQcmVjaXNpw7NuOiAke3MuYWNjdXJhY3l9JSDCtyAke3MuY29ycmVjdH0gZGVzYWbDrW9zIHJlc3VlbHRvcyBlbiAke3MuYXR0ZW1wdHN9IGludGVudG9zLiBSZXN1bHRhZG8gbG9jYWwgZGUgcHLDoWN0aWNhLmB9fQpmdW5jdGlvbiBlbGxpcHNlKHgseSxyeCxyeSxjb2xvcil7Yy5maWxsU3R5bGU9Y29sb3I7Yy5iZWdpblBhdGgoKTtjLmVsbGlwc2UoeCx5LHJ4LHJ5LDAsMCxNYXRoLlBJKjIpO2MuZmlsbCgpfQpmdW5jdGlvbiBkcmF3KCl7bGV0IHNreT1jLmNyZWF0ZUxpbmVhckdyYWRpZW50KDAsMCwwLDQyMCk7c2t5LmFkZENvbG9yU3RvcCgwLCcjOGRkN2Q1Jyk7c2t5LmFkZENvbG9yU3RvcCgxLCcjZTRmNGM1Jyk7Yy5maWxsU3R5bGU9c2t5O2MuZmlsbFJlY3QoMCwwLDk2MCw0MjApO2VsbGlwc2UoODEwLDcwLDQ0LDQ0LCcjZmZmNGJjJyk7Zm9yKGxldCBpPTA7aTw4O2krKyl7ZWxsaXBzZShpKjE1MCwyOTAsMTQ1LDE1NSxpJTI/JyM4M2JkYTAnOicjYTVkNGFhJyk7Yy5maWxsU3R5bGU9JyM1MDdlNTknO2MuZmlsbFJlY3QoaSoxNDUrMzAsMjEwLDE1LDE1MCk7ZWxsaXBzZShpKjE0NSszOCwyMDAsNDgsNzAsJyM2NGE1NmMnKX1jLmZpbGxTdHlsZT0nIzc5NTQzOSc7Yy5maWxsUmVjdCgwLDM2MCw5NjAsNjApO2MuZmlsbFN0eWxlPScjNmViYzQyJztjLmZpbGxSZWN0KDAsMzUwLDk2MCwxNSk7Z2Fwcy5mb3JFYWNoKChnLGkpPT57aWYoaT49c2Vzc2lvbi5pbmRleCl7Yy5maWxsU3R5bGU9JyM0OTdlODAnO2MuZmlsbFJlY3QoZy54LDM1MCxnLncsNzApfWVsc2V7Yy5maWxsU3R5bGU9JyNiYjg3NTEnO2MuZmlsbFJlY3QoZy54LDM1MCxnLncsMTUpO2ZvcihsZXQgeD1nLng7eDxnLngrZy53O3grPTE1KXtjLnN0cm9rZVN0eWxlPScjNzk1NDM5JztjLnN0cm9rZVJlY3QoeCwzNTAsMTUsMTUpfX1jLmZpbGxTdHlsZT0nIzIzNGIzOCc7Yy5maWxsUmVjdChnLngtMjUsMjc4LDUwLDM2KTtjLmZpbGxTdHlsZT0nI2ZmZic7Yy5mb250PSdib2xkIDIwcHggc3lzdGVtLXVpJztjLnRleHRBbGlnbj0nY2VudGVyJztjLmZpbGxUZXh0KGk8c2Vzc2lvbi5pbmRleD8n4pyTJzonPycsZy54LDMwMyl9KTtmb3IoY29uc3QgeCBvZiBvYnN0YWNsZXMpe2MuZmlsbFN0eWxlPScjODA1YjQwJztjLmZpbGxSZWN0KHgtMTIsMzIwLDI0LDMwKTtjLmZpbGxTdHlsZT0nI2NiYTU2YSc7Yy5maWxsUmVjdCh4LTEwLDMyMiwyMCw1KTt9Yy5maWxsU3R5bGU9JyNkOWY1N2InO2MuZmlsbFJlY3QoOTI1LDI1MCw1LDEwMCk7Yy5maWxsUmVjdCg5MzAsMjUwLDI2LDIyKTtjb25zdCB7eCx5fT1wO2VsbGlwc2UoeCx5KzQsMjQsNSwnIzU0NzM0NicpO2VsbGlwc2UoeCx5LTIyLDIzLDI3LCcjNjg0NTJkJyk7ZWxsaXBzZSh4LHktMTYsMTUsMTcsJyNmZmY0ZGInKTtmb3IoY29uc3QgZCBvZiBbLTEsMV0pe2VsbGlwc2UoeCtkKjExLHktMzYsMTMsMTUsJyNmZmY0ZGInKTtlbGxpcHNlKHgrZCoxMSx5LTM2LDgsMTAsJyNhNGRjNDInKTtlbGxpcHNlKHgrZCoxMSx5LTM2LDQsNiwnIzE3MjMxNScpO2VsbGlwc2UoeCtkKjExLHksOCw0LCcjZjZiNjQzJyl9Yy5maWxsU3R5bGU9JyNmZmJmNDAnO2MuYmVnaW5QYXRoKCk7Yy5tb3ZlVG8oeC02LHktMjcpO2MubGluZVRvKHgrNix5LTI3KTtjLmxpbmVUbyh4LHktMTkpO2MuZmlsbCgpO2Muc3Ryb2tlU3R5bGU9JyNhM2U2MzUnO2MubGluZVdpZHRoPTU7Yy5iZWdpblBhdGgoKTtjLm1vdmVUbyh4LTIzLHktNTMpO2MubGluZVRvKHgtNSx5LTQ4KTtjLm1vdmVUbyh4KzUseS00OCk7Yy5saW5lVG8oeCsyMyx5LTUzKTtjLnN0cm9rZSgpfQpmdW5jdGlvbiBmcmFtZSh0KXtjb25zdCBkdD1NYXRoLm1pbigodC1sYXN0KS8xMDAwLDAuMDQpO2xhc3Q9dDt1cGRhdGUoZHQpO2RyYXcoKTtyZXF1ZXN0QW5pbWF0aW9uRnJhbWUoZnJhbWUpfXJlc2V0KCk7cmVxdWVzdEFuaW1hdGlvbkZyYW1lKGZyYW1lKTsKCmNvbnN0IHN0aWNrPSQoJ3N0aWNrJyksa25vYj0kKCdrbm9iJyk7bGV0IHBvaW50ZXI9bnVsbDtmdW5jdGlvbiBtb3ZlKGUpe2NvbnN0IHI9c3RpY2suZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCk7am95PU1hdGgubWF4KC0xLE1hdGgubWluKDEsKGUuY2xpZW50WC1yLmxlZnQtci53aWR0aC8yKS8yNSkpO2lmKE1hdGguYWJzKGpveSk8LjE1KWpveT0wO2tub2Iuc3R5bGUudHJhbnNmb3JtPWB0cmFuc2xhdGVYKCR7am95KjIwfXB4KWB9c3RpY2sub25wb2ludGVyZG93bj1lPT57aWYocG9pbnRlciE9PW51bGwpcmV0dXJuO3BvaW50ZXI9ZS5wb2ludGVySWQ7c3RpY2suc2V0UG9pbnRlckNhcHR1cmUocG9pbnRlcik7bW92ZShlKX07c3RpY2sub25wb2ludGVybW92ZT1lPT57aWYoZS5wb2ludGVySWQ9PT1wb2ludGVyKW1vdmUoZSl9O2Z1bmN0aW9uIHJlbGVhc2UoZSl7aWYoZS5wb2ludGVySWQhPT1wb2ludGVyKXJldHVybjtwb2ludGVyPW51bGw7am95PTA7a25vYi5zdHlsZS50cmFuc2Zvcm09Jyd9Zm9yKGNvbnN0IGV2IG9mIFsncG9pbnRlcnVwJywncG9pbnRlcmNhbmNlbCcsJ2xvc3Rwb2ludGVyY2FwdHVyZSddKXN0aWNrLmFkZEV2ZW50TGlzdGVuZXIoZXYscmVsZWFzZSk7d2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ2JsdXInLCgpPT57am95PTA7a25vYi5zdHlsZS50cmFuc2Zvcm09Jyd9KTskKCdmdWxsJykub25jbGljaz1hc3luYygpPT57dHJ5e2lmKGRvY3VtZW50LmZ1bGxzY3JlZW5FbGVtZW50KWF3YWl0IGRvY3VtZW50LmV4aXRGdWxsc2NyZWVuKCk7ZWxzZXthd2FpdCBkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQucmVxdWVzdEZ1bGxzY3JlZW4oKTt0cnl7YXdhaXQgc2NyZWVuLm9yaWVudGF0aW9uLmxvY2soJ2xhbmRzY2FwZScpfWNhdGNoe319fWNhdGNoeyAkKCdmdWxsJykudGV4dENvbnRlbnQ9J05vIGRpc3BvbmlibGUnO319OyAkKCdsZXZlbCcpLm9uY2hhbmdlPXJlc2V0Owo8L3NjcmlwdD48L2JvZHk+PC9odG1sPgo='),c=>c.charCodeAt(0)));
- $('#play').hidden=false;$('main').inert=true;$('#play').append(f);f.focus()
-}
-$('#back').onclick=()=>{$('iframe').remove();$('#play').hidden=true;$('main').inert=false};
-control('Jugar Nova Adventure',[706,177,1044,306],launch);
+/* =========================================================
+   Arcade · Lobby hecho con código (ya no es una sola imagen pintada)
+   - Los juegos salen de la lista JUEGOS (más abajo): agregar uno = una línea.
+   - Horizontal (PC, tablet, celular echado): todo cabe en una pantalla,
+     medido con --u (1 % del ancho, o menos si la pantalla es baja).
+   - Vertical (celular de pie): página que baja, barra fija abajo.
+   ========================================================= */
+*{box-sizing:border-box}
+:root{--u:min(1vw,1.9dvh);--lima:#d4ff3a;--rosa:#ff5fd2;--cian:#57dfff;--panel:#160c3acc;--borde:#ffffff26;color-scheme:dark}
+html,body{margin:0;min-height:100%}
+body{background:#120a2e url(assets/lobby-v13/sky.webp) center/cover fixed no-repeat;color:#fff;font:600 calc(var(--u)*1.25)/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#0d0626cc,#0d062640 45%,#0d0626b3),linear-gradient(#0d062680,transparent 22%,transparent 62%,#0d0626e6)}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--lima);outline-offset:2px}
+img{display:block;max-width:100%}
 
-games.slice(1).forEach((g,i)=>control(g.name,g.rect,()=>detail(i+1)));
-control('Descargas',[893,778,385,88],()=>openPanel('Descargas','<p>Nova Adventure · Incluido en este archivo para jugar sin conexión.</p><button class="on" onclick="launch()">Jugar</button><p>Las descargas por separado estarán disponibles más adelante.</p>'));
-control('Inicio',[101,778,378,88],()=>window.open('https://modocachimbo.com/','_blank','noopener'));
-for(const [label,r,info] of [
- ['Misiones',[28,187,120,126],'Las misiones se habilitarán al conectar tu cuenta.'],
- ['Perfil',[15,12,482,90],'Mi perfil'],
-])control(label,r,()=>openPanel(label,'<p>'+info+'</p>'));
-control('Ajustes',[1686,11,74,80],()=>{openPanel('Ajustes','<button id="full">Alternar pantalla completa</button>');$('#full').onclick=async()=>{try{panel.close();if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{openPanel('Pantalla completa','Tu navegador no admite esta opción.')}}});
-</script>
-<style>
-.owl{display:block;overflow:hidden;aspect-ratio:.75;padding:0;background:none;border:0;border-radius:0}
-.owl img{display:block;width:266.667%;margin-left:-26%;pointer-events:none}
-.owl.astra img{margin-left:-146%}
-#hero{position:absolute;left:9.4%;top:13.5%;width:26%;filter:drop-shadow(0 0 5px #ce91ff) drop-shadow(0 6px 4px #180726)}
-dialog:has(#options){width:min(94vw,155dvh,1040px);padding:clamp(12px,3dvh,28px);background:radial-gradient(ellipse at top,#382369,#120f29 70%);border-color:#8766ca}
-dialog:has(#options) header{margin-bottom:2.6dvh}
-dialog:has(#options) h2{font-weight:950;letter-spacing:-.04em;font-size:clamp(18px,5dvh,36px)}
-dialog:has(#options) h2:before{content:"✦";color:#dcff32;margin-right:.4em}
-#options{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw}
-.pick{--c:#bc92ff;position:relative;display:grid;justify-items:center;align-content:end;gap:1.6dvh;isolation:isolate;padding:0 0 2.6dvh;height:min(63dvh,42vw,440px);overflow:hidden;border:2px solid #ffffff32;background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--c) 48%,#190e40),#100d26 75%);transition:.2s}
-.pick:nth-child(2){--c:#caff36}.pick:last-child{--c:#ff61cd}
-.pick:before{content:"";position:absolute;inset:0;z-index:-2;background:repeating-conic-gradient(from 19deg at 50% 49%,#ffffff08 0deg 11deg,transparent 12deg 28deg);mask-image:linear-gradient(black,transparent 83%)}
-.pick:after{content:"";position:absolute;width:76%;height:6%;border:2px solid var(--c);box-shadow:0 0 12px var(--c),inset 0 0 14px var(--c);border-radius:100%;bottom:29%;z-index:-1}
-.pick .art{position:absolute;inset:6% 2% 31%;display:flex;align-items:end;justify-content:center;filter:drop-shadow(0 4px 4px #0b062f99)}
-.art .owl{height:100%;flex:none}
-.pick:first-child .owl{height:76%;margin:0 -1%}
-.pick b{font:italic 950 clamp(17px,4.5dvh,32px)/1 system-ui;position:absolute;bottom:16%}
-.pick em{position:absolute;bottom:4%;font:750 clamp(10px,2.6dvh,16px)/1 system-ui;border-radius:3em;padding:.4em 1em;background:#ffffff14;color:white}
-.pick[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 15px color-mix(in srgb,var(--c) 28%,transparent)}
+/* ---------- Acceso (beta) ---------- */
+html:not(.allowed) .app,html:not(.allowed) #play,html.allowed #access{display:none!important}
+#access{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:2em;font-size:16px}
+#access div{background:#180e36f5;border:1px solid var(--borde);padding:1.6em 2em;border-radius:1em;max-width:90vw}
+#access a{color:var(--lima)}
+
+/* ---------- Estructura ---------- */
+.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.3) calc(var(--u)*1.6);max-width:calc(1.9dvh*100 + 4vw);margin:0 auto}
+
+/* Barra de arriba */
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(var(--u)*1.5)}
+.yo{justify-self:start;display:flex;align-items:center;gap:calc(var(--u)*.9);padding:calc(var(--u)*.5) calc(var(--u)*1.6) calc(var(--u)*.5) calc(var(--u)*.5);border-radius:99em;background:var(--panel);border:1px solid var(--borde);text-decoration:none;max-width:100%;min-width:0;backdrop-filter:blur(6px)}
+.yo .av{flex:none;width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--lima),#7bd400);color:#1a1240;font-weight:900;font-size:calc(var(--u)*1.6);overflow:hidden;border:2px solid #fff}
+.yo .av img{width:100%;height:100%;object-fit:cover}
+.yo span{display:grid;min-width:0}
+.yo b{font-weight:850;font-size:calc(var(--u)*1.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yo small{font-size:calc(var(--u)*1);color:#cbbdf3;font-weight:650}
+.logo{text-align:center;line-height:1;pointer-events:none;user-select:none}
+.logo small{display:block;font:850 calc(var(--u)*1.05)/1 system-ui;letter-spacing:.36em;margin-bottom:calc(var(--u)*.3);text-shadow:0 1px 4px #08032d}
+.logo strong{font:italic 1000 calc(var(--u)*4)/1 system-ui;letter-spacing:-.04em;display:inline-block;transform:scaleX(1.1);text-shadow:0 .08em 0 #523697,0 .12em .11em #0c042d,0 0 .42em #9562ff99}
+.logo em{display:inline-block;vertical-align:.7em;margin-left:calc(var(--u)*.8);transform:skew(-10deg);font:normal 950 calc(var(--u)*1.3)/1.3 system-ui;background:linear-gradient(160deg,#d060ff,#8125ea 70%,#6318b6);padding:.08em .5em;border-radius:.42em;box-shadow:inset 0 1px 1px #f8bdff,0 .15em 0 #490e94}
+.cartera{justify-self:end;display:flex;align-items:center;gap:calc(var(--u)*.8)}
+.bank{display:flex;align-items:center;gap:.45em;padding:.3em .35em .3em .4em;border-radius:99em;background:linear-gradient(#231845,#0e0828);border:1px solid #9f7fe0aa;font:900 calc(var(--u)*1.45)/1 system-ui;font-variant-numeric:tabular-nums;text-decoration:none}
+.bank svg{width:1.6em;height:1.6em;flex:none}
+.bank b{min-width:1.4em;text-align:right}
+.bank i{display:grid;place-items:center;width:1.35em;height:1.35em;border-radius:50%;background:linear-gradient(#f5ff62,#aecf00);color:#21133c;font-style:normal;font-weight:1000}
+.redondo{display:grid;place-items:center;width:calc(var(--u)*4);height:calc(var(--u)*4);padding:0;border-radius:50%;background:var(--panel);border:1px solid var(--borde)}
+.redondo svg{width:55%;height:55%}
+
+/* Zona central */
+.escena{display:grid;grid-template-columns:auto minmax(0,30fr) minmax(0,62fr);gap:calc(var(--u)*1.6);min-height:0}
+.riel{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.1)}
+.riel button,.riel a{display:grid;justify-items:center;gap:calc(var(--u)*.35);width:calc(var(--u)*7);padding:calc(var(--u)*.9) 0 calc(var(--u)*.7);border-radius:calc(var(--u)*1.4);background:linear-gradient(#2c2155e6,#120b2de6);border:1px solid #9b7fd377;box-shadow:inset 0 1px 1px #ffffff40,0 .3em .6em #0007;font-size:calc(var(--u)*1.05);font-weight:750;text-decoration:none}
+.riel svg{width:calc(var(--u)*3);height:calc(var(--u)*3)}
+.riel :hover,.nav :hover,.card:hover,.top a:hover,.top button:hover{filter:brightness(1.15)}
+
+/* Búhos */
+.buhos{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0;padding:0;border:0;background:none;cursor:pointer}
+.buhos:before{content:"";position:absolute;left:4%;right:4%;bottom:0;height:13%;border-radius:50%;border:.25em solid #c56bff;box-shadow:0 0 1.2em #b74cff,inset 0 0 1.2em #b74cff;opacity:.9}
+.buhos img{position:relative;width:54%;height:auto;max-height:94%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 .6em .5em #0b052a99);transform-origin:50% 100%}
+.buhos .astra{width:47%;margin-left:-11%}
+.buhos[data-cast=Nova] img,.buhos[data-cast=Astra] img{width:72%}
+.buhos[data-cast=Nova] .astra,.buhos[data-cast=Astra] .nova{display:none}
+.buhos[data-cast=Astra] .astra{margin-left:0}
+.buhos .cambiar{position:absolute;top:4%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:calc(var(--u)*1.05);padding:.35em .9em;border-radius:99em;background:#0d0626b3;border:1px solid var(--borde);opacity:0;transition:.2s}
+.buhos:hover .cambiar,.buhos:focus-visible .cambiar{opacity:1}
+.mueve .buhos .nova{animation:respira 3.8s ease-in-out infinite}
+.mueve .buhos .astra{animation:respira 3.2s ease-in-out -1.2s infinite}
+@keyframes respira{50%{transform:translateY(-1.5%) scale(1.012)}}
+
+/* Juegos */
+.juegos{display:grid;grid-template-rows:auto auto auto;align-content:center;gap:calc(var(--u)*1.1);min-height:0}
+.destacado{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-radius:calc(var(--u)*2);overflow:hidden;background:linear-gradient(120deg,#1c1146f2,#0f0a2bf2);border:1px solid #f6f2ff66;box-shadow:0 .5em 1.6em #0b0428aa;min-height:0}
+.destacado .arte{position:relative}
+.destacado .arte:before{content:"";display:block;padding-top:47.8%}
+.destacado .arte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+.destacado .arte:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#140c37)}
+.destacado .info{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:calc(var(--u)*.8);padding:calc(var(--u)*1.6) calc(var(--u)*2.2) calc(var(--u)*1.6) calc(var(--u)*1)}
+.chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5)}
+.chip{display:inline-flex;align-items:center;gap:.4em;padding:.25em .75em;border-radius:99em;background:#ffffff17;border:1px solid #ffffff2a;font-size:calc(var(--u)*1);font-weight:750;white-space:nowrap}
+.chip:before{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--c,var(--lima))}
+.chip.multi{--c:var(--cian)}.chip.vs{--c:var(--rosa)}.chip.off{--c:#ffb648}
+.destacado h2{margin:0;font:italic 950 calc(var(--u)*2.5)/1.05 system-ui;letter-spacing:-.02em}
+.destacado p{margin:0;color:#dcd2ff;font-size:calc(var(--u)*1.15);font-weight:550;max-width:30em}
+.jugar{display:inline-flex;align-items:center;gap:.5em;margin-top:calc(var(--u)*.4);padding:.5em 1.6em .5em 1.2em;border:0;border-radius:99em;background:linear-gradient(#f0ff7a,#c6f21c 55%,#9fcf00);color:#151036;font:italic 1000 calc(var(--u)*2.1)/1 system-ui;box-shadow:inset 0 .12em .1em #fffde0,0 .22em 0 #5f7d00,0 .4em .9em #0008;transition:transform .12s}
+.jugar svg{width:.9em;height:.9em}
+.jugar:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.jugar:active{transform:translateY(2px);box-shadow:inset 0 .12em .1em #fffde0,0 .06em 0 #5f7d00}
+.fila{display:flex;align-items:center;justify-content:space-between}
+.fila h3{margin:0;font:900 calc(var(--u)*1.35)/1 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#e9e2ff}
+.fila button{background:none;border:0;padding:0;color:var(--lima);font-size:calc(var(--u)*1.15);font-weight:750}
+.lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*1.1)}
+.card{position:relative;display:grid;grid-template-rows:auto auto;padding:0;text-align:left;border-radius:calc(var(--u)*1.4);overflow:hidden;background:linear-gradient(#21154d,#120b2e);border:1px solid #ffffff30;box-shadow:0 .35em .8em #0b042888;text-decoration:none;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .img{position:relative;display:block;aspect-ratio:2/1;overflow:hidden;background:radial-gradient(#704dd2,#201852)}
+.card .img img{width:100%;height:100%;object-fit:cover}
+.card .img img.isla{object-fit:contain;padding:4% 0 0}
+.card .txt{display:grid;gap:calc(var(--u)*.35);padding:calc(var(--u)*.7) calc(var(--u)*.9) calc(var(--u)*.85)}
+.card b{font-weight:850;font-size:calc(var(--u)*1.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .chip{justify-self:start;font-size:calc(var(--u)*.9)}
+.card .estado{position:absolute;top:calc(var(--u)*.5);right:calc(var(--u)*.5);display:flex;align-items:center;gap:.3em;padding:.25em .7em;border-radius:99em;font-size:calc(var(--u)*.95);font-weight:850;background:var(--lima);color:#151036;box-shadow:0 .15em .4em #0007}
+.card.pronto .img img{filter:saturate(.45) brightness(.62)}
+.card.pronto .estado{background:#0d0626d9;color:#fff;border:1px solid #ffffff40}
+.card.pronto .estado svg{width:1em;height:1em}
+
+/* Barra de abajo */
+.nav{display:flex;justify-content:center;gap:calc(var(--u)*1.4)}
+.nav button,.nav a{display:flex;align-items:center;justify-content:center;gap:.55em;min-width:calc(var(--u)*17);padding:calc(var(--u)*.8) calc(var(--u)*2.2);border-radius:99em;background:linear-gradient(#30264f,#0d0824);border:1px solid #977ac0;box-shadow:inset 0 1px 2px #ffffff9e,0 .25em .5em #0007;font-weight:850;font-size:calc(var(--u)*1.55);text-decoration:none}
+.nav svg{width:1.45em;height:1.45em}
+.nav .aqui{background:linear-gradient(#f0ff7a,#c6f21c 55%,#9fcf00);color:#151036;border-color:#e9ff8a;box-shadow:inset 0 1px 2px #fffde0,0 .25em .5em #0007}
+
+/* ---------- Ventanas ---------- */
+dialog{width:min(860px,92vw);max-height:90dvh;padding:0;border-radius:18px;border:1px solid #ad8afd;background:radial-gradient(ellipse at top,#382369,#120f29 70%);color:#fff;box-shadow:0 0 4em #6e2bb666;font-size:15px}
+dialog::backdrop{background:#070421b8;backdrop-filter:blur(7px)}
+dialog header{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:16px 18px 10px}
+dialog h2{margin:0;font:950 clamp(19px,3.4dvh,28px)/1.1 system-ui;letter-spacing:-.02em}
+dialog h2:before{content:"✦";color:var(--lima);margin-right:.4em}
+dialog article{padding:4px 18px 20px;overflow:auto;max-height:calc(90dvh - 70px)}
+dialog article p{color:#ddd3ff;font-weight:550}
+.x{width:40px;height:40px;border-radius:12px;border:1px solid #ac8aff77;background:#32235e;font-size:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button,.boton{padding:.55em 1em;border-radius:99em;border:1px solid #ac8aff77;background:#32235e;font-weight:750}
+.tabs .on,.boton.on{background:var(--lima);color:#151036;border-color:var(--lima)}
+dialog .lista{--u:9px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+dialog .card{font-size:14px}
+#options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pick{--c:#bc92ff;position:relative;display:grid;justify-items:center;align-content:end;gap:6px;height:min(46dvh,300px);padding:0 0 14px;border-radius:16px;border:2px solid #ffffff32;background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--c) 45%,#190e40),#100d2b 75%);overflow:hidden}
+.pick:nth-child(2){--c:#caff36}.pick:nth-child(3){--c:#ff61cd}
+.pick .art{position:absolute;inset:6% 4% 26%;display:flex;align-items:flex-end;justify-content:center}
+.pick .art img{height:100%;width:auto;object-fit:contain}
+.pick .art img+img{margin-left:-18%;height:95%}
+.pick b{font:italic 950 clamp(17px,3.6dvh,26px)/1 system-ui}
+.pick em{font:750 13px/1 system-ui;font-style:normal;border-radius:3em;padding:.45em 1em;background:#ffffff14}
+.pick[aria-pressed=true]{border-color:var(--c)}
 .pick[aria-pressed=true] em{background:var(--c);color:#130e28}
-.pick:hover{outline:none;filter:brightness(1.1);border-color:var(--c)}
+.misiones{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.misiones li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#ffffff0f;border:1px solid #ffffff1f}
+.misiones li span{flex:1}.misiones small{display:block;color:#bfb3e6;font-weight:550}
+.misiones i{font-style:normal;padding:.3em .8em;border-radius:99em;background:#0d0626;border:1px solid #ffffff30;font-size:13px}
+
+/* ---------- Jugando ---------- */
+#play{position:fixed;inset:0;z-index:20;background:#0d0626;display:grid;grid-template-rows:auto 1fr}
+#play[hidden]{display:none}
+#play .barra{display:flex;align-items:center;gap:10px;padding:8px 10px}
+#play .barra button{padding:.45em .9em;border-radius:99em;border:1px solid #ac8aff77;background:#32235e;font-weight:750}
+#play iframe{width:100%;height:100%;border:0;background:#101711}
+#girar{display:none}
+
+/* ---------- Horizontal bajito (celular echado) ---------- */
+@media (orientation:landscape) and (max-height:500px){
+ .riel{gap:calc(var(--u)*.8)}
+ .riel button,.riel a{padding:calc(var(--u)*.6) 0 calc(var(--u)*.5)}
+}
+
+/* ---------- Vertical (celular de pie, tablet de pie) ---------- */
+@media (orientation:portrait){
+ :root{--u:min(2.6vw,13px)}
+ body{background-attachment:scroll;background-position:28% top;background-size:auto 62vh;background-color:#120a2e}
+ body:before{background:linear-gradient(#0d062633,#0d062699 30vh,#120a2e 58vh)}
+ .app{height:auto;min-height:100dvh;grid-template-rows:auto auto auto;gap:calc(var(--u)*1.6);padding:calc(var(--u)*1.4) calc(var(--u)*1.4) calc(var(--u)*12 + env(safe-area-inset-bottom));max-width:640px}
+ .top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"yo cartera" "logo logo";row-gap:calc(var(--u)*1.4)}
+ .yo{grid-area:yo}.cartera{grid-area:cartera}.logo{grid-area:logo}
+ .yo small{display:none}
+ .logo strong{font-size:calc(var(--u)*4.6)}
+ .bank{font-size:calc(var(--u)*1.35)}
+ .redondo{width:calc(var(--u)*3.7);height:calc(var(--u)*3.7)}
+ .escena{grid-template-columns:1fr;grid-template-areas:"buhos" "riel" "juegos";gap:calc(var(--u)*1.6)}
+ .buhos{grid-area:buhos;height:min(25vh,calc(var(--u)*20))}
+ .buhos .cambiar{opacity:1;top:auto;bottom:16%;left:auto;right:4%;transform:none}
+ .riel{grid-area:riel;flex-direction:row;justify-content:space-between}
+ .riel button,.riel a{flex:1;width:auto;font-size:calc(var(--u)*1.1)}
+ .juegos{grid-area:juegos;grid-template-rows:auto;gap:calc(var(--u)*1.4)}
+ .destacado{grid-template-columns:1fr}
+ .destacado .arte:after{background:linear-gradient(transparent 60%,#140c37)}
+ .destacado .info{padding:calc(var(--u)*.6) calc(var(--u)*1.6) calc(var(--u)*1.8)}
+ .destacado h2{font-size:calc(var(--u)*3)}
+ .destacado p{font-size:calc(var(--u)*1.3)}
+ .jugar{align-self:stretch;justify-content:center;font-size:calc(var(--u)*2.4)}
+ .lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fila h3{font-size:calc(var(--u)*1.4)}
+ .nav{position:fixed;z-index:10;left:0;right:0;bottom:0;gap:calc(var(--u)*.8);padding:calc(var(--u)*1) calc(var(--u)*1.2) calc(var(--u)*1 + env(safe-area-inset-bottom));background:linear-gradient(#120a2e00,#120a2ef2 35%);}
+ .nav button,.nav a{flex:1;min-width:0;max-width:200px;flex-direction:column;gap:.2em;padding:calc(var(--u)*.7) 0;border-radius:calc(var(--u)*1.6);font-size:calc(var(--u)*1.2)}
+ #play:not([hidden])~#girar{display:grid;position:fixed;inset:0;z-index:30;place-content:center;gap:12px;text-align:center;padding:2em;background:#0d0626f2;color:var(--lima);font-size:18px}
+ #girar button{justify-self:center;padding:.5em 1.1em;border-radius:99em;border:1px solid #ac8aff77;background:#32235e;color:#fff;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff869"/><stop offset="1" stop-color="#ff8000"/></linearGradient>
+  <linearGradient id="mcDiaG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7B8FF"/><stop offset=".5" stop-color="#C64DF0"/><stop offset="1" stop-color="#7A1FC2"/></linearGradient>
+  <linearGradient id="pad" x2="0" y2="1"><stop stop-color="#ffb4ff"/><stop offset="1" stop-color="#9225ff"/></linearGradient>
+  <linearGradient id="copa" x2="0" y2="1"><stop stop-color="#ffe866"/><stop offset="1" stop-color="#f29a00"/></linearGradient>
+ </defs>
+ <symbol id="i-moneda" viewBox="0 0 50 50"><circle cx="25" cy="25" r="23" fill="url(#gold)" stroke="#ffca48" stroke-width="2"/><circle cx="25" cy="25" r="18" fill="#ef8504" stroke="#bb5301"/><path fill="url(#gold)" d="M25 8l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></symbol>
+ <symbol id="r-diamante" viewBox="0 0 64 64"><path d="M18 8h28l14 16-28 34L4 24z" fill="#3A0A6A" stroke="#3A0A6A" stroke-width="6" stroke-linejoin="round" transform="translate(1 3)"/><path d="M18 8h28l14 16-28 34L4 24z" fill="url(#mcDiaG)" stroke="#5A1A9A" stroke-width="3" stroke-linejoin="round"/><path d="M4 24h56M18 8l6 16 8-16 8 16 6-16M24 24l8 34 8-34" fill="none" stroke="#5A1A9A" stroke-width="2" stroke-linejoin="round" opacity=".55"/><path d="M18 8l6 16H4z" fill="#fff" opacity=".35"/><path d="M24 24h16l-8 34z" fill="#fff" opacity=".18"/></symbol>
+ <symbol id="i-misiones" viewBox="0 0 48 48"><rect x="9" y="8" width="30" height="36" rx="5" fill="none" stroke="#fff" stroke-width="3.2"/><rect x="17" y="4" width="14" height="8" rx="3" fill="#1d1442" stroke="#fff" stroke-width="3"/><path d="M16 27l6 6 11-12" fill="none" stroke="#d4ff3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-estilo" viewBox="0 0 48 48"><path d="M17 6l-12 7 5 10 5-3v22h18V20l5 3 5-10-12-7q-7 7-14 0z" fill="#fff"/></symbol>
+ <symbol id="i-amigos" viewBox="0 0 48 48"><circle cx="24" cy="15" r="7" fill="#fff"/><path d="M11 40q1-14 13-14t13 14z" fill="#fff"/><circle cx="10" cy="19" r="5" fill="#cbbdf3"/><circle cx="38" cy="19" r="5" fill="#cbbdf3"/><path d="M1 37q1-10 10-10 3 0 5 1-5 4-6 9zM47 37q-1-10-10-10-3 0-5 1 5 4 6 9z" fill="#cbbdf3"/></symbol>
+ <symbol id="i-clan" viewBox="0 0 48 48"><path d="M24 4L43 10V21Q42 37 24 45Q6 37 5 21V10Z" fill="none" stroke="#fff" stroke-width="3"/><path fill="#d4ff3a" d="M24 11l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/></symbol>
+ <symbol id="i-casa" viewBox="0 0 48 48"><path d="M5 23L24 6l19 17h-6v19H28V31h-8v11H11V23z" fill="currentColor"/></symbol>
+ <symbol id="i-mando" viewBox="0 0 64 48"><path d="M13 7Q20 3 27 8H37Q49 2 54 12L61 36Q60 47 50 42L42 33H22L14 42Q3 47 3 35L9 13Z" fill="url(#pad)"/><path d="M15 20h10M20 15v10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="17" r="3.4" fill="#fff"/><circle cx="50" cy="23" r="3.4" fill="#fff"/></symbol>
+ <symbol id="i-copa" viewBox="0 0 48 48"><path d="M14 6h20v12q0 11-10 11T14 18z" fill="url(#copa)"/><path d="M14 10H6q0 10 9 11M34 10h8q0 10-9 11" fill="none" stroke="#ffd23a" stroke-width="3"/><path d="M20 29h8v6h5v7H15v-7h5z" fill="url(#copa)"/><path d="M24 11l2 4 4 .5-3 3 .8 4.5-3.8-2-3.8 2 .8-4.5-3-3 4-.5z" fill="#fff8c8"/></symbol>
+ <symbol id="i-ajustes" viewBox="0 0 24 24"><path fill="#fff" d="M19.4 13a7.5 7.5 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.5 11a7.5 7.5 0 000 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 001.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 001.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></symbol>
+ <symbol id="i-jugar" viewBox="0 0 24 24"><path d="M6 3.5l15 8.5-15 8.5z" fill="currentColor"/></symbol>
+ <symbol id="i-candado" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+</svg>
+
+<div id="access"><div><strong>Arcade Beta</strong><p role="status">Verificando acceso…</p><a href="./">Volver al inicio</a></div></div>
+
+<div class="app">
+ <header class="top">
+  <a class="yo" href="perfil.html" aria-label="Mi perfil"><span class="av" id="avatar">?</span><span><b id="alias">Mi perfil</b><small>Ver mi perfil</small></span></a>
+  <div class="logo" aria-hidden="true"><small>MODO CACHIMBO</small><strong>ARCADE</strong><em>BETA</em></div>
+  <div class="cartera">
+   <button class="bank" id="monedas" aria-label="Monedas"><svg><use href="#i-moneda"/></svg><b>0</b></button>
+   <a class="bank" href="tienda.html?de=arcade" aria-label="Comprar diamantes"><svg viewBox="0 0 64 64"><use href="#r-diamante"/></svg><b id="diamantes">—</b><i>+</i></a>
+   <button class="redondo" id="ajustes" aria-label="Ajustes"><svg><use href="#i-ajustes"/></svg></button>
+  </div>
+ </header>
+
+ <section class="escena">
+  <nav class="riel" aria-label="Accesos">
+   <button id="misiones"><svg><use href="#i-misiones"/></svg>Misiones</button>
+   <button id="estilo"><svg><use href="#i-estilo"/></svg>Estilo</button>
+   <a href="amigos.html"><svg><use href="#i-amigos"/></svg>Amigos</a>
+   <a href="clanes.html"><svg><use href="#i-clan"/></svg>Clanes</a>
+  </nav>
+
+  <button class="buhos" id="buhos" aria-label="Cambiar personaje">
+   <img class="nova" src="assets/lobby-v13/nova.webp" alt="" width="628" height="887">
+   <img class="astra" src="assets/lobby-v13/astra.webp" alt="" width="548" height="880">
+   <span class="cambiar">✦ Cambiar personaje</span>
+  </button>
+
+  <div class="juegos">
+   <article class="destacado" id="destacado"></article>
+   <div class="fila"><h3>Más juegos</h3><button id="vertodos">Ver todos ›</button></div>
+   <div class="lista" id="lista"></div>
+  </div>
+ </section>
+
+ <nav class="nav" aria-label="Menú del Arcade">
+  <a href="./"><svg style="color:#3a8a00"><use href="#i-casa"/></svg>Inicio</a>
+  <button id="nav-juegos" class="aqui"><svg viewBox="0 0 64 48"><use href="#i-mando"/></svg>Juegos</button>
+  <button id="nav-ranking"><svg><use href="#i-copa"/></svg>Ranking</button>
+ </nav>
+</div>
+
+<dialog id="ventana"><header><h2></h2><button class="x" aria-label="Cerrar">✕</button></header><article></article></dialog>
+<div id="play" hidden><div class="barra"><button id="back">← Volver al Arcade</button><button id="full">Pantalla completa</button></div></div>
+<div id="girar" role="status">↻ Gira tu celular para jugar en horizontal<button onclick="$('#back').click()">Volver al Arcade</button></div>
+
 <script>
-const hero=document.createElement('button');hero.id='hero';
-const sheet='assets/lobby-v13/solo.webp';
-const soloArt=new Image();soloArt.src=sheet;
-const torso=document.createElement('canvas');
-torso.width=665;torso.height=901;
-torso.style='position:absolute;top:-1.5785%;left:0;width:100%;height:auto;margin:0;border-radius:0;pointer-events:none';
-const brush=torso.getContext('2d');
-function drawSolo(t){
- if(!soloArt.naturalWidth||choice==='Dúo')return;
- const a=choice==='Astra',x=a?971:173,neck=a?404:391,waist=a?548:586;
- const phase=t*tau/(a?3.15:3.75);
- const lift=motion?(1-Math.cos(phase))*(a?4:4.5):0;
- brush.clearRect(0,0,665,901);
- brush.drawImage(soloArt,x,0,665,neck,0,14-lift,665,neck);
- brush.drawImage(soloArt,x,neck,665,waist-neck,0,14+neck-lift-.5,665,waist-neck+lift+.5);
- brush.drawImage(soloArt,x,waist,665,887-waist,0,14+waist,665,887-waist);
-}
-soloArt.decode().then(()=>drawSolo(0));
-function outfit(el,name){
- el.className='owl '+name.toLowerCase();el.innerHTML='<img alt="" src="'+sheet+'">';
-}
-const pair=new Image();pair.src='assets/lobby-v13/duo.webp';
-const campus=$('#scene').src;
-const view=document.createElement('canvas');view.width=560;view.height=530;
-view.style='position:absolute;height:59.752%;left:8.4566%;top:24.8027%;width:31.5671%;pointer-events:none;border-radius:0';
-$('main').append(view,hero);
-const ctx=view.getContext('2d'),tau=Math.PI*2;
-ctx.translate(-150,-220);
-let choice='Dúo',motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-try{motion=JSON.parse(localStorage.getItem('arcade-motion')??String(motion))}catch{}
-function save(k,v){try{localStorage.setItem(k,v)}catch{}}
-function equip(name){
- choice=name;const both=name==='Dúo';
- $('#scene').src=both?pair.src:campus;
- if(both){hero.className='';hero.innerHTML='';hero.style.cssText='background:transparent;border:none;top:28%;height:55%;width:28%'}
- else{hero.style.cssText="overflow:visible";hero.className="owl";hero.replaceChildren(torso);hero.classList.add(name.toLowerCase())}
- hero.setAttribute('aria-label','Cambiar personaje · '+name);save('arcade-cast',name);draw(0)
-}
-function wardrobe(){
- openPanel('Elige tu equipo','<div id="options"></div>');
- for(const name of ['Dúo','Nova','Astra']){
- const b=document.createElement('button'),fig=document.createElement('span');
- b.className='pick';b.setAttribute('aria-pressed',name===choice);fig.className='art';
- for(const n of name==='Dúo'?['Nova','Astra']:[name]){
- const s=document.createElement('span');outfit(s,n);fig.append(s)}
- b.append(fig);b.insertAdjacentHTML('beforeend','<b>'+name+'</b><em>'+(name===choice?'✓ En uso':'Elegir')+'</em>');
- b.onclick=()=>{equip(name);panel.close()};$('#options').append(b)
- }
-}
-hero.onclick=wardrobe;control('Estilo',[28,325,120,125],wardrobe);
-const originalOpen=openPanel;
-openPanel=function(title,html){
- originalOpen(title,html);
- if(title==='Ajustes'){
- const btn=document.createElement('button');btn.style.margin='.5em';
- function label(){btn.textContent=motion?'Pausar animaciones':'Activar animaciones'}
- btn.onclick=()=>{motion=!motion;save('arcade-motion',String(motion));label();draw(0)};label();body.append(btn)
- }
-};
-const gate=new Path2D('M582 282 Q610 236 658 290 Q679 316 665 393 L658 391 L667 359 L656 354 L641 374 L630 350 L618 360 L610 383 L621 400 L619 429 L603 444 L599 404 L619 359 L600 366 L591 313 Z');
-function portal(t){
- ctx.save();ctx.clip(gate);ctx.translate(622,351);ctx.scale(.69,1.32);
- ctx.globalCompositeOperation='lighter';
- for(let j=0;j<4;j++){
- ctx.beginPath();
- for(let i=0;i<=75;i++){
- const r=9+i*.92,a=t*.83+j*tau/4+i*.046;
- ctx.lineTo(r*Math.cos(a),r*Math.sin(a))
- }
- ctx.strokeStyle='rgba(147,85,255,.54)';ctx.lineWidth=2;ctx.shadowColor='#bb66ff';ctx.shadowBlur=7;ctx.stroke()
- }
- for(let i=0;i<36;i++){
- let a=i*2.4+t*(.52+i%4*.14),r=12+(i*31+t*9)%64;
- ctx.fillStyle='rgba(231,176,255,'+(.48+.36*Math.sin(t*2+i))+')';
- ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r,1+i%3*.52,0,tau);ctx.fill()
- }
- ctx.restore()
-}
-// The head moves as one piece. Chest expansion tapers to zero at the hips.
-const zones=[
- new Path2D('M155 233H439L410 294L433 320L425 354L437 345L420 384L433 380L409 422L377 447L390 488L462 515V580H155Z'),
- new Path2D('M410 232H584L600 305L625 346L610 390L640 409L614 472L635 558L480 563L460 506L399 479L410 423L436 382L427 357L439 315L418 291Z')
+const $=s=>document.querySelector(s);
+const ventana=$('#ventana'),cuerpo=$('#ventana article');
+function abrir(titulo,html){$('#ventana h2').textContent=titulo;cuerpo.innerHTML=html;if(!ventana.open)ventana.showModal();cuerpo.scrollTop=0}
+$('#ventana .x').onclick=()=>ventana.close();
+ventana.addEventListener('click',e=>{if(e.target===ventana)ventana.close()});
+function guardar(k,v){try{localStorage.setItem(k,v)}catch{}}
+
+/* ---------- Juegos: agregar uno nuevo = una línea aquí ---------- */
+const JUEGOS=[
+ {id:'nova',nombre:'Nova Adventure',modo:'En solitario',tipo:'Plataformas',img:'assets/arcade/portada-nova-adventure.webp',desc:'Salta por las plataformas, cruza los puentes y responde para seguir avanzando.',jugar:()=>lanzar('assets/arcade/nova-adventure.html','Nova Adventure'),extra:'Sin conexión'},
+ {id:'islas',nombre:'Islas del Saber',modo:'En solitario',tipo:'Aventura',img:'assets/arcade/mundo-historia.webp',isla:true,desc:'Historia del Perú: recorre la isla nivel por nivel con retos cortos.',href:'islas-del-saber.html'},
+ {id:'duelo',nombre:'Duelo',modo:'1 vs. 1',tipo:'Preguntas',img:'assets/arcade/portada-duelo.webp',desc:'Reta a otro alumno con preguntas del banco y gana el duelo.',href:'duelo.html'},
+ {id:'atom',nombre:'Atom Rush',modo:'En solitario',tipo:'Corredor',img:'assets/arcade/portada-atom-rush.webp',desc:'Carrera de química: elige el carril correcto y forma moléculas.',pronto:true},
+ {id:'kart',nombre:'Nova Kart',modo:'Multijugador',tipo:'Carreras',img:'assets/arcade/portada-nova-kart.webp',desc:'Carreras con desafíos académicos contra tus amigos.',pronto:true}
 ];
-function breathe(index,t){
- const astra=index===1,peak=(1-Math.cos(t*tau/(astra?3.15:3.75)+(astra?1.4:0)))/2;
- const x=astra?395:153,w=astra?245:310,y=astra?444:455,end=astra?544:570,dy=peak*(astra?4.6:5.2);
- ctx.save();ctx.clip(zones[index]);
- ctx.drawImage(pair,x,232,w,y-232,x,232-dy,w,y-232+.3);
- ctx.drawImage(pair,x,y,w,end-y,x,y-dy,w,end-y+dy);
- ctx.restore()
+const claseModo=m=>m==='1 vs. 1'?'vs':m==='Multijugador'?'multi':'';
+function chip(m){return '<span class="chip '+claseModo(m)+'">'+m+'</span>'}
+function entrar(j){
+ if(j.pronto)return abrir(j.nombre,'<p>'+j.desc+'</p><p><b>Próximamente.</b> Te avisaremos en el buzón cuando esté listo.</p>');
+ if(ventana.open)ventana.close();
+ if(j.jugar)j.jugar();else location.href=j.href;
 }
-function draw(t){
- drawSolo(t);
- if(!pair.naturalWidth)return;
- ctx.clearRect(150,220,560,530);
- if(choice==='Dúo'){
- ctx.drawImage(pair,150,220,560,530,150,220,560,530);
- if(motion){breathe(1,t);breathe(0,t)}
- }
- if(motion)portal(t)
+function tarjeta(j){
+ const el=document.createElement(j.href&&!j.pronto?'a':'button');
+ el.className='card'+(j.pronto?' pronto':'');if(j.href&&!j.pronto)el.href=j.href;
+ el.innerHTML='<span class="img"><img '+(j.isla?'class="isla" ':'')+'src="'+j.img+'" alt="" loading="lazy"><span class="estado">'+(j.pronto?'<svg><use href="#i-candado"/></svg>Pronto':'Jugar')+'</span></span>'+
+  '<span class="txt"><b>'+j.nombre+'</b>'+chip(j.modo)+'</span>';
+ el.setAttribute('aria-label',j.nombre+(j.pronto?' · próximamente':''));
+ if(!(j.href&&!j.pronto))el.onclick=()=>entrar(j);
+ return el;
 }
-let last=0;
-function frame(ms){
- if(document.documentElement.classList.contains("allowed")&&motion&&!document.hidden&&$('#play').hidden&&!panel.open&&ms-last>=33){draw(ms/1000);last=ms}
- requestAnimationFrame(frame)
-}
-try{choice=localStorage.getItem('arcade-cast')||choice}catch{}
-equip(choice);pair.decode().then(()=>{draw(0);requestAnimationFrame(frame)});
-</script><style>
-main{container-type:inline-size}
-#banner,.tag,.newbtn{position:absolute;z-index:1;font:bold 1.28cqw system-ui;pointer-events:none}
-#banner{left:42.55%;top:15.8%;width:56.3%;height:44.4%;border-radius:2cqw;margin:0}
-.tag{border-radius:1.4cqw;border:1px solid #ffffff68;background:#0c0923f5;color:white;padding:.22cqw .76cqw;font-size:1.14cqw;box-shadow:0 .1cqw .5cqw #07051b88}
-.tag:before{content:"";display:inline-block;width:.5em;height:.5em;background:#cbfc38;border-radius:50%;margin-right:.45em}
-.multi:before{background:#57dfff}
-.newbtn{pointer-events:auto;padding:0;display:flex;align-items:center;justify-content:center;gap:.6cqw;background:linear-gradient(#30264f,#0d0824);box-shadow:inset 0 1px 2px #ffffff9e,0 3px 5px #0007;border:1px solid #977ac0;color:white}
-.newbtn svg{height:59%;width:auto}
-#clan{left:1.52%;top:68%;height:13.7%;width:6.9%;flex-direction:column;border-radius:1.6cqw;gap:0}
-#gamesbtn{left:27.8%;top:87.7%;height:10%;width:21.9%;border-radius:4cqw;background:linear-gradient(#6d4aac,#241748 38%,#10102b 78%,#572393);font-size:2cqw;border:.17cqw solid #ce96ff;box-shadow:inset 0 .2cqw .4cqw #fcdeff,0 .2cqw .4cqw #120b2e}
-#gamesbtn svg{height:78%}
-main .sprite{z-index:2}
-#play{z-index:5}
-article a{color:#d9ff4b}
-.island{display:block;background:radial-gradient(#704dd2,#201852);height:clamp(80px,19dvh,164px);width:100%;object-fit:contain;border-radius:.7em;margin-bottom:.4em}
-</style>
-<script>
-const island='assets/arcade/mundo-historia.webp';
-games.push({name:'Islas del Saber',mode:'En solitario',desc:'Historia del Perú · Poblamiento americano. El mapa original está disponible en el Arcade beta de Modo Cachimbo.'});
-$('main').insertAdjacentHTML('beforeend',`
+const principal=JUEGOS[0];
+$('#destacado').innerHTML='<div class="arte"><img src="'+principal.img+'" alt="'+principal.nombre+'"></div>'+
+ '<div class="info"><div class="chips"><span class="chip">Destacado</span><span class="chip off">'+principal.tipo+'</span></div>'+
+ '<h2>'+principal.nombre+'</h2><p>'+principal.desc+'</p>'+
+ '<button class="jugar" id="jugar"><svg><use href="#i-jugar"/></svg>JUGAR</button></div>';
+$('#jugar').onclick=()=>entrar(principal);
+JUEGOS.slice(1).forEach(j=>$('#lista').append(tarjeta(j)));
 
-<span class="tag" style="left:38.5%;top:79%">Individual</span>
-<span class="tag multi" style="left:58.5%;top:79%">Multijugador</span>
-<span class="tag multi" style="left:79.7%;top:79%">1 vs. 1</span>
-<button class="newbtn" id="clan"><svg viewBox="0 0 48 48"><path d="M24 4L43 10V21Q42 37 24 45Q6 37 5 21V10Z" fill="none" stroke="white" stroke-width="3"/><path fill="#dcff37" d="M24 11l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/></svg>Clanes</button>
-<button class="newbtn" id="gamesbtn"><svg viewBox="0 0 64 48"><defs><linearGradient id="pad" x2="0" y2="1"><stop stop-color="#ffb4ff"/><stop offset="1" stop-color="#9225ff"/></linearGradient></defs><path d="M13 7 Q20 3 27 8H37Q49 2 54 12L61 36Q60 47 50 42L42 33H22L14 42Q3 47 3 35L9 13Z" fill="url(#pad)" stroke="#260942" stroke-width="2"/><path d="M20 13v14M13 20h14" stroke="white" stroke-width="4"/><g fill="white"><circle cx="43" cy="16" r="3"/><circle cx="49" cy="22" r="3"/></g></svg>Juegos</button>`);
+function catalogo(modo='Todos'){
+ abrir('Todos los juegos','<div class="tabs"></div><div class="lista"></div>');
+ for(const m of ['Todos','En solitario','Multijugador']){
+  const b=document.createElement('button');b.textContent=m;if(m===modo)b.className='on';b.onclick=()=>catalogo(m);cuerpo.querySelector('.tabs').append(b)}
+ JUEGOS.filter(j=>modo==='Todos'||(modo==='En solitario'?j.modo==='En solitario':j.modo!=='En solitario')).forEach(j=>cuerpo.querySelector('.lista').append(tarjeta(j)));
+}
+$('#vertodos').onclick=()=>catalogo();
+$('#nav-juegos').onclick=()=>catalogo();
 
-$('#clan').onclick=()=>window.open('https://modocachimbo.com/clanes','_blank','noopener');
-$('#gamesbtn').onclick=()=>catalog();
-function rank(){
- openPanel('Ranking por juego','<nav></nav><p></p><small>Esta versión no registra resultados en línea.</small>');
- games.forEach((g,i)=>{let b=document.createElement('button');b.textContent=g.name;b.onclick=()=>{for(let k of $('nav').children)k.classList.toggle('on',k===b);$('article p').textContent=['Puntuación máxima','Distancia recorrida','Victorias y mejores tiempos','Puntos competitivos','Estrellas obtenidas'][i]+' · Sin resultados'};$('nav').append(b)});$('nav button').click()
-}
-control('Ranking',[1293,778,384,88],rank);
-</script><style>
-main{width:100dvw;height:100dvh;aspect-ratio:auto;border-radius:0;container-type:size}
-@media(max-aspect-ratio: 17/10) and (orientation:landscape){main{height:58.82vw}body::before{content:"";position:fixed;inset:-35px;background:var(--sky) center/cover;filter:blur(22px) brightness(.75)}main{box-shadow:0 0 4vw #0b002d}}
-#scene{height:100%!important}
-#hero.owl{height:69.33%;aspect-ratio:auto}
-#hero.owl canvas{height:101.5785%!important}
-#clan,#gamesbtn,.tag{font-size:min(1.28cqw,2.75cqh)}
-#gamesbtn{font-size:min(2cqw,4.25cqh)}
-.tag{font-size:min(1.14cqw,2.5cqh)}
-#wallet{position:absolute;z-index:3;top:0;right:5.55%;height:11.9%;width:28.75%;display:flex;gap:.65cqw;align-items:center;justify-content:flex-end;padding:0 .55cqw;background:transparent}
-#wallet .bank{flex:none;display:flex;align-items:center;gap:.43em;font:900 1em/1 system-ui;font-variant-numeric:tabular-nums;color:white;background:linear-gradient(#231845,#0e0828);border:1px solid #b698ee99;border-radius:5em;box-shadow:0 .12em .35em #09031977,inset 0 .06em .14em #fff3;padding:.13em .25em .13em .14em;white-space:nowrap;text-decoration:none;cursor:pointer}
-.bank svg{width:1.65em;height:1.65em;filter:drop-shadow(0 0 .12em #c67eff)}
-.bank span{display:grid;place-items:center;width:1.15em;height:1.15em;background:linear-gradient(#f2ff56,#a9ce00);border-radius:50%;color:#23113f;box-shadow:inset 0 .07em .1em white;font-weight:1000}
-.plus:hover,.plus:focus-visible{filter:brightness(1.2);outline:1px solid #deff42}
-</style>
-<script>
-document.body.style.setProperty("--sky","url("+campus+")");
-const wallet=document.createElement('div');wallet.id='wallet';
-wallet.innerHTML=`<button class="bank" aria-label="Monedas"><svg viewBox="0 0 50 50"><defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff869"/><stop offset="1" stop-color="#ff8000"/></linearGradient></defs><circle cx="25" cy="25" r="23" fill="url(#gold)" stroke="#ffca48" stroke-width="2"/><circle cx="25" cy="25" r="18" fill="#ef8504" stroke="#bb5301"/><path fill="url(#gold)" d="M25 8l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg><b></b><span>+</span></button>
-<a class="bank" href="https://modocachimbo.com/tienda.html?de=arcade" target="_blank" rel="noopener" aria-label="Comprar diamantes"><svg viewBox="0 0 64 64"><defs><linearGradient id="mcDiaG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7B8FF"/><stop offset=".5" stop-color="#C64DF0"/><stop offset="1" stop-color="#7A1FC2"/></linearGradient><symbol id="r-diamante" viewBox="0 0 64 64"><path d="M18 8h28l14 16-28 34L4 24z" fill="#3A0A6A" stroke="#3A0A6A" stroke-width="6" stroke-linejoin="round" transform="translate(1 3)"/><path d="M18 8h28l14 16-28 34L4 24z" fill="url(#mcDiaG)" stroke="#5A1A9A" stroke-width="3" stroke-linejoin="round"/><path d="M4 24h56M18 8l6 16 8-16 8 16 6-16M24 24l8 34 8-34" fill="none" stroke="#5A1A9A" stroke-width="2" stroke-linejoin="round" opacity=".55"/><path d="M18 8l6 16H4z" fill="#fff" opacity=".35"/><path d="M24 24h16l-8 34z" fill="#fff" opacity=".18"/><path d="M14 30l8 12" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M50 4v8M46 8h8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></symbol></defs><use href="#r-diamante"/></svg>
-<b></b><span>+</span></a>`;
-$('main').append(wallet);
-for(const old of [...wallet.children]){
- const group=document.createElement('div');group.className='bank';
- group.append(old.querySelector('svg'),old.querySelector('b'));
- old.replaceWith(group);old.className='plus';old.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M12 5V19" stroke="#21133c" stroke-width="4.5" stroke-linecap="round"/></svg>';
- group.append(old)
-}
-wallet.querySelector('button').onclick=()=>openPanel('Monedas','<p>Las recompensas por jugar estarán disponibles más adelante.</p>');
-function fitWallet(){
- let px=Math.min(wallet.clientHeight*.31,wallet.clientWidth*.062);
- const row=[...wallet.children];
- wallet.style.fontSize=px+'px';
- const needed=row.reduce((sum,n)=>sum+n.getBoundingClientRect().width,0);
- if(needed>wallet.clientWidth*.925)wallet.style.fontSize=px*wallet.clientWidth*.92/needed+'px'
-}
-function setBalances(coins,diamonds){
- wallet.querySelectorAll('b').forEach((b,i)=>{
- const n=Math.max(0,Math.trunc(Number([coins,diamonds][i])||0));
- b.textContent=i&&diamonds==null?'—':n.toLocaleString('de-DE');b.title=(i?'Comprar diamantes':'Monedas')+' · '+b.textContent
- });fitWallet()
-}
-new ResizeObserver(fitWallet).observe(wallet);
-setBalances(0,null);
-</script>
-<style>
-body::before{content:"";position:fixed;inset:-48px;background:var(--sky) center/cover;filter:blur(34px) brightness(.68)}
-main{width:min(100dvw,200dvh);height:min(50dvw,100dvh);box-shadow:0 0 3vw #0b002d99}
-#wallet .bank{cursor:default}
-.plus{display:grid;place-items:center;position:relative;font:inherit;width:1.35em;height:1.35em;padding:0;border-radius:50%;border:none;background:linear-gradient(#f5ff62,#aecf00);box-shadow:inset 0 .08em .13em #fff;cursor:pointer}
-.plus svg{display:block;width:77%;height:77%;filter:none}
-.plus:before{content:"";position:absolute;inset:-.32em -.22em;border-radius:50%}
-main [aria-label="Jugar Nova Adventure"]{border-radius:100vw;clip-path:inset(0 round 100vw)}
-</style><style>
-body::before{display:none}
-body{background:#201338 url(assets/lobby-v13/sky.webp) center/cover no-repeat}
-main{box-shadow:none}
-#scene{visibility:hidden}
-#stageLeft{position:absolute;inset:0 auto auto 0;width:42%;height:88%;pointer-events:none;mask-image:linear-gradient(to right,transparent 0%,black 10%,black 91%,transparent),linear-gradient(to bottom,transparent 13%,black 29%,black 96%,transparent);mask-composite:intersect}
-#stageLeft img{display:block;width:238.095%}
-#stageLeft{overflow:hidden}
-main .sprite{overflow:hidden;box-shadow:0 .25cqw .8cqw #13092870}
-main .sprite canvas{width:100%;height:100%;margin:0;border-radius:inherit}
-main .sprite:hover{filter:brightness(1.12);transform:translateY(-1px)}
-main [aria-label="Jugar Nova Adventure"]{clip-path:none;border-radius:2.1cqw;box-shadow:0 0 0 1px #f6f2ff99,0 5px 22px #180b3890}
-#title10{position:absolute;top:0;left:50%;transform:translateX(-50%);width:34%;padding-top:.62cqw;text-align:center;font:850 1.08cqw/1.2 system-ui;letter-spacing:.36em;color:#fdfaff;text-shadow:0 1px 4px #08032d;white-space:nowrap;pointer-events:none}
-#title10:before{content:"";position:absolute;z-index:-1;inset:-65% -13% -45%;background:radial-gradient(ellipse,#100934 20%,#120836ec 40%,#200e50aa 54%,transparent 72%)}
-#title10 div{position:relative;font:italic 1000 4.05cqw/1.04 system-ui;letter-spacing:-.04em;transform:scaleX(1.12);text-shadow:0 .08em 0 #523697,0 .12em .11em #0c042d,0 0 .42em #9562ff99}
-#title10 div:before,#title10 div:after{content:"";position:absolute;top:-.16em;width:2.8cqw;height:.14cqw;left:21%;background:linear-gradient(90deg,transparent,#bd70ff 77%,#f6acff);box-shadow:0 0 .5cqw #c871fa99}
-#title10 div:after{left:auto;right:21%;transform:scaleX(-1)}
-#title10 b{display:inline-block;transform:skew(-10deg);font:950 1.55cqw/1.3 system-ui;vertical-align:middle;letter-spacing:.02em;background:linear-gradient(160deg,#d060ff,#8125ea 70%,#6318b6);padding:.08em .48em;border-radius:.42em;box-shadow:inset 0 1px 1px #f8bdff,0 .15em 0 #490e94,0 0 .8em #b146ff77;text-shadow:0 .08em .14em #570681}
-#clan,#gamesbtn,.tag{z-index:3} #stageLeft{clip-path:polygon(20% 0,100% 0,100% 69%,90% 70%,90% 100%,0 100%,0 76%,20% 76%)}
-</style>
-<script>
-const backdrop=document.createElement('div');backdrop.id='stageLeft';
-backdrop.append($('#scene').cloneNode());backdrop.firstChild.removeAttribute('id');backdrop.firstChild.alt='';
-backdrop.firstChild.style='width:238.095%;height:auto';backdrop.firstChild.src=campus;
-$('main').prepend(backdrop);
-$('main').insertAdjacentHTML('beforeend','<div id="title10">MODO CACHIMBO<div>ARCADE <b>BETA</b></div></div>');
-control('Amigos',[28,466,120,120],()=>window.open('https://modocachimbo.com/amigos.html','_blank','noopener'));
-const rects={
- 'Jugar Nova Adventure':[756,238,995,292],
- Inicio:[101,780,376,82],Descargas:[895,780,381,82],Ranking:[1296,780,378,82],
- Misiones:[29,190,116,117],Amigos:[29,468,116,116],Estilo:[29,328,116,117],Perfil:[17,13,480,91],Ajustes:[1690,15,63,67]
+$('#nav-ranking').onclick=()=>{
+ abrir('Ranking por juego','<div class="tabs"></div><p id="rk"></p><p><small>Esta versión todavía no guarda resultados en línea.</small></p>');
+ const medida={nova:'Puntuación máxima',islas:'Estrellas obtenidas',duelo:'Victorias',atom:'Distancia recorrida',kart:'Mejores tiempos'};
+ JUEGOS.forEach((j,i)=>{const b=document.createElement('button');b.textContent=j.nombre;
+  b.onclick=()=>{for(const k of cuerpo.querySelectorAll('.tabs button'))k.classList.toggle('on',k===b);$('#rk').textContent=medida[j.id]+' · Sin resultados todavía'};
+  cuerpo.querySelector('.tabs').append(b);if(!i)b.click()});
 };
-for(const b of document.querySelectorAll('main .sprite')){
- const label=b.getAttribute('aria-label'),rect=rects[label]||games.find(g=>g.name===label)?.rect;
- if(!rect)continue;
- if(label==="Perfil")continue;const tile=document.createElement('canvas');sprite(tile,rect);b.append(tile);
- if(['Perfil','Inicio','Ranking','Descargas','Ajustes'].includes(label))b.style.borderRadius='6cqw'
+$('#misiones').onclick=()=>abrir('Misiones','<ul class="misiones">'+
+ '<li><span>Juega 1 partida de Nova Adventure<small>Misión diaria</small></span><i>Pronto</i></li>'+
+ '<li><span>Gana 1 duelo<small>Misión diaria</small></span><i>Pronto</i></li>'+
+ '<li><span>Termina un nivel de Islas del Saber<small>Misión semanal</small></span><i>Pronto</i></li></ul>'+
+ '<p>Las misiones con premio se activarán muy pronto.</p>');
+$('#monedas').onclick=()=>abrir('Monedas','<p>Las monedas se ganarán jugando. Esta recompensa estará disponible más adelante.</p>');
+
+/* ---------- Personaje (Dúo · Nova · Astra) y animación ---------- */
+let reparto='Dúo',mueve=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{reparto=localStorage.getItem('arcade-cast')||reparto;mueve=JSON.parse(localStorage.getItem('arcade-motion')??String(mueve))}catch{}
+function vestir(n){reparto=['Dúo','Nova','Astra'].includes(n)?n:'Dúo';$('#buhos').dataset.cast=reparto;guardar('arcade-cast',reparto)}
+function animar(){document.documentElement.classList.toggle('mueve',!!mueve)}
+vestir(reparto);animar();
+function vestuario(){
+ abrir('Elige tu equipo','<div id="options"></div>');
+ for(const n of ['Dúo','Nova','Astra']){
+  const b=document.createElement('button');b.className='pick';b.setAttribute('aria-pressed',n===reparto);
+  const imgs=(n==='Dúo'?['nova','astra']:[n.toLowerCase()]).map(k=>'<img src="assets/lobby-v13/'+k+'.webp" alt="">').join('');
+  b.innerHTML='<span class="art">'+imgs+'</span><b>'+n+'</b><em>'+(n===reparto?'✓ En uso':'Elegir')+'</em>';
+  b.onclick=()=>{vestir(n);ventana.close()};$('#options').append(b)
+ }
 }
-</script><script>
-const account=$('[aria-label="Perfil"]');
-account.onclick=()=>location.assign('perfil.html');
-const note=$('#access p');
+$('#estilo').onclick=vestuario;$('#buhos').onclick=vestuario;
+$('#ajustes').onclick=()=>{
+ abrir('Ajustes','<p><button class="boton" id="a-full">Pantalla completa</button> <button class="boton" id="a-mov"></button></p>');
+ const m=$('#a-mov'),txt=()=>m.textContent=mueve?'Pausar animaciones':'Activar animaciones';txt();
+ m.onclick=()=>{mueve=!mueve;guardar('arcade-motion',String(mueve));animar();txt()};
+ $('#a-full').onclick=pantallaCompleta;
+};
+async function pantallaCompleta(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{abrir('Pantalla completa','<p>Tu navegador no admite esta opción.</p>')}}
+
+/* ---------- Jugar (el juego va en su propio archivo) ---------- */
+function lanzar(src,titulo){
+ const f=document.createElement('iframe');f.title=titulo;f.allowFullscreen=true;f.src=src;
+ $('#play').hidden=false;$('.app').inert=true;$('#play').append(f);f.focus();
+}
+$('#back').onclick=()=>{$('#play iframe')?.remove();$('#play').hidden=true;$('.app').inert=false};
+$('#full').onclick=pantallaCompleta;
+</script>
+<script>
+/* ---------- Acceso a la beta, nombre, foto y diamantes ---------- */
+const nota=$('#access p');
 let revision=0;
-async function verify(){
+function pintarYo(p,u){
+ const nombre=(p&&(p.apodo||p.nombre))||u?.user_metadata?.full_name||'Mi perfil';
+ $('#alias').textContent=nombre;
+ const foto=(p&&p.foto_url)||u?.user_metadata?.avatar_url||'';
+ const av=$('#avatar');av.textContent=(nombre.trim()[0]||'?').toUpperCase();
+ if(foto){const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onload=()=>av.replaceChildren(i);i.src=foto}
+}
+async function verificar(){
  const id=++revision;
  document.documentElement.classList.remove('allowed');
- panel.close();if($('#play iframe'))$('#back').click();
- account.textContent='Mi perfil';setBalances(0,null);
- note.textContent='Verificando acceso…';
+ if(ventana.open)ventana.close();if($('#play iframe'))$('#back').click();
+ $('#diamantes').textContent='—';
+ nota.textContent='Verificando acceso…';
  try{
- const client=await window.MCAuth.listo;
- if(id!==revision)return;
- const user=MCAuth.usuario();
- if(!client||!user){note.textContent='Inicia sesión desde el inicio para acceder.';return}
- const result=await client.rpc('arcade_acceso');
- if(id!==revision)return;
- if(result.error)throw result.error;
- if(result.data!==true){note.textContent='La beta aún no está disponible para tu cuenta.';return}
- document.documentElement.classList.add('allowed');
- MCAuth.perfil().then(p=>{if(id===revision)account.textContent=p?.alias||p?.nombre||user.user_metadata?.full_name||'Mi perfil'}).catch(()=>{});
- client.rpc('mis_diamantes').then(r=>{if(id===revision&&!r.error&&r.data!=null)setBalances(0,r.data)}).catch(()=>{});
- }catch{if(id===revision)note.textContent='No se pudo verificar el acceso. Vuelve a cargar la página.'}
+  const cliente=await window.MCAuth.listo;
+  if(id!==revision)return;
+  const u=MCAuth.usuario();
+  if(!cliente||!u){nota.textContent='Inicia sesión desde el inicio para acceder.';return}
+  try{pintarYo(MCAuth.perfilVisto&&MCAuth.perfilVisto(),u)}catch{}
+  const r=await cliente.rpc('arcade_acceso');
+  if(id!==revision)return;
+  if(r.error)throw r.error;
+  if(r.data!==true){nota.textContent='La beta aún no está disponible para tu cuenta.';return}
+  document.documentElement.classList.add('allowed');
+  MCAuth.perfil().then(p=>{if(id===revision)pintarYo(p,u)}).catch(()=>{});
+  cliente.rpc('mis_diamantes').then(d=>{if(id===revision&&!d.error&&d.data!=null)$('#diamantes').textContent=Math.max(0,Math.trunc(+d.data||0)).toLocaleString('de-DE')}).catch(()=>{});
+ }catch{if(id===revision)nota.textContent='No se pudo verificar el acceso. Vuelve a cargar la página.'}
 }
-window.MCAuth?.alCambiar(verify);verify();
-window.addEventListener('pageshow',e=>{if(e.persisted)verify()});
-</script></html>
+window.MCAuth?.alCambiar(verificar);verificar();
+window.addEventListener('pageshow',e=>{if(e.persisted)verificar()});
+</script>
+</body>
+</html>
