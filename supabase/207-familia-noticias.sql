@@ -10,7 +10,7 @@
 --   familia_comentarios comentarios de los alumnos (cada uno borra los suyos;
 --                       el administrador borra cualquiera y puede cerrar los
 --                       comentarios de una publicación).
---   Imágenes (de cualquier tamaño, sin recorte), GIF y videos cortos van
+--   Imágenes, GIF y videos cortos (se muestran en 1:1 o 4:5, como Facebook) van
 --   en la carpeta pública del Storage «noticias» (hasta 30 MB cada uno);
 --   cada publicación guarda hasta 10 en «medios».
 --   Todo se lee y escribe con funciones; las tablas no se tocan directo.
@@ -33,6 +33,10 @@ create table if not exists public.familia_noticias (
 );
 alter table public.familia_noticias enable row level security;
 alter table public.familia_noticias add column if not exists comentarios boolean not null default true;
+-- Formato de las imágenes en la publicación (como Facebook): cuadrado 1:1 o vertical 4:5
+alter table public.familia_noticias add column if not exists formato text not null default '4:5';
+alter table public.familia_noticias drop constraint if exists familia_noticias_formato_ok;
+alter table public.familia_noticias add constraint familia_noticias_formato_ok check (formato in ('1:1', '4:5'));
 -- [{"u": url, "t": "img" | "gif" | "video", "w": ancho, "h": alto}, …] (máximo 10)
 alter table public.familia_noticias add column if not exists medios jsonb not null default '[]'::jsonb;
 alter table public.familia_noticias drop constraint if exists familia_noticias_medios_ok;
@@ -98,7 +102,7 @@ revoke all on function public.familia_reacciones_de(bigint) from public, anon, a
 create or replace function public.familia_noticias_lista(p_limite integer default 30)
 returns jsonb language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(to_jsonb(x) order by x.fijada desc, x.creado desc), '[]'::jsonb) from (
-    select n.id, n.tipo, n.titulo, n.texto, n.imagen, n.medios, n.enlace, n.boton, n.fecha, n.fijada, n.comentarios, n.creado, n.editado,
+    select n.id, n.tipo, n.titulo, n.texto, n.imagen, n.medios, n.formato, n.enlace, n.boton, n.fecha, n.fijada, n.comentarios, n.creado, n.editado,
            public.familia_reacciones_de(n.id) as reacciones,
            (select count(*) from public.familia_comentarios k where k.noticia = n.id) as ncom,
            (select r.tipo from public.familia_reacciones r where r.noticia = n.id and r.usuario = auth.uid()) as mia
@@ -208,16 +212,18 @@ begin
     raise exception 'La publicación está vacía';
   end if;
   if v_id is null then
-    insert into public.familia_noticias (tipo, titulo, texto, imagen, medios, enlace, boton, fecha, fijada, comentarios, publicada)
+    insert into public.familia_noticias (tipo, titulo, texto, imagen, medios, formato, enlace, boton, fecha, fijada, comentarios, publicada)
     values (coalesce(nullif(p ->> 'tipo', ''), 'noticia'), coalesce(trim(p ->> 'titulo'), ''), coalesce(trim(p ->> 'texto'), ''),
-            coalesce(p ->> 'imagen', ''), public.familia_medios_limpios(p -> 'medios'), coalesce(trim(p ->> 'enlace'), ''), coalesce(trim(p ->> 'boton'), ''),
+            coalesce(p ->> 'imagen', ''), public.familia_medios_limpios(p -> 'medios'),
+            case when p ->> 'formato' = '1:1' then '1:1' else '4:5' end, coalesce(trim(p ->> 'enlace'), ''), coalesce(trim(p ->> 'boton'), ''),
             nullif(p ->> 'fecha', '')::timestamptz, coalesce((p ->> 'fijada')::boolean, false), coalesce((p ->> 'comentarios')::boolean, true),
             coalesce((p ->> 'publicada')::boolean, true))
     returning id into v_id;
   else
     update public.familia_noticias set
       tipo = coalesce(nullif(p ->> 'tipo', ''), 'noticia'), titulo = coalesce(trim(p ->> 'titulo'), ''), texto = coalesce(trim(p ->> 'texto'), ''),
-      imagen = coalesce(p ->> 'imagen', ''), medios = public.familia_medios_limpios(p -> 'medios'), enlace = coalesce(trim(p ->> 'enlace'), ''), boton = coalesce(trim(p ->> 'boton'), ''),
+      imagen = coalesce(p ->> 'imagen', ''), medios = public.familia_medios_limpios(p -> 'medios'),
+      formato = case when p ->> 'formato' = '1:1' then '1:1' else '4:5' end, enlace = coalesce(trim(p ->> 'enlace'), ''), boton = coalesce(trim(p ->> 'boton'), ''),
       fecha = nullif(p ->> 'fecha', '')::timestamptz, fijada = coalesce((p ->> 'fijada')::boolean, false),
       comentarios = coalesce((p ->> 'comentarios')::boolean, true),
       publicada = coalesce((p ->> 'publicada')::boolean, true), editado = now()

@@ -11,7 +11,7 @@
    ========================================================= */
 const NOT = { lista: [], cargado: false, ed: null, subiendo: '', borrar: null, coms: null };
 const NOT_MAX = 10;
-const NOT_VACIA = () => ({ id: null, tipo: 'noticia', titulo: '', texto: '', imagen: '', medios: [], enlace: '', boton: '', fecha: '', fijada: false, comentarios: true, publicada: true });
+const NOT_VACIA = () => ({ id: null, tipo: 'noticia', titulo: '', texto: '', imagen: '', medios: [], formato: '4:5', enlace: '', boton: '', fecha: '', fijada: false, comentarios: true, publicada: true });
 const NOT_TIPOS = [['noticia', 'Noticia', '#1CB0F6'], ['comunicado', 'Comunicado', '#FFC800'], ['reto', 'Reto', '#C6E000'], ['evento', 'Evento', '#CE82FF']];
 
 (function estilosNoticias() {
@@ -118,13 +118,17 @@ function notFormHtml() {
       <div class="not-cuenta" id="notCuenta">${e.texto.length} / 5000</div>
       ${conFecha ? `<label for="notFecha">${e.tipo === 'reto' ? 'Termina el (opcional)' : 'Fecha y hora del evento'}</label><input class="inp" type="datetime-local" id="notFecha" data-k="fecha" value="${esc(e.fecha)}">` : ''}
       <label>Imágenes, GIF y videos <small style="color:var(--text-dim)">(opcional, hasta ${NOT_MAX})</small></label>
+      <div class="not-tipos not-formato" style="margin-bottom:10px">
+        <button type="button" data-formato="4:5" class="${e.formato !== '1:1' ? 'on' : ''}" style="--c:#C6E000"><i style="width:10px;height:12px;border-radius:2px"></i>Vertical 4:5</button>
+        <button type="button" data-formato="1:1" class="${e.formato === '1:1' ? 'on' : ''}" style="--c:#C6E000"><i style="width:11px;height:11px;border-radius:2px"></i>Cuadrado 1:1</button>
+      </div>
       <div class="not-medios">
         ${e.medios.map((m, i) => `<div class="not-med">${m.t === 'video' ? `<video src="${esc(m.u)}#t=0.1" muted playsinline preload="metadata"></video>` : `<img src="${esc(m.u)}" alt="">`}
           ${m.t !== 'img' ? `<span class="tg">${m.t === 'gif' ? 'GIF' : 'VIDEO'}</span>` : ''}
           <span class="bt">${i ? `<button type="button" data-mv="${i}" title="Mover a la izquierda">‹</button>` : ''}<button type="button" data-quitar="${i}" title="Quitar">✕</button></span></div>`).join('')}
         ${e.medios.length < NOT_MAX ? `<button class="not-agregar" type="button" id="notImg"${NOT.subiendo ? ' disabled' : ''}>${NOT.subiendo ? esc(NOT.subiendo) : '<span><b>+</b>Agregar</span>'}</button>` : ''}
       </div>
-      <p class="not-pista">Cualquier tamaño: horizontal, cuadrada o vertical, no se recorta. GIF y videos MP4/WebM (hasta 30 MB) se reproducen solos y sin sonido. Con 2 o más se arma un mosaico; al tocar se ven en grande.</p>
+      <p class="not-pista">Formatos de Facebook: vertical 4:5 (1080 × 1350) o cuadrado 1:1 (1080 × 1080). Si subes otro tamaño se ajusta al centro; al tocarla se ve entera. GIF y videos MP4/WebM (hasta 30 MB) se reproducen solos y sin sonido. Con 2 o más se arma un mosaico.</p>
       <div class="not-dos" style="margin-top:12px">
         <div><label for="notBoton">Texto del botón <small style="color:var(--text-dim)">(opcional)</small></label><input class="inp" id="notBoton" data-k="boton" maxlength="40" value="${esc(e.boton)}" placeholder="Ej.: Ir al reto"></div>
         <div><label for="notEnlace">Enlace del botón</label><input class="inp" id="notEnlace" data-k="enlace" value="${esc(e.enlace)}" placeholder="/arcade o https://…"></div>
@@ -180,7 +184,7 @@ function pintarNoticias() {
 function notEditar(id) {
   const n = NOT.lista.find(x => x.id === id); if (!n) return;
   const med = Array.isArray(n.medios) && n.medios.length ? n.medios.map(m => Object.assign({}, m)) : n.imagen ? [{ u: n.imagen, t: 'img' }] : [];
-  NOT.ed = { id: n.id, tipo: n.tipo, titulo: n.titulo || '', texto: n.texto || '', imagen: n.imagen || '', medios: med, enlace: n.enlace || '', boton: n.boton || '', fecha: notALocal(n.fecha), fijada: !!n.fijada, comentarios: n.comentarios !== false, publicada: n.publicada !== false };
+  NOT.ed = { id: n.id, tipo: n.tipo, titulo: n.titulo || '', texto: n.texto || '', imagen: n.imagen || '', medios: med, formato: n.formato === '1:1' ? '1:1' : '4:5', enlace: n.enlace || '', boton: n.boton || '', fecha: notALocal(n.fecha), fijada: !!n.fijada, comentarios: n.comentarios !== false, publicada: n.publicada !== false };
   pintarNoticias();
   $('tab-noticias').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -228,7 +232,7 @@ async function notAccion(id, acc) {
     } catch (e) { return toast(e.message || 'No se pudo borrar', true); }
   }
   // Fijar / ocultar: guarda la misma publicación con el cambio
-  const datos = { id: n.id, tipo: n.tipo, titulo: n.titulo, texto: n.texto, imagen: n.imagen, medios: n.medios || [], enlace: n.enlace, boton: n.boton, fecha: n.fecha || '', fijada: n.fijada, comentarios: n.comentarios, publicada: n.publicada };
+  const datos = { id: n.id, tipo: n.tipo, titulo: n.titulo, texto: n.texto, imagen: n.imagen, medios: n.medios || [], formato: n.formato || '4:5', enlace: n.enlace, boton: n.boton, fecha: n.fecha || '', fijada: n.fijada, comentarios: n.comentarios, publicada: n.publicada };
   if (acc === 'fijar') datos.fijada = !n.fijada;
   if (acc === 'ver') datos.publicada = !n.publicada;
   try { await notRpc('familia_noticia_guardar', { p: datos }); toast(acc === 'fijar' ? (datos.fijada ? 'Fijada arriba' : 'Ya no está fijada') : (datos.publicada ? 'Visible en la web' : 'Oculta para los alumnos')); cargarNoticias(); }
@@ -292,6 +296,8 @@ async function notSubirMedios(files) {
 (function eventosNoticias() {
   document.addEventListener('click', e => {
     const caja = e.target.closest('#notBody'); if (!caja) return;
+    const fmt = e.target.closest('[data-formato]');
+    if (fmt) { NOT.ed.formato = fmt.dataset.formato; return pintarNoticias(); }
     const tipo = e.target.closest('[data-tipo]');
     if (tipo) { NOT.ed.tipo = tipo.dataset.tipo; return pintarNoticias(); }
     if (e.target.closest('#notGuardar')) return notGuardar();

@@ -60,14 +60,12 @@ html[data-modo="claro"] .mcn { --n-s: #FFFFFF; --n-s2: #F3F4F6; --n-b: #E2E4E8; 
 .mcn-fecha { display: inline-flex; align-items: center; gap: 8px; margin-top: 11px; padding: 7px 12px; border-radius: 12px; font-weight: 900; font-size: 13.5px; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
 .mcn-fecha svg { width: 17px; height: 17px; }
 .mcn-fecha.fin { color: var(--n-d); background: var(--n-s2); }
-/* Imágenes, GIF y videos: 1 = tamaño real (entre 1.91:1 y 4:5; si es más alta o más ancha, entera sobre su propio fondo difuminado), 2-4+ = mosaico */
+/* Imágenes, GIF y videos en formato estándar de Facebook: 1 = cuadrado 1:1 o vertical 4:5; 2-4+ = mosaico */
 .mcn-media { display: grid; gap: 3px; background: var(--n-s2); border-block: 1px solid var(--n-b); }
 .mcn-mc { position: relative; display: block; width: 100%; min-width: 0; padding: 0; border: 0; overflow: hidden; background: #0B0818; cursor: zoom-in; }
 .mcn-mc img, .mcn-mc video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.mcn-m1 .mcn-mc img, .mcn-m1 .mcn-mc video { position: relative; z-index: 1; height: 100%; }
-.mcn-m1 .mcn-mc:not([style*="aspect-ratio"]) img { height: auto; max-height: 720px; object-fit: cover; }
-.mcn-m1 .mcn-mc.encaje img, .mcn-m1 .mcn-mc.encaje video { object-fit: contain; }
-.mcn-m1 .mcn-mc.encaje::before { content: ""; position: absolute; inset: -40px; background: var(--fondo, #0B0818) center / cover; filter: blur(28px) brightness(.55) saturate(1.2); }
+.mcn-m1.f-45 .mcn-mc { aspect-ratio: 4 / 5; }
+.mcn-m1.f-11 .mcn-mc { aspect-ratio: 1; }
 .mcn-m2 { grid-template-columns: 1fr 1fr; }
 .mcn-m2 .mcn-mc { aspect-ratio: 4 / 5; }
 .mcn-m3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 3 / 2; }

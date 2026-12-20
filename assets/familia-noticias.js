@@ -102,7 +102,7 @@
       (r ? '<span class="e">' + r[1] + '</span>' + r[2] : ICO.gusta + 'Me gusta') + '</button>';
   }
   // ---------- Imágenes, GIF y videos ----------
-  // n.medios = [{u, t: 'img' | 'gif' | 'video', w, h}]; las antiguas solo traen n.imagen
+  // n.medios = [{u, t: 'img' | 'gif' | 'video', w, h}] y n.formato '1:1' | '4:5'; las antiguas solo traen n.imagen
   function medios(n) {
     var m = Array.isArray(n.medios) ? n.medios.filter(function (x) { return x && /^(https?:|blob:|data:)/.test(x.u || ''); }) : [];
     return m.length ? m : n.imagen ? [{ u: n.imagen, t: 'img' }] : [];
@@ -116,11 +116,8 @@
   function mediosHtml(n) {
     var m = medios(n), k = m.length;
     if (!k) return '';
-    if (k === 1) {
-      var r = m[0].w && m[0].h ? m[0].w / m[0].h : 0, marco = r ? Math.max(.8, Math.min(1.91, r)) : 0;
-      return '<div class="mcn-media mcn-m1"><button type="button" class="mcn-mc' + (r && Math.abs(marco - r) > .02 ? ' encaje' : '') + '" data-i="0" aria-label="Ver en grande"' +
-        ' style="' + (marco ? 'aspect-ratio:' + marco.toFixed(3) + ';' : '') + (m[0].t !== 'video' ? '--fondo:url(\'' + esc(m[0].u) + '\')' : '') + '">' + pieza(m[0], true) + '</button></div>';
-    }
+    // Formato estándar de Facebook: cuadrado 1:1 o vertical 4:5 (se ajusta al centro; en grande se ve entera)
+    if (k === 1) return '<div class="mcn-media mcn-m1 f-' + (n.formato === '1:1' ? '11' : '45') + '"><button type="button" class="mcn-mc" data-i="0" aria-label="Ver en grande">' + pieza(m[0], true) + '</button></div>';
     var ver = m.slice(0, k > 4 ? 4 : k);
     return '<div class="mcn-media mcn-m' + Math.min(k, 4) + '">' + ver.map(function (x, i) {
       return '<button type="button" class="mcn-mc" data-i="' + i + '" aria-label="Ver en grande">' + pieza(x) + (i === 3 && k > 4 ? '<span class="mcn-mas-n">+' + (k - 4) + '</span>' : '') + '</button>';
