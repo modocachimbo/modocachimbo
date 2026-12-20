@@ -1004,6 +1004,7 @@
         <button class="tab disp" data-tab="biblioteca" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Biblioteca</span></button>
         <button class="tab disp" data-tab="tutorial" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Tutorial</span></button>
         <button class="tab disp" data-tab="familia" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M12 17.5s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/></svg><span>Familia</span></button>
+        <button class="tab disp" data-tab="noticias" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12v14H6a2 2 0 0 1-2-2V5z"/><path d="M16 9h3a1 1 0 0 1 1 1v7a2 2 0 0 1-4 0"/><path d="M7.5 9h5M7.5 12.5h5M7.5 16h3"/></svg><span>Noticias</span></button>
         <button class="tab disp" data-tab="perfil" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg><span>Perfil del alumno</span></button>
         <div class="menu-grupo">Equipo</div>
         <button class="tab disp" data-tab="equipo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span>Ayudantes</span></button>
@@ -1314,6 +1315,21 @@ E) Alternativa"></textarea>
         </div>
         <div class="fam-error" id="famErr" hidden></div>
         <div id="famBody" data-ft="proyecto"></div>
+      </div>
+
+      <!-- Noticias (familia.html#noticias): publicaciones tipo Facebook (noticias-panel.js) — solo admin -->
+      <div id="tab-noticias" hidden>
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Páginas · solo administrador</div>
+            <h1 class="disp">Noticias</h1>
+            <p>Publica noticias, comunicados, retos y eventos en Familia → Noticias. Los alumnos pueden reaccionar y comentar.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <a class="btn-ghost" href="../familia.html#noticias" target="_blank" rel="noopener">Ver en la web</a>
+          </div>
+        </div>
+        <div id="notBody"></div>
       </div>
 
       <!-- Planes y precios (precios.html) -->
@@ -2099,7 +2115,7 @@ E) Alternativa"></textarea>
   const VIGENCIA = 5 * 60 * 1000;
   const traido = {};
   const CARGAR = {
-    cursos: f => { cargarCursos(); cargarPractica(); }, perfil: f => cargarPerfilCfg(), temasfijos: f => cargarTemasFijos(), teoria: f => cargarTeoria(f), planes: f => cargarPlanes(), familia: f => cargarFamilia(), vocab: f => cargarVocabulario(),
+    cursos: f => { cargarCursos(); cargarPractica(); }, perfil: f => cargarPerfilCfg(), temasfijos: f => cargarTemasFijos(), teoria: f => cargarTeoria(f), planes: f => cargarPlanes(), familia: f => cargarFamilia(), noticias: f => cargarNoticias(), vocab: f => cargarVocabulario(),
     ciclos: f => cargarCiclos(f), alumnos: f => cargarAlumnos(f), porvencer: f => cargarPorVencer(f), codigos: () => cargarCodigos(), simulacro: () => cargarTopSimulacro(), topxp: () => cargarTopXp(), clanes: () => cargarClanes(),
     agenda: () => cargarAgenda(), tematicas: () => cargarTematicas(), recursos: () => cargarRecursos(), biblioteca: () => cargarBiblioteca(), regalos: () => cargarRegalos(), influencers: () => cargarInfluencers(), referidos: () => cargarReferidos(), musica: () => cargarMusica(), descargas: () => cargarDescargas(), resenas: () => cargarResenas(), yape: () => cargarYape(), alertas: () => cargarAlertas(), anuncios: () => cargarAnuncios(), notif: () => cargarNotificaciones(), buzon: () => cargarBuzon(), corr: () => cargarCorrecciones(),
     pausa: () => cargarPausa(), equipo: () => cargarEquipo(), historial: () => cargarHistorial(), avance: () => cargarAvance(), verif: f => cargarVerificar(f)
@@ -2118,7 +2134,7 @@ E) Alternativa"></textarea>
     window.scrollTo(0, 0);
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
     const pestana = t.dataset.tab === 'examen' ? 'subir' : t.dataset.tab; // "Subir examen" usa la misma pantalla que "Subir tema"
-    ['reportes', 'subir', 'editar', 'cursos', 'ciclos', 'teoria', 'temasfijos', 'vocab', 'perfil', 'alertas', 'tutorial', 'codigos', 'alumnos', 'porvencer', 'corr', 'simulacro', 'topxp', 'clanes', 'agenda', 'tematicas', 'recursos', 'biblioteca', 'regalos', 'influencers', 'referidos', 'descargas', 'resenas', 'yape', 'equipo', 'historial', 'avance', 'verif', 'anuncios', 'notif', 'buzon', 'planes', 'familia', 'pausa', 'musica'].forEach(id => { const el = $('tab-' + id); if (el) el.hidden = id !== pestana; });
+    ['reportes', 'subir', 'editar', 'cursos', 'ciclos', 'teoria', 'temasfijos', 'vocab', 'perfil', 'alertas', 'tutorial', 'codigos', 'alumnos', 'porvencer', 'corr', 'simulacro', 'topxp', 'clanes', 'agenda', 'tematicas', 'recursos', 'biblioteca', 'regalos', 'influencers', 'referidos', 'descargas', 'resenas', 'yape', 'equipo', 'historial', 'avance', 'verif', 'anuncios', 'notif', 'buzon', 'planes', 'familia', 'noticias', 'pausa', 'musica'].forEach(id => { const el = $('tab-' + id); if (el) el.hidden = id !== pestana; });
     if (t.dataset.tab === 'tutorial' && !TU.datos) cargarTutorial();
     // Las que tienen textos por guardar (Perfil, Frases, Vocabulario) no se recargan solas al tocarlas otra vez
     cargarSeccion(t.dataset.tab, yaEstaba && !['perfil', 'vocab', 'planes', 'familia', 'temasfijos', 'teoria'].includes(t.dataset.tab));
@@ -2173,7 +2189,7 @@ E) Alternativa"></textarea>
     ['pagos', 'Pagos', 'yape'], ['planes', 'Planes', 'planes'], ['accesos', 'Accesos', 'codigos porvencer descargas'], ['promos', 'Promociones', 'influencers referidos'],
     ['alumnos', 'Alumnos', 'alumnos'], ['correo', 'Correo', 'buzon regalos'], ['rankings', 'Rankings', 'simulacro topxp clanes'],
     ['preguntas', 'Preguntas', 'subir examen editar'], ['cursos', 'Cursos', 'cursos ciclos avance temasfijos'], ['estudio', 'Estudio', 'teoria vocab biblioteca musica'],
-    ['avisos', 'Avisos', 'anuncios alertas notif agenda pausa'], ['recursos', 'Recursos', 'tematicas recursos tutorial'], ['paginas', 'Páginas', 'familia perfil'],
+    ['avisos', 'Avisos', 'anuncios alertas notif agenda pausa'], ['recursos', 'Recursos', 'tematicas recursos tutorial'], ['paginas', 'Páginas', 'familia noticias perfil'],
     ['equipo', 'Equipo', 'equipo historial']
   ].map(([id, n, h]) => ({ id, n, hijos: h.split(' ').map(t => document.querySelector(`.tab[data-tab="${t}"]`)).filter(Boolean) }));
   const SUB_FUERA = ['regalos']; // Regalos ya tiene sus propias pestañas dentro de Correo
@@ -3373,6 +3389,9 @@ E) Alternativa"></textarea>
 <script src="../assets/planes.js?v=17"></script>
 <script src="planes-panel.js?v=15"></script>
 <script src="familia-panel.js?v=4"></script>
+<link rel="stylesheet" href="../assets/familia-noticias.css?v=1">
+<script src="../assets/familia-noticias.js?v=1"></script>
+<script src="noticias-panel.js?v=1"></script>
 <script src="ciclos-panel.js"></script>
 <script src="novedades-panel.js?v=2"></script>
 <script src="mantenimiento.js"></script>

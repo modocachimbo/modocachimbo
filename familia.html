@@ -35,6 +35,9 @@
   .ventanas button { display: flex; align-items: center; gap: 10px; padding: 9px 24px 9px 18px; border: 0; background: none; color: var(--d); cursor: pointer; font-size: 21px; border-radius: 14px 14px 0 0; }
   .ventanas button svg { width: 24px; height: 24px; }
   .ventanas button:hover { color: var(--t); }
+  /* Rombo rojo de «Nuevo» en Noticias (hay publicaciones que no viste) */
+  .ventanas button { position: relative; }
+  .ventanas button.nuevo::after { content: ""; position: absolute; top: 8px; right: 10px; width: 8px; height: 8px; rotate: 45deg; background: #FF4B4B; box-shadow: 0 0 0 2px var(--bg), 0 0 8px rgba(255,75,75,.8); }
   .ventanas button[aria-selected="true"] { background: var(--l); color: #141a00; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%); padding-right: 36px; }
   .panel { padding-top: 18px; }
   .panel[hidden] { display: none; }
@@ -168,7 +171,7 @@
   @media (max-width: 760px) {
     .caja { padding: 12px 14px 60px; }
     .top h1 { font-size: 28px; }
-    /* Las 3 pestañas caben siempre: ícono arriba y texto abajo */
+    /* Las 4 pestañas caben siempre: ícono arriba y texto abajo */
     .ventanas { gap: 4px; }
     .ventanas button { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 3px; padding: 9px 4px 8px; font-size: 15.5px; white-space: nowrap; justify-content: center; }
     .ventanas button svg { width: 20px; height: 20px; }
@@ -267,8 +270,11 @@
   html[data-modo="claro"] .top-datos span { background: #FFFFFF; border-color: #E2E4E8; color: #5B6B67; }
   html[data-modo="claro"] .top-datos b { color: #13322C; }
   html[data-modo="claro"] .top-foto img.buho, html[data-modo="claro"] .top-foto img.buho-pre { filter: drop-shadow(0 10px 14px rgba(19,50,44,.18)); }
+  /* 4 pestañas en celulares chicos */
+  @media (max-width: 400px) { .ventanas button { font-size: 14px; letter-spacing: -.01em; } .ventanas button.nuevo::after { top: 6px; right: 6px; } }
 </style>
 <link rel="stylesheet" href="assets/volver.css">
+<link rel="stylesheet" href="assets/familia-noticias.css?v=1">
 </head>
 <body>
 <div class="caja">
@@ -282,6 +288,7 @@
     <button class="bc" role="tab" id="t-ceo" aria-controls="ceo" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Nuestro CEO</button>
     <button class="bc" role="tab" id="t-proyecto" aria-controls="proyecto" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.5 2.2 5 5.6 5 9.5l-2 4H9l-2-4c0-3.9 1.5-7.3 5-9.5z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7 12l-2.5 2.5V18L8 16.5M17 12l2.5 2.5V18L16 16.5M10.5 19.5 12 22l1.5-2.5"/></svg>El proyecto</button>
     <button class="bc" role="tab" id="t-cachimbos" aria-controls="cachimbos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M15.5 14.2A5.5 5.5 0 0 1 21.5 20"/></svg>Mis cachimbos</button>
+    <button class="bc" role="tab" id="t-noticias" aria-controls="noticias" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v14H6a2 2 0 0 1-2-2V5z"/><path d="M16 9h3a1 1 0 0 1 1 1v7a2 2 0 0 1-4 0"/><path d="M7.5 9h5M7.5 12.5h5M7.5 16h3"/></svg>Noticias</button>
   </div>
 
   <!-- Ventana 1 · El proyecto -->
@@ -339,10 +346,15 @@
     <div class="podio" id="podio"></div>
     <div class="grilla" id="grilla"></div>
   </section>
+
+  <!-- Ventana 4 · Noticias (publicaciones tipo Facebook: assets/familia-noticias.js, Panel → Noticias) -->
+  <section class="panel" id="noticias" role="tabpanel" aria-labelledby="t-noticias" hidden></section>
 </div>
 
 <script src="assets/mc-config.js"></script>
 <script src="assets/carreras.js"></script>
+<script src="assets/auth.js?v=5"></script>
+<script src="assets/familia-noticias.js?v=1"></script>
 <script>
 /* =========================================================
    Familia Cachimbo
@@ -359,6 +371,7 @@ var CACHIMBOS = [];
   // Ventanas
   var tabs = [].slice.call(document.querySelectorAll('.ventanas [role=tab]'));
   function abrir(id, sinHash) {
+    if (/^noticia-\d+$/.test(id)) { id = 'noticias'; sinHash = true; }
     if (!document.getElementById(id)) id = 'ceo';
     tabs.forEach(function (t) {
       var on = t.getAttribute('aria-controls') === id;
@@ -518,6 +531,8 @@ var CACHIMBOS = [];
       }, function () { /* sin internet: queda lo de por defecto */ });
   }
 })();
+// Noticias: arma la pestaña (assets/familia-noticias.js)
+if (window.MCNoticias) MCNoticias.iniciar(document.getElementById('noticias'));
 </script>
 </body>
 </html>

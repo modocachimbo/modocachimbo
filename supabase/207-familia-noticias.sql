@@ -1,0 +1,209 @@
+-- =========================================================
+-- Modo Cachimbo · Familia → Noticias (publicaciones tipo Facebook)
+-- Cómo usarlo: Supabase → SQL Editor → New query → pega todo
+-- este archivo → Run. Se puede volver a correr sin problema.
+--
+--   familia_noticias    publicaciones (noticia, comunicado, reto, evento)
+--                       que el administrador sube en Panel → Noticias.
+--   familia_reacciones  una reacción por alumno y publicación
+--                       (me gusta, me encanta, me divierte, me asombra, fuego).
+--   familia_comentarios comentarios de los alumnos (cada uno borra los suyos;
+--                       el administrador borra cualquiera y puede cerrar los
+--                       comentarios de una publicación).
+--   Todo se lee y escribe con funciones; las tablas no se tocan directo.
+-- =========================================================
+
+create table if not exists public.familia_noticias (
+  id         bigint generated always as identity primary key,
+  tipo       text not null default 'noticia' check (tipo in ('noticia', 'comunicado', 'reto', 'evento')),
+  titulo     text not null default '' check (char_length(titulo) <= 140),
+  texto      text not null default '' check (char_length(texto) <= 5000),
+  imagen     text not null default '' check (imagen = '' or imagen ~ '^https://'),
+  enlace     text not null default '' check (enlace = '' or enlace ~ '^(https://|/)'),
+  boton      text not null default '' check (char_length(boton) <= 40),
+  fecha      timestamptz,            -- reto: hasta cuándo · evento: cuándo es
+  fijada     boolean not null default false,
+  comentarios boolean not null default true,  -- false = comentarios cerrados
+  publicada  boolean not null default true,
+  creado     timestamptz not null default now(),
+  editado    timestamptz
+);
+alter table public.familia_noticias enable row level security;
+alter table public.familia_noticias add column if not exists comentarios boolean not null default true;
+create index if not exists familia_noticias_orden on public.familia_noticias (fijada desc, creado desc);
+
+create table if not exists public.familia_reacciones (
+  noticia  bigint not null references public.familia_noticias (id) on delete cascade,
+  usuario  uuid not null references auth.users (id) on delete cascade,
+  tipo     text not null check (tipo in ('gusta', 'encanta', 'divierte', 'asombra', 'fuego')),
+  creado   timestamptz not null default now(),
+  primary key (noticia, usuario)
+);
+alter table public.familia_reacciones enable row level security;
+
+create table if not exists public.familia_comentarios (
+  id       bigint generated always as identity primary key,
+  noticia  bigint not null references public.familia_noticias (id) on delete cascade,
+  usuario  uuid not null references auth.users (id) on delete cascade,
+  texto    text not null check (char_length(texto) between 1 and 500),
+  admin    boolean not null default false,  -- lo escribió el administrador: sale como «Modo Cachimbo»
+  creado   timestamptz not null default now()
+);
+alter table public.familia_comentarios enable row level security;
+create index if not exists familia_comentarios_noticia on public.familia_comentarios (noticia, id desc);
+create index if not exists familia_comentarios_usuario on public.familia_comentarios (usuario, creado desc);
+
+-- Cuántas reacciones de cada tipo tiene una publicación: {"gusta": 3, "fuego": 1}
+create or replace function public.familia_reacciones_de(p_noticia bigint)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_object_agg(r.tipo, r.n), '{}'::jsonb)
+    from (select tipo, count(*) as n from public.familia_reacciones where noticia = p_noticia group by tipo) r;
+$$;
+revoke all on function public.familia_reacciones_de(bigint) from public, anon, authenticated;
+
+-- Lo que ve la página Familia → Noticias (con o sin cuenta).
+-- Fijadas primero y luego de la más nueva a la más vieja.
+create or replace function public.familia_noticias_lista(p_limite integer default 30)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(to_jsonb(x) order by x.fijada desc, x.creado desc), '[]'::jsonb) from (
+    select n.id, n.tipo, n.titulo, n.texto, n.imagen, n.enlace, n.boton, n.fecha, n.fijada, n.comentarios, n.creado, n.editado,
+           public.familia_reacciones_de(n.id) as reacciones,
+           (select count(*) from public.familia_comentarios k where k.noticia = n.id) as ncom,
+           (select r.tipo from public.familia_reacciones r where r.noticia = n.id and r.usuario = auth.uid()) as mia
+      from public.familia_noticias n
+     where n.publicada
+     order by n.fijada desc, n.creado desc
+     limit least(greatest(coalesce(p_limite, 30), 1), 60)
+  ) x;
+$$;
+revoke all on function public.familia_noticias_lista(integer) from public;
+grant execute on function public.familia_noticias_lista(integer) to anon, authenticated;
+
+-- El alumno reacciona (p_tipo vacío = quitar su reacción). Devuelve el nuevo conteo.
+create or replace function public.familia_reaccionar(p_noticia bigint, p_tipo text)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare v_yo uuid := auth.uid();
+begin
+  if v_yo is null then raise exception 'sin sesión'; end if;
+  if not exists (select 1 from public.familia_noticias where id = p_noticia and publicada) then raise exception 'no existe'; end if;
+  if coalesce(p_tipo, '') = '' then
+    delete from public.familia_reacciones where noticia = p_noticia and usuario = v_yo;
+  else
+    insert into public.familia_reacciones (noticia, usuario, tipo) values (p_noticia, v_yo, p_tipo)
+    on conflict (noticia, usuario) do update set tipo = excluded.tipo, creado = now();
+  end if;
+  return jsonb_build_object('reacciones', public.familia_reacciones_de(p_noticia), 'mia', nullif(p_tipo, ''));
+end $$;
+revoke all on function public.familia_reaccionar(bigint, text) from public, anon;
+grant execute on function public.familia_reaccionar(bigint, text) to authenticated;
+
+-- Comentarios de una publicación, de 20 en 20 (p_antes = id del más viejo que ya tienes).
+-- Vienen del más nuevo al más viejo; la página los muestra al revés.
+create or replace function public.familia_comentarios_ver(p_noticia bigint, p_antes bigint default null)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(to_jsonb(x) order by x.id desc), '[]'::jsonb) from (
+    select k.id, k.texto, k.creado, k.admin,
+           case when k.admin then 'Modo Cachimbo' else public.duelo_apodo(k.usuario) end as apodo,
+           case when k.admin then null else (select p.foto_url from public.perfiles p where p.id = k.usuario and p.foto_url like 'https://%') end as foto,
+           (k.usuario = auth.uid() or (auth.uid() is not null and public.es_admin())) as puedo_borrar
+      from public.familia_comentarios k
+      join public.familia_noticias n on n.id = k.noticia and n.publicada
+     where k.noticia = p_noticia and (p_antes is null or k.id < p_antes)
+     order by k.id desc
+     limit 20
+  ) x;
+$$;
+revoke all on function public.familia_comentarios_ver(bigint, bigint) from public;
+grant execute on function public.familia_comentarios_ver(bigint, bigint) to anon, authenticated;
+
+-- Comentar (máximo 500 letras; uno cada 8 segundos). Devuelve el comentario como lo da _ver.
+create or replace function public.familia_comentar(p_noticia bigint, p_texto text)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare v_yo uuid := auth.uid(); v_txt text := trim(coalesce(p_texto, '')); v_adm boolean; k public.familia_comentarios;
+begin
+  if v_yo is null then raise exception 'sin sesión'; end if;
+  if v_txt = '' then raise exception 'Escribe algo'; end if;
+  if char_length(v_txt) > 500 then raise exception 'Máximo 500 letras'; end if;
+  if not exists (select 1 from public.familia_noticias where id = p_noticia and publicada and comentarios) then raise exception 'Los comentarios están cerrados'; end if;
+  v_adm := public.es_admin();
+  if not v_adm and exists (select 1 from public.familia_comentarios where usuario = v_yo and creado > now() - interval '8 seconds') then
+    raise exception 'Espera unos segundos para volver a comentar';
+  end if;
+  insert into public.familia_comentarios (noticia, usuario, texto, admin) values (p_noticia, v_yo, v_txt, v_adm) returning * into k;
+  return jsonb_build_object('id', k.id, 'texto', k.texto, 'creado', k.creado, 'admin', k.admin,
+    'apodo', case when k.admin then 'Modo Cachimbo' else public.duelo_apodo(v_yo) end,
+    'foto', case when k.admin then null else (select p.foto_url from public.perfiles p where p.id = v_yo and p.foto_url like 'https://%') end,
+    'puedo_borrar', true);
+end $$;
+revoke all on function public.familia_comentar(bigint, text) from public, anon;
+grant execute on function public.familia_comentar(bigint, text) to authenticated;
+
+-- Borrar un comentario: el tuyo, o cualquiera si eres administrador
+create or replace function public.familia_comentario_borrar(p_id bigint)
+returns void language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'sin sesión'; end if;
+  delete from public.familia_comentarios where id = p_id and (usuario = auth.uid() or public.es_admin());
+  if not found then raise exception 'no autorizado'; end if;
+end $$;
+revoke all on function public.familia_comentario_borrar(bigint) from public, anon;
+grant execute on function public.familia_comentario_borrar(bigint) to authenticated;
+
+-- ---------- Panel (solo administrador) ----------
+
+-- Todas, también las ocultas, con su conteo de reacciones
+create or replace function public.familia_noticias_admin()
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not public.es_admin() then raise exception 'no autorizado'; end if;
+  return (select coalesce(jsonb_agg(to_jsonb(x) order by x.fijada desc, x.creado desc), '[]'::jsonb) from (
+    select n.*, public.familia_reacciones_de(n.id) as reacciones,
+           (select count(*) from public.familia_comentarios k where k.noticia = n.id) as ncom
+      from public.familia_noticias n
+  ) x);
+end $$;
+revoke all on function public.familia_noticias_admin() from public, anon;
+grant execute on function public.familia_noticias_admin() to authenticated;
+
+-- Crear (sin id) o editar (con id). Devuelve el id.
+create or replace function public.familia_noticia_guardar(p jsonb)
+returns bigint language plpgsql volatile security definer set search_path = '' as $$
+declare v_id bigint := nullif(p ->> 'id', '')::bigint;
+begin
+  if not public.es_admin() then raise exception 'no autorizado'; end if;
+  if coalesce(trim(p ->> 'titulo'), '') = '' and coalesce(trim(p ->> 'texto'), '') = '' and coalesce(p ->> 'imagen', '') = '' then
+    raise exception 'La publicación está vacía';
+  end if;
+  if v_id is null then
+    insert into public.familia_noticias (tipo, titulo, texto, imagen, enlace, boton, fecha, fijada, comentarios, publicada)
+    values (coalesce(nullif(p ->> 'tipo', ''), 'noticia'), coalesce(trim(p ->> 'titulo'), ''), coalesce(trim(p ->> 'texto'), ''),
+            coalesce(p ->> 'imagen', ''), coalesce(trim(p ->> 'enlace'), ''), coalesce(trim(p ->> 'boton'), ''),
+            nullif(p ->> 'fecha', '')::timestamptz, coalesce((p ->> 'fijada')::boolean, false), coalesce((p ->> 'comentarios')::boolean, true),
+            coalesce((p ->> 'publicada')::boolean, true))
+    returning id into v_id;
+  else
+    update public.familia_noticias set
+      tipo = coalesce(nullif(p ->> 'tipo', ''), 'noticia'), titulo = coalesce(trim(p ->> 'titulo'), ''), texto = coalesce(trim(p ->> 'texto'), ''),
+      imagen = coalesce(p ->> 'imagen', ''), enlace = coalesce(trim(p ->> 'enlace'), ''), boton = coalesce(trim(p ->> 'boton'), ''),
+      fecha = nullif(p ->> 'fecha', '')::timestamptz, fijada = coalesce((p ->> 'fijada')::boolean, false),
+      comentarios = coalesce((p ->> 'comentarios')::boolean, true),
+      publicada = coalesce((p ->> 'publicada')::boolean, true), editado = now()
+    where id = v_id;
+    if not found then raise exception 'no existe'; end if;
+  end if;
+  return v_id;
+end $$;
+revoke all on function public.familia_noticia_guardar(jsonb) from public, anon;
+grant execute on function public.familia_noticia_guardar(jsonb) to authenticated;
+
+-- Borrar (se van también sus reacciones). Devuelve la imagen para borrarla del bucket.
+create or replace function public.familia_noticia_borrar(p_id bigint)
+returns text language plpgsql volatile security definer set search_path = '' as $$
+declare v_img text;
+begin
+  if not public.es_admin() then raise exception 'no autorizado'; end if;
+  delete from public.familia_noticias where id = p_id returning imagen into v_img;
+  return coalesce(v_img, '');
+end $$;
+revoke all on function public.familia_noticia_borrar(bigint) from public, anon;
+grant execute on function public.familia_noticia_borrar(bigint) to authenticated;
