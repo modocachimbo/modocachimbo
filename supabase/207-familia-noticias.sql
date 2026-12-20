@@ -133,15 +133,31 @@ end $$;
 revoke all on function public.familia_reaccionar(bigint, text) from public, anon;
 grant execute on function public.familia_reaccionar(bigint, text) to authenticated;
 
+-- Un comentario con lo que hace falta para pintar al alumno como en el resto de la web
+-- (assets/tarjeta-perfil.js: foto con marco y nivel, pin; codigo = tocarlo abre su tarjeta
+-- con «Agregar amigo»; xp_semana = su rango de la semana)
+create or replace function public.familia_comentario_json(k public.familia_comentarios)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('id', k.id, 'texto', k.texto, 'creado', k.creado, 'admin', k.admin,
+    'yo', k.usuario = auth.uid(),
+    'puedo_borrar', (k.usuario = auth.uid() or (auth.uid() is not null and public.es_admin())),
+    'apodo', case when k.admin then 'Modo Cachimbo' else public.duelo_apodo(k.usuario) end)
+  || case when k.admin then '{}'::jsonb else jsonb_build_object(
+    'foto', (select p.foto_url from public.perfiles p where p.id = k.usuario and p.foto_url like 'https://%'),
+    'codigo', (select j.codigo from public.jugador_id j where j.usuario = k.usuario),
+    'xp_total', public.jugador_xp_total(k.usuario),
+    'xp_semana', coalesce((select x.xp from public.xp_semana x where x.usuario = k.usuario and x.semana = public.cz_lunes()), 0),
+    'avatar', c.puesto ->> 'avatar', 'marco', c.puesto ->> 'marco', 'fondo', c.puesto ->> 'racha', 'pin', c.puesto -> 'pines' ->> 0) end
+  from (select 1) z left join public.coleccion_puesto c on c.usuario = k.usuario;
+$$;
+revoke all on function public.familia_comentario_json(public.familia_comentarios) from public, anon, authenticated;
+
 -- Comentarios de una publicación, de 20 en 20 (p_antes = id del más viejo que ya tienes).
 -- Vienen del más nuevo al más viejo; la página los muestra al revés.
 create or replace function public.familia_comentarios_ver(p_noticia bigint, p_antes bigint default null)
 returns jsonb language sql stable security definer set search_path = '' as $$
-  select coalesce(jsonb_agg(to_jsonb(x) order by x.id desc), '[]'::jsonb) from (
-    select k.id, k.texto, k.creado, k.admin,
-           case when k.admin then 'Modo Cachimbo' else public.duelo_apodo(k.usuario) end as apodo,
-           case when k.admin then null else (select p.foto_url from public.perfiles p where p.id = k.usuario and p.foto_url like 'https://%') end as foto,
-           (k.usuario = auth.uid() or (auth.uid() is not null and public.es_admin())) as puedo_borrar
+  select coalesce(jsonb_agg(public.familia_comentario_json(x) order by x.id desc), '[]'::jsonb) from (
+    select k.*
       from public.familia_comentarios k
       join public.familia_noticias n on n.id = k.noticia and n.publicada
      where k.noticia = p_noticia and (p_antes is null or k.id < p_antes)
@@ -166,10 +182,7 @@ begin
     raise exception 'Espera unos segundos para volver a comentar';
   end if;
   insert into public.familia_comentarios (noticia, usuario, texto, admin) values (p_noticia, v_yo, v_txt, v_adm) returning * into k;
-  return jsonb_build_object('id', k.id, 'texto', k.texto, 'creado', k.creado, 'admin', k.admin,
-    'apodo', case when k.admin then 'Modo Cachimbo' else public.duelo_apodo(v_yo) end,
-    'foto', case when k.admin then null else (select p.foto_url from public.perfiles p where p.id = v_yo and p.foto_url like 'https://%') end,
-    'puedo_borrar', true);
+  return public.familia_comentario_json(k);
 end $$;
 revoke all on function public.familia_comentar(bigint, text) from public, anon;
 grant execute on function public.familia_comentar(bigint, text) to authenticated;

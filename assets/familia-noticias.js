@@ -90,10 +90,25 @@
   function filaCuenta(n) { var a = cuenta(n), b = nComs(n); return a || b ? '<span class="mcn-cr">' + a + '</span>' + b : ''; }
   // Un comentario
   function inicial(t) { return esc((String(t || '?').trim()[0] || '?').toUpperCase()); }
+  // Como en el resto de la web: foto con su marco, nivel y pin de Mi colección (assets/tarjeta-perfil.js)
+  // y su rango de la semana (assets/rango.js). Con sesión, tocar su foto o su nombre abre su tarjeta
+  // de jugador con «Agregar amigo».
+  function conSesion() { return !!(window.MCAuth && MCAuth.usuario && MCAuth.usuario()); }
+  function rangoDe(xp) {
+    var R = window.MCRango, n = R && +xp > 0 ? R.nivel(+xp) : -1;
+    return n < 0 ? null : { nom: R.nombre(n), c: R.color(n).c, img: R.svg(n, { mini: true }) };
+  }
+  function fotoDe(k) {
+    if (k.admin) return '<img class="mcn-cav" src="' + BASE + 'assets/app/icono-180.png" alt="">';
+    var x = { apodo: k.apodo, foto: k.foto, avatar: k.avatar, marco: k.marco, fondo: k.fondo, pin: k.pin, xp_total: k.xp_total, yo: !!k.yo, codigo: conSesion() ? k.codigo : null };
+    if (window.MCTarjeta && MCTarjeta.foto) return MCTarjeta.foto(x, 'mcn-cft');
+    return k.foto ? '<img class="mcn-cav" src="' + esc(k.foto) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="mcn-cav">' + inicial(k.apodo) + '</span>';
+  }
   function comentario(k) {
-    var av = k.admin ? '<img class="mcn-cav" src="' + BASE + 'assets/app/icono-180.png" alt="">' :
-      k.foto ? '<img class="mcn-cav" src="' + esc(k.foto) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="mcn-cav">' + inicial(k.apodo) + '</span>';
-    return '<div class="mcn-com' + (k.admin ? ' oficial' : '') + '" data-k="' + esc(k.id) + '">' + av + '<div class="mcn-cdat"><div class="mcn-burb"><b>' + esc(k.apodo || 'Alumno') + (k.admin ? ' ' + ICO.check : '') + '</b>' +
+    var rg = k.admin ? null : rangoDe(k.xp_semana), cod = !k.admin && k.codigo && conSesion() ? k.codigo : '';
+    var nom = '<b' + (cod ? ' data-jug="' + esc(cod) + '" role="button" tabindex="0" aria-label="Ver el perfil de ' + esc(k.apodo || 'este alumno') + '"' : '') + '>' + esc(k.apodo || 'Cachimbo') + (k.admin ? ' ' + ICO.check : '') + '</b>';
+    var sub = k.admin ? '<small class="mcn-crg of">Oficial</small>' : rg ? '<small class="mcn-crg" style="--rg:' + rg.c + '">' + rg.img + esc(rg.nom) + '</small>' : '';
+    return '<div class="mcn-com' + (k.admin ? ' oficial' : '') + (k.yo ? ' mio' : '') + '" data-k="' + esc(k.id) + '">' + fotoDe(k) + '<div class="mcn-cdat"><div class="mcn-burb"><div class="mcn-cnom">' + nom + sub + '</div>' +
       '<p>' + esc(k.texto).replace(/\n/g, '<br>') + '</p></div><small>' + esc(hace(k.creado)) + (k.puedo_borrar ? ' · <button type="button" class="mcn-cborrar">Borrar</button>' : '') + '</small></div></div>';
   }
   function botonReac(n) {
@@ -316,9 +331,19 @@
       }
     });
 
+    // Sin cuenta, tocar a un alumno pide ingresar (su tarjeta solo se ve con sesión)
+    addEventListener('click', function (e) {
+      var j = e.target.closest && e.target.closest('.mcn [data-jug]');
+      if (!j || conSesion()) return;
+      e.preventDefault(); e.stopPropagation();
+      aviso('Ingresa a tu cuenta para ver su perfil');
+      if (window.MCAuth) MCAuth.listo.then(function () { if (!conSesion()) MCAuth.abrirIngreso(); });
+    }, true);
+
     // ---------- Comentarios ----------
     var miFoto = null;
     function miAvatar() {
+      if (window.MCTarjeta && MCTarjeta.foto) { var u0 = MCAuth.usuario && MCAuth.usuario(), m0 = (u0 && u0.user_metadata) || {}; return MCTarjeta.foto({ yo: true, apodo: m0.full_name || m0.name || '' }, 'mcn-cft'); }
       if (miFoto) return miFoto;
       var u = window.MCAuth && MCAuth.usuario(), m = (u && u.user_metadata) || {};
       var f = m.avatar_url || m.picture || '';

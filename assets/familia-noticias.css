@@ -130,11 +130,22 @@ html[data-modo="claro"] .t-comunicado .mcn-btn { color: #13322C; background: #FF
 .mcn-com.borrando { opacity: .45; }
 .mcn-cav { flex: none; width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: color-mix(in srgb, var(--n-l) 22%, var(--n-s2)); color: var(--n-f); font: 900 15px Nunito, sans-serif; }
 .mcn-com.oficial .mcn-cav { background: #0B0818; border: 2px solid var(--n-l); }
+.mcn-cft { width: 38px; height: 38px; margin-top: 2px; }
+.mcn-cft .mcj-av { font: 900 16px Nunito, sans-serif; }
 .mcn-cdat { min-width: 0; }
-.mcn-burb { display: inline-block; max-width: 100%; padding: 7px 12px 8px; border-radius: 16px; background: var(--n-s2); }
-.mcn-com.oficial .mcn-burb { background: color-mix(in srgb, var(--n-l) 12%, var(--n-s2)); }
-.mcn-burb b { display: flex; align-items: center; gap: 4px; color: var(--n-f); font-weight: 900; font-size: 13.5px; }
-.mcn-burb b svg { width: 14px; height: 14px; color: var(--n-azul); }
+.mcn-burb { display: inline-block; max-width: 100%; padding: 8px 13px 9px; border-radius: 4px 16px 16px 16px; background: var(--n-s2); border: 1.5px solid var(--n-b); border-bottom-width: 3px; }
+.mcn-com.oficial .mcn-burb { background: color-mix(in srgb, var(--n-l) 10%, var(--n-s2)); border-color: color-mix(in srgb, var(--n-l) 40%, var(--n-b)); }
+.mcn-com.mio .mcn-burb { border-color: color-mix(in srgb, var(--n-azul) 35%, var(--n-b)); }
+.mcn-cnom { display: flex; align-items: center; gap: 4px 9px; flex-wrap: wrap; margin-bottom: 2px; }
+.mcn-cnom b { display: inline-flex; align-items: center; gap: 4px; color: var(--n-f); font-weight: 900; font-size: 14px; }
+.mcn-cnom b[data-jug] { cursor: pointer; }
+.mcn-cnom b[data-jug]:hover { text-decoration: underline; }
+.mcn-cnom b svg { width: 14px; height: 14px; color: var(--n-azul); }
+.mcn-cnom .mcn-crg { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 3px; border-radius: 99px; font: italic 900 12.5px/1.3 'Barlow Condensed', Nunito, sans-serif; text-transform: uppercase; letter-spacing: .02em;
+  color: var(--rg); background: color-mix(in srgb, var(--rg) 14%, transparent); }
+.mcn-cnom .mcn-crg svg, .mcn-cnom .mcn-crg img { display: block; width: 18px; height: 18px; object-fit: contain; }
+.mcn-cnom .mcn-crg.of { --rg: var(--n-l); padding-left: 8px; }
+html[data-modo="claro"] .mcn-cnom .mcn-crg { color: color-mix(in srgb, var(--rg) 45%, #13322C); background: color-mix(in srgb, var(--rg) 18%, #fff); }
 .mcn-burb p { color: var(--n-t); font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
 .mcn-cdat small { display: block; padding: 3px 12px 0; color: var(--n-d); font-weight: 700; font-size: 12px; }
 .mcn-cborrar { border: 0; background: none; padding: 0; color: var(--n-d); font: 900 12px Nunito, sans-serif; cursor: pointer; }
