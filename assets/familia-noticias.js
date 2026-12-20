@@ -33,9 +33,22 @@
   var TIPOS = { noticia: 'Noticia', comunicado: 'Comunicado', reto: 'Reto', evento: 'Evento' };
   var PLURAL = { todo: 'Todo', noticia: 'Noticias', comunicado: 'Comunicados', reto: 'Retos', evento: 'Eventos' };
   var COLOR = { todo: '', noticia: 'var(--n-azul)', comunicado: 'var(--n-oro)', reto: 'var(--n-reto)', evento: 'var(--n-mora)' };
+  // Reacciones con íconos propios (estilo juego: bola de color, sombra abajo y brillo arriba)
+  function bola(c, o, dib) {
+    return '<svg class="mcn-rx" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="' + o + '"/><circle cx="24" cy="22" r="21" fill="' + c + '"/>' +
+      '<ellipse cx="17" cy="11" rx="8" ry="4.5" fill="#fff" opacity=".35" transform="rotate(-24 17 11)"/>' + dib + '</svg>';
+  }
+  var CARA = '#4A2E00';
+  var RX = {
+    gusta: bola('#1CB0F6', '#0B7FBF', '<path d="M15 22h4.6v12.5H15a1.6 1.6 0 0 1-1.6-1.6v-9.3A1.6 1.6 0 0 1 15 22z" fill="#fff"/><path d="M21.4 22l4.4-8.4c.6-1.2 2-1.7 3.1-1.1 1.2.6 1.7 2 1.2 3.2L28.6 20h6.3a2.6 2.6 0 0 1 2.5 3.2l-1.8 8.4a3.6 3.6 0 0 1-3.5 2.9H21.4z" fill="#fff"/>'),
+    encanta: bola('#FF4B4B', '#C21F35', '<path d="M24 35.5S11.5 28.3 11.5 19.8A6.6 6.6 0 0 1 24 16.4a6.6 6.6 0 0 1 12.5 3.4c0 8.5-12.5 15.7-12.5 15.7z" fill="#fff"/>'),
+    divierte: bola('#FFC800', '#D99200', '<path d="M13 19.5q3.5-4 7 0M28 19.5q3.5-4 7 0" fill="none" stroke="' + CARA + '" stroke-width="2.6" stroke-linecap="round"/><path d="M12.5 25h23a11.5 10 0 0 1-23 0z" fill="' + CARA + '"/><path d="M18 31.6a8 4.4 0 0 1 12 0 11.5 7 0 0 1-12 0z" fill="#FF6E84"/><path d="M9.5 21.5q-2.5 4 0 6.5 2.5-2.5 0-6.5zM38.5 21.5q2.5 4 0 6.5-2.5-2.5 0-6.5z" fill="#5FDAFF"/>'),
+    asombra: bola('#FFC800', '#D99200', '<path d="M14.5 14.5q3-2.4 6 0M27.5 14.5q3-2.4 6 0" fill="none" stroke="' + CARA + '" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="17.5" cy="20.5" rx="2.6" ry="3.4" fill="' + CARA + '"/><ellipse cx="30.5" cy="20.5" rx="2.6" ry="3.4" fill="' + CARA + '"/><ellipse cx="24" cy="31" rx="4.6" ry="5.6" fill="' + CARA + '"/>'),
+    fuego: bola('#FF7A00', '#C94A00', '<path d="M24 9.5c1 5.5 9 8.4 9 16.6a9 9 0 0 1-18 0c0-4.2 2.3-6.7 4-8.6.4 2.5 1.4 4 3 4.6-.9-4.8.6-8.8 2-12.6z" fill="#FFE14D"/><path d="M24 22.5c.6 3 4.6 4.6 4.6 8.6a4.6 4.6 0 0 1-9.2 0c0-2.4 1.4-3.7 2.3-4.7.4 1.3 1 2 1.8 2.2-.3-2.6.1-4.3.5-6.1z" fill="#fff"/>')
+  };
   var REAC = [
-    ['gusta', '👍', 'Me gusta', '#1CB0F6'], ['encanta', '❤️', 'Me encanta', '#FF4B4B'], ['divierte', '😂', 'Me divierte', '#F5A800'],
-    ['asombra', '😮', 'Me asombra', '#F5A800'], ['fuego', '🔥', '¡Fuego!', '#FF7A00']
+    ['gusta', RX.gusta, 'Me gusta', '#1CB0F6'], ['encanta', RX.encanta, 'Me encanta', '#FF4B4B'], ['divierte', RX.divierte, 'Me divierte', '#E09A00'],
+    ['asombra', RX.asombra, 'Me asombra', '#E09A00'], ['fuego', RX.fuego, '¡Fuego!', '#FF7A00']
   ];
   var REAC_DE = {}; REAC.forEach(function (r) { REAC_DE[r[0]] = r; });
 

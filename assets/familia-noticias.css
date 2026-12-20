@@ -102,18 +102,20 @@ html[data-modo="claro"] .t-comunicado .mcn-btn { color: #13322C; background: #FF
 .mcn-ncom { margin-left: auto; border: 0; background: none; color: var(--n-d); font: 700 13.5px Nunito, sans-serif; cursor: pointer; }
 .mcn-ncom:hover { text-decoration: underline; color: var(--n-t); }
 .mcn-emo { display: flex; }
-.mcn-emo i { font-style: normal; width: 22px; height: 22px; display: grid; place-items: center; font-size: 13px; border-radius: 50%; background: var(--n-s2); border: 2px solid var(--n-s); margin-left: -6px; }
+.mcn-emo i { font-style: normal; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--n-s); margin-left: -6px; box-sizing: content-box; }
+.mcn-rx { display: block; width: 100%; height: 100%; }
 .mcn-emo i:first-child { margin-left: 0; }
 .mcn-acc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 12px 0; padding: 6px 0 8px; border-top: 1.5px solid var(--n-b); position: relative; }
 .mcn-acc > button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 8px; border: 0; border-radius: 12px; background: none; color: var(--n-d); font: 900 14.5px Nunito, sans-serif; white-space: nowrap; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 @media (hover: hover) { .mcn-acc > button:hover { background: var(--n-s2); color: var(--n-t); } }
 .mcn-acc > button svg { width: 20px; height: 20px; }
-.mcn-acc > button .e { font-size: 19px; line-height: 1; }
+.mcn-acc > button .e { display: block; width: 22px; height: 22px; }
 .mcn-acc > button.on { color: var(--rc, var(--n-azul)); }
 .mcn-elegir { position: absolute; left: 0; bottom: calc(100% - 4px); display: flex; gap: 4px; padding: 6px 8px; border-radius: 99px; background: var(--n-s); border: 2px solid var(--n-b); box-shadow: 0 10px 30px rgba(0,0,0,.35);
   opacity: 0; transform: translateY(8px) scale(.9); transform-origin: 20% 100%; pointer-events: none; transition: opacity .15s, transform .15s; z-index: 5; }
 .mcn-elegir.ver { opacity: 1; transform: none; pointer-events: auto; }
-.mcn-elegir button { position: relative; width: 44px; height: 44px; border: 0; background: none; font-size: 30px; line-height: 1; cursor: pointer; transition: transform .12s; }
+.mcn-elegir button { position: relative; width: 44px; height: 44px; padding: 3px; border: 0; background: none; cursor: pointer; transition: transform .12s; }
+.mcn-elegir button .mcn-rx { filter: drop-shadow(0 3px 4px rgba(0,0,0,.25)); }
 .mcn-elegir button:hover, .mcn-elegir button.foco { transform: translateY(-6px) scale(1.3); }
 .mcn-elegir button span { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; padding: 3px 8px; border-radius: 99px; background: #0B0818; color: #fff; font: 800 11px Nunito, sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; }
 .mcn-elegir button:hover span, .mcn-elegir button.foco span { opacity: 1; }
@@ -204,12 +206,12 @@ html[data-modo="claro"] .mcn-cenv { color: #fff; }
   .mcn-acc > button { font-size: 13.5px; gap: 6px; padding: 9px 4px; }
   .mcn-acc > button svg { width: 18px; height: 18px; }
   .mcn-coms { padding: 2px 10px 12px; }
-  .mcn-elegir button { width: 40px; height: 40px; font-size: 27px; }
+  .mcn-elegir button { width: 40px; height: 40px; }
 }
 @media (max-width: 380px) {
   .mcn-acc > button { font-size: 12.5px; gap: 4px; padding: 9px 2px; }
   .mcn-acc > button svg { width: 16px; height: 16px; }
-  .mcn-acc > button .e { font-size: 16px; }
+  .mcn-acc > button .e { width: 19px; height: 19px; }
 }
 @media (max-width: 360px) {
   .mcn-tipo span { display: none; }
