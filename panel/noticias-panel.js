@@ -2,14 +2,16 @@
    Panel · Noticias (Páginas) — solo admin
    Publicaciones tipo Facebook de Familia → Noticias (familia.html#noticias):
    noticia, comunicado, reto (con fecha límite) o evento (con fecha),
-   con título, texto, imagen y botón con enlace. Se puede fijar, ocultar,
+   con título, texto, hasta 10 imágenes / GIF / videos (cualquier tamaño,
+   sin recorte) y botón con enlace. Se puede fijar, ocultar,
    cerrar comentarios y borrar; y moderar los comentarios de cada una.
-   Funciones de supabase/207-familia-noticias.sql. Imágenes al bucket
-   'recursos', carpeta noticias/. La vista previa usa
+   Funciones de supabase/207-familia-noticias.sql. Imágenes y videos al
+   bucket 'noticias' (público, hasta 30 MB cada uno). La vista previa usa
    ../assets/familia-noticias.js (la misma tarjeta que ve el alumno).
    ========================================================= */
-const NOT = { lista: [], cargado: false, ed: null, subiendo: false, borrar: null, coms: null };
-const NOT_VACIA = () => ({ id: null, tipo: 'noticia', titulo: '', texto: '', imagen: '', enlace: '', boton: '', fecha: '', fijada: false, comentarios: true, publicada: true });
+const NOT = { lista: [], cargado: false, ed: null, subiendo: '', borrar: null, coms: null };
+const NOT_MAX = 10;
+const NOT_VACIA = () => ({ id: null, tipo: 'noticia', titulo: '', texto: '', imagen: '', medios: [], enlace: '', boton: '', fecha: '', fijada: false, comentarios: true, publicada: true });
 const NOT_TIPOS = [['noticia', 'Noticia', '#1CB0F6'], ['comunicado', 'Comunicado', '#FFC800'], ['reto', 'Reto', '#C6E000'], ['evento', 'Evento', '#CE82FF']];
 
 (function estilosNoticias() {
@@ -25,9 +27,18 @@ const NOT_TIPOS = [['noticia', 'Noticia', '#1CB0F6'], ['comunicado', 'Comunicado
   #tab-noticias textarea.inp { resize: vertical; font-family: inherit; line-height: 1.45; min-height: 130px; }
   .not-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .not-cuenta { text-align: right; font-size: 12px; color: var(--text-dim); margin-top: 3px; }
-  .not-img { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .not-img .mini { width: 120px; height: 72px; border-radius: 10px; background: #110D20 center/cover no-repeat; border: 2px solid #2F284E; display: grid; place-items: center; color: var(--text-dim); font: 800 11px Nunito, sans-serif; }
-  .not-img .mini.cargando::after { content: "Subiendo…"; }
+  .not-medios { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
+  .not-med { position: relative; width: 104px; height: 104px; border-radius: 12px; overflow: hidden; background: #110D20; border: 2px solid #2F284E; }
+  .not-med img, .not-med video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .not-med .tg { position: absolute; left: 5px; top: 5px; padding: 1px 6px; border-radius: 6px; background: rgba(11,8,24,.75); color: #fff; font: 900 10px Nunito, sans-serif; }
+  .not-med .bt { position: absolute; bottom: 4px; display: flex; gap: 3px; right: 4px; }
+  .not-med .bt button { width: 24px; height: 24px; border-radius: 7px; border: 0; background: rgba(11,8,24,.8); color: #fff; font: 900 13px/1 Nunito, sans-serif; cursor: pointer; display: grid; place-items: center; }
+  .not-med .bt button:hover { background: #FF4B4B; }
+  .not-med .bt button[data-mv]:hover { background: #3A3260; }
+  .not-agregar { width: 104px; height: 104px; border-radius: 12px; border: 2px dashed #3A3260; background: transparent; color: var(--text-dim); font: 800 12px/1.3 Nunito, sans-serif; cursor: pointer; display: grid; place-items: center; text-align: center; padding: 8px; }
+  .not-agregar b { display: block; font-size: 26px; line-height: 1; color: var(--accent); }
+  .not-agregar:disabled { opacity: .6; cursor: default; }
+  .not-pista { font-size: 12px; color: var(--text-dim); margin-top: 6px; line-height: 1.45; }
   .not-sws { display: flex; gap: 10px 22px; flex-wrap: wrap; margin-top: 16px; }
   .agp-form .not-sws label.sw { display: inline-flex; margin: 0; font-size: 13.5px; color: var(--text); }
   .not-acc { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
@@ -54,7 +65,8 @@ const NOT_TIPOS = [['noticia', 'Noticia', '#1CB0F6'], ['comunicado', 'Comunicado
   html[data-modo="claro"] .not-fila .det .tag.oculta { background: #FDE8E8; color: #C62828; }
   html[data-modo="claro"] .not-fila .bts .btn-ghost.peligro, html[data-modo="claro"] .not-com .btn-ghost { color: #C62828; }
   html[data-modo="claro"] .not-coms { background: #F3F4F6; }
-  html[data-modo="claro"] .not-img .mini { background-color: #F3F4F6; border-color: #E2E4E8; }
+  html[data-modo="claro"] .not-med { background: #F3F4F6; border-color: #E2E4E8; }
+  html[data-modo="claro"] .not-agregar { border-color: #CBD0D6; }
   @media (max-width: 980px) { .not-grid { grid-template-columns: 1fr; } .not-pv { position: static; } }
   @media (max-width: 640px) { .not-dos { grid-template-columns: 1fr; } .not-fila { grid-template-columns: 6px minmax(0, 1fr); } .not-fila .bts { grid-column: 2; justify-content: flex-start; } }
   `;
@@ -89,6 +101,7 @@ function notVista() {
   if (!pv || !window.MCNoticias) return;
   const n = Object.assign({}, e, { id: e.id || 0, fecha: notDeLocal(e.fecha), creado: new Date().toISOString(), reacciones: (NOT.lista.find(x => x.id === e.id) || {}).reacciones || {}, ncom: (NOT.lista.find(x => x.id === e.id) || {}).ncom || 0 });
   pv.innerHTML = MCNoticias.tarjeta(n, { cuando: e.id ? 'Así se ve' : 'Ahora', abierto: true });
+  pv.querySelectorAll('video').forEach(v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
 }
 
 function notFormHtml() {
@@ -104,12 +117,14 @@ function notFormHtml() {
       <textarea class="inp" id="notTxt" data-k="texto" maxlength="5000" placeholder="Escribe la noticia, el comunicado o las reglas del reto. Deja una línea en blanco para separar párrafos. Los #hashtags y enlaces https:// se resaltan solos.">${esc(e.texto)}</textarea>
       <div class="not-cuenta" id="notCuenta">${e.texto.length} / 5000</div>
       ${conFecha ? `<label for="notFecha">${e.tipo === 'reto' ? 'Termina el (opcional)' : 'Fecha y hora del evento'}</label><input class="inp" type="datetime-local" id="notFecha" data-k="fecha" value="${esc(e.fecha)}">` : ''}
-      <label>Imagen <small style="color:var(--text-dim)">(opcional)</small></label>
-      <div class="not-img">
-        <div class="mini${NOT.subiendo ? ' cargando' : ''}" style="${e.imagen ? `background-image:url('${esc(e.imagen)}')` : ''}">${e.imagen || NOT.subiendo ? '' : 'Sin imagen'}</div>
-        <button class="btn-ghost" type="button" id="notImg">${e.imagen ? 'Cambiar imagen' : 'Subir imagen'}</button>
-        ${e.imagen ? '<button class="btn-ghost" type="button" id="notImgQuitar">Quitar</button>' : ''}
+      <label>Imágenes, GIF y videos <small style="color:var(--text-dim)">(opcional, hasta ${NOT_MAX})</small></label>
+      <div class="not-medios">
+        ${e.medios.map((m, i) => `<div class="not-med">${m.t === 'video' ? `<video src="${esc(m.u)}#t=0.1" muted playsinline preload="metadata"></video>` : `<img src="${esc(m.u)}" alt="">`}
+          ${m.t !== 'img' ? `<span class="tg">${m.t === 'gif' ? 'GIF' : 'VIDEO'}</span>` : ''}
+          <span class="bt">${i ? `<button type="button" data-mv="${i}" title="Mover a la izquierda">‹</button>` : ''}<button type="button" data-quitar="${i}" title="Quitar">✕</button></span></div>`).join('')}
+        ${e.medios.length < NOT_MAX ? `<button class="not-agregar" type="button" id="notImg"${NOT.subiendo ? ' disabled' : ''}>${NOT.subiendo ? esc(NOT.subiendo) : '<span><b>+</b>Agregar</span>'}</button>` : ''}
       </div>
+      <p class="not-pista">Cualquier tamaño: horizontal, cuadrada o vertical, no se recorta. GIF y videos MP4/WebM (hasta 30 MB) se reproducen solos y sin sonido. Con 2 o más se arma un mosaico; al tocar se ven en grande.</p>
       <div class="not-dos" style="margin-top:12px">
         <div><label for="notBoton">Texto del botón <small style="color:var(--text-dim)">(opcional)</small></label><input class="inp" id="notBoton" data-k="boton" maxlength="40" value="${esc(e.boton)}" placeholder="Ej.: Ir al reto"></div>
         <div><label for="notEnlace">Enlace del botón</label><input class="inp" id="notEnlace" data-k="enlace" value="${esc(e.enlace)}" placeholder="/arcade o https://…"></div>
@@ -121,7 +136,7 @@ function notFormHtml() {
       </div>
       <div class="not-acc">
         <button class="btn-main" type="button" id="notGuardar">${e.id ? 'Guardar cambios' : 'Publicar'}</button>
-        ${e.id || e.titulo || e.texto || e.imagen ? '<button class="btn-ghost" type="button" id="notNueva">Cancelar</button>' : ''}
+        ${e.id || e.titulo || e.texto || e.medios.length ? '<button class="btn-ghost" type="button" id="notNueva">Cancelar</button>' : ''}
         <span class="hint" id="notEstado"></span>
       </div>
     </div>`;
@@ -164,20 +179,22 @@ function pintarNoticias() {
 
 function notEditar(id) {
   const n = NOT.lista.find(x => x.id === id); if (!n) return;
-  NOT.ed = { id: n.id, tipo: n.tipo, titulo: n.titulo || '', texto: n.texto || '', imagen: n.imagen || '', enlace: n.enlace || '', boton: n.boton || '', fecha: notALocal(n.fecha), fijada: !!n.fijada, comentarios: n.comentarios !== false, publicada: n.publicada !== false };
+  const med = Array.isArray(n.medios) && n.medios.length ? n.medios.map(m => Object.assign({}, m)) : n.imagen ? [{ u: n.imagen, t: 'img' }] : [];
+  NOT.ed = { id: n.id, tipo: n.tipo, titulo: n.titulo || '', texto: n.texto || '', imagen: n.imagen || '', medios: med, enlace: n.enlace || '', boton: n.boton || '', fecha: notALocal(n.fecha), fijada: !!n.fijada, comentarios: n.comentarios !== false, publicada: n.publicada !== false };
   pintarNoticias();
   $('tab-noticias').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 async function notGuardar() {
   const e = NOT.ed, b = $('notGuardar');
-  if (!e.titulo.trim() && !e.texto.trim() && !e.imagen) { toast('Escribe algo o sube una imagen', true); return; }
+  if (!e.titulo.trim() && !e.texto.trim() && !e.medios.length) { toast('Escribe algo o sube una imagen', true); return; }
   if (e.enlace.trim() && !/^(https:\/\/|\/[^/])/.test(e.enlace.trim())) { toast('El enlace debe empezar con https:// o con / (ej.: /arcade)', true); return; }
   if (e.tipo === 'evento' && !e.fecha) { toast('Pon la fecha y hora del evento', true); return; }
   if (NOT.subiendo) { toast('Espera a que termine de subir la imagen', true); return; }
   b.disabled = true; $('notEstado').textContent = 'Guardando…';
   try {
-    const datos = Object.assign({}, e, { fecha: (e.tipo === 'reto' || e.tipo === 'evento') ? notDeLocal(e.fecha) : '' });
+    const primera = e.medios.find(m => m.t !== 'video');
+    const datos = Object.assign({}, e, { fecha: (e.tipo === 'reto' || e.tipo === 'evento') ? notDeLocal(e.fecha) : '', imagen: primera ? primera.u : '' });
     if (!datos.id) delete datos.id;
     await notRpc('familia_noticia_guardar', { p: datos });
     toast(e.id ? 'Cambios guardados' : '¡Publicado en Familia → Noticias!');
@@ -202,48 +219,73 @@ async function notAccion(id, acc) {
     if (NOT.borrar !== id) { NOT.borrar = id; pintarNoticias(); setTimeout(() => { if (NOT.borrar === id) { NOT.borrar = null; pintarNoticias(); } }, 4000); return; }
     NOT.borrar = null;
     try {
-      const img = await notRpc('familia_noticia_borrar', { p_id: id });
-      const ruta = (String(img || '').split('/object/public/recursos/')[1] || '').split('?')[0];
-      if (ruta && ruta.startsWith('noticias/')) MCAuth.listo.then(c => c.storage.from('recursos').remove([ruta])).then(() => {}, () => {});
+      const urls = await notRpc('familia_noticia_borrar', { p_id: id });
+      const rutas = [...new Set((urls || []).map(u => (String(u).split('/object/public/noticias/')[1] || '').split('?')[0]).filter(Boolean))];
+      if (rutas.length) MCAuth.listo.then(c => c.storage.from('noticias').remove(rutas)).then(() => {}, () => {});
       if (NOT.ed && NOT.ed.id === id) NOT.ed = NOT_VACIA();
       toast('Publicación borrada');
       return cargarNoticias();
     } catch (e) { return toast(e.message || 'No se pudo borrar', true); }
   }
   // Fijar / ocultar: guarda la misma publicación con el cambio
-  const datos = { id: n.id, tipo: n.tipo, titulo: n.titulo, texto: n.texto, imagen: n.imagen, enlace: n.enlace, boton: n.boton, fecha: n.fecha || '', fijada: n.fijada, comentarios: n.comentarios, publicada: n.publicada };
+  const datos = { id: n.id, tipo: n.tipo, titulo: n.titulo, texto: n.texto, imagen: n.imagen, medios: n.medios || [], enlace: n.enlace, boton: n.boton, fecha: n.fecha || '', fijada: n.fijada, comentarios: n.comentarios, publicada: n.publicada };
   if (acc === 'fijar') datos.fijada = !n.fijada;
   if (acc === 'ver') datos.publicada = !n.publicada;
   try { await notRpc('familia_noticia_guardar', { p: datos }); toast(acc === 'fijar' ? (datos.fijada ? 'Fijada arriba' : 'Ya no está fijada') : (datos.publicada ? 'Visible en la web' : 'Oculta para los alumnos')); cargarNoticias(); }
   catch (e) { toast(e.message || 'No se pudo cambiar', true); }
 }
 
-// Imagen: se achica a 1200 px de ancho (y no más alta que 4:5), en WebP
-async function notPrepararImagen(file) {
-  if (!file || !/^image\//.test(file.type)) throw new Error('Ese archivo no es una imagen');
+// Imágenes, GIF y videos. Las fotos se achican a 1600 px por el lado más largo (WebP) sin recortar;
+// GIF, WebP animado y videos se suben tal cual (hasta 30 MB) para no perder la animación.
+const NOT_MB = 30 * 1024 * 1024;
+function notMedidas(url, video) {
+  return new Promise((res, rej) => {
+    const el = document.createElement(video ? 'video' : 'img');
+    if (video) { el.preload = 'metadata'; el.muted = true; el.onloadedmetadata = () => res({ w: el.videoWidth, h: el.videoHeight }); }
+    else el.onload = () => res({ w: el.naturalWidth, h: el.naturalHeight, el });
+    el.onerror = () => rej(new Error(video ? 'No se pudo leer el video (usa MP4 o WebM)' : 'No se pudo leer la imagen'));
+    el.src = url;
+  });
+}
+async function notWebpAnimado(file) {
+  if (file.type !== 'image/webp') return false;
+  const b = new Uint8Array(await file.slice(0, 32).arrayBuffer());
+  return String.fromCharCode(b[12], b[13], b[14], b[15]) === 'VP8X' && (b[20] & 2) === 2;
+}
+async function notPrepararMedio(file) {
+  const tipo = file.type || '';
+  const video = /^video\/(mp4|webm)$/.test(tipo), gif = tipo === 'image/gif' || await notWebpAnimado(file);
+  if (!video && !/^image\//.test(tipo)) throw new Error(`«${file.name}» no es una imagen ni un video MP4/WebM`);
   const url = URL.createObjectURL(file);
   try {
-    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('No se pudo leer la imagen')); i.src = url; });
-    const iw = img.naturalWidth, ih = img.naturalHeight, sh = Math.min(ih, iw * 1.25);
-    const f = Math.min(1, 1200 / iw), cw = Math.round(iw * f), ch = Math.round(sh * f);
+    const med = await notMedidas(url, video);
+    if (video || gif) {
+      if (file.size > NOT_MB) throw new Error(`«${file.name}» pesa más de 30 MB`);
+      return { blob: file, ext: video ? (tipo === 'video/webm' ? 'webm' : 'mp4') : (tipo === 'image/gif' ? 'gif' : 'webp'), t: video ? 'video' : 'gif', w: med.w, h: med.h };
+    }
+    const f = Math.min(1, 1600 / Math.max(med.w, med.h)), cw = Math.round(med.w * f), ch = Math.round(med.h * f);
     const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
-    cv.getContext('2d').drawImage(img, 0, (ih - sh) / 2, iw, sh, 0, 0, cw, ch);
-    let blob = await canvasABlob(cv, 'image/webp', 0.82), ext = 'webp';
-    if (!blob || blob.type !== 'image/webp') { blob = await canvasABlob(cv, 'image/jpeg', 0.85); ext = 'jpg'; }
-    if (blob.size > 900000) throw new Error('La imagen sigue muy pesada; prueba con otra');
-    return { blob, ext };
+    cv.getContext('2d').drawImage(med.el, 0, 0, cw, ch);
+    let blob = await canvasABlob(cv, 'image/webp', 0.85), ext = 'webp';
+    if (!blob || blob.type !== 'image/webp') { blob = await canvasABlob(cv, 'image/jpeg', 0.86); ext = 'jpg'; }
+    return { blob, ext, t: 'img', w: cw, h: ch };
   } finally { URL.revokeObjectURL(url); }
 }
-async function notSubirImagen(file) {
-  NOT.subiendo = true; pintarNoticias();
-  try {
-    const p = await notPrepararImagen(file), c = await MCAuth.listo;
-    const ruta = 'noticias/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + p.ext;
-    const up = await c.storage.from('recursos').upload(ruta, p.blob, { contentType: p.blob.type, cacheControl: '31536000', upsert: false });
-    if (up.error) throw up.error;
-    NOT.ed.imagen = c.storage.from('recursos').getPublicUrl(ruta).data.publicUrl;
-  } catch (e) { toast(e.message || 'No se pudo subir la imagen', true); }
-  NOT.subiendo = false; pintarNoticias();
+async function notSubirMedios(files) {
+  files = [...files].slice(0, NOT_MAX - NOT.ed.medios.length);
+  if (!files.length) return;
+  const c = await MCAuth.listo;
+  for (let k = 0; k < files.length; k++) {
+    NOT.subiendo = files.length > 1 ? `Subiendo ${k + 1} de ${files.length}…` : 'Subiendo…'; pintarNoticias();
+    try {
+      const p = await notPrepararMedio(files[k]);
+      const ruta = 'n/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + p.ext;
+      const up = await c.storage.from('noticias').upload(ruta, p.blob, { contentType: p.blob.type || files[k].type, cacheControl: '31536000', upsert: false });
+      if (up.error) throw new Error(/bucket|not found/i.test(up.error.message || '') ? 'Falta correr supabase/207-familia-noticias.sql (crea la carpeta «noticias»)' : up.error.message);
+      NOT.ed.medios.push({ u: c.storage.from('noticias').getPublicUrl(ruta).data.publicUrl, t: p.t, w: p.w, h: p.h });
+    } catch (e) { toast(e.message || 'No se pudo subir', true); }
+  }
+  NOT.subiendo = ''; pintarNoticias();
 }
 
 // Eventos (una sola vez, por delegación)
@@ -254,10 +296,13 @@ async function notSubirImagen(file) {
     if (tipo) { NOT.ed.tipo = tipo.dataset.tipo; return pintarNoticias(); }
     if (e.target.closest('#notGuardar')) return notGuardar();
     if (e.target.closest('#notNueva')) { NOT.ed = NOT_VACIA(); return pintarNoticias(); }
-    if (e.target.closest('#notImgQuitar')) { NOT.ed.imagen = ''; return pintarNoticias(); }
+    const q = e.target.closest('[data-quitar]');
+    if (q) { NOT.ed.medios.splice(+q.dataset.quitar, 1); return pintarNoticias(); }
+    const mv = e.target.closest('[data-mv]');
+    if (mv) { const i = +mv.dataset.mv, m = NOT.ed.medios; [m[i - 1], m[i]] = [m[i], m[i - 1]]; return pintarNoticias(); }
     if (e.target.closest('#notImg')) {
-      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
-      inp.addEventListener('change', () => { if (inp.files[0]) notSubirImagen(inp.files[0]); });
+      const inp = document.createElement('input'); inp.type = 'file'; inp.multiple = true; inp.accept = 'image/*,video/mp4,video/webm';
+      inp.addEventListener('change', () => { if (inp.files.length) notSubirMedios(inp.files); });
       return inp.click();
     }
     if (e.target.closest('#notPv')) { e.preventDefault(); return; } // la vista previa no navega ni reacciona

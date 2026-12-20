@@ -10,6 +10,9 @@
 --   familia_comentarios comentarios de los alumnos (cada uno borra los suyos;
 --                       el administrador borra cualquiera y puede cerrar los
 --                       comentarios de una publicación).
+--   Imágenes (de cualquier tamaño, sin recorte), GIF y videos cortos van
+--   en la carpeta pública del Storage «noticias» (hasta 30 MB cada uno);
+--   cada publicación guarda hasta 10 en «medios».
 --   Todo se lee y escribe con funciones; las tablas no se tocan directo.
 -- =========================================================
 
@@ -30,6 +33,11 @@ create table if not exists public.familia_noticias (
 );
 alter table public.familia_noticias enable row level security;
 alter table public.familia_noticias add column if not exists comentarios boolean not null default true;
+-- [{"u": url, "t": "img" | "gif" | "video", "w": ancho, "h": alto}, …] (máximo 10)
+alter table public.familia_noticias add column if not exists medios jsonb not null default '[]'::jsonb;
+alter table public.familia_noticias drop constraint if exists familia_noticias_medios_ok;
+alter table public.familia_noticias add constraint familia_noticias_medios_ok
+  check (jsonb_typeof(medios) = 'array' and jsonb_array_length(medios) <= 10);
 create index if not exists familia_noticias_orden on public.familia_noticias (fijada desc, creado desc);
 
 create table if not exists public.familia_reacciones (
@@ -53,6 +61,30 @@ alter table public.familia_comentarios enable row level security;
 create index if not exists familia_comentarios_noticia on public.familia_comentarios (noticia, id desc);
 create index if not exists familia_comentarios_usuario on public.familia_comentarios (usuario, creado desc);
 
+-- Carpeta pública del Storage para imágenes, GIF y videos de las publicaciones
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('noticias', 'noticias', true, 31457280, array['image/webp', 'image/png', 'image/jpeg', 'image/gif', 'video/mp4', 'video/webm'])
+on conflict (id) do update set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+drop policy if exists "noticias: subir" on storage.objects;
+create policy "noticias: subir" on storage.objects for insert to authenticated
+  with check (bucket_id = 'noticias' and public.es_admin());
+drop policy if exists "noticias: cambiar" on storage.objects;
+create policy "noticias: cambiar" on storage.objects for update to authenticated
+  using (bucket_id = 'noticias' and public.es_admin());
+drop policy if exists "noticias: borrar" on storage.objects;
+create policy "noticias: borrar" on storage.objects for delete to authenticated
+  using (bucket_id = 'noticias' and public.es_admin());
+
+-- Medios válidos: solo https y tipos conocidos; se queda con u, t, w, h
+create or replace function public.familia_medios_limpios(p jsonb)
+returns jsonb language sql immutable set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('u', m ->> 'u', 't', m ->> 't',
+           'w', case when (m ->> 'w') ~ '^[0-9]{1,5}$' then (m ->> 'w')::int end,
+           'h', case when (m ->> 'h') ~ '^[0-9]{1,5}$' then (m ->> 'h')::int end) order by i), '[]'::jsonb)
+    from jsonb_array_elements(case when jsonb_typeof(p) = 'array' then p else '[]'::jsonb end) with ordinality as x(m, i)
+   where i <= 10 and (m ->> 'u') ~ '^https://' and char_length(m ->> 'u') <= 600 and (m ->> 't') in ('img', 'gif', 'video');
+$$;
+
 -- Cuántas reacciones de cada tipo tiene una publicación: {"gusta": 3, "fuego": 1}
 create or replace function public.familia_reacciones_de(p_noticia bigint)
 returns jsonb language sql stable security definer set search_path = '' as $$
@@ -66,7 +98,7 @@ revoke all on function public.familia_reacciones_de(bigint) from public, anon, a
 create or replace function public.familia_noticias_lista(p_limite integer default 30)
 returns jsonb language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(to_jsonb(x) order by x.fijada desc, x.creado desc), '[]'::jsonb) from (
-    select n.id, n.tipo, n.titulo, n.texto, n.imagen, n.enlace, n.boton, n.fecha, n.fijada, n.comentarios, n.creado, n.editado,
+    select n.id, n.tipo, n.titulo, n.texto, n.imagen, n.medios, n.enlace, n.boton, n.fecha, n.fijada, n.comentarios, n.creado, n.editado,
            public.familia_reacciones_de(n.id) as reacciones,
            (select count(*) from public.familia_comentarios k where k.noticia = n.id) as ncom,
            (select r.tipo from public.familia_reacciones r where r.noticia = n.id and r.usuario = auth.uid()) as mia
@@ -171,20 +203,21 @@ returns bigint language plpgsql volatile security definer set search_path = '' a
 declare v_id bigint := nullif(p ->> 'id', '')::bigint;
 begin
   if not public.es_admin() then raise exception 'no autorizado'; end if;
-  if coalesce(trim(p ->> 'titulo'), '') = '' and coalesce(trim(p ->> 'texto'), '') = '' and coalesce(p ->> 'imagen', '') = '' then
+  if coalesce(trim(p ->> 'titulo'), '') = '' and coalesce(trim(p ->> 'texto'), '') = '' and coalesce(p ->> 'imagen', '') = ''
+     and jsonb_array_length(public.familia_medios_limpios(p -> 'medios')) = 0 then
     raise exception 'La publicación está vacía';
   end if;
   if v_id is null then
-    insert into public.familia_noticias (tipo, titulo, texto, imagen, enlace, boton, fecha, fijada, comentarios, publicada)
+    insert into public.familia_noticias (tipo, titulo, texto, imagen, medios, enlace, boton, fecha, fijada, comentarios, publicada)
     values (coalesce(nullif(p ->> 'tipo', ''), 'noticia'), coalesce(trim(p ->> 'titulo'), ''), coalesce(trim(p ->> 'texto'), ''),
-            coalesce(p ->> 'imagen', ''), coalesce(trim(p ->> 'enlace'), ''), coalesce(trim(p ->> 'boton'), ''),
+            coalesce(p ->> 'imagen', ''), public.familia_medios_limpios(p -> 'medios'), coalesce(trim(p ->> 'enlace'), ''), coalesce(trim(p ->> 'boton'), ''),
             nullif(p ->> 'fecha', '')::timestamptz, coalesce((p ->> 'fijada')::boolean, false), coalesce((p ->> 'comentarios')::boolean, true),
             coalesce((p ->> 'publicada')::boolean, true))
     returning id into v_id;
   else
     update public.familia_noticias set
       tipo = coalesce(nullif(p ->> 'tipo', ''), 'noticia'), titulo = coalesce(trim(p ->> 'titulo'), ''), texto = coalesce(trim(p ->> 'texto'), ''),
-      imagen = coalesce(p ->> 'imagen', ''), enlace = coalesce(trim(p ->> 'enlace'), ''), boton = coalesce(trim(p ->> 'boton'), ''),
+      imagen = coalesce(p ->> 'imagen', ''), medios = public.familia_medios_limpios(p -> 'medios'), enlace = coalesce(trim(p ->> 'enlace'), ''), boton = coalesce(trim(p ->> 'boton'), ''),
       fecha = nullif(p ->> 'fecha', '')::timestamptz, fijada = coalesce((p ->> 'fijada')::boolean, false),
       comentarios = coalesce((p ->> 'comentarios')::boolean, true),
       publicada = coalesce((p ->> 'publicada')::boolean, true), editado = now()
@@ -196,14 +229,17 @@ end $$;
 revoke all on function public.familia_noticia_guardar(jsonb) from public, anon;
 grant execute on function public.familia_noticia_guardar(jsonb) to authenticated;
 
--- Borrar (se van también sus reacciones). Devuelve la imagen para borrarla del bucket.
+-- Borrar (se van también sus reacciones y comentarios). Devuelve las direcciones
+-- de sus imágenes y videos para borrarlos del Storage.
+drop function if exists public.familia_noticia_borrar(bigint);
 create or replace function public.familia_noticia_borrar(p_id bigint)
-returns text language plpgsql volatile security definer set search_path = '' as $$
-declare v_img text;
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare v_img text; v_med jsonb;
 begin
   if not public.es_admin() then raise exception 'no autorizado'; end if;
-  delete from public.familia_noticias where id = p_id returning imagen into v_img;
-  return coalesce(v_img, '');
+  delete from public.familia_noticias where id = p_id returning imagen, medios into v_img, v_med;
+  return (select coalesce(jsonb_agg(m ->> 'u'), '[]'::jsonb) from jsonb_array_elements(coalesce(v_med, '[]'::jsonb)) m)
+         || case when coalesce(v_img, '') <> '' then jsonb_build_array(v_img) else '[]'::jsonb end;
 end $$;
 revoke all on function public.familia_noticia_borrar(bigint) from public, anon;
 grant execute on function public.familia_noticia_borrar(bigint) to authenticated;

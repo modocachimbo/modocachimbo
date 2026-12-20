@@ -24,6 +24,7 @@
     comentar: SVG('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5v-9z"/>'),
     enviar: SVG('<path d="M4 12 20 4l-4 16-4-6.5L4 12z"/><path d="M12 13.5 20 4"/>'),
     compartir: SVG('<path d="M14 5l7 6.5-7 6.5v-4c-5 0-8.5 1.5-11 5 .8-5.5 4-10 11-10.5V5z"/>'),
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>',
     flecha: SVG('<path d="M5 12h14M13 6l6 6-6 6"/>'),
     reloj: SVG('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/>'),
     calendario: SVG('<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
@@ -100,6 +101,69 @@
     return '<button type="button" class="mcn-r' + (r ? ' on' : '') + '"' + (r ? ' style="--rc:' + r[3] + '"' : '') + ' aria-label="' + (r ? 'Quitar reacción' : 'Me gusta') + '">' +
       (r ? '<span class="e">' + r[1] + '</span>' + r[2] : ICO.gusta + 'Me gusta') + '</button>';
   }
+  // ---------- Imágenes, GIF y videos ----------
+  // n.medios = [{u, t: 'img' | 'gif' | 'video', w, h}]; las antiguas solo traen n.imagen
+  function medios(n) {
+    var m = Array.isArray(n.medios) ? n.medios.filter(function (x) { return x && /^(https?:|blob:|data:)/.test(x.u || ''); }) : [];
+    return m.length ? m : n.imagen ? [{ u: n.imagen, t: 'img' }] : [];
+  }
+  var QUIETO = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pieza(m, sola) {
+    var u = esc(m.u);
+    var el = m.t === 'video' ? '<video src="' + u + '#t=0.1" muted loop playsinline preload="metadata" data-auto></video>' : '<img src="' + u + '" alt="" loading="lazy" decoding="async">';
+    return el + (m.t === 'gif' ? '<span class="mcn-sello">GIF</span>' : m.t === 'video' ? '<span class="mcn-sello">' + ICO.play + '</span>' : '');
+  }
+  function mediosHtml(n) {
+    var m = medios(n), k = m.length;
+    if (!k) return '';
+    if (k === 1) {
+      var r = m[0].w && m[0].h ? m[0].w / m[0].h : 0, marco = r ? Math.max(.8, Math.min(1.91, r)) : 0;
+      return '<div class="mcn-media mcn-m1"><button type="button" class="mcn-mc' + (r && Math.abs(marco - r) > .02 ? ' encaje' : '') + '" data-i="0" aria-label="Ver en grande"' +
+        ' style="' + (marco ? 'aspect-ratio:' + marco.toFixed(3) + ';' : '') + (m[0].t !== 'video' ? '--fondo:url(\'' + esc(m[0].u) + '\')' : '') + '">' + pieza(m[0], true) + '</button></div>';
+    }
+    var ver = m.slice(0, k > 4 ? 4 : k);
+    return '<div class="mcn-media mcn-m' + Math.min(k, 4) + '">' + ver.map(function (x, i) {
+      return '<button type="button" class="mcn-mc" data-i="' + i + '" aria-label="Ver en grande">' + pieza(x) + (i === 3 && k > 4 ? '<span class="mcn-mas-n">+' + (k - 4) + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+  // Los videos se reproducen solos (sin sonido) solo mientras se ven en pantalla
+  var VIG = window.IntersectionObserver && !QUIETO ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+  }, { threshold: .5 }) : null;
+  function vigilar(raizEl) { if (VIG && raizEl) [].forEach.call(raizEl.querySelectorAll('video[data-auto]:not([data-vig])'), function (v) { v.setAttribute('data-vig', ''); VIG.observe(v); }); }
+
+  // Ver en grande (con flechas, deslizar y Esc)
+  var LB = null;
+  function verGrande(lista, i) {
+    if (!LB) {
+      LB = document.createElement('div'); LB.className = 'mcn-lb'; LB.setAttribute('role', 'dialog'); LB.setAttribute('aria-modal', 'true'); LB.setAttribute('aria-label', 'Imagen en grande');
+      LB.innerHTML = '<div class="mcn-lb-in"></div><button type="button" class="mcn-lb-x" aria-label="Cerrar">✕</button><button type="button" class="mcn-lb-a" aria-label="Anterior">‹</button><button type="button" class="mcn-lb-s" aria-label="Siguiente">›</button><div class="mcn-lb-n"></div>';
+      document.body.appendChild(LB);
+      var x0 = null;
+      LB.addEventListener('click', function (e) {
+        if (e.target.closest('.mcn-lb-a')) return LB.ir(-1);
+        if (e.target.closest('.mcn-lb-s')) return LB.ir(1);
+        if (e.target.closest('.mcn-lb-x') || e.target === LB || e.target.classList.contains('mcn-lb-in')) LB.cerrar();
+      });
+      LB.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+      LB.addEventListener('pointerup', function (e) { if (x0 != null && Math.abs(e.clientX - x0) > 50) LB.ir(e.clientX < x0 ? 1 : -1); x0 = null; });
+      document.addEventListener('keydown', function (e) {
+        if (!LB.classList.contains('ver')) return;
+        if (e.key === 'Escape') LB.cerrar(); if (e.key === 'ArrowLeft') LB.ir(-1); if (e.key === 'ArrowRight') LB.ir(1);
+      });
+      LB.pintar = function () {
+        var m = LB.lista[LB.i];
+        LB.querySelector('.mcn-lb-in').innerHTML = m.t === 'video' ? '<video src="' + esc(m.u) + '" controls autoplay playsinline loop></video>' : '<img src="' + esc(m.u) + '" alt="">';
+        LB.querySelector('.mcn-lb-n').textContent = LB.lista.length > 1 ? (LB.i + 1) + ' / ' + LB.lista.length : '';
+        LB.querySelector('.mcn-lb-a').hidden = LB.querySelector('.mcn-lb-s').hidden = LB.lista.length < 2;
+      };
+      LB.ir = function (d) { LB.i = (LB.i + d + LB.lista.length) % LB.lista.length; LB.pintar(); };
+      LB.cerrar = function () { LB.classList.remove('ver'); LB.querySelector('.mcn-lb-in').innerHTML = ''; document.documentElement.style.overflow = ''; };
+    }
+    LB.lista = lista; LB.i = i || 0; LB.pintar(); LB.classList.add('ver'); document.documentElement.style.overflow = 'hidden';
+    LB.querySelector('.mcn-lb-x').focus();
+  }
+
   function enlaceOk(u) { u = String(u || '').trim(); return /^https:\/\//.test(u) ? u : /^\/[^/]/.test(u) ? u : ''; }
 
   // Una publicación
@@ -118,7 +182,7 @@
         (texto ? '<div class="mcn-txt' + (largo && !op.abierto ? ' corto' : '') + '">' + formato(texto) + '</div>' + (largo && !op.abierto ? '<button type="button" class="mcn-mas">Ver más</button>' : '') : '') +
         chipFecha(n) +
       '</div>' +
-      (n.imagen ? '<img class="mcn-img" src="' + esc(n.imagen) + '" alt="' + esc(n.titulo || 'Imagen de la publicación') + '" loading="lazy">' : '') +
+      mediosHtml(n) +
       (enl ? '<a class="mcn-btn" href="' + esc(enl) + '"' + (/^https:/.test(enl) ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(n.boton || 'Ver más') + ICO.flecha + '</a>' : '') +
       '<div class="mcn-cuenta">' + filaCuenta(n) + '</div>' +
       '<div class="mcn-acc">' + botonReac(n) + '<button type="button" class="mcn-bcom">' + ICO.comentar + 'Comentar</button><button type="button" class="mcn-comp">' + ICO.compartir + 'Compartir</button>' +
@@ -171,6 +235,7 @@
       $l.innerHTML = ver.length ? ver.map(function (n) { return tarjeta(n); }).join('') :
         '<div class="mcn-vacio"><img src="' + BASE + 'assets/familia/buho-nova.webp" alt="" width="120" height="120"><b>' + (lista.length ? 'Nada por aquí' : 'Pronto') + '</b><span>' +
         (lista.length ? 'Aún no hay ' + PLURAL[filtro].toLowerCase() + '. Mira las demás publicaciones.' : 'Aquí saldrán las noticias, comunicados, retos y eventos de Modo Cachimbo.') + '</span></div>';
+      vigilar($l);
       marcarNuevo();
     }
     function ultima() { return (lista || []).reduce(function (m, n) { return n.creado > m ? n.creado : m; }, ''); }
@@ -230,6 +295,8 @@
         reaccionar(post, n, n.mia ? '' : 'gusta'); return;
       }
       if (e.target.closest('.mcn-comp')) { compartir(n); return; }
+      var mc = e.target.closest('.mcn-mc');
+      if (mc) { verGrande(medios(n), +mc.getAttribute('data-i')); return; }
       if (e.target.closest('.mcn-bcom, .mcn-ncom')) { abrirComs(post, n, !!e.target.closest('.mcn-bcom')); return; }
       if (e.target.closest('.mcn-cmas')) { cargarComs(post, n, true); return; }
       if (e.target.closest('.mcn-cenv')) { enviarCom(post, n); return; }
@@ -371,5 +438,5 @@
     }
   }
 
-  window.MCNoticias = { tarjeta: tarjeta, iniciar: iniciar, tipos: TIPOS, reacciones: REAC };
+  window.MCNoticias = { tarjeta: tarjeta, iniciar: iniciar, vigilar: vigilar, tipos: TIPOS, reacciones: REAC };
 })();
