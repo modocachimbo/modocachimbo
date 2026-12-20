@@ -100,7 +100,7 @@
   }
   function fotoDe(k) {
     if (k.admin) return '<img class="mcn-cav" src="' + BASE + 'assets/app/icono-180.png" alt="">';
-    var x = { apodo: k.apodo, foto: k.foto, avatar: k.avatar, marco: k.marco, fondo: k.fondo, pin: k.pin, xp_total: k.xp_total, yo: !!k.yo, codigo: conSesion() ? k.codigo : null };
+    var x = { apodo: k.apodo, foto: k.foto, avatar: k.avatar, marco: k.marco, fondo: k.fondo, pin: k.pin, yo: !!k.yo, codigo: conSesion() ? k.codigo : null };
     if (window.MCTarjeta && MCTarjeta.foto) return MCTarjeta.foto(x, 'mcn-cft');
     return k.foto ? '<img class="mcn-cav" src="' + esc(k.foto) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="mcn-cav">' + inicial(k.apodo) + '</span>';
   }
