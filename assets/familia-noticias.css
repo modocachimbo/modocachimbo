@@ -50,8 +50,8 @@ html[data-modo="claro"] .mcn { --n-s: #FFFFFF; --n-s2: #F3F4F6; --n-b: #E2E4E8; 
 .mcn-fija svg { width: 14px; height: 14px; color: var(--c); }
 .mcn-cuerpo { padding: 10px 16px 12px; }
 .mcn-tit { font: italic 900 25px/1.05 'Barlow Condensed', Nunito, sans-serif; text-transform: uppercase; color: var(--n-f); margin-bottom: 6px; text-wrap: balance; }
-.mcn-txt { color: var(--n-t); font-weight: 600; font-size: 15.5px; line-height: 1.55; overflow-wrap: anywhere; }
-.mcn-txt p + p { margin-top: 9px; }
+.mcn-txt { color: var(--n-t); font-weight: 600; font-size: 15.5px; line-height: 1.38; overflow-wrap: anywhere; }
+.mcn-txt p + p { margin-top: 6px; }
 .mcn-txt a { color: var(--n-azul); font-weight: 800; }
 .mcn-txt .hash { color: var(--c); font-weight: 900; }
 .mcn-txt.corto { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
@@ -154,9 +154,8 @@ html[data-modo="claro"] .mcn-av { background: #fff; border-color: #16A82B; }
 .mcn-cnom .mcn-crg { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 3px; border-radius: 99px; font: italic 900 12.5px/1.3 'Barlow Condensed', Nunito, sans-serif; text-transform: uppercase; letter-spacing: .02em;
   color: var(--rg); background: color-mix(in srgb, var(--rg) 14%, transparent); }
 .mcn-cnom .mcn-crg svg, .mcn-cnom .mcn-crg img { display: block; width: 18px; height: 18px; object-fit: contain; }
-.mcn-cnom .mcn-crg.of { --rg: var(--n-l); padding-left: 8px; }
 html[data-modo="claro"] .mcn-cnom .mcn-crg { color: color-mix(in srgb, var(--rg) 45%, #13322C); background: color-mix(in srgb, var(--rg) 18%, #fff); }
-.mcn-burb p { color: var(--n-t); font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.mcn-burb p { color: var(--n-t); font-size: 14.5px; line-height: 1.32; overflow-wrap: anywhere; }
 /* Pie del comentario: hace cuánto · Me gusta · Borrar (y el selector de reacciones, como en la publicación) */
 .mcn-cpie { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px; padding: 4px 12px 0; color: var(--n-d); font-weight: 700; font-size: 12px; }
 .mcn-kr, .mcn-cborrar { border: 0; background: none; padding: 0; color: var(--n-d); font: 900 12.5px Nunito, sans-serif; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
