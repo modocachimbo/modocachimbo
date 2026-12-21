@@ -129,7 +129,8 @@ function plOfSolo(s) {
   return `<div class="pl-solo"><label class="fld">Solo para <span class="hint">nada marcado = todos</span></label>
     <div class="pl-solo-fila">${ck('planes', 'area', 'Amatista')}${ck('planes', 'total', 'Leyenda')}</div>
     <div class="pl-solo-fila">${ck('periodos', 'semanal', '1 semana')}${ck('periodos', 'quince', '2 semanas')}${ck('periodos', 'mes', 'Mensual')}${ck('periodos', 'ciclo', '3 meses')}</div>
-    <label class="pl-sw pl-chk" style="margin-top:8px"><input type="checkbox" data-o="planes" data-k="semana" ${s._semana ? 'checked' : ''}> <b>2 semanas → solo 1 semana</b> <span class="hint">sale «2 semanas» tachado y dura 7 días</span></label></div>`;
+    <label class="pl-sw pl-chk" style="margin-top:14px"><input type="checkbox" data-o="planes" data-k="semana" ${s._semana ? 'checked' : ''}> <b>2 semanas → solo 1 semana</b></label>
+    <p class="hint" style="margin:4px 0 0 28px">Sale «2 semanas» tachado y dura 7 días.</p></div>`;
 }
 function plOfPct(tab) {
   const v = PL.v, of = v.ofertas || {}, on = o => o && o.activa && +o.pct > 0 ? +o.pct : 0;
