@@ -536,7 +536,7 @@
 
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
-<script src="assets/planes.js?v=18"></script>
+<script src="assets/planes.js?v=19"></script>
 <script src="assets/pago-medio.js"></script>
 <script src="assets/vip-grupo.js?v=1"></script>
 <script src="assets/yape-plan.js?v=16"></script>
@@ -623,7 +623,7 @@
     var ahorro = '';
     var PER = CFG.periodos || {};
     // 1 semana: cuánto sale por día (para los que pagan poco a poco)
-    if (periodo === 'semanal' && precio) ahorro = 'Pagas solo <em>' + sol(MCPlanes.porDia(precio, 'semanal')) + ' al día</em>';
+    if (periodo === 'semanal' && precio && PER.dia !== false) ahorro = 'Pagas solo <em>' + sol(MCPlanes.porDia(precio, 'semanal')) + ' al día</em>';
     else if (p.mes && periodo === 'ciclo') ahorro = 'Equivale a ' + sol(precio / 3) + ' al mes';
     else if (p.quince && periodo === 'quince' && PER.mes !== false && p.mes) ahorro = 'O ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'mes')).monto) + ' el mes completo';
     else if (p.mes && periodo === 'mes' && PER.ciclo === true) ahorro = 'O ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'ciclo')).monto) + ' por 3 meses';
@@ -634,7 +634,7 @@
       '<div class="precio">' + (precio && x.antes ? '<s>' + sol(x.antes) + '</s>' : '') + '<b>' + (precio ? sol(precio) : 'S/ 0') + '</b><span>' + (precio ? (x.semana ? '/ <s>2 semanas</s> 1 semana' : ({ semanal: '/ semana', quince: '/ 2 semanas', mes: '/ mes', ciclo: '/ 3 meses' })[periodo]) : 'para siempre') + '</span></div>' +
       (precio ? '<div class="chips">' + (x.preventa ? '<i class="of">Preventa -' + esc(+CFG.preventa.pct || 20) + '%</i>' : (x.oferta !== false && x.antes && pctOf(p.id) ? '<i class="of">Oferta -' + pctOf(p.id) + '%</i>' : '')) +
         (x.cupon ? '<i class="cu">Cupón ' + esc(x.cupon) + ' -' + esc(+CUP.pct) + '%</i>' : '') + '</div>' : '') +
-      '<div class="ahorro' + (periodo === 'semanal' && precio ? ' dia' : '') + '">' + ahorro + '</div>' +
+      '<div class="ahorro' + (periodo === 'semanal' && precio && PER.dia !== false ? ' dia' : '') + '">' + ahorro + '</div>' +
       (p.id === 'area' ? '<div class="area-sel">' + AREAS.map(function (a) { return '<button type="button" data-a="' + a[0] + '"' + (a[0] === area ? ' class="on"' : '') + '>' + a[1] + '</button>'; }).join('') + '</div>' : '') +
       (precio && +p.vidas > 0 ? '<div class="regalo">' + CZ + '<span><b>De regalo:</b> vidas ilimitadas por ' + (+p.vidas === 1 ? '1 semana' : +p.vidas + ' semanas') + '</span></div>' : '') +
       '<ul class="lista">' + p.si.map(function (x) { return '<li class="si">' + SI + '<span>' + esc(x) + '</span></li>'; }).join('') +

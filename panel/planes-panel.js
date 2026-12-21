@@ -188,6 +188,7 @@ function renderPlanes(errores) {
       <h3>Cómo se venden Amatista y Leyenda</h3>
       <p class="hint" style="margin:0 0 6px">Lo normal: 1 semana, 2 semanas y Mensual. «1 semana» es para quien paga poco a poco: debajo del precio sale cuánto paga al día. Marca «Por 3 meses» solo cuando quieras ofrecerlo (rara vez). Si marcas solo uno, el botón se esconde.</p>
       <label class="pl-sw"><input type="checkbox" data-g="periodos" data-k="semanal" ${v.periodos.semanal !== false ? 'checked' : ''}> 1 semana (7 días)</label>
+      <label class="pl-sw" style="margin-left:26px"><input type="checkbox" data-g="periodos" data-k="dia" ${v.periodos.dia !== false ? 'checked' : ''}> Mostrar cuánto pagan al día <span class="hint">«Pagas solo S/ X al día» debajo del precio de 1 semana</span></label>
       <label class="pl-sw"><input type="checkbox" data-g="periodos" data-k="quince" ${v.periodos.quince !== false ? 'checked' : ''}> 2 semanas (14 días)</label>
       <label class="pl-sw"><input type="checkbox" data-g="periodos" data-k="mes" ${v.periodos.mes !== false ? 'checked' : ''}> Mensual (1 mes)</label>
       <label class="pl-sw"><input type="checkbox" data-g="periodos" data-k="ciclo" ${v.periodos.ciclo === true ? 'checked' : ''}> Por 3 meses</label>
@@ -349,7 +350,7 @@ async function guardarPlanes() {
   if (!PL.v) return;
   const v = PL.v, err = [];
   const num = x => Math.round((parseFloat(String(x).replace(',', '.')) || 0) * 100) / 100;
-  v.periodos = { semanal: v.periodos.semanal !== false, quince: v.periodos.quince !== false, mes: v.periodos.mes !== false, ciclo: v.periodos.ciclo === true };
+  v.periodos = { semanal: v.periodos.semanal !== false, quince: v.periodos.quince !== false, mes: v.periodos.mes !== false, ciclo: v.periodos.ciclo === true, dia: v.periodos.dia !== false };
   v.planes.forEach(p => {
     p.nombre = String(p.nombre || '').trim(); p.sub = String(p.sub || '').trim();
     p.semanal = p.id === 'gratis' ? 0 : num(p.semanal); p.quince = p.id === 'gratis' ? 0 : num(p.quince); p.mes = p.id === 'gratis' ? 0 : num(p.mes); p.ciclo = p.id === 'gratis' ? 0 : num(p.ciclo);

@@ -101,7 +101,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/partida.js — Partida a medias (Repaso y Fijas)
 - assets/pase.js — El sobre del acceso («¡Acceso activado!»)
 - assets/aviso-plan.js — Aviso en el Inicio (1 vez al día) si el plan vence en 3 días o menos; lleva a Tienda → Mis compras
-- assets/planes.js — Planes y precios (página precios.html): 1 semana, 2 semanas, mensual, 3 meses; porDia = cuánto sale al día
+- assets/planes.js — Planes y precios (página precios.html): 1 semana, 2 semanas, mensual, 3 meses; porDia = cuánto sale al día (se apaga con periodos.dia)
 - assets/poder.js — «Poder» de estudio: la estrella de 5 puntas (0 a 100 cada una).
 - assets/populares.js — Cursos populares de la semana (solo en el inicio)
 - assets/pregunta.js — Cómo se ve el enunciado de una pregunta (y alternativas con gráfico o imagen: figAlt, cuadrícula .mcq-figs)

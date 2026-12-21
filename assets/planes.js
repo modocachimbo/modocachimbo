@@ -12,7 +12,7 @@
     // Tienda de descargas (descargas.html): 'vip' = solo VIP Total (TODO-VIP), 'todos' o 'apagado'
     tienda: { modo: 'vip' },
     // Cómo se venden Amatista y Leyenda: 1 semana (para quien paga poco a poco), 2 semanas, mensual y/o 3 meses (el alumno elige). 3 meses solo si se marca
-    periodos: { semanal: true, quince: true, mes: true, ciclo: false },
+    periodos: { semanal: true, quince: true, mes: true, ciclo: false, dia: true },   // dia: en 1 semana, «Pagas solo S/ X al día»
     preventa: { activa: true, ciclo: '2027-I', hasta: '30/11', cupos: 100, pct: 20 },   // % en Amatista y Leyenda (mes o 3 meses)
     planes: [
       { id: 'gratis', rango: 'Bronce', nombre: 'Gratis', sub: 'Para conocer la app y repasar lo del ciclo pasado.', semanal: 0, quince: 0, mes: 0, ciclo: 0,
