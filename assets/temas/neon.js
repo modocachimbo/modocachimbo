@@ -139,7 +139,16 @@
       'html.tema-neon .juego{box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 0 22px -10px rgba(255,45,149,.6)}',
       'html.tema-neon .globo .gi{background:#1a0b3a!important;box-shadow:inset 0 0 0 2px ' + ROSA + ',0 3px 0 rgba(0,0,0,.25)!important}',
       '.f-neon{--fc:' + ROSA + '}.f-neon .fi{background:#1a0b3a;box-shadow:inset 0 0 0 2px ' + ROSA + '}',
-      '@media (max-width:900px){.neo-nombre{font-size:11px;padding:5px 10px 4px}.neo-eyebrow{display:none}}',
+      // Botón «Radio» (música de fondo) en la azotea
+      '.neo-radio{position:absolute;left:12px;bottom:4.5%;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:7px 12px 6px;border-radius:12px;border:2px solid ' + CIAN + ';background:rgba(10,4,26,.82);color:#D7FAFF;font:400 12px/1 ' + TIT + ';letter-spacing:.06em;cursor:pointer;box-shadow:0 0 12px rgba(46,230,255,.35);-webkit-tap-highlight-color:transparent}',
+      '.neo-radio .eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}',
+      '.neo-radio .eq i{display:block;width:3px;height:30%;border-radius:1px;background:currentColor}',
+      '.neo-radio.on{border-color:' + ROSA + ';color:#fff;box-shadow:0 0 16px rgba(255,45,149,.6),inset 0 0 10px rgba(255,45,149,.3)}',
+      '.neo-radio.on .eq i{background:' + ROSA + ';animation:neoEq .9s ease-in-out infinite}',
+      '.neo-radio.on .eq i:nth-child(2){animation-delay:-.3s}.neo-radio.on .eq i:nth-child(3){animation-delay:-.6s}.neo-radio.on .eq i:nth-child(4){animation-delay:-.15s}',
+      '@keyframes neoEq{0%,100%{height:25%}50%{height:100%}}',
+      '.neo-radio:active{transform:translateY(1px)}',
+      '@media (max-width:900px){.neo-nombre{font-size:11px;padding:5px 10px 4px}.neo-eyebrow{display:none}.neo-radio{left:8px;font-size:10.5px;padding:6px 9px 5px}}',
 
       /* --- efectos al responder --- */
       '.neo-pop{position:fixed;z-index:9999;pointer-events:none;width:30px;left:50%;bottom:90px;animation:neoPop 1.3s cubic-bezier(.2,.7,.3,1) forwards}',
@@ -148,7 +157,7 @@
       '.neo-respeto{position:fixed;z-index:9999;pointer-events:none;left:50%;top:38%;translate:-50% 0;font:400 26px/1 ' + TIT + ';color:' + AMA + ';-webkit-text-stroke:1.5px #3a1000;paint-order:stroke fill;text-shadow:0 0 14px rgba(255,210,63,.85),0 4px 0 #7a3a00;white-space:nowrap;animation:neoRespeto 1.4s ease-out forwards}',
       '@keyframes neoRespeto{0%{transform:scale(.4);opacity:0}20%{transform:scale(1.15);opacity:1}35%{transform:scale(1)}100%{transform:translateY(-90px);opacity:0}}',
       // Algunas páginas fijan la letra de todo con !important: los letreros conservan la suya
-      '.neo-deco text,.neo-azotea text,.neo-nombre,.neo-respeto{font-family:' + TIT + '!important}.neo-eyebrow{font-family:' + MANO + '!important}',
+      '.neo-deco text,.neo-azotea text,.neo-nombre,.neo-respeto,.neo-radio{font-family:' + TIT + '!important}.neo-eyebrow{font-family:' + MANO + '!important}',
       '@media (prefers-reduced-motion:reduce){.neo-deco *,.neo-azotea *,html.tema-neon .btn-prin::after{animation:none!important}.neo-heli,.neo-auto{display:none}}'
     ].join('\n');
     (document.head || raiz).appendChild(st);
@@ -259,6 +268,16 @@
         var n = document.createElement('div'); n.className = 'neo-nombre'; n.setAttribute('aria-hidden', 'true');
         n.innerHTML = 'Ciudad <b>Neón</b>'; n.style.setProperty('font-family', TIT, 'important');
         esc.appendChild(n);
+        if (radio) {
+          var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'neo-radio';
+          bt.title = 'Música de fondo mientras estudias';
+          bt.style.setProperty('font-family', TIT, 'important');
+          bt.innerHTML = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tx"></span>';
+          var pintarRadio = function () { var on = radio.on(); bt.classList.toggle('on', on); bt.setAttribute('aria-pressed', on); bt.querySelector('.tx').textContent = on ? 'Radio on' : 'Radio'; };
+          bt.addEventListener('click', function (ev) { ev.stopPropagation(); radio.cambiar(); pintarRadio(); });
+          pintarRadio();
+          esc.appendChild(bt);
+        }
       }
       var gl = document.getElementById('globo');
       if (gl && gl.querySelector('.gt') && !gl.querySelector('.gi')) {
@@ -266,7 +285,7 @@
         gl.insertBefore(gi, gl.firstChild);
       }
     }
-    quitar.push(function () { document.querySelectorAll('.neo-azotea,.neo-nombre,.neo-eyebrow').forEach(function (e) { e.remove(); }); });
+    quitar.push(function () { document.querySelectorAll('.neo-azotea,.neo-nombre,.neo-eyebrow,.neo-radio').forEach(function (e) { e.remove(); }); });
 
     /* ---------- el verde limo escrito a mano en cada página pasa a rosa neón ---------- */
     function rgb(r, g, b) { return 'rgba?\\(\\s*' + r + '\\s*,\\s*' + g + '\\s*,\\s*' + b + '\\s*(?:,\\s*([\\d.]+)\\s*)?\\)'; }
@@ -332,7 +351,9 @@
     });
 
     /* ---------- sonidos de sintetizador (mismo botón de silencio de siempre) ---------- */
-    var S = window.MCSonido, M = S && S.motor, orig = {};
+    // assets/sonido.js puede cargar después que la temática (en el inicio va al final): se busca cuando hace falta
+    var S = null, M = null, orig = {};
+    function cargarS() { S = window.MCSonido || null; M = S && S.motor || null; return !!M; }
     var COLORES = [ROSA, CIAN, AMA, NAR, MOR];
     function estrellas(n) {
       for (var k = 0; k < n; k++) {
@@ -346,7 +367,9 @@
       var e = document.createElement('div'); e.className = 'neo-respeto'; e.textContent = tx; e.style.setProperty('font-family', TIT, 'important');
       document.body.appendChild(e); setTimeout(e.remove.bind(e), 1500);
     }
-    if (S && M && c.sonidos !== false) {
+    function ponerSonidos() {
+    if (!cargarS() || c.sonidos === false || Object.keys(orig).length) return;
+    {
       var nota = M.nota, soplo = M.soplo;
       // La menor con sintetizador: bajo grave y arpegio brillante
       var LA2 = 110, LA3 = 220, DO4 = 261.63, MI4 = 329.63, LA4 = 440, DO5 = 523.25, MI5 = 659.25, LA5 = 880;
@@ -381,6 +404,106 @@
       Object.keys(NUEVO).forEach(function (k) { orig[k] = S[k]; S[k] = NUEVO[k]; });
       quitar.push(function () { Object.keys(orig).forEach(function (k) { S[k] = orig[k]; }); });
     }
+    }
+    if (window.MCSonido) ponerSonidos();
+    else { document.addEventListener('DOMContentLoaded', ponerSonidos); window.addEventListener('load', ponerSonidos); }
+
+    /* ---------- Radio: música de fondo propia (synthwave suave, compuesta aquí) ----------
+       La menor → Fa → Do → Sol a 96 por minuto: bajo, colchón de acordes, arpegio con eco,
+       bombo suave y platillo. Se programa por adelantado con el reloj del audio (no se corta). */
+    var radio = (function () {
+      if (c.sonidos === false) return null;
+      var on = false, bus = null, reloj = null, prox = 0, paso = 0, mira = null;
+      try { on = localStorage.getItem(h.AMB) === '1'; } catch (e) {}
+      var BPM = 96, SEMI = 60 / BPM / 4; // una semicorchea
+      // Acordes (Hz): bajo, notas del colchón y arpegio
+      var ACORDES = [
+        { b: 55, pad: [220, 261.63, 329.63], arp: [440, 523.25, 659.25, 880, 659.25, 523.25] },        // La menor
+        { b: 43.65, pad: [174.61, 220, 261.63], arp: [349.23, 440, 523.25, 698.46, 523.25, 440] },     // Fa
+        { b: 65.41, pad: [196, 261.63, 329.63], arp: [392, 523.25, 659.25, 783.99, 659.25, 523.25] },  // Do
+        { b: 49, pad: [196, 246.94, 293.66], arp: [392, 493.88, 587.33, 783.99, 587.33, 493.88] }      // Sol
+      ];
+      // Melodía lenta encima (una nota por tiempo, 0 = silencio), 4 compases
+      var MELO = [880, 0, 783.99, 659.25, 698.46, 0, 659.25, 523.25, 659.25, 0, 783.99, 880, 783.99, 0, 587.33, 0];
+      function voz(a, f, t, dur, tipo, vol, destino, ataque) {
+        var o = a.createOscillator(), g = a.createGain();
+        o.type = tipo; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + (ataque || 0.01));
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(destino); o.start(t); o.stop(t + dur + 0.05);
+      }
+      function bombo(a, t) {
+        var o = a.createOscillator(), g = a.createGain();
+        o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.18);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.32, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+        o.connect(g); g.connect(bus.seco); o.start(t); o.stop(t + 0.32);
+      }
+      function platillo(a, t, vol) {
+        var src = a.createBufferSource(), g = a.createGain(); src.buffer = bus.ruido;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+        src.connect(bus.agudo); bus.agudo.connect(g); g.connect(bus.seco); src.start(t); src.stop(t + 0.08);
+      }
+      function programar(a, i, t) {
+        var compas = Math.floor(i / 16) % 4, s16 = i % 16, ac = ACORDES[compas];
+        // bajo: corcheas que laten
+        if (s16 % 2 === 0) voz(a, ac.b * (s16 % 8 === 6 ? 2 : 1), t, SEMI * 1.8, 'triangle', 0.22, bus.seco);
+        // colchón de acordes al inicio de cada compás
+        if (s16 === 0) ac.pad.forEach(function (f) { voz(a, f, t, SEMI * 16, 'sawtooth', 0.018, bus.suave, 0.6); voz(a, f * 1.005, t, SEMI * 16, 'triangle', 0.03, bus.suave, 0.6); });
+        // arpegio con eco
+        voz(a, ac.arp[s16 % ac.arp.length], t, SEMI * 0.9, 'square', 0.022, bus.eco);
+        // melodía (desde la segunda vuelta)
+        if (i >= 64 && s16 % 4 === 0) { var m = MELO[(compas * 4) + s16 / 4]; if (m) { voz(a, m, t, SEMI * 3.6, 'triangle', 0.06, bus.eco, 0.03); voz(a, m * 2, t, SEMI * 2, 'sine', 0.012, bus.eco); } }
+        // ritmo: bombo en 1 y 3, platillo en contratiempo
+        if (s16 % 8 === 0) bombo(a, t);
+        if (s16 % 4 === 2) platillo(a, t, 0.05);
+      }
+      function tic() {
+        var a = M && M.audio(); if (!a || !bus) return;
+        while (prox < a.currentTime + 0.25) { programar(a, paso, prox); paso++; prox += SEMI; }
+      }
+      function arrancar() {
+        if (bus || !on || !cargarS() || !S.activo) return;
+        var a = M.audio(); if (!a || a.state !== 'running') return;
+        var out = a.createGain(); out.gain.setValueAtTime(0.0001, a.currentTime); out.gain.exponentialRampToValueAtTime(0.55, a.currentTime + 2);
+        out.connect(M.salida());
+        var lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400; lp.connect(out);
+        var suave = a.createBiquadFilter(); suave.type = 'lowpass'; suave.frequency.value = 900; suave.connect(out);
+        var eco = a.createGain(), dl = a.createDelay(1), fb = a.createGain(), wet = a.createGain();
+        dl.delayTime.value = SEMI * 3; fb.gain.value = 0.35; wet.gain.value = 0.45;
+        eco.connect(lp); eco.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(lp);
+        var agudo = a.createBiquadFilter(); agudo.type = 'highpass'; agudo.frequency.value = 7000;
+        var n = Math.floor(a.sampleRate * 0.1), rb = a.createBuffer(1, n, a.sampleRate), d = rb.getChannelData(0);
+        for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+        bus = { out: out, seco: lp, suave: suave, eco: eco, agudo: agudo, ruido: rb };
+        prox = a.currentTime + 0.1; paso = 0;
+        reloj = setInterval(tic, 90); tic();
+      }
+      function parar() {
+        if (!bus) return;
+        clearInterval(reloj); reloj = null;
+        var b = bus; bus = null;
+        try { var a = b.out.context; b.out.gain.cancelScheduledValues(a.currentTime); b.out.gain.setValueAtTime(b.out.gain.value || 0.5, a.currentTime); b.out.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.8); } catch (e) {}
+        setTimeout(function () { try { b.out.disconnect(); } catch (e) {} }, 900);
+      }
+      // El navegador solo deja sonar después de un toque
+      function toque() { setTimeout(arrancar, 30); }
+      document.addEventListener('pointerdown', toque, true);
+      document.addEventListener('keydown', toque, true);
+      // El botón de silencio de siempre también apaga la radio; al volver a la pestaña sigue
+      mira = setInterval(function () { if (S && !S.activo) parar(); }, 800);
+      function oculta() { if (document.hidden) parar(); else toque(); }
+      document.addEventListener('visibilitychange', oculta);
+      quitar.push(function () { parar(); clearInterval(mira); document.removeEventListener('pointerdown', toque, true); document.removeEventListener('keydown', toque, true); document.removeEventListener('visibilitychange', oculta); });
+      return {
+        on: function () { return on; },
+        cambiar: function () {
+          on = !on;
+          try { localStorage.setItem(h.AMB, on ? '1' : '0'); } catch (e) {}
+          if (on) { if (cargarS() && !S.activo) S.cambiar(); arrancar(); } else parar();
+        }
+      };
+    })();
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', empezar); else empezar();
 
