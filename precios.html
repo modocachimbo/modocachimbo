@@ -473,9 +473,9 @@
 
   <div class="barra">
     <div class="periodo"><div role="tablist">
-      <button type="button" data-p="semanal">1 semana</button>
+      <button type="button" data-p="semanal" class="on">1 semana</button>
       <button type="button" data-p="quince">2 semanas</button>
-      <button type="button" data-p="mes" class="on">Mensual <span id="mesAhorra" hidden>AHORRA</span></button>
+      <button type="button" data-p="mes">Mensual <span id="mesAhorra" hidden>AHORRA</span></button>
       <button type="button" data-p="ciclo">3 meses <span>AHORRA</span></button>
     </div></div>
     <div class="preventa" id="preventa">
@@ -590,7 +590,7 @@
   // Vino de la Tienda → «Volver» regresa a la Tienda
   if (QS.get('de') === 'tienda') { var vb = document.querySelector('.top .mc-volver'); if (vb) vb.href = 'tienda.html'; }
   var PERTX = { semanal: 'por 1 semana', quince: 'por 2 semanas', mes: 'mensual', ciclo: 'por 3 meses' };
-  var periodo = /^(semanal|quince|mes|ciclo)$/.test(QS.get('p') || '') ? QS.get('p') : 'quince', area = QS.get('a') || 'matematica', PEDIDO = QS.get('acc');
+  var periodo = /^(semanal|quince|mes|ciclo)$/.test(QS.get('p') || '') ? QS.get('p') : 'semanal', area = QS.get('a') || 'matematica', PEDIDO = QS.get('acc');
   if (!AREAS.some(function (a) { return a[0] === area; })) area = 'matematica';
   var COLOR_X = { descarga: '#FF9600', laboratorio: '#58CC02', offline: '#CE82FF' };
   var ICO_X = {
@@ -807,7 +807,7 @@
     // Panel → Planes y precios: qué formas de venta se muestran (1 semana, 2 semanas, mensual, 3 meses)
     var PER = CFG.periodos || {}, ok = { semanal: PER.semanal !== false, quince: PER.quince !== false, mes: PER.mes !== false, ciclo: PER.ciclo === true };
     if (!ok.semanal && !ok.quince && !ok.mes && !ok.ciclo) ok.mes = true;
-    if (!ok[periodo]) periodo = ok.quince ? 'quince' : ok.semanal ? 'semanal' : ok.mes ? 'mes' : 'ciclo';
+    if (!ok[periodo]) periodo = ok.semanal ? 'semanal' : ok.quince ? 'quince' : ok.mes ? 'mes' : 'ciclo';
     var nOk = 0;
     document.querySelectorAll('.periodo button').forEach(function (b) { b.hidden = !ok[b.dataset.p]; if (ok[b.dataset.p]) nOk++; });
     document.querySelector('.periodo').hidden = nOk < 2;

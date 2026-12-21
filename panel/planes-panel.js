@@ -28,8 +28,8 @@ const PL = { v: null, cambios: false, cargado: false };
   .pl-card textarea.inp { width: 100%; resize: vertical; font-family: inherit; line-height: 1.45; font-size: 13px; }
   .pl-sec { margin-top: 16px; }
   .pl-sw { display: flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; }
-  .pl-sw input { width: 18px; height: 18px; accent-color: var(--accent); }
-  .pl-solo { margin-top: 10px; } .pl-fila { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0; } .pl-chk { font-weight: 600; }
+  .pl-sw input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+  .pl-solo { margin-top: 10px; } .pl-solo-fila { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: 10px 22px; margin: 8px 0; } .pl-solo-fila .pl-sw { white-space: nowrap; } .pl-chk { font-weight: 600; }
   .pl-fila { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) 34px; gap: 8px; margin-top: 8px; }
   .pl-fila6 { grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)) 58px 34px; }
   .pl-fila6 .pl-beta { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: var(--text-faint); }
@@ -127,9 +127,10 @@ function plOfFila(k, t, d) {
 function plOfSolo(s) {
   const ck = (g, val, txt) => `<label class="pl-sw pl-chk"><input type="checkbox" data-os="${g}" value="${val}" ${(s[g] || []).includes(val) ? 'checked' : ''}> ${txt}</label>`;
   return `<div class="pl-solo"><label class="fld">Solo para <span class="hint">nada marcado = todos</span></label>
-    <div class="pl-fila">${ck('planes', 'area', 'Amatista')}${ck('planes', 'total', 'Leyenda')}</div>
-    <div class="pl-fila">${ck('periodos', 'semanal', '1 semana')}${ck('periodos', 'quince', '2 semanas')}${ck('periodos', 'mes', 'Mensual')}${ck('periodos', 'ciclo', '3 meses')}</div>
-    <label class="pl-sw pl-chk" style="margin-top:8px"><input type="checkbox" data-o="planes" data-k="semana" ${s._semana ? 'checked' : ''}> <b>2 semanas → solo 1 semana</b> <span class="hint">sale «2 semanas» tachado y dura 7 días</span></label></div>`;
+    <div class="pl-solo-fila">${ck('planes', 'area', 'Amatista')}${ck('planes', 'total', 'Leyenda')}</div>
+    <div class="pl-solo-fila">${ck('periodos', 'semanal', '1 semana')}${ck('periodos', 'quince', '2 semanas')}${ck('periodos', 'mes', 'Mensual')}${ck('periodos', 'ciclo', '3 meses')}</div>
+    <label class="pl-sw pl-chk" style="margin-top:14px"><input type="checkbox" data-o="planes" data-k="semana" ${s._semana ? 'checked' : ''}> <b>2 semanas → solo 1 semana</b></label>
+    <p class="hint" style="margin:4px 0 0 28px">Sale «2 semanas» tachado y dura 7 días.</p></div>`;
 }
 function plOfPct(tab) {
   const v = PL.v, of = v.ofertas || {}, on = o => o && o.activa && +o.pct > 0 ? +o.pct : 0;

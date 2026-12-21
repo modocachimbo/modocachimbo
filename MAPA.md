@@ -6,7 +6,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 ## Páginas (raíz)
 - index.html — Inicio (lógica en assets/inicio.js). Sin sesión: bienvenida en una pantalla (logo + tarjeta de vidrio; PC en 2 mitades) con formulario de correo Entrar / Crear cuenta / Olvidé contraseña
 - perfil.html — Mi perfil · amigos.html — Amigos · coleccion.html — Mi colección
-- tienda.html — Tienda (diamantes, skins; Mis compras con Mi plan y aviso de renovar) · precios.html — Planes Premium (1 semana con «Pagas solo S/ X al día») · yape.html — Recarga Yape
+- tienda.html — Tienda (diamantes, skins; Mis compras con Mi plan y aviso de renovar) · precios.html — Planes Premium (abre en 1 semana, con «Pagas solo S/ X al día») · yape.html — Recarga Yape
 - descargas.html — Descargas PDF · biblioteca.html — Biblioteca
 - duelo.html — Duelos (crear, unirse, cartas) · simulacro.html — Simulacro (ranking, escáner de ficha, Ver errores)
 - clanes.html — Clanes · sala-clan.html — Sala de clan · guerra.html — Guerra de clanes
