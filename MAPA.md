@@ -142,7 +142,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/buho/ — mascota animada: buho-vivo.js (motor), escena.js/.css (pantallas inicio/final),
   buho.css (generado), *-datos.js = capas de cada skin (Nova, Astra y sus aspectos)
 - assets/laboratorio/ — datos: celula-animal.js, celula-vegetal.js, tabla-datos.js (118 elementos)
-- assets/temas/halloween.js — temática Halloween · assets/temas/neon.js — temática Ciudad Neón (ciudad de noche al atardecer, neón, palmeras, autos y helicóptero; azotea detrás del búho; letras Bungee/Permanent Marker; vista previa ?tematica=neon; en beta: solo la ve el admin que la prende en Panel → Temáticas, localStorage mc_tema_beta) · assets/temas-fijos/datos.js — Temas fijos (beta)
+- assets/temas/halloween.js — temática Halloween · assets/temas/neon.js — temática Ciudad Neón (ciudad de noche al atardecer, neón, palmeras, autos y helicóptero; azotea detrás del búho; letras Bungee/Permanent Marker; vista previa ?tematica=neon; en beta: solo la ve el admin que la prende en Panel → Temáticas, localStorage mc_tema_beta; botón «Radio» en la azotea = música de fondo propia hecha con Web Audio, guarda mc_tema_amb) · assets/temas-fijos/datos.js — Temas fijos (beta)
 
 ## Panel (panel/)
 - panel/index.html — Panel admin (menú y permisos; menú agrupado en 16 opciones con pestañas arriba #subTabs: MENU_GRUPOS) · panel/vista-alumno.html — vista previa del alumno
