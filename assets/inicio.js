@@ -285,7 +285,8 @@
   /* ---------- Escena: fechas importantes (temática + tu agenda) ---------- */
   var fechas = [], evento = null;
   var CALABAZA = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-2-3-1-6 2-7" fill="none" stroke="#3f8a1e" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="11" cy="19" rx="7.5" ry="9" fill="#e86a10"/><ellipse cx="21" cy="19" rx="7.5" ry="9" fill="#e86a10"/><ellipse cx="16" cy="19" rx="7" ry="9.6" fill="#ff8a1f"/><path d="M10 16l3 2-3 1zM22 16l-3 2 3 1zM10.5 23q5.5 4 11 0l-2 1-1.5-1.5-2 1.5-2-1.5-1.5 1.5z" fill="#3a1500"/></svg>';
-  var EVENTOS = { halloween: { nombre: 'Halloween', ico: CALABAZA, cls: 'f-hallo', emoji: '' } };
+  var EDIFICIO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 29V11l7-4v22zM12 29V4l9 4v21zM21 29V14l6 3v12z" fill="#2a0f4a" stroke="#FF2D95" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 10h2M14.5 14h2M14.5 18h2M14.5 22h2M7.5 15h2M7.5 19h2M23 19h2M23 23h2" stroke="#2EE6FF" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var EVENTOS = { halloween: { nombre: 'Halloween', ico: CALABAZA, cls: 'f-hallo', emoji: '' }, neon: { nombre: 'Ciudad Neón', ico: EDIFICIO, cls: 'f-neon', emoji: '' } };
   function hoyLima() {
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); }
   }
