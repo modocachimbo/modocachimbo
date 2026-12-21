@@ -157,9 +157,23 @@ html[data-modo="claro"] .mcn-av { background: #fff; border-color: #16A82B; }
 .mcn-cnom .mcn-crg.of { --rg: var(--n-l); padding-left: 8px; }
 html[data-modo="claro"] .mcn-cnom .mcn-crg { color: color-mix(in srgb, var(--rg) 45%, #13322C); background: color-mix(in srgb, var(--rg) 18%, #fff); }
 .mcn-burb p { color: var(--n-t); font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
-.mcn-cdat small { display: block; padding: 3px 12px 0; color: var(--n-d); font-weight: 700; font-size: 12px; }
-.mcn-cborrar { border: 0; background: none; padding: 0; color: var(--n-d); font: 900 12px Nunito, sans-serif; cursor: pointer; }
+/* Pie del comentario: hace cuánto · Me gusta · Borrar (y el selector de reacciones, como en la publicación) */
+.mcn-cpie { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px; padding: 4px 12px 0; color: var(--n-d); font-weight: 700; font-size: 12px; }
+.mcn-kr, .mcn-cborrar { border: 0; background: none; padding: 0; color: var(--n-d); font: 900 12.5px Nunito, sans-serif; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.mcn-kr:hover { color: var(--n-t); text-decoration: underline; }
+.mcn-kr.on { color: var(--rc, var(--n-azul)); }
 .mcn-cborrar:hover { color: #FF4B4B; text-decoration: underline; }
+.mcn-cpie .mcn-elegir { left: 4px; bottom: calc(100% + 2px); padding: 4px 6px; }
+.mcn .mcn-cpie .mcn-elegir button { width: 36px; height: 36px; padding: 2px; }
+/* Reacciones que tiene el comentario: íconos en la esquina de la burbuja */
+.mcn-bw { position: relative; display: inline-block; max-width: 100%; }
+.mcn-kc { position: absolute; right: -10px; bottom: -11px; display: flex; align-items: center; gap: 3px; padding: 2px 6px 2px 2px; border-radius: 99px; background: var(--n-s); border: 1.5px solid var(--n-b);
+  box-shadow: 0 2px 6px rgba(0,0,0,.18); color: var(--n-d); font: 900 12px Nunito, sans-serif; z-index: 1; }
+.mcn-kc:empty { display: none; }
+.mcn-kc .mcn-emo i { width: 17px; height: 17px; border-width: 1.5px; margin-left: -5px; }
+.mcn-kc .mcn-emo i:first-child { margin-left: 0; }
+.mcn-kc:not(:has(b)) { padding-right: 2px; }
+.mcn-com.con-r .mcn-bw { margin-bottom: 9px; margin-right: 12px; }
 .mcn-cesc { display: flex; gap: 9px; align-items: flex-end; margin-top: 12px; }
 .mcn-cinp { flex: 1; min-width: 0; resize: none; min-height: 40px; max-height: 160px; padding: 9px 14px; border-radius: 20px; border: 2px solid var(--n-b); background: var(--n-s2); color: var(--n-t); font: 600 14.5px/1.4 Nunito, sans-serif; outline: none; }
 .mcn-cinp:focus { border-color: var(--n-l); }
