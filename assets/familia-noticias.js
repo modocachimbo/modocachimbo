@@ -134,8 +134,9 @@
   function elegir() { return '<div class="mcn-elegir" role="toolbar" aria-label="Reacciones">' + REAC.map(function (r) { return '<button type="button" data-r="' + r[0] + '" aria-label="' + r[2] + '">' + r[1] + '<span>' + r[2] + '</span></button>'; }).join('') + '</div>'; }
   function comentario(k) {
     var rg = k.admin ? null : rangoDe(k.xp_semana), cod = !k.admin && k.codigo && conSesion() ? k.codigo : '';
-    var nom = '<b' + (cod ? ' data-jug="' + esc(cod) + '" role="button" tabindex="0" aria-label="Ver el perfil de ' + esc(k.apodo || 'este alumno') + '"' : '') + '>' + esc(k.apodo || 'Cachimbo') + (k.admin ? ' ' + ICO.check : '') + '</b>';
-    var sub = k.admin ? '<small class="mcn-crg of">Oficial</small>' : rg ? '<small class="mcn-crg" style="--rg:' + rg.c + '">' + rg.img + esc(rg.nom) + '</small>' : '';
+    var nom = '<b' + (cod ? ' data-jug="' + esc(cod) + '" role="button" tabindex="0" aria-label="Ver el perfil de ' + esc(k.apodo || 'este alumno') + '"' : '') + '>' + esc(k.apodo || 'Cachimbo') + (k.admin || k.ayudante ? ' ' + ICO.check : '') + '</b>';
+    // Modo Cachimbo y los ayudantes llevan la palomita de verificado (sin «Oficial»)
+    var sub = k.admin ? '' : rg ? '<small class="mcn-crg" style="--rg:' + rg.c + '">' + rg.img + esc(rg.nom) + '</small>' : '';
     return '<div class="mcn-com' + (k.admin ? ' oficial' : '') + (k.yo ? ' mio' : '') + (totalK(k) ? ' con-r' : '') + '" data-k="' + esc(k.id) + '">' + fotoDe(k) + '<div class="mcn-cdat"><div class="mcn-bw"><div class="mcn-burb"><div class="mcn-cnom">' + nom + sub + '</div>' +
       '<p>' + esc(k.texto).replace(/\n/g, '<br>') + '</p></div><span class="mcn-kc">' + insigniaCom(k) + '</span></div>' +
       '<div class="mcn-cpie"><span>' + esc(hace(k.creado)) + '</span>' + botonReacCom(k) + (k.puedo_borrar ? '<button type="button" class="mcn-cborrar">Borrar</button>' : '') + elegir() + '</div></div></div>';
