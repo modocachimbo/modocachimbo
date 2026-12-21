@@ -1,8 +1,8 @@
 /* =========================================================
    Modo Cachimbo · Temática «Ciudad Neón»
-   Ciudad de noche al atardecer: cielo rosa y naranja, sol de
-   rayas, edificios con ventanas prendidas, palmeras, letreros
-   de neón, autos que pasan y un helicóptero con su reflector.
+   Colores de noche al atardecer en toda la web (rosa neón, cian,
+   naranja). La ciudad (sol de rayas, edificios lejanos, palmeras,
+   letreros de neón y autos) va solo detrás del búho del inicio.
    La carga assets/tema.js solo cuando Ciudad Neón está activa.
    Vista previa: cualquier página con ?tematica=neon
    ========================================================= */
@@ -83,43 +83,11 @@
       // Flashcards: reverso de atardecer
       'html.tema-neon .carta .reverso{background:linear-gradient(160deg,' + ROSA + ',' + NAR + ')!important;border-color:' + ROSA_D + '!important;border-bottom-color:' + ROSA_D + '!important;color:#fff!important}',
 
-      /* --- ciudad de fondo (detrás de todo) --- */
-      '.neo-deco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}',
-      '.neo-estrellas{position:absolute;left:0;right:0;top:0;height:45vh;opacity:.8;background-image:radial-gradient(1.3px 1.3px at 8% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 6%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 37% 20%,#ffd9f0 50%,transparent 51%),radial-gradient(1px 1px at 52% 9%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 66% 24%,#d9f9ff 50%,transparent 51%),radial-gradient(1px 1px at 79% 5%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 91% 17%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 15% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 58% 33%,#fff 50%,transparent 51%);animation:neoCentella 5s ease-in-out infinite}',
-      '@keyframes neoCentella{50%{opacity:.45}}',
-      '.neo-ciudad{position:absolute;left:0;right:0;bottom:0;height:clamp(210px,46vh,460px)}',
-      '.neo-ciudad svg{position:absolute;left:50%;bottom:0;height:100%;width:auto;min-width:100%;transform:translateX(-50%)}',
-      '.neo-ciudad .v{animation:neoVentana 4s steps(1) infinite}',
-      '.neo-ciudad .v.b{animation-delay:-1.5s;animation-duration:6s}.neo-ciudad .v.c{animation-delay:-3s;animation-duration:7.5s}',
+      // Animaciones de la ciudad detrás del búho
       '@keyframes neoVentana{0%,100%{opacity:.9}40%{opacity:.25}55%{opacity:.9}}',
-      '.neo-ciudad .luz-roja{animation:neoRoja 1.6s steps(1) infinite}',
       '@keyframes neoRoja{0%,100%{opacity:1}50%{opacity:.15}}',
-      '.neo-ciudad .letrero{animation:neoParpadeo 6s linear infinite}',
-      '.neo-ciudad .letrero.b{animation-duration:8.5s;animation-delay:-3s}',
       '@keyframes neoParpadeo{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.25}}',
-      '.neo-ciudad .palma{transform-box:fill-box;transform-origin:50% 100%;animation:neoPalma 6s ease-in-out infinite}',
-      '.neo-ciudad .palma.b{animation-delay:-2s;animation-duration:7s}',
       '@keyframes neoPalma{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg)}}',
-      // Autos que pasan por la avenida (luces delanteras y traseras)
-      '.neo-auto{position:absolute;bottom:clamp(10px,2.2vh,22px);left:0;width:46px;height:6px;animation:neoAuto 9s linear infinite}',
-      '.neo-auto::before,.neo-auto::after{content:"";position:absolute;top:0;width:6px;height:5px;border-radius:3px}',
-      '.neo-auto.ida::before{right:0;background:#fff6d8;box-shadow:0 0 10px 3px rgba(255,240,190,.8),24px 0 30px 8px rgba(255,240,190,.25)}',
-      '.neo-auto.ida::after{left:0;background:#ff3b4f;box-shadow:0 0 8px 2px rgba(255,50,70,.7)}',
-      '.neo-auto.vuelta{bottom:clamp(20px,3.6vh,34px);animation-name:neoVuelta;animation-duration:11s}',
-      '.neo-auto.vuelta::before{left:0;background:#fff6d8;box-shadow:0 0 10px 3px rgba(255,240,190,.8),-24px 0 30px 8px rgba(255,240,190,.25)}',
-      '.neo-auto.vuelta::after{right:0;background:#ff3b4f;box-shadow:0 0 8px 2px rgba(255,50,70,.7)}',
-      '@keyframes neoAuto{from{transform:translateX(-80px)}to{transform:translateX(110vw)}}',
-      '@keyframes neoVuelta{from{transform:translateX(110vw)}to{transform:translateX(-80px)}}',
-      // Helicóptero con reflector que cruza el cielo
-      '.neo-heli{position:absolute;top:13vh;left:0;width:64px;animation:neoHeli 38s linear infinite}',
-      '.neo-heli svg{display:block;width:100%;overflow:visible}',
-      '.neo-heli .aspa{transform-box:fill-box;transform-origin:50% 50%;animation:neoAspa .18s linear infinite}',
-      '@keyframes neoAspa{50%{transform:scaleX(.15)}}',
-      '.neo-heli .haz{position:absolute;left:18px;top:22px;width:150px;height:46vh;transform-origin:50% 0;translate:-50% 0;background:linear-gradient(180deg,rgba(220,250,255,.32),rgba(220,250,255,.05) 70%,transparent);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:neoHaz 7s ease-in-out infinite}',
-      '@keyframes neoHaz{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-16deg)}}',
-      '.neo-heli .foco{animation:neoRoja 1s steps(1) infinite}',
-      '@keyframes neoHeli{0%{transform:translateX(-120px)}100%{transform:translateX(112vw)}}',
-      '@media (max-width:560px){.neo-ciudad{height:32vh}.neo-ciudad svg{transform:translateX(-58%)}.neo-heli{width:46px;top:9vh}.neo-heli .haz{width:100px;height:34vh}}',
 
       /* --- inicio: azotea de la ciudad detrás del búho --- */
       'html.tema-neon .escena{background:radial-gradient(60% 34% at 50% 78%,rgba(255,120,60,.55),transparent 70%),linear-gradient(180deg,#0d0728 0%,#2a1050 40%,#7a1f63 66%,#ff6a3d 84%,#ffb347 100%)!important;border-color:rgba(255,45,149,.35)!important;box-shadow:0 0 0 1px rgba(46,230,255,.08),0 20px 60px -30px rgba(255,45,149,.6)}',
@@ -131,6 +99,8 @@
       '.neo-azotea .v{animation:neoVentana 4s steps(1) infinite}.neo-azotea .v.b{animation-delay:-1.5s;animation-duration:6s}.neo-azotea .v.c{animation-delay:-3s;animation-duration:7.5s}',
       '.neo-azotea .letrero{animation:neoParpadeo 6s linear infinite}.neo-azotea .letrero.b{animation-duration:8.5s;animation-delay:-3s}',
       '.neo-azotea .luz-roja{animation:neoRoja 1.6s steps(1) infinite}',
+      '.neo-azotea .neo-autos .ida{animation:neoAutoI 7s linear infinite}.neo-azotea .neo-autos .vuelta{animation:neoAutoV 9s linear infinite;animation-delay:-3s}',
+      '@keyframes neoAutoI{from{transform:translateX(-20px)}to{transform:translateX(420px)}}@keyframes neoAutoV{from{transform:translateX(420px)}to{transform:translateX(-20px)}}',
       '.neo-azotea .palma{transform-box:fill-box;transform-origin:50% 100%;animation:neoPalma 6s ease-in-out infinite}.neo-azotea .palma.b{animation-delay:-2s}',
       '.neo-nombre{position:absolute;left:50%;bottom:4.5%;translate:-50% 0;z-index:2;padding:6px 14px 5px;border-radius:10px;background:rgba(10,4,26,.82);border:2px solid ' + ROSA + ';color:#fff;font:400 13px/1.1 ' + TIT + ';letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 16px rgba(255,45,149,.55),inset 0 0 10px rgba(255,45,149,.35);text-shadow:0 0 8px rgba(255,45,149,.9)}',
       '.neo-nombre b{font-weight:400;color:' + CIAN + ';text-shadow:0 0 8px rgba(46,230,255,.9)}',
@@ -157,8 +127,8 @@
       '.neo-respeto{position:fixed;z-index:9999;pointer-events:none;left:50%;top:38%;translate:-50% 0;font:400 26px/1 ' + TIT + ';color:' + AMA + ';-webkit-text-stroke:1.5px #3a1000;paint-order:stroke fill;text-shadow:0 0 14px rgba(255,210,63,.85),0 4px 0 #7a3a00;white-space:nowrap;animation:neoRespeto 1.4s ease-out forwards}',
       '@keyframes neoRespeto{0%{transform:scale(.4);opacity:0}20%{transform:scale(1.15);opacity:1}35%{transform:scale(1)}100%{transform:translateY(-90px);opacity:0}}',
       // Algunas páginas fijan la letra de todo con !important: los letreros conservan la suya
-      '.neo-deco text,.neo-azotea text,.neo-nombre,.neo-respeto,.neo-radio{font-family:' + TIT + '!important}.neo-eyebrow{font-family:' + MANO + '!important}',
-      '@media (prefers-reduced-motion:reduce){.neo-deco *,.neo-azotea *,html.tema-neon .btn-prin::after{animation:none!important}.neo-heli,.neo-auto{display:none}}'
+      '.neo-azotea text,.neo-nombre,.neo-respeto,.neo-radio{font-family:' + TIT + '!important}.neo-eyebrow{font-family:' + MANO + '!important}',
+      '@media (prefers-reduced-motion:reduce){.neo-azotea *,html.tema-neon .btn-prin::after{animation:none!important}}'
     ].join('\n');
     (document.head || raiz).appendChild(st);
     quitar.push(function () { st.remove(); });
@@ -202,52 +172,31 @@
         '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#' + id + 'G)" mask="url(#' + id + 'M)"/>';
     }
 
-    var CIUDAD = '<svg viewBox="0 0 1600 440" preserveAspectRatio="xMidYMax slice">' +
-      sol(800, 300, 150, 'neoSol') +
-      // edificios lejanos y cercanos
-      '<g opacity=".9">' + edificios(0, 1600, 392, [70, 200], '#2c1252', true) + '</g>' +
-      '<g>' + edificios(20, 1600, 410, [40, 150], '#150828', true, 'rgba(255,45,149,.18)') + '</g>' +
-      // torre con letrero vertical de neón
-      '<g><rect x="1180" y="110" width="84" height="300" fill="#12061f" stroke="rgba(46,230,255,.35)" stroke-width="1.5"/><rect x="1218" y="70" width="8" height="40" fill="#12061f"/><circle class="luz-roja" cx="1222" cy="68" r="4" fill="#ff3b4f"/>' +
-        '<g class="letrero"><rect x="1150" y="140" width="34" height="200" rx="6" fill="#0a0418" stroke="' + ROSA + '" stroke-width="3" style="filter:drop-shadow(0 0 6px ' + ROSA + ')"/>' +
-        '<text x="1167" y="152" fill="#FFC1E3" font-size="22" text-anchor="middle" style="font-family:Bungee,Nunito,sans-serif!important;filter:drop-shadow(0 0 5px ' + ROSA + ')"><tspan style="font-family:Bungee,Nunito,sans-serif!important" x="1167" dy="20">H</tspan><tspan style="font-family:Bungee,Nunito,sans-serif!important" x="1167" dy="26">O</tspan><tspan style="font-family:Bungee,Nunito,sans-serif!important" x="1167" dy="26">T</tspan><tspan style="font-family:Bungee,Nunito,sans-serif!important" x="1167" dy="26">E</tspan><tspan style="font-family:Bungee,Nunito,sans-serif!important" x="1167" dy="26">L</tspan></text></g></g>' +
-      '<g class="letrero b"><rect x="300" y="250" width="120" height="44" rx="8" fill="#0a0418" stroke="' + CIAN + '" stroke-width="3" style="filter:drop-shadow(0 0 6px ' + CIAN + ')"/>' +
-        '<text x="360" y="281" fill="#D7FAFF" font-size="24" text-anchor="middle" style="font-family:Bungee,Nunito,sans-serif!important;filter:drop-shadow(0 0 5px ' + CIAN + ')">24H</text></g>' +
-      // avenida
-      '<path d="M0 440V404h1600v36z" fill="#07030f"/><path d="M0 404h1600" stroke="' + ROSA + '" stroke-width="2" opacity=".55"/>' +
-      '<path d="M0 424h1600" stroke="#FFD23F" stroke-width="2" stroke-dasharray="26 22" opacity=".35"/>' +
-      // palmeras delante
-      palma(120, 412, 230, '', '#08030f') + palma(250, 412, 170, 'b', '#08030f') + palma(1400, 412, 240, 'b', '#08030f') + palma(1520, 412, 180, '', '#08030f') + palma(640, 412, 120, '', '#0b0516') +
-      '</svg>';
-
+    // La ciudad queda lejos, detrás del búho: sol grande, edificios bajos entre neblina rosa,
+    // una avenida con autos que pasan y la azotea en primer plano
     var AZOTEA = '<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice">' +
-      sol(200, 262, 66, 'neoSolE') +
-      '<g opacity=".95">' + edificios(-10, 410, 300, [40, 130], '#2c1252', true) + '</g>' +
-      // letrero de neón en un edificio de la izquierda
-      '<g class="letrero"><rect x="44" y="200" width="92" height="28" rx="7" fill="#0a0418" stroke="' + ROSA + '" stroke-width="2.5" style="filter:drop-shadow(0 0 5px ' + ROSA + ')"/>' +
-        '<text x="90" y="219.5" fill="#FFC1E3" font-size="12" text-anchor="middle" style="font-family:Bungee,Nunito,sans-serif!important;filter:drop-shadow(0 0 4px ' + ROSA + ')">ESTUDIA</text></g>' +
-      palma(28, 306, 150, '', '#0b0418') + palma(364, 306, 130, 'b', '#0b0418') +
-      // azotea: piso con borde de neón, baranda y aire acondicionado
-      '<path d="M0 400V302h400v98z" fill="#140827"/><path d="M0 302h400" stroke="' + ROSA + '" stroke-width="2.5" style="filter:drop-shadow(0 0 4px ' + ROSA + ')"/>' +
-      '<g stroke="#2a1450" stroke-width="2.4"><path d="M0 282h120M280 282h120"/><path d="M8 282v20M38 282v20M68 282v20M98 282v20M302 282v20M332 282v20M362 282v20M392 282v20"/></g>' +
-      '<g><rect x="300" y="312" width="58" height="34" rx="3" fill="#221040" stroke="#3a2066"/><circle cx="329" cy="329" r="11" fill="none" stroke="#3a2066" stroke-width="3"/><path d="M329 318v22M318 329h22" stroke="#3a2066" stroke-width="2"/></g>' +
-      '<g><rect x="40" y="318" width="44" height="22" rx="3" fill="#221040" stroke="#3a2066"/><path d="M46 326h32M46 332h32" stroke="#3a2066" stroke-width="2"/></g>' +
-      '<ellipse cx="200" cy="312" rx="80" ry="8" fill="' + ROSA + '" opacity=".14"/>' +
+      '<defs><linearGradient id="neoBruma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A3D" stop-opacity="0"/><stop offset="1" stop-color="#FF6A9A" stop-opacity=".45"/></linearGradient></defs>' +
+      sol(200, 250, 74, 'neoSolE') +
+      // edificios muy lejanos (casi siluetas) y luego los lejanos con ventanitas
+      '<g opacity=".55">' + edificios(-10, 410, 268, [14, 52], '#6a2a7a', false) + '</g>' +
+      '<rect x="0" y="210" width="400" height="60" fill="url(#neoBruma)"/>' +
+      '<g opacity=".9">' + edificios(-6, 410, 274, [10, 40], '#3a1660', true) + '</g>' +
+      // torre lejana con letrero
+      '<rect x="292" y="198" width="22" height="76" fill="#2c1252"/><rect x="302" y="186" width="2" height="12" fill="#2c1252"/><circle class="luz-roja" cx="303" cy="185" r="1.6" fill="#ff3b4f"/>' +
+      '<g class="letrero"><rect x="62" y="226" width="58" height="17" rx="4" fill="#0a0418" stroke="' + ROSA + '" stroke-width="1.6" style="filter:drop-shadow(0 0 4px ' + ROSA + ')"/>' +
+        '<text x="91" y="238.5" fill="#FFC1E3" font-size="8" text-anchor="middle" style="font-family:Bungee,Nunito,sans-serif!important">ESTUDIA</text></g>' +
+      '<g class="letrero b"><rect x="286" y="208" width="34" height="13" rx="3" fill="#0a0418" stroke="' + CIAN + '" stroke-width="1.4" style="filter:drop-shadow(0 0 4px ' + CIAN + ')"/>' +
+        '<text x="303" y="217.6" fill="#D7FAFF" font-size="7" text-anchor="middle" style="font-family:Bungee,Nunito,sans-serif!important">24H</text></g>' +
+      // avenida lejana con luces de autos
+      '<rect x="0" y="274" width="400" height="8" fill="#1a0a30"/><path d="M0 278h400" stroke="' + AMA + '" stroke-width=".8" stroke-dasharray="8 7" opacity=".4"/>' +
+      '<g class="neo-autos"><g class="ida"><circle cx="0" cy="276.4" r="1.3" fill="#fff6d8"/><circle cx="-7" cy="276.4" r="1.1" fill="#ff3b4f"/></g>' +
+        '<g class="vuelta"><circle cx="0" cy="279.6" r="1.3" fill="#fff6d8"/><circle cx="7" cy="279.6" r="1.1" fill="#ff3b4f"/></g></g>' +
+      palma(26, 300, 120, '', '#0b0418') + palma(372, 300, 104, 'b', '#0b0418') +
+      // azotea: piso con borde de neón y baranda
+      '<path d="M0 400V300h400v100z" fill="#140827"/><path d="M0 300h400" stroke="' + ROSA + '" stroke-width="2.5" style="filter:drop-shadow(0 0 4px ' + ROSA + ')"/>' +
+      '<g stroke="#2a1450" stroke-width="2.2"><path d="M0 284h110M290 284h110"/><path d="M8 284v16M36 284v16M64 284v16M92 284v16M308 284v16M336 284v16M364 284v16M392 284v16"/></g>' +
+      '<ellipse cx="200" cy="310" rx="90" ry="9" fill="' + ROSA + '" opacity=".14"/>' +
       '</svg>';
-
-    var HELI = '<svg viewBox="0 0 64 30" aria-hidden="true"><rect class="aspa" x="6" y="1" width="52" height="2.4" rx="1.2" fill="#2a1450"/><path d="M31 3v5" stroke="#1a0b30" stroke-width="2"/>' +
-      '<path d="M14 16q0-8 12-8h10q8 0 10 8v4q0 4-6 4H20q-6 0-6-4z" fill="#140827"/><path d="M36 10q7 0 9 6h-9z" fill="#2EE6FF" opacity=".55"/><path d="M14 15H2l-1-4h3l3 3h7z" fill="#140827"/>' +
-      '<path d="M20 26h22M24 24v2M38 24v2" stroke="#140827" stroke-width="2"/><circle class="foco" cx="44" cy="20" r="1.6" fill="#ff3b4f"/></svg>';
-
-    var deco = document.createElement('div'); deco.className = 'neo-deco'; deco.setAttribute('aria-hidden', 'true');
-    deco.innerHTML = '<div class="neo-estrellas"></div>' +
-      '<div class="neo-heli"><div class="haz"></div>' + HELI + '</div>' +
-      '<div class="neo-ciudad">' + CIUDAD + '</div>' +
-      '<i class="neo-auto ida"></i><i class="neo-auto ida" style="animation-delay:-4.5s;animation-duration:7s"></i>' +
-      '<i class="neo-auto vuelta" style="animation-delay:-2s"></i><i class="neo-auto vuelta" style="animation-delay:-7s;animation-duration:13s"></i>';
-    function ponerDeco() { if (document.body && !deco.parentNode) document.body.insertBefore(deco, document.body.firstChild); }
-    if (document.body) ponerDeco(); else document.addEventListener('DOMContentLoaded', ponerDeco);
-    quitar.push(function () { deco.remove(); });
 
     /* ---------- búho dibujado con gafas de sol ---------- */
     function gafas() {
