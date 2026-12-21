@@ -6,6 +6,8 @@
    - Pasada la fecha final, la web vuelve sola al diseño de siempre.
    - Vista previa: cualquier página con ?tematica=halloween (o ?tematica=ninguna
      para salir). Se recuerda en esta pestaña.
+   - Beta para admins: localStorage mc_tema_beta = 'neon' (lo pone el panel) la muestra
+     solo en ese navegador, aunque la temática general sea otra.
    Lo carga assets/app.js en todas las páginas, menos el panel.
    El dibujo de cada temática está aparte (assets/temas/<tema>.js) y solo se
    descarga cuando esa temática está activa.
@@ -46,6 +48,11 @@
     s.onload = function () { if (MCTemas[t]) listo(MCTemas[t]); };
     document.head.appendChild(s);
   }
+
+  // Beta solo para admins: Panel → Temáticas → «Probar en mi cuenta» guarda la temática en
+  // este navegador (mc_tema_beta) y la ve solo quien la prendió; los alumnos siguen igual
+  var beta = null; try { beta = localStorage.getItem('mc_tema_beta'); } catch (e) {}
+  if (!vista && beta && TEMAS[beta]) vista = { tema: beta, fin: null, mensaje: null, sonidos: true };
 
   if (vista) poner(vista);
   else {
