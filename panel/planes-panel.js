@@ -29,7 +29,7 @@ const PL = { v: null, cambios: false, cargado: false };
   .pl-sec { margin-top: 16px; }
   .pl-sw { display: flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; }
   .pl-sw input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
-  .pl-solo { margin-top: 10px; } .pl-solo-fila { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 6px 0; } .pl-solo-fila .pl-sw { white-space: nowrap; } .pl-chk { font-weight: 600; }
+  .pl-solo { margin-top: 10px; } .pl-solo-fila { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: 10px 22px; margin: 8px 0; } .pl-solo-fila .pl-sw { white-space: nowrap; } .pl-chk { font-weight: 600; }
   .pl-fila { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) 34px; gap: 8px; margin-top: 8px; }
   .pl-fila6 { grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)) 58px 34px; }
   .pl-fila6 .pl-beta { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: var(--text-faint); }
