@@ -5,7 +5,8 @@
    - Se lee con familia_noticias_lista, se reacciona con
      familia_reaccionar y se comenta con familia_comentar /
      familia_comentarios_ver / familia_comentario_borrar
-     (supabase/207-familia-noticias.sql).
+     (supabase/207-familia-noticias.sql). A los comentarios también se
+     reacciona, con familia_comentario_reaccionar (supabase/209).
    - window.MCNoticias.tarjeta(n) arma una publicación (el panel la
      usa para su vista previa); MCNoticias.iniciar(caja) arma la pestaña.
    Estilos: assets/familia-noticias.css
@@ -117,12 +118,26 @@
     if (window.MCTarjeta && MCTarjeta.foto) return MCTarjeta.foto(x, 'mcn-cft');
     return k.foto ? '<img class="mcn-cav" src="' + esc(k.foto) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<span class="mcn-cav">' + inicial(k.apodo) + '</span>';
   }
+  // Reacciones de un comentario (como Facebook): sus íconos junto a la burbuja y «Me gusta» abajo
+  function totalK(k) { var t = 0, r = k.reacciones || {}; for (var x in r) t += +r[x] || 0; return t; }
+  function insigniaCom(k) {
+    var r = k.reacciones || {}, t = totalK(k);
+    if (!t) return '';
+    var top = Object.keys(r).filter(function (x) { return r[x] > 0 && REAC_DE[x]; }).sort(function (a, b) { return r[b] - r[a]; }).slice(0, 3);
+    return '<span class="mcn-emo">' + top.map(function (x) { return '<i>' + REAC_DE[x][1] + '</i>'; }).join('') + '</span>' + (t > 1 ? '<b>' + t.toLocaleString('es-PE') + '</b>' : '');
+  }
+  function botonReacCom(k) {
+    var r = k.mia && REAC_DE[k.mia];
+    return '<button type="button" class="mcn-kr' + (r ? ' on' : '') + '"' + (r ? ' style="--rc:' + r[3] + '"' : '') + ' aria-label="' + (r ? 'Quitar reacción' : 'Me gusta este comentario') + '">' + (r ? r[2] : 'Me gusta') + '</button>';
+  }
+  function elegir() { return '<div class="mcn-elegir" role="toolbar" aria-label="Reacciones">' + REAC.map(function (r) { return '<button type="button" data-r="' + r[0] + '" aria-label="' + r[2] + '">' + r[1] + '<span>' + r[2] + '</span></button>'; }).join('') + '</div>'; }
   function comentario(k) {
     var rg = k.admin ? null : rangoDe(k.xp_semana), cod = !k.admin && k.codigo && conSesion() ? k.codigo : '';
     var nom = '<b' + (cod ? ' data-jug="' + esc(cod) + '" role="button" tabindex="0" aria-label="Ver el perfil de ' + esc(k.apodo || 'este alumno') + '"' : '') + '>' + esc(k.apodo || 'Cachimbo') + (k.admin ? ' ' + ICO.check : '') + '</b>';
     var sub = k.admin ? '<small class="mcn-crg of">Oficial</small>' : rg ? '<small class="mcn-crg" style="--rg:' + rg.c + '">' + rg.img + esc(rg.nom) + '</small>' : '';
-    return '<div class="mcn-com' + (k.admin ? ' oficial' : '') + (k.yo ? ' mio' : '') + '" data-k="' + esc(k.id) + '">' + fotoDe(k) + '<div class="mcn-cdat"><div class="mcn-burb"><div class="mcn-cnom">' + nom + sub + '</div>' +
-      '<p>' + esc(k.texto).replace(/\n/g, '<br>') + '</p></div><small>' + esc(hace(k.creado)) + (k.puedo_borrar ? ' · <button type="button" class="mcn-cborrar">Borrar</button>' : '') + '</small></div></div>';
+    return '<div class="mcn-com' + (k.admin ? ' oficial' : '') + (k.yo ? ' mio' : '') + (totalK(k) ? ' con-r' : '') + '" data-k="' + esc(k.id) + '">' + fotoDe(k) + '<div class="mcn-cdat"><div class="mcn-bw"><div class="mcn-burb"><div class="mcn-cnom">' + nom + sub + '</div>' +
+      '<p>' + esc(k.texto).replace(/\n/g, '<br>') + '</p></div><span class="mcn-kc">' + insigniaCom(k) + '</span></div>' +
+      '<div class="mcn-cpie"><span>' + esc(hace(k.creado)) + '</span>' + botonReacCom(k) + (k.puedo_borrar ? '<button type="button" class="mcn-cborrar">Borrar</button>' : '') + elegir() + '</div></div></div>';
   }
   function botonReac(n) {
     var r = n.mia && REAC_DE[n.mia];
@@ -211,7 +226,7 @@
       (enl ? '<a class="mcn-btn" href="' + esc(enl) + '"' + (/^https:/.test(enl) ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(n.boton || 'Ver más') + ICO.flecha + '</a>' : '') +
       '<div class="mcn-cuenta">' + filaCuenta(n) + '</div>' +
       '<div class="mcn-acc">' + botonReac(n) + '<button type="button" class="mcn-bcom">' + ICO.comentar + 'Comentar</button><button type="button" class="mcn-comp">' + ICO.compartir + 'Compartir</button>' +
-        '<div class="mcn-elegir" role="toolbar" aria-label="Reacciones">' + REAC.map(function (r) { return '<button type="button" data-r="' + r[0] + '" aria-label="' + r[2] + '">' + r[1] + '<span>' + r[2] + '</span></button>'; }).join('') + '</div>' +
+        elegir() +
       '</div>' +
       '<div class="mcn-coms" hidden></div>' +
     '</article>';
@@ -313,8 +328,13 @@
       if (mas) { var t = mas.previousElementSibling; t.classList.remove('corto'); mas.remove(); return; }
       var post = e.target.closest('.mcn-post'); if (!post) return;
       var n = porId(post.getAttribute('data-id')); if (!n) return;
-      var r = e.target.closest('.mcn-elegir [data-r]');
+      var r = e.target.closest('.mcn-elegir [data-r]'), kel = e.target.closest('.mcn-com');
+      if (r && kel) { cerrarElegir(); reaccionarCom(kel, r.getAttribute('data-r')); return; }
       if (r) { cerrarElegir(); reaccionar(post, n, r.getAttribute('data-r')); return; }
+      if (kel && e.target.closest('.mcn-kr')) {
+        if (largo) { largo = false; return; }
+        var k0 = COMS[kel.getAttribute('data-k')]; if (k0) reaccionarCom(kel, k0.mia ? '' : 'gusta'); return;
+      }
       if (e.target.closest('.mcn-r')) {
         if (largo) { largo = false; return; }
         reaccionar(post, n, n.mia ? '' : 'gusta'); return;
@@ -354,7 +374,8 @@
     }, true);
 
     // ---------- Comentarios ----------
-    var miFoto = null;
+    var miFoto = null, COMS = {};
+    function guardarComs(d) { (d || []).forEach(function (k) { if (k && k.id != null) COMS[k.id] = k; }); }
     function miAvatar() {
       if (window.MCTarjeta && MCTarjeta.foto) { var u0 = MCAuth.usuario && MCAuth.usuario(), m0 = (u0 && u0.user_metadata) || {}; return MCTarjeta.foto({ yo: true, apodo: m0.full_name || m0.name || '' }, 'mcn-cft'); }
       if (miFoto) return miFoto;
@@ -383,7 +404,7 @@
       var mas = l.querySelector('.mcn-cmas'), primero = l.querySelector('.mcn-com');
       if (mas) { mas.disabled = true; mas.textContent = 'Cargando…'; }
       rpc('familia_comentarios_ver', { p_noticia: n.id, p_antes: antes && primero ? +primero.getAttribute('data-k') : null }).then(function (d) {
-        d = (d || []).slice().reverse();
+        d = (d || []).slice().reverse(); guardarComs(d);
         var html = d.map(comentario).join('');
         if (mas) mas.remove();
         var esp = l.querySelector('.mcn-cesp'); if (esp) esp.remove();
@@ -401,6 +422,7 @@
       if (!window.MCAuth || !MCAuth.usuario()) { aviso('Ingresa a tu cuenta para comentar'); if (window.MCAuth) MCAuth.abrirIngreso(); return; }
       t.readOnly = true; b.disabled = true;
       rpc('familia_comentar', { p_noticia: n.id, p_texto: txt }).then(function (k) {
+        guardarComs([k]);
         var l = post.querySelector('.mcn-clista'), esp = l.querySelector('.mcn-cesp'); if (esp) esp.remove();
         l.insertAdjacentHTML('beforeend', comentario(k));
         t.value = ''; t.style.height = ''; t.readOnly = false; contar(post, n, 1);
@@ -416,29 +438,30 @@
     }
 
     // Elegir reacción: pasar el mouse (PC) o dejar apretado (celular)
-    var abierto = null, tiempo = 0, largo = false;
-    function abrirElegir(post) { cerrarElegir(); abierto = post.querySelector('.mcn-elegir'); if (abierto) abierto.classList.add('ver'); }
+    // (sirve igual para la publicación, .mcn-acc, y para cada comentario, .mcn-cpie)
+    var abierto = null, tiempo = 0, largo = false, ACC = '.mcn-acc, .mcn-cpie', BOT = '.mcn-r, .mcn-kr, .mcn-elegir';
+    function abrirElegir(acc) { cerrarElegir(); abierto = acc && acc.querySelector('.mcn-elegir'); if (abierto) abierto.classList.add('ver'); }
     function cerrarElegir() { clearTimeout(tiempo); if (abierto) abierto.classList.remove('ver'); abierto = null; }
     caja.addEventListener('pointerover', function (e) {
       if (e.pointerType !== 'mouse') return;
-      var b = e.target.closest('.mcn-r, .mcn-elegir');
-      if (b) { clearTimeout(tiempo); if (!abierto || !b.closest('.mcn-acc').contains(abierto)) { var p = b.closest('.mcn-post'); tiempo = setTimeout(function () { abrirElegir(p); }, 450); } }
+      var b = e.target.closest(BOT);
+      if (b) { clearTimeout(tiempo); var a = b.closest(ACC); if (!abierto || !a.contains(abierto)) tiempo = setTimeout(function () { abrirElegir(a); }, 450); }
     });
     caja.addEventListener('pointerout', function (e) {
       if (e.pointerType !== 'mouse') return;
-      var b = e.target.closest('.mcn-r, .mcn-elegir');
-      if (b && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.mcn-r, .mcn-elegir') && e.relatedTarget.closest('.mcn-acc') === b.closest('.mcn-acc'))) {
+      var b = e.target.closest(BOT);
+      if (b && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(BOT) && e.relatedTarget.closest(ACC) === b.closest(ACC))) {
         clearTimeout(tiempo); tiempo = setTimeout(cerrarElegir, 350);
       }
     });
     caja.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse') return;
-      var b = e.target.closest('.mcn-r'); if (!b) { if (abierto && !e.target.closest('.mcn-elegir')) cerrarElegir(); return; }
-      largo = false; var p = b.closest('.mcn-post');
+      var b = e.target.closest('.mcn-r, .mcn-kr'); if (!b) { if (abierto && !e.target.closest('.mcn-elegir')) cerrarElegir(); return; }
+      largo = false; var p = b.closest(ACC);
       clearTimeout(tiempo); tiempo = setTimeout(function () { largo = true; abrirElegir(p); if (navigator.vibrate) try { navigator.vibrate(12); } catch (x) { /* nada */ } }, 380);
     });
     ['pointerup', 'pointercancel'].forEach(function (ev) { caja.addEventListener(ev, function (e) { if (e.pointerType !== 'mouse' && !abierto) clearTimeout(tiempo); }); });
-    caja.addEventListener('contextmenu', function (e) { if (e.target.closest('.mcn-r, .mcn-elegir')) e.preventDefault(); });
+    caja.addEventListener('contextmenu', function (e) { if (e.target.closest(BOT)) e.preventDefault(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarElegir(); });
 
     function pie(post, n) {
@@ -464,6 +487,33 @@
         n.reacciones = res.data.reacciones || {}; n.mia = res.data.mia || null; pie(post, n);
       }).catch(function () {
         n.reacciones = antes.r; n.mia = antes.m; pie(post, n); aviso('No se pudo guardar tu reacción');
+      });
+    }
+    function pieCom(el, k) {
+      el.classList.toggle('con-r', totalK(k) > 0);
+      el.querySelector('.mcn-kc').innerHTML = insigniaCom(k);
+      el.querySelector('.mcn-kr').outerHTML = botonReacCom(k);
+    }
+    function reaccionarCom(el, tipo) {
+      var k = COMS[el.getAttribute('data-k')];
+      if (!k || !window.MCAuth) return;
+      if (!MCAuth.usuario()) {
+        aviso('Ingresa a tu cuenta para reaccionar');
+        MCAuth.listo.then(function () { if (!MCAuth.usuario()) MCAuth.abrirIngreso(); });
+        return;
+      }
+      var antes = { r: Object.assign({}, k.reacciones || {}), m: k.mia };
+      var r = k.reacciones = Object.assign({}, k.reacciones || {});
+      if (k.mia) r[k.mia] = Math.max(0, (r[k.mia] || 1) - 1);
+      if (tipo) r[tipo] = (r[tipo] || 0) + 1;
+      k.mia = tipo || null;
+      pieCom(el, k);
+      if (tipo) { var i = el.querySelector('.mcn-kc .mcn-emo'); if (i && i.animate) i.animate([{ transform: 'scale(.5)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' }); }
+      MCAuth.listo.then(function (c) { return c.rpc('familia_comentario_reaccionar', { p_comentario: k.id, p_tipo: tipo || '' }); }).then(function (res) {
+        if (res.error) throw res.error;
+        k.reacciones = res.data.reacciones || {}; k.mia = res.data.mia || null; pieCom(el, k);
+      }).catch(function () {
+        k.reacciones = antes.r; k.mia = antes.m; pieCom(el, k); aviso('No se pudo guardar tu reacción');
       });
     }
     function compartir(n) {
