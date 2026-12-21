@@ -142,7 +142,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/buho/ — mascota animada: buho-vivo.js (motor), escena.js/.css (pantallas inicio/final),
   buho.css (generado), *-datos.js = capas de cada skin (Nova, Astra y sus aspectos)
 - assets/laboratorio/ — datos: celula-animal.js, celula-vegetal.js, tabla-datos.js (118 elementos)
-- assets/temas/halloween.js — temática Halloween · assets/temas-fijos/datos.js — Temas fijos (beta)
+- assets/temas/halloween.js — temática Halloween · assets/temas/neon.js — temática Ciudad Neón (ciudad de noche al atardecer, neón, palmeras, autos y helicóptero; azotea detrás del búho; letras Bungee/Permanent Marker; vista previa ?tematica=neon; en beta: solo la ve el admin que la prende en Panel → Temáticas, localStorage mc_tema_beta) · assets/temas-fijos/datos.js — Temas fijos (beta)
 
 ## Panel (panel/)
 - panel/index.html — Panel admin (menú y permisos; menú agrupado en 16 opciones con pestañas arriba #subTabs: MENU_GRUPOS) · panel/vista-alumno.html — vista previa del alumno
@@ -161,7 +161,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - recursos-panel.js: Recursos · referidos-panel.js: Referidos («Invita a 5», BETA) · regalos-panel.js: Regalos (se abre dentro de Correo → Regalos)
 - reporte-descarga.js: Reportes: descargar la lista filtrada (todo o por curso) en PDF o en P · reportes-alumno.js: Estado de los reportes en "Mi perfil" del alumno · resenas-panel.js: Reseñas
 - simulacro-panel.js: Top 10 semanal del Simulacro (Alumnos) · subir.js: Subir tema · tarjetas-panel.js: Flashcards del profesor (Editar → tema → Tarjetas)
-- temas-fijos-panel.js: Temas fijos · tematicas-panel.js: Temáticas · teoria-panel.js: Teoría interactiva (CPU)
+- temas-fijos-panel.js: Temas fijos · tematicas-panel.js: Temáticas (con «Temáticas en beta (solo admins)»: Probar en mi cuenta) · teoria-panel.js: Teoría interactiva (CPU)
 - topxp-panel.js: Top de la semana (Alumnos) · tutorial-panel.js: Tutorial de primera visita · verificar-panel.js: Verificar claves (exámenes Ordinario, CPU, Control)
 - vista-alumno-panel.js: Vista del alumno al subir temas y exámenes · vocabulario-panel.js: Vocabulario (Razonamiento Verbal) · yape-panel.js: Recargas Yape («✉ Enviar mensaje al Correo» con mensajes listos para aprobar/rechazar y enlace opcional; al rechazar se elige el motivo; un plan aprobado sale «Le llegó a su Correo» hasta que lo active)
 

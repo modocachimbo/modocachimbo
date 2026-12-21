@@ -13,6 +13,10 @@ const TMP_TEMAS = {
     fondo: 'radial-gradient(70px 70px at 80% 25%,#FFE7B0 0 30%,rgba(255,214,140,.25) 31%,transparent 60%),linear-gradient(160deg,#2c1152,#0e0719 60%,#3a1606)', acento: '#FF8A1F',
     sugerido: () => { const y = new Date().getFullYear(); return [y + '-10-24', y + '-11-01']; }
   },
+  neon: {
+    nombre: 'Ciudad Neón', desc: 'Ciudad de noche al atardecer: neón, palmeras, autos, helicóptero y sonidos de sintetizador. En beta: por ahora solo la ven los admins que la prueban.',
+    fondo: 'radial-gradient(40px 40px at 50% 78%,#FFD23F 0 40%,rgba(255,138,61,.45) 41%,transparent 70%),linear-gradient(180deg,#120a30,#3d1350 60%,#FF6A3D)', acento: '#FF2D95', beta: true
+  },
   navidad: { nombre: 'Navidad', desc: 'Pronto.', fondo: 'linear-gradient(160deg,#0b2a1c,#06140e 60%,#3a0a0a)', acento: '#FF4B4B', pronto: true }
 };
 const TMP_MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
@@ -36,6 +40,13 @@ const TMP_MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 
   .tmp-tema .tx strong { display: block; font-size: 15.5px; font-weight: 1000; }
   .tmp-tema .tx span { display: block; font-size: 12.5px; color: var(--text-dim); margin-top: 3px; line-height: 1.4; }
   .tmp-sug { margin-top: 8px; }
+  .tmp-beta { margin-top: 18px; }
+  .tmp-beta-tx { margin: 4px 0 12px; font: 700 13px/1.4 Nunito, sans-serif; color: var(--text-dim); }
+  .tmp-beta-fila { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px; border-radius: 16px; border: 2px solid var(--c); background: var(--surface); }
+  .tmp-beta-fila .vista { width: 84px; height: 54px; border-radius: 10px; flex: none; }
+  .tmp-beta-fila .tx { flex: 1; min-width: 140px; font-family: Nunito, sans-serif; }
+  .tmp-beta-fila .tx strong { display: block; font-size: 15px; font-weight: 1000; }
+  .tmp-beta-fila .tx small { display: block; font-size: 12.5px; color: var(--text-dim); font-weight: 700; }
   .agp-form .tmp-sw { display: flex; align-items: center; gap: 12px; margin-top: 16px; cursor: pointer; font: 800 14px Nunito, sans-serif; }
   .agp-form .tmp-sw input { flex-shrink: 0; width: 20px; height: 20px; accent-color: #FF8A1F; }
   .agp-form .tmp-sw small { display: block; color: var(--text-dim); font-weight: 700; font-size: 12px; }
@@ -105,8 +116,8 @@ function pintarTematicas() {
     <span class="agp-l">Elige cómo se ve</span>
     <div class="tmp-temas" id="tmpTemas">${Object.keys(TMP_TEMAS).map(k => {
       const t = TMP_TEMAS[k];
-      return `<button type="button" class="tmp-tema" data-v="${k}" style="--c:${t.acento}"${t.pronto ? ' disabled' : ''}>
-        <span class="vista" style="background:${t.fondo}"><b></b>${t.pronto ? '<em>Pronto</em>' : ''}</span>
+      return `<button type="button" class="tmp-tema" data-v="${k}" style="--c:${t.acento}"${t.pronto || t.beta ? ' disabled' : ''}>
+        <span class="vista" style="background:${t.fondo}"><b></b>${t.pronto ? '<em>Pronto</em>' : t.beta ? '<em>Beta</em>' : ''}</span>
         <span class="tx"><strong>${t.nombre}</strong><span>${t.desc}</span></span></button>`;
     }).join('')}</div>
     <div id="tmpFechas">
@@ -123,6 +134,11 @@ function pintarTematicas() {
       <a class="btn-ghost" id="tmpVer" target="_blank" rel="noopener">Vista previa</a>
       <button class="btn-ghost rojo" type="button" id="tmpApagar">Volver al predeterminado ahora</button>
     </div>
+  </div>
+  <div class="agp-form tmp-beta">
+    <h3>Temáticas en beta (solo admins)</h3>
+    <p class="tmp-beta-tx">Se ven solo en el navegador del admin que las prueba. Los alumnos no ven nada distinto.</p>
+    <div id="tmpBeta"></div>
   </div>`;
   $('tmpInicio').value = c.inicio || '';
   $('tmpFin').value = c.fin || '';
@@ -144,6 +160,27 @@ function pintarTematicas() {
   $('tmpGuardar').addEventListener('click', () => guardarTematica());
   $('tmpApagar').addEventListener('click', () => guardarTematica('ninguna'));
   tmpVista();
+  tmpPintarBeta();
+}
+
+// Beta: guarda la temática en este navegador (assets/tema.js lee mc_tema_beta)
+function tmpBetaActual() { try { return localStorage.getItem('mc_tema_beta') || ''; } catch (e) { return ''; } }
+function tmpPintarBeta() {
+  const caja = $('tmpBeta'); if (!caja) return;
+  const act = tmpBetaActual();
+  caja.innerHTML = Object.keys(TMP_TEMAS).filter(k => TMP_TEMAS[k].beta).map(k => {
+    const t = TMP_TEMAS[k], on = act === k;
+    return `<div class="tmp-beta-fila" style="--c:${t.acento}"><span class="vista" style="background:${t.fondo}"></span>
+      <span class="tx"><strong>${t.nombre}</strong><small>${on ? 'Prendida en este navegador' : 'Apagada'}</small></span>
+      <button class="${on ? 'btn-ghost rojo' : 'btn-main'}" type="button" data-beta="${k}">${on ? 'Quitar de mi cuenta' : 'Probar en mi cuenta'}</button>
+      <a class="btn-ghost" href="../index.html?tematica=${k}" target="_blank" rel="noopener">Vista previa</a></div>`;
+  }).join('');
+  caja.querySelectorAll('[data-beta]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.beta, on = tmpBetaActual() === k;
+    try { if (on) localStorage.removeItem('mc_tema_beta'); else localStorage.setItem('mc_tema_beta', k); } catch (e) {}
+    toast(on ? 'Listo: ya no ves la beta' : 'Listo: abre la web en este navegador y verás ' + TMP_TEMAS[k].nombre);
+    tmpPintarBeta();
+  }));
 }
 
 function tmpVista() { $('tmpVer').href = '../index.html?tematica=' + (TMP.tema === 'ninguna' ? 'ninguna' : TMP.tema); }
