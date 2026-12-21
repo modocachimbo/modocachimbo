@@ -13,8 +13,8 @@
     var ROSA = '#FF2D95', ROSA_D = '#B3126A', CIAN = '#2EE6FF', CIAN_D = '#0E8FB0', NAR = '#FF8A3D', AMA = '#FFD23F', MOR = '#8B5CFF';
     var TIT = '"Bungee",Nunito,sans-serif', MANO = '"Permanent Marker",Nunito,sans-serif';
 
-    raiz.classList.add('tema-neon');
-    quitar.push(function () { raiz.classList.remove('tema-neon'); });
+    raiz.classList.add('tema-neon', 'neo-fondo-int', 'neo-calle');
+    quitar.push(function () { raiz.classList.remove('tema-neon', 'neo-fondo-int', 'neo-calle'); });
 
     // Letras urbanas (Google Fonts, libres): Bungee para títulos y Permanent Marker para lo escrito a mano
     var fu = document.createElement('link'); fu.rel = 'stylesheet'; fu.id = 'mcTemaFuentes';
@@ -120,6 +120,27 @@
       '.neo-radio:active{transform:translateY(1px)}',
       '@media (max-width:900px){.neo-nombre{font-size:11px;padding:5px 10px 4px}.neo-eyebrow{display:none}.neo-radio{left:8px;font-size:10.5px;padding:6px 9px 5px}}',
 
+      /* --- páginas interiores: ciudad lejana muy suave al fondo (no en el inicio) --- */
+      '.neo-lejos{position:fixed;left:0;right:0;bottom:0;height:clamp(120px,26vh,240px);z-index:-1;pointer-events:none;opacity:.55;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}',
+      '.neo-lejos svg{position:absolute;left:50%;bottom:0;height:100%;width:auto;min-width:100%;transform:translateX(-50%)}',
+      '.neo-lejos .v{animation:neoVentana 4s steps(1) infinite}.neo-lejos .v.b{animation-delay:-1.5s;animation-duration:6s}.neo-lejos .v.c{animation-delay:-3s;animation-duration:7.5s}',
+      '.neo-lejos .luz-roja{animation:neoRoja 1.6s steps(1) infinite}',
+      'html:not(.neo-fondo-int) .neo-lejos{display:none}',
+
+      /* --- botones e íconos estilo calle: botón inclinado con borde neón y letra urbana --- */
+      'html.neo-calle .course .btn,html.neo-calle a.btn,html.neo-calle button.btn{position:relative;border-radius:6px!important;transform:skewX(-10deg);background:linear-gradient(100deg,' + ROSA + ',#FF5FA8)!important;color:#fff!important;border:0!important;box-shadow:0 4px 0 ' + ROSA_D + ',0 0 16px rgba(255,45,149,.45)!important;letter-spacing:.06em;text-transform:uppercase;font-weight:900!important;transition:transform .1s,box-shadow .1s}',
+      'html.neo-calle .course .btn::after,html.neo-calle a.btn::after{content:"";position:absolute;inset:0;border-radius:6px;border:1.5px solid rgba(255,255,255,.35);pointer-events:none}',
+      'html.neo-calle .course .btn:hover,html.neo-calle a.btn:hover{box-shadow:0 4px 0 ' + ROSA_D + ',0 0 26px rgba(255,45,149,.75)!important}',
+      'html.neo-calle .course .btn:active,html.neo-calle a.btn:active{transform:skewX(-10deg) translateY(3px);box-shadow:0 1px 0 ' + ROSA_D + '!important}',
+      'html.neo-calle .course:not(.active) .btn{background:transparent!important;box-shadow:inset 0 0 0 1.5px rgba(160,120,220,.4)!important;color:#8a7aa8!important}',
+      // íconos con brillo de neón en dos tonos (cian y un eco rosa corrido)
+      'html.neo-calle .course .icon,html.neo-calle .course .icon svg{color:' + CIAN + '!important}',
+      'html.neo-calle .course .icon svg{filter:drop-shadow(2px 2px 0 rgba(255,45,149,.75)) drop-shadow(0 0 8px rgba(46,230,255,.65))}',
+      'html.neo-calle .course h3{font-family:' + TIT + '!important;font-weight:400!important;letter-spacing:.02em;color:#fff!important;text-shadow:0 0 10px rgba(46,230,255,.6)}',
+      'html.neo-calle .course .rule{background:' + ROSA + '!important;box-shadow:0 0 8px ' + ROSA + '}',
+      'html.neo-calle .course.active{border-color:rgba(46,230,255,.35)!important}',
+      'html.neo-calle .course.active:hover{border-color:' + CIAN + '!important;box-shadow:0 0 0 1px ' + CIAN + ',0 0 30px -6px rgba(46,230,255,.6)!important}',
+
       /* --- efectos al responder --- */
       '.neo-pop{position:fixed;z-index:9999;pointer-events:none;width:30px;left:50%;bottom:90px;animation:neoPop 1.3s cubic-bezier(.2,.7,.3,1) forwards}',
       '.neo-pop svg{display:block;width:100%;filter:drop-shadow(0 0 8px currentColor)}',
@@ -197,6 +218,21 @@
       '<g stroke="#2a1450" stroke-width="2.2"><path d="M0 284h110M290 284h110"/><path d="M8 284v16M36 284v16M64 284v16M92 284v16M308 284v16M336 284v16M364 284v16M392 284v16"/></g>' +
       '<ellipse cx="200" cy="310" rx="90" ry="9" fill="' + ROSA + '" opacity=".14"/>' +
       '</svg>';
+
+    // Páginas interiores: la ciudad lejana, muy suave, abajo del todo
+    var LEJOS = '<svg viewBox="0 0 1600 240" preserveAspectRatio="xMidYMax slice">' +
+      '<defs><radialGradient id="neoLejosA"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".5"/><stop offset="1" stop-color="#FF2D95" stop-opacity="0"/></radialGradient></defs>' +
+      '<ellipse cx="800" cy="240" rx="700" ry="170" fill="url(#neoLejosA)"/>' +
+      '<g opacity=".6">' + edificios(0, 1600, 240, [40, 120], '#3a1660', false) + '</g>' +
+      '<g>' + edificios(10, 1600, 240, [20, 80], '#1d0b38', true) + '</g>' +
+      palma(90, 240, 130, '', '#0d0520') + palma(1510, 240, 120, 'b', '#0d0520') + '</svg>';
+    var lejos = null;
+    if (!/^\/(index(\.html)?)?$/.test(location.pathname)) {
+      lejos = document.createElement('div'); lejos.className = 'neo-lejos'; lejos.setAttribute('aria-hidden', 'true'); lejos.innerHTML = LEJOS;
+      var ponerLejos = function () { if (document.body && !lejos.parentNode) document.body.insertBefore(lejos, document.body.firstChild); };
+      if (document.body) ponerLejos(); else document.addEventListener('DOMContentLoaded', ponerLejos);
+      quitar.push(function () { lejos.remove(); });
+    }
 
     /* ---------- búho dibujado con gafas de sol ---------- */
     function gafas() {
