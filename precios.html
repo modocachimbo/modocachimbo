@@ -55,6 +55,8 @@
   .periodo button.on { background: var(--l); color: var(--lt); }
   .periodo button span { font-size: 11.5px; font-weight: 900; color: var(--rosa); margin-left: 4px; }
   .periodo button.on span { color: #3a4a00; }
+  .periodo button { white-space: nowrap; }
+  @media (max-width: 420px) { .periodo button { padding: 8px 10px; font-size: 13.5px; } .periodo button span { margin-left: 2px; font-size: 10.5px; } }
 
   .planes { display: grid; gap: 14px; grid-template-columns: 1fr; }
   .plan.top-plan { order: -1; margin-top: 8px; }
@@ -75,6 +77,8 @@
   .precio span { color: var(--d); font-weight: 600; }
   .ahorro { font-size: 12.5px; color: var(--f); min-height: 1.4em; margin-bottom: 12px; }
   .ahorro em { color: var(--l); font-style: normal; font-weight: 700; }
+  .ahorro.dia { font-size: 14px; color: var(--d); }
+  .ahorro.dia em { font-weight: 900; font-size: 15.5px; }
   .regalo { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 9px 12px; border-radius: 14px; background: rgba(255,77,109,.10); border: 1px dashed rgba(255,77,109,.55); font-size: 13.5px; line-height: 1.25; }
   .regalo svg { width: 30px; height: 28px; flex: none; }
   .regalo b { color: #ff6b85; font-weight: 900; }
@@ -469,6 +473,7 @@
 
   <div class="barra">
     <div class="periodo"><div role="tablist">
+      <button type="button" data-p="semanal">1 semana</button>
       <button type="button" data-p="quince">2 semanas</button>
       <button type="button" data-p="mes" class="on">Mensual <span id="mesAhorra" hidden>AHORRA</span></button>
       <button type="button" data-p="ciclo">3 meses <span>AHORRA</span></button>
@@ -531,10 +536,10 @@
 
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
-<script src="assets/planes.js?v=17"></script>
+<script src="assets/planes.js?v=19"></script>
 <script src="assets/pago-medio.js"></script>
 <script src="assets/vip-grupo.js?v=1"></script>
-<script src="assets/yape-plan.js?v=15"></script>
+<script src="assets/yape-plan.js?v=16"></script>
 <script src="assets/referidos.js?v=3"></script>
 <script>if (window.MCRef) MCRef.panel(document.getElementById('secInv'));</script>
 <script>
@@ -584,8 +589,8 @@
   var QS = new URLSearchParams(location.search);
   // Vino de la Tienda → «Volver» regresa a la Tienda
   if (QS.get('de') === 'tienda') { var vb = document.querySelector('.top .mc-volver'); if (vb) vb.href = 'tienda.html'; }
-  var PERTX = { quince: 'por 2 semanas', mes: 'mensual', ciclo: 'por 3 meses' };
-  var periodo = /^(quince|mes|ciclo)$/.test(QS.get('p') || '') ? QS.get('p') : 'quince', area = QS.get('a') || 'matematica', PEDIDO = QS.get('acc');
+  var PERTX = { semanal: 'por 1 semana', quince: 'por 2 semanas', mes: 'mensual', ciclo: 'por 3 meses' };
+  var periodo = /^(semanal|quince|mes|ciclo)$/.test(QS.get('p') || '') ? QS.get('p') : 'quince', area = QS.get('a') || 'matematica', PEDIDO = QS.get('acc');
   if (!AREAS.some(function (a) { return a[0] === area; })) area = 'matematica';
   var COLOR_X = { descarga: '#FF9600', laboratorio: '#58CC02', offline: '#CE82FF' };
   var ICO_X = {
@@ -617,17 +622,19 @@
     var x = pr(p.id), precio = p.id === 'gratis' ? 0 : x.monto;
     var ahorro = '';
     var PER = CFG.periodos || {};
-    if (p.mes && periodo === 'ciclo') ahorro = 'Equivale a ' + sol(precio / 3) + ' al mes';
+    // 1 semana: cuánto sale por día (para los que pagan poco a poco)
+    if (periodo === 'semanal' && precio && PER.dia !== false) ahorro = 'Pagas solo <em>' + sol(MCPlanes.porDia(precio, 'semanal')) + ' al día</em>';
+    else if (p.mes && periodo === 'ciclo') ahorro = 'Equivale a ' + sol(precio / 3) + ' al mes';
     else if (p.quince && periodo === 'quince' && PER.mes !== false && p.mes) ahorro = 'O ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'mes')).monto) + ' el mes completo';
     else if (p.mes && periodo === 'mes' && PER.ciclo === true) ahorro = 'O ' + sol(cupo(p.id, MCPlanes.precio(CFG, p.id, 'ciclo')).monto) + ' por 3 meses';
     return '<article class="plan p-' + esc(p.id) + (p.top ? ' top-plan' : '') + '" style="--c:' + COLOR[p.id] + '">' +
       (p.top ? '<span class="tag">' + (x.preventa ? 'Preventa' : 'El más completo') + '</span>' : '') +
       '<div class="cab">' + (PASE(p.id) ? '<span class="ic pase">' + PASE(p.id) + '</span>' : '<span class="ic"><svg class="i" viewBox="0 0 24 24">' + ICO[p.id] + '</svg></span>') + '<span class="nom"><h2>' + esc(p.rango || p.nombre) + '</h2>' + (p.rango ? '<small>' + esc(p.nombre) + '</small>' : '') + '</span></div>' +
       '<p class="sub">' + esc(p.sub) + '</p>' +
-      '<div class="precio">' + (precio && x.antes ? '<s>' + sol(x.antes) + '</s>' : '') + '<b>' + (precio ? sol(precio) : 'S/ 0') + '</b><span>' + (precio ? (x.semana ? '/ <s>2 semanas</s> 1 semana' : ({ quince: '/ 2 semanas', mes: '/ mes', ciclo: '/ 3 meses' })[periodo]) : 'para siempre') + '</span></div>' +
+      '<div class="precio">' + (precio && x.antes ? '<s>' + sol(x.antes) + '</s>' : '') + '<b>' + (precio ? sol(precio) : 'S/ 0') + '</b><span>' + (precio ? (x.semana ? '/ <s>2 semanas</s> 1 semana' : ({ semanal: '/ semana', quince: '/ 2 semanas', mes: '/ mes', ciclo: '/ 3 meses' })[periodo]) : 'para siempre') + '</span></div>' +
       (precio ? '<div class="chips">' + (x.preventa ? '<i class="of">Preventa -' + esc(+CFG.preventa.pct || 20) + '%</i>' : (x.oferta !== false && x.antes && pctOf(p.id) ? '<i class="of">Oferta -' + pctOf(p.id) + '%</i>' : '')) +
         (x.cupon ? '<i class="cu">Cupón ' + esc(x.cupon) + ' -' + esc(+CUP.pct) + '%</i>' : '') + '</div>' : '') +
-      '<div class="ahorro">' + ahorro + '</div>' +
+      '<div class="ahorro' + (periodo === 'semanal' && precio && PER.dia !== false ? ' dia' : '') + '">' + ahorro + '</div>' +
       (p.id === 'area' ? '<div class="area-sel">' + AREAS.map(function (a) { return '<button type="button" data-a="' + a[0] + '"' + (a[0] === area ? ' class="on"' : '') + '>' + a[1] + '</button>'; }).join('') + '</div>' : '') +
       (precio && +p.vidas > 0 ? '<div class="regalo">' + CZ + '<span><b>De regalo:</b> vidas ilimitadas por ' + (+p.vidas === 1 ? '1 semana' : +p.vidas + ' semanas') + '</span></div>' : '') +
       '<ul class="lista">' + p.si.map(function (x) { return '<li class="si">' + SI + '<span>' + esc(x) + '</span></li>'; }).join('') +
@@ -796,11 +803,11 @@
   })();
 
   function todo() {
-    CFG.planes.forEach(function (p) { p.top = p.id === 'total'; p.quince = +p.quince || 0; p.mes = +p.mes || 0; p.ciclo = +p.ciclo || 0; p.si = p.si || []; p.no = p.no || []; });
-    // Panel → Planes y precios: qué formas de venta se muestran (2 semanas, mensual, 3 meses)
-    var PER = CFG.periodos || {}, ok = { quince: PER.quince !== false, mes: PER.mes !== false, ciclo: PER.ciclo === true };
-    if (!ok.quince && !ok.mes && !ok.ciclo) ok.mes = true;
-    if (!ok[periodo]) periodo = ok.quince ? 'quince' : ok.mes ? 'mes' : 'ciclo';
+    CFG.planes.forEach(function (p) { p.top = p.id === 'total'; p.semanal = +p.semanal || 0; p.quince = +p.quince || 0; p.mes = +p.mes || 0; p.ciclo = +p.ciclo || 0; p.si = p.si || []; p.no = p.no || []; });
+    // Panel → Planes y precios: qué formas de venta se muestran (1 semana, 2 semanas, mensual, 3 meses)
+    var PER = CFG.periodos || {}, ok = { semanal: PER.semanal !== false, quince: PER.quince !== false, mes: PER.mes !== false, ciclo: PER.ciclo === true };
+    if (!ok.semanal && !ok.quince && !ok.mes && !ok.ciclo) ok.mes = true;
+    if (!ok[periodo]) periodo = ok.quince ? 'quince' : ok.semanal ? 'semanal' : ok.mes ? 'mes' : 'ciclo';
     var nOk = 0;
     document.querySelectorAll('.periodo button').forEach(function (b) { b.hidden = !ok[b.dataset.p]; if (ok[b.dataset.p]) nOk++; });
     document.querySelector('.periodo').hidden = nOk < 2;
