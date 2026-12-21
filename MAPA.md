@@ -6,7 +6,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 ## Páginas (raíz)
 - index.html — Inicio (lógica en assets/inicio.js). Sin sesión: bienvenida en una pantalla (logo + tarjeta de vidrio; PC en 2 mitades) con formulario de correo Entrar / Crear cuenta / Olvidé contraseña
 - perfil.html — Mi perfil · amigos.html — Amigos · coleccion.html — Mi colección
-- tienda.html — Tienda (diamantes, skins; Mis compras con Mi plan y aviso de renovar) · precios.html — Planes Premium · yape.html — Recarga Yape
+- tienda.html — Tienda (diamantes, skins; Mis compras con Mi plan y aviso de renovar) · precios.html — Planes Premium (1 semana con «Pagas solo S/ X al día») · yape.html — Recarga Yape
 - descargas.html — Descargas PDF · biblioteca.html — Biblioteca
 - duelo.html — Duelos (crear, unirse, cartas) · simulacro.html — Simulacro (ranking, escáner de ficha, Ver errores)
 - clanes.html — Clanes · sala-clan.html — Sala de clan · guerra.html — Guerra de clanes
@@ -101,7 +101,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/partida.js — Partida a medias (Repaso y Fijas)
 - assets/pase.js — El sobre del acceso («¡Acceso activado!»)
 - assets/aviso-plan.js — Aviso en el Inicio (1 vez al día) si el plan vence en 3 días o menos; lleva a Tienda → Mis compras
-- assets/planes.js — Planes y precios (página precios.html)
+- assets/planes.js — Planes y precios (página precios.html): 1 semana, 2 semanas, mensual, 3 meses; porDia = cuánto sale al día
 - assets/poder.js — «Poder» de estudio: la estrella de 5 puntas (0 a 100 cada una).
 - assets/populares.js — Cursos populares de la semana (solo en el inicio)
 - assets/pregunta.js — Cómo se ve el enunciado de una pregunta (y alternativas con gráfico o imagen: figAlt, cuadrícula .mcq-figs)
@@ -191,5 +191,6 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 - 205: Yape → Correo: el plan aprobado llega como paquete al Correo y sus días cuentan desde que el alumno toca «Obtener» (yape_plan_activar); el mensaje no vence; buzon_sobre_compra con p_enlace
 - 206: quita de Mi colección los perfiles y banners de la mascota antigua (Búho espectral, Genio de la física, Caballero andante, Sabiduría del inca, Geometría áurea) a todos
 - 207: Familia → Noticias (bucket «noticias»; familia_noticias con medios jsonb y formato 1:1/4:5, familia_reacciones, familia_comentarios; familia_noticias_lista, familia_reaccionar, familia_comentar, familia_comentarios_ver (con familia_comentario_json: codigo, avatar, marco, pin, xp); panel: familia_noticias_admin, familia_noticia_guardar/borrar)
+- 208: plan por 1 semana (periodo «semanal», 7 días) en Amatista y Leyenda (yape_plan_precio)
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas

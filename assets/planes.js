@@ -3,7 +3,7 @@
    Lo edita el admin en Panel → Web → Planes y precios, y se guarda en
    Supabase (tabla ajustes, clave 'planes'). Si nunca se guardó, o no hay
    internet, se usa el ejemplo de abajo (BASE).
-   Cada plan: { id, rango (nombre grande: Bronce/Amatista/Leyenda), nombre, sub, mes, ciclo, vidas (semanas de vidas ilimitadas de regalo, 0 = no), si: [...], no: [...] }
+   Cada plan: { id, rango (nombre grande: Bronce/Amatista/Leyenda), nombre, sub, semanal (7 días), quince, mes, ciclo, vidas (semanas de vidas ilimitadas de regalo, 0 = no), si: [...], no: [...] }
    tabla: [[texto, modo, otro]]  → true = Sí, false = No, texto = detalle
    ========================================================= */
 (function () {
@@ -11,17 +11,17 @@
   var BASE = {
     // Tienda de descargas (descargas.html): 'vip' = solo VIP Total (TODO-VIP), 'todos' o 'apagado'
     tienda: { modo: 'vip' },
-    // Cómo se venden Amatista y Leyenda: 2 semanas, mensual y/o 3 meses (el alumno elige). 3 meses solo si se marca
-    periodos: { quince: true, mes: true, ciclo: false },
+    // Cómo se venden Amatista y Leyenda: 1 semana (para quien paga poco a poco), 2 semanas, mensual y/o 3 meses (el alumno elige). 3 meses solo si se marca
+    periodos: { semanal: true, quince: true, mes: true, ciclo: false },
     preventa: { activa: true, ciclo: '2027-I', hasta: '30/11', cupos: 100, pct: 20 },   // % en Amatista y Leyenda (mes o 3 meses)
     planes: [
-      { id: 'gratis', rango: 'Bronce', nombre: 'Gratis', sub: 'Para conocer la app y repasar lo del ciclo pasado.', quince: 0, mes: 0, ciclo: 0,
+      { id: 'gratis', rango: 'Bronce', nombre: 'Gratis', sub: 'Para conocer la app y repasar lo del ciclo pasado.', semanal: 0, quince: 0, mes: 0, ciclo: 0,
         si: ['Leer los Libros y practicar ciclos pasados', 'Exámenes pasados y Temas fijos', 'Ranking, racha, amigos y clanes', 'Laboratorio completo y test vocacional'],
         no: ['Material del ciclo actual', 'Flashcards y Búho tutor', 'Simulacro y duelos', 'Descargas PDF (paquete aparte)'] },
-      { id: 'area', rango: 'Amatista', nombre: 'Un área', sub: 'Refuerza solo el área que más te cuesta.', quince: 7.90, mes: 12.90, ciclo: 29.90, vidas: 0,
+      { id: 'area', rango: 'Amatista', nombre: 'Un área', sub: 'Refuerza solo el área que más te cuesta.', semanal: 4.90, quince: 7.90, mes: 12.90, ciclo: 29.90, vidas: 0,
         si: ['Todo lo gratis', 'Material nuevo de los cursos del área', 'Repaso, Fijas y Flashcards del área', 'Biblioteca'],
         no: ['Búho tutor', 'Simulacro y duelos', 'Descargas PDF (paquete aparte)'] },
-      { id: 'total', rango: 'Leyenda', nombre: 'Total', sub: 'Las 4 áreas y todo lo que tiene Modo Cachimbo.', quince: 14.90, mes: 24.90, ciclo: 62.90, vidas: 2,
+      { id: 'total', rango: 'Leyenda', nombre: 'Total', sub: 'Las 4 áreas y todo lo que tiene Modo Cachimbo.', semanal: 8.90, quince: 14.90, mes: 24.90, ciclo: 62.90, vidas: 2,
         si: ['Las 4 áreas con todo el material nuevo', 'Repaso, Fijas, Flashcards y Banqueo', 'Búho tutor: resolución paso a paso (beta)', 'Simulacro de 80 preguntas con puntaje por bloque', 'Duelos con amigos', 'Seminarios, Vocabulario y Biblioteca', 'Descargas sin internet'],
         no: ['Descargas PDF (paquete aparte)'] }
     ],
@@ -107,7 +107,7 @@
     var b = copia(BASE);
     if (!v || typeof v !== 'object') return b;
     if (v.periodos) b.periodos = Object.assign(b.periodos, v.periodos);
-    if (!b.periodos.quince && !b.periodos.mes && !b.periodos.ciclo) b.periodos = { quince: true, mes: true, ciclo: false };
+    if (!b.periodos.semanal && !b.periodos.quince && !b.periodos.mes && !b.periodos.ciclo) b.periodos = { semanal: true, quince: true, mes: true, ciclo: false };
     if (v.preventa) b.preventa = Object.assign(b.preventa, v.preventa);
     if (v.ciclos) { b.ciclos = Object.assign(b.ciclos, v.ciclos); b.ciclos.descarga = Object.assign({ modo: 'auto', lista: [] }, v.ciclos.descarga || {}); }
     if (v.amigos) b.amigos = Object.assign(b.amigos, v.amigos);
@@ -199,6 +199,11 @@
     var dp = Math.max(oferta(cfg, 'general'), oferta(cfg, 'diamantes'));
     return dp > 0 ? { monto: Math.max(0.5, Math.round(soles * (100 - dp)) / 100), antes: soles, pct: dp } : { monto: soles, antes: null, pct: 0 };
   }
+  // Cuánto sale por día (S/ 8.90 a la semana → 1.27): para quien paga por semana
+  function porDia(monto, periodo) {
+    var d = { semanal: 7, quince: 14, mes: 30, ciclo: 90 }[periodo];
+    return d && monto > 0 ? Math.round(monto / d * 100) / 100 : 0;
+  }
   // Ofertas vigentes para el banner: [{tipo, pct, texto, hasta}] (la mayor primero)
   function vigentes(cfg) {
     var l = [];
@@ -208,5 +213,5 @@
     return l.sort(function (a, b) { return b.pct - a.pct; });
   }
   window.MCPlanes = { base: function () { return copia(BASE); }, mezclar: mezclar, cargar: cargar, guardado: guardado, precio: precio,
-    oferta: oferta, ofertaPlan: ofertaPlan, semana: semana, aplica: aplica, vigente: vigente, recarga: recarga, vigentes: vigentes };
+    oferta: oferta, ofertaPlan: ofertaPlan, semana: semana, aplica: aplica, vigente: vigente, recarga: recarga, porDia: porDia, vigentes: vigentes };
 })();
