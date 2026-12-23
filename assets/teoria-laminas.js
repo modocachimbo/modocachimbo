@@ -861,6 +861,7 @@
   };
   // Paneles de dos columnas para láminas de varios casos: devuelve el fondo y llama a f(k, x, y) en la esquina de cada uno
   function paneles(n, alto, cols, f) {
+    LAM.alto = alto; // para recortar cada panel en [LÁMINA: zigzag]
     var s = '', k, x, y; for (k = 0; k < n; k++) { x = k % 2 ? 222 : 2; y = 2 + Math.floor(k / 2) * (alto + 6); s += '<defs><radialGradient id="cmF' + alto + k + '" cx=".5" cy=".35" r=".85"><stop offset="0" stop-color="' + cols[k][0] + '"/><stop offset="1" stop-color="' + cols[k][1] + '"/></radialGradient></defs>' + R(x, y, 216, alto, 18, 'url(#cmF' + alto + k + ')', ' stroke="' + CO[k % 6] + '" stroke-opacity=".6" stroke-width="2"') + G('translate(' + x + ' ' + y + ')', f(k)); }
     return s;
   }
@@ -1399,8 +1400,7 @@
   // Fondo de panel con degradado y borde de color
   function panel(x, y, w, h, a, b, c, id) { return '<defs><radialGradient id="cmQ' + id + '" cx=".5" cy=".35" r=".85"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></radialGradient></defs>' + R(x, y, w, h, 18, 'url(#cmQ' + id + ')', ' stroke="' + c + '" stroke-opacity=".6" stroke-width="2"'); }
   // Doce redes en orden de creación, cada una con un ícono propio (no son los logotipos) y su año
-  LAM.redes = function (N) {
-    var anio = [2003, 2004, 2005, 2006, 2009, 2010, 2010, 2011, 2011, 2013, 2015, 2016];
+  function iconosRedes() {
     var col = ['#0A66C2', '#1877F2', '#E32020', '#14141E', '#1FA855', '#D8388A', '#C8102E', '#FFD21A', '#7C3AED', '#2AA3E0', '#5865F2', '#1B1426'];
     var blanco = '#fff', ico = [
       R(-15, -7, 30, 21, 4, blanco) + D('M-6 -7V-12H6V-7', 0, blanco, 3.5) + D('M-15 3H15', 0, col[0], 2.5) + R(-3, 0, 6, 6, 1.5, col[0]),
@@ -1416,6 +1416,13 @@
       D('M-17 4C-17 -20 17 -20 17 4', 0, blanco, 4.5) + R(-21, 0, 9, 14, 4, blanco) + R(12, 0, 9, 14, 4, blanco) + D('M16 13C14 18 8 18 4 18', 0, blanco, 3),
       C(-4, 9, 7, blanco) + D('M2 9V-15C5 -9 9 -7 14 -7', 0, blanco, 4.5) + D('M5 -14C8 -9 11 -7.5 15 -7.5', 0, '#5CE1E6', 2)
     ];
+    return { col: col, ico: ico };
+  }
+  var REDES = ['linkedin', 'facebook', 'youtube', 'x', 'whatsapp', 'instagram', 'pinterest', 'snapchat', 'twitch', 'telegram', 'discord', 'tiktok'];
+  function iconoRed(n, x, y, e) { var k = REDES.indexOf(n), r = iconosRedes(); return k < 0 ? '' : G('translate(' + x + ' ' + y + ') scale(' + e + ')', R(-27, -27, 54, 54, 14, r.col[k], ' stroke="#fff" stroke-opacity=".5" stroke-width="1.5"') + D('M-22 -20C-10 -26 10 -26 22 -20', 0, '#fff', 2.5, ' stroke-opacity=".35"') + r.ico[k]); }
+  LAM.redes = function (N) {
+    var anio = [2003, 2004, 2005, 2006, 2009, 2010, 2010, 2011, 2011, 2013, 2015, 2016];
+    var red = iconosRedes(), col = red.col, ico = red.ico;
     var s = cmDefs(), k, x, y; for (k = 0; k < 12; k++) {
       x = 2 + (k % 3) * 147; y = 2 + Math.floor(k / 3) * 136;
       s += panel(x, y, 142, 130, '#33406E', '#0F1430', CO[k % 6], 'r' + k) + G('translate(' + (x + 71) + ' ' + (y + 70) + ')', R(-25, -23, 52, 50, 14, '#000', ' fill-opacity=".35"') + R(-27, -27, 54, 52, 14, col[k], ' stroke="#fff" stroke-opacity=".5" stroke-width="1.5"') + D('M-22 -20C-10 -26 10 -26 22 -20', 0, '#fff', 2.5, ' stroke-opacity=".35"') + G('translate(0 -1) scale(1)', ico[k])) + T(x + 71, y + 120, anio[k], 17, '#fff');
@@ -1613,5 +1620,15 @@
     s += [[220, 46, 'ARGUMENTOS', 'sin agua no hay vida', LI], [84, 145, 'CONTEXTO', 'Huacho, verano', RO], [356, 145, 'FINALIDAD', 'no malgastarla', '#7BE03A'], [220, 244, 'CONSECUENCIAS', 'habrá agua para todos', NA]].map(function (p) { var w = p[0] === 220 ? 196 : 144; return R(p[0] - w / 2, p[1] - 30, w, 60, 10, '#10182E', ' stroke="' + p[4] + '" stroke-width="3"') + T(p[0], p[1] - 6, p[2], 15, p[4]) + T(p[0], p[1] + 17, p[3], 15, '#fff'); }).join('');
     return svg(s + R(162, 113, 116, 64, 10, '#fff', ' stroke="' + AZ + '" stroke-width="4"') + T(220, 137, 'TESIS', 14, '#0F6CA6') + T(220, 160, 'Cuida el agua', 14.5, '#0E1024'), 290, 'Cruz categorial: tesis al centro, argumentos arriba, consecuencias abajo, contexto a la izquierda y finalidad a la derecha');
   };
+  // Clases de redes: tres cajas con sus ejemplos
+  LAM.redclases = function () {
+    var s = orgFondo(312, '#33406E', '#0F1430', 'rc');
+    [['Generales', LI, ['facebook']], ['Especializadas', AZ, ['linkedin', 'youtube', 'tiktok', 'instagram']], ['De mensajería', '#FF8FC0', ['whatsapp', 'telegram']]].forEach(function (g, k) {
+      var y = 14 + k * 98; s += R(16, y, 408, 88, 14, '#0E1024', ' fill-opacity=".55" stroke="' + g[1] + '" stroke-width="2.5"') + T(32, y + 50, g[0], 18, g[1], 'start');
+      g[2].forEach(function (n, i) { s += iconoRed(n, 210 + i * 57, y + 44, .88); });
+    });
+    return svg(s, 312, 'Redes generales, especializadas y de mensajería con sus íconos');
+  };
+  LAM.redes.icono = function (n) { return '<svg viewBox="-30 -30 60 60" aria-hidden="true">' + iconoRed(n, 0, 0, 1) + '</svg>'; };
   window.MCLaminas = LAM;
 })();

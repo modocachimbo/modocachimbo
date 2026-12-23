@@ -31,13 +31,13 @@
    [CIFRAS]                   → una por línea: 4 | kcal por gramo
    [TRUCO] CHONPS             → abajo, qué significa
    [GLOSARIO] Título          → tarjetas que giran: Término | definición
-   [LÍNEA] Título             → línea de tiempo: 1532 | hecho
+   [LÍNEA] Título             → línea de tiempo: 1532 | hecho. Con detalle: 2004 | Facebook | facebook | ejemplo corto, y debajo sus viñetas con -
    [LÁMINA] planta · Título    → dibujo grande con sus partes señaladas; una por línea: Nombre | explicación (los nombres salen en el dibujo; dibujos en assets/teoria-laminas.js)
    [MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto) | grupo · detalle
                                 [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
    [NEMOTECNIA] Para qué sirve → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)
    [EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
-   [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato
+   [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato (opcional: FOTO: assets/… | crédito)
    [CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: …
    [TEXTO] Título · autor     → fragmento para leer, con ==resaltado==
    [CASO] Título              → caso clínico o de la vida real: la historia; PREGUNTA: … (se piensa) y luego RESPUESTA: … con viñetas «- » (se destapa)
@@ -56,7 +56,8 @@
     'LÁMINA': 'lamina', 'LAMINA': 'lamina', 'MAPA': 'mapa',
     'NEMOTECNIA': 'nemo', 'MNEMOTECNIA': 'nemo', 'EJEMPLO': 'ejemplo', 'FICHA': 'ficha', 'CAUSAS': 'causas', 'TEXTO': 'texto', 'CASO': 'caso'
   };
-  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento', 'acidograso', 'bicapa', 'esteroide', 'rutas', 'rupestre', 'caral', 'mapalitico', 'maparcaico', 'periodos', 'espejo', 'glualimentos', 'glucho', 'gluosas', 'glunombre', 'glusoluble', 'gluoligo', 'gluhomo', 'gluinulina', 'glusalud', 'lipagua', 'omega', 'jabon', 'glucolipido', 'terpenos', 'aspirina', 'sudan', 'cabezacola', 'lipoprot', 'idavuelta', 'nolinguistica', 'chat', 'afiches', 'protealimentos', 'activacion', 'atp', 'empaque', 'dogma', 'zwitterion', 'quiral', 'simbolos', 'articulacion', 'ejes', 'diglosia', 'orgconcep', 'orgmental', 'orgsemantico', 'orgmente', 'orgsinop', 'orgdoble', 'orgpez', 'orgcargos', 'orgvenn', 'orglinea', 'orguve', 'orgcruz'];
+  var REDES = ['linkedin', 'facebook', 'youtube', 'x', 'whatsapp', 'instagram', 'pinterest', 'snapchat', 'twitch', 'telegram', 'discord', 'tiktok'];
+  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento', 'acidograso', 'bicapa', 'esteroide', 'rutas', 'rupestre', 'caral', 'mapalitico', 'maparcaico', 'periodos', 'espejo', 'glualimentos', 'glucho', 'gluosas', 'glunombre', 'glusoluble', 'gluoligo', 'gluhomo', 'gluinulina', 'glusalud', 'lipagua', 'omega', 'jabon', 'glucolipido', 'terpenos', 'aspirina', 'sudan', 'cabezacola', 'lipoprot', 'idavuelta', 'nolinguistica', 'chat', 'afiches', 'protealimentos', 'activacion', 'atp', 'empaque', 'dogma', 'zwitterion', 'quiral', 'simbolos', 'articulacion', 'ejes', 'diglosia', 'orgconcep', 'orgmental', 'orgsemantico', 'orgmente', 'orgsinop', 'orgdoble', 'orgpez', 'orgcargos', 'orgvenn', 'orglinea', 'orguve', 'orgcruz', 'redclases'];
   var LAMINAS = ['planta', 'celula', 'osa', 'epimeros', 'anillo', 'osas', 'disacaridos', 'digestion', 'almidon', 'glucogeno', 'celulosa', 'seres', 'glucemia', 'lactosa', 'grasos', 'adipocito', 'ceras', 'membrana', 'mielina', 'esteroides', 'vitaminas', 'arteria', 'digegrasa', 'enlaces', 'componentes', 'reacciones', 'circuito', 'funciones', 'organizadores', 'proteformas', 'aminoacido', 'peptidico', 'niveles', 'desnatura', 'falciforme', 'enzima', 'factores', 'inhibidores', 'nucleotido', 'bases', 'fosfodiester', 'dobleh', 'arn', 'replicacion', 'transcripcion', 'traduccion', 'protefunciones', 'redes', 'nivelengua', 'ciencias', 'caracteres', 'triada', 'variedades', 'lenguasperu', 'romances'];
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
   var RX_OPC = /^\s*([A-Ea-e])\s*[\)\.]\s+(.+)$/;
@@ -110,9 +111,12 @@
     var t = b.tipo, n = b.linea, L = b.lineas;
     if (t === 'enganche' || t === 'check') return pregunta(b, n, errores);
     if (t === 'concepto') {
+      var foto = '', cre = '';
+      L = L.filter(function (l) { var m = l.trim().match(/^FOTO\s*:\s*(.+)$/i); if (!m) return true; var c = m[1].split('|'); foto = c[0].trim(); cre = (c[1] || '').trim(); return false; });
+      if (foto && !/^assets\//.test(foto)) errores.push('[CONCEPTO] FOTO necesita una ruta assets/… (línea ' + n + ')');
       var ps = parrafos(L);
       if (!ps.length) errores.push('[CONCEPTO] sin texto (línea ' + n + ')');
-      return { tipo: t, titulo: b.resto || 'Concepto clave', parrafos: ps };
+      return { tipo: t, titulo: b.resto || 'Concepto clave', parrafos: ps, foto: foto, credito: cre };
     }
     if (t === 'formula') {
       var f = b.resto, resto = L.slice();
@@ -160,6 +164,20 @@
       if (fs.length < 2) errores.push('[TABLA] necesita encabezado y al menos 1 fila (línea ' + n + ')');
       return { tipo: t, titulo: b.resto || '', filas: fs };
     }
+    // Línea de tiempo con detalle: 2004 | Facebook | facebook | ejemplo, y debajo sus viñetas
+    if (t === 'linea' && L.some(function (l) { return /^\s*-/.test(l); })) {
+      var hitos = [], cred = '';
+      L.forEach(function (l) {
+        if (!l.trim()) return;
+        var mc = l.trim().match(/^FOTOS\s*:\s*(.+)$/i); if (mc) { cred = mc[1]; return; }
+        if (/^\s*-/.test(l)) { if (hitos.length) hitos[hitos.length - 1].l.push(l); else errores.push('[LÍNEA] la primera línea debe ser: año | nombre (línea ' + n + ')'); return; }
+        var c = l.split('|').map(function (x) { return x.trim(); });
+        if (!c[1]) errores.push('[LÍNEA] escribe año | nombre en «' + l.trim() + '» (línea ' + n + ')');
+        if (c[2] && REDES.indexOf(c[2]) < 0 && !/^assets\//.test(c[2])) errores.push('[LÍNEA] no existe el ícono «' + c[2] + '» (línea ' + n + ')');
+        hitos.push({ t: c[0], n: c[1] || '', ico: c[2] || '', ej: c[3] || '', l: [] });
+      });
+      return { tipo: t, titulo: b.resto || '', detalle: true, credito: cred, items: hitos.map(function (h) { return { t: h.t, d: h.n, ico: h.ico, ej: h.ej, parrafos: parrafos(h.l) }; }) };
+    }
     if (t === 'cifras' || t === 'glosario' || t === 'linea') {
       var it2 = items(L);
       if (!it2.length) errores.push('[' + mayus(t) + '] sin elementos (línea ' + n + ')');
@@ -197,7 +215,15 @@
     }
     if (t === 'ficha' || t === 'texto') {
       var kf = (b.resto || '').indexOf('·'), fi = { tipo: t, nombre: (kf < 0 ? b.resto : b.resto.slice(0, kf)).trim(), sub: kf < 0 ? '' : b.resto.slice(kf + 1).trim() };
-      if (t === 'ficha') { fi.items = items(L); if (!fi.nombre || !fi.items.length) errores.push('[FICHA] necesita nombre y datos (línea ' + n + ')'); }
+      if (t === 'ficha') {
+        L = L.filter(function (l) {
+          var mf = l.trim().match(/^FOTO\s*:\s*(.+)$/i); if (!mf) return true;
+          var c = mf[1].split('|'); fi.foto = c[0].trim(); fi.credito = (c[1] || '').trim();
+          if (!/^(https:\/\/|assets\/)/.test(fi.foto)) errores.push('[FICHA] FOTO necesita un enlace https:// o una ruta assets/… (línea ' + n + ')');
+          return false;
+        });
+        fi.items = items(L); if (!fi.nombre || !fi.items.length) errores.push('[FICHA] necesita nombre y datos (línea ' + n + ')');
+      }
       else { fi.parrafos = parrafos(L); if (!fi.parrafos.length) errores.push('[TEXTO] vacío (línea ' + n + ')'); }
       return fi;
     }
@@ -220,7 +246,7 @@
       var kl = (b.resto || '').search(/[·:]/), nl = (kl < 0 ? b.resto || '' : b.resto.slice(0, kl)).trim().toLowerCase(), il = items(L);
       if (LAMINAS.indexOf(nl) < 0) errores.push('[LÁMINA] «' + nl + '» no existe. Hay: ' + LAMINAS.join(', ') + ' (línea ' + n + ')');
       if (!il.length) errores.push('[LÁMINA] escribe sus partes, una por línea: Nombre | explicación (línea ' + n + ')');
-      return { tipo: t, lamina: nl, titulo: kl < 0 ? '' : b.resto.slice(kl + 1).trim(), items: il };
+      return { tipo: t, lamina: nl, zigzag: /^zig/i.test(b.arg || ''), titulo: kl < 0 ? '' : b.resto.slice(kl + 1).trim(), items: il };
     }
     if (t === 'mapa') {
       var rm = L.filter(function (l) { return l.trim(); }).map(function (l) {
