@@ -111,6 +111,18 @@ html.mc-astra .globo{border-bottom-color:#FF4FA3}html.mc-astra .globo b{color:#F
 .nav button:disabled{opacity:.35}
 /* temas: barra de otro color por [TEMA] */
 .pasos i.on{background:var(--tc,var(--lima))}
+/* barra de arriba: cada tramo ya leído se toca y lleva a su parte; en PC sale su nombre al pasar el mouse */
+.pasos{margin:-8px 0 -6px}
+.pasos button{flex:1;min-width:0;position:relative;display:block;padding:12px 0;margin:0;border:0;background:none;cursor:pointer}
+.pasos button:disabled{cursor:default}
+.pasos button i{display:block;transition:background .3s,box-shadow .15s,transform .15s}
+.pasos button.aq i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--tc,var(--lima))}
+.pasos button:focus-visible{outline:0}.pasos button:focus-visible i{outline:3px solid var(--azul);outline-offset:3px}
+.pasos button span{display:none;position:absolute;z-index:20;top:calc(100% - 4px);left:0;width:max-content;max-width:260px;padding:8px 12px;border-radius:12px;background:var(--s2);border:2px solid var(--b);border-bottom-width:4px;color:var(--t);font:800 13px/1.3 Nunito;text-align:left;pointer-events:none}
+.pasos button:nth-child(n+4) span{left:auto;right:0}
+.pasos button span b{display:block;font-size:11px;color:var(--dim)}
+.pasos button:focus-visible:not(:disabled) span{display:block}
+@media(hover:hover){.pasos button:not(:disabled):hover i{transform:scaleY(1.5)}.pasos button:not(:disabled):hover span{display:block}}
 .lec .tema{color:var(--tc,var(--lima))}
 /* viñetas (2026-12-17) */
 @media(min-width:900px){.tjs.n6,.tjs.n9{grid-template-columns:repeat(3,1fr)}.tjs.n4,.tjs.n8{grid-template-columns:repeat(4,1fr)}}
@@ -1012,7 +1024,12 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
     if ((a.vista || 0) < n + 1) { a.vista = n + 1; guardarAv(a); }
     var H = cab('Teoría · ' + D.titulo, BORRADOR ? '#' : VOLVER);
     var TC = ['var(--lima)', '#FF9600', '#1CB0F6', '#FF5FA2', '#A560FF'];
-    H += '<div class="pasos">' + P.map(function (x, k) { return '<i class="' + (k <= n ? 'on' : '') + '" style="--tc:' + TC[(x.ti || 0) % TC.length] + '"></i>'; }).join('') + '</div>';
+    // Las partes ya leídas quedan pintadas y se tocan para volver a ellas; las que faltan, no
+    var leidas = av().fin ? P.length : Math.max(n + 1, a.vista || 0);
+    H += '<nav class="pasos" aria-label="Partes de la teoría">' + P.map(function (x, k) {
+      var ya = k < leidas;
+      return '<button data-ir="' + k + '"' + (k === n ? ' class="aq" aria-current="step"' : '') + (ya ? '' : ' disabled') + ' aria-label="Parte ' + (k + 1) + ': ' + esc(x.titulo) + '" style="--tc:' + TC[(x.ti || 0) % TC.length] + '"><i class="' + (ya ? 'on' : '') + '"></i><span aria-hidden="true"><b>Parte ' + (k + 1) + '</b>' + esc(x.titulo) + '</span></button>';
+    }).join('') + '</nav>';
     H += '<h2 class="disp lec" style="--tc:' + TC[(p.ti || 0) % TC.length] + '"><small>' + (p.tema ? '<span class="tema">' + esc(p.tema) + '</span> · ' : '') + 'Parte ' + (n + 1) + ' de ' + P.length + '</small>' + esc(p.titulo) + '</h2>';
     // Como en el Ordinario: primero la lección; en PC «Ojo» y «¿Sabías que?» a la derecha
     // y, después de la lección, las preguntas (la de la lección y los «¿Entendiste?»).
