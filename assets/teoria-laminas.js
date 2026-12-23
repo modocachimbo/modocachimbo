@@ -1428,13 +1428,16 @@
   function vpBac(x, y, w, h, c, d, rota) { return G('translate(' + x + ' ' + y + ')', E(2, h / 2 + 5, w * .42, 4, '#000', ' fill-opacity=".3"') + R(-w / 2, -h / 2, w, h, h / 2, 'url(#lx' + (c || 'Ve') + ')', ' stroke="#0A0D20" stroke-width="1.5"' + (rota ? ' stroke-dasharray="16 9"' : '')) + R(-w / 2 + 5, -h / 2 + 5, w - 10, h - 10, h / 2 - 5, '#0E2A1A', ' fill-opacity=".72"') + D('M' + (-w / 2 + h * .42) + ' ' + (-h / 2 + 3.5) + 'H' + (w / 2 - h * .55), 0, '#fff', 2.4, ' stroke-opacity=".55"') + (d || '')); }
   function vpCap(x, y, k) { return G('translate(' + x + ' ' + y + ') scale(' + k + ')', D('M0 -13L11 -7V6L0 12L-11 6V-7Z', 'url(#lxMo)', '#0A0D20', 1.5) + D('M0 -13L-5 -2H5ZM-5 -2L0 12L5 -2', 0, '#fff', 1, ' stroke-opacity=".6"')); }
 
+  // en vertical: célula eucariota, bacteria y virus (va al lado de una lista larga)
   LAM.escalaviral = function () {
-    var s = pnDefs() + pnPan(2, 2, 436, 196, AZ, 'pnA'), i;
-    s += C(108, 92, 76, 'url(#lxAo)', ' stroke="#8FDBFF" stroke-width="2.5"') + C(92, 84, 30, 'url(#lxMo)', ' stroke="#D9BFFF" stroke-width="1.5"') + C(86, 78, 9, '#33156F') + [[140, 120, 20], [66, 130, -30], [142, 62, 40]].map(function (m) { return G('translate(' + m[0] + ' ' + m[1] + ') rotate(' + m[2] + ')', E(0, 0, 14, 7, 'url(#lxMi)', ' stroke="#A86400"') + D('M-9 0l4 -4l4 8l4 -8l4 7', 0, '#A86400', 1.6)); }).join('');
-    s += vpBac(248, 92, 74, 34, 'Ve', D('M-20 0q8 -12 16 0t16 0t10 -2', 0, '#8FDBFF', 3)) + D('M285 92c10 -10 14 8 22 0', 0, '#B5F08A', 2.5);
-    s += C(330, 98, 2.6, '#FF5FA2') + D('M333 95L370 68M333 101L370 132', 0, '#fff', 1.5, ' stroke-opacity=".6"') + C(394, 100, 38, '#14102A', ' stroke="#fff" stroke-width="3"') + vpVir(394, 100, 23, 'Na', 'Ro');
-    s += T(108, 188, 'célula: 10 a 100 µm', 13.5, '#8FDBFF') + T(256, 150, 'bacteria', 14, '#B5F08A') + T(256, 167, '1 a 10 µm', 13, '#fff') + T(388, 162, 'virus', 14, '#FF9CC8') + T(388, 179, '20 a 300 nm', 13, '#fff');
-    return svg(s, 200, 'Comparación de tamaño: célula, bacteria y virus');
+    var s = pnDefs() + pnPan(2, 2, 296, 476, AZ, 'pnA');
+    s += C(150, 102, 88, 'url(#lxAo)', ' stroke="#8FDBFF" stroke-width="2.5"') + C(134, 92, 34, 'url(#lxMo)', ' stroke="#D9BFFF" stroke-width="1.5"') + C(127, 85, 10, '#33156F') + [[188, 136, 20], [104, 148, -30], [192, 66, 40]].map(function (m) { return G('translate(' + m[0] + ' ' + m[1] + ') rotate(' + m[2] + ')', E(0, 0, 16, 8, 'url(#lxMi)', ' stroke="#A86400"') + D('M-10 0l4 -4l4 8l4 -8l4 7', 0, '#A86400', 1.7)); }).join('');
+    s += T(150, 212, 'célula eucariota', 16, '#8FDBFF') + T(150, 230, '10 a 100 µm', 14.5, '#fff') + D('M28 243H272M28 347H272', 0, '#fff', 1.5, ' stroke-opacity=".18" stroke-dasharray="2 6"');
+    s += vpBac(140, 278, 96, 42, 'Ve', D('M-28 0q10 -14 20 0t20 0t14 -2', 0, '#8FDBFF', 3.2)) + D('M188 278c14 -13 18 11 32 0', 0, '#B5F08A', 3);
+    s += T(150, 321, 'bacteria', 16, '#B5F08A') + T(150, 339, '1 a 10 µm', 14.5, '#fff');
+    s += C(66, 393, 2.8, '#FF5FA2') + D('M70 390L139 360M70 396L139 426', 0, '#FF5FA2', 1.5) + C(150, 393, 36, '#14102A', ' stroke="#fff" stroke-width="3"') + vpVir(150, 393, 22, 'Na', 'Ro');
+    s += T(150, 449, 'virus', 16, '#FF9CC8') + T(150, 467, '20 a 300 nm', 14.5, '#fff');
+    return svg(s, 480, 'Comparación de tamaño: célula eucariota, bacteria y virus').replace('viewBox="0 0 440 480"', 'viewBox="0 0 300 480" class="alta" style="max-width:300px"');
   };
   // 1 ácido nucleico · 2 capsómero · 3 cápside · 4 envoltura · 5 gp120 · 6 gp41 · 7 transcriptasa inversa
   LAM.virus = function (N) {
