@@ -159,12 +159,6 @@ Linoleico | 18 C, 2 dobles enlaces (ω-6): esencial
 Linolénico | 18 C, 3 dobles enlaces (ω-3): esencial
 Araquidónico | 20 C, 4 dobles enlaces: hace eicosanoides
 
-[NEMOTECNIA] Los tres de 18 carbonos
-FRASE: Suben 1, 2, 3 y bajan 9, 6, 3
-O | Oleico | 1 doble enlace · **ω-9**
-LEI | Linoleico | 2 dobles enlaces · **ω-6**
-LÉN | Linolénico | 3 dobles enlaces · **ω-3**
-
 [CONCEPTO] Ácidos grasos esenciales
 - **No los fabricamos**: vienen de la dieta.
 - ==Linoleico== (ω-6): maíz, girasol.
@@ -276,15 +270,6 @@ Cerumen | protege el oído
 Cutina | cutícula de las hojas: evita que pierdan agua
 Suberina | corcho de los tallos
 Espermaceti | cabeza del cachalote
-
-[NEMOTECNIA] Las seis ceras
-FRASE: PALA CUSU CERES
-PA | Palmitato de miricilo | panal de abeja
-LA | Lanolina | lana de oveja
-CU | Cutina | hojas
-SU | Suberina | corcho
-CER | Cerumen | oído
-ES | Espermaceti | cachalote
 
 [ENTENDISTE] Las abejas producen un tipo de lípido que utilizan para construir sus panales. Esta sustancia es duradera y les permite almacenar miel y polen. ¿A qué clase de lípido pertenece dicha sustancia, y cuál es una de sus funciones biológicas más relevantes?
 FUENTE: CPU 2026-II
@@ -509,13 +494,6 @@ Vitamina D | **calciferol**: absorbe calcio. Falta: raquitismo
 Vitamina E | **tocoferol**: antioxidante de las membranas
 Vitamina K | **fitomenadiona**: coagulación. Falta: hemorragias
 
-[NEMOTECNIA] Vitaminas liposolubles
-FRASE: KEDA: se ==queda== en la grasa
-K | Fitomenadiona | coagulación
-E | Tocoferol | antioxidante
-D | Calciferol | calcio y huesos
-A | Retinol | visión
-
 [ENTENDISTE] ¿Cuál es el núcleo de los esteroides?
 A) Isopreno
 B) Glicerol
@@ -608,11 +586,6 @@ De la más grande a la más pequeña.
 Lleva colesterol a las arterias | Lo devuelve al hígado
 Alto = riesgo de **aterosclerosis** | Alto = **protege** el corazón
 Mejor **menos de 100** mg/dL | Mejor **60 o más** mg/dL
-
-[NEMOTECNIA] ¿Cuál es el bueno?
-FRASE: H de héroe, L de ladrón
-H | HDL | héroe: **limpia** las arterias
-L | LDL | ladrón: **tapa** las arterias
 
 [CONCEPTO] Enfermedades
 - **Aterosclerosis:** placas de grasa en las arterias.

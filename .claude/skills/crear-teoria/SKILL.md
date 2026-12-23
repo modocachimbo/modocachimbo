@@ -1,6 +1,6 @@
 ---
 name: crear-teoria
-description: Crea o mejora la teoría ilustrada de un tema de Modo Cachimbo (19 cursos, admisión UNJFSC). Úsala cuando pidan teoría, resumen, láminas, nemotecnias o preguntas de un tema, o manden una pizarra o diapositiva.
+description: Crea o mejora la teoría ilustrada de un tema de Modo Cachimbo (19 cursos, admisión UNJFSC). Úsala cuando pidan teoría, resumen, láminas, ejemplos o preguntas de un tema, o manden una pizarra o diapositiva.
 ---
 # Crear teoría de Modo Cachimbo
 
@@ -28,7 +28,7 @@ Habla en español, claro y corto. La dueña cuida el gasto de tokens: lee solo l
 7. Al publicar: actualiza `MAPA.md` en el mismo commit si creaste un archivo o cambió lo que hace, y sube el número `?v=` de cada JS que tocaste donde se carga.
 
 ## Cómo se ordena cada parte
-Definición → mapa (solo en la parte 1) → concepto con su lámina → características en viñetas con figura al lado → tabla o comparación → nemotecnia → `[OJO]` → caso o dato curioso → preguntas (la web las junta al final y salen de una en una).
+Definición → mapa (solo en la parte 1) → concepto con su lámina → características en viñetas con figura al lado → tabla o comparación → `[OJO]` → caso o dato curioso → preguntas (la web las junta al final y salen de una en una).
 
 ## Reglas de ella (no las cambies)
 - **Termina cada idea donde empieza.** No repartas un tema en dos sitios ni lo repitas: nada de mapa más tabla con lo mismo. Los ejemplos de una clasificación van dentro de cada grupo.
@@ -37,7 +37,8 @@ Definición → mapa (solo en la parte 1) → concepto con su lámina → caract
 - **Definición en párrafo; lo demás en viñetas de una línea.** Lo clave entre `==…==`. Subviñetas con `--`.
 - **Nivel preuniversitario completo:** ni muy básico ni de universidad.
 - **Biomoléculas:** siempre explica e ilustra la formación del enlace, justo después de los componentes, y debajo lo contrario. Ya están: glucosídico (condensación e hidrólisis), éster (esterificación y saponificación), peptídico y fosfodiéster (condensación e hidrólisis).
-- **Nemotecnias:** 1 o 2 por parte. Comprueba letra por letra. Las suyas: MALASA ISO CELO TRE (disacáridos) y KEDA (vitaminas liposolubles).
+- **Sin nemotecnias:** no uses `[NEMOTECNIA]`, ni `[TRUCO]` con siglas para memorizar; solo ocupan espacio. Si una guardaba un dato útil, pásalo a una tabla o viñeta.
+- **Un ejemplo en cada punto que lo necesite:** cada regla, tipo o uso lleva su oración o caso corto: `- regla > ejemplo` (sale debajo, con su color), columna «Ejemplo» en las tablas y `Nombre | detalle > ejemplo` en las láminas en zigzag. Si se comparan usos (tú/tu), un ejemplo para cada uno. No lo pongas si la viñeta ya es un ejemplo.
 - **Casos y datos curiosos** de la vida real, mejor del Perú. Verifica lo médico en una fuente seria (NIDDK, Manual MSD) antes de escribirlo.
 - **Preguntas por parte:** 3 a 5 básicas (el `[ENGANCHE]` y cada línea de `[VF]` cuentan), 2 con `NIVEL: intermedio` y 2 con `NIVEL: avanzado`. Usa las de exámenes pasados con `FUENTE: CPU 2025-I`; **nunca inventes una fuente**. Si la pregunta es tuya, no pongas FUENTE. Reparte las claves entre A, B, C, D y E.
 - **Personajes con foto.** Si una ficha, línea de tiempo o concepto presenta a un autor, pon su foto (`FOTO:`), solo con licencia libre (Wikimedia Commons) y con su crédito. Si no hay, déjalo sin foto.
@@ -49,7 +50,7 @@ Definición → mapa (solo en la parte 1) → concepto con su lámina → caract
 ## Bloques que mejor van por curso
 | Cursos | Bloques |
 |---|---|
-| Biología, Anatomía | LÁMINA, MAPA, TABLA, NEMOTECNIA, CASO |
+| Biología, Anatomía | LÁMINA, MAPA, TABLA, CASO |
 | Química, Física | LÁMINA, FÓRMULA, EJEMPLO, LABORATORIO |
 | Álgebra, Aritmética, Geometría, Trigonometría, Estadística | FÓRMULA, EJEMPLO (2 o más por parte), PASOS, GRÁFICO, TABLA |
 | Raz. Verbal, Lenguaje, Literatura | TEXTO, COMPARA, FICHA, MAPA |
@@ -63,6 +64,7 @@ Código del tema: prefijo del curso y nombre corto, en minúsculas y con guiones
 ## Revisión final
 - [ ] `armar.js` da 0 errores
 - [ ] Fechas, fórmulas, cifras y claves comprobadas una por una
+- [ ] Sin nemotecnias y con ejemplo en cada regla, tipo o uso
 - [ ] Nada repetido ni partido en dos sitios
 - [ ] Preguntas de los tres niveles, con claves repartidas
 - [ ] Capturas vistas en claro y oscuro, sin letras tapadas
