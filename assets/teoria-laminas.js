@@ -1040,7 +1040,7 @@
       s += esfera(270, 66, 12, 'Az') + T(270, 71, '–', 17, '#fff') + esfera(270, 98, 12, 'Sa') + T(270, 104, '+', 17, '#fff') + T(290, 80, 'iónico', 15.5, '#FF9CA6', 'start') + T(290, 97, 'Asp – con Lis +', 13.5, '#fff', 'start');
       s += D('M104 130V184', 0, LZ, 4.5, ' stroke-dasharray="1 9"') + esfera(104, 130, 7, 'Ap') + esfera(104, 184, 7, 'Sa') + T(120, 154, 'puente de H', 15.5, '#8FDBFF', 'start') + T(120, 171, 'Ser con Asn', 13.5, '#fff', 'start');
       s += [[262, 134], [280, 142], [262, 154], [281, 164], [263, 176], [282, 184]].map(function (c) { return esfera(c[0], c[1], 11.5, 'Ca'); }).join('') + T(302, 154, 'hidrofóbicas', 15.5, '#D9BFFF', 'start') + T(302, 171, 'Val, Leu, Fen', 13.5, '#fff', 'start');
-      s += T(220, 236, 'cada bolita es un radical R que se une a otro', 14.5, '#FFC06B');
+      s += T(220, 236, 'enlaces entre grupos R', 14.5, '#FFC06B');
     }
     if (k === 3) s = hemoglobina(220, 122, 1.42) + T(116, 74, 'α₁', 20, '#fff') + T(324, 74, 'β₁', 20, '#fff') + T(116, 184, 'β₂', 20, '#fff') + T(324, 184, 'α₂', 20, '#fff') + pide(386, 122, 292, 98, 'protómero', '#FFC06B', 'middle') + pide(56, 122, 180, 92, 'grupo hemo', '#8FDBFF', 'middle') + T(220, 238, 'Hemoglobina: 4 cadenas unidas', 14.5, '#D9BFFF');
     return svg(pnDefs() + pnPan(2, 2, 436, 246, CO[k], gp[k]) + s, 250, 'Estructura ' + (N[k] || '') + ' de las proteínas con sus enlaces');
