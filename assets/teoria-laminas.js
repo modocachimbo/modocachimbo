@@ -1558,8 +1558,8 @@
   };
   // 1 fijación · 2 transcriptasa inversa · 3 integrasa · 4 provirus · 5 síntesis · 6 gemación
   LAM.vih = function (N) {
-    var s = '<defs>' + grad('vhA', '#3A1530', '#160D20') + grad('vhB', '#17466E', '#0B1630') + '</defs>' + R(0, 0, 440, 450, 14, 'url(#vhA)'), i, LV = '#C6E000', VI = '#FF5FA2';
-    s += D('M-10 132H290C306 132 304 84 340 84S374 132 390 132H450V460H-10Z', 'url(#vhB)') ;
+    var s = '<defs>' + grad('vhA', '#3A1530', '#160D20') + grad('vhB', '#17466E', '#0B1630') + '</defs>' + R(0, 0, 440, 505, 14, 'url(#vhA)'), i, LV = '#C6E000', VI = '#FF5FA2';
+    s += D('M-10 132H290C306 132 304 84 340 84S374 132 390 132H450V515H-10Z', 'url(#vhB)') + T(220, 482, 'citoplasma del linfocito T CD4', 14, '#8FDBFF');
     var m = 'M-10 132H290C306 132 304 84 340 84S374 132 390 132H450'; s += D(m, 0, '#0A0D20', 17) + D(m, 0, '#1CB0F6', 14) + D(m, 0, '#0B3A5C', 6) + D(m, 0, '#8FDBFF', 14, ' stroke-dasharray="1 13" stroke-opacity=".55"');
     // virus que se fija, receptor CD4 y correceptor
     s += vpVir(82, 70, 32, 'Na', 'Ro') + D('M82 132V118M74 114L82 120L90 114', 0, '#0A0D20', 8) + D('M82 132V118M74 114L82 120L90 114', 0, '#7BE03A', 5) + R(100, 118, 9, 26, 4, 'url(#lxAz)', ' stroke="#0A0D20"') + T(136, 116, 'CD4 y CCR5', 13, '#B5F08A', 'start');
@@ -1573,19 +1573,48 @@
     s += D('M124 290C140 300 148 306 154 312', 0, '#fff', 3.5) + punta(159, 315, 38, '#fff') + G('translate(150 336)', D('M-15 -10A17 17 0 1 0 -15 10L-2 0Z', 'url(#lxAz)', '#0A0D20', 1.5, ' transform="rotate(180)"'));
     // sale ARN, ribosoma y proteínas
     s += D('M318 312C338 300 344 292 350 280', 0, '#fff', 3.5) + punta(352, 275, -65, '#fff') + vpOnda(322, 254, 92, 4, 5, LV, 3.5) + E(368, 246, 17, 11, 'url(#lxCg)', ' stroke="#0A0D20" stroke-width="1.5"') + E(368, 263, 12, 7, 'url(#lxNa)', ' stroke="#0A0D20" stroke-width="1.5"') + perlas([[378, 236], [388, 228], [398, 232], [408, 226]], 5) + D('M352 226V158', 0, '#fff', 3.5) + punta(352, 152, -90, '#fff') + vpCap(376, 196, .7) + vpCap(398, 184, .7);
-    return recorta(svg(s + L(N, 0, 178, 30, 100, 104) + L(N, 1, 230, 174, 104, 222) + L(N, 2, 64, 372, 160, 344) + L(N, 3, 238, 430, 238, 346) + L(N, 4, 372, 306, 370, 268) + L(N, 5, 300, 60, 318, 88), 450, 'Ciclo del VIH en un linfocito T CD4: fijación, transcripción inversa, integración, síntesis y gemación'));
+    return recorta(svg(s + L(N, 0, 178, 30, 100, 104) + L(N, 1, 230, 174, 104, 222) + L(N, 2, 64, 372, 160, 344) + L(N, 3, 238, 430, 238, 346) + L(N, 4, 372, 306, 370, 268) + L(N, 5, 300, 60, 318, 88), 505, 'Ciclo del VIH en un linfocito T CD4: fijación, transcripción inversa, integración, síntesis y gemación'));
   };
-  // 1 viroide · 2 proteína normal · 3 prión · 4 contagia su forma · 5 placas
+  // prueba rápida del VIH: tres resultados (C = control, T = anticuerpos)
+  LAM.pruebavih = function () {
+    var s = pnDefs() + pnPan(2, 2, 296, 436, MO, 'pnD');
+    [['No reactivo', 'solo la raya C', 1, 0, '#7BE03A'], ['Reactivo', 'rayas C y T: falta confirmar', 1, 1, '#FF9CC8'], ['No válido', 'sin raya C: repetir la prueba', 0, 1, '#FFC06B']].forEach(function (r, k) {
+      var y = 18 + 140 * k;
+      s += T(150, y + 14, r[0], 16.5, r[4]) + R(24, y + 26, 252, 62, 14, '#0A0D20') + R(26, y + 26, 248, 58, 13, '#F4F1FB', ' stroke="#C9C1E6" stroke-width="2"');
+      s += E(64, y + 55, 17, 13, '#D9D2EE', ' stroke="#A99FC8" stroke-width="2"') + E(64, y + 55, 9, 7, '#D6263F') + R(112, y + 41, 112, 28, 6, '#FFFFFF', ' stroke="#A99FC8" stroke-width="2"');
+      s += T(136, y + 38, 'T', 12, '#4A3F73') + T(200, y + 38, 'C', 12, '#4A3F73') + (r[3] ? R(133, y + 43, 6, 24, 1, '#D81B72') : '') + (r[2] ? R(197, y + 43, 6, 24, 1, '#D81B72') : '');
+      s += T(150, y + 108, r[1], 14, '#fff') + (k < 2 ? D('M28 ' + (y + 122) + 'H272', 0, '#A99FC8', 1.2, ' stroke-opacity=".35" stroke-dasharray="2 6"') : '');
+    });
+    return svg(s, 440, 'Prueba rápida de VIH: no reactivo, reactivo y no válido').replace('viewBox="0 0 440 440"', 'viewBox="0 0 300 440" class="alta" style="max-width:300px"');
+  };
+  // 1 viroide · 2 proteína normal · 3 prión · 4 contagia su forma · 5 fibras · 6 placas
   LAM.viroprion = function (N) {
-    var s = pnDefs() + pnPan(2, 2, 436, 142, '#7BE03A', 'pnC') + pnPan(2, 152, 436, 236, RO, 'pnB'), i;
-    s += vpAnillo(120, 84, 74, 24, 16, 4, '#C6E000', '#8FA600', 3.2) + T(120, 89, 'ARN circular', 14, '#D9F2A0') + flecha('M212 84H246', '#fff') + punta(254, 84, 0, '#fff');
-    s += G('translate(334 82)', E(2, 40, 56, 7, '#000', ' fill-opacity=".35"') + D('M-58 6C-60 -24 -24 -34 0 -28C30 -36 62 -22 58 8C54 36 24 38 0 32C-24 40 -54 34 -58 6Z', 'url(#lxPp)', '#6B4316', 2) + [[-30, -8], [6, -14], [34, 2], [-8, 14], [22, 20], [-38, 16]].map(function (p) { return D('M' + (p[0] - 4) + ' ' + p[1] + 'q4 4 8 0', 0, '#6B4316', 2); }).join('') + D('M-48 -10L-26 2L-34 22M18 -26L24 -6L48 -10', 0, '#4A2A10', 3)) + T(334, 136, 'papa deformada', 13.5, '#E9BE7A');
-    s += resorte(26, 218, 82, 15, 3, '#0A4A78', '#1CB0F6', '#D3F2FF', 9) + resorte(34, 252, 72, 13, 3, '#0A4A78', '#1CB0F6', '#D3F2FF', 9) + D('M112 220C130 226 122 248 108 252', 0, '#8FDBFF', 4);
-    s += [216, 236, 256].map(function (y, n) { return plegada(184, y, 84, n % 2 ? -1 : 1, '#8E1F52', '#FF5FA2'); }).join('') + flecha('M136 230H164', '#fff') + punta(173, 230, 0, '#fff');
-    // cadena de conversión
-    s += [0, 1, 2, 3].map(function (n) { return G('translate(' + (44 + n * 46) + ' 322) scale(.42)', [-22, 0, 22].map(function (y, m) { return plegada(-42, y, 84, m % 2 ? -1 : 1, '#8E1F52', '#FF5FA2'); }).join('')); }).join('') + flecha('M226 322H258', '#fff') + punta(266, 322, 0, '#fff');
-    s += G('translate(352 298)', D('M-66 14C-76 -12 -56 -40 -30 -42C-14 -58 22 -56 34 -42C60 -42 74 -16 64 4C70 24 48 36 32 30C16 42 -12 40 -20 30C-42 38 -62 30 -66 14Z', 'url(#lxRo)', '#8E1F52', 2.5) + D('M-46 -14q14 -14 26 -2M-20 -34q10 14 28 4M14 -22q14 -10 30 4M-34 14q16 -12 30 2M8 10q18 -14 36 0M30 -34q4 10 16 12', 0, '#8E1F52', 3) + [[-36, 0, 7], [-6, -12, 8], [22, -4, 6], [44, -8, 7], [-14, 18, 6], [24, 20, 7], [-50, 12, 4], [6, -40, 5]].map(function (p) { return C(p[0], p[1], p[2], '#2A0A1C', ' stroke="#6E1640" stroke-width="1.5"'); }).join('')) + T(352, 360, 'encéfalo con huecos', 13.5, '#FF9CC8');
-    return svg(s + L(N, 0, 120, 26, 120, 58) + L(N, 1, 92, 174) + L(N, 2, 236, 174) + L(N, 3, 112, 366, 112, 336) + L(N, 4, 372, 214, 358, 284), 390, 'Viroide: ARN circular que enferma a la papa. Prión: proteína mal plegada que daña el encéfalo');
+    var s = pnDefs() + pnPan(2, 2, 436, 122, '#7BE03A', 'pnC') + pnPan(2, 132, 436, 446, RO, 'pnB'), i, v = '';
+    v += vpAnillo(120, 84, 74, 24, 16, 4, '#C6E000', '#8FA600', 3.2) + T(120, 89, 'ARN circular', 14, '#D9F2A0') + flecha('M212 84H246', '#fff') + punta(254, 84, 0, '#fff');
+    v += G('translate(334 82)', E(2, 40, 56, 7, '#000', ' fill-opacity=".35"') + D('M-58 6C-60 -24 -24 -34 0 -28C30 -36 62 -22 58 8C54 36 24 38 0 32C-24 40 -54 34 -58 6Z', 'url(#lxPp)', '#6B4316', 2) + [[-30, -8], [6, -14], [34, 2], [-8, 14], [22, 20], [-38, 16]].map(function (p) { return D('M' + (p[0] - 4) + ' ' + p[1] + 'q4 4 8 0', 0, '#6B4316', 2); }).join('') + D('M-48 -10L-26 2L-34 22M18 -26L24 -6L48 -10', 0, '#4A2A10', 3)) + T(334, 136, 'papa deformada', 13.5, '#E9BE7A');
+    s += G('translate(26 -6) scale(.88)', v); v = s; s = '';
+    function nota(x, y, t, c) { return T(x, y, t, 12.5, c || '#fff'); }
+    function raya(y) { return D('M16 ' + y + 'H424', 0, '#FF9CC8', 1.2, ' stroke-opacity=".3" stroke-dasharray="2 6"'); }
+    // PrP normal: tres hélices alfa y dos láminas beta cortas; prión: casi todo lámina beta
+    function normal() {
+      var lz = 'M40 -4C44 -18 60 -16 66 -2M66 74C70 88 88 88 96 76M96 6C100 -12 116 -10 122 8';
+      return D(lz, 0, '#0A0D20', 7) + D(lz, 0, '#8FDBFF', 4) + [[34, 0], [66, 2], [98, 4]].map(function (h) { return G('translate(' + h[0] + ' ' + h[1] + ') rotate(90)', resorte(0, 0, 72, 12, 3, '#0A4A78', '#1CB0F6', '#D3F2FF', 8.5)); }).join('') + [['translate(124 20)'], ['translate(168 42) scale(-1 1)']].map(function (q) { return G(q[0], D('M0 -5H26V-12L44 0L26 12V5H0Z', '#7BE03A', '#0A0D20', 2)); }).join('');
+    }
+    function malo() { return [0, 17, 34, 51, 68].map(function (y, m) { return plegada(-52, y, 104, m % 2 ? -1 : 1, '#8E1F52', '#FF5FA2'); }).join(''); }
+    function mini(x, y) { return G('translate(' + x + ' ' + (y - 13) + ') scale(.36)', malo()); }
+    // la PrP normal va anclada a la membrana de la neurona
+    s += D('M98 282V300', 0, '#0A0D20', 7) + D('M98 282V300', 0, '#FFC06B', 4);
+    for (i = 0; i < 17; i++) s += D('M' + (18 + i * 10.4).toFixed(1) + ' 304V324', 0, '#FFD86B', 2.2) + esfera(18 + i * 10.4, 303, 5, 'Az') + esfera(18 + i * 10.4, 325, 5, 'Az');
+    s += G('translate(2 208)', normal()) + nota(100, 346, '3 hélices alfa, en la neurona', '#8FDBFF');
+    s += nota(216, 226, 'se pliega', '#FFC06B') + nota(216, 241, 'mal', '#FFC06B') + flecha('M196 256H224', '#fff') + punta(234, 256, 0, '#fff') + G('translate(330 217)', malo()) + nota(330, 314, 'casi todo lámina beta', '#FF9CC8') + nota(330, 330, 'sin ADN ni ARN', '#fff');
+    // contagio: 1 → 2 → 4
+    s += raya(358) + mini(44, 424) + T(74, 429, '+', 20, '#fff') + G('translate(86 408) scale(.36)', normal()) + flecha('M154 424H172', '#fff') + punta(181, 424, 0, '#fff') + mini(212, 424) + mini(256, 424) + flecha('M284 424H300', '#fff') + punta(309, 424, 0, '#fff') + mini(342, 412) + mini(386, 412) + mini(342, 445) + mini(386, 445);
+    s += nota(306, 380, 'cada prión convierte a otra PrP') + raya(464);
+    // fibras de amiloide: láminas beta apiladas que giran
+    s += [518, 556].map(function (y, f) { for (var o = '', n = 0; n < 19; n++) { var h = 6 + 11 * Math.abs(Math.cos(n * .33 + f)); o += D('M' + (22 + n * 8.6).toFixed(1) + ' ' + (y - h).toFixed(1) + 'V' + (y + h).toFixed(1), 0, '#0A0D20', 8.5) + D('M' + (22 + n * 8.6).toFixed(1) + ' ' + (y - h).toFixed(1) + 'V' + (y + h).toFixed(1), 0, n % 2 ? '#FF5FA2' : '#D93B80', 5.5); } return o; }).join('');
+    s += nota(100, 588, 'láminas beta apiladas', '#FF9CC8') + flecha('M200 537H226', '#fff') + punta(236, 537, 0, '#fff');
+    s += G('translate(326 530) scale(.92)', D('M-66 14C-76 -12 -56 -40 -30 -42C-14 -58 22 -56 34 -42C60 -42 74 -16 64 4C70 24 48 36 32 30C16 42 -12 40 -20 30C-42 38 -62 30 -66 14Z', 'url(#lxRo)', '#8E1F52', 2.5) + D('M-46 -14q14 -14 26 -2M-20 -34q10 14 28 4M14 -22q14 -10 30 4M-34 14q16 -12 30 2M8 10q18 -14 36 0M30 -34q4 10 16 12', 0, '#8E1F52', 3) + [[-36, 0, 7], [-6, -12, 8], [22, -4, 6], [44, -8, 7], [-14, 18, 6], [24, 20, 7], [-50, 12, 4], [6, -40, 5]].map(function (p) { return C(p[0], p[1], p[2], '#2A0A1C', ' stroke="#6E1640" stroke-width="1.5"'); }).join('')) + nota(326, 588, 'encéfalo con huecos', '#FF9CC8');
+    return svg(v + L(N, 0, 132, 24, 132, 48) + G('translate(0 -20)', s + L(N, 1, 92, 176) + L(N, 2, 330, 176) + L(N, 3, 100, 380) + L(N, 4, 78, 482) + L(N, 5, 386, 484, 346, 514)), 580, 'Viroide: ARN circular que enferma a la papa. Prión: proteína mal plegada que contagia su forma, forma fibras y daña el encéfalo');
   };
   // 1 cápsula · 2 pared · 3 membrana · 4 nucleoide · 5 plásmido · 6 ribosomas · 7 pili · 8 flagelo
   LAM.bacteria = function (N) {
