@@ -1439,6 +1439,34 @@
     s += T(150, 449, 'virus', 16, '#FF9CC8') + T(150, 467, '20 a 300 nm', 14.5, '#fff');
     return svg(s, 480, 'Comparación de tamaño: célula eucariota, bacteria y virus').replace('viewBox="0 0 440 480"', 'viewBox="0 0 300 480" class="alta" style="max-width:300px"');
   };
+  // espícula del VIH en grande: trímero de gp120 (cabeza) y gp41 (tallo) sobre la envoltura; y = borde de arriba del panel
+  function espiVIH(y) {
+    var s = pnPan(2, y, 436, 240, NA, 'pnE'), i, x;
+    function dato(x, yy, c, n, d) { return T(x, yy, n, 14, c, 'start') + d.map(function (q, k) { return T(x, yy + 16 + 15 * k, q, 12.5, '#fff', 'start'); }).join(''); }
+    function guia(a, b, c, d, col) { return D('M' + a + ' ' + b + 'L' + c + ' ' + d, 0, col, 1.8) + C(c, d, 3.2, col, ' stroke="#0A0D20" stroke-width="1"'); }
+    s += T(220, y + 26, 'ESPÍCULA DEL VIH: 3 gp120 + 3 gp41', 14.5, '#FFC06B') + T(220, y + 43, 'las dos salen de cortar la gp160', 12.5, '#fff');
+    // envoltura: bicapa cortada
+    for (i = 0; i < 13; i++) { x = 154 + i * 11; s += D('M' + x + ' ' + (y + 178) + 'V' + (y + 203), 0, '#FFD86B', 2.4) + esfera(x, y + 176, 5.6, 'Az') + esfera(x, y + 205, 5.6, 'Az'); }
+    // gp41: tallo, tramo que cruza la envoltura y cola
+    s += [-17, 17, 0].map(function (dx) { var c = 220 + dx, r = 'M' + c + ' ' + (y + 118) + 'V' + (y + 212) + 'q' + (dx < 0 ? -9 : 9) + ' 7 0 14'; return D(r, 0, '#0A0D20', 13) + D(r, 0, '#FFA62B', 9.5) + D('M' + (c - 2.5) + ' ' + (y + 124) + 'V' + (y + 208), 0, '#FFE3B0', 2); }).join('');
+    // péptido de fusión: la punta de gp41, bajo la cabeza
+    s += D('M237 ' + (y + 142) + 'q13 -1 15 -13', 0, '#0A0D20', 8) + D('M237 ' + (y + 142) + 'q13 -1 15 -13', 0, '#B5F08A', 5);
+    // gp120: tres cabezas de dos lóbulos, con asa V3 arriba, sitio de CD4 al costado y glúcidos
+    s += [[186, 98, -1], [254, 98, 1], [220, 104, 0]].map(function (q) {
+      var c = q[0], b = y + q[1], k = q[2], g = k ? [[k * 23, 12], [k * 14, -21]] : [[-15, 15], [15, 13]];
+      return D('M' + (c - 7) + ' ' + (b - 16) + 'q-3 -17 7 -17t7 17', 0, '#0A0D20', 7) + D('M' + (c - 7) + ' ' + (b - 16) + 'q-3 -17 7 -17t7 17', 0, '#8FDBFF', 4) +
+        C(c + 1, b + 11, 17, 'url(#lxRo)', ' stroke="#0A0D20" stroke-width="1.5"') + C(c, b - 4, 19, 'url(#lxRo)', ' stroke="#0A0D20" stroke-width="1.5"') +
+        g.map(function (h) { return D('M' + (c + h[0] * .8) + ' ' + (b + h[1] * .8) + 'l' + h[0] * .5 + ' ' + h[1] * .5, 0, '#C6E000', 2.5) + esfera(c + h[0] * 1.35, b + h[1] * 1.35, 4, 'Ve'); }).join('');
+    }).join('') + E(168, y + 97, 4.5, 8, '#33156F', ' stroke="#D9BFFF" stroke-width="1.5"');
+    s += dato(14, y + 70, '#8FDBFF', 'Asa V3', ['se une a CCR5', 'o CXCR4']) + guia(66, y + 66, 180, y + 66, '#8FDBFF');
+    s += dato(14, y + 122, '#D9BFFF', 'Sitio de CD4', ['se une al', 'linfocito T']) + guia(106, y + 117, 167, y + 98, '#D9BFFF');
+    s += dato(14, y + 164, '#C6E000', 'Glúcidos', ['la ocultan de los', 'anticuerpos']) + guia(80, y + 159, 156, y + 116, '#C6E000');
+    s += dato(304, y + 78, '#FF9CC8', 'gp120: cabeza', ['parte externa']) + guia(300, y + 74, 262, y + 92, '#FF9CC8');
+    s += dato(304, y + 120, '#B5F08A', 'Péptido de fusión', ['se inserta en la', 'membrana celular']) + guia(300, y + 116, 251, y + 132, '#B5F08A');
+    s += dato(304, y + 162, '#FFC06B', 'gp41: tallo', ['cruza la envoltura']) + guia(300, y + 158, 239, y + 160, '#FFC06B');
+    s += dato(304, y + 204, '#FFC06B', 'Cola', ['dentro del virus']) + guia(300, y + 200, 292, y + 200, '#FFC06B') + D('M292 ' + (y + 200) + 'V' + (y + 220) + 'H242', 0, '#FFC06B', 1.8);
+    return s;
+  }
   // 1 ácido nucleico · 2 capsómero · 3 cápside · 4 envoltura · 5 gp120 · 6 gp41 · 7 transcriptasa inversa
   LAM.virus = function (N) {
     var s = pnDefs() + pnPan(2, 2, 168, 416, AZ, 'pnA') + pnPan(176, 2, 262, 416, RO, 'pnD'), i, a, cx = 86, cy = 210, r;
@@ -1459,7 +1487,7 @@
     s += G('translate(' + cx + ' ' + cy + ')', D(con, '#33156F', '#0A0D20', 12) + D(con, '#1B0A40', '#A66BEF', 8) + D(con, 0, '#E3CBFF', 8, ' stroke-dasharray="1 9"'));
     s += [-9, 11].map(function (dx) { return cinta(pnRuta(40, function (t) { return [cx + dx + 5 * Math.sin(t * 5 * Math.PI), cy - 38 + 68 * t]; }), 4); }).join('');
     s += [[-20, 26], [24, 14]].map(function (q) { return E(cx + q[0], cy + q[1], 9, 7, 'url(#lxVe)', ' stroke="#0A0D20" stroke-width="1.5"'); }).join('');
-    return svg(s + L(N, 0, 86, 344, 86, 222) + L(N, 1, 72, 60, 50, 168) + L(N, 2, 118, 98, 118, 160) + L(N, 3, 372, 354, 356, 288) + L(N, 4, 226, 66, 260, 118) + L(N, 5, 382, 66, 352, 118) + L(N, 6, 306, 394, 287, 240), 420, 'Virus desnudo y virus con envoltura (VIH), en corte');
+    return svg(s + L(N, 0, 86, 344, 86, 222) + L(N, 1, 72, 60, 50, 168) + L(N, 2, 118, 98, 118, 160) + L(N, 3, 372, 354, 356, 288) + L(N, 4, 226, 66, 258, 112) + L(N, 5, 382, 66, 349, 126) + L(N, 6, 306, 394, 287, 240) + espiVIH(424), 668, 'Virus desnudo y virus con envoltura (VIH), en corte, y su espícula en detalle: gp120 y gp41');
   };
   LAM.capsides = function (N, _h, k) {
     k = k || 0; var s = '', i, j, v;
