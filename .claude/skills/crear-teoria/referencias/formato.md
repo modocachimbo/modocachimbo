@@ -100,7 +100,7 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `aminoacido`: Carbono alfa, Amino, Carboxilo, Hidrógeno, Radical R
 - `peptidico`: Condensación, Enlace peptídico, Agua, Hidrólisis, Aminoácidos
 - `protefunciones` (en **zigzag**: un dibujo por función y sus ejemplos al lado, alternando izquierda y derecha; va con título propio y cada línea es `Nombre | qué hace | **Ejemplo**: dónde / **Ejemplo**: dónde`): Estructural, Catalítica, Reguladora, Reserva, Defensa, Contráctil, Transporte. Para otra lámina en zigzag: su función recibe `(N, _, k)`, devuelve el dibujo k y lleva `.zigzag = true`
-- `niveles`: Primaria, Secundaria, Terciaria, Cuaternaria (en vertical; enlaces y ejemplos ya van dibujados al lado)
+- `niveles` (en **zigzag**; `# Enlaces` y `# Ejemplos` hacen de subtítulos dentro de la lista): Primaria, Secundaria, Terciaria, Cuaternaria
 - `desnatura`: Proteína nativa, Calor o ácido, Desnaturalizada, Enlaces peptídicos, Renaturalización
 - `falciforme`: Glóbulo normal, Glutámico, Valina, Glóbulo en hoz, Capilar tapado
 - `enzima`: Sitio activo, Sustrato, Complejo E–S, Productos, Enzima libre

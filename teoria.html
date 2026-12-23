@@ -422,7 +422,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .zz{display:grid;gap:18px;margin-top:6px}.zz-r{display:grid;gap:10px;align-items:center}.zz-r+.zz-r{border-top:1.5px dashed var(--b);padding-top:18px}
 .zz-t h4{display:flex;align-items:center;gap:9px;margin:0;font:1000 19px/1.2 Nunito;color:var(--t)}.zz-t h4 i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--c);color:#0E1024;display:grid;place-items:center;font:1000 15px Nunito}
 .zz-t p{margin:4px 0 8px;color:var(--dim);font-weight:800;font-size:14.5px}.zz-t ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-.zz-t li{border-left:4px solid var(--c);padding:1px 0 1px 10px;font-size:15px;line-height:1.35}.zz-t li b{color:var(--t);font-weight:1000}.zz-t li span{color:var(--dim);font-weight:800}.zz-t li span::before{content:": "}
+.zz-t li{border-left:4px solid var(--c);padding:1px 0 1px 10px;font-size:15px;line-height:1.35}.zz-t li b{color:var(--t);font-weight:1000}.zz-t li span{color:var(--dim);font-weight:800}.zz-t li span::before{content:": "}.zz-t li.zz-h{border:0;padding:4px 0 0;color:var(--t);font:1000 12px/1.3 Nunito;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 @media(min-width:900px){.zz-r{grid-template-columns:1.12fr 1fr;gap:20px}.zz-r:nth-child(even){grid-template-columns:1fr 1.12fr}.zz-r:nth-child(even) .fig{order:2}}
 .duo.fus{display:block}.duo.fus>.blk+.blk{padding:0 18px 18px}
 @media(min-width:900px){.fus>.blk:first-child .vi{display:block;columns:2;column-gap:30px}.fus .vi li{break-inside:avoid;margin-bottom:8px}.fus .vi li:has(+.sub){break-after:avoid}}
@@ -846,7 +846,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
     if (LAMS[b.lamina] && LAMS[b.lamina].zigzag) return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="zz">' + b.items.map(function (t, k) {
       var p = t.d.split('|'), ej = (p[1] || '').split(' / ').filter(function (x) { return x.trim(); });
       return '<div class="zz-r" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><div class="zz-t"><h4><i>' + (k + 1) + '</i>' + tx(t.t) + '</h4><p>' + tx(p[0].trim()) + '</p><ul>' +
-        ej.map(function (x) { var q = x.indexOf(':'); return '<li>' + (q < 0 ? '<b>' + tx(x.trim()) + '</b>' : '<b>' + tx(x.slice(0, q).replace(/\*\*/g, '').trim()) + '</b><span>' + tx(x.slice(q + 1).trim()) + '</span>') + '</li>'; }).join('') + '</ul></div></div>'; }).join('') + '</div></div>';
+        ej.map(function (x) { if (/^\s*#/.test(x)) return '<li class="zz-h">' + tx(x.replace(/^\s*#\s*/, '').trim()) + '</li>'; var q = x.indexOf(':'); return '<li>' + (q < 0 ? '<b>' + tx(x.trim()) + '</b>' : '<b>' + tx(x.slice(0, q).replace(/\*\*/g, '').trim()) + '</b><span>' + tx(x.slice(q + 1).trim()) + '</span>') + '</li>'; }).join('') + '</ul></div></div>'; }).join('') + '</div></div>';
     return '<div class="blk lam' + (b.items.length > 8 ? ' lam-m' : '') + '" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
       b.items.map(function (t, k) { return '<button class="lp" data-pt="' + k + '" style="--c:' + LC[k % LC.length] + '"><i>' + (k + 1) + '</i><span><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + tx(t.d) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div></div>';
   }
