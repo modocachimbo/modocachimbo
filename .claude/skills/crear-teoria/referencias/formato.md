@@ -133,7 +133,7 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `capsides` (zigzag, con título): Icosaédrica, Helicoidal, Compleja
 - `cicloviral`: Fijación, Penetración, Síntesis, Ensamblaje, Lisis, Profago, División, Inducción
 - `vih`: Fijación, Transcriptasa inversa, Integrasa, Provirus, Síntesis, Gemación
-- `viroprion`: Viroide, Proteína normal, Prión, Contagia su forma, Placas
+- `viroprion`: Viroide, Proteína normal, Prión, Contagia su forma, Fibras, Placas
 - `bacteria`: Cápsula, Pared celular, Membrana, Nucleoide, Plásmido, Ribosomas 70S, Pili, Flagelo, Inclusiones
 - `baltimore`: ADN bicatenario, ADN monocatenario, ARN bicatenario, ARN (+), ARN (–), Retrovirus, Hepadnavirus (grupos I a VII y su camino al ARNm)
 - `flagelos`: Filamento, Gancho, Cuerpo basal, Átrica, Monótrica, Lofótrica, Anfítrica, Anfilofótrica, Perítrica
@@ -151,7 +151,7 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `denota`: Denotación, Connotación
 
 ## Figuras que ya existen (`[FIGURA] nombre`)
-`escalaviral`, `endospora`, `bacteutil`, `zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `publico`, `vocales`, `preguntas`, `letrasbv`, `letrasgj`, `letrash`, `letrasz`, `letrasll`, `familiaflor`, `verbopartes`, `cambiano`, `triangulosig`, `nofumar`, `dosplanos`, `transito`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
+`escalaviral`, `pruebavih`, `endospora`, `bacteutil`, `zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `publico`, `vocales`, `preguntas`, `letrasbv`, `letrasgj`, `letrash`, `letrasz`, `letrasll`, `familiaflor`, `verbopartes`, `cambiano`, `triangulosig`, `nofumar`, `dosplanos`, `transito`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`
