@@ -85,9 +85,12 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `enlaces`: Alfa α(1→4), Beta β(1→4), C1, C4, Agua
 - `componentes`: Alcohol, Ácido graso, Carboxilo
 - `reacciones`: Esterificación, Enlace éster, Agua, Saponificación, Jabón, Glicerol
+- `circuito`: Emisor, Receptor, Mensaje, Código, Canal, Referente, Contexto, Ruido
+- `funciones`: Expresiva, Apelativa, Referencial, Fática, Poética, Metalingüística
+- `organizadores`: Mapa conceptual, Mapa mental, Ishikawa, Diagrama de flujo, Diagrama de Venn, Organigrama, Línea de tiempo, Cuadro sinóptico
 
 ## Figuras que ya existen (`[FIGURA] nombre`)
-`glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`
+`glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `nolinguistica`, `chat`, `afiches`
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`

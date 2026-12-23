@@ -801,5 +801,130 @@
     s += gli(40, 538, 1) + mas(104, 538) + gra(176, 538, 18, 1);
     return svg(s + L(N, 0, 220, 24) + L(N, 1, 110, 285, 72, 262) + L(N, 2, 380, 285, 381, 260) + L(N, 3, 220, 336) + L(N, 4, 280, 598, 280, 574) + L(N, 5, 66, 598, 40, 574), 620, 'Esterificación: glicerol y tres ácidos grasos forman triglicérido y tres aguas. Saponificación: triglicérido y tres NaOH dan glicerol y tres jabones');
   };
+  // ---- Lenguaje: Teoría de la información ----
+  function cmDefs() {
+    return '<defs>' + rad('cmPa', '#FFE3C8', '#EDB48A', '#A8653C') + rad('cmPb', '#E9B78E', '#B97A4E', '#6E3F22') + rad('cmHa', '#6B4A3A', '#33211C', '#140B0A') + rad('cmHb', '#4A4458', '#231E30', '#0C0913') +
+      grad('cmRa', '#FF7DB5', '#B32A6C') + grad('cmRb', '#5CCBFF', '#0F6CA6') + grad('cmRc', '#C4F07A', '#4E9A22') + grad('cmNo', '#26305E', '#10142C') + grad('cmPl', '#FFFFFF', '#D9E2F2') + '</defs>';
+  }
+  // Persona de medio cuerpo: q = {f: mujer, m: 1 boca abierta, p: piel, h: pelo, r: ropa}; mira a la derecha (d = 1) o a la izquierda (d = -1)
+  function persona(x, y, k, d, q) {
+    var s = '', pe = 'url(#cmH' + q.h + ')', pi = 'url(#cmP' + q.p + ')';
+    if (q.f) s += D('M-27 -8C-32 -44 -14 -58 4 -56C26 -54 32 -34 27 -8C30 14 32 26 24 34H-24C-32 24 -30 8 -27 -8Z', pe);
+    s += D('M-46 74C-46 46 -28 36 -10 32H10C28 36 46 46 46 74Z', 'url(#cmR' + q.r + ')', '#0E1024', 1.5) + D('M-9 14H9V32C9 42 -9 42 -9 32Z', pi) + D('M-9 24C-2 30 6 28 9 22V30C4 34 -5 33 -9 30Z', '#5E2F16', 0, 0, ' fill-opacity=".35"');
+    s += D('M-12 33C-8 46 8 46 12 33', 0, '#fff', 3, ' stroke-opacity=".75"') + D('M-34 74V60M34 74V60', 0, '#0E1024', 2, ' stroke-opacity=".35"');
+    s += E(-20, -6, 5, 7, pi) + D('M-20 -14C-20 -36 20 -38 22 -12C23 6 14 24 2 24C-12 24 -20 8 -20 -14Z', pi, '#6E3F22', .8);
+    s += q.f ? D('M-22 -10C-24 -40 0 -50 20 -36C28 -28 25 -16 23 -10C18 -18 14 -26 8 -30C0 -20 -12 -16 -18 -16Z', pe) : D('M-23 -8C-28 -38 -8 -52 12 -46C26 -42 27 -26 23 -14C20 -22 16 -26 10 -27C0 -24 -10 -26 -15 -24C-18 -20 -18 -12 -19 -6Z', pe);
+    s += D('M-10 -36C-2 -43 8 -43 14 -39', 0, '#fff', 2.5, ' stroke-opacity=".28"');
+    s += E(3, -7, 4, 4.8, '#fff') + E(15, -7, 3.4, 4.6, '#fff') + C(4.6, -6.6, 2.5, '#1B1426') + C(16, -6.6, 2.3, '#1B1426') + C(5.4, -7.6, .8, '#fff') + C(16.8, -7.6, .8, '#fff') + D('M-2 -15Q3 -18 8 -15M12 -15Q16 -17 19 -14', 0, '#33211C', 2) + D('M11 -3L13 4H9', 0, '#8E5430', 1.5);
+    s += (q.m ? E(9, 12, 6, 5, '#6A0A17') + D('M4.500 10H13.500', 0, '#fff', 2.2) + E(9, 15, 3.4, 1.6, '#FF8E9C') : D('M3 11Q9 17 15 11', 0, '#8E2436', 2.4)) + E(-6, 6, 4.5, 2.6, '#FF6B7E', ' fill-opacity=".35"');
+    return G('translate(' + x + ' ' + y + ') scale(' + (k * d) + ' ' + k + ')', s);
+  }
+  // Globo de diálogo con su cola hacia (cx, cy)
+  function globo(x, y, w, h, cx, cy, c, tx1) {
+    var px = Math.max(x + 18, Math.min(x + w - 18, cx)), yb = cy > y + h / 2 ? y + h - 1 : y + 1;
+    return R(x + 2, y + 4, w, h, 14, '#000', ' fill-opacity=".3"') + D('M' + (px - 8) + ' ' + yb + 'L' + cx + ' ' + cy + 'L' + (px + 8) + ' ' + yb + 'Z', c || '#fff') + R(x, y, w, h, 14, c || '#fff') + (tx1 || []).map(function (t, i) { return T(x + w / 2, y + h / 2 + 5 + (i - (tx1.length - 1) / 2) * 17, t, 14, '#1B1730'); }).join('');
+  }
+  function ondas(x, y, n, r, c, d) {
+    var s = '', i; for (i = 0; i < n; i++) s += D('M' + (x + d * i * r) + ' ' + (y - 9 - i * 3) + 'q' + (d * (8 + i)) + ' ' + (9 + i * 3) + ' 0 ' + (18 + i * 6), 0, c, 3.2, ' class="pulso" style="animation-delay:' + (i * .15).toFixed(2) + 's"'); return s;
+  }
+  function telefono(x, y, k, dentro) { return G('translate(' + x + ' ' + y + ') scale(' + k + ')', R(-22, -40, 44, 80, 8, '#0B0E1C', ' stroke="#7F8BB5" stroke-width="2"') + R(-18, -32, 36, 62, 3, '#E9F1FF') + R(-6, -37, 12, 2.500, 1.2, '#7F8BB5') + (dentro || '')); }
+  function libro(x, y, k, t) {
+    return G('translate(' + x + ' ' + y + ') scale(' + k + ')', D('M-38 -20C-24 -28 -10 -26 0 -18C10 -26 24 -28 38 -20V24C24 16 10 18 0 26C-10 18 -24 16 -38 24Z', '#7A2E10', '#3E1606', 2) + D('M-34 -21C-22 -27 -9 -25 0 -17V21C-9 14 -22 13 -34 18ZM34 -21C22 -27 9 -25 0 -17V21C9 14 22 13 34 18Z', 'url(#cmPl)', '#B9C4DA', 1) + D('M-28 4C-20 1 -12 2 -6 6M-28 10C-20 7 -12 8 -6 12M28 4C20 1 12 2 6 6M28 10C20 7 12 8 6 12', 0, '#8B99BC', 1.8) + D('M0 -17V21', 0, '#8B99BC', 1.5) + T(-18, -4, t[0], 15, '#C2266F') + T(18, -4, t[1], 15, '#0F6CA6'));
+  }
+  // 1 emisor · 2 receptor · 3 mensaje · 4 código · 5 canal · 6 referente · 7 contexto · 8 ruido
+  LAM.circuito = function (N) {
+    var s = cmDefs() + '<defs>' + grad('ciC', '#2B4C8C', '#E08A5A') + grad('ciP', '#3C4A3A', '#1A221C') + grad('ciE', '#F4E3C4', '#C09A66') + '<clipPath id="ciK"><rect width="440" height="510" rx="16"/></clipPath></defs><g clip-path="url(#ciK)">' + R(0, 0, 440, 336, 0, 'url(#ciC)') + R(0, 330, 440, 180, 0, 'url(#ciP)'), i;
+    // sol, cerros y pabellón con reloj
+    s += C(230, 262, 40, '#FFD98A', ' fill-opacity=".55"') + D('M0 300C60 240 100 270 150 250C210 226 250 280 310 252C360 230 400 262 440 244V340H0Z', '#4A3A5E', 0, 0, ' fill-opacity=".75"');
+    s += R(8, 122, 122, 212, 4, 'url(#ciE)', ' stroke="#7A5A34" stroke-width="1.500"') + D('M0 124L69 88L138 124Z', '#A6462E', '#5E2012', 2) + C(69, 110, 11, '#fff', ' stroke="#33211C" stroke-width="2"') + D('M69 110V103M69 110L74 113', 0, '#33211C', 2);
+    [[22, 140], [58, 140], [94, 140], [22, 186], [94, 186]].forEach(function (p) { s += R(p[0], p[1], 24, 30, 3, '#2C5C93', ' stroke="#fff" stroke-width="2"') + D('M' + (p[0] + 5) + ' ' + (p[1] + 22) + 'L' + (p[0] + 18) + ' ' + (p[1] + 6), 0, '#BDEBFF', 2, ' stroke-opacity=".7"'); });
+    // árbol
+    s += D('M402 336C408 290 400 262 404 232H416C414 266 420 296 428 336Z', 'url(#lxTr)') + [[392, 214, 30], [424, 220, 30], [408, 188, 32], [380, 236, 20], [436, 246, 22]].map(function (p) { return esfera(p[0], p[1], p[2], 'Co'); }).join('');
+    s += D('M0 352H440M0 392H440M70 336L10 510M160 336L130 510M280 336L310 510M370 336L430 510', 0, '#fff', 1.2, ' stroke-opacity=".10"');
+    // referente: la hoja de examen que imaginan
+    s += E(262, 86, 66, 40, '#fff', ' fill-opacity=".92"') + C(204, 90, 20, '#fff', ' fill-opacity=".92"') + C(320, 88, 22, '#fff', ' fill-opacity=".92"') + C(236, 134, 7, '#fff', ' fill-opacity=".9"') + C(226, 148, 4.500, '#fff', ' fill-opacity=".9"');
+    s += G('translate(262 86) rotate(-5)', R(-24, -31, 48, 62, 4, '#fff', ' stroke="#8B99BC" stroke-width="1.500"') + R(-24, -31, 48, 15, 4, '#D8263C') + T(0, -20, 'EXAMEN', 10, '#fff') + [-8, 2, 12, 22].map(function (y, j) { return D('M-17 ' + y + 'H-9', 0, '#1B1730', 1.500) + [0, 1, 2].map(function (m) { return C(-2 + m * 9, y, 2.8, m === (j * 2) % 3 ? '#1B1730' : '#fff', ' stroke="#1B1730" stroke-width="1"'); }).join(''); }).join(''));
+    s += G('translate(312 98) rotate(38)', R(-4, -22, 8, 34, 1, '#FFC21A', ' stroke="#9A5E00" stroke-width="1"') + D('M-4 12L0 22L4 12Z', '#F3E3C8', '#9A5E00', 1) + R(-4, -27, 8, 6, 2, '#FF8FA0'));
+    // mensaje y personas
+    s += globo(142, 168, 150, 50, 116, 268, '#fff', ['¡El domingo', 'hay examen!']);
+    s += E(74, 392, 66, 9, '#000', ' fill-opacity=".35"') + E(366, 392, 66, 9, '#000', ' fill-opacity=".35"') + persona(74, 296, 1.25, 1, { f: 1, m: 1, p: 'a', h: 'a', r: 'a' }) + persona(366, 296, 1.25, -1, { p: 'b', h: 'b', r: 'b' });
+    // canal: ondas de la voz
+    s += ondas(136, 306, 8, 21, '#8FE3FF', 1);
+    // código compartido
+    s += libro(338, 196, .82, ['A', 'ñ']);
+    // ruido: moto con bocina
+    s += G('translate(220 424)', E(0, 27, 54, 5, '#000', ' fill-opacity=".4"') + [-32, 32].map(function (x) { return C(x, 10, 17, '#14141E', ' stroke="#5B5B6B" stroke-width="3"') + C(x, 10, 7, '#B9B9C6') + D('M' + (x - 13) + ' 10H' + (x + 13) + 'M' + x + ' -3V23', 0, '#8B8B9E', 1.2); }).join('') + D('M-32 10L-14 -12H16L32 10M-14 -12L-4 12H12L16 -12', 0, '#8B8B9E', 4) + D('M-6 -20C6 -28 22 -22 24 -10H-4Z', 'url(#lxSa)', '#5E0815', 1.500) + D('M-36 -18C-24 -22 -12 -20 -6 -13H-34Z', '#1E1E28') + D('M32 10L22 -26L12 -29', 0, '#D5D8E6', 4) + C(28, -16, 6, 'url(#lxOr)'));
+    s += D('M172 384L180 370L184 382L194 366M268 384L260 370L256 382L246 366M220 384V362', 0, '#FF5A4E', 4, ' class="pulso"') + T(292, 414, '¡PIII!', 14, '#FF9C8A');
+    // retroalimentación
+    s += flecha('M388 404C396 470 330 478 220 478S54 478 52 412', '#C6E000') + punta(52, 406, -90, '#C6E000') + R(152, 484, 136, 21, 10, '#10142C', ' fill-opacity=".85"') + T(220, 499, 'retroalimentación', 14, LI) + '</g>';
+    return svg(s + L(N, 0, 64, 376) + L(N, 1, 376, 376) + L(N, 2, 262, 240, 278, 210) + L(N, 3, 372, 150, 352, 178) + L(N, 4, 220, 340, 220, 312) + L(N, 5, 372, 30, 292, 62) + L(N, 6, 66, 60, 69, 98) + L(N, 7, 130, 444, 192, 420), 510, 'Una chica le dice a un chico que hay examen: emisor, receptor, mensaje, código, canal, referente, contexto y ruido');
+  };
+  // Paneles de dos columnas para láminas de varios casos: devuelve el fondo y llama a f(k, x, y) en la esquina de cada uno
+  function paneles(n, alto, cols, f) {
+    var s = '', k, x, y; for (k = 0; k < n; k++) { x = k % 2 ? 222 : 2; y = 2 + Math.floor(k / 2) * (alto + 6); s += '<defs><radialGradient id="cmF' + alto + k + '" cx=".5" cy=".35" r=".85"><stop offset="0" stop-color="' + cols[k][0] + '"/><stop offset="1" stop-color="' + cols[k][1] + '"/></radialGradient></defs>' + R(x, y, 216, alto, 18, 'url(#cmF' + alto + k + ')', ' stroke="' + CO[k % 6] + '" stroke-opacity=".6" stroke-width="2"') + G('translate(' + x + ' ' + y + ')', f(k)); }
+    return s;
+  }
+  // 1 expresiva · 2 apelativa · 3 referencial · 4 fática · 5 poética · 6 metalingüística
+  LAM.funciones = function (N) {
+    var cen = ['emisor', 'receptor', 'referente', 'canal', 'mensaje', 'código'];
+    var s = cmDefs() + paneles(6, 176, [['#4A5A18', '#141A0A'], ['#14506B', '#081C2C'], ['#6B2348', '#1D0A16'], ['#6B4212', '#1E1206'], ['#4A2C78', '#150C26'], ['#23551F', '#0A180A']], function (k) {
+      var h = '';
+      if (k === 0) h = persona(58, 104, .82, 1, { f: 1, m: 1, p: 'a', h: 'a', r: 'a' }) + globo(100, 48, 108, 44, 78, 104, '#fff', ['¡Qué alegría,', 'ingresé!']) + [[24, 62, 1], [112, 122, 1.2], [140, 116, .8]].map(function (p) { return G('translate(' + p[0] + ' ' + p[1] + ') scale(' + p[2] + ')', D('M0 9C-14 -2 -9 -13 0 -6C9 -13 14 -2 0 9Z', 'url(#lxSa)'), ' class="pulso"'); }).join('');
+      if (k === 1) h = persona(160, 104, .82, -1, { m: 1, p: 'b', h: 'b', r: 'b' }) + D('M138 158L122 146', 0, '#0F6CA6', 15) + D('M120 144L108 134', 0, '#B97A4E', 9) + C(105, 131, 6.5, '#C58A5E') + D('M104 129L91 119', 0, '#C58A5E', 4.5) + D('M101 135L97 131M105 138L101 135', 0, '#8E5430', 1.5) + globo(8, 48, 112, 44, 138, 106, '#fff', ['¡Cierra', 'la puerta!']) + G('translate(48 126)', R(-20, -26, 40, 50, 2, '#8A5A2E', ' stroke="#4A2A10" stroke-width="3"') + D('M-18 -24L8 -16V28L-18 22Z', 'url(#lxPp)', '#4A2A10', 1.500) + C(2, 6, 2.6, '#FFC21A'));
+      if (k === 2) h = G('translate(54 100)', D('M-46 48L-10 -34L4 -10L16 -24L50 48Z', '#6A7FB8', '#26305E', 2) + D('M-10 -34L4 -10L16 -24L26 -4L16 -8L8 2L0 -6L-8 4L-14 -6L-22 -7Z', '#fff') + D('M-46 48C-20 34 20 60 50 48Z', '#4EB02A') + E(-24, -38, 11, 5, '#fff', ' fill-opacity=".7"') + E(-16, -42, 9, 6, '#fff', ' fill-opacity=".7"')) + globo(108, 48, 100, 44, 88, 92, '#fff', ['El Huascarán', 'mide 6768 m']) + G('translate(158 124)', R(-36, -20, 72, 40, 5, '#fff', ' stroke="#8B99BC" stroke-width="1.500"') + [[-24, 14], [-10, 22], [4, 10], [18, 28]].map(function (p, j) { return R(p[0], 15 - p[1], 9, p[1], 1, [AZ, LI, NA, RO][j]); }).join(''));
+      if (k === 3) h = telefono(44, 110, .9, C(0, -8, 10, AZ) + D('M-9 14C-6 4 6 4 9 14Z', AZ) + C(0, 24, 4, VE)) + telefono(174, 110, .9, C(0, -8, 10, RO) + D('M-9 14C-6 4 6 4 9 14Z', RO) + C(0, 24, 4, VE)) + ondas(72, 124, 5, 16, '#FFC06B', 1) + globo(42, 46, 132, 30, 62, 88, '#fff', ['¿Aló, me oyes?']);
+      if (k === 4) h = G('translate(50 104)', R(-34, -46, 68, 92, 4, 'url(#lxPu)', ' stroke="#B4872E" stroke-width="2"') + D('M-24 -30H22M-24 -18H14M-24 -6H20M-24 6H10M-24 18H18', 0, '#8A6A3A', 2.4) + D('M6 34C20 8 34 -20 44 -48C24 -40 8 -10 4 20Z', 'url(#lxMo)', '#33156F', 1.500) + D('M2 38C14 10 28 -16 42 -44', 0, '#fff', 1.6)) + globo(90, 48, 120, 44, 88, 104, '#fff', ['Tus ojos, dos', 'luceros']) + [[122, 122, 7], [150, 114, 5], [176, 128, 8], [198, 112, 4]].map(function (p) { return G('translate(' + p[0] + ' ' + p[1] + ') scale(' + p[2] / 7 + ')', D('M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z', '#FFE08A'), ' class="pulso"'); }).join('');
+      if (k === 5) h = libro(56, 108, 1.15, ['Aa', 'Zz']) + globo(106, 48, 102, 44, 92, 96, '#fff', ['«Azul» es', 'un adjetivo']) + G('translate(160 120)', C(0, 0, 15, '#BDEBFF', ' fill-opacity=".35" stroke="#fff" stroke-width="4"') + D('M11 11L24 24', 0, '#B47C36', 6) + T(0, 6, 'ñ', 17, '#fff'));
+      return h + R(48, 153, 120, 19, 9, '#0B0E1C', ' fill-opacity=".7"') + T(108, 167, '→ ' + cen[k], 13.5, CO[k]);
+    });
+    return svg(s + [0, 1, 2, 3, 4, 5].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 182); }).join(''), 546, 'Las seis funciones del lenguaje con un ejemplo y el elemento en que se centra cada una');
+  };
+  // 1 mapa conceptual · 2 mapa mental · 3 Ishikawa · 4 flujo · 5 Venn · 6 organigrama · 7 línea de tiempo · 8 cuadro sinóptico
+  LAM.organizadores = function (N) {
+    function caja(x, y, w, t, c, r) { return R(x - w / 2, y - 10, w, 20, r == null ? 5 : r, c, ' stroke="#0E1024" stroke-width="1.500"') + T(x, y + 4.5, t, 12, '#0E1024'); }
+    function li(d, c, w) { return D(d, 0, c || '#C9D3EE', w || 2.4); }
+    var s = cmDefs() + paneles(8, 158, [['#3E4A14', '#12170A'], ['#14506B', '#081C2C'], ['#6B2348', '#1D0A16'], ['#6B4212', '#1E1206'], ['#4A2C78', '#150C26'], ['#23551F', '#0A180A'], ['#3E4A14', '#12170A'], ['#14506B', '#081C2C']], function (k) {
+      if (k === 0) return li('M108 60V74M108 88L52 104M108 88L164 104M52 124V134M164 124V134') + caja(108, 54, 84, 'Animales', LI) + T(108, 85, 'pueden ser', 12, '#fff') + caja(52, 112, 92, 'vertebrados', '#E4F08A') + caja(162, 112, 98, 'invertebrados', '#E4F08A') + T(52, 146, 'como el puma', 12, '#fff') + T(162, 146, 'como la abeja', 12, '#fff');
+      if (k === 1) return [['M108 94C80 70 66 62 44 62', RO, 34, 60], ['M108 94C140 70 152 62 174 62', NA, 182, 60], ['M108 94C80 118 66 128 44 128', VE, 34, 128], ['M108 94C140 118 152 128 174 128', MO, 182, 128]].map(function (p) { return D(p[0], 0, p[1], 6) + C(p[2], p[3], 17, p[1], ' fill-opacity=".28" stroke="' + p[1] + '" stroke-width="2.5"'); }).join('') + G('translate(34 60)', D('M0 8C-12 -2 -8 -11 0 -5C8 -11 12 -2 0 8Z', '#FF8AB8')) + G('translate(182 60)', C(0, 0, 6, '#FFC21A') + D('M0 -11V-9M0 9V11M-11 0H-9M9 0H11M-8 -8L-7 -7M7 7L8 8M-8 8L-7 7M7 -7L8 -8', 0, '#FFC21A', 2)) + G('translate(34 128)', D('M-8 7C-8 -7 2 -9 9 -8C9 4 2 10 -8 7ZM-10 10L2 -2', '#8BE04A', '#1D5A10', 1.200)) + G('translate(182 128)', D('M-2 7V-8L8 -10V4', 0, '#E3CBFF', 2.5) + C(-5, 7, 3.6, '#E3CBFF') + C(5, 5, 3.6, '#E3CBFF')) + E(108, 94, 34, 19, 'url(#lxAz)', ' stroke="#07466E" stroke-width="2"') + T(108, 99, 'IDEA', 14, '#fff');
+      if (k === 2) return li('M22 98H150', '#FFB3D3', 5) + li('M52 62L72 98M96 62L116 98M52 134L72 98M96 134L116 98', '#FFB3D3', 3.4) + D('M22 98L8 82V114Z', '#FF5FA2') + D('M148 72C176 72 206 86 210 98C206 110 176 124 148 124Z', 'url(#lxRo)', '#8E1F52', 2) + C(192, 90, 3.6, '#fff') + C(193, 90, 1.8, '#1B1426') + T(168, 103, 'efecto', 12, '#fff') + T(52, 56, 'causa', 12, '#fff') + T(98, 56, 'causa', 12, '#fff') + T(52, 148, 'causa', 12, '#fff') + T(98, 148, 'causa', 12, '#fff');
+      if (k === 3) return li('M52 64V76M84 96H132M52 118V130') + punta(131, 96, 0, '#C9D3EE') + punta(52, 78, 90, '#C9D3EE') + punta(52, 131, 90, '#C9D3EE') + caja(52, 54, 60, 'Inicio', '#FFC06B', 10) + D('M52 78L88 96L52 114L16 96Z', '#FFE2B0', '#0E1024', 1.5) + T(52, 100, '¿pagó?', 11.5, '#0E1024') + T(108, 90, 'no', 12.5, '#fff') + T(66, 127, 'sí', 12.5, '#fff') + caja(172, 96, 74, 'ir a caja', '#FFC06B', 2) + caja(52, 143, 80, 'matrícula', '#FFC06B', 2);
+      if (k === 4) return C(77, 98, 48, '#B98CFF', ' fill-opacity=".45" stroke="#D9BFFF" stroke-width="2.5"') + C(139, 98, 48, '#1CB0F6', ' fill-opacity=".40" stroke="#8FDBFF" stroke-width="2.5"') + T(52, 95, 'ave', 13, '#fff') + T(52, 111, 'pico', 12, '#E3CBFF') + T(164, 95, 'pez', 13, '#fff') + T(164, 111, 'aletas', 12, '#BDEBFF') + T(108, 102, 'ojos', 12, '#fff');
+      if (k === 5) return li('M108 64V80M36 80H180M36 80V92M108 80V92M180 80V92M36 110V128M108 110V128') + caja(108, 55, 80, 'Rectorado', '#7BE03A') + caja(37, 101, 62, 'Letras', '#C5EE8F') + caja(108, 101, 68, 'Ciencias', '#C5EE8F') + caja(180, 101, 60, 'Salud', '#C5EE8F') + caja(37, 137, 54, 'Aula 1', '#E6F8D0') + caja(108, 137, 54, 'Aula 2', '#E6F8D0');
+      if (k === 6) return li('M12 98H198', LI, 5) + punta(204, 98, 0, LI) + [[36, '1821', 'Independencia', 1], [88, '1824', 'Ayacucho', 0], [140, '1879', 'Guerra', 1], [184, '1933', 'Constitución', 0]].map(function (p) { var u = p[3]; return li('M' + p[0] + ' 98V' + (u ? 76 : 120), LI, 2) + C(p[0], 98, 7, '#fff', ' stroke="#0E1024" stroke-width="2"') + T(p[0], u ? 71 : 133, p[1], 13, LI) + T(Math.max(44, Math.min(172, p[0])), u ? 56 : 147, p[2], 11.5, '#fff'); }).join('');
+      return caja(42, 98, 70, 'Canción', '#8FDBFF') + D('M96 52C84 52 90 92 80 98C90 104 84 144 96 144', 0, '#fff', 3) + [[62, 'letra'], [98, 'melodía'], [134, 'ritmo']].map(function (p) { return caja(130, p[0], 58, p[1], '#D3F2FF'); }).join('') + D('M172 48C164 48 168 58 162 62C168 66 164 76 172 76', 0, '#fff', 2.4) + T(192, 58, 'verso', 12, '#fff') + T(192, 75, 'coro', 12, '#fff');
+    });
+    return svg(s + [0, 1, 2, 3, 4, 5, 6, 7].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 22 + Math.floor(k / 2) * 164); }).join(''), 656, 'Ocho organizadores visuales: mapa conceptual, mapa mental, Ishikawa, diagrama de flujo, Venn, organigrama, línea de tiempo y cuadro sinóptico');
+  };
+  // Información (la radio: solo va) y comunicación (va y vuelve)
+  LAM.idavuelta = function () {
+    var s = cmDefs() + R(2, 2, 436, 128, 16, '#12263F') + R(2, 138, 436, 128, 16, '#331A3C');
+    s += G('translate(76 78)', D('M-20 -26L22 -54', 0, '#B9B9C6', 3) + R(-46, -26, 92, 56, 9, 'url(#lxCg)', ' stroke="#8E2F0A" stroke-width="2"') + C(-20, 4, 18, '#33211C') + C(-20, 4, 12, '#5B5B6B') + C(-20, 4, 4, '#14141E') + R(8, -14, 30, 13, 2, '#FFF0C4') + D('M22 -14V-1', 0, '#D8263C', 2) + C(15, 14, 5, '#FFF0C4') + C(31, 14, 5, '#FFF0C4')) + ondas(138, 78, 4, 14, '#8FE3FF', 1) + flecha('M206 78H290', AZ) + punta(300, 78, 0, AZ) + persona(362, 72, .74, -1, { p: 'b', h: 'b', r: 'c' }) + T(248, 58, 'solo va', 15, '#8FDBFF');
+    s += persona(76, 208, .74, 1, { f: 1, m: 1, p: 'a', h: 'a', r: 'a' }) + persona(362, 208, .74, -1, { p: 'b', h: 'b', r: 'b', m: 1 }) + flecha('M130 188H296', RO) + punta(306, 188, 0, RO) + flecha('M306 222H142', LI) + punta(132, 222, 180, LI) + T(220, 175, 'va…', 15, '#FF9CC8') + T(220, 246, '…y vuelve', 15, LI);
+    return svg(s, 268, 'La radio solo transmite; en la conversación el mensaje va y vuelve');
+  };
+  LAM.nolinguistica = function () {
+    var s = cmDefs() + [0, 1, 2].map(function (k) { return R(2 + k * 147, 2, 142, 176, 16, ['#14304A', '#3E2A10', '#3A1A3A'][k]); }).join('');
+    s += G('translate(73 76)', R(-4, 40, 8, 34, 0, '#5B5B6B') + R(-22, -56, 44, 104, 12, '#14141E', ' stroke="#7F8BB5" stroke-width="2"') + esfera(0, -36, 13, 'Ho') + C(0, -36, 19, '#FF5A4E', ' fill-opacity=".25" class="pulso"') + C(0, -4, 13, '#5A4210') + C(0, 28, 13, '#1D4A18'));
+    s += G('translate(214 82) rotate(-18)', R(-34, -11, 42, 22, 6, 'url(#cmPl)', ' stroke="#8B99BC" stroke-width="1.500"') + C(12, 6, 22, 'url(#lxPi)', ' stroke="#8B99BC" stroke-width="1.500"') + C(12, 6, 8, '#26305E') + R(-10, -16, 14, 6, 2, '#26305E')) + D('M170 52L160 42M184 46L180 32M164 66L150 62', 0, '#FFD86B', 4, ' class="pulso"') + ondas(252, 72, 3, 9, '#FFD86B', 1);
+    s += G('translate(367 84)', D('M-66 -20L-34 -16V20L-66 26Z', 'url(#cmRa)', '#5E1240', 1.500) + D('M66 -20L34 -16V20L66 26Z', 'url(#cmRb)', '#0A3A5E', 1.500) + D('M34 -14C20 -20 6 -20 -6 -14L-24 4C-22 12 -14 12 -8 6L2 0L28 22L36 18Z', 'url(#cmPb)', '#5E2F16', 1.500) + D('M-34 -14C-22 -20 -12 -18 -4 -14L-20 2C-18 10 -12 8 -6 4L4 -2L26 16C28 22 22 26 16 24C8 30 0 28 -4 26C-12 28 -22 22 -34 18Z', 'url(#cmPa)', '#6E3F22', 1.500) + D('M10 10L20 20M2 14L12 24M-6 17L2 26', 0, '#6E3F22', 1.8));
+    return svg(s + T(73, 168, 'visual', 16, '#8FDBFF') + T(220, 168, 'auditiva', 16, '#FFD86B') + T(367, 168, 'táctil', 16, '#FF9CC8'), 180, 'Semáforo, silbato y apretón de manos: comunicación visual, auditiva y táctil');
+  };
+  // Cara de emoji: 1 feliz, 0 molesto
+  function emoji(x, y, r, f) { return G('translate(' + x + ' ' + y + ') scale(' + r / 12 + ')', C(0, 0, 12, 'url(#lx' + (f ? 'Or' : 'Cg') + ')') + C(-4, -2, 1.8, '#33211C') + C(4, -2, 1.8, '#33211C') + (f ? D('M-6 3Q0 10 6 3', 0, '#33211C', 2) : D('M-5 7Q0 2 5 7M-8 -7L-2 -4M8 -7L2 -4', 0, '#33211C', 2))); }
+  LAM.chat = function () {
+    function cel(x, g, c1) {
+      return R(x, 4, 196, 206, 22, '#0B0E1C', ' stroke="#7F8BB5" stroke-width="3"') + R(x + 9, 16, 178, 182, 12, '#ECE5DB') + D('M' + (x + 9) + ' 44V28Q' + (x + 9) + ' 16 ' + (x + 21) + ' 16H' + (x + 175) + 'Q' + (x + 187) + ' 16 ' + (x + 187) + ' 28V44Z', c1) + C(x + 26, 30, 9, '#fff', ' fill-opacity=".85"') + T(x + 42, 35, 'Grupo de estudio', 13, '#fff', 'start') + g;
+    }
+    var s = cel(14, R(28, 58, 150, 58, 12, '#fff') + T(40, 82, 'Manden la', 15, '#1B1730', 'start') + T(40, 102, 'tarea, porfa', 15, '#1B1730', 'start') + emoji(160, 86, 12, 1) + R(76, 130, 116, 40, 12, '#CFF5B8') + T(120, 155, '¡Ya va!', 15, '#1B1730') + emoji(172, 150, 11, 1), '#1F8A5B');
+    s += cel(230, R(244, 58, 160, 58, 12, '#fff') + T(254, 82, 'MANDEN LA', 15, '#C4162C', 'start') + T(254, 102, 'TAREA', 15, '#C4162C', 'start') + emoji(364, 88, 12, 0) + emoji(388, 88, 12, 0) + R(270, 130, 140, 40, 12, '#CFF5B8') + T(340, 155, '¿Por qué gritas?', 14, '#1B1730'), '#B23A2E');
+    return svg(s + T(112, 236, 'tono amable', 15.5, '#B5F08A') + T(328, 236, 'se lee como grito', 15.5, '#FF9CA6'), 246, 'El mismo pedido en minúsculas con carita feliz y en mayúsculas con caritas molestas');
+  };
+  LAM.afiches = function () {
+    var s = cmDefs() + '<defs>' + grad('afA', '#FFE08A', '#FF9600') + grad('afB', '#5CCBFF', '#1B4FA0') + '</defs>' + R(2, 2, 436, 214, 16, '#3B3550') + [30, 60, 90, 120, 150, 180].map(function (y, k) { return D('M4 ' + y + 'H436M' + (k % 2 ? 60 : 110) + ' ' + y + 'v30M' + (k % 2 ? 220 : 220) + ' ' + y + 'v30M' + (k % 2 ? 380 : 330) + ' ' + y + 'v30', 0, '#fff', 1.2, ' stroke-opacity=".08"'); }).join('');
+    s += G('translate(116 110) rotate(-2)', R(-80, -92, 160, 184, 6, 'url(#afA)', ' stroke="#fff" stroke-width="4"') + T(0, -62, '¡OFERTA!', 24, '#B0101F') + D('M-44 24C-52 8 -36 -8 -20 -8L-4 -26L14 -20L18 -2C40 2 52 10 52 26V32H-44Z', '#fff', '#26305E', 2.5) + D('M-44 24H52V34H-44Z', '#D8263C', '#26305E', 2) + D('M-8 -14L4 -8M-14 -6L-2 0M8 6C20 0 34 6 44 14', 0, '#26305E', 2.4) + R(-60, 50, 120, 28, 14, '#B0101F') + T(0, 69, 'Lleva 2, paga 1', 14, '#fff'));
+    s += G('translate(324 110) rotate(2)', R(-80, -92, 160, 184, 6, 'url(#afB)', ' stroke="#fff" stroke-width="4"') + C(0, -8, 42, '#fff', ' fill-opacity=".22"') + persona(0, -6, .68, 1, { f: 1, p: 'b', h: 'b', r: 'c' }) + T(0, -66, 'VOTA LISTA 3', 18, '#fff') + R(-66, 50, 132, 28, 14, '#fff') + T(0, 69, '¡Más bibliotecas!', 14, '#1B4FA0'));
+    [[116, 20], [324, 20]].forEach(function (p) { s += C(p[0], p[1], 5, 'url(#lxHo)'); });
+    return svg(s + T(116, 238, 'publicidad: vender', 15.5, '#FFD86B') + T(324, 238, 'propaganda: idea', 15.5, '#8FDBFF'), 248, 'Afiche de zapatillas en oferta y afiche de una lista de candidatos');
+  };
   window.MCLaminas = LAM;
 })();

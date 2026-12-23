@@ -30,7 +30,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
   raz-verbal, trigonometria) — copia de la plantilla con nombre/área ya puestos; data/ = preguntas:
   - index.html (portada curso) · repaso.html / repaso-ord.html · fijas.html / fijas-ord.html · ordinario.html (repaso/fijas llevan data-area + areas.css para el modo claro y botón mc-volver)
   - libros/ seminarios/ banqueo/ banqueo-ord/ prospecto/ → index.html, temario.html, tema.html, quiz.html
-  - teoria/ → index.json + <código>.json (texto de la Teoría interactiva; el tema lo enlaza con "teoria": "<código>" en libros/data/<ciclo>.json). Hay en biologia (bio-glucidos-lipidos) e historia-peru (hp-poblamiento)
+  - teoria/ → index.json + <código>.json (texto de la Teoría interactiva; el tema lo enlaza con "teoria": "<código>" en libros/data/<ciclo>.json). Hay en biologia (bio-glucidos-lipidos), historia-peru (hp-poblamiento) y lenguaje (len-teoria-informacion)
 - areas/ — ciencia-tecnologia, ciencias-sociales, comunicacion, matematica (.html): página de cada área (arriba solo Volver y casita; claro: navegación rápida y repaso mixto con color del área + blanco)
 - examenes/ordinario|cpu|control-cpu/ — index.html (lista), quiz.html (resolver), ver.html (ver examen)
 
@@ -133,7 +133,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/teoria-anuncios.js — Anuncios de la web para los PDF de la Teoría (MCAnuncios.LISTA: 19 motivos generales × 4 tamaños; máx. 3 por PDF y rotan en cada descarga; `pausa` = no sale; turno() elige 1 del curso y los demás generales). Lo carga teoria-pdf.js
 - assets/teoria-anuncios-curso.js — Anuncios de cada curso (MCAnuncios.CURSOS: 27 motivos con su dibujo, al menos 1 por curso; con simulador en Biología, Anatomía, Química, Física y Matemática)
 - assets/teoria-pdf.js — PDF de la Teoría (MCTeoriaPDF): arma las hojas de todo el tema (si trae varios [TEMA], van todos, seguidos y con su franja; 3 portadas (PORTADAS: búho (por defecto), mural con las láminas de FOCO, un color por tema) y contraportada con QR; «Ejemplar de regalo» solo admin: sin datos; hasta 3 anuncios por PDF (teoria-anuncios.js), partes, preguntas del tema con clave donde sobra espacio, «Mis apuntes», QR, marca de agua), las vuelve imagen y las acomoda en cuadernillo compaginado, digital (2 por A4) o A4. Lo carga descarga-pdf.js; necesita SQL 211
-- assets/teoria-laminas.js — dibujos SVG de [LÁMINA] (planta, celula, osa, anillo, digestion, enlaces, componentes, reacciones, glucemia…; de Lípidos: grasos, adipocito, ceras, membrana, mielina, esteroides, vitaminas, arteria, digegrasa): cada uno señala sus partes con los nombres que vienen en el texto; y los dibujos de acompañamiento de [FIGURA] (glu…, lipagua, omega, jabon, terpenos, aspirina, sudan…)
+- assets/teoria-laminas.js — dibujos SVG de [LÁMINA] (planta, celula, osa, anillo, digestion, enlaces, componentes, reacciones, glucemia…; de Lípidos: grasos, adipocito, ceras, membrana, mielina, esteroides, vitaminas, arteria, digegrasa; de Lenguaje: circuito, funciones, organizadores y figuras idavuelta, nolinguistica, chat, afiches; ayudas persona(), globo(), paneles()): cada uno señala sus partes con los nombres que vienen en el texto; y los dibujos de acompañamiento de [FIGURA] (glu…, lipagua, omega, jabon, terpenos, aspirina, sudan…)
 - assets/tienda-iconos.js — Dibujos de las tarjetas de la Tienda (generados; ver tienda.html) 
 - assets/tutorial.js — Tutorial de primera visita
 - assets/vip-grupo.js — «Únete al grupo VIP Leyenda» (WhatsApp)
