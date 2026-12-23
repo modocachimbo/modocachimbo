@@ -111,9 +111,12 @@
     var t = b.tipo, n = b.linea, L = b.lineas;
     if (t === 'enganche' || t === 'check') return pregunta(b, n, errores);
     if (t === 'concepto') {
+      var foto = '', cre = '';
+      L = L.filter(function (l) { var m = l.trim().match(/^FOTO\s*:\s*(.+)$/i); if (!m) return true; var c = m[1].split('|'); foto = c[0].trim(); cre = (c[1] || '').trim(); return false; });
+      if (foto && !/^assets\//.test(foto)) errores.push('[CONCEPTO] FOTO necesita una ruta assets/… (línea ' + n + ')');
       var ps = parrafos(L);
       if (!ps.length) errores.push('[CONCEPTO] sin texto (línea ' + n + ')');
-      return { tipo: t, titulo: b.resto || 'Concepto clave', parrafos: ps };
+      return { tipo: t, titulo: b.resto || 'Concepto clave', parrafos: ps, foto: foto, credito: cre };
     }
     if (t === 'formula') {
       var f = b.resto, resto = L.slice();
@@ -163,16 +166,17 @@
     }
     // Línea de tiempo con detalle: 2004 | Facebook | facebook | ejemplo, y debajo sus viñetas
     if (t === 'linea' && L.some(function (l) { return /^\s*-/.test(l); })) {
-      var hitos = [];
+      var hitos = [], cred = '';
       L.forEach(function (l) {
         if (!l.trim()) return;
+        var mc = l.trim().match(/^FOTOS\s*:\s*(.+)$/i); if (mc) { cred = mc[1]; return; }
         if (/^\s*-/.test(l)) { if (hitos.length) hitos[hitos.length - 1].l.push(l); else errores.push('[LÍNEA] la primera línea debe ser: año | nombre (línea ' + n + ')'); return; }
         var c = l.split('|').map(function (x) { return x.trim(); });
         if (!c[1]) errores.push('[LÍNEA] escribe año | nombre en «' + l.trim() + '» (línea ' + n + ')');
-        if (c[2] && REDES.indexOf(c[2]) < 0) errores.push('[LÍNEA] no existe el ícono «' + c[2] + '» (línea ' + n + ')');
+        if (c[2] && REDES.indexOf(c[2]) < 0 && !/^assets\//.test(c[2])) errores.push('[LÍNEA] no existe el ícono «' + c[2] + '» (línea ' + n + ')');
         hitos.push({ t: c[0], n: c[1] || '', ico: c[2] || '', ej: c[3] || '', l: [] });
       });
-      return { tipo: t, titulo: b.resto || '', detalle: true, items: hitos.map(function (h) { return { t: h.t, d: h.n, ico: h.ico, ej: h.ej, parrafos: parrafos(h.l) }; }) };
+      return { tipo: t, titulo: b.resto || '', detalle: true, credito: cred, items: hitos.map(function (h) { return { t: h.t, d: h.n, ico: h.ico, ej: h.ej, parrafos: parrafos(h.l) }; }) };
     }
     if (t === 'cifras' || t === 'glosario' || t === 'linea') {
       var it2 = items(L);
@@ -242,7 +246,7 @@
       var kl = (b.resto || '').search(/[·:]/), nl = (kl < 0 ? b.resto || '' : b.resto.slice(0, kl)).trim().toLowerCase(), il = items(L);
       if (LAMINAS.indexOf(nl) < 0) errores.push('[LÁMINA] «' + nl + '» no existe. Hay: ' + LAMINAS.join(', ') + ' (línea ' + n + ')');
       if (!il.length) errores.push('[LÁMINA] escribe sus partes, una por línea: Nombre | explicación (línea ' + n + ')');
-      return { tipo: t, lamina: nl, titulo: kl < 0 ? '' : b.resto.slice(kl + 1).trim(), items: il };
+      return { tipo: t, lamina: nl, zigzag: /^zig/i.test(b.arg || ''), titulo: kl < 0 ? '' : b.resto.slice(kl + 1).trim(), items: il };
     }
     if (t === 'mapa') {
       var rm = L.filter(function (l) { return l.trim(); }).map(function (l) {

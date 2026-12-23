@@ -861,6 +861,7 @@
   };
   // Paneles de dos columnas para láminas de varios casos: devuelve el fondo y llama a f(k, x, y) en la esquina de cada uno
   function paneles(n, alto, cols, f) {
+    LAM.alto = alto; // para recortar cada panel en [LÁMINA: zigzag]
     var s = '', k, x, y; for (k = 0; k < n; k++) { x = k % 2 ? 222 : 2; y = 2 + Math.floor(k / 2) * (alto + 6); s += '<defs><radialGradient id="cmF' + alto + k + '" cx=".5" cy=".35" r=".85"><stop offset="0" stop-color="' + cols[k][0] + '"/><stop offset="1" stop-color="' + cols[k][1] + '"/></radialGradient></defs>' + R(x, y, 216, alto, 18, 'url(#cmF' + alto + k + ')', ' stroke="' + CO[k % 6] + '" stroke-opacity=".6" stroke-width="2"') + G('translate(' + x + ' ' + y + ')', f(k)); }
     return s;
   }
