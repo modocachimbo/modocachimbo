@@ -108,7 +108,7 @@
     cada(s, 'rect', function (r) {
       if (r.closest('clipPath,defs')) return;
       var f = luz(r.getAttribute('fill'));
-      if (+r.getAttribute('width') >= 150 && +r.getAttribute('height') >= 90) {
+      if ((+r.getAttribute('width') >= 150 && +r.getAttribute('height') >= 90) || /^url\(#pn[A-E]\)$/.test(r.getAttribute('fill'))) {   // pnA…pnE: paneles de Proteínas y ADN
         r.setAttribute('fill', '#fff'); r.setAttribute('fill-opacity', '1');
         if (r.getAttribute('stroke')) r.setAttribute('stroke-opacity', '1'); else { r.setAttribute('stroke', '#D9DEE6'); r.setAttribute('stroke-width', '1.5'); }
       } else if (f != null && f < .16) r.setAttribute('fill', '#fff');

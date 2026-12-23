@@ -1214,7 +1214,7 @@
   };
   // 1 ARN polimerasa · 2 ADN molde · 3 intrones · 4 exones · 5 ARNm maduro
   LAM.transcripcion = function (N) {
-    var s = pnDefs() + '<defs>' + grad('trN', '#2E2A66', '#151233') + '</defs>' + R(0, 0, 440, 480, 14, '#3A1F2E') + D('M0 0H440V368H0Z', 'url(#trN)'), i;
+    var s = pnDefs() + '<defs>' + grad('trN', '#2E2A66', '#151233') + '</defs>' + R(0, 0, 440, 480, 14, '#3A1F2E') + R(0, 0, 440, 368, 0, 'url(#trN)'), i;
     var ar = pnRuta(60, function (t) { var x = 10 + 420 * t, k = Math.exp(-Math.pow((x - 230) / 62, 2) * 1.6); return [x, 92 - 26 * k]; }), ab = ar.map(function (q) { return [q[0], 126 + (92 - q[1]) * 1.0]; });
     s += G('translate(230 112)', E(3, 8, 92, 60, '#000', ' fill-opacity=".3"') + D('M-88 0C-92 -44 -44 -62 0 -58C50 -62 94 -40 88 2C92 44 44 60 0 58C-46 60 -90 40 -88 0Z', 'url(#lxVe)', '#1D5A10', 2.5, ' fill-opacity=".55"') + D('M-66 -26C-52 -44 -22 -48 4 -48', 0, '#fff', 5, ' stroke-opacity=".5"'));
     s += peine(ar.filter(function (q, k) { return k % 2; }), 1, 14, PB) + peine(ab.filter(function (q, k) { return k % 2; }), -1, 14, PC) + D(pnD(ar), 0, '#0A0D20', 11) + D(pnD(ar), 0, '#FF9600', 7) + D(pnD(ab), 0, '#0A0D20', 11) + D(pnD(ab), 0, '#1CB0F6', 7);
