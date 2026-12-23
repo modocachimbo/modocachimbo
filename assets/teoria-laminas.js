@@ -1460,9 +1460,9 @@
     }).join('') + E(168, y + 97, 4.5, 8, '#33156F', ' stroke="#D9BFFF" stroke-width="1.5"');
     s += dato(14, y + 70, '#8FDBFF', 'Asa V3', ['se une a CCR5', 'o CXCR4']) + guia(66, y + 66, 180, y + 66, '#8FDBFF');
     s += dato(14, y + 122, '#D9BFFF', 'Sitio de CD4', ['se une al', 'linfocito T']) + guia(106, y + 117, 167, y + 98, '#D9BFFF');
-    s += dato(14, y + 164, '#C6E000', 'Glúcidos', ['la ocultan de los', 'anticuerpos']) + guia(80, y + 159, 156, y + 116, '#C6E000');
-    s += dato(304, y + 78, '#FF9CC8', 'gp120: cabeza', ['parte externa']) + guia(300, y + 74, 262, y + 92, '#FF9CC8');
-    s += dato(304, y + 120, '#B5F08A', 'Péptido de fusión', ['se inserta en la', 'membrana celular']) + guia(300, y + 116, 251, y + 132, '#B5F08A');
+    s += dato(14, y + 176, '#C6E000', 'Glúcidos', ['la ocultan de los', 'anticuerpos']) + guia(80, y + 171, 156, y + 116, '#C6E000');
+    s += dato(304, y + 68, '#FF9CC8', 'gp120: cabeza', ['parte externa']) + guia(300, y + 64, 262, y + 92, '#FF9CC8');
+    s += dato(304, y + 107, '#B5F08A', 'Péptido de fusión', ['se inserta en la', 'membrana celular']) + guia(300, y + 103, 251, y + 132, '#B5F08A');
     s += dato(304, y + 162, '#FFC06B', 'gp41: tallo', ['cruza la envoltura']) + guia(300, y + 158, 239, y + 160, '#FFC06B');
     s += dato(304, y + 204, '#FFC06B', 'Cola', ['dentro del virus']) + guia(300, y + 200, 292, y + 200, '#FFC06B') + D('M292 ' + (y + 200) + 'V' + (y + 220) + 'H242', 0, '#FFC06B', 1.8);
     return s;
