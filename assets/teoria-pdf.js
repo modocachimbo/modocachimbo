@@ -123,6 +123,7 @@
       if (a && /circle|ellipse/.test(a.tagName) && t.textContent.length < 4) return;   // letra dentro de una esfera
       if (l == null || l > .38) t.setAttribute('fill', TINTA[f] || '#1B2A4A');
     });
+    cada(s, 'path[fill="url(#vhB)"]', function (d) { d.setAttribute('fill', '#E3F2FC'); });   // citoplasma de la lámina vih
     cada(s, 'path', function (d) {
       var b = (d.getAttribute('stroke') || '').toLowerCase() === '#fff', r = (d.getAttribute('fill') || '').toLowerCase() === '#fff';
       if (b && (r || (+d.getAttribute('stroke-width') >= 3.5 && !d.getAttribute('stroke-opacity')))) { d.setAttribute('stroke', '#1B2A4A'); if (r) d.setAttribute('fill', '#1B2A4A'); }
@@ -136,7 +137,7 @@
     ['#7B3FBF', 'Laboratorio', 'Atlas humano en 3D y simuladores'], ['#C2256B', 'Duelos', 'Reta a tus amigos y gana'], ['#0F7A1F', 'Flashcards y repaso', 'Para que no se te olvide']];
   // Láminas que quedan bien en la portada y qué parte se muestra (viewBox). Van en orden de preferencia; «c» = sirve para el círculo.
   // Lámina nueva → agrégala aquí para que también salga en la portada.
-  var FOCO = { celula: ['20 20 400 390'], adipocito: ['212 14 218 218', 'c'], celulosa: ['14 14 200 175', 'c'], membrana: ['20 70 400 200'], glucogeno: ['215 30 210 270', 'c'], planta: ['0 0 440 300'], mielina: ['110 190 220 200', 'c'], digestion: ['62 150 220 220', 'c'], seres: ['0 0 440 338'], esteroides: ['20 10 400 420'], ceras: ['0 0 440 350'], vitaminas: ['0 0 440 342'], arteria: ['0 30 440 160'], osas: ['0 0 440 316'], dobleh: ['20 40 180 390', 'c'], proteformas: ['0 0 440 386'], protefunciones: ['0 0 440 250'], niveles: ['0 0 440 250'], traduccion: ['30 110 320 300', 'c'], enzima: ['0 0 440 212'], replicacion: ['0 30 440 310'] };
+  var FOCO = { virus: ['60 40 320 320', 'c'], bacteria: ['10 100 340 220', 'c'], vih: ['0 20 440 240'], cicloviral: ['0 60 440 250'], gram: ['0 90 440 250'], celula: ['20 20 400 390'], adipocito: ['212 14 218 218', 'c'], celulosa: ['14 14 200 175', 'c'], membrana: ['20 70 400 200'], glucogeno: ['215 30 210 270', 'c'], planta: ['0 0 440 300'], mielina: ['110 190 220 200', 'c'], digestion: ['62 150 220 220', 'c'], seres: ['0 0 440 338'], esteroides: ['20 10 400 420'], ceras: ['0 0 440 350'], vitaminas: ['0 0 440 342'], arteria: ['0 30 440 160'], osas: ['0 0 440 316'], dobleh: ['20 40 180 390', 'c'], proteformas: ['0 0 440 386'], protefunciones: ['0 0 440 250'], niveles: ['0 0 440 250'], traduccion: ['30 110 320 300', 'c'], enzima: ['0 0 440 212'], replicacion: ['0 30 440 310'] };
   var PORTADAS = { 1: { nombre: 'Búho', desc: 'Color del área' }, 2: { nombre: 'Mural', desc: 'Con las láminas' }, 3: { nombre: 'Por tema', desc: 'Un color cada uno' } };
   function laminasDe(doc) {   // por cada tema: sus láminas de FOCO, de mejor a peor
     if (doc._lams) return doc._lams;

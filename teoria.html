@@ -450,7 +450,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .pulso{animation:pulso 1.4s ease-in-out infinite}@keyframes pulso{50%{opacity:.82}}
 @media(min-width:900px){.lam-g{grid-template-columns:1.3fr 1fr;align-items:center}}
 @media(min-width:900px){.lam-m .lam-g{grid-template-columns:1fr}.lam-m .lps{display:grid;grid-template-columns:repeat(3,1fr)}}   /* más de 8 partes: dibujo arriba y tarjetas en 3 columnas */
-.zg{display:grid;gap:18px;margin-top:6px}.zg-r{display:grid;gap:10px;align-items:center}.zg-r+.zg-r{border-top:1.5px dashed var(--b);padding-top:18px}
+cite{font-style:italic}.zg{display:grid;gap:18px;margin-top:6px}.zg-r{display:grid;gap:10px;align-items:center}.zg-r+.zg-r{border-top:1.5px dashed var(--b);padding-top:18px}
 .zg-t h4{display:flex;align-items:center;gap:9px;margin:0;font:1000 19px/1.2 Nunito;color:var(--t)}.zg-t h4 i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--c);color:#0E1024;display:grid;place-items:center;font:1000 15px Nunito}
 .zg-t p{margin:4px 0 8px;color:var(--dim);font-weight:800;font-size:14.5px}.zg-t ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .zg-t li{border-left:4px solid var(--c);padding:1px 0 1px 10px;font-size:15px;line-height:1.35}.zg-t li b{color:var(--t);font-weight:1000}.zg-t li span{color:var(--dim);font-weight:800}.zg-t li span::before{content:": "}.zg-t li.zg-h{border:0;padding:4px 0 0;color:var(--t);font:1000 12px/1.3 Nunito;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
@@ -549,8 +549,8 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=17"></script>
-<script src="assets/teoria-laminas.js?v=16"></script>
+<script src="assets/teoria.js?v=18"></script>
+<script src="assets/teoria-laminas.js?v=17"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -571,7 +571,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // **negrita**, ==resaltado== (lima); las fórmulas $…$ las dibuja KaTeX después
-  function tx(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\n/g, '<br>'); }
+  function tx(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/(^|[\s(«>])_([A-Za-zÁ-ú][^_\n$]*?)_(?=[\s,.;:)»<|?]|$)/g, '$1<cite>$2</cite>').replace(/\n/g, '<br>'); }
   // «regla > oración»: la oración de ejemplo va debajo, en su propia línea
   function conEj(s) { var q = s.split(' > '); return q[1] ? '<span class="cej">' + tx(q[0].trim()) + '<em class="ejm">' + tx(q[1].trim()) + '</em></span>' : tx(s); }
   // Párrafos y viñetas («- » y «-- »), las viñetas aparecen una tras otra
@@ -1022,7 +1022,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
   function documentoPDF() {
     var url = location.origin + location.pathname + '?curso=' + CURSO + '&c=' + COD;
     // Una pregunta del tema (corta, mejor si es de examen) para el anuncio «¿La sabes?» de los PDF de regalo
-    var cortas = []; P.forEach(function (p) { p.bloques.forEach(function (b) { if (b.tipo === 'check' && b.pregunta.length < 130 && !/\$|<|\d\. /.test(b.pregunta) && b.opciones.join('').length < 110) cortas.push({ q: b.pregunta, op: b.opciones, fuente: b.fuente || '' }); }); });
+    var cortas = []; P.forEach(function (p) { p.bloques.forEach(function (b) { if (b.tipo === 'check' && b.pregunta.length < 130 && !/\$|<|_|\d\. /.test(b.pregunta + b.opciones.join(' ')) && b.opciones.join('').length < 110) cortas.push({ q: b.pregunta, op: b.opciones, fuente: b.fuente || '' }); }); });
     var deExamen = cortas.filter(function (x) { return x.fuente; }); if (deExamen.length) cortas = deExamen;
     // Preguntas de práctica: llenan el espacio que sobra en las páginas del PDF
     var practica = []; P.forEach(function (p, i) { preguntas(p).forEach(function (x) { if (!x.vf && !/<img|<svg/.test(x.q)) practica.push({ p: i, t: x.q, q: tx(x.q).replace(/ \/ /g, '<br>'), op: x.op.map(tx), ok: x.ok, et: /examen/.test(x.et) ? x.et.replace('Pregunta de examen · ', '') : '' }); }); });
@@ -1195,6 +1195,6 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=15" defer></script>
+<script src="assets/descarga-pdf.js?v=16" defer></script>
 </body>
 </html>
