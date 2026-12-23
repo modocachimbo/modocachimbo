@@ -556,6 +556,7 @@
   {
     "num": "03",
     "name": "Ortografía I",
+    "teoria": "len-ortografia",
     "questions": [
       {
         "text": "Un corrector de estilo de la editorial universitaria de la UNJFSC revisa las pruebas de imprenta de una monografia histórica y detecta la siguiente oración mal graficada: \"El dictamen medico-legal confirmo que el joven alfeizar cedio debido a un defecto estructural de la construccion\". Tras aplicar de forma estricta las reglas de acentuación escrita del español vigentes por la RAE, se determina que el número total de tildes omitidas en el texto es",

@@ -1512,6 +1512,165 @@
     });
     return svg(s, 312, 'Redes generales, especializadas y de mensajería con sus íconos');
   };
+  // ---------- Ortografía I ----------
+  var OP = [['#4A5A18', '#141A0A'], ['#14506B', '#081C2C'], ['#6B2348', '#1D0A16'], ['#6B4212', '#1E1206'], ['#4A2C78', '#150C26'], ['#23551F', '#0A180A']], OP8 = OP.concat(OP.slice(0, 2));
+  // Fichas de sílabas centradas en x; ton = la que suena más fuerte; la última lleva el 1
+  function silabas(x, y, l, ton, c, nums) {
+    var z = 18, an = l.map(function (t) { return t.length * 10.5 + 16; }), tot = an.reduce(function (a, b) { return a + b; }, 0) + (l.length - 1) * 5, s = '', p = x - tot / 2;
+    l.forEach(function (t, i) {
+      var f = i === ton, h = f ? 40 : 32;
+      s += R(p, y - h / 2, an[i], h, 8, f ? c : '#E9EDF8', ' stroke="#0E1024" stroke-width="1.5"') + T(p + an[i] / 2, y + 6.5, t, f ? z + 2 : z, '#0E1024');
+      if (nums) s += T(p + an[i] / 2, y + 38, l.length - i, 14, f ? c : '#AEB6D6');
+      p += an[i] + 5;
+    });
+    return s;
+  }
+  // 1 aguda · 2 grave · 3 esdrújula · 4 sobresdrújula: el número cuenta desde el final
+  LAM.acentos = function (N) {
+    var s = cmDefs() + paneles(4, 178, OP, function (k) {
+      if (k === 0) return G('translate(108 74)', R(-52, -24, 62, 40, 5, '#E9EDF8', ' stroke="#0E1024" stroke-width="1.5"') + D('M12 -12H34L48 4V16H12Z', RO, '#0E1024', 1.5) + D('M18 -7H31L39 3H18Z', '#BDEBFF') + C(-32, 18, 9, '#1B1426', ' stroke="#C9D3EE" stroke-width="3"') + C(30, 18, 9, '#1B1426', ' stroke="#C9D3EE" stroke-width="3"')) + silabas(108, 126, ['ca', 'mión'], 1, LI, 1);
+      if (k === 1) return G('translate(108 72)', R(-6, 2, 12, 28, 3, '#8A5A2B') + C(-18, -4, 18, '#3F9A2A') + C(18, -4, 18, '#3F9A2A') + C(0, -18, 21, '#58B02A') + C(-8, -20, 4, '#FF5C5C') + C(14, -6, 4, '#FF5C5C') + C(-20, 2, 4, '#FF5C5C')) + silabas(108, 126, ['ár', 'bol'], 0, AZ, 1);
+      if (k === 2) return G('translate(108 72)', D('M-34 6C-30 -20 0 -26 14 -12L30 -8L16 -2C14 18 -18 24 -34 6Z', '#FFC93C', '#9A5E00', 1.5) + D('M-26 2C-14 -10 0 -6 4 4C-6 12 -20 12 -26 2Z', '#FF9600') + D('M-32 4L-50 -4L-46 10Z', '#FF9600') + C(8, -10, 2.8, '#1B1426') + D('M-8 18V28M2 17V28', 0, '#FF9600', 3)) + silabas(108, 126, ['pá', 'ja', 'ro'], 0, RO, 1);
+      return G('translate(108 72)', D('M-26 -8H26L20 28H-20Z', '#FF9600', '#5E2E00', 1.5) + D('M-14 -8C-14 -28 14 -28 14 -8', 0, '#FFD79C', 3.5) + C(-16, -14, 9, '#E33') + R(2, -26, 10, 20, 3, '#7BE03A')) + silabas(108, 126, ['cóm', 'pra', 'me', 'lo'], 0, NA, 1);
+    });
+    return svg(s + [0, 1, 2, 3].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 184); }).join(''), 370, 'Palabra aguda, grave, esdrújula y sobresdrújula con su sílaba tónica');
+  };
+  // 1 creciente · 2 decreciente · 3 homogéneo · 4 triptongo · 5 hiato simple · 6 hiato acentual
+  LAM.vocalicas = function (N) {
+    function pal(l, c) { var tot = l.reduce(function (a, t) { return a + t[0].length * 11 + 14; }, 0) + (l.length - 1) * 5, p = 108 - tot / 2; return l.map(function (t) { var w = t[0].length * 11 + 14, h = R(p, 116, w, 34, 8, t[1] ? c : '#E9EDF8', ' stroke="#0E1024" stroke-width="1.5"') + T(p + w / 2, 139, t[0], 19, '#0E1024'); p += w + 5; return h; }).join(''); }
+    var s = cmDefs() + paneles(6, 164, OP, function (k) {
+      if (k === 0) return G('translate(108 74)', R(-22, -34, 44, 68, 4, '#A9652B', ' stroke="#3E1606" stroke-width="2"') + R(-15, -27, 30, 24, 3, '#C98645') + R(-15, 4, 30, 23, 3, '#C98645') + C(14, 1, 3.5, '#FFD21A')) + pal([['puer', 1], ['ta', 0]], LI);
+      if (k === 1) return G('translate(108 74)', R(-44, -18, 88, 14, 5, '#1CB0F6', ' stroke="#0E1024" stroke-width="1.5"') + [-38, -28, -18, -8, 2, 12, 22, 32].map(function (x) { return R(x, -5, 6, 26, 2, '#5CCBFF'); }).join('')) + pal([['pei', 1], ['ne', 0]], AZ);
+      if (k === 2) return G('translate(108 74)', [[-46, 44, 22], [-22, 62, 24], [4, 36, 20], [26, 54, 22]].map(function (b, i) { return R(b[0], 32 - b[1], b[2], b[1], 2, ['#FF9CC8', '#E3CBFF', '#8FDBFF', '#FFC06B'][i], ' stroke="#0E1024" stroke-width="1.2"') + [0, 1, 2].map(function (q) { return 32 - b[1] + 8 + q * 13 < 26 ? R(b[0] + 5, 32 - b[1] + 7 + q * 13, 5, 6, 1, '#1B1426') + R(b[0] + 13, 32 - b[1] + 7 + q * 13, 5, 6, 1, '#1B1426') : ''; }).join(''); }).join('')) + pal([['ciu', 1], ['dad', 0]], RO);
+      if (k === 3) return G('translate(108 74)', D('M-22 -20C-46 -20 -44 -36 -40 -38C-36 -26 -28 -28 -18 -26ZM22 -20C46 -20 44 -36 40 -38C36 -26 28 -28 18 -26Z', '#F4E3C4', '#6E3F22', 1.5) + D('M-24 -22C-14 -32 14 -32 24 -22C24 4 16 14 14 24C8 34 -8 34 -14 24C-16 14 -24 4 -24 -22Z', '#A8653C', '#3E1606', 1.5) + E(0, 22, 14, 10, '#EDB48A') + C(-5, 21, 2.2, '#3E1606') + C(5, 21, 2.2, '#3E1606') + C(-10, -6, 3.5, '#1B1426') + C(10, -6, 3.5, '#1B1426')) + pal([['buey', 1]], NA);
+      if (k === 4) return G('translate(108 72)', C(-22, 0, 24, '#FFD21A', ' stroke="#0E1024" stroke-width="1.5"') + D('M-32 -5Q-29 -10 -26 -5M-18 -5Q-15 -10 -12 -5M-34 5C-30 18 -14 18 -10 5Z', 0, '#1B1426', 2.5) + C(26, 6, 24, '#8FDBFF', ' stroke="#0E1024" stroke-width="1.5"') + D('M15 1Q18 -4 21 1M31 1Q34 -4 37 1M16 19C20 9 32 9 36 19', 0, '#1B1426', 2.5)) + pal([['te', 1], ['a', 1], ['tro', 0]], '#B98CFF');
+      return G('translate(108 74)', D('M-26 -28L-14 -22H14L26 -28C30 4 26 32 0 34C-26 32 -30 4 -26 -28Z', '#8A5A2B', '#3E1606', 1.5) + E(0, 14, 15, 17, '#E9C49A') + C(-11, -6, 11, '#fff') + C(11, -6, 11, '#fff') + C(-9, -5, 5, '#1B1426') + C(9, -5, 5, '#1B1426') + D('M-4 4H4L0 11Z', '#FF9600')) + pal([['bú', 1], ['ho', 1]], '#7BE03A');
+    });
+    return svg(s + [0, 1, 2, 3, 4, 5].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 170); }).join(''), 512, 'Diptongos, triptongo e hiatos con su palabra separada en sílabas');
+  };
+  // Tilde diacrítica: cada panel, una frase con las dos palabras
+  LAM.diacritica = function (N) {
+    var F = [['Tú lees', 'tu libro.'], ['Él trajo', 'el pan.'], ['A mí me gusta', 'mi barrio.'], ['Si vienes,', 'dile que sí.'], ['Te sirvo', 'una taza de té.'], ['Dile que me dé', 'pan de yema.'], ['Sé que Ana', 'se fue.'], ['Quiero más,', 'mas no hay.']];
+    var s = cmDefs() + paneles(8, 142, OP8, function (k) {
+      var i = k % 2, w = k === 2 || k === 4 || k === 5 ? 124 : 108, x = i ? 14 : 202 - w;
+      return persona(i ? 174 : 44, 92, .58, i ? -1 : 1, { f: (k + (k >> 1)) % 2, m: 1, p: k % 3 ? 'a' : 'b', h: k % 3 ? 'a' : 'b', r: ['a', 'b', 'c'][k % 3] }) + globo(x, 38, w, 48, i ? 154 : 64, 100, ['#fff', '#E9F7FF'][i], F[k]);
+    });
+    return svg(s + F.map(function (f, k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 148); }).join(''), 594, 'Ocho parejas de palabras que se distinguen por la tilde diacrítica');
+  };
+  // 1 adverbio en -mente · 2 compuesta sin guion · 3 con guion · 4 verbo con pronombre
+  LAM.casostilde = function (N) {
+    function cj(x, y, t, c) { var w = t.length * 9.6 + 16; return R(x - w / 2, y - 17, w, 34, 8, c, ' stroke="#0E1024" stroke-width="1.5"') + T(x, y + 6, t, 17, '#0E1024'); }
+    var s = cmDefs() + paneles(4, 150, OP, function (k) {
+      var ba = flecha('M108 82V94', '#fff') + punta(108, 97, 90, '#fff');
+      if (k === 0) return cj(60, 58, 'fácil', LI) + T(104, 64, '+', 22, '#fff') + cj(156, 58, 'mente', '#E9EDF8') + ba + cj(108, 122, 'fácilmente', LI);
+      if (k === 1) return cj(58, 58, 'tío', AZ) + T(104, 64, '+', 22, '#fff') + cj(154, 58, 'vivo', '#E9EDF8') + ba + cj(108, 122, 'tiovivo', AZ);
+      if (k === 2) return cj(58, 58, 'teórico', '#FF9CC8') + T(108, 64, '+', 22, '#fff') + cj(162, 58, 'práctico', '#FFC9DF') + ba + cj(108, 122, 'teórico-práctico', '#FF9CC8');
+      return cj(46, 58, 'di', NA) + T(78, 64, '+', 22, '#fff') + cj(112, 58, 'me', '#E9EDF8') + T(146, 64, '+', 22, '#fff') + cj(178, 58, 'lo', '#E9EDF8') + ba + cj(108, 122, 'dímelo', NA);
+    });
+    return svg(s + [0, 1, 2, 3].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 156); }).join(''), 314, 'Cómo se tildan los adverbios en mente, las palabras compuestas y los verbos con pronombre');
+  };
+  // 1 inicio y punto · 2 nombres propios · 3 lugares · 4 instituciones · 5 fiestas y épocas · 6 siglas
+  LAM.mayus = function (N) {
+    var s = cmDefs() + paneles(6, 152, OP, function (k) {
+      if (k === 0) return R(28, 42, 160, 92, 8, '#FFF8E4', ' stroke="#C09A66" stroke-width="2"') + D('M40 74H176M40 98H176M40 122H176', 0, '#C9D3EE', 1.5) + T(42, 70, 'Hoy llueve.', 17, '#1B1730', 'start') + T(42, 94, 'Mañana habrá', 17, '#1B1730', 'start') + T(42, 118, 'sol.', 17, '#1B1730', 'start');
+      if (k === 1) return persona(58, 94, .62, 1, { f: 1, p: 'a', h: 'a', r: 'b' }) + G('translate(150 84)', D('M-24 -16C-38 -14 -36 10 -26 10ZM24 -16C38 -14 36 10 26 10Z', '#6E3F22') + D('M-22 -10C-20 -26 20 -26 22 -10C26 14 14 24 0 24C-14 24 -26 14 -22 -10Z', '#D9A066', '#6E3F22', 1.5) + C(-8, -4, 3, '#1B1426') + C(8, -4, 3, '#1B1426') + E(0, 7, 6, 4.5, '#1B1426') + D('M-6 14Q0 19 6 14', 0, '#1B1426', 2)) + R(22, 122, 72, 22, 11, '#8FDBFF') + T(58, 138, 'Lucía', 15, '#0E1024') + R(116, 122, 68, 22, 11, '#8FDBFF') + T(150, 138, 'Fido', 15, '#0E1024');
+      if (k === 2) return D('M8 118L58 52L92 96L122 62L208 118Z', '#6E7FC0') + D('M58 52L44 71L56 66L64 72L72 70ZM122 62L111 74L122 72L134 72Z', '#fff') + D('M4 112H212V146H4Z', '#1CA3E0') + D('M14 124q8 -6 16 0t16 0M160 134q8 -6 16 0t16 0', 0, '#BDEBFF', 2.5) + T(108, 137, 'río Huaura', 18, '#fff');
+      if (k === 3) return D('M36 74L108 42L180 74Z', '#E9EDF8', '#0E1024', 1.5) + R(42, 76, 132, 48, 2, '#C9D3EE', ' stroke="#0E1024" stroke-width="1.5"') + [54, 80, 126, 152].map(function (x) { return R(x, 78, 10, 44, 2, '#fff'); }).join('') + R(98, 90, 20, 34, 2, '#7A2E10') + R(34, 122, 148, 24, 6, NA) + T(108, 139, 'Poder Judicial', 16, '#0E1024');
+      if (k === 4) return R(48, 44, 120, 96, 10, '#fff', ' stroke="#0E1024" stroke-width="1.5"') + D('M48 54Q48 44 58 44H158Q168 44 168 54V66H48Z', '#E32020') + T(108, 61, 'julio', 15, '#fff') + T(108, 100, '28', 34, '#1B1730') + T(108, 126, 'Fiestas Patrias', 14.5, '#6A2BC2');
+      return R(30, 48, 156, 88, 10, '#E9F7FF', ' stroke="#0E1024" stroke-width="1.5"') + R(30, 48, 156, 24, 10, '#1CB0F6') + T(108, 66, 'DNI', 18, '#0E1024') + G('translate(64 104) scale(.42)', persona(0, 0, 1, 1, { p: 'b', h: 'b', r: 'b' })) + T(138, 96, 'Perú', 16, '#1B1730') + D('M106 108H172M106 120H158', 0, '#9BB0C9', 4);
+    });
+    return svg(s + [0, 1, 2, 3, 4, 5].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 158); }).join(''), 476, 'Seis usos de la mayúscula con su ejemplo');
+  };
+  // Público, publico, publicó: la fuerza de voz cambia el significado
+  LAM.publico = function () {
+    var s = cmDefs() + orgFondo(300, '#14506B', '#081C2C', 'pu');
+    [[['pú', 'bli', 'co'], 0, 'la gente que mira', LI], [['pu', 'bli', 'co'], 1, 'yo, ahora', '#FF9CC8'], [['pu', 'bli', 'có'], 2, 'ella, ayer', NA]].forEach(function (f, k) {
+      var y = 52 + k * 96; s += silabas(128, y, f[0], f[1], f[3]) + T(128, y + 42, f[2], 16, '#fff');
+      s += k === 0 ? [296, 338, 380].map(function (x, i) { return persona(x, y + 4, .5, 1, { f: i % 2, m: 1, p: i ? 'a' : 'b', h: i ? 'a' : 'b', r: ['a', 'b', 'c'][i] }); }).join('') : k === 1 ? persona(306, y + 4, .54, 1, { p: 'a', h: 'b', r: 'b' }) + telefono(364, y + 2, .72, D('M-8 -8L0 -18L8 -8M0 -18V8', 0, '#1CB0F6', 4)) : persona(306, y + 4, .54, 1, { f: 1, p: 'b', h: 'a', r: 'a' }) + telefono(364, y + 2, .72, D('M-9 -2L-2 6L10 -10', 0, '#2EA62E', 4.5));
+    });
+    return svg(s, 300, 'Público, publico y publicó: cambia la sílaba tónica y cambia el significado');
+  };
+  // Vocales abiertas en el aeropuerto; cerradas en el iglú
+  LAM.vocales = function () {
+    var s = cmDefs() + orgFondo(250, '#33406E', '#0F1430', 'vo') + R(14, 14, 200, 222, 14, '#0E1024', ' fill-opacity=".45" stroke="#C6E000" stroke-width="2.5"') + R(226, 14, 200, 222, 14, '#0E1024', ' fill-opacity=".45" stroke="#1CB0F6" stroke-width="2.5"');
+    s += T(114, 42, 'abiertas', 19, LI) + T(326, 42, 'cerradas', 19, '#8FDBFF');
+    s += G('translate(112 100)', D('M-66 6C-60 -10 20 -12 60 -4C70 0 70 8 58 10L-52 14C-62 14 -68 12 -66 6Z', '#E9EDF8', '#0E1024', 1.5) + D('M-60 4L-72 -24H-60L-42 -2Z', '#FF5FA2') + D('M-6 6L-34 38H-18L22 8Z', '#1CB0F6', '#0E1024', 1.2) + [-30, -14, 2, 18, 34].map(function (x) { return C(x, -1, 3, '#33406E'); }).join(''));
+    s += G('translate(326 104)', D('M-56 30C-56 -44 56 -44 56 30Z', '#EAF7FF', '#5CA9D6', 2) + D('M-54 10H54M-42 -10H42M-26 -10V10M8 -10V10M-40 10V30M34 10V30M-10 -26V-10M20 -24V-10', 0, '#8CC6E8', 2) + D('M-16 30V16C-16 2 16 2 16 16V30Z', '#1B3A5C', '#5CA9D6', 2));
+    s += ['a', 'e', 'o'].map(function (v, i) { return C(54 + i * 60, 176, 23, LI, ' stroke="#0E1024" stroke-width="2"') + T(54 + i * 60, 184, v, 26, '#0E1024'); }).join('') + ['i', 'u'].map(function (v, i) { return C(296 + i * 60, 176, 23, AZ, ' stroke="#0E1024" stroke-width="2"') + T(296 + i * 60, 184, v, 26, '#0E1024'); }).join('');
+    s += T(114, 224, 'aeropuerto', 17, '#fff') + T(326, 224, 'iglú', 17, '#fff');
+    return svg(s, 250, 'Vocales abiertas a, e, o en el aeropuerto; vocales cerradas i, u en el iglú');
+  };
+  // Interrogativos: con tilde al preguntar, aunque no haya signos
+  LAM.preguntas = function () {
+    var s = cmDefs() + orgFondo(306, '#6B2348', '#1D0A16', 'pq');
+    s += persona(56, 84, .66, 1, { f: 1, m: 1, p: 'a', h: 'a', r: 'a' }) + globo(112, 34, 210, 46, 88, 86, '#fff', ['¿Dónde vives?']) + T(376, 64, 'directa', 16, LI);
+    s += persona(56, 176, .66, 1, { m: 1, p: 'b', h: 'b', r: 'b' }) + globo(112, 126, 210, 46, 88, 178, '#E9F7FF', ['Dime dónde vives.']) + T(376, 156, 'indirecta', 16, '#8FDBFF');
+    s += persona(56, 264, .5, 1, { f: 1, m: 1, p: 'b', h: 'a', r: 'c' }) + globo(112, 216, 210, 46, 86, 262, '#D9DEEC', ['La casa donde vivo.']) + T(376, 246, 'relativo', 16, '#FFC06B');
+    return svg(s, 306, 'Pregunta directa e indirecta con tilde; relativo sin tilde');
+  };
+  // ---------- Ortografía II ----------
+  // Palabra con las letras entre [ ] en color, sobre una ficha clara
+  function marcada(x, y, t, z, c) {
+    var limpio = t.replace(/[\[\]]/g, ''), w = limpio.length * z * .64 + 18;
+    return R(x - w / 2, y - z * .95, w, z * 1.75, 8, '#fff', ' stroke="#0E1024" stroke-width="1.5"') + '<text x="' + x + '" y="' + (y + z * .28) + '" text-anchor="middle" font-family="Nunito" font-size="' + z + '" font-weight="1000" fill="#1B1730">' + t.replace(/\[([^\]]+)\]/g, '<tspan fill="' + c + '">$1</tspan>') + '</text>';
+  }
+  var DIB = {
+    vaca: function () { return D('M-34 -10C-34 -20 18 -22 22 -14V10H-34Z', '#fff', '#0E1024', 1.5) + D('M-22 -16C-10 -20 -8 -4 -18 -4ZM4 -16C14 -16 14 2 4 0Z', '#2A2140') + D('M-28 10V28M-18 10V28M8 10V28M18 10V28', 0, '#fff', 5) + D('M20 -20C32 -26 42 -18 40 -6C38 4 26 4 22 -4Z', '#fff', '#0E1024', 1.5) + E(38, -3, 7, 6, '#FFB3C7') + C(30, -13, 2, '#1B1426') + D('M24 -20L20 -28M34 -22L38 -29', 0, '#E9C49A', 3) + D('M-34 -10L-42 6', 0, '#fff', 2.5); },
+    baca: function () { return D('M-42 6L-30 6L-20 -8H16L30 6H42V20H-42Z', RO, '#0E1024', 1.5) + D('M-24 5L-16 -4H-4V5ZM2 5V-4H14L22 5Z', '#BDEBFF') + C(-24, 21, 8, '#1B1426', ' stroke="#C9D3EE" stroke-width="3"') + C(24, 21, 8, '#1B1426', ' stroke="#C9D3EE" stroke-width="3"') + D('M-22 -13H18M-16 -13V-8M12 -13V-8', 0, '#FFD21A', 3.5) + R(-16, -30, 16, 15, 2, '#A9652B', ' stroke="#3E1606" stroke-width="1.2"') + R(2, -26, 12, 11, 2, '#5CCBFF', ' stroke="#0E1024" stroke-width="1.2"'); },
+    tubo: function () { return D('M-34 -14H10C26 -14 30 -4 30 8V28H12V10C12 5 10 4 4 4H-34Z', '#9BB0C9', '#0E1024', 1.5) + R(-40, -18, 10, 26, 3, '#C9D3EE', ' stroke="#0E1024" stroke-width="1.5"') + R(8, 22, 26, 9, 3, '#C9D3EE', ' stroke="#0E1024" stroke-width="1.5"'); },
+    tuvo: function () { return persona(-14, 14, .46, 1, { f: 1, p: 'a', h: 'a', r: 'b' }) + D('M12 -18H40V-10C40 4 32 8 26 8C20 8 12 4 12 -10Z', '#FFD21A', '#9A5E00', 1.5) + R(23, 8, 6, 10, 0, '#FFD21A') + R(15, 18, 22, 8, 2, '#8A5A2B') + D('M12 -14C4 -14 4 -2 14 0M40 -14C48 -14 48 -2 38 0', 0, '#FFD21A', 3); },
+    hola: function () { return persona(-12, 14, .5, 1, { m: 1, p: 'b', h: 'b', r: 'b' }) + G('translate(30 -4)', R(-8, -4, 16, 16, 6, '#C98B5E') + D('M-6 -2V-14M-1 -4V-18M4 -4V-16M8 2L14 -6', 0, '#C98B5E', 4.5) + D('M-14 -18Q-18 -10 -14 -2M20 -22Q24 -14 20 -6', 0, '#fff', 2)); },
+    ola: function () { return D('M-42 28V10C-24 10 -22 -24 8 -24C28 -24 34 -8 24 0C24 -10 12 -14 6 -6C-2 6 16 14 42 12V28Z', '#1CA3E0', '#0E1024', 1.5) + D('M-28 16C-14 12 -10 -12 8 -16', 0, '#BDEBFF', 3) + C(30, -10, 3, '#fff') + C(24, -26, 2.5, '#fff') + D('M-34 24q8 -6 16 0t16 0t16 0t16 0', 0, '#BDEBFF', 2.5); },
+    casa: function () { return R(-24, -4, 48, 32, 2, '#FFE2A8', ' stroke="#0E1024" stroke-width="1.5"') + D('M-34 -2L0 -30L34 -2Z', '#E33B3B', '#0E1024', 1.5) + R(-6, 8, 13, 20, 1, '#8A5A2B') + R(-20, 5, 9, 9, 1, '#5CCBFF') + R(12, 5, 9, 9, 1, '#5CCBFF'); },
+    caza: function () { return D('M-28 -22C6 -26 24 0 22 28', 0, '#A9652B', 4.5) + D('M-28 -22L22 28', 0, '#fff', 1.5) + D('M-32 28L18 -20', 0, '#E9C49A', 3) + D('M26 -28L10 -22L20 -12Z', '#C9D3EE', '#0E1024', 1.2) + D('M-36 32L-34 20L-24 30Z', '#FF5C5C'); },
+    cocer: function () { return D('M-28 -6H28V14C28 22 22 26 14 26H-14C-22 26 -28 22 -28 14Z', '#9BB0C9', '#0E1024', 1.5) + D('M-28 0H-38M28 0H38', 0, '#1B1426', 5) + R(-31, -12, 62, 7, 3, '#C9D3EE', ' stroke="#0E1024" stroke-width="1.2"') + D('M-12 -17q-6 -6 0 -12M2 -17q-6 -6 0 -12M16 -17q-6 -6 0 -12', 0, '#fff', 2.5) + D('M-14 34L-9 27L-4 34L1 27L6 34L11 27L15 34Z', '#FF9600'); },
+    coser: function () { return R(-34, -20, 26, 42, 3, RO, ' stroke="#0E1024" stroke-width="1.5"') + R(-38, -25, 34, 7, 2, '#E9C49A') + R(-38, 20, 34, 7, 2, '#E9C49A') + D('M-34 -10H-8M-34 0H-8M-34 10H-8', 0, '#B8246F', 1.8) + D('M-8 12C12 28 -2 -22 26 -18', 0, RO, 2.2) + D('M30 -24L12 26', 0, '#E9EDF8', 3.5) + E(29, -21, 1.4, 3, '#1B1426'); },
+    ciervo: function () { return D('M-10 -14C-18 -20 -20 -28 -18 -34M-16 -24L-26 -28M10 -14C18 -20 20 -28 18 -34M16 -24L26 -28', 0, '#E9C49A', 3.5) + D('M-12 -8L-30 -12L-16 2ZM12 -8L30 -12L16 2Z', '#A9652B', '#3E1606', 1.2) + D('M-14 -14C-6 -20 6 -20 14 -14C16 4 8 14 6 24C3 30 -3 30 -6 24C-8 14 -16 4 -14 -14Z', '#C07A3E', '#3E1606', 1.5) + C(-7, -2, 2.6, '#1B1426') + C(7, -2, 2.6, '#1B1426') + E(0, 24, 4.5, 3.5, '#1B1426'); },
+    siervo: function () { return persona(-10, 14, .5, 1, { p: 'b', h: 'a', r: 'c' }) + D('M12 6H44', 0, '#C9D3EE', 4) + D('M16 4C16 -14 40 -14 40 4Z', '#E9EDF8', '#0E1024', 1.3) + C(28, -12, 2.6, '#FFD21A'); }
+  };
+  // Homófonas: 1 vaca/baca · 2 tubo/tuvo · 3 hola/ola · 4 casa/caza · 5 cocer/coser · 6 ciervo/siervo
+  LAM.homofonas = function (N) {
+    var P = [['vaca', '[v]aca', 'baca', '[b]aca'], ['tubo', 'tu[b]o', 'tuvo', 'tu[v]o'], ['hola', '[h]ola', 'ola', 'ola'], ['casa', 'ca[s]a', 'caza', 'ca[z]a'], ['cocer', 'co[c]er', 'coser', 'co[s]er'], ['ciervo', '[c]iervo', 'siervo', '[s]iervo']];
+    var s = cmDefs() + paneles(6, 152, OP, function (k) {
+      var p = P[k];
+      return D('M108 48V140', 0, '#fff', 1.5, ' stroke-opacity=".35" stroke-dasharray="4 5"') + G('translate(56 78)', DIB[p[0]]()) + G('translate(160 78)', DIB[p[2]]()) + marcada(56, 128, p[1], 17, '#C2185B') + marcada(160, 128, p[3], 17, '#0A6FB0');
+    });
+    return svg(s + P.map(function (p, k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 158); }).join(''), 476, 'Seis parejas de palabras homófonas con su dibujo');
+  };
+  // Frase en grande con el signo resaltado entre [ ]; dibujo encima
+  function frase(y, l, z) {
+    return l.map(function (t, i) { return '<text x="108" y="' + (y + i * (z + 6)) + '" text-anchor="middle" font-family="Nunito" font-size="' + z + '" font-weight="900" fill="#fff">' + t.replace(/\[([^\]]+)\]/g, '<tspan fill="#FFD21A" font-size="' + (z + 9) + '">$1</tspan>') + '</text>'; }).join('');
+  }
+  // 1 enumerativa · 2 vocativa · 3 explicativa · 4 elíptica · 5 hiperbática · 6 conjuntiva
+  LAM.comas = function (N) {
+    var s = cmDefs() + paneles(6, 168, OP, function (k) {
+      if (k === 0) return C(54, 72, 18, '#E33B3B', ' stroke="#0E1024" stroke-width="1.5"') + D('M54 56Q58 48 64 48', 0, '#3F9A2A', 3) + D('M90 56C92 82 114 92 130 78C116 80 102 70 98 54Z', '#FFD21A', '#9A5E00', 1.5) + [[158, 66], [170, 66], [152, 77], [164, 77], [176, 77], [158, 88], [170, 88]].map(function (p) { return C(p[0], p[1], 6.5, '#9B4FD9'); }).join('') + frase(120, ['Compré manzana[,]', 'plátano y uva.'], 18);
+      if (k === 1) return persona(60, 76, .5, 1, { f: 1, m: 1, p: 'a', h: 'a', r: 'a' }) + persona(156, 76, .5, -1, { p: 'b', h: 'b', r: 'b' }) + ondas(88, 60, AZ, 0, .7) + frase(140, ['Luis[,] ven aquí.'], 20);
+      if (k === 2) return persona(96, 70, .44, 1, { p: 'b', h: 'a', r: 'c' }) + D('M150 48H182V84H150Z', '#fff', '#0E1024', 1.3) + D('M156 58H176M156 66H176M156 74H170', 0, '#9BB0C9', 2.5) + frase(124, ['Vallejo[,] el poeta[,]', 'nació en 1892.'], 18);
+      if (k === 3) return G('translate(62 74)', D('M-20 -12H16V6C16 16 8 20 -2 20C-12 20 -20 16 -20 6Z', '#fff', '#0E1024', 1.5) + D('M16 -6C28 -6 28 10 14 10', 0, '#fff', 4) + E(-2, -12, 18, 4, '#6E3F22')) + G('translate(152 74)', D('M-14 -18H14L10 22H-10Z', '#BDEBFF', '#0E1024', 1.5) + D('M-12 -4H12L10 20H-10Z', '#FF9600')) + frase(120, ['Yo tomo café;', 'Ana[,] jugo.'], 18);
+      if (k === 4) return C(108, 76, 26, '#FFD21A', ' fill-opacity=".9"') + D('M40 92H176', 0, '#FF9600', 3) + D('M108 40V46M74 54L79 59M142 54L137 59M62 80H69M147 80H154', 0, '#FFD21A', 3) + frase(120, ['Al amanecer[,]', 'Rosa salió a correr.'], 18);
+      return G('translate(68 72)', D('M-22 -20C-22 -24 22 -24 22 -20V18C22 22 0 18 0 22C0 18 -22 22 -22 18Z', '#fff', '#0E1024', 1.5) + D('M0 -20V20M-16 -10H-6M-16 -2H-6M6 -10H16M6 -2H16', 0, '#9BB0C9', 2.5)) + G('translate(152 72)', C(0, 0, 22, '#8FDBFF', ' stroke="#0E1024" stroke-width="1.5"') + D('M-10 -4Q-7 -8 -4 -4M4 -4Q7 -8 10 -4M-9 12C-6 4 6 4 9 12', 0, '#1B1426', 2.5)) + frase(120, ['Estudió mucho[,]', 'pero no durmió.'], 18);
+    });
+    return svg(s + [0, 1, 2, 3, 4, 5].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 174); }).join(''), 524, 'Seis clases de coma con su ejemplo');
+  };
+  function signos(N, l, titulo) {
+    var s = cmDefs() + paneles(l.length, 150, OP, function (k) { return C(108, 64, 25, CO[k % CO.length], ' stroke="#0E1024" stroke-width="2"') + T(108, 64 + (l[k][2] || 11), l[k][0], l[k][3] || 34, '#0E1024') + frase(l[k][1].length > 1 ? 110 : 120, l[k][1], 17); });
+    return svg(s + l.map(function (p, k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 156); }).join(''), Math.ceil(l.length / 2) * 156 + 2, titulo);
+  }
+  // 1 punto · 2 punto y coma · 3 dos puntos · 4 puntos suspensivos
+  LAM.puntos = function (N) { return signos(N, [['.', ['Llegó tarde[.]', 'Nadie lo vio.'], 6, 48], [';', ['Unos leen[;]', 'otros, escriben.'], 10, 42], [':', ['Trajo dos cosas[:]', 'pan y queso.'], 11, 42], ['…', ['No sé[…]', 'tal vez vaya.'], 3, 40]], 'Punto, punto y coma, dos puntos y puntos suspensivos en una frase'); };
+  // 1 interrogación y exclamación · 2 paréntesis · 3 comillas · 4 raya · 5 guion · 6 diéresis
+  LAM.dobles = function (N) { return signos(N, [['¿?', ['Si llueve,', '[¿]vendrás[?]'], 9, 28], ['( )', ['Nació en Huacho', '[(]Lima[)].'], 9, 27], ['« »', ['Dijo:', '[«]Ya regreso[»].'], 9, 27], ['—', ['[—]Hola [—]dijo Ana.'], 12, 36], ['-', ['curso', 'teórico[-]práctico'], 12, 44], ['ü', ['ping[ü]ino'], 10, 34]], 'Signos dobles, raya, guion y diéresis en una frase'); };
+  // Figuras de letras: dibujo arriba y palabra con su grafía en color
+  function letras(id, l, titulo, a, b) {
+    var n = l.length, w = 412 / n;
+    return svg(cmDefs() + orgFondo(200, a, b, id) + l.map(function (p, i) { var x = 14 + w * (i + .5); return G('translate(' + x + ' 78) scale(' + (n > 2 ? 1.25 : 1.5) + ')', p[0]) + marcada(x, 154, p[1], n > 2 ? 18 : 22, '#C2185B'); }).join(''), 200, titulo);
+  }
+  LAM.letrasbv = function () { return letras('lb', [[R(-38, -16, 50, 36, 4, '#fff', ' stroke="#0E1024" stroke-width="1.5"') + D('M12 -8H28L38 6V20H12Z', '#fff', '#0E1024', 1.5) + D('M16 -3H26L32 6H16Z', '#8FDBFF') + D('M-20 -8V10M-29 1H-11', 0, '#E33B3B', 6) + C(-24, 21, 8, '#1B1426', ' stroke="#C9D3EE" stroke-width="3"') + C(22, 21, 8, '#1B1426', ' stroke="#C9D3EE" stroke-width="3"') + R(2, -22, 8, 6, 2, '#E33B3B'), 'a[mb]ulancia'], [R(-32, -20, 64, 42, 4, '#FFF8E4', ' stroke="#0E1024" stroke-width="1.5"') + D('M-32 -18L0 6L32 -18', 0, '#C09A66', 2.5) + C(0, 5, 7, '#E33B3B'), 'e[nv]iar']], 'Ambulancia con mb y enviar con nv', '#14506B', '#081C2C'); };
+  LAM.letrasgj = function () { return letras('lg', [[G('rotate(35)', R(-4, -40, 8, 38, 2, '#6E3F22') + E(0, 0, 14, 12, '#E08A2E') + E(0, 16, 18, 15, '#E08A2E') + C(0, 6, 5.5, '#3E1606') + D('M0 -38V22', 0, '#fff', 1) + R(-7, 20, 14, 4, 1, '#3E1606')), '[gui]tarra'], [E(0, 2, 20, 28, '#1B2238') + E(0, 8, 13, 20, '#fff') + C(-7, -13, 5, '#fff') + C(7, -13, 5, '#fff') + C(-6, -12, 2.4, '#1B1426') + C(6, -12, 2.4, '#1B1426') + D('M-5 -7H5L0 0Z', '#FF9600') + E(-8, 29, 7, 3.5, '#FF9600') + E(8, 29, 7, 3.5, '#FF9600'), 'pin[güi]no'], [[0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return G('rotate(' + a + ' 0 -8)', E(0, -26, 6, 10, '#FFD21A', ' stroke="#C98500" stroke-width="1"')); }).join('') + D('M0 6V32M0 24C10 14 16 18 16 18C14 28 4 28 0 26', '#3F9A2A', '#3F9A2A', 3.5) + C(0, -8, 11, '#6E3F22'), '[gi]rasol']], 'Guitarra, pingüino y girasol: tres usos de la letra g', '#4A2C78', '#150C26'); };
+  LAM.letrash = function () { return letras('lh', [[D('M0 -28C18 -28 26 2 26 10C26 24 14 30 0 30C-14 30 -26 24 -26 10C-26 2 -18 -28 0 -28Z', '#FFF3DC', '#C09A66', 1.5) + E(-9, -4, 5, 9, '#fff'), '[hue]vo'], [G('rotate(-30)', R(-24, -6, 48, 12, 3, '#fff') + C(-26, -7, 8, '#fff') + C(-26, 7, 8, '#fff') + C(26, -7, 8, '#fff') + C(26, 7, 8, '#fff')), '[hue]so'], [G('rotate(-8)', D('M-24 -12L0 -24L24 -12V14L0 27L-24 14Z', '#8FDBFF', '#fff', 1.5) + D('M-24 -12L0 0L24 -12M0 0V27', 0, '#fff', 2) + D('M-16 -2V8M10 4L16 1', 0, '#fff', 2.5)), '[hie]lo']], 'Huevo, hueso y hielo llevan h', '#6B4212', '#1E1206'); };
+  LAM.letrasz = function () { function lz(x, a, c) { return G('translate(' + x + ' 0) rotate(' + a + ')', R(-5, -20, 10, 38, 0, c, ' stroke="#0E1024" stroke-width="1.2"') + D('M-5 18H5L0 30Z', '#F0D2A8', '#0E1024', 1.2) + D('M-2 25H2L0 30Z', '#1B1426') + R(-5, -27, 10, 7, 2, '#FF9CC8', ' stroke="#0E1024" stroke-width="1.2"')); } return letras('lz', [[lz(0, 20, '#FFD21A'), 'lápi[z]'], [lz(-20, 14, '#FFD21A') + lz(0, 14, '#5CCBFF') + lz(20, 14, '#7BE03A'), 'lápi[c]es']], 'Lápiz con z; lápices con c', '#23551F', '#0A180A'); };
+  LAM.letrasll = function () { return letras('ll', [[G('rotate(-35)', C(-20, 0, 13, 'none', ' stroke="#FFD21A" stroke-width="7"') + D('M-7 0H32M22 0V11M31 0V11', 0, '#FFD21A', 6.5)), '[ll]ave'], [D('M-34 12H34L24 28H-24Z', '#E9EDF8', '#0E1024', 1.5) + D('M0 8V-30L24 6Z', '#FF5FA2', '#0E1024', 1.2) + D('M-4 8V-22L-24 6Z', '#fff', '#0E1024', 1.2) + D('M-40 32q8 -6 16 0t16 0t16 0t16 0t16 0', 0, '#5CCBFF', 3), '[y]ate']], 'Llave con ll; yate con y', '#6B2348', '#1D0A16'); };
   LAM.redes.icono = function (n) { return '<svg viewBox="-30 -30 60 60" aria-hidden="true">' + iconoRed(n, 0, 0, 1) + '</svg>'; };
   window.MCLaminas = LAM;
 })();
