@@ -115,7 +115,7 @@ POR QUÉ: …                → se muestra cuando el alumno responde
 [IMAGEN] https://…        → la línea de abajo es el pie
 [FIGURA] glucosa          → figuras animadas: glucosa, enlace, trigliceridos
 [LABORATORIO] lab-celula  → botón al simulador (lab-celula, lab-mitosis, lab-tabla…)
-[ENTENDISTE] Pregunta     → al final de la parte, con A) B) C), CLAVE y POR QUÉ
+[ENTENDISTE] Pregunta     → al final de la parte, con A) B) C), CLAVE y POR QUÉ (opcional NIVEL: intermedio o avanzado)
 [DEFINICIÓN] Término      → término grande; ORIGEN: … (opcional) y párrafos
 [COMPARA] A vs B          → dos columnas: «dato de A | dato de B», una fila por línea
 [TABLA] Título            → filas con | ; la 1.ª es el encabezado (pintado)
@@ -123,7 +123,7 @@ POR QUÉ: …                → se muestra cuando el alumno responde
 [TRUCO] PALABRA           → letras de colores + qué significa
 [GLOSARIO] Título         → tarjetas que giran: «Término | definición»
 [LÍNEA] Título            → línea de tiempo: «1532 | hecho»
-[LÁMINA] celula · Título  → dibujo grande con sus partes: «Nombre | explicación», en el orden del dibujo (planta, celula, osa, epimeros, anillo, osas, disacaridos, digestion, almidon, glucogeno, celulosa, seres, glucemia)
+[LÁMINA] celula · Título  → dibujo grande con sus partes (sin título se une al bloque de arriba): «Nombre | explicación», en el orden del dibujo (planta, celula, osa, epimeros, anillo, osas, disacaridos, digestion, almidon, glucogeno, celulosa, seres, glucemia)
 [MAPA] Raíz               → mapa conceptual: «Rama | detalle | hijo; hijo»
 [NEMOTECNIA] Para qué      → FRASE: … y «MA | Maltosa | detalle», una por línea
 [EJEMPLO] Enunciado       → problema resuelto: «Qué hago | operación» por línea y RESPUESTA: …

@@ -415,6 +415,11 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .fluye{animation:fluye 1s linear infinite}@keyframes fluye{to{stroke-dashoffset:-15}}
 .pulso{animation:pulso 1.4s ease-in-out infinite}@keyframes pulso{50%{opacity:.82}}
 @media(min-width:900px){.lam-g{grid-template-columns:1.3fr 1fr;align-items:center}}
+.duo.fus{display:block}.duo.fus>.blk+.blk{padding:0 18px 18px}
+@media(min-width:900px){.fus>.blk:first-child .vi{display:block;columns:2;column-gap:30px}.fus .vi li{break-inside:avoid;margin-bottom:8px}.fus .vi li:has(+.sub){break-after:avoid}}
+.nv-intermedio .et{color:#FF9600}.nv-intermedio .et b{background:#FF9600}.nv-avanzado .et{color:#FF5FA2}.nv-avanzado .et b{background:#FF5FA2}
+html[data-modo="claro"] .duo>.blk{box-shadow:none}
+html[data-modo="claro"] .nv-intermedio .et{color:#A65400}html[data-modo="claro"] .nv-avanzado .et{color:#D1245F}
 .mapc{display:grid;justify-items:center;margin-top:4px}
 .map-r{display:grid;gap:10px;width:100%;position:relative;padding:16px 0 0 20px}
 .map-r::before{content:'';position:absolute;left:6px;top:0;bottom:40px;width:3px;border-radius:3px;background:#3a3360}
@@ -491,7 +496,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=4"></script>
+<script src="assets/teoria.js?v=5"></script>
 <script src="assets/teoria-laminas.js"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -657,15 +662,15 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
     },
     reserva: function () {
       function bola(x, y, c, d) { return '<circle cx="' + x + '" cy="' + y + '" r="7" fill="' + c + '"' + ap(d) + '/>'; }
-      var s = '<svg viewBox="0 0 440 230" role="img" aria-label="Amilosa lineal, amilopectina ramificada y glucógeno muy ramificado">', i;
+      var s = '<svg viewBox="0 0 440 262" role="img" aria-label="Amilosa lineal, amilopectina ramificada y glucógeno muy ramificado">', i;
       s += '<text x="10" y="30" font-family="Nunito" font-weight="1000" font-size="13" fill="#C6E000"' + ap(0) + '>Amilosa · lineal α(1–4)</text>';
       for (i = 0; i < 18; i++) s += bola(20 + i * 22, 50, '#C6E000', .05 * i);
-      s += '<text x="10" y="96" font-family="Nunito" font-weight="1000" font-size="13" fill="#1CB0F6"' + ap(.8) + '>Amilopectina · ramificada α(1–6)</text>';
-      for (i = 0; i < 18; i++) s += bola(20 + i * 22, 140, '#1CB0F6', .8 + .04 * i);
-      [5, 12].forEach(function (k) { for (var j = 1; j < 4; j++) s += bola(20 + k * 22 + j * 16, 140 - j * 12, '#7FD8FF', 1.6 + .1 * j); });
-      s += '<text x="10" y="186" font-family="Nunito" font-weight="1000" font-size="13" fill="#FF5FA2"' + ap(2) + '>Glucógeno · muy ramificado</text>';
-      for (i = 0; i < 18; i++) s += bola(20 + i * 22, 212, '#FF5FA2', 2 + .03 * i);
-      [2, 6, 10, 14].forEach(function (k, m) { for (var j = 1; j < 3; j++) s += bola(20 + k * 22 + j * 15, 212 - j * 11, '#FFA8CB', 2.6 + .1 * m); });
+      s += '<text x="10" y="88" font-family="Nunito" font-weight="1000" font-size="13" fill="#1CB0F6"' + ap(.8) + '>Amilopectina · ramificada α(1–6)</text>';
+      for (i = 0; i < 18; i++) s += bola(20 + i * 22, 148, '#1CB0F6', .8 + .04 * i);
+      [5, 12].forEach(function (k) { for (var j = 1; j < 4; j++) s += bola(20 + k * 22 + j * 16, 148 - j * 12, '#7FD8FF', 1.6 + .1 * j); });
+      s += '<text x="10" y="192" font-family="Nunito" font-weight="1000" font-size="13" fill="#FF5FA2"' + ap(2) + '>Glucógeno · muy ramificado</text>';
+      for (i = 0; i < 18; i++) s += bola(20 + i * 22, 242, '#FF5FA2', 2 + .03 * i);
+      [2, 6, 10, 14].forEach(function (k, m) { for (var j = 1; j < 3; j++) s += bola(20 + k * 22 + j * 15, 242 - j * 12, '#FFA8CB', 2.6 + .1 * m); });
       return s + '</svg>';
     },
     estructural: function () {
@@ -872,7 +877,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
   function preguntas(p) {
     var l = p.enganche ? [{ et: 'Pregunta de la lección', q: p.enganche.pregunta, op: p.enganche.opciones, ok: p.enganche.correcta, ex: p.enganche.explica }] : [];
     p.bloques.forEach(function (b) {
-      if (b.tipo === 'check') l.push({ et: b.fuente ? 'Pregunta de examen · ' + b.fuente : '¿Entendiste?', q: b.pregunta, op: b.opciones, ok: b.correcta, ex: b.explica });
+      if (b.tipo === 'check') l.push({ et: b.nivel ? 'Nivel ' + b.nivel : b.fuente ? 'Pregunta de examen · ' + b.fuente : '¿Entendiste?', nv: b.nivel, q: b.pregunta, op: b.opciones, ok: b.correcta, ex: b.explica });
       if (b.tipo === 'vf') b.items.forEach(function (t) { l.push({ et: 'Verdadero o falso', q: t.t, op: ['Verdadero', 'Falso'], ok: t.v ? 0 : 1, ex: t.d, vf: true }); });
     });
     return l;
@@ -887,8 +892,8 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
   }
   function pregHTML(Q) {
     var x = Q[QK];
-    return '<div class="q-cab"><b>Pregunta ' + (QK + 1) + ' de ' + Q.length + '</b>' + puntosQ(Q) + '</div><div class="blk ver q1">' + et('?', x.et) +
-      '<div class="check"><img src="' + buho('pensativo') + '" alt=""><div><div class="q">' + tx(x.q) + '</div><div class="q-ops' + (x.vf ? ' vf2' : '') + '">' +
+    return '<div class="q-cab"><b>Pregunta ' + (QK + 1) + ' de ' + Q.length + '</b>' + puntosQ(Q) + '</div><div class="blk ver q1' + (x.nv ? ' nv-' + x.nv : '') + '">' + et('?', x.et) +
+      '<div class="check"><img src="' + buho('pensativo') + '" alt=""><div><div class="q">' + tx(x.q).replace(/ \/ /g, '<br>') + '</div><div class="q-ops' + (x.vf ? ' vf2' : '') + '">' +
       x.op.map(function (o, k) { return '<button class="op" data-k="' + k + '"><span class="l">' + (x.vf ? 'VF'[k] : LET[k]) + '</span>' + tx(o) + '</button>'; }).join('') + '</div></div></div><div class="fb" aria-live="polite"></div></div>';
   }
   function resumenQ(Q) {
@@ -922,6 +927,8 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
       var ult0 = uni[uni.length - 1];
       // Una [FIGURA] justo después de un bloque va dentro de su tarjeta (al lado en PC, debajo en celular)
       if (b.tipo === 'figura' && ult0 && !ult0.fig) { ult0.html = '<div class="duo">' + ult0.html + bloque(b, k, '') + '</div>'; ult0.fig = true; return; }
+      // Una [LÁMINA] sin título se une al bloque de arriba: el texto en 2 columnas (PC) y el dibujo debajo
+      if (b.tipo === 'lamina' && !b.titulo && ult0 && !ult0.fig) { ult0.html = '<div class="duo fus">' + ult0.html + bloque(b, k, '') + '</div>'; ult0.fig = true; return; }
       var esp = ['ojo', 'dato'].indexOf(b.tipo) >= 0;
       var tit = String(b.titulo || b.termino || (b.tipo === 'ficha' && b.nombre) || NOMBRE[b.tipo] || '').replace(/\*\*/g, '').replace(/^\d+\s*[·.]\s*/, '');
       uni.push({ html: bloque(b, k, esp ? 0 : ''), n: esp ? (b.tipo === 'ojo' ? '!' : 'i') : ++num, t: tit, esp: esp });

@@ -23,7 +23,7 @@
    [IMAGEN] https://…         → la línea de abajo es el pie
    [FIGURA] glucosa           → figuras animadas: glucosa, enlace, trigliceridos, fotosintesis, fischer, haworth, anomeros, reserva, estructural (si va justo después de un bloque, se pone al lado)
    [LABORATORIO] lab-celula   → botón al simulador; abajo, el texto
-   [ENTENDISTE] pregunta + A) B) C) + CLAVE + POR QUÉ
+   [ENTENDISTE] pregunta + A) B) C) + CLAVE + POR QUÉ (y si quieres NIVEL: intermedio o avanzado)
    --- bloques del kit (2026-12) ---
    [DEFINICIÓN] Término        → ORIGEN: del griego… (opcional) y párrafos
    [COMPARA] Título: A vs B   → (título opcional) una fila por línea: izquierda | derecha
@@ -64,13 +64,14 @@
   function limpiar(l) { return String(l || '').replace(/\s+$/, ''); }
 
   function pregunta(b, n, errores) {
-    var preg = [], opciones = [], clave = null, explica = [], modo = 'preg', fuente = '';
+    var preg = [], opciones = [], clave = null, explica = [], modo = 'preg', fuente = '', nivel = '';
     if (b.resto) preg.push(b.resto);
     b.lineas.forEach(function (l) {
       var t = l.trim(), m;
       if (!t) { if (modo === 'explica') explica.push(''); return; }
       if ((m = t.match(/^CLAVE\s*:\s*([A-Ea-e])\b/i))) { clave = LETRAS.indexOf(m[1].toUpperCase()); modo = 'fin'; return; }
       if ((m = t.match(/^FUENTE\s*:\s*(.+)$/i))) { fuente = m[1].trim(); return; }
+      if ((m = t.match(/^NIVEL\s*:\s*(.+)$/i))) { nivel = /^inter/i.test(m[1]) ? 'intermedio' : /^avan/i.test(m[1]) ? 'avanzado' : ''; if (!nivel) errores.push('NIVEL: escribe intermedio o avanzado (línea ' + n + ')'); return; }
       if ((m = t.match(/^POR\s*QU[EÉ]\s*:\s*(.*)$/i))) { if (m[1]) explica.push(m[1]); modo = 'explica'; return; }
       if (modo === 'explica') { explica.push(t); return; }
       if ((m = t.match(RX_OPC)) && modo !== 'fin') { opciones.push(m[2].trim()); modo = 'opc'; return; }
@@ -83,7 +84,7 @@
     if (opciones.length < 2) errores.push(nombre + ' necesita al menos 2 opciones (A) … B) …)' + donde);
     if (clave == null || clave < 0) errores.push(nombre + ' no tiene CLAVE: (por ejemplo CLAVE: B)' + donde);
     else if (clave >= opciones.length) errores.push(nombre + ': la CLAVE ' + LETRAS[clave] + ' no está entre las opciones' + donde);
-    return { tipo: b.tipo, pregunta: preg.join(' ').trim(), opciones: opciones, correcta: clave, explica: explica.join('\n').trim(), fuente: fuente };
+    return { tipo: b.tipo, pregunta: preg.join(' ').trim(), opciones: opciones, correcta: clave, explica: explica.join('\n').trim(), fuente: fuente, nivel: nivel };
   }
 
   function items(lineas) {
