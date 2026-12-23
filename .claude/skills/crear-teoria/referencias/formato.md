@@ -102,7 +102,8 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `proteformas`: Hemoglobina, Anticuerpo, Colágeno, Queratina
 - `aminoacido`: Carbono alfa, Amino, Carboxilo, Hidrógeno, Radical R
 - `peptidico`: Condensación, Enlace peptídico, Agua, Hidrólisis, Aminoácidos
-- `niveles`: Primaria, Hélice alfa, Lámina beta, Terciaria, Cuaternaria
+- `protefunciones` (en **zigzag**: un dibujo por función y sus ejemplos al lado, alternando izquierda y derecha; va con título propio y cada línea es `Nombre | qué hace | **Ejemplo**: dónde / **Ejemplo**: dónde`): Estructural, Catalítica, Reguladora, Reserva, Defensa, Contráctil, Transporte. Para otra lámina en zigzag: su función recibe `(N, _, k)`, devuelve el dibujo k y lleva `.zigzag = true`
+- `niveles` (en **zigzag**; `# Enlaces` y `# Ejemplos` hacen de subtítulos dentro de la lista): Primaria, Secundaria, Terciaria, Cuaternaria
 - `desnatura`: Proteína nativa, Calor o ácido, Desnaturalizada, Enlaces peptídicos, Renaturalización
 - `falciforme`: Glóbulo normal, Glutámico, Valina, Glóbulo en hoz, Capilar tapado
 - `enzima`: Sitio activo, Sustrato, Complejo E–S, Productos, Enzima libre
@@ -118,7 +119,7 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `traduccion`: Ribosoma, ARNm, Codón, Anticodón, ARNt, Polipéptido
 
 ## Figuras que ya existen (`[FIGURA] nombre`)
-`glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
+`zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`
