@@ -1116,20 +1116,22 @@
   function pnFos(x, y, r, t) { return esfera(x, y, r, 'Na') + T(x, y + r * .38, t || 'P', r * 1.05, '#fff'); }
   // 1 fosfato · 2 pentosa · 3 base · 4 nucleósido · 5 nucleótido
   LAM.nucleotido = function (N) {
-    var s = pnDefs() + pnPan(2, 2, 436, 300, AZ, 'pnA');
-    s += R(14, 40, 412, 212, 22, '#fff', ' fill-opacity=".04" stroke="#B98CFF" stroke-width="2.5" stroke-dasharray="8 7"') + R(136, 54, 278, 184, 20, '#FF9600', ' fill-opacity=".08" stroke="#FF9600" stroke-width="2.5" stroke-dasharray="8 7"');
-    s += D('M84 124H146V134L176 150M254 150L304 138', 0, '#8FA3C8', 7) + D('M70 108L52 82M70 140L52 168M56 124H34', 0, '#8FA3C8', 5) + pnFos(78, 124, 25) + esfera(50, 80, 10, 'Sa') + T(50, 84, 'O⁻', 10, '#fff') + esfera(50, 170, 10, 'Sa') + T(50, 174, 'O⁻', 10, '#fff') + esfera(32, 124, 10, 'Sa') + T(32, 128, 'O', 10, '#fff');
-    s += pnPent(212, 162, 46, 'e') + esfera(212, 120, 9, 'Sa') + T(212, 124, 'O', 10, '#fff') + esfera(146, 124, 8, 'Ca') + [['1′', 243, 156], ['2′', 230, 192], ['3′', 194, 192], ['4′', 181, 156]].map(function (p) { return T(p[1], p[2], p[0], 13, TI); }).join('') + T(158, 112, '5′', 13, '#fff');
-    s += baseMol(352, 118, 26, 'A', 1, 1);
-    s += [[118, 124, LI, 24, 'enlace fosfoéster'], [279, 144, RO, 214, 'enlace β-N-glucosídico']].map(function (p) { return C(p[0], p[1], 7, p[2], ' stroke="#0E1024" stroke-width="2" class="pulso"') + C(p[3], 276, 7, p[2], ' stroke="#0E1024" stroke-width="2"') + T(p[3] + 14, 281, p[4], 14, '#fff', 'start'); }).join('');
-    s += pnPan(2, 310, 215, 118, RO, 'pnB') + pnPan(223, 310, 215, 118, '#7BE03A', 'pnC') + [[52, 'Ap', 'H', TI, 'Desoxirribosa', 'en el ADN', '#FF9CC8'], [273, 'Sa', 'OH', '#fff', 'Ribosa', 'en el ARN', '#B5F08A']].map(function (z) {   // el –H o el –OH sale del vértice C2′
+    var s = pnDefs() + pnPan(2, 2, 436, 336, AZ, 'pnA');
+    s += R(14, 40, 412, 248, 22, '#fff', ' fill-opacity=".04" stroke="#B98CFF" stroke-width="2.5" stroke-dasharray="8 7"') + R(136, 54, 278, 220, 20, '#FF9600', ' fill-opacity=".08" stroke="#FF9600" stroke-width="2.5" stroke-dasharray="8 7"');
+    // enlaces rectos: P–C5′ horizontal, C5′–C4′ vertical, C1′–N9 vertical (la base queda encima); una bolita por carbono
+    function car(x, y, n) { return esfera(x, y, 12, 'Ca') + T(x + 1, y + 4.5, n, 12.5, '#fff'); }
+    s += '<g transform="translate(0 40)">' + D('M84 104H168.3V149M255.7 149V99', 0, '#8FA3C8', 7) + D('M70 88L52 62M70 120L52 148M56 104H34', 0, '#8FA3C8', 5) + pnFos(78, 104, 25) + esfera(50, 60, 10, 'Sa') + T(50, 64, 'O⁻', 10, '#fff') + esfera(50, 150, 10, 'Sa') + T(50, 154, 'O⁻', 10, '#fff') + esfera(32, 104, 10, 'Sa') + T(32, 108, 'O', 10, '#fff');
+    s += pnPent(212, 162, 46, 'e') + esfera(212, 120, 11, 'Sa') + T(212, 124.5, 'O', 12.5, '#fff') + car(255.7, 149, '1′') + car(239, 196, '2′') + car(185, 196, '3′') + car(168.3, 149, '4′') + car(168.3, 104, '5′') + '</g>';
+    s += baseMol(302.9, 118, 26, 'A', 1, 1, 1);
+    s += [[128, 144, LI, 24, 'enlace fosfoéster'], [255.7, 163, RO, 214, 'enlace β-N-glucosídico']].map(function (p) { return C(p[0], p[1], 7, p[2], ' stroke="#0E1024" stroke-width="2" class="pulso"') + C(p[3], 312, 7, p[2], ' stroke="#0E1024" stroke-width="2"') + T(p[3] + 14, 317, p[4], 14, '#fff', 'start'); }).join('');
+    s += '<g transform="translate(0 36)">' + pnPan(2, 310, 215, 126, RO, 'pnB') + pnPan(223, 310, 215, 126, '#7BE03A', 'pnC') + [[52, 'Ap', 'H', TI, 'Desoxirribosa', 'en el ADN', '#FF9CC8'], [273, 'Sa', 'OH', '#fff', 'Ribosa', 'en el ARN', '#B5F08A']].map(function (z) {   // el –H o el –OH sale del vértice C2′
       var x = z[0], cx = x + 20;
-      return pnPent(x, 355, 34, 'e') + D('M' + cx + ' 380V402', 0, '#8FA3C8', 5) + esfera(x, 325, 8, 'Sa') + T(x, 329, 'O', 9.5, '#fff') + T(cx - 8, 375, '2′', 12.5, TI) + '<g class="pulso">' + C(cx, 411, 12.5, 'url(#lx' + z[1] + ')', ' stroke="#fff" stroke-width="2"') + '</g>' + T(cx, 416, z[2], 13, z[3]) + T(x + 95, 360, z[4], 14.5, z[6]) + T(x + 95, 382, z[5], 13.5, '#fff');
-    }).join('');
-    return svg(s + L(N, 0, 76, 218, 78, 148) + L(N, 1, 194, 226, 208, 190) + L(N, 2, 334, 212, 346, 150) + L(N, 3, 226, 54) + L(N, 4, 110, 26), 430, 'Nucleótido: fosfato, pentosa y base; sin fosfato es un nucleósido. Abajo, desoxirribosa del ADN y ribosa del ARN');
+      return pnPent(x, 355, 34, 'e') + D('M' + cx + ' 380V412', 0, '#8FA3C8', 5) + [[32.3, 345], [-32.3, 345], [-20, 380]].map(function (c) { return esfera(x + c[0], c[1], 7, 'Ca'); }).join('') + esfera(cx, 380, 10.5, 'Ca') + esfera(x, 325, 8, 'Sa') + T(x, 329, 'O', 9.5, '#fff') + T(cx + 1, 384, '2′', 11.5, '#fff') + '<g class="pulso">' + C(cx, 419, 12.5, 'url(#lx' + z[1] + ')', ' stroke="#fff" stroke-width="2"') + '</g>' + T(cx, 424, z[2], 13, z[3]) + T(x + 98, 362, z[4], 14.5, z[6]) + T(x + 98, 384, z[5], 13.5, '#fff');
+    }).join('') + '</g>';
+    return svg(s + L(N, 0, 76, 244, 78, 168) + L(N, 1, 212, 271, 212, 216) + L(N, 2, 340, 216, 303, 118) + L(N, 3, 226, 54) + L(N, 4, 110, 26), 474, 'Nucleótido: fosfato, pentosa y base; sin fosfato es un nucleósido. Abajo, desoxirribosa del ADN y ribosa del ARN');
   };
   // base nitrogenada con sus anillos y átomos; p = 1 si lleva imidazol (púrica)
-  function baseMol(x, y, r, b, pur, esp) {   // esp = 1: en espejo, con el imidazol a la izquierda
+  function baseMol(x, y, r, b, pur, esp, sin) {   // esp = 1: en espejo, con el imidazol a la izquierda; sin = 1: sin la letra
     esp = esp ? -1 : 1;
     var h = [], i, col = { A: ['#C9F28A', '#3E8A1A'], G: ['#FFD08A', '#B45E04'], C: ['#9FE2FF', '#0F6CA6'], T: ['#FFB9D4', '#B32A6C'], U: ['#D9BFFF', '#6A35C0'] }[b];
     for (i = 0; i < 6; i++) h.push([x + esp * r * Math.cos(Math.PI / 2 + i * Math.PI / 3), y + r * Math.sin(Math.PI / 2 + i * Math.PI / 3)]);   // 0 abajo, 1 abajo-izq., 2 arriba-izq., 3 arriba, 4 arriba-der., 5 abajo-der.
@@ -1140,7 +1142,7 @@
     ex.forEach(function (e) { var dx = h[e[0]][0] - x, dy = h[e[0]][1] - y, X = x + dx * 1.78, Y = y + dy * 1.78; s += e[1] === 'O' ? esfera(X, Y, r * .36, 'Sa') + T(X, Y + r * .16, 'O', r * .44, '#fff') : (e[1] === 'NH₂' ? R(X - r * .66, Y - r * .34, r * 1.32, r * .68, r * .34, 'url(#lxAz)') : R(X - r * .66, Y - r * .34, r * 1.32, r * .68, r * .34, 'url(#lxCa)')) + T(X, Y + r * .17, e[1], r * .5, '#fff'); });
     n.forEach(function (k) { s += esfera(h[k][0], h[k][1], r * .33, 'Az') + T(h[k][0], h[k][1] + r * .15, 'N', r * .42, '#fff'); });
     if (pur) s += [[1], [3]].map(function (k) { return esfera(q[k[0]][0], q[k[0]][1], r * .33, 'Az') + T(q[k[0]][0], q[k[0]][1] + r * .15, 'N', r * .42, '#fff'); }).join('');
-    return s + T(x, y + r * .26, b, r * .78, '#fff');
+    return s + (sin ? '' : T(x, y + r * .26, b, r * .78, '#fff'));
   }
   // 1 adenina · 2 guanina · 3 citosina · 4 timina · 5 uracilo
   LAM.bases = function (N) {
