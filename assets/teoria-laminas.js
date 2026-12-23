@@ -1122,8 +1122,11 @@
     s += pnPent(212, 162, 46, 'e') + esfera(212, 120, 9, 'Sa') + T(212, 124, 'O', 10, '#fff') + esfera(146, 124, 8, 'Ca') + [['1′', 243, 156], ['2′', 230, 192], ['3′', 194, 192], ['4′', 181, 156]].map(function (p) { return T(p[1], p[2], p[0], 13, TI); }).join('') + T(158, 112, '5′', 13, '#fff');
     s += baseMol(352, 118, 26, 'A', 1, 1);
     s += [[118, 124, LI, 24, 'enlace fosfoéster'], [279, 144, RO, 214, 'enlace β-N-glucosídico']].map(function (p) { return C(p[0], p[1], 7, p[2], ' stroke="#0E1024" stroke-width="2" class="pulso"') + C(p[3], 276, 7, p[2], ' stroke="#0E1024" stroke-width="2"') + T(p[3] + 14, 281, p[4], 14, '#fff', 'start'); }).join('');
-    s += pnPan(2, 310, 215, 108, RO, 'pnB') + pnPan(223, 310, 215, 108, '#7BE03A', 'pnC') + pnPent(62, 366, 32, 'e') + D('M80 388v14', 0, '#8FA3C8', 4) + T(98, 408, 'H', 15, '#fff') + T(142, 352, 'Desoxirribosa', 14.5, '#FF9CC8') + T(142, 374, 'en el ADN', 13.5, '#fff') + pnPent(283, 366, 32, 'e') + D('M301 388v14', 0, '#8FA3C8', 4) + T(322, 408, 'OH', 15, '#FF9CA6') + T(366, 352, 'Ribosa', 14.5, '#B5F08A') + T(366, 374, 'en el ARN', 13.5, '#fff');
-    return svg(s + L(N, 0, 76, 218, 78, 148) + L(N, 1, 194, 226, 208, 190) + L(N, 2, 334, 212, 346, 150) + L(N, 3, 226, 54) + L(N, 4, 110, 26), 420, 'Nucleótido: fosfato, pentosa y base; sin fosfato es un nucleósido. Abajo, desoxirribosa del ADN y ribosa del ARN');
+    s += pnPan(2, 310, 215, 118, RO, 'pnB') + pnPan(223, 310, 215, 118, '#7BE03A', 'pnC') + [[52, 'Ap', 'H', TI, 'Desoxirribosa', 'en el ADN', '#FF9CC8'], [273, 'Sa', 'OH', '#fff', 'Ribosa', 'en el ARN', '#B5F08A']].map(function (z) {   // el –H o el –OH sale del vértice C2′
+      var x = z[0], cx = x + 20;
+      return pnPent(x, 355, 34, 'e') + D('M' + cx + ' 380V402', 0, '#8FA3C8', 5) + esfera(x, 325, 8, 'Sa') + T(x, 329, 'O', 9.5, '#fff') + T(cx - 8, 375, '2′', 12.5, TI) + '<g class="pulso">' + C(cx, 411, 12.5, 'url(#lx' + z[1] + ')', ' stroke="#fff" stroke-width="2"') + '</g>' + T(cx, 416, z[2], 13, z[3]) + T(x + 95, 360, z[4], 14.5, z[6]) + T(x + 95, 382, z[5], 13.5, '#fff');
+    }).join('');
+    return svg(s + L(N, 0, 76, 218, 78, 148) + L(N, 1, 194, 226, 208, 190) + L(N, 2, 334, 212, 346, 150) + L(N, 3, 226, 54) + L(N, 4, 110, 26), 430, 'Nucleótido: fosfato, pentosa y base; sin fosfato es un nucleósido. Abajo, desoxirribosa del ADN y ribosa del ARN');
   };
   // base nitrogenada con sus anillos y átomos; p = 1 si lleva imidazol (púrica)
   function baseMol(x, y, r, b, pur, esp) {   // esp = 1: en espejo, con el imidazol a la izquierda
