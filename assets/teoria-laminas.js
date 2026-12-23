@@ -1423,5 +1423,78 @@
     s += R(168, 356, 104, 42, 10, '#FFF7DC', ' stroke="#8A5A2A" stroke-width="2"') + T(220, 374, 'nox, noctis', 15.5, '#5E2F16') + T(220, 391, '(noche)', 13, '#8A5A2A') + '</g>';
     return svg(s + L(N, 0, 220, 432) + h.map(function (p, k) { return L(N, k + 1, p[0], p[1] - 16); }).join(''), 500, 'Árbol con el latín vulgar en el tronco y seis lenguas romances en las ramas, cada una con la palabra noche');
   };
+  // Un ejemplo corto por organizador visual (figuras org…): cada card de la teoría lleva la suya
+  function orgCaja(x, y, w, t, c, z, r) { return R(x - w / 2, y - 16, w, 32, r == null ? 8 : r, c || '#fff', ' stroke="#0E1024" stroke-width="1.5"') + T(x, y + 5.5, t, z || 16, '#0E1024'); }
+  function orgLinea(d, c, w) { return D(d, 0, c || '#C9D3EE', w || 3); }
+  function orgFondo(alto, a, b, id) { return '<defs><radialGradient id="og' + id + '" cx=".5" cy=".35" r=".9"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></radialGradient></defs>' + R(2, 2, 436, alto - 4, 16, 'url(#og' + id + ')'); }
+  LAM.orgconcep = function () {
+    var s = orgFondo(290, '#3E4A14', '#12170A', 'co') + orgLinea('M220 50V66M220 88L112 116M220 88L328 116M112 148V166M328 148V166M112 188V212M328 188V212');
+    s += orgCaja(220, 34, 124, 'El agua', LI, 19) + T(220, 83, 'se presenta en estado', 15, '#fff') + orgCaja(112, 132, 110, 'sólido', '#E4F08A', 17) + orgCaja(328, 132, 110, 'líquido', '#E4F08A', 17) + T(112, 182, 'como el', 15, '#fff') + T(328, 182, 'como la del', 15, '#fff') + orgCaja(112, 228, 110, 'hielo', '#F5FAD0', 17) + orgCaja(328, 228, 110, 'río', '#F5FAD0', 17);
+    return svg(s + T(220, 274, 'en blanco: palabras de enlace', 14.5, LI), 290, 'Mapa conceptual del agua: se presenta en estado sólido, como el hielo, y líquido, como la del río');
+  };
+  LAM.orgmental = function () {
+    var s = orgFondo(260, '#14506B', '#081C2C', 'me');
+    s += [['M220 130C170 80 130 60 92 60', RO, 80, 60, 'deporte'], ['M220 130C270 80 310 60 348 60', NA, 360, 60, 'comida'], ['M220 130C170 180 130 200 92 200', VE, 80, 200, 'sueño'], ['M220 130C270 180 310 200 348 200', MO, 360, 200, 'agua']].map(function (p) { return orgLinea(p[0], p[1], 9) + C(p[2], p[3] - 8, 31, '#0E2436', ' stroke="' + p[1] + '" stroke-width="4"') + T(p[2], p[3] + 42, p[4], 17, '#fff'); }).join('');
+    s += C(80, 52, 15, '#fff') + D('M80 44L87 49L84 58H76L73 49Z', '#1B1730') + D('M80 44V37M87 49L94 47M84 58L88 64M76 58L72 64M73 49L66 47', 0, '#1B1730', 1.6);
+    s += D('M360 42C348 34 340 46 345 58C349 68 355 68 360 65C365 68 371 68 375 58C380 46 372 34 360 42Z', '#E3263C') + D('M360 42C360 36 363 32 368 31', 0, '#58B02A', 3.5);
+    s += D('M86 176C70 178 66 200 84 207C72 210 60 198 64 186C67 178 76 173 86 176Z', '#FFD86B') + T(94, 192, 'z', 17, '#fff') + D('M360 172C350 186 346 192 346 198C346 214 374 214 374 198C374 192 370 186 360 172Z', AZ);
+    return svg(s + E(220, 130, 72, 36, '#1CB0F6', ' stroke="#fff" stroke-width="3"') + T(220, 126, 'Vida', 20, '#fff') + T(220, 147, 'sana', 20, '#fff'), 260, 'Mapa mental de la vida sana: al centro la idea y cuatro ramas de colores con deporte, comida, sueño y agua');
+  };
+  LAM.orgsemantico = function () {
+    var s = orgFondo(270, '#4A2C78', '#150C26', 'se') + orgLinea('M220 135L96 62M220 135L344 62M220 135L96 208M220 135L344 208', '#D9BFFF', 3.5);
+    s += [[100, 60, 'Regiones', 'costa · sierra', LI], [340, 60, 'Comidas', 'ceviche · pachamanca', NA], [100, 208, 'Danzas', 'marinera · huaino', RO], [340, 208, 'Animales', 'llama · cóndor', '#7BE03A']].map(function (p) { return R(p[0] - 88, p[1] - 32, 176, 64, 12, '#1B1430', ' stroke="' + p[4] + '" stroke-width="3"') + T(p[0], p[1] - 6, p[2], 17, p[4]) + T(p[0], p[1] + 18, p[3], 14.5, '#fff'); }).join('');
+    return svg(s + E(220, 134, 56, 27, '#B98CFF', ' stroke="#fff" stroke-width="3"') + T(220, 141, 'Perú', 21, '#1B1430'), 270, 'Mapa semántico del Perú con las categorías regiones, comidas, danzas y animales');
+  };
+  LAM.orgmente = function () {
+    var s = orgFondo(290, '#14506B', '#081C2C', 'mf') + orgLinea('M220 62V116M220 164V204M112 204H328M112 204V218M328 204V218M156 140H166M274 140H284');
+    s += orgCaja(220, 44, 130, 'vertebrado', LI, 17) + R(166, 116, 108, 48, 6, '#fff', ' stroke="' + AZ + '" stroke-width="4"') + T(220, 146, 'mamífero', 18, '#0E1024');
+    s += orgCaja(82, 124, 148, 'da leche', '#BDEBFF', 16) + orgCaja(82, 158, 148, 'tiene pelo', '#BDEBFF', 16) + orgCaja(358, 124, 148, 'no es reptil', '#FFC9DF', 16) + orgCaja(358, 158, 148, 'no es ave', '#FFC9DF', 16);
+    s += orgCaja(112, 234, 132, 'terrestre', '#FFD79C', 16) + orgCaja(328, 234, 132, 'acuático', '#FFD79C', 16);
+    s += T(364, 49, '1 clase mayor', 14.5, LI) + T(82, 96, '2 características', 14.5, '#8FDBFF') + T(358, 96, '3 exclusiones', 14.5, '#FF9CC8') + T(220, 275, '4 tipos', 14.5, '#FFC06B');
+    return svg(s, 290, 'Mentefacto de mamífero: arriba vertebrado, a la izquierda sus características, a la derecha lo que excluye y abajo sus tipos');
+  };
+  LAM.orgsinop = function () {
+    function llave(x, y1, y2, c) { var m = (y1 + y2) / 2; return D('M' + (x + 14) + ' ' + y1 + 'C' + (x + 2) + ' ' + y1 + ' ' + (x + 10) + ' ' + (m - 6) + ' ' + x + ' ' + m + 'C' + (x + 10) + ' ' + (m + 6) + ' ' + (x + 2) + ' ' + y2 + ' ' + (x + 14) + ' ' + y2, 0, c, 4); }
+    var s = orgFondo(250, '#23551F', '#0A180A', 'si') + orgCaja(72, 125, 116, 'Literatura', '#7BE03A', 17) + llave(136, 36, 214, '#fff');
+    s += [['narrativa', 52, 'cuento', 'novela'], ['lírica', 125, 'oda', 'elegía'], ['dramática', 198, 'tragedia', 'comedia']].map(function (p) { return orgCaja(212, p[1], 108, p[0], '#C5EE8F', 16) + llave(276, p[1] - 22, p[1] + 22, '#FFC06B') + T(300, p[1] - 8, p[2], 16.5, '#fff', 'start') + T(300, p[1] + 20, p[3], 16.5, '#fff', 'start'); }).join('');
+    return svg(s, 250, 'Cuadro sinóptico: con llaves, la literatura se divide en narrativa, lírica y dramática, y cada género en ejemplos');
+  };
+  LAM.orgdoble = function () {
+    var s = orgFondo(230, '#6B2348', '#1D0A16', 'do'), f = [['', 'Costa', 'Sierra', 'Selva'], ['Clima', 'templado', 'frío', 'cálido'], ['Plato', 'ceviche', 'pachamanca', 'juane'], ['Animal', 'pelícano', 'vicuña', 'sachavaca']], x = [18, 100, 206, 324], w = [82, 106, 118, 98];
+    f.forEach(function (r, i) { r.forEach(function (t, j) { var h = !i || !j; s += R(x[j], 20 + i * 48, w[j], 48, 0, h ? (i || j ? RO : '#4A1833') : i % 2 ? '#FFF3F8' : '#FFDCEA', ' stroke="#1D0A16" stroke-width="2"') + T(x[j] + w[j] / 2, 50 + i * 48, t, h ? 16.5 : 15.5, '#1D0A16'); }); });
+    return svg(s, 230, 'Cuadro de doble entrada que compara clima, plato y animal de la costa, la sierra y la selva');
+  };
+  LAM.orgpez = function () {
+    var s = orgFondo(260, '#6B2348', '#1D0A16', 'pe') + orgLinea('M40 130H300', '#FFB3D3', 7) + orgLinea('M84 58L122 130M196 58L234 130M84 202L122 130M196 202L234 130', '#FFB3D3', 5) + D('M42 130L14 100V160Z', '#FF5FA2');
+    s += D('M296 78C352 76 412 100 426 130C412 160 352 184 296 182Z', 'url(#lxRo)', '#8E1F52', 3) + C(392, 112, 6, '#fff') + C(394, 112, 3, '#1B1426') + T(346, 126, 'llegar', 18, '#fff') + T(346, 147, 'tarde', 18, '#fff');
+    s += orgCaja(84, 42, 128, 'me dormí', '#FFD9E8', 16) + orgCaja(222, 42, 128, 'hubo tráfico', '#FFD9E8', 16) + orgCaja(84, 218, 128, 'no hay carro', '#FFD9E8', 16) + orgCaja(222, 218, 128, 'llovió', '#FFD9E8', 16);
+    return svg(s + T(360, 48, 'cabeza: efecto', 15.5, '#FF9CC8') + T(362, 222, 'espinas: causas', 15.5, '#FFD9E8'), 260, 'Espina de pescado: la cabeza dice llegar tarde y las espinas son cuatro causas');
+  };
+  LAM.orgcargos = function () {
+    var s = orgFondo(240, '#23551F', '#0A180A', 'ca') + orgLinea('M220 52V84M220 84H310M84 146V128H356V146M220 52V178');
+    return svg(s + orgCaja(220, 36, 130, 'Dirección', '#7BE03A', 18) + orgCaja(356, 84, 116, 'Secretaría', '#fff', 16) + [[84, 'Primaria'], [220, 'Secundaria'], [356, 'Tesorería']].map(function (p) { return orgCaja(p[0], 162, 118, p[1], '#C5EE8F', 16); }).join('') + orgLinea('M84 178V196M220 178V196') + orgCaja(84, 212, 118, 'profesores', '#E6F8D0', 16) + orgCaja(220, 212, 118, 'profesores', '#E6F8D0', 16), 240, 'Organigrama de un colegio: dirección, secretaría, primaria, secundaria y tesorería');
+  };
+  LAM.orgvenn = function () {
+    var s = orgFondo(250, '#4A2C78', '#150C26', 've') + C(168, 138, 100, '#B98CFF', ' fill-opacity=".45" stroke="#D9BFFF" stroke-width="3"') + C(272, 138, 100, '#1CB0F6', ' fill-opacity=".4" stroke="#8FDBFF" stroke-width="3"');
+    s += T(110, 32, 'Cuento', 19, '#E3CBFF') + T(330, 32, 'Novela', 19, '#BDEBFF') + T(118, 130, 'breve', 17, '#fff') + T(118, 156, 'un hecho', 16, '#fff') + T(321, 130, 'extensa', 17, '#fff') + T(320, 156, 'varios hechos', 14, '#fff') + T(220, 118, 'narran', 15.5, '#FFE27A') + T(220, 142, 'tienen', 15.5, '#FFE27A') + T(220, 162, 'personajes', 13, '#FFE27A');
+    return svg(s, 250, 'Diagrama de Venn: el cuento es breve, la novela es extensa y ambos narran y tienen personajes');
+  };
+  LAM.orglinea = function () {
+    var s = orgFondo(230, '#3E4A14', '#12170A', 'li') + orgLinea('M24 116H404', LI, 8) + punta(414, 116, 0, LI);
+    s += [[66, '1821', 'Independencia', 1], [160, '1824', 'Ayacucho', 0], [254, '1879', 'Guerra del Pacífico', 1], [354, '1993', 'Constitución', 0]].map(function (p) { var u = p[3]; return orgLinea('M' + p[0] + ' 116V' + (u ? 76 : 156), LI, 3) + C(p[0], 116, 11, '#fff', ' stroke="#0E1024" stroke-width="3"') + R(p[0] - 32, u ? 46 : 154, 64, 30, 8, LI) + T(p[0], u ? 67 : 175, p[1], 18, '#0E1024') + T(p[0], u ? 34 : 205, p[2], 15.5, '#fff'); }).join('');
+    return svg(s, 230, 'Línea de tiempo del Perú: 1821 Independencia, 1824 Ayacucho, 1879 Guerra del Pacífico y 1993 Constitución');
+  };
+  LAM.orguve = function () {
+    var s = orgFondo(290, '#6B4212', '#1E1206', 'uv') + D('M96 28L220 236L344 28', 0, NA, 9);
+    s += T(220, 46, 'PREGUNTA', 15.5, '#FFC06B') + T(220, 70, '¿La planta', 17, '#fff') + T(220, 91, 'necesita luz?', 17, '#fff');
+    s += T(66, 100, 'TEORÍA', 15.5, '#FFC06B') + T(66, 124, 'La luz permite', 14.5, '#fff') + T(72, 143, 'la fotosíntesis', 14.5, '#fff') + T(376, 100, 'MÉTODO', 15.5, '#FFC06B') + T(374, 124, 'Una planta al', 14.5, '#fff') + T(372, 143, 'sol y otra sin luz', 14.5, '#fff');
+    s += T(82, 184, 'Conclusión:', 14.5, '#FFE2B0') + T(84, 203, 'sí la necesita', 14.5, '#FFE2B0') + T(362, 184, 'Registro:', 14.5, '#FFE2B0') + T(360, 203, 'altura por día', 14.5, '#FFE2B0');
+    return svg(s + orgCaja(220, 258, 238, 'Hecho: crecen dos plantas', '#FFD79C', 15.5), 290, 'Uve heurística: al centro la pregunta, a la izquierda la teoría, a la derecha el método y en la punta el hecho observado');
+  };
+  LAM.orgcruz = function () {
+    var s = orgFondo(290, '#1F3E70', '#0A1430', 'cr') + orgLinea('M220 60V230M110 145H330', '#8FDBFF', 5);
+    s += [[220, 46, 'ARGUMENTOS', 'sin agua no hay vida', LI], [84, 145, 'CONTEXTO', 'Huacho, verano', RO], [356, 145, 'FINALIDAD', 'no malgastarla', '#7BE03A'], [220, 244, 'CONSECUENCIAS', 'habrá agua para todos', NA]].map(function (p) { var w = p[0] === 220 ? 196 : 144; return R(p[0] - w / 2, p[1] - 30, w, 60, 10, '#10182E', ' stroke="' + p[4] + '" stroke-width="3"') + T(p[0], p[1] - 6, p[2], 15, p[4]) + T(p[0], p[1] + 17, p[3], 15, '#fff'); }).join('');
+    return svg(s + R(162, 113, 116, 64, 10, '#fff', ' stroke="' + AZ + '" stroke-width="4"') + T(220, 137, 'TESIS', 14, '#0F6CA6') + T(220, 160, 'Cuida el agua', 14.5, '#0E1024'), 290, 'Cruz categorial: tesis al centro, argumentos arriba, consecuencias abajo, contexto a la izquierda y finalidad a la derecha');
+  };
   window.MCLaminas = LAM;
 })();
