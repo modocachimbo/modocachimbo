@@ -135,6 +135,7 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `vih`: Fijación, Transcriptasa inversa, Integrasa, Provirus, Síntesis, Gemación
 - `viroprion`: Viroide, Proteína normal, Prión, Contagia su forma, Placas
 - `bacteria`: Cápsula, Pared celular, Membrana, Nucleoide, Plásmido, Ribosomas 70S, Pili, Flagelo, Inclusiones
+- `baltimore`: ADN bicatenario, ADN monocatenario, ARN bicatenario, ARN (+), ARN (–), Retrovirus, Hepadnavirus (grupos I a VII y su camino al ARNm)
 - `flagelos`: Filamento, Gancho, Cuerpo basal, Átrica, Monótrica, Lofótrica, Anfítrica, Anfilofótrica, Perítrica
 - `formasbact`: Cocos, Diplococos, Tétradas, Sarcinas, Estreptococos, Estafilococos, Bacilos, Vibrios, Espirilos, Espiroquetas
 - `gram`: Peptidoglucano, Ácidos teicoicos, Membrana externa, LPS, Porina
