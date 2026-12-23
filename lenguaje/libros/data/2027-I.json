@@ -860,7 +860,7 @@
             "text": "Dos prefijos, una raíz, dos morfemas derivativos y un flexivo."
           }
         ],
-        "correct": 3
+        "correct": 2
       },
       {
         "text": "Durante una jornada de limpieza en los laboratorios de la Facultad de Ingeniería Química de la Faustino, un estudiante etiqueta un frasco con la inscripción: \"Líquido anticorrosivo, usar con mascarilla\". Analizando la palabra anticorrosivo desde el punto de vista de su estructura interna, los morfemas que la constituyen se clasifican respectivamente como:",
@@ -1110,6 +1110,7 @@
   {
     "num": "05",
     "name": "Semiótica y Signo Lingüístico",
+    "teoria": "len-semiotica",
     "questions": [
       {
         "text": "Un docente de la Escuela de Sociología de la UNJFSC analiza con sus alumnos las manifestaciones culturales en el norte chico. Explica que cuando un poblador de Huacho observa una densa columna de humo negro que se eleva desde los cañaverales de las afueras de la ciudad, de inmediato deduce que está ocurriendo un incendio. En este fenómeno semiótico, la columna de humo opera como un signo de tipo:",
