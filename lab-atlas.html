@@ -30,6 +30,20 @@
 .herr{position:absolute;z-index:3;right:12px;bottom:14px;display:flex;flex-direction:column;gap:8px}.lam .herr{display:none}
 .herr button{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(14,10,34,.88);border:1px solid var(--borde);color:#D8D0EE}
 .herr button.on{background:#D63A7F;color:#fff;border-color:#D63A7F}
+/* guía de la primera vez: cómo mover el modelo */
+.comoes{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:14px;background:rgba(6,4,15,.72);overflow:auto}.comoes[hidden]{display:none}
+.comoes>div{width:min(620px,100%);padding:20px;border-radius:22px;background:#17122B;border:1px solid var(--borde);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.comoes h2{margin:0 0 14px;font:800 20px/1.2 "Sora"}
+.gg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gg>div{padding:14px 8px 12px;border-radius:16px;background:#0E0A22;border:1px solid var(--borde)}
+.gg b{display:block;margin-top:8px;font:800 14.5px "Sora"}.gg small{display:block;margin-top:4px;font:700 12px/1.35 "Nunito";color:var(--dim)}
+.gg svg{width:74px;height:74px;fill:none;stroke:#CFC6EA;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.gg .ac{fill:#E0458A;stroke:#E0458A}.gg .fl{stroke:#FF7DB4}
+.gg .m1{animation:gx 1.8s ease-in-out infinite}.gg .m2{animation:gy 1.8s ease-in-out infinite}.gg .m3{animation:gr 1.8s ease-in-out infinite}.gg .m4{animation:gc 1.8s ease-in-out infinite;transform-origin:32px 32px}
+@keyframes gx{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}@keyframes gy{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}@keyframes gr{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}@keyframes gc{0%,60%,100%{transform:scale(1)}75%{transform:scale(.9)}}
+#gOk{margin-top:16px;height:46px;padding:0 34px;border-radius:14px;background:var(--lima);color:#151A03;font:800 15px "Sora";box-shadow:0 4px 0 var(--lima-osc)}
+@media (max-width:620px){.gg{grid-template-columns:1fr 1fr}.gg svg{width:46px;height:46px}.comoes{padding:8px}.comoes>div{padding:12px}.comoes h2{font-size:17px;margin-bottom:10px}.gg{gap:8px}.gg>div{padding:9px 6px}.gg b{margin-top:5px}#gOk{margin-top:12px;height:42px}}
+@media (prefers-reduced-motion:reduce){.gg svg *{animation:none!important}}
+html[data-modo="claro"] .comoes{background:rgba(255,255,255,.78)}html[data-modo="claro"] .comoes>div{background:#FFFFFF}html[data-modo="claro"] .gg>div{background:#F3F4F6}html[data-modo="claro"] .gg svg{stroke:#3D4F4A}html[data-modo="claro"] .gg .fl{stroke:#C2266B}html[data-modo="claro"] .gg .ac{stroke:#D63A7F;fill:#D63A7F}html[data-modo="claro"] #gOk{color:#FFFFFF}
 .nomb{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100% - 140px);padding:9px 16px;border-radius:13px;background:#D63A7F;color:#fff;font:800 14.5px/1.2 "Sora";text-align:center;pointer-events:none}
 .nomb:empty,.lam .nomb{display:none}
 .cred{margin:2px 4px 0;font:700 11px/1.45 "Nunito";color:var(--faint)}.cred a{color:inherit;text-decoration:underline}
@@ -74,6 +88,7 @@ html[data-modo="claro"] .hu .fila{border-color:#EDEFF1}html[data-modo="claro"] .
 <symbol id="i-3d" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
 <symbol id="i-lam" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></symbol>
 <symbol id="i-solo" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-ayu" viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3M12 18.5v.1"/></symbol>
 <symbol id="i-cen" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
 </defs></svg>
 <section class="beta-aviso"><b>Laboratorio en prueba</b><p>Los simuladores están en beta. Muy pronto se abren para todos.</p><a href="index.html">Volver al inicio</a></section>
@@ -88,8 +103,9 @@ html[data-modo="claro"] .hu .fila{border-color:#EDEFF1}html[data-modo="claro"] .
     <div class="plano atl" id="pl"><canvas id="cv" aria-label="Esqueleto en 3D"></canvas><svg class="et" id="et"></svg>
       <div class="vistas" id="vistas"><button data-v="3d"><svg><use href="#i-3d"/></svg>3D</button><button data-v="lam"><svg><use href="#i-lam"/></svg>Lámina</button></div>
       <div class="lados" id="lados"><button data-l="0">Frente</button><button data-l="90">Lado</button><button data-l="180">Espalda</button></div>
-      <div class="herr"><button id="bSolo" aria-label="Ver solo este hueso" title="Ver solo este hueso"><svg><use href="#i-solo"/></svg></button><button id="bCen" aria-label="Volver a centrar" title="Volver a centrar"><svg><use href="#i-cen"/></svg></button></div>
+      <div class="herr"><button id="bSolo" aria-label="Ver solo este hueso" title="Ver solo este hueso"><svg><use href="#i-solo"/></svg></button><button id="bGuia" aria-label="Cómo se mueve" title="Cómo se mueve"><svg><use href="#i-ayu"/></svg></button><button id="bCen" aria-label="Volver a centrar" title="Volver a centrar"><svg><use href="#i-cen"/></svg></button></div>
       <div class="nomb" id="nomb" aria-live="polite"></div>
+      <div class="comoes" id="guia" role="dialog" aria-label="Cómo se mueve el modelo" hidden></div>
       <div class="carga" id="carga">Cargando el esqueleto…</div>
     </div>
     <div class="ficha">
@@ -137,7 +153,7 @@ function montar(b){
   var r=new T3.DirectionalLight(claro?0xffffff:0x8F7CFF,1.3); r.position.set(-2,1,-2); esc3.add(r);
   cam=new T3.PerspectiveCamera(24,1,.02,40); cam2=new T3.OrthographicCamera(-1,1,1,-1,.01,40); rt=new T3.WebGLRenderTarget(2,2);
   orb=new T3.OrbitControls(cam,cv); orb.enablePan=true; orb.minDistance=.12; orb.maxDistance=9; orb.addEventListener('change',pintar);
-  listo=true; $('carga').hidden=true; zona(''); if(window.ResizeObserver) new ResizeObserver(medir).observe(pl); else addEventListener('resize',medir);
+  listo=true; $('carga').hidden=true; zona(''); guiaPrimera(); if(window.ResizeObserver) new ResizeObserver(medir).observe(pl); else addEventListener('resize',medir);
 }
 
 /* ===== cámara y dibujo ===== */
@@ -187,6 +203,24 @@ addEventListener('pointercancel',function(){ ini=null; });
 addEventListener('pointerup',function(e){ var i=ini; ini=null; if(!listo||!i||i.no||e.target!==cv||Math.hypot(e.clientX-i.x,e.clientY-i.y)>7) return;
   var m=tocado(e); if(RETO){ if(m&&RETO.toca&&!RETO.fin){ RETO.elige=m.userData.n; RETO.marca={}; RETO.marca[m.userData.n]='sel'; son('tic'); RT.listo(true); pintar(); } return; }
   if(m){ son('tic'); elegir(m); } });
+
+/* ===== guía: sale sola la primera vez en PC (mouse); en celular solo con el botón «?» ===== */
+function guia(){
+  var pc=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function mouse(cl,extra,fl){ return '<svg viewBox="0 0 64 64">'+fl+'<g class="'+cl+'"><rect x="20" y="12" width="24" height="38" rx="12"/><path d="M32 12v14M20 26h24"/>'+extra+'</g></svg>'; }
+  function dedos(n,fl,cl){ var c=n===1?'<circle class="ac" cx="32" cy="34" r="7"/>':'<circle class="ac" cx="23" cy="34" r="6"/><circle class="ac" cx="41" cy="34" r="6"/>'; return '<svg viewBox="0 0 64 64">'+fl+'<g class="'+cl+'">'+c+'</g></svg>'; }
+  var izq='<path class="ac" d="M31 13v12H21v-1a11 11 0 0 1 10-11z"/>', der='<path class="ac" d="M33 13v12h10v-1a11 11 0 0 0-10-11z"/>', rue='<rect class="ac" x="30" y="16" width="4" height="8" rx="2"/>',
+    lados='<path class="fl" d="M10 26l-6 6 6 6M54 26l6 6-6 6"/>', cruz='<path class="fl" d="M10 26l-6 6 6 6M54 26l6 6-6 6M27 5l5-5 5 5M27 59l5 5 5-5"/>', vert='<path class="fl" d="M50 22l5-6 5 6M50 42l5 6 5-6"/>', punto='<path class="fl" d="M12 14l-5-4M10 22H4M18 8l-2-6"/>', abre='<path class="fl" d="M12 44l-7 7M5 45v6h6M52 24l7-7M59 23v-6h-6"/>';
+  var G=pc?[[mouse('m1',izq,lados),'Girar','Clic izquierdo y arrastra'],[mouse('m2',der,cruz),'Mover','Clic derecho y arrastra'],[mouse('m3',rue,vert),'Acercar','Gira la rueda'],[mouse('m4',izq,punto),'Ver el nombre','Un clic en el hueso']]
+    :[[dedos(1,lados,'m1'),'Girar','Arrastra con un dedo'],[dedos(2,cruz,'m2'),'Mover','Arrastra con dos dedos'],[dedos(2,abre,'m4'),'Acercar','Separa o junta dos dedos'],[dedos(1,punto,'m4'),'Ver el nombre','Toca un hueso']];
+  $('guia').innerHTML='<div><h2>'+(pc?'Así se mueve con el mouse':'Así se mueve con los dedos')+'</h2><div class="gg">'+G.map(function(g){ return '<div>'+g[0]+'<b>'+g[1]+'</b><small>'+g[2]+'</small></div>'; }).join('')+'</div><button id="gOk">¡Entendido!</button></div>';
+  $('guia').hidden=false; $('gOk').onclick=function(){ son('tic'); cierraGuia(); };
+}
+function cierraGuia(){ if($('guia').hidden) return; $('guia').hidden=true; try{ localStorage.setItem('mc_atlas_guia','1'); }catch(e){} }
+$('guia').addEventListener('click',function(e){ if(e.target===this) cierraGuia(); });
+addEventListener('keydown',function(e){ if(e.key==='Escape') cierraGuia(); });
+$('bGuia').onclick=function(){ son('tic'); guia(); };
+function guiaPrimera(){ var v; try{ v=localStorage.getItem('mc_atlas_guia'); }catch(e){} if(!v&&!RETO&&matchMedia('(hover:hover) and (pointer:fine)').matches) guia(); }
 
 /* ===== rótulos de la Lámina ===== */
 function rotular(){
@@ -251,7 +285,7 @@ var TEO=[['¿Cuántos huesos tiene el esqueleto <em>adulto</em>?',['206','208','
  ['El <em>coxal</em> resulta de la fusión de:',['Ilion, isquion y pubis','Ilion, sacro y pubis','Sacro, cóccix e isquion','Fémur, ilion y pubis'],'Los tres se unen en el acetábulo.'],
  ['¿Qué tipo de hueso es la <em>rótula</em>?',['Sesamoideo','Largo','Plano','Irregular'],'Es el sesamoideo más grande del cuerpo.']];
 var RT=MCReto({sim:'atlas',nombre:'Reto · Sistema óseo',
-  alEntrar:function(){ S.sel=null; S.solo=false; S.zona=''; S.vista='3d'; RT.t=mezcla(TEO); RT.f=mezcla(FAC); RT.g=mezcla(GRA); RETO={marca:{}}; botones(); ficha(); ulW=0; medir(); },
+  alEntrar:function(){ cierraGuia(); S.sel=null; S.solo=false; S.zona=''; S.vista='3d'; RT.t=mezcla(TEO); RT.f=mezcla(FAC); RT.g=mezcla(GRA); RETO={marca:{}}; botones(); ficha(); ulW=0; medir(); },
   alSalir:function(){ RETO=null; botones(); ulW=0; medir(); },
   nueva:function(i,caja,R){
     if(i===0){ R.t=mezcla(TEO); R.f=mezcla(FAC); R.g=mezcla(GRA); encuadrar(); return toca(caja,R,R.f[0]); }
