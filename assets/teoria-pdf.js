@@ -108,7 +108,7 @@
     cada(s, 'rect', function (r) {
       if (r.closest('clipPath,defs')) return;
       var f = luz(r.getAttribute('fill'));
-      if (+r.getAttribute('width') >= 150 && +r.getAttribute('height') >= 90) {
+      if ((+r.getAttribute('width') >= 150 && +r.getAttribute('height') >= 90) || /^url\(#pn[A-E]\)$/.test(r.getAttribute('fill'))) {   // pnA…pnE: paneles de Proteínas y ADN
         r.setAttribute('fill', '#fff'); r.setAttribute('fill-opacity', '1');
         if (r.getAttribute('stroke')) r.setAttribute('stroke-opacity', '1'); else { r.setAttribute('stroke', '#D9DEE6'); r.setAttribute('stroke-width', '1.5'); }
       } else if (f != null && f < .16) r.setAttribute('fill', '#fff');
@@ -133,7 +133,7 @@
     ['#7B3FBF', 'Laboratorio', 'Atlas humano en 3D y simuladores'], ['#C2256B', 'Duelos', 'Reta a tus amigos y gana'], ['#0F7A1F', 'Flashcards y repaso', 'Para que no se te olvide']];
   // Láminas que quedan bien en la portada y qué parte se muestra (viewBox). Van en orden de preferencia; «c» = sirve para el círculo.
   // Lámina nueva → agrégala aquí para que también salga en la portada.
-  var FOCO = { celula: ['20 20 400 390'], adipocito: ['212 14 218 218', 'c'], celulosa: ['14 14 200 175', 'c'], membrana: ['20 70 400 200'], glucogeno: ['215 30 210 270', 'c'], planta: ['0 0 440 300'], mielina: ['110 190 220 200', 'c'], digestion: ['62 150 220 220', 'c'], seres: ['0 0 440 338'], esteroides: ['20 10 400 420'], ceras: ['0 0 440 350'], vitaminas: ['0 0 440 342'], arteria: ['0 30 440 160'], osas: ['0 0 440 316'] };
+  var FOCO = { celula: ['20 20 400 390'], adipocito: ['212 14 218 218', 'c'], celulosa: ['14 14 200 175', 'c'], membrana: ['20 70 400 200'], glucogeno: ['215 30 210 270', 'c'], planta: ['0 0 440 300'], mielina: ['110 190 220 200', 'c'], digestion: ['62 150 220 220', 'c'], seres: ['0 0 440 338'], esteroides: ['20 10 400 420'], ceras: ['0 0 440 350'], vitaminas: ['0 0 440 342'], arteria: ['0 30 440 160'], osas: ['0 0 440 316'], dobleh: ['20 40 180 390', 'c'], proteformas: ['0 0 440 386'], niveles: ['0 316 440 210'], traduccion: ['30 110 320 300', 'c'], enzima: ['0 0 440 212'], replicacion: ['0 30 440 310'] };
   var PORTADAS = { 1: { nombre: 'Búho', desc: 'Color del área' }, 2: { nombre: 'Mural', desc: 'Con las láminas' }, 3: { nombre: 'Por tema', desc: 'Un color cada uno' } };
   function laminasDe(doc) {   // por cada tema: sus láminas de FOCO, de mejor a peor
     if (doc._lams) return doc._lams;
