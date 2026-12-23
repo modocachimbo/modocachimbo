@@ -199,6 +199,8 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .cuenta{font-size:12.5px;color:var(--dim)}.cuenta b{color:var(--lima)}
 .vt{color:var(--dim);text-decoration:underline;font-size:12.5px}
 @media(max-width:520px){.wrap{padding-left:12px;padding-right:12px}.blk{padding:14px;border-radius:18px;margin-bottom:12px}.lec{font-size:26px;margin:8px 0 12px}.vs{gap:5px}.vs .lado{padding:8px}.vs ul{font-size:12.5px}.t th,.t td{padding:7px 6px;font-size:12.5px}.t th,.t td{overflow-wrap:normal;word-break:normal}}
+/* tablas de 3 columnas en celular: la primera celda va arriba como título y las otras dos debajo */
+@media(max-width:520px){.t3,.t3 tbody{display:block}.t3 tr{display:grid;grid-template-columns:1fr 1.25fr}.t3 td:first-child{grid-column:1/-1;font-weight:1000;font-size:14px;padding-bottom:0}.t3 td:not(:first-child){border-top:0;padding-top:3px}.t3 th:first-child{display:none}}
 /* preguntas al final de la parte */
 .reto{margin-top:8px}.reto h3{font-size:26px;margin:6px 0 12px}
 .reto-g{display:grid;gap:14px;align-items:start}
@@ -416,6 +418,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .fluye{animation:fluye 1s linear infinite}@keyframes fluye{to{stroke-dashoffset:-15}}
 .pulso{animation:pulso 1.4s ease-in-out infinite}@keyframes pulso{50%{opacity:.82}}
 @media(min-width:900px){.lam-g{grid-template-columns:1.3fr 1fr;align-items:center}}
+@media(min-width:900px){.lam-m .lam-g{grid-template-columns:1fr}.lam-m .lps{display:grid;grid-template-columns:repeat(3,1fr)}}   /* más de 8 partes: dibujo arriba y tarjetas en 3 columnas */
 .duo.fus{display:block}.duo.fus>.blk+.blk{padding:0 18px 18px}
 @media(min-width:900px){.fus>.blk:first-child .vi{display:block;columns:2;column-gap:30px}.fus .vi li{break-inside:avoid;margin-bottom:8px}.fus .vi li:has(+.sub){break-after:avoid}}
 .nv-intermedio .et{color:#FF9600}.nv-intermedio .et b{background:#FF9600}.nv-avanzado .et{color:#FF5FA2}.nv-avanzado .et b{background:#FF5FA2}
@@ -510,8 +513,8 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=10"></script>
-<script src="assets/teoria-laminas.js?v=6"></script>
+<script src="assets/teoria.js?v=11"></script>
+<script src="assets/teoria-laminas.js?v=7"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -834,7 +837,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
   // Lámina: el dibujo con sus partes numeradas y, al lado, la lista (tocar una parte la enfoca en los dos)
   function lamina(b, n) {
     var LC = ['#C6E000', '#1CB0F6', '#FF5FA2', '#FF9600', '#B98CFF', '#7BE03A'];
-    return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
+    return '<div class="blk lam' + (b.items.length > 8 ? ' lam-m' : '') + '" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
       b.items.map(function (t, k) { return '<button class="lp" data-pt="' + k + '" style="--c:' + LC[k % LC.length] + '"><i>' + (k + 1) + '</i><span><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + tx(t.d) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div></div>';
   }
   // Mapa conceptual: raíz → ramas con su dibujito → hijos
@@ -886,7 +889,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
     if (b.tipo === 'figura') return '<div class="blk">' + et(n, 'Míralo') + (FIG[b.figura] || LAMS[b.figura] ? '<div class="fig">' + (FIG[b.figura] || LAMS[b.figura])([], HAW) + '</div>' : '') + (b.pie ? '<div class="pie">' + tx(b.pie) + '</div>' : '') + '</div>';
     if (b.tipo === 'definicion') return '<div class="blk">' + et(n, 'Definición') + '<div class="defi"><span class="term">' + tx(b.termino) + '</span>' + (b.origen ? '<span class="etim">' + tx(b.origen) + '</span>' : '') + '</div>' + pars(b.parrafos) + '</div>';
     if (b.tipo === 'compara') return '<div class="blk">' + et(n, b.titulo || 'Compara') + '<div class="cmp"><div class="cmp-h"><span style="--c:var(--azul)">' + tx(b.a) + '</span><i>vs</i><span style="--c:var(--rosa)">' + tx(b.b) + '</span></div>' + b.filas.map(function (f, k) { return '<div class="cmp-f" style="--i:' + k + '"><div>' + tx(f[0] || '') + '</div><div>' + tx(f[1] || '') + '</div></div>'; }).join('') + '</div></div>';
-    if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
+    if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t' + (b.filas[0].length === 3 ? ' t3' : '') + '"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
     if (b.tipo === 'cifras') return '<div class="blk">' + et(n, b.titulo || 'Cifras clave') + '<div class="cifras">' + b.items.map(function (t, k) { return '<div class="cifra" style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
     if (b.tipo === 'glosario') return '<div class="blk">' + et(n, b.titulo || 'Glosario · toca para girar') + '<div class="flips n' + b.items.length + '">' + b.items.map(function (t, k) { return '<button class="flip" style="--c:' + COLORES[k % COLORES.length] + '"><div><div class="a">' + tx(t.t) + '<small>toca</small></div><div class="r">' + tx(t.d) + '</div></div></button>'; }).join('') + '</div></div>';

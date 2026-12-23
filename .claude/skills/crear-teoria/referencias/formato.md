@@ -88,9 +88,17 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `circuito`: Emisor, Receptor, Mensaje, Código, Canal, Referente, Contexto, Ruido
 - `funciones`: Expresiva, Apelativa, Referencial, Fática, Poética, Metalingüística
 - `organizadores`: Mapa conceptual, Mapa mental, Ishikawa, Diagrama de flujo, Diagrama de Venn, Organigrama, Línea de tiempo, Cuadro sinóptico
+- `redes`: LinkedIn, Facebook, YouTube, X (Twitter), WhatsApp, Instagram, Pinterest, Snapchat, Twitch, Telegram, Discord, TikTok
+- `niveles`: Pragmática, Semántica, Sintaxis, Morfología, Fonología
+- `ciencias`: Sociolingüística, Psicolingüística, Neurolingüística, Etnolingüística, Computacional, Aplicada
+- `caracteres`: Universal, Innato, Racional, Aprendible, Doble articulación, Creativo
+- `triada`: Lenguaje, Lengua, Norma, Habla
+- `variedades`: Diatópica, Diastrática, Diafásica, Diacrónica
+- `lenguasperu`: Awajún, Kukama, Shipibo-konibo, Asháninka, Quechua, Jaqaru, Aimara
+- `romances`: Latín vulgar, Rumano, Italiano, Francés, Catalán, Español, Portugués
 
 ## Figuras que ya existen (`[FIGURA] nombre`)
-`glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `nolinguistica`, `chat`, `afiches`
+`glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `nolinguistica`, `chat`, `afiches`, `simbolos`, `articulacion`, `ejes`, `diglosia`
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`

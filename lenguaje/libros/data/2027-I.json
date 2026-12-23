@@ -279,6 +279,7 @@
   {
     "num": "02",
     "name": "Ciencia lingüística",
+    "teoria": "len-ciencia-linguistica",
     "questions": [
       {
         "text": "Un equipo de investigadores de la Escuela de Antropología de la UNJFSC se interna en una comunidad nativa sumamente aislada de la Amazonía peruana. Al convivir con ellos, observan que, a pesar de no poseer escritura formal ni contacto previo con la educación occidental, disponen de un sistema altamente complejo y articulado de signos vocales con el que estructuran mitos, leyes y lazos de parentesco. Este hecho empírico corrobora que el lenguaje es una facultad:",
