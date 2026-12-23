@@ -129,13 +129,14 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `replicacion`: Helicasa, ADN polimerasa, Cadena líder, Fragmentos de Okazaki, Ligasa
 - `transcripcion`: ARN polimerasa, ADN molde, Intrones, Exones, ARNm maduro
 - `traduccion`: Ribosoma, ARNm, Codón, Anticodón, ARNt, Polipéptido
-- `virus`: Genoma, Cápside, Capsómero, Envoltura, Espículas
+- `virus` (desnudo y VIH): Ácido nucleico, Capsómero, Cápside, Envoltura, gp120, gp41, Transcriptasa inversa
 - `capsides` (zigzag, con título): Icosaédrica, Helicoidal, Compleja
 - `cicloviral`: Fijación, Penetración, Síntesis, Ensamblaje, Lisis, Profago, División, Inducción
 - `vih`: Fijación, Transcriptasa inversa, Integrasa, Provirus, Síntesis, Gemación
 - `viroprion`: Viroide, Proteína normal, Prión, Contagia su forma, Placas
-- `bacteria`: Cápsula, Pared celular, Membrana, Nucleoide, Plásmido, Ribosomas 70S, Pili, Flagelo
-- `formasbact`: Cocos, Diplococos, Estreptococos, Estafilococos, Bacilos, Vibrios, Espirilos, Espiroquetas
+- `bacteria`: Cápsula, Pared celular, Membrana, Nucleoide, Plásmido, Ribosomas 70S, Pili, Flagelo, Inclusiones
+- `flagelos`: Filamento, Gancho, Cuerpo basal, Átrica, Monótrica, Lofótrica, Anfítrica, Anfilofótrica, Perítrica
+- `formasbact`: Cocos, Diplococos, Tétradas, Sarcinas, Estreptococos, Estafilococos, Bacilos, Vibrios, Espirilos, Espiroquetas
 - `gram`: Peptidoglucano, Ácidos teicoicos, Membrana externa, LPS, Porina
 - `fision`: Duplica su ADN, Se alarga, Tabique, Dos células
 - `recombina` (zigzag, con título): Transformación, Transducción, Conjugación
