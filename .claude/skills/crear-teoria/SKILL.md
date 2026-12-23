@@ -36,7 +36,7 @@ Definición → mapa (solo en la parte 1) → concepto con su lámina → caract
 - **Ilustra solo donde ayuda.** Datos, características y cuadros van como texto. Pero un bloque de puras viñetas se ve vacío: ponle una `[FIGURA]` justo debajo y saldrá al lado.
 - **Definición en párrafo; lo demás en viñetas de una línea.** Lo clave entre `==…==`. Subviñetas con `--`.
 - **Nivel preuniversitario completo:** ni muy básico ni de universidad.
-- **Biomoléculas:** siempre explica e ilustra la formación del enlace, justo después de los componentes, y debajo lo contrario. Glucosídico (condensación e hidrólisis) y éster (esterificación y saponificación) ya están. Proteínas: enlace peptídico. Ácidos nucleicos: fosfodiéster.
+- **Biomoléculas:** siempre explica e ilustra la formación del enlace, justo después de los componentes, y debajo lo contrario. Ya están: glucosídico (condensación e hidrólisis), éster (esterificación y saponificación), peptídico y fosfodiéster (condensación e hidrólisis).
 - **Nemotecnias:** 1 o 2 por parte. Comprueba letra por letra. Las suyas: MALASA ISO CELO TRE (disacáridos) y KEDA (vitaminas liposolubles).
 - **Casos y datos curiosos** de la vida real, mejor del Perú. Verifica lo médico en una fuente seria (NIDDK, Manual MSD) antes de escribirlo.
 - **Preguntas por parte:** 3 a 5 básicas (el `[ENGANCHE]` y cada línea de `[VF]` cuentan), 2 con `NIVEL: intermedio` y 2 con `NIVEL: avanzado`. Usa las de exámenes pasados con `FUENTE: CPU 2025-I`; **nunca inventes una fuente**. Si la pregunta es tuya, no pongas FUENTE. Reparte las claves entre A, B, C, D y E.

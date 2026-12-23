@@ -279,6 +279,7 @@
   {
     "num": "02",
     "name": "Proteínas y ácidos nucleicos",
+    "teoria": "bio-proteinas-acidos-nucleicos",
     "questions": [
       {
         "text": "Erwin Chargaff demostró que en el ADN de cualquier especie, la cantidad de adenina es prácticamente igual a la de timina, y la de guanina igual a la de citosina. Esta relación complementaria es consecuencia directa de:",

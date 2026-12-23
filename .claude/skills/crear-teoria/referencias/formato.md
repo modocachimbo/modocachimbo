@@ -88,9 +88,26 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `circuito`: Emisor, Receptor, Mensaje, Código, Canal, Referente, Contexto, Ruido
 - `funciones`: Expresiva, Apelativa, Referencial, Fática, Poética, Metalingüística
 - `organizadores`: Mapa conceptual, Mapa mental, Ishikawa, Diagrama de flujo, Diagrama de Venn, Organigrama, Línea de tiempo, Cuadro sinóptico
+- `proteformas`: Hemoglobina, Anticuerpo, Colágeno, Queratina
+- `aminoacido`: Carbono alfa, Amino, Carboxilo, Hidrógeno, Radical R
+- `peptidico`: Condensación, Enlace peptídico, Agua, Hidrólisis, Aminoácidos
+- `niveles`: Primaria, Hélice alfa, Lámina beta, Terciaria, Cuaternaria
+- `desnatura`: Proteína nativa, Calor o ácido, Desnaturalizada, Enlaces peptídicos, Renaturalización
+- `falciforme`: Glóbulo normal, Glutámico, Valina, Glóbulo en hoz, Capilar tapado
+- `enzima`: Sitio activo, Sustrato, Complejo E–S, Productos, Enzima libre
+- `factores`: Temperatura óptima, Desnaturalización, Pepsina, Amilasa, Tripsina
+- `inhibidores`: Sin inhibidor, Competitivo, No competitivo
+- `nucleotido`: Fosfato, Pentosa, Base nitrogenada, Nucleósido, Nucleótido
+- `bases`: Adenina, Guanina, Citosina, Timina, Uracilo
+- `fosfodiester`: Condensación, Enlace fosfodiéster, Agua, Hidrólisis, Nucleótidos
+- `dobleh`: Esqueleto, Par A = T, Par G ≡ C, Una vuelta, Ancho
+- `arn`: ARN mensajero, ARN de transferencia, Anticodón, ARN ribosómico
+- `replicacion`: Helicasa, ADN polimerasa, Cadena líder, Fragmentos de Okazaki, Ligasa
+- `transcripcion`: ARN polimerasa, ADN molde, Intrones, Exones, ARNm maduro
+- `traduccion`: Ribosoma, ARNm, Codón, Anticodón, ARNt, Polipéptido
 
 ## Figuras que ya existen (`[FIGURA] nombre`)
-`glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `nolinguistica`, `chat`, `afiches`
+`glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`
