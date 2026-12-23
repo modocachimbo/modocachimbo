@@ -1,7 +1,7 @@
 /* =========================================================
-   Modo Cachimbo · Anuncios de la web para los PDF de regalo
+   Modo Cachimbo · Anuncios de la web para los PDF de la Teoría
    ---------------------------------------------------------
-   Lo carga assets/teoria-pdf.js solo en el «Ejemplar de regalo» (admin). Máximo 3 por documento.
+   Lo carga assets/teoria-pdf.js en todas las descargas. Máximo 3 por documento.
    LISTA = un anuncio por cosa de la web: todos se dibujan en 4 tamaños (cinta, mediano, grande y página)
    y el tamaño lo decide el espacio que sobró. En cada descarga salen los siguientes de la lista.
      est  = estilo: solido · claro · ticket · globo · sol
@@ -98,8 +98,8 @@
     return { clase: 'an an-' + t + ' an-' + a.est + (a.reto ? ' an-reto' : ''), color: a.c, html: d + '<div class="an-t">' + cab + (t === 'L' ? ul + q : t === 'P' ? (a.reto ? '' : ul) + q : '') + '</div>' + (t === 'L' || t === 'P' ? '' : q) };
   }
   // Los 2 que tocan en esta descarga: van en orden, así en cada descarga salen otros
-  function turno(n, hayReto) {
-    var K = 'mc_anuncios_turno', i = 0, r = [], l = LISTA.filter(function (a) { return !a.pausa && (!a.reto || hayReto); });
+  function turno(n, hayReto, conCuenta) {   // quien descarga con su plan ya tiene cuenta: no sale «Vale por empezar hoy»
+    var K = 'mc_anuncios_turno', i = 0, r = [], l = LISTA.filter(function (a) { return !a.pausa && (!a.reto || hayReto) && !(conCuenta && a.id === 'gratis'); });
     try { i = +localStorage.getItem(K) || 0; localStorage.setItem(K, (i + n) % (l.length * n)); } catch (e) {}
     for (; r.length < n; i++) r.push(l[i % l.length]);
     return r;

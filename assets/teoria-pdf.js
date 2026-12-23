@@ -237,7 +237,7 @@
       var n = pags.length, m = !conPortada ? 1 : +op.modelo === 1 ? 4 : 2, blancas = conPortada ? (m - (n + 2) % m) % m : 0;
       return { pags: pags, blancas: blancas, nota: blancas * 1.6 + pags.reduce(function (a, p) { return a + Math.pow(Math.max(0, p.libre) / HH, 2) * 1.5; }, 0) + n * .12 + Math.abs(1 - min) * 3 };
     }
-    var codigo = qr(doc.url), conPortada = +op.modelo !== 3, n = doc.partes.length, piezas = [];
+    var conReto = '', codigo = qr(doc.url), conPortada = +op.modelo !== 3, n = doc.partes.length, piezas = [];
     doc.partes.forEach(function (p) {
       var k = temas.findIndex(function (t) { return t.partes[0] === p; });
       if (varios && k >= 0) piezas.push({ alto: {}, todo: true, pega: true, tema: temas[k].nombre, e: pieza('<div class="tema" style="--tc:' + COL[k % COL.length] + '"><small>TEMA ' + (k + 1) + ' DE ' + temas.length + '</small><b>' + esc(temas[k].nombre) + '</b></div>') });
@@ -249,13 +249,15 @@
     // Se prueban varios ajustes y queda el que deja menos espacio vacío (y menos páginas en blanco por la compaginación)
     var mejor = [1, .95, .91, .88, 1.06, 1.12].map(function (m) { var r = repartir(m); r.min = m; return r; }).sort(function (a, b) { return a.nota - b.nota; })[0];
     for (var q = 0; q < mejor.blancas; q++) mejor.pags.push({ ps: [], s: 1, libre: HH, blanca: true });
-    // Regalo: máximo 3 anuncios en todo el documento, donde más espacio sobra; en los demás huecos van preguntas
-    if (regalo && A.anuncios) {
+    // Hasta 3 anuncios por documento, donde más espacio sobra; si el hueco es grande lo comparten con las preguntas
+    if (A.anuncios) {
       var esc1 = W / 752, sitios = mejor.pags.filter(function (p) { return p.libre > 118 * esc1 && p.ps[p.ps.length - 1] !== piezas[piezas.length - 1]; }).sort(function (a, b) { return b.libre - a.libre; });
-      sitios = sitios.slice(0, Math.min(3, Math.ceil(sitios.length * .6)));
-      sitios.forEach(function (p, i) {   // el anuncio llena el hueco; si es grande y no da para página entera, lo demás queda para apuntes
-        var alto = p.libre - (p.blanca ? 0 : G), t = MCAnuncios.tam(alto / esc1), max = { S: 132, M: 290, L: 430, P: 9999 }[t] * esc1;
-        p.anuncio = { a: A.anuncios[i], t: t, alto: alto - max > 100 ? max : alto };
+      sitios.slice(0, 3).forEach(function (p, i) {
+        var alto = p.libre - (p.blanca ? 0 : G), parte = op.practica !== false && (doc.practica || []).length && alto > 340 * esc1;
+        if (parte) alto = Math.max(150 * esc1, alto * .45);
+        var t = MCAnuncios.tam(alto / esc1), max = { S: 132, M: 290, L: 430, P: 9999 }[t] * esc1;
+        p.anuncio = { a: A.anuncios[i], t: t, alto: parte ? Math.min(alto, max) : alto - max > 100 ? max : alto };
+        if (A.anuncios[i].reto && doc.reto) conReto = doc.reto.q;   // esa pregunta ya no se repite en la práctica
       });
     }
 
@@ -284,7 +286,7 @@
       ph.style.setProperty('--ca', ca);
     }
     // Preguntas de práctica en un hueco: de las partes ya leídas, primero las más recientes. Devuelve cuánto alto usó
-    var banco = op.practica === false ? [] : (doc.practica || []).slice(), nPreg = 0, leida = -1;
+    var banco = op.practica === false ? [] : (doc.practica || []).filter(function (x) { return !conReto || x.t !== conReto; }), nPreg = 0, leida = -1;
     function practicar(zona, y, hueco, completa) {
       if (hueco < 112 || !banco.length) return 0;
       var e = d.createElement('div'), cl = [], alt = [0, 0], cs, orden = banco.filter(function (x) { return x.p <= leida; }).sort(function (a, b) { return b.p - a.p || !!b.et - !!a.et; });
@@ -367,10 +369,8 @@
     var ios = /iP(hone|ad|od)|Macintosh.*Version\/.*Safari/.test(navigator.userAgent || ''), A;
     var M = modelo === 3 ? MEDIDA.a4 : MEDIDA.media;
     return preparar(raiz).then(function (R) {
-      // Anuncios: solo en el ejemplar de regalo
-      return Promise.resolve(op.regalo ? (window.MCAnuncios ? null : js(raiz + 'assets/teoria-anuncios.js?v=1')) : null).then(function () {
-        if (!op.regalo) return null;
-        var l = op.anuncios || MCAnuncios.turno(3, !!doc.reto); return MCAnuncios.fotos(l, raiz, aDatos).then(function () { return l; });
+      return Promise.resolve(window.MCAnuncios ? null : js(raiz + 'assets/teoria-anuncios.js?v=2')).then(function () {
+        var l = op.anuncios || MCAnuncios.turno(3, !!doc.reto, !op.regalo); return MCAnuncios.fotos(l, raiz, aDatos).then(function () { return l; });
       }).then(function (an) { return lienzo(R, M).then(function (l) { l.anuncios = an; return l; }); }).then(function (l) { A = l; armar(doc, op, info, R, M, A); });
     }).then(function () {
       var PDF = window.jspdf.jsPDF, n = A.hojas.length, ech = modelo !== 3, imgs = [], i = 0;
