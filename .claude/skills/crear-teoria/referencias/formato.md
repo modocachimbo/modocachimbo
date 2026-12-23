@@ -29,6 +29,7 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
 --- bloques del kit (2026-12) ---
 [DEFINICIÓN] Término        → ORIGEN: del griego… (opcional) y párrafos
 [COMPARA] Título: A vs B   → (título opcional) una fila por línea: izquierda | derecha
+  Para ahorrar filas: «dato // dato» pone dos en la misma celda. Última fila «Nemo: ==frase==» si la lista tiene nemotecnia
 [TABLA] Título             → filas con | ; la 1.ª es el encabezado
 [CIFRAS]                   → una por línea: 4 | kcal por gramo
 [TRUCO] CHONPS             → abajo, qué significa
@@ -111,7 +112,7 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `puntos`: Punto, Punto y coma, Dos puntos, Puntos suspensivos
 - `dobles`: Interrogación y exclamación, Paréntesis, Comillas, Raya, Guion, Diéresis
 - `proteformas`: Hemoglobina, Anticuerpo, Colágeno, Queratina
-- `aminoacido`: Carbono alfa, Amino, Carboxilo, Hidrógeno, Radical R
+- `aminoacido`: Carbono alfa, Amino, Carboxilo, Hidrógeno, Cadena lateral
 - `peptidico`: Condensación, Enlace peptídico, Agua, Hidrólisis, Aminoácidos
 - `protefunciones` (en **zigzag**: un dibujo por función y sus ejemplos al lado, alternando izquierda y derecha; va con título propio y cada línea es `Nombre | qué hace | **Ejemplo**: dónde / **Ejemplo**: dónde`): Estructural, Catalítica, Reguladora, Reserva, Defensa, Contráctil, Transporte. Para otra lámina en zigzag: su función recibe `(N, _, k)`, devuelve el dibujo k y lleva `.zigzag = true`
 - `niveles` (en **zigzag**; `# Enlaces` y `# Ejemplos` hacen de subtítulos dentro de la lista): Primaria, Secundaria, Terciaria, Cuaternaria

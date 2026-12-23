@@ -36,8 +36,10 @@ Definición → mapa (solo en la parte 1) → concepto con su lámina → caract
 - **Ilustra solo donde ayuda.** Datos, características y cuadros van como texto. Pero un bloque de puras viñetas se ve vacío: ponle una `[FIGURA]` justo debajo y saldrá al lado.
 - **Definición en párrafo; lo demás en viñetas de una línea.** Lo clave entre `==…==`. Subviñetas con `--`.
 - **Nivel preuniversitario completo:** ni muy básico ni de universidad.
+- **Terminología correcta y sencilla.** También la leen estudiantes de medicina: usa el nombre propio del curso (en Biología, «cadena lateral» o «grupo R», no «radical R») y acláralo en pocas palabras la primera vez: «eritrocito (glóbulo rojo)». Sin tecnicismos de más. Antes de mandar la muestra, repasa todos los términos.
 - **Biomoléculas:** siempre explica e ilustra la formación del enlace, justo después de los componentes, y debajo lo contrario. Ya están: glucosídico (condensación e hidrólisis), éster (esterificación y saponificación), peptídico y fosfodiéster (condensación e hidrólisis).
-- **Sin nemotecnias:** no uses `[NEMOTECNIA]`, ni `[TRUCO]` con siglas para memorizar; solo ocupan espacio. Si una guardaba un dato útil, pásalo a una tabla o viñeta.
+- **Ahorra espacio: la teoría se imprime.** Listas largas (10 aminoácidos) van en un `[COMPARA]` compacto, con la abreviatura entre paréntesis.
+- **Sin nemotecnias:** no uses tarjetas de `[NEMOTECNIA]`, ni `[TRUCO]` con siglas para memorizar; ocupan espacio y repiten contenido. Si una guardaba un dato útil, pásalo a una tabla o viñeta. Solo si ella pide una, va en una línea debajo del cuadro («**Nemo aa esenciales:** ==frase==»).
 - **Un ejemplo en cada punto que lo necesite:** cada regla, tipo o uso lleva su oración o caso corto: `- regla > ejemplo` (sale debajo, con su color), columna «Ejemplo» en las tablas y `Nombre | detalle > ejemplo` en las láminas en zigzag. Si se comparan usos (tú/tu), un ejemplo para cada uno. No lo pongas si la viñeta ya es un ejemplo.
 - **Casos y datos curiosos** de la vida real, mejor del Perú. Verifica lo médico en una fuente seria (NIDDK, Manual MSD) antes de escribirlo.
 - **Preguntas por parte:** 3 a 5 básicas (el `[ENGANCHE]` y cada línea de `[VF]` cuentan), 2 con `NIVEL: intermedio` y 2 con `NIVEL: avanzado`. Usa las de exámenes pasados con `FUENTE: CPU 2025-I`; **nunca inventes una fuente**. Si la pregunta es tuya, no pongas FUENTE. Reparte las claves entre A, B, C, D y E.
@@ -64,6 +66,7 @@ Código del tema: prefijo del curso y nombre corto, en minúsculas y con guiones
 ## Revisión final
 - [ ] `armar.js` da 0 errores
 - [ ] Fechas, fórmulas, cifras y claves comprobadas una por una
+- [ ] Términos revisados uno por uno: correctos y con aclaración corta
 - [ ] Sin nemotecnias y con ejemplo en cada regla, tipo o uso
 - [ ] Nada repetido ni partido en dos sitios
 - [ ] Preguntas de los tres niveles, con claves repartidas

@@ -154,6 +154,7 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .cmp-h i{font-style:normal;font-weight:1000;font-size:12px;color:var(--dim);text-align:center;text-transform:uppercase}
 .cmp-f{display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative;padding:9px 12px;border-radius:12px;background:var(--s2);font-size:14.5px;font-weight:700;line-height:1.4}
 .cmp-f::after{content:'';position:absolute;left:50%;top:8px;bottom:8px;width:2px;background:#3A3360;transform:translateX(-1px)}
+.cmp-2{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}.cmp-2 b{color:#7FD0FF}.cmp-f>div:last-child .cmp-2 b{color:#FF9CC8}html[data-modo="claro"] .cmp-2 b{color:#0A6EB4}html[data-modo="claro"] .cmp-f>div:last-child .cmp-2 b{color:#B3246B}@media(max-width:700px){.cmp-2{grid-template-columns:1fr}}
 .ver .cmp-f{animation:sube .4s ease both;animation-delay:calc(var(--i) * .08s)}
 .reini{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;border:2px dashed #3A3360;color:var(--dim);font:900 14px Nunito;background:transparent}.reini:hover{color:#fff;border-color:var(--lima)}
 /* RUTA (2026-12-17): pasos numerados en cuadros unidos por una línea; mapa de la parte a la izquierda en PC */
@@ -549,7 +550,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
 <script src="assets/teoria.js?v=17"></script>
-<script src="assets/teoria-laminas.js?v=13"></script>
+<script src="assets/teoria-laminas.js?v=14"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -948,7 +949,9 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
     if (b.tipo === 'imagen') return '<div class="blk">' + et(n, 'Míralo') + '<div class="img"><img src="' + esc(b.src) + '" alt="" loading="lazy"></div>' + (b.pie ? '<div class="pie">' + tx(b.pie) + '</div>' : '') + '</div>';
     if (b.tipo === 'figura') return '<div class="blk">' + et(n, 'Míralo') + (FIG[b.figura] || LAMS[b.figura] ? '<div class="fig">' + (FIG[b.figura] || LAMS[b.figura])([], HAW) + '</div>' : '') + (b.pie ? '<div class="pie">' + tx(b.pie) + '</div>' : '') + '</div>';
     if (b.tipo === 'definicion') return '<div class="blk">' + et(n, 'Definición') + '<div class="defi"><span class="term">' + tx(b.termino) + '</span>' + (b.origen ? '<span class="etim">' + tx(b.origen) + '</span>' : '') + '</div>' + pars(b.parrafos) + '</div>';
-    if (b.tipo === 'compara') return '<div class="blk">' + et(n, b.titulo || 'Compara') + '<div class="cmp"><div class="cmp-h"><span style="--c:var(--azul)">' + tx(b.a) + '</span><i>vs</i><span style="--c:var(--rosa)">' + tx(b.b) + '</span></div>' + b.filas.map(function (f, k) { return '<div class="cmp-f" style="--i:' + k + '"><div>' + tx(f[0] || '') + '</div><div>' + tx(f[1] || '') + '</div></div>'; }).join('') + '</div></div>';
+    // «a // b» en una celda: dos datos en columnas, para que ocupe la mitad de filas
+    function par(c) { var q = (c || '').split(' // '); return q.length > 1 ? '<div class="cmp-2">' + q.map(function (x) { return '<span>' + tx(x) + '</span>'; }).join('') + '</div>' : tx(q[0]); }
+    if (b.tipo === 'compara') return '<div class="blk">' + et(n, b.titulo || 'Compara') + '<div class="cmp"><div class="cmp-h"><span style="--c:var(--azul)">' + tx(b.a) + '</span><i>vs</i><span style="--c:var(--rosa)">' + tx(b.b) + '</span></div>' + b.filas.map(function (f, k) { return '<div class="cmp-f" style="--i:' + k + '"><div>' + par(f[0]) + '</div><div>' + par(f[1]) + '</div></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t' + (b.filas[0].length === 3 ? ' t3' : '') + '"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
     if (b.tipo === 'cifras') return '<div class="blk">' + et(n, b.titulo || 'Cifras clave') + '<div class="cifras">' + b.items.map(function (t, k) { return '<div class="cifra" style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
