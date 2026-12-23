@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>/* Dirección limpia: modocachimbo.com/perfil (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
+<script src="assets/guardia.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06040F">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/app/icono-32.png">
+<link rel="apple-touch-icon" href="assets/app/icono-180.png">
+<title>Células · Atlas humano · Laboratorio · Modo Cachimbo</title>
+<script src="assets/app.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito:wght@600;700;800;900&family=Sora:wght@700;800&display=swap">
+<link rel="stylesheet" href="assets/lab-mate.css">
+<style>
+.ttl small{color:#FF7DB4}
+.cuerpo.cel{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;min-height:0;overflow:hidden}
+.mesa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0;min-width:0}
+.barra{display:flex;align-items:center;gap:12px;width:min(100%,520px)}
+.barra>div{flex:1;height:12px;border-radius:9px;background:var(--card2);overflow:hidden}.barra i{display:block;height:100%;width:0;border-radius:9px;background:#D63A7F;transition:width .4s}
+.barra b{font:900 14px "Nunito";color:var(--dim)}
+.escena{position:relative;width:min(100%,520px);height:min(460px,calc(100vh - 250px));height:min(460px,calc(100dvh - 250px));min-height:330px;perspective:1200px}
+.mazo{position:absolute;inset:0;border-radius:28px;background:linear-gradient(160deg,#251F3F,#19142E);border:1px solid #2A2346;transition:opacity .3s}
+.mazo.m1{transform:translateY(10px) scale(.96) rotate(-1.4deg)}.mazo.m2{transform:translateY(20px) scale(.92) rotate(1.8deg);opacity:.6}
+.arr{position:absolute;inset:0;z-index:2;touch-action:pan-y}.arr.entra{animation:entra .45s cubic-bezier(.22,1.3,.36,1)}
+@keyframes entra{from{transform:translateY(28px) rotate(-3deg) scale(.92);opacity:0}}
+.carta{position:absolute;inset:0;display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
+.carta.ida{animation:ida .8s cubic-bezier(.45,.05,.25,1) forwards}.carta.vuelve{animation:vuelve .8s cubic-bezier(.45,.05,.25,1) forwards}
+@keyframes ida{0%{transform:rotateY(0)}45%{transform:rotateY(100deg) translateZ(70px) scale(1.03)}75%{transform:rotateY(192deg) translateZ(20px)}100%{transform:rotateY(180deg)}}
+@keyframes vuelve{0%{transform:rotateY(180deg)}45%{transform:rotateY(80deg) translateZ(70px) scale(1.03)}75%{transform:rotateY(-12deg) translateZ(20px)}100%{transform:rotateY(0)}}
+.cara{position:absolute;inset:0;display:flex;flex-direction:column;padding:18px 20px 16px;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;font-family:"Nunito",sans-serif}
+.del{background:#fff;color:#3C3C3C;border:2px solid #E5E5E5;border-bottom-width:7px}
+.atr{transform:rotateY(180deg);color:#2B3300;background:linear-gradient(160deg,#E2F56A,#C6E000);border:2px solid #B3CC00;border-bottom:7px solid #8FA300}
+.gr{align-self:flex-start;padding:3px 11px;border-radius:11px;font:900 13px/1.5 "Nunito"}.del .gr{background:#FDEDF4;color:#B8296A;border:2px solid #F6C6DB}.atr .gr{background:#2B3300;color:#E6FF5C;border:2px solid #2B3300}
+.del>svg{flex:1;min-height:0;width:100%;margin:6px 0}.pre{text-align:center;font:900 21px/1.2 "Nunito"}.pis{text-align:center;margin-top:4px;color:#6B6B6B;font:800 13.5px "Nunito"}
+.cab{display:flex;align-items:center;gap:13px;margin:12px 0 4px}.cab svg{width:118px;height:88px;flex:none;padding:5px;border-radius:16px;background:#fff}.cab b{font:900 clamp(20px,5.6vw,27px)/1.12 "Nunito";min-width:0;overflow-wrap:break-word}
+.dt{margin-top:9px;font:900 12px/1.25 "Nunito";letter-spacing:.05em;text-transform:uppercase;color:#4F5A00}.dd{font:800 16.5px/1.3 "Nunito"}
+.ojo{margin-top:auto;padding:10px 13px;border-radius:15px;background:rgba(255,255,255,.6);font:800 15px/1.35 "Nunito"}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,520px);margin-top:12px}.acc.no{visibility:hidden}
+.acc button,.fincel button{padding:14px 10px;border-radius:16px;font:900 16px "Nunito"}
+.acc button:active,.fincel button:active{transform:translateY(4px);box-shadow:none}
+.bR{background:#FF9600;color:#2B1700;box-shadow:0 5px 0 #CC7800}.bS{background:#C6E000;color:#2B3300;box-shadow:0 5px 0 #8FA300}
+.lado{display:flex;flex-direction:column;gap:12px;min-width:0;overflow-y:auto;scrollbar-width:none}
+.gs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.gs button:first-child{grid-column:1/-1}.gs button{display:flex;align-items:center;gap:7px;min-height:42px;padding:0 10px;border-radius:12px;border:1.5px solid transparent;background:var(--card2);color:var(--tx);font:800 13px "Nunito";white-space:nowrap}
+.gs button i{width:10px;height:10px;border-radius:50%;flex:none}.gs button small{margin-left:auto;font:800 11.5px "Nunito";color:var(--dim)}
+.gs button.on{border-color:#D63A7F;background:rgba(224,69,138,.16)}
+.tec{margin:0;color:var(--dim);font:700 13px/1.5 "Nunito"}
+.fincel{width:min(100%,460px);padding:28px 24px;text-align:center;border-radius:26px;background:var(--card);border:1px solid var(--borde)}
+.fincel b{display:block;font:800 25px/1.2 "Sora"}.fincel p{margin:9px 0 18px;color:var(--dim);font:700 15.5px/1.45 "Nunito"}.fincel button{width:100%}
+.fincel a{display:block;margin-top:17px;color:#FF9CC8;font:800 14.5px "Nunito"}
+[hidden]{display:none!important}
+@media (max-width:860px),(orientation:portrait) and (max-width:1024px){
+  .cuerpo.cel{display:flex;flex-direction:column}
+  .lado{flex:none;order:-1;overflow:visible}.lado .caja{padding:10px}.lado h3,.tec{display:none}
+  .gs{display:flex;overflow-x:auto;scrollbar-width:none}.gs::-webkit-scrollbar{display:none}.gs button{flex:none}
+  .mesa{flex:none;justify-content:flex-start;padding:4px 0 10px}
+  .escena{height:min(560px,calc(100vh - 315px));height:min(560px,calc(100dvh - 315px))}
+}
+@media (max-width:480px){
+  .cara{padding:14px 16px 12px}.cab{margin:9px 0 2px;gap:11px}.cab svg{width:92px;height:70px}.cab b{font-size:20px}
+  .dt{margin-top:7px;font-size:11.5px}.dd{font-size:15.5px;line-height:1.25}.ojo{padding:8px 11px;font-size:14px;line-height:1.3}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .cuerpo.cel{overflow-y:auto}
+}
+@media (prefers-reduced-motion:reduce){.carta.ida{animation:none;transform:rotateY(180deg)}.carta.vuelve,.arr.entra{animation:none}}
+html[data-modo="claro"] .ttl small,html[data-modo="claro"] .fincel a{color:#C2266B}
+html[data-modo="claro"] .barra>div{background:#E2E4E8}
+html[data-modo="claro"] .mazo{background:#E9EBEE;border-color:#D5D9DE}
+html[data-modo="claro"] .gs button.on{background:#FDEDF4}
+</style>
+<link rel="stylesheet" href="assets/volver.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-son" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on-l" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off-l" d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+</defs></svg>
+<section class="beta-aviso"><b>Laboratorio en prueba</b><p>Los simuladores están en beta. Muy pronto se abren para todos.</p><a href="index.html">Volver al inicio</a></section>
+<div class="app">
+  <div class="top">
+    <a class="mc-volver" href="lab-atlas.html" aria-label="Volver al Atlas humano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Atlas</span></a>
+    <div class="ttl glass"><small>Atlas humano</small><b>Células</b></div>
+    <div class="sp"></div>
+    <button class="ib glass son" id="bSon" aria-label="Sonido"><svg class="i"><use href="#i-son"/></svg></button>
+  </div>
+  <div class="cuerpo cel">
+    <div class="mesa">
+      <div class="barra" id="barra"><div><i id="fill"></i></div><b id="cuenta"></b></div>
+      <div class="escena" id="escena"><div class="mazo m2" id="m2"></div><div class="mazo m1" id="m1"></div>
+        <div class="arr" id="arr"><div class="carta" id="carta" role="button" tabindex="0"><div class="cara del" id="del"></div><div class="cara atr" id="atr"></div></div></div></div>
+      <div class="acc no" id="acc"><button class="bR" id="bR">Repasar</button><button class="bS" id="bS">Ya me la sé</button></div>
+      <div class="fincel" id="fin" hidden></div>
+    </div>
+    <div class="lado">
+      <div class="caja"><h3>Parte del cuerpo</h3><div class="gs" id="gs"></div></div>
+      <p class="tec">Con el teclado: espacio para voltear, ← repasar, → ya me la sé.</p>
+    </div>
+  </div>
+</div>
+<script src="assets/mc-config.js"></script>
+<script src="assets/auth.js?v=5"></script>
+<script src="assets/arcade-beta.js"></script>
+<script src="assets/lab-sonido.js"></script>
+<script src="assets/lab-plano.js"></script>
+<script src="assets/laboratorio/celulas-dibujos.js"></script>
+<script src="assets/laboratorio/celulas-datos.js"></script>
+<script>
+/* Células: tarjetas que se voltean (gratis, parte del Atlas humano). Una tarjeta sale de la ronda recién cuando dices «Ya me la sé».
+   Lo aprendido se guarda en el teléfono: mc_celulas = {id:1} */
+var son=MCLabComun('atlas'), C=MC_CELULAS, $=function(i){ return document.getElementById(i); };
+var sabe={}, grupo='', cola=[], total=0, listas=0, primera=0, vuelta=false, saliendo=false;
+try{ sabe=JSON.parse(localStorage.getItem('mc_celulas')||'{}')||{}; }catch(e){}
+function suena(k){ try{ MCLabSonido.tocar(k); }catch(e){} }
+function del(g){ return C.fichas.filter(function(f){ return !g||f.g===g; }); }
+function pre(f){ return f.id.indexOf('t_')?'¿Qué célula es?':'¿Qué tejido es?'; }
+function nomG(g){ return C.grupos.filter(function(x){ return x[0]===g; })[0][1]; }
+
+function grupos(){
+  $('gs').innerHTML=[['','Todas','#D63A7F']].concat(C.grupos).filter(function(g){ return del(g[0]).length; }).map(function(g){
+    var t=del(g[0]); return '<button data-g="'+g[0]+'" class="'+(g[0]===grupo?'on':'')+'" aria-pressed="'+(g[0]===grupo)+'"><i style="background:'+g[2]+'"></i>'+g[1]+'<small>'+t.filter(function(f){ return sabe[f.id]; }).length+'/'+t.length+'</small></button>'; }).join('');
+}
+function ronda(g){
+  grupo=g; cola=del(g).map(function(f){ return {f:f,falla:0}; });
+  for(var i=cola.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=cola[i]; cola[i]=cola[j]; cola[j]=x; }
+  /* «Todas»: rondas de 12, primero las que aún no sabe */
+  if(!g&&cola.length>12) cola=cola.filter(function(c){ return !sabe[c.f.id]; }).concat(cola.filter(function(c){ return sabe[c.f.id]; })).slice(0,12);
+  total=cola.length; listas=primera=0; grupos(); ver(false); pintar();
+}
+function ver(fin){ $('fin').hidden=!fin; ['barra','escena','acc'].forEach(function(k){ $(k).hidden=fin; }); }
+function pintar(){
+  $('fill').style.width=listas/total*100+'%'; $('cuenta').textContent=listas+' / '+total;
+  if(!cola.length) return final();
+  var f=cola[0].f, g='<span class="gr">'+nomG(f.g)+'</span>';
+  vuelta=false; $('carta').className='carta'; $('carta').setAttribute('aria-label',pre(cola[0].f)+' Toca para ver la respuesta'); $('acc').classList.add('no');
+  $('del').innerHTML=g+C.dibujo(f.id)+'<div class="pre">'+pre(f)+'</div><div class="pis">'+(f.p?'Pista: '+f.p:'Toca para voltear')+'</div>';
+  $('atr').innerHTML=g+'<div class="cab">'+C.dibujo(f.id)+'<b>'+f.n+'</b></div><div class="dt">Dónde está</div><div class="dd">'+f.d+'</div><div class="dt">Función</div><div class="dd">'+f.f+'</div><div class="ojo">'+f.c+'</div>';
+  $('atr').setAttribute('aria-hidden','true');
+  $('m1').style.opacity=cola.length>1?'':0; $('m2').style.opacity=cola.length>2?'':0;
+  var a=$('arr'); a.classList.remove('entra'); void a.offsetWidth; a.classList.add('entra');
+}
+function voltear(){
+  if(saliendo||!cola.length) return;
+  vuelta=!vuelta; var f=cola[0].f; $('carta').className='carta '+(vuelta?'ida':'vuelve'); suena('abrir');
+  $('atr').setAttribute('aria-hidden',String(!vuelta)); $('carta').setAttribute('aria-label',vuelta?f.n+'. Dónde está: '+f.d+'. Función: '+f.f+'. '+f.c:pre(cola[0].f)+' Toca para ver la respuesta');
+  $('acc').classList.remove('no');
+}
+function responde(si){
+  if(saliendo||!cola.length||$('acc').classList.contains('no')) return;
+  saliendo=true; suena(si?'bien':'cerrar');
+  var a=$('arr'); a.style.transition='transform .32s ease-in,opacity .32s'; a.style.transform='translateX('+(si?120:-120)+'%) rotate('+(si?18:-18)+'deg)'; a.style.opacity=0;
+  setTimeout(function(){
+    var c=cola.shift();
+    if(si){ listas++; if(!c.falla) primera++; sabe[c.f.id]=1; }else{ c.falla++; delete sabe[c.f.id]; cola.push(c); }
+    try{ localStorage.setItem('mc_celulas',JSON.stringify(sabe)); }catch(e){}
+    a.style.transition=a.style.transform=a.style.opacity=''; saliendo=false; grupos(); pintar();
+  },320);
+}
+function final(){
+  ver(true);
+  $('fin').innerHTML='<b>'+(primera===total?'¡Las sabes todas!':'¡Ronda terminada!')+'</b><p>'+(total===1?(primera?'La reconociste a la primera.':'Ya la reconoces.'):'Reconociste '+primera+' de '+total+' a la primera.')+'<br>Ya sabes '+del('').filter(function(f){ return sabe[f.id]; }).length+' de las '+C.fichas.length+' tarjetas.</p><button class="bS" id="otra">Otra ronda</button><a href="lab-atlas.html">Volver al Atlas humano</a>';
+  $('otra').onclick=function(){ ronda(grupo); };
+}
+/* tocar voltea; arrastrar de lado (ya volteada) responde */
+(function(){
+  var a=$('arr'), x0=null, y0=0, dx=0, mueve=false, nada=false;
+  a.addEventListener('pointerdown',function(e){ if(saliendo) return; x0=e.clientX; y0=e.clientY; dx=0; mueve=false; });
+  a.addEventListener('pointermove',function(e){
+    if(x0===null) return; dx=e.clientX-x0;
+    if(!mueve&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(e.clientY-y0)){ mueve=true; a.classList.remove('entra'); a.style.transition='none'; try{ a.setPointerCapture(e.pointerId); }catch(x){} }
+    if(mueve){ var k=$('acc').classList.contains('no')?.3:1; a.style.transform='translateX('+dx*k+'px) rotate('+dx*k/18+'deg)'; }
+  });
+  function suelta(e){
+    if(x0===null) return; x0=null; if(!mueve) return;
+    nada=true; setTimeout(function(){ nada=false; },60);
+    if(e.type==='pointerup'&&Math.abs(dx)>90&&!$('acc').classList.contains('no')) return responde(dx>0);
+    a.style.transition='transform .3s'; a.style.transform='';
+  }
+  a.addEventListener('pointerup',suelta); a.addEventListener('pointercancel',suelta);
+  a.addEventListener('click',function(){ if(!nada) voltear(); });
+})();
+$('bR').onclick=function(){ responde(false); }; $('bS').onclick=function(){ responde(true); };
+$('gs').onclick=function(e){ var b=e.target.closest('button'); if(b&&!saliendo){ suena('tic'); ronda(b.dataset.g); } };
+document.addEventListener('keydown',function(e){
+  if($('fin').hidden===false) return;
+  if((e.key===' '||e.key==='Enter')&&!e.target.closest('button,a')){ e.preventDefault(); if(!e.repeat) voltear(); }
+  else if(e.key==='ArrowRight') responde(true); else if(e.key==='ArrowLeft') responde(false);
+});
+ronda('');
+</script>
+</body>
+</html>

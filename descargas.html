@@ -323,7 +323,7 @@ function paquetes(){
 function armar(k){
   // Lista de páginas y datos de cada paquete (para cursos: solo el ciclo más nuevo de cada sección)
   if(k.tipo==='lab'){
-    return Promise.resolve({nombre:'Simuladores de '+k.nombre, tipo:'lab', fijos:k.ab.map(function(s){ return s[4]; }), opc:[], propios:['lab-','assets/laboratorio/'], items:k.ab.map(function(s){ return s[0]; })});
+    return Promise.resolve({nombre:'Simuladores de '+k.nombre, tipo:'lab', fijos:k.ab.map(function(s){ return s[4]; }), opc:k.ab.some(function(s){ return s[0]==='atlas'; })?['lab-celulas.html']:[], propios:['lab-','assets/laboratorio/'], items:k.ab.map(function(s){ return s[0]; })});
   }
   if(k.tipo==='examenes'){
     var tipos=['ordinario','cpu','control-cpu'];
