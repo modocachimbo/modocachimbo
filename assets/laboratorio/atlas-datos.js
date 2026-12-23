@@ -81,5 +81,20 @@ col:[['Atlas (C1)','Atlas (C1)'],['Axis (C2)','Axis (C2)'],['Vertebra C7','C7'],
 tor:[['Manubrium of sternum','Manubrio'],['Body of sternum','Cuerpo'],['Xiphoid process','Xifoides'],['First rib','1.ª costilla'],['Fourth rib','4.ª costilla'],['Seventh rib','7.ª costilla'],['Ninth rib','9.ª costilla'],['Eleventh rib','11.ª (flotante)'],['Twelfth rib','12.ª (flotante)'],['Costal cartilage of fifth rib','Cart. costal']],
 sup:['Clavicle',['Scapula','Omóplato'],'Humerus','Radius',['Ulna','Cúbito'],['Capitate bone','Carpo'],['Third metacarpal bone','Metacarpo'],['Middle phalanx of third finger of hand','Falanges']],
 inf:['Hip bone','Femur',['Patella','Rótula'],'Tibia',['Fibula','Peroné'],['Talus','Astrágalo'],['Calcaneus','Calcáneo'],['Third metatarsal bone','Metatarso'],['Proximal phalanx of first finger of foot','Falanges']]};
-return {oseo:M,info:info,zonas:ZONAS,ztxt:ZTXT,rotulos:ROT};
+var FAC=['Femur','Humerus','Tibia','Clavicle','Scapula','Hip bone','Radius','Ulna','Patella','Fibula','Mandible','Frontal bone','Sacrum','Body of sternum'];
+var TEO=[['¿Cuántos huesos tiene el esqueleto <em>adulto</em>?',['206','208','300','180'],'Son 80 del esqueleto axial y 126 del apendicular.'],
+ ['¿Cuántas vértebras <em>torácicas</em> hay?',['12','7','5','4'],'Son 7 cervicales, 12 torácicas y 5 lumbares.'],
+ ['¿Cuántos pares de costillas son <em>verdaderas</em>?',['7','12','3','2'],'Hay 7 pares verdaderos, 3 falsos y 2 flotantes.'],
+ ['¿Qué hueso <em>no se articula</em> con ningún otro?',['Hioides','Vómer','Rótula','Clavícula'],'El hioides solo se une a músculos y ligamentos.'],
+ ['¿Cuál es el hueso <em>más pequeño</em> del cuerpo?',['Estribo','Martillo','Lagrimal','Pisiforme'],'El estribo está en el oído medio.'],
+ ['¿Cuál es el único hueso <em>móvil</em> de la cara?',['Mandíbula','Maxilar superior','Cigomático','Vómer'],'La mandíbula se articula con los temporales.'],
+ ['¿Cuántos huesos tiene el <em>carpo</em> de una mano?',['8','7','5','14'],'El carpo tiene 8 huesos; el tarso, 7.'],
+ ['¿Qué hueso aloja a la <em>hipófisis</em>?',['Esfenoides','Etmoides','Temporal','Occipital'],'La hipófisis está en la silla turca del esfenoides.'],
+ ['El <em>coxal</em> resulta de la fusión de:',['Ilion, isquion y pubis','Ilion, sacro y pubis','Sacro, cóccix e isquion','Fémur, ilion y pubis'],'Los tres se unen en el acetábulo.'],
+ ['¿Qué tipo de hueso es la <em>rótula</em>?',['Sesamoideo','Largo','Plano','Irregular'],'Es el sesamoideo más grande del cuerpo.']];
+/* cada sistema tiene la misma forma; atlas-muscular.js agrega el suyo a MC_ATLAS.sis */
+return {sis:{oseo:{modelo:M,nombre:'Sistema óseo',uno:'hueso',zonas:ZONAS,ztxt:ZTXT,rotulos:ROT,
+  info:function(n){ var f=info(n); return {nom:f[0],tipo:f[1],z:f[2],clase:/^Cart/.test(f[1])?'Cartílago elegido':/^Diente/.test(f[1])?'Diente elegido':'Hueso elegido',filas:[['Región',f[3]],['Se une con',f[4]]],dato:f[5]}; },
+  color:function(n){ var t=info(n)[1]; return /^Cart/.test(t)?0x9DB9C9:/^Diente/.test(t)?0xFBF7EC:0xEAD9B8; },
+  reto:{fac:FAC,gra:FAC.concat(['Parietal bone','Temporal bone','Maxilla','Zygomatic bone','Calcaneus','Manubrium of sternum']),teo:TEO}}}};
 })();
