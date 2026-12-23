@@ -1489,6 +1489,30 @@
     s += [[-20, 26], [24, 14]].map(function (q) { return E(cx + q[0], cy + q[1], 9, 7, 'url(#lxVe)', ' stroke="#0A0D20" stroke-width="1.5"'); }).join('');
     return svg(s + L(N, 0, 86, 344, 86, 222) + L(N, 1, 72, 60, 50, 168) + L(N, 2, 118, 98, 118, 160) + L(N, 3, 372, 354, 356, 288) + L(N, 4, 226, 66, 258, 112) + L(N, 5, 382, 66, 349, 126) + L(N, 6, 306, 394, 287, 240) + espiVIH(424), 668, 'Virus desnudo y virus con envoltura (VIH), en corte, y su espícula en detalle: gp120 y gp41');
   };
+  // los 7 grupos de Baltimore: del genoma (izquierda) al ARNm (derecha), con el paso intermedio
+  LAM.baltimore = function (N) {
+    var s = pnDefs() + pnPan(2, 2, 436, 416, AZ, 'pnA'), AD = '#4CC4FF', AR = '#FFB03A', y0 = 66, dy = 52;
+    function hebra(x, y, c) { var d = 'M' + (x - 26) + ' ' + y + 'q6.5 -7 13 0t13 0t13 0t13 0'; return D(d, 0, '#0A0D20', 6.5) + D(d, 0, c, 3.8); }
+    // a: colores de las cadenas; corta: la segunda cadena está incompleta
+    function acido(x, y, a, corta) {
+      if (a.length < 2) return hebra(x, y, a[0]);
+      var d = 'M' + (x - 26) + ' ' + (y + 6) + (corta ? 'q6.5 -7 13 0' : 'q6.5 -7 13 0t13 0t13 0t13 0');
+      return hebra(x, y - 6, a[0]) + D(d, 0, '#0A0D20', 6.5) + D(d, 0, a[1], 3.8);
+    }
+    function punta(x1, x2, y) { return D('M' + x1 + ' ' + y + 'H' + (x2 - 3), 0, '#5BB8EA', 2.6) + D('M' + (x2 - 8) + ' ' + (y - 5) + 'L' + x2 + ' ' + y + 'L' + (x2 - 8) + ' ' + (y + 5), 0, '#5BB8EA', 2.6); }
+    var f = [[[AD, AD]], [[AD], 'ADN'], [[AR, AR]], [[AR]], [[AR]], [[AR], 'ADN'], [[AD, AD], 'ADN', 1]];
+    s += T(88, 28, 'GRUPO', 13, '#8FDBFF') + T(222, 28, 'GENOMA', 13, '#8FDBFF') + T(309, 28, 'PASO PREVIO', 13, '#8FDBFF') + T(398, 28, 'ARNm (+)', 13, '#FFC06B');
+    f.forEach(function (g, k) {
+      var y = y0 + dy * k;
+      if (k) s += D('M16 ' + (y - 26) + 'H424', 0, '#5BB8EA', 1.2, ' stroke-opacity=".3"');
+      s += acido(222, y, g[0], g[2]);
+      if (g[1]) s += punta(253, 277, y) + acido(309, y, [AD, AD]) + punta(341, 365, y);
+      else if (k === 3) s += D('M254 ' + y + 'H362', 0, '#FFC06B', 2, ' stroke-dasharray="3 6"') + T(308, y - 7, 'ya es ARNm', 12.5, '#fff');
+      else s += punta(253, 365, y);
+      s += hebra(398, y, AR) + L(N, k, 88, y);
+    });
+    return svg(s, 420, 'Los siete grupos de Baltimore y su camino hasta el ARNm');
+  };
   LAM.capsides = function (N, _h, k) {
     k = k || 0; var s = '', i, j, v;
     if (k === 0) {
