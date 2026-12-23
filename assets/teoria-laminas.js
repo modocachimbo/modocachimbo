@@ -999,7 +999,7 @@
     if (q.h) s += esfera(x - 66, y, 7, 'Ap');
     return s + esfera(x - 36, y, 13, 'Az') + T(x - 36, y + 5, 'N', 13, '#fff') + esfera(x, y, 12, 'Ca') + T(x, y + 4.5, 'C', 12, '#fff') + esfera(x + 36, y, 12, 'Ca') + T(x + 36, y + 4.5, 'C', 12, '#fff') + esfera(x + 36, y - 31, 10, 'Sa') + T(x + 36, y - 27, 'O', 11, '#fff') + esfera(x, y + 38, 14, q.r) + T(x, y + 43, q.t || 'R', 13, TI);
   }
-  // 1 carbono alfa · 2 amino · 3 carboxilo · 4 hidrógeno · 5 radical R
+  // 1 carbono alfa · 2 amino · 3 carboxilo · 4 hidrógeno · 5 cadena lateral
   LAM.aminoacido = function (N) {
     var s = pnDefs() + pnPan(2, 2, 436, 312, AZ, 'pnA');
     s += E(98, 168, 66, 64, '#1CB0F6', ' fill-opacity=".16"') + E(342, 168, 70, 72, '#FF5A6A', ' fill-opacity=".15"') + E(220, 262, 48, 42, '#B98CFF', ' fill-opacity=".20"');
@@ -1008,7 +1008,7 @@
     s += esfera(220, 168, 30, 'Ca') + T(220, 176, 'Cα', 22, '#fff') + esfera(220, 84, 15, 'Ap') + T(220, 89, 'H', 15, TI) + esfera(324, 168, 26, 'Ca') + T(324, 176, 'C', 22, '#fff');
     s += esfera(368, 121, 21, 'Sa') + T(368, 128, 'O', 18, '#fff') + esfera(372, 208, 21, 'Sa') + T(372, 215, 'O', 18, '#fff') + esfera(402, 212, 12, 'Ap') + T(402, 217, 'H', 13, TI) + esfera(220, 262, 32, 'Mo') + T(220, 272, 'R', 28, '#fff');
     [['Glicina', 'R = H', 'Ap', LI], ['Alanina', 'R = CH₃', 'Ca', NA], ['Cisteína', 'R = CH₂–SH', 'Or', RO]].forEach(function (p, i) { var x = 2 + i * 147; s += pnPan(x, 322, 142, 74, p[3], 'pnD') + esfera(x + 24, 359, 14, p[2]) + T(x + 90, 354, p[0], 15, '#fff') + T(x + 90, 376, p[1], 13.5, p[3]); });
-    return svg(s + L(N, 0, 100, 268, 204, 188) + L(N, 1, 82, 74, 100, 142) + L(N, 2, 356, 60, 330, 146) + L(N, 3, 220, 28, 220, 70) + L(N, 4, 346, 284, 250, 268), 398, 'Aminoácido: carbono alfa unido a grupo amino, carboxilo, hidrógeno y radical R; abajo, el radical de glicina, alanina y cisteína');
+    return svg(s + L(N, 0, 100, 268, 204, 188) + L(N, 1, 82, 74, 100, 142) + L(N, 2, 356, 60, 330, 146) + L(N, 3, 220, 28, 220, 70) + L(N, 4, 350, 284, 250, 268), 398, 'Aminoácido: carbono alfa unido a grupo amino, carboxilo, hidrógeno y cadena lateral (grupo R); abajo, la cadena lateral de glicina, alanina y cisteína');
   };
   // 1 condensación · 2 enlace peptídico · 3 agua · 4 hidrólisis · 5 aminoácidos
   LAM.peptidico = function (N) {
