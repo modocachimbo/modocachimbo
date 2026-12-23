@@ -113,7 +113,7 @@ html[data-modo="claro"] .hu .fila{border-color:#EDEFF1}html[data-modo="claro"] .
       <div class="carga" id="carga">Cargando el esqueleto…</div>
     </div>
     <div class="ficha">
-      <div class="caja control"><h3>Sistema</h3><div class="tira" id="sis"><button class="on" data-s="oseo"><i style="background:#E8D3A8"></i>Óseo</button><button data-s="muscular"><i style="background:#FF5C5C"></i>Muscular</button><button data-s="organos"><i style="background:#FF9600"></i>Órganos</button><button data-p="Nervioso"><i style="background:#FFC800"></i>Nervioso <small>pronto</small></button></div>
+      <div class="caja control"><h3>Sistema</h3><div class="tira" id="sis"><button class="on" data-s="oseo"><i style="background:#E8D3A8"></i>Óseo</button><button data-s="muscular"><i style="background:#FF5C5C"></i>Muscular</button><button data-s="organos"><i style="background:#FF9600"></i>Órganos</button><button data-s="nervioso"><i style="background:#FFC800"></i>Nervioso</button></div>
         <h3 style="margin-top:12px" id="titZ">Zona</h3><div class="tira z" id="zonas"></div>
         <div id="bxCapa" hidden><h3 style="margin-top:12px">Capa</h3><div class="tira" id="capas"><button data-c="0">Superficial</button><button data-c="1">Profunda</button></div></div></div>
       <div class="caja hu" id="hu"></div>
@@ -133,12 +133,13 @@ html[data-modo="claro"] .hu .fila{border-color:#EDEFF1}html[data-modo="claro"] .
 <script>
 /* Atlas humano: gratis para todos (sin MCLabPuerta). Cada sistema trae sus datos en assets/laboratorio/atlas-*.js (MC_ATLAS.sis) y su modelo en .bin; el muscular se baja recién al elegirlo */
 /* archivos de cada sistema [datos, modelo]: van aquí con su ruta completa para que el paquete sin internet los encuentre */
-var ARCH={oseo:['assets/laboratorio/atlas-datos.js','assets/laboratorio/atlas-oseo.bin'],muscular:['assets/laboratorio/atlas-muscular.js','assets/laboratorio/atlas-muscular.bin'],organos:['assets/laboratorio/atlas-organos.js','assets/laboratorio/atlas-organos.bin']};
+var ARCH={oseo:['assets/laboratorio/atlas-datos.js','assets/laboratorio/atlas-oseo.bin'],muscular:['assets/laboratorio/atlas-muscular.js','assets/laboratorio/atlas-muscular.bin'],organos:['assets/laboratorio/atlas-organos.js','assets/laboratorio/atlas-organos.bin'],nervioso:['assets/laboratorio/atlas-nervioso.js','assets/laboratorio/atlas-nervioso.bin']};
 var son=MCLabComun('atlas'), A=window.MC_ATLAS, $=function(i){ return document.getElementById(i); }, pl=$('pl'), cv=$('cv'), et=$('et');
 var S={sis:'oseo',capa:0,quita:{},vista:'3d',zona:'',lado:0,sel:null,solo:false}, RETO=null, P=[], ro, esc3, cam, orb, cam2, rt, listo=false;
 var TOP=64, BOT=66;
 function sis(){ return A.sis[S.sis]; }
 function clave(m){ return m.userData.n+'|'+m.userData.l; }
+function un(){ return (sis().uno==='parte'?'una ':'un ')+sis().uno; }
 function corto(){ return pl.clientWidth<500; }
 
 /* ===== cargar el modelo ===== */
@@ -167,7 +168,7 @@ function montar(k,b){
     T3.MeshoptDecoder.decodeVertexBuffer(v,nv,8,b.subarray(o,o+p[5])); T3.MeshoptDecoder.decodeIndexBuffer(ix,ni,4,b.subarray(o+p[5],o+p[5]+p[6]));
     var q=new T3.BufferGeometry(); q.setAttribute('position',new T3.BufferAttribute(new Uint16Array(v.buffer),4)); q.setIndex(new T3.BufferAttribute(new Uint32Array(ix.buffer),1)); q.computeVertexNormals();
     var f=Q.info(p[0]), mt=new T3.MeshStandardMaterial({roughness:.62,side:T3.DoubleSide}), m=new T3.Mesh(q,mt), id=P.length+1;
-    m.userData={s:k,n:p[0],l:p[1],f:f,z:f.z,base:Q.color(p[0],p[7]),ten:!!p[7],rot:!p[7]||!conMus[p[0]+p[1]],mt:mt,id:new T3.MeshBasicMaterial({side:T3.DoubleSide})};
+    m.userData={s:k,n:p[0],l:p[1],f:f,z:f.z,base:Q.color(p[0],p[7]),ten:p[7]===1,mitad:p[7]===2,rot:p[7]!==1||!conMus[p[0]+p[1]],mt:mt,id:new T3.MeshBasicMaterial({side:T3.DoubleSide})};
     m.userData.id.color.setRGB((id&255)/255,(id>>8)/255,0,T3.NoColorSpace); g.add(m); P.push(m); nuevos.push(m); });
   esc3.updateMatrixWorld(true); nuevos.forEach(function(m){ m.userData.caja=new T3.Box3().setFromObject(m); });
 }
@@ -186,9 +187,9 @@ function empezar(){
 /* en los demás sistemas el esqueleto acompaña de fondo: sus zonas columna y tórax sirven para tronco y espalda */
 function esFondo(m){ return m.userData.s!==S.sis; }
 /* un órgano puede ser de varios aparatos («dig end»); los marcados fuera no salen en «Todo» */
-function enZona(m){ var u=m.userData, z=S.zona; if(!z) return !u.f.fuera||esFondo(m); return (' '+u.z+' ').indexOf(' '+z+' ')>=0||(esFondo(m)&&((z==='tro'||z==='esp')&&(u.z==='col'||u.z==='tor'||/^(Hip bone|Scapula|Clavicle)$/.test(u.n))||z==='cab'&&/^(Atlas|Axis|Vertebra C)/.test(u.n)||z==='sup'&&/^(Scapula|Clavicle)$/.test(u.n))); }
+function enZona(m){ var u=m.userData, z=S.zona; if(!z) return !u.f.fuera||esFondo(m); if(u.l==='r'&&!esFondo(m)&&(sis().unLado||{})[z]) return false; return (' '+u.z+' ').indexOf(' '+z+' ')>=0||(esFondo(m)&&((z==='tro'||z==='esp')&&(u.z==='col'||u.z==='tor'||/^(Hip bone|Scapula|Clavicle)$/.test(u.n))||z==='cab'&&/^(Atlas|Axis|Vertebra C)/.test(u.n)||z==='sup'&&/^(Scapula|Clavicle)$/.test(u.n))); }
 function deZona(m){ return !esFondo(m)&&enZona(m); }
-function puesto(m){ var u=m.userData; return u.s==='oseo'||u.s===S.sis&&enZona(m)&&(RETO||!(S.capa&&(u.f.sup===true||u.f.sup&&u.f.sup===S.zona))&&!S.quita[clave(m)]); }
+function puesto(m){ var u=m.userData; return u.s==='oseo'||u.s===S.sis&&enZona(m)&&(RETO||!(S.capa&&(u.mitad||u.f.sup===true||u.f.sup&&u.f.sup===S.zona))&&!S.quita[clave(m)]); }
 function cajaDe(l){ var c=new T3.Box3(); l.forEach(function(m){ c.union(m.userData.caja); }); return c; }
 function margen(){ return RETO?[20,20]:[TOP,BOT]; }
 var ulW=0, ulH=0;
@@ -197,14 +198,14 @@ function lente(){ var w=pl.clientWidth,h=pl.clientHeight,k=margen(); cam.aspect=
 /* pone la cámara para que la zona (o el hueso) entre completa entre los botones de arriba y de abajo */
 function encuadrar(lista){
   if(!listo) return; if(!ulW){ medir(); return; }
-  var w=pl.clientWidth,h=pl.clientHeight,k=margen(),c=cajaDe(lista||P.filter(deZona)),ce=c.getCenter(new T3.Vector3()),t=c.getSize(new T3.Vector3()),util=h-k[0]-k[1];
+  var w=pl.clientWidth,h=pl.clientHeight,k=margen(),c=cajaDe(lista||P.filter(function(m){ return deZona(m)&&(!S.zona||(sis().sinMarco||{})[m.userData.n]!==S.zona)&&(!(sis().acerca||{})[S.zona]||puesto(m)); })),ce=c.getCenter(new T3.Vector3()),t=c.getSize(new T3.Vector3()),util=h-k[0]-k[1];
   if(S.vista==='lam'){
     var a=S.lado*Math.PI/180, an=S.lado===90?t.z:t.x, alto=Math.max(t.y*1.03,an*util/(w*(corto()?.44:.5))), H=alto*h/util;
     cam2.left=-H*w/h/2; cam2.right=H*w/h/2; cam2.top=H/2; cam2.bottom=-H/2; cam2.setViewOffset(w,h,0,-(k[0]-k[1])/2,w,h);
     cam2.position.set(ce.x+Math.sin(a)*5,ce.y,ce.z+Math.cos(a)*5); cam2.lookAt(ce); cam2.updateProjectionMatrix(); cam2.updateMatrixWorld(); pintar(); return;
   }
-  lente(); var tan=Math.tan(12*Math.PI/180), an2=Math.hypot(t.x,t.z*.6), D=Math.max(t.y*1.08*h/util,an2*1.1*h/w)/(2*tan)+t.z*.25; D=Math.max(D,.2);
-  orb.target.copy(ce); var at=S.atras?-1:1; cam.position.set(ce.x+at*D*.36,ce.y+D*.06,ce.z+at*D*.93); orb.update(); pintar();
+  lente(); var tan=Math.tan(12*Math.PI/180), an2=(sis().giro||{})[S.zona]?Math.hypot(t.x*.6,t.z):Math.hypot(t.x,t.z*.6), D=Math.max(t.y*1.08*h/util,an2*1.1*h/w)/(2*tan)+t.z*.25; D=Math.max(D,.2);
+  orb.target.copy(ce); var at=S.atras?-1:1, gi=(sis().giro||{})[S.zona]?1:0; cam.position.set(ce.x+at*D*(gi?.86:.36),ce.y+D*.06,ce.z+at*D*(gi?.5:.93)); orb.update(); pintar();
 }
 var pend=0;
 function pintar(){ if(pend||!listo) return; pend=requestAnimationFrame(function(){ pend=0; dibujar(); }); }
@@ -212,9 +213,9 @@ function dibujar(){
   var lam=S.vista==='lam'&&!RETO, c=lam?cam2:cam;
   var hue=sis().fantasma, aisla=hue&&RETO&&!RETO.toca&&Object.keys(RETO.marca).length;
   P.forEach(function(m){ var u=m.userData, sel=S.sel&&!RETO&&u.n===S.sel.userData.n&&u.l===S.sel.userData.l, marca=RETO&&RETO.marca[u.n], z=enZona(m);
-    m.visible=puesto(m)&&(RETO?true:S.solo&&S.sel&&!lam?sel:lam?z||hue&&esFondo(m):true); var fan=hue&&esFondo(m)||aisla&&!marca||!RETO&&!lam&&!z&&!sel;
+    m.visible=puesto(m)&&(RETO?true:S.solo&&S.sel&&!lam?sel:lam?z||hue&&esFondo(m):true); var fan=u.f.vidrio||hue&&esFondo(m)||aisla&&!marca||!RETO&&!lam&&!z&&!sel;
     u.mt.color.setHex(marca?{sel:0xE0458A,bien:0x58CC02,mal:0xFF5C5C}[marca]:sel?(u.ten?0xF2A5C8:0xE0458A):u.base);
-    if(u.mt.transparent!==fan){ u.mt.transparent=fan; u.mt.opacity=fan?(hue&&!esFondo(m)?.16:.07):1; u.mt.depthWrite=!fan; u.mt.needsUpdate=true; } m.material=u.mt; });
+    if(u.mt.transparent!==fan){ u.mt.transparent=fan; u.mt.opacity=fan?(u.f.vidrio?.3:hue&&!esFondo(m)?.16:.07):1; u.mt.depthWrite=!fan; u.mt.needsUpdate=true; } m.material=u.mt; });
   esc3.luz.position.copy(c.position).sub(lam?new T3.Vector3():orb.target).normalize().multiplyScalar(4); esc3.luz.position.y+=2.2; esc3.luz.position.x+=1;
   ro.render(esc3,c); if(lam) rotular();
 }
@@ -281,24 +282,24 @@ function elegir(m){ S.sel=m; if(m&&!enZona(m)){ S.zona=''; botones(); } if(!m) S
 function ladoTxt(m){ return m.userData.l==='l'?'Izquierdo':m.userData.l==='r'?'Derecho':''; }
 function ficha(){
   var m=S.sel, h; $('bSolo').classList.toggle('on',S.solo); $('bSolo').style.visibility=m?'':'hidden'; $('bQuita').hidden=!m||esFondo(m)||S.sis==='oseo';
-  if(!m){ var z=sis().ztxt[S.zona]; h='<h3>Zona elegida</h3><h2>'+z[0]+'</h2><p class="dato">'+z[1]+'</p><p style="margin:12px 0 0;font:700 13px Nunito;color:var(--dim)">Toca un '+sis().uno+' para ver su nombre y sus datos. Arrastra para girar y pellizca o usa la rueda para acercar.'+(conCapa()?' Con «Capa» o el ojo tachado ves los que están debajo.':'')+'</p>'; $('nomb').textContent=''; }
+  if(!m){ var z=sis().ztxt[S.zona]; h='<h3>Zona elegida</h3><h2>'+z[0]+'</h2><p class="dato">'+z[1]+'</p><p style="margin:12px 0 0;font:700 13px Nunito;color:var(--dim)">Toca '+un()+' para ver su nombre y sus datos. Arrastra para girar y pellizca o usa la rueda para acercar.'+(conCapa()?' Con «Capa» o el ojo tachado ves los que están debajo.':'')+'</p>'; $('nomb').textContent=''; }
   else { var f=m.userData.f, l=ladoTxt(m); h='<h3>'+f.clase+'</h3><h2>'+f.nom+'</h2><p class="t">'+f.tipo+'</p>'+f.filas.concat(l?[['Lado del cuerpo',l]]:[]).map(function(x){ return '<div class="fila"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'; }).join('')+'<p class="dato"><b>Para el examen:</b> '+f.dato+'</p>'; $('nomb').textContent=f.nom; }
   $('hu').innerHTML=h;
 }
 function botones(){
   $('zonas').innerHTML=sis().zonas.map(function(z){ return '<button data-z="'+z[0]+'" class="'+(z[0]===S.zona?'on':'')+'">'+z[1]+'</button>'; }).join('');
   document.querySelectorAll('#sis [data-s]').forEach(function(b){ b.classList.toggle('on',b.dataset.s===S.sis); });
-  $('titZ').textContent=sis().titulo||'Zona'; $('zonas').classList.toggle('m',sis().zonas.length>9); $('bxCapa').hidden=!conCapa(); document.querySelectorAll('#capas button').forEach(function(b){ b.classList.toggle('on',+b.dataset.c===S.capa); });
+  $('titZ').textContent=sis().titulo||'Zona'; $('zonas').classList.toggle('m',sis().zonas.length%3===1&&sis().zonas.length>6); $('bxCapa').hidden=!conCapa(); document.querySelectorAll('#capas button').forEach(function(b){ b.classList.toggle('on',+b.dataset.c===S.capa); });
   document.querySelectorAll('#vistas button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===S.vista); });
   document.querySelectorAll('#lados button').forEach(function(b){ b.classList.toggle('on',+b.dataset.l===S.lado); });
   pl.classList.toggle('lam',S.vista==='lam'&&!RETO); if(orb) orb.enabled=S.vista==='3d'||!!RETO;
 }
 /* la capa Profunda solo aparece si en la zona hay algo que quitar */
-function conCapa(){ return !!sis().capas&&P.some(function(m){ var u=m.userData; return u.s===S.sis&&enZona(m)&&(u.f.sup===true||u.f.sup&&u.f.sup===S.zona); }); }
-function zona(z){ S.zona=z; if(!conCapa()) S.capa=0; S.quita={}; S.sel=null; S.solo=false; botones(); ficha(); encuadrar(); }
+function conCapa(){ return !!sis().capas&&P.some(function(m){ var u=m.userData; return u.s===S.sis&&enZona(m)&&(u.mitad||u.f.sup===true||u.f.sup&&u.f.sup===S.zona); }); }
+function zona(z){ if(sis().giro) S.lado=sis().giro[z]||0; S.zona=z; if(!conCapa()) S.capa=0; S.quita={}; S.sel=null; S.solo=false; botones(); ficha(); encuadrar(); }
 $('zonas').onclick=function(e){ var b=e.target.closest('button'); if(b&&listo){ son('tic'); zona(b.dataset.z); } };
-$('capas').onclick=function(e){ var b=e.target.closest('button'); if(!b||!listo) return; son('tic'); S.capa=+b.dataset.c; S.quita={}; if(S.sel&&!puesto(S.sel)) S.sel=null; S.solo=false; botones(); ficha(); pintar(); };
-$('sis').onclick=function(e){ var k=e.target.closest('[data-s]'); if(k){ son('tic'); sistema(k.dataset.s); return; } var b=e.target.closest('[data-p]'); if(b){ son('mal'); var s=b.querySelector('small'); s.textContent='¡ya viene!'; setTimeout(function(){ s.textContent='pronto'; },1500); } };
+$('capas').onclick=function(e){ var b=e.target.closest('button'); if(!b||!listo) return; son('tic'); S.capa=+b.dataset.c; S.quita={}; if(S.sel&&!puesto(S.sel)) S.sel=null; S.solo=false; botones(); ficha(); if((sis().acerca||{})[S.zona]) encuadrar(); else pintar(); };
+$('sis').onclick=function(e){ var k=e.target.closest('[data-s]'); if(k){ son('tic'); sistema(k.dataset.s); } };
 $('vistas').onclick=function(e){ var b=e.target.closest('button'); if(!b||!listo) return; son('tic'); S.vista=b.dataset.v; S.solo=false; botones(); ficha(); encuadrar(); };
 $('lados').onclick=function(e){ var b=e.target.closest('button'); if(!b||!listo) return; son('tic'); S.lado=+b.dataset.l; botones(); encuadrar(); };
 $('bCen').onclick=function(){ if(!listo) return; son('tic'); S.solo=false; S.quita={}; ficha(); encuadrar(); };
@@ -311,17 +312,17 @@ botones(); ficha(); arrancar();
 var AZ=MCAzar, FAC, GRA, TEO;
 function mezcla(a){ return a.slice().sort(function(){ return Math.random()-.5; }); }
 function nom(n){ return sis().info(n).nom; }
-function toca(caja,R,n){ RETO={marca:{},toca:true}; pintar(); R.texto(caja,'Toca','Toca este '+sis().uno+': <em>'+nom(n)+'</em>. Puedes girar el modelo.');
+function toca(caja,R,n){ RETO={marca:{},toca:true}; pintar(); R.texto(caja,'Toca','Toca '+(sis().uno==='parte'?'esta ':'este ')+sis().uno+': <em>'+nom(n)+'</em>. Puedes girar el modelo.');
   return {listo:false,comprobar:function(){ var ok=RETO.elige===n; RETO.fin=1; if(!ok&&RETO.elige) RETO.marca[RETO.elige]='mal'; RETO.marca[n]='bien'; pintar(); return {ok:ok,msg:(ok?'':'Tocaste: '+nom(RETO.elige)+'. ')+nom(n)+': '+sis().info(n).dato}; }}; }
 /* gira el modelo si el músculo marcado está atrás */
 function mira(n){ var a=!!n&&(sis().reto.atras||[]).indexOf(n)>=0; if(a||S.atras){ S.atras=a; encuadrar(); } }
 var OP={sim:'atlas',nombre:'',
-  alEntrar:function(){ var q=sis().reto; OP.nombre='Reto · '+sis().nombre; FAC=q.fac; GRA=q.gra; TEO=q.teo; cierraGuia(); S.sel=null; S.solo=false; S.zona=''; S.vista='3d'; RT.t=mezcla(TEO); RT.f=mezcla(FAC); RT.g=mezcla(GRA); RETO={marca:{}}; botones(); ficha(); ulW=0; medir(); },
+  alEntrar:function(){ var q=sis().reto; OP.nombre='Reto · '+sis().nombre; FAC=q.fac; GRA=q.gra; TEO=q.teo; cierraGuia(); S.sel=null; S.solo=false; S.zona=sis().reto.zona||''; S.capa=0; S.vista='3d'; RT.t=mezcla(TEO); RT.f=mezcla(FAC); RT.g=mezcla(GRA); RETO={marca:{}}; botones(); ficha(); ulW=0; medir(); },
   alSalir:function(){ RETO=null; S.atras=false; botones(); ulW=0; medir(); },
   nueva:function(i,caja,R){ if(i!==1) mira(null);
     if(i===0){ R.t=mezcla(TEO); R.f=mezcla(FAC); R.g=mezcla(GRA); encuadrar(); return toca(caja,R,R.f[0]); }
     if(i===3) return toca(caja,R,R.g.filter(function(n){ return n!==R.f[0]&&n!==R.f[1]; })[0]);
-    if(i===1){ var n=R.f[1]; RETO={marca:{}}; RETO.marca[n]='sel'; mira(n); pintar(); return R.opciones(caja,'¿Qué '+sis().uno+' está <em>marcado en rosado</em>?',[nom(n)].concat(mezcla(FAC.filter(function(x){ return x!==n; })).slice(0,3).map(nom)).map(function(t){ return t.replace('cleidomas','cleido&shy;mas'); }),0,sis().info(n).dato); }
+    if(i===1){ var n=R.f[1]; RETO={marca:{}}; RETO.marca[n]='sel'; mira(n); pintar(); return R.opciones(caja,'¿Qué '+sis().uno+' está <em>marcad'+(sis().uno==='parte'?'a':'o')+' en rosado</em>?',[nom(n)].concat(mezcla(FAC.filter(function(x){ return x!==n; })).slice(0,3).map(nom)).map(function(t){ return t.replace('cleidomas','cleido&shy;mas'); }),0,sis().info(n).dato); }
     RETO={marca:{}}; pintar(); var q=R.t[i===2?0:1]; return R.opciones(caja,q[0],q[1],0,q[2]); }
 };
 var RT=MCReto(OP);
