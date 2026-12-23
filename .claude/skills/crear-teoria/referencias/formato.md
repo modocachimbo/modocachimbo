@@ -13,6 +13,7 @@ CLAVE: B
 POR QUÉ: explicación que se muestra al final de la parte
 [TEMA] Nombre              → las partes siguientes son de otro tema (barra de otro color)
 [CONCEPTO] Título          → párrafos; «- » viñeta, «-- » sub-viñeta; **negrita**, ==resaltado==, $fórmula$
+  Foto del autor opcional: FOTO: assets/img/<curso>/autores/x.webp | crédito
 [FÓRMULA] $E = \rho g V$   → la línea de abajo es la nota
 [TARJETAS] Título          → una por línea: Nombre | detalle
 [ÁRBOL] Raíz               → una rama por línea: Nombre | detalle
@@ -32,7 +33,9 @@ POR QUÉ: explicación que se muestra al final de la parte
 [TRUCO] CHONPS             → abajo, qué significa
 [GLOSARIO] Título          → tarjetas que giran: Término | definición
 [LÍNEA] Título             → línea de tiempo: 1532 | hecho. Con detalle: 2004 | Facebook | facebook | ejemplo corto, y debajo viñetas con - (íconos: linkedin, facebook, youtube, x, whatsapp, instagram, pinterest, snapchat, twitch, telegram, discord, tiktok)
+  En vez del ícono puede ir la foto del personaje: assets/img/<curso>/autores/x.webp (dos: «a.webp + b.webp») y una línea FOTOS: créditos
 [LÁMINA] planta · Título    → dibujo grande con sus partes señaladas; una por línea: Nombre | explicación (los nombres salen en el dibujo; dibujos en assets/teoria-laminas.js)
+  [LÁMINA: zigzag] nombre → una card por parte, con su dibujo a un lado y al otro (láminas de paneles en 2 columnas: ciencias, caracteres, funciones, variedades)
 [MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto) | grupo · detalle
                              [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
 [NEMOTECNIA] Para qué sirve → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)

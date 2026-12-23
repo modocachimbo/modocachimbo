@@ -228,12 +228,20 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
 .flip .a,.flip .r{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;align-content:center;text-align:center;padding:8px;border:2px solid var(--b);border-bottom:4px solid var(--c);background:var(--s2)}
 .flip .a{font-weight:1000;color:var(--c);font-size:15px}.flip .a small{display:block;font-size:10px;color:var(--faint)}
 .flip .r{transform:rotateY(180deg);font-size:12.5px;line-height:1.35}
+.tlv-f{display:flex;justify-content:center}.tlv-f img+img{margin-left:-22px}.tlv-f img:not(:only-child){width:78px;height:78px}.tlv-c:not(:has(.tlv-e)){grid-template-columns:minmax(0,1fr)}
+.cfo{display:flex;align-items:center;gap:14px;margin-bottom:10px}.cfo img{flex:none;width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #C6A6FF}.cfo .et{margin:0}
+/* Lámina en zigzag: una card por parte, el dibujo cambia de lado */
+.zz{display:grid;gap:14px;margin-top:4px}.zz-i{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:center;background:var(--s2);border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-bottom:5px solid var(--c);border-radius:20px;padding:12px}
+.zz-i:nth-child(even){grid-template-columns:minmax(0,1fr) 230px}.zz-i:nth-child(even) .zz-d{order:2}.zz-d{border-radius:14px;overflow:hidden}.zz-d svg{display:block;width:100%;height:auto}
+.zz-t{padding:4px 6px}.zz-t strong{display:flex;align-items:center;gap:10px;color:var(--c);font-size:19px;font-weight:1000;line-height:1.2}.zz-t strong i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#0E1024;font-style:normal;font-size:15px}.zz-t p{margin:8px 0 0;line-height:1.5}
+@media(max-width:520px){.zz-i,.zz-i:nth-child(even){grid-template-columns:minmax(0,1fr);gap:10px}.zz-i:nth-child(even) .zz-d{order:0}}
+html[data-modo="claro"] .zz-i{background:#fff}html[data-modo="claro"] .zz-t strong{color:color-mix(in srgb,var(--c) 72%,#13322C)}
 /* Línea de tiempo vertical con detalle: año sobre la línea y, al lado, la card */
 .tlv{position:relative;margin-top:8px;display:grid;gap:12px}.tlv::before{content:"";position:absolute;left:33px;top:14px;bottom:20px;width:4px;border-radius:9px;background:#292245}
 .tlv-i{position:relative;display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;align-items:start}.tlv-a{position:relative;justify-self:stretch;text-align:center;margin-top:12px;padding:5px 0;border-radius:12px;background:var(--c);color:#0E1024;font-size:17px;font-weight:1000;line-height:1.25;box-shadow:0 0 0 5px var(--s)}
 .tlv-c{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:stretch;background:var(--s2);border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:18px;padding:12px 12px 12px 16px}.tlv-c::before{content:"";position:absolute;left:-18px;top:24px;width:16px;height:4px;background:var(--c)}
 .tlv-t strong{display:block;color:var(--c);font-size:18px;font-weight:1000;line-height:1.2;margin-bottom:6px}.tlv-t .vi{margin:0}
-.tlv-e{display:grid;align-content:center;justify-items:center;gap:8px;text-align:center;border-radius:14px;padding:10px 8px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 26%,#0E1024),#0E1024)}.tlv-e svg{width:64px;height:64px;display:block}.tlv-e small{color:#fff;font-size:12.5px;font-weight:800;line-height:1.3}
+.tlv-e{display:grid;align-content:center;justify-items:center;gap:8px;text-align:center;border-radius:14px;padding:10px 8px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 26%,#0E1024),#0E1024)}.tlv-e svg{width:64px;height:64px;display:block}.tlv-e img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--c);display:block}.tlv-e small{color:#fff;font-size:12.5px;font-weight:800;line-height:1.3}
 @media(max-width:520px){.tlv::before{left:10px}.tlv-i{grid-template-columns:minmax(0,1fr);gap:8px;padding-left:28px}.tlv-i::before{content:"";position:absolute;left:3px;top:9px;width:18px;height:18px;border-radius:50%;background:var(--c);border:4px solid var(--s);box-sizing:border-box}.tlv-a{justify-self:start;margin:0;padding:4px 14px;box-shadow:none}.tlv-i.igual::before,.tlv-i.igual .tlv-a{display:none}.tlv-c{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.tlv-c::before{display:none}.tlv-e{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:12px;padding:8px 10px}.tlv-e svg{width:46px;height:46px}}
 html[data-modo="claro"] .tlv::before{background:#E2E4E8}html[data-modo="claro"] .tlv-c{background:#fff}html[data-modo="claro"] .tlv-t strong{color:color-mix(in srgb,var(--c) 72%,#13322C)}html[data-modo="claro"] .tlv-e{background:color-mix(in srgb,var(--c) 14%,#fff)}html[data-modo="claro"] .tlv-e small{color:#13322C}
 .linea{position:relative;padding-left:26px;margin-top:4px}.linea::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:4px;border-radius:9px;background:#292245}
@@ -428,7 +436,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 @media(min-width:900px){.lam-g{grid-template-columns:1.3fr 1fr;align-items:center}}
 @media(min-width:900px){.lam-m .lam-g{grid-template-columns:1fr}.lam-m .lps{display:grid;grid-template-columns:repeat(3,1fr)}}   /* más de 8 partes: dibujo arriba y tarjetas en 3 columnas */
 .duo.fus{display:block}.duo.fus>.blk+.blk{padding:0 18px 18px}
-@media(min-width:900px){.fus>.blk:first-child .vi{display:block;columns:2;column-gap:30px}.fus .vi li{break-inside:avoid;margin-bottom:8px}.fus .vi li:has(+.sub){break-after:avoid}}
+@media(min-width:900px){.fus>.blk:first-child .vi{display:block;columns:2;column-gap:30px}.fus>.blk:first-child .vi:has(>li:only-child){columns:1}.fus .vi li{break-inside:avoid;margin-bottom:8px}.fus .vi li:has(+.sub){break-after:avoid}}
 .nv-intermedio .et{color:#FF9600}.nv-intermedio .et b{background:#FF9600}.nv-avanzado .et{color:#FF5FA2}.nv-avanzado .et b{background:#FF5FA2}
 html[data-modo="claro"] .duo>.blk{box-shadow:none}
 html[data-modo="claro"] .map-g{background:#13322C}html[data-modo="claro"] .map-g small{color:#D5E5E0}html[data-modo="claro"] .map-g::before{background:#C9CED6}html[data-modo="claro"] .map-g::after{border-color:#C9CED6;background-image:linear-gradient(#C9CED6,#C9CED6)}
@@ -521,8 +529,8 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=14"></script>
-<script src="assets/teoria-laminas.js?v=10"></script>
+<script src="assets/teoria.js?v=15"></script>
+<script src="assets/teoria-laminas.js?v=11"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -843,7 +851,17 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
   function et(n, t) { return '<div class="et">' + (n === '' ? '' : '<b>' + n + '</b>') + esc(t) + '</div>'; }
   var LAMS = window.MCLaminas || {};
   // Lámina: el dibujo con sus partes numeradas y, al lado, la lista (tocar una parte la enfoca en los dos)
+  // Zigzag: una card por parte; el dibujo es su panel de la lámina, recortado sin la etiqueta
+  function zigzag(b, n) {
+    var LC = ['#C6E000', '#1CB0F6', '#FF5FA2', '#FF9600', '#B98CFF', '#7BE03A'], f = LAMS[b.lamina]; LAMS.alto = 0;
+    var dib = f ? f([], HAW) : '', h = LAMS.alto || 148;
+    return '<div class="blk zz-b">' + et(n, b.titulo || 'Lámina') + '<div class="zz">' + b.items.map(function (t, k) {
+      var vb = (k % 2 ? 224 : 4) + ' ' + (2 + Math.floor(k / 2) * (h + 6) + 30) + ' 212 ' + (h - 34);
+      return '<div class="zz-i" style="--c:' + LC[k % LC.length] + '"><div class="zz-d">' + dib.replace(/viewBox="[^"]*"/, 'viewBox="' + vb + '"').replace(/aria-label="[^"]*"/, 'aria-label="' + esc(t.t) + '"') + '</div><div class="zz-t"><strong><i>' + (k + 1) + '</i>' + tx(t.t) + '</strong><p>' + tx(t.d) + '</p></div></div>';
+    }).join('') + '</div></div>';
+  }
   function lamina(b, n) {
+    if (b.zigzag) return zigzag(b, n);
     var LC = ['#C6E000', '#1CB0F6', '#FF5FA2', '#FF9600', '#B98CFF', '#7BE03A'];
     return '<div class="blk lam' + (b.items.length > 8 ? ' lam-m' : '') + '" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
       b.items.map(function (t, k) { return '<button class="lp" data-pt="' + k + '" style="--c:' + LC[k % LC.length] + '"><i>' + (k + 1) + '</i><span><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + tx(t.d) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div></div>';
@@ -884,7 +902,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
     if (b.tipo === 'causas') { var li = function (l) { return l.map(function (x) { return '<span>' + tx(x) + '</span>'; }).join(''); }; return '<div class="blk">' + et(n, 'Causas y consecuencias') + '<div class="cau"><div class="cau-l" style="--c:#FF9600"><small>Causas</small>' + li(b.causas) + '</div><div class="cau-h">' + tx(b.hecho) + '</div><div class="cau-l" style="--c:#1CB0F6"><small>Consecuencias</small>' + li(b.efectos) + '</div></div></div>'; }
     if (b.tipo === 'ojo') return '<div class="blk ojo">' + et('!', 'Ojo, cae en el examen') + pars(b.parrafos) + '</div>';
     if (b.tipo === 'dato') return '<div class="blk dato">' + et('i', '¿Sabías que…?') + pars(b.parrafos) + '</div>';
-    if (b.tipo === 'concepto') return '<div class="blk">' + et(n, b.titulo) + pars(b.parrafos) + '</div>';
+    if (b.tipo === 'concepto') return '<div class="blk">' + (b.foto ? '<div class="cfo"><img src="' + esc(b.foto) + '" alt="" onerror="this.remove()">' + et(n, b.titulo) + '</div>' : et(n, b.titulo)) + pars(b.parrafos) + (b.credito ? '<div class="fic-c">Foto: ' + tx(b.credito) + '</div>' : '') + '</div>';
     if (b.tipo === 'formula') return '<div class="blk">' + et(n, 'Fórmula') + '<div class="formula">' + tx(b.f) + (b.nota ? '<small>' + tx(b.nota) + '</small>' : '') + '</div></div>';
     if (b.tipo === 'tarjetas') return '<div class="blk">' + et(n, b.titulo || 'Recuerda') + '<div class="tjs n' + b.items.length + '">' + b.items.map(function (t, k) { return '<div class="tj" style="--c:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.12 * k) + 's"><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + tx(t.d) + '</small>' : '') + '</div>'; }).join('') + '</div></div>';
     if (b.tipo === 'arbol') return '<div class="blk">' + et(n, 'Clasificación') + '<div class="arbol"><span class="raiz">' + tx(b.raiz) + '</span><div class="ramas n' + b.items.length + '">' + b.items.map(function (t, k) { return '<div class="tj" style="--c:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.5 + .15 * k) + 's"><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + tx(t.d) + '</small>' : '') + '</div>'; }).join('') + '</div></div></div>';
@@ -902,9 +920,9 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
     if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
     if (b.tipo === 'glosario') return '<div class="blk">' + et(n, b.titulo || 'Glosario · toca para girar') + '<div class="flips n' + b.items.length + '">' + b.items.map(function (t, k) { return '<button class="flip" style="--c:' + COLORES[k % COLORES.length] + '"><div><div class="a">' + tx(t.t) + '<small>toca</small></div><div class="r">' + tx(t.d) + '</div></div></button>'; }).join('') + '</div></div>';
     if (b.tipo === 'linea' && b.detalle) return '<div class="blk">' + et(n, b.titulo || 'Línea de tiempo') + '<div class="tlv">' + b.items.map(function (t, k) {
-      var igual = k && b.items[k - 1].t === t.t, ic = t.ico && LAMS.redes && LAMS.redes.icono ? LAMS.redes.icono(t.ico) : '';
+      var igual = k && b.items[k - 1].t === t.t, ic = /^assets\//.test(t.ico) ? '<span class="tlv-f">' + t.ico.split('+').map(function (s) { return '<img src="' + esc(s.trim()) + '" alt="">'; }).join('') + '</span>' : t.ico && LAMS.redes && LAMS.redes.icono ? LAMS.redes.icono(t.ico) : '';
       return '<div class="tlv-i' + (igual ? ' igual' : '') + '" style="--c:' + COLORES[k % COLORES.length] + '"><b class="tlv-a">' + tx(t.t) + '</b><div class="tlv-c"><div class="tlv-t"><strong>' + tx(t.d) + '</strong>' + pars(t.parrafos) + '</div>' + (ic || t.ej ? '<div class="tlv-e">' + ic + (t.ej ? '<small>' + tx(t.ej) + '</small>' : '') + '</div>' : '') + '</div></div>';
-    }).join('') + '</div></div>';
+    }).join('') + '</div>' + (b.credito ? '<div class="fic-c">Fotos: ' + tx(b.credito) + '</div>' : '') + '</div>';
     if (b.tipo === 'linea') return '<div class="blk">' + et(n, b.titulo || 'Línea de tiempo') + '<div class="linea">' + b.items.map(function (t, k) { return '<div style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'laboratorio') return '<div class="blk lab">' + et(n, 'Pruébalo tú') + (b.texto ? '<p>' + tx(b.texto) + '</p>' : '<p>Juega con el simulador y mira cómo cambia.</p>') + '<a href="lab-' + esc(b.sim) + '.html">' + MATRAZ + 'Abrir en el Laboratorio</a></div>';
     return '';
