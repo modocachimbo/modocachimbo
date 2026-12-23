@@ -18,6 +18,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - familia.html — Familia Cachimbo (pestañas: Nuestro CEO (abre primero), El proyecto (ícono cohete), Noticias (assets/familia-noticias.js; #noticia-N abre una publicación; rombo rojo si hay nuevas), Mis cachimbos con podio 1.° y 2.° (si hay un solo 1.° va en la grilla ocupando 2 tarjetas; en celular, toda la fila) y tarjetas coloreadas por bloque vía assets/carreras.js (Ciclo y Puntaje arriba, «General N°» en su propia fila); todo se edita en Panel → Familia y se lee de Supabase, ajustes clave 'familia'; ?borrador=1 = vista previa del panel; sin foto sale un búho; modo claro (mc-modo-beta) con bloque al final del <style>) · assets/familia/ — ceo.webp y buho-nova/buho-astra.webp (salen cuando un cachimbo no tiene foto)
 - laboratorio.html — Catálogo del Laboratorio; lab-*.html — un simulador cada uno: atomo, balanceo,
   celula, circuito, funciones, mitosis, mru, optica, parabolico, plano-inclinado, punnett, tabla, triangulos, trigo
+- lab-atlas.html — Atlas humano (gratis): sistema óseo en 3D y Lámina rotulada, zonas, Reto. Datos: assets/laboratorio/atlas-datos.js (nombres, textos, rótulos); atlas-oseo.bin (modelo Z-Anatomy, CC BY-SA 4.0); atlas-3d.js (three.js + meshoptimizer empaquetados, no editar); atlas-portada.webp (tarjeta)
 - sw.js — Service worker (app instalable, caché)
 
 ## Cursos y áreas (generados desde plantilla)
@@ -183,6 +184,7 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
   yape(168,172–173,178), códigos en supabase(177), música(179–180), devolver-descarga(181),
   duelo(175,182), simulacro(174,183,199 respuestas para Ver errores), diamantes gratis(184), ofertas/precios(185–189),
   referidos(191–193), permisos-ayudantes(194)
+- 210: Atlas humano en lab_sims (energía del Reto)
 - 200: volver a bajar gratis un simulacro ya descargado (pedir_descarga + descarga_repetible)
 - 201: ofertas y preventa de Planes/PDF sin redondeo a .90 (yape_plan_precio)
 - 202: Buzón (buzon_mensajes, buzon_estado; regalos y compras dejan su mensaje con triggers; buzon_enviar, buzon_recoger…)
