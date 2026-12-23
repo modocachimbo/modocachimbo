@@ -55,8 +55,8 @@
     'LÁMINA': 'lamina', 'LAMINA': 'lamina', 'MAPA': 'mapa',
     'NEMOTECNIA': 'nemo', 'MNEMOTECNIA': 'nemo', 'EJEMPLO': 'ejemplo', 'FICHA': 'ficha', 'CAUSAS': 'causas', 'TEXTO': 'texto', 'CASO': 'caso'
   };
-  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento', 'acidograso', 'bicapa', 'esteroide', 'rutas', 'rupestre', 'caral', 'mapalitico', 'maparcaico', 'periodos', 'espejo', 'glualimentos', 'glucho', 'gluosas', 'glunombre', 'glusoluble', 'gluoligo', 'gluhomo', 'gluinulina', 'glusalud'];
-  var LAMINAS = ['planta', 'celula', 'osa', 'epimeros', 'anillo', 'osas', 'disacaridos', 'digestion', 'almidon', 'glucogeno', 'celulosa', 'seres', 'glucemia', 'lactosa'];
+  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento', 'acidograso', 'bicapa', 'esteroide', 'rutas', 'rupestre', 'caral', 'mapalitico', 'maparcaico', 'periodos', 'espejo', 'glualimentos', 'glucho', 'gluosas', 'glunombre', 'glusoluble', 'gluoligo', 'gluhomo', 'gluinulina', 'glusalud', 'lipagua', 'omega', 'jabon', 'glucolipido', 'terpenos', 'aspirina', 'sudan', 'cabezacola', 'lipoprot'];
+  var LAMINAS = ['planta', 'celula', 'osa', 'epimeros', 'anillo', 'osas', 'disacaridos', 'digestion', 'almidon', 'glucogeno', 'celulosa', 'seres', 'glucemia', 'lactosa', 'grasos', 'adipocito', 'ceras', 'membrana', 'mielina', 'esteroides', 'vitaminas', 'arteria', 'digegrasa'];
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
   var RX_OPC = /^\s*([A-Ea-e])\s*[\)\.]\s+(.+)$/;
 
