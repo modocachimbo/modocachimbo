@@ -124,7 +124,7 @@ POR QUÉ: …                → se muestra cuando el alumno responde
 [GLOSARIO] Título         → tarjetas que giran: «Término | definición»
 [LÍNEA] Título            → línea de tiempo: «1532 | hecho»
 [LÁMINA] celula · Título  → dibujo grande con sus partes (sin título se une al bloque de arriba): «Nombre | explicación», en el orden del dibujo (planta, celula, osa, epimeros, anillo, osas, disacaridos, digestion, almidon, glucogeno, celulosa, seres, glucemia, lactosa, grasos, adipocito, ceras, membrana, mielina, esteroides, vitaminas, arteria, digegrasa, enlaces)
-[MAPA] Raíz               → mapa conceptual: «Rama | detalle | hijo; hijo»
+[MAPA] Raíz               → mapa conceptual: «Rama | detalle | hijo; hijo» (con ejemplos: «Hijo: ejemplo / ejemplo»; [MAPA] Raíz · Título)
 [NEMOTECNIA] Para qué      → FRASE: … y «MA | Maltosa | detalle», una por línea
 [EJEMPLO] Enunciado       → problema resuelto: «Qué hago | operación» por línea y RESPUESTA: …
 [CASO] Título             → caso clínico: historia, PREGUNTA: … y RESPUESTA: … (se destapa)

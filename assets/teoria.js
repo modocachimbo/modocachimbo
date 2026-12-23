@@ -33,7 +33,8 @@
    [GLOSARIO] Título          → tarjetas que giran: Término | definición
    [LÍNEA] Título             → línea de tiempo: 1532 | hecho
    [LÁMINA] planta · Título    → dibujo grande con sus partes señaladas; una por línea: Nombre | explicación (los nombres salen en el dibujo; dibujos en assets/teoria-laminas.js)
-   [MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto)
+   [MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto) | grupo · detalle
+                                [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
    [NEMOTECNIA] Para qué sirve → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)
    [EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
    [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato
@@ -56,7 +57,7 @@
     'NEMOTECNIA': 'nemo', 'MNEMOTECNIA': 'nemo', 'EJEMPLO': 'ejemplo', 'FICHA': 'ficha', 'CAUSAS': 'causas', 'TEXTO': 'texto', 'CASO': 'caso'
   };
   var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento', 'acidograso', 'bicapa', 'esteroide', 'rutas', 'rupestre', 'caral', 'mapalitico', 'maparcaico', 'periodos', 'espejo', 'glualimentos', 'glucho', 'gluosas', 'glunombre', 'glusoluble', 'gluoligo', 'gluhomo', 'gluinulina', 'glusalud', 'lipagua', 'omega', 'jabon', 'glucolipido', 'terpenos', 'aspirina', 'sudan', 'cabezacola', 'lipoprot'];
-  var LAMINAS = ['planta', 'celula', 'osa', 'epimeros', 'anillo', 'osas', 'disacaridos', 'digestion', 'almidon', 'glucogeno', 'celulosa', 'seres', 'glucemia', 'lactosa', 'grasos', 'adipocito', 'ceras', 'membrana', 'mielina', 'esteroides', 'vitaminas', 'arteria', 'digegrasa', 'enlaces'];
+  var LAMINAS = ['planta', 'celula', 'osa', 'epimeros', 'anillo', 'osas', 'disacaridos', 'digestion', 'almidon', 'glucogeno', 'celulosa', 'seres', 'glucemia', 'lactosa', 'grasos', 'adipocito', 'ceras', 'membrana', 'mielina', 'esteroides', 'vitaminas', 'arteria', 'digegrasa', 'enlaces', 'componentes'];
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
   var RX_OPC = /^\s*([A-Ea-e])\s*[\)\.]\s+(.+)$/;
 
@@ -224,10 +225,11 @@
     if (t === 'mapa') {
       var rm = L.filter(function (l) { return l.trim(); }).map(function (l) {
         var c = l.split('|').map(function (x) { return x.trim(); });
-        return { t: c[0], d: c[1] || '', hijos: (c[2] || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean), dib: (c[3] || '').toLowerCase() };
+        return { t: c[0], d: c[1] || '', hijos: (c[2] || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean), dib: (c[3] || '').toLowerCase(), grupo: c[4] || '' };
       });
       if (!rm.length) errores.push('[MAPA] sin ramas (línea ' + n + ')');
-      return { tipo: t, raiz: b.resto || 'Mapa', ramas: rm };
+      var kr = (b.resto || '').indexOf('·');
+      return { tipo: t, raiz: (kr < 0 ? b.resto : b.resto.slice(0, kr).trim()) || 'Mapa', titulo: kr < 0 ? '' : b.resto.slice(kr + 1).trim(), ramas: rm };
     }
     if (t === 'laboratorio') {
       var sim = (b.resto || '').trim().toLowerCase().replace(/\.html$/, '').replace(/^lab-/, '');
