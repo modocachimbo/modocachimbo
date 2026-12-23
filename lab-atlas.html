@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>/* Dirección limpia: modocachimbo.com/perfil (sin .html) */(function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(history.state,"",n+location.search+location.hash)}catch(e){}})();</script>
+<script src="assets/guardia.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06040F">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/app/icono-32.png">
+<link rel="apple-touch-icon" href="assets/app/icono-180.png">
+<title>Atlas humano · Laboratorio · Modo Cachimbo</title>
+<script src="assets/app.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito:wght@600;700;800;900&family=Sora:wght@700;800&display=swap">
+<link rel="stylesheet" href="assets/lab-mate.css">
+<style>
+.ttl small{color:#FF7DB4}
+.preg{background:linear-gradient(135deg,rgba(224,69,138,.18),rgba(21,17,39,.6));border-color:rgba(224,69,138,.4)}.preg small{color:#FF9CC8}
+@media (min-width:861px){.cuerpo{grid-template-columns:minmax(0,1fr) 350px}}
+.plano.atl{position:relative;overflow:hidden}
+.atl canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.atl canvas:active{cursor:grabbing}.atl.lam canvas{cursor:pointer;touch-action:pan-y}
+.atl.lam{background:#F7EFE0}
+.vistas{position:absolute;z-index:3;left:50%;top:12px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:15px;background:rgba(14,10,34,.88);border:1px solid var(--borde)}
+.vistas button,.lados button{display:flex;align-items:center;gap:8px;height:40px;padding:0 15px;border-radius:11px;font:800 13.5px "Nunito";color:#B9AFD6;white-space:nowrap}
+.vistas button.on,.lados button.on{background:#D63A7F;color:#fff}
+.vistas svg,.herr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lados{position:absolute;z-index:3;left:50%;bottom:34px;transform:translateX(-50%);display:none;gap:4px;padding:3px;border-radius:13px;background:rgba(14,10,34,.88)}
+.lados button{height:34px;padding:0 13px;font-size:12.5px}.lam .lados{display:flex}
+.herr{position:absolute;z-index:3;right:12px;bottom:34px;display:flex;flex-direction:column;gap:8px}.lam .herr{display:none}
+.herr button{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(14,10,34,.88);border:1px solid var(--borde);color:#D8D0EE}
+.herr button.on{background:#D63A7F;color:#fff;border-color:#D63A7F}
+.nomb{position:absolute;z-index:2;left:50%;bottom:38px;transform:translateX(-50%);max-width:calc(100% - 140px);padding:9px 16px;border-radius:13px;background:#D63A7F;color:#fff;font:800 14.5px/1.2 "Sora";text-align:center;pointer-events:none}
+.nomb:empty,.lam .nomb{display:none}
+.cred{position:absolute;z-index:2;left:14px;right:14px;bottom:9px;font:700 10.5px/1.3 "Nunito";color:#9A90B8}.cred a{color:inherit;text-decoration:underline}
+.lam .cred{color:#6B6355}
+.et{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.plano.atl .et{display:none}.plano.atl.lam .et{display:block}
+.et text{font:800 12.5px "Nunito";fill:#3B2A1C;pointer-events:auto;cursor:pointer}.et text.on{fill:#B3205F}
+.et path{stroke:#B5476F;stroke-width:1.1;fill:none;opacity:.75}.et circle{fill:#B5476F}
+.carga{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:800 14px "Nunito";color:var(--dim);text-align:center;padding:20px}.carga[hidden]{display:none}
+.tira{display:grid;gap:7px;grid-template-columns:1fr 1fr}.tira.z{grid-template-columns:repeat(3,1fr)}
+.tira button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 8px;border-radius:12px;background:#0E0A22;border:1px solid var(--borde);font:800 12.5px/1.1 "Nunito";color:var(--dim);white-space:nowrap}
+.tira button.on{border-color:#E0458A;color:var(--tx);background:rgba(224,69,138,.15)}
+.tira button i{width:10px;height:10px;border-radius:50%;flex:none}.tira button small{font:800 10px "Nunito";color:var(--faint)}
+.hu h2{margin:0;font:800 22px/1.15 "Sora"}.hu .t{margin:5px 0 8px;font:800 13px "Nunito";color:#FF7DB4}
+.hu .fila{display:flex;justify-content:space-between;gap:14px;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.06)}
+.hu .fila span{color:var(--dim);font:700 13.5px "Nunito";flex:none}.hu .fila b{font:800 13.5px/1.35 "Nunito";text-align:right}
+.hu .dato{margin:12px 0 0;padding:11px 13px;border-radius:13px;background:rgba(224,69,138,.12);font:700 13.5px/1.45 "Nunito"}.hu .dato b{color:#FF9CC8}
+html.reto-on :is(.vistas,.nomb){display:none}
+@media (max-width:860px),(orientation:portrait) and (max-width:1024px){
+  .cuerpo{grid-template-columns:minmax(0,1fr)}.cuerpo>*,.control{min-width:0}
+  html:not(.reto-on) .ficha{display:contents}html:not(.reto-on) .control{order:-1}
+  .plano.atl{height:62vh;min-height:380px}
+  html.reto-on .plano.atl{height:46vh;min-height:300px}
+  .control{padding:10px}.control h3{display:none}
+  .tira,.tira.z{display:flex;overflow-x:auto;scrollbar-width:none}.tira::-webkit-scrollbar{display:none}.tira+h3+.tira{margin-top:7px}
+  .tira button{padding:0 13px;flex:1 0 auto}
+}
+@media (max-height:480px) and (orientation:landscape){.plano.atl{height:86vh;min-height:270px}}
+@media (max-width:500px){.et text{font-size:11px}.cred{font-size:9.5px}}
+html[data-modo="claro"] .ttl small,html[data-modo="claro"] .hu .t{color:#C2266B}
+html[data-modo="claro"] .preg{background:#FDEDF4;border-color:#F3B6D0}html[data-modo="claro"] .preg small{color:#C2266B}
+html[data-modo="claro"] .atl.lam{background:#F7EFE0}
+html[data-modo="claro"] :is(.vistas,.lados,.herr button){background:rgba(255,255,255,.95);border:1px solid #E2E4E8}
+html[data-modo="claro"] :is(.vistas,.lados,.herr) button:not(.on){color:#3D4F4A}
+html[data-modo="claro"] .herr button.on{background:#D63A7F;border-color:#D63A7F}
+html[data-modo="claro"] .cred{color:#5B6B67}
+html[data-modo="claro"] .tira button{background:#F3F4F6}html[data-modo="claro"] .tira button.on{background:#FDEDF4}
+html[data-modo="claro"] .hu .fila{border-color:#EDEFF1}html[data-modo="claro"] .hu .dato{background:#FDEDF4}html[data-modo="claro"] .hu .dato b{color:#C2266B}
+</style>
+<link rel="stylesheet" href="assets/volver.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-son" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on-l" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off-l" d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+<symbol id="i-3d" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+<symbol id="i-lam" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></symbol>
+<symbol id="i-solo" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-cen" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</defs></svg>
+<section class="beta-aviso"><b>Laboratorio en prueba</b><p>Los simuladores están en beta. Muy pronto se abren para todos.</p><a href="index.html">Volver al inicio</a></section>
+<div class="app">
+  <div class="top">
+    <a class="mc-volver" href="laboratorio.html" aria-label="Volver al Laboratorio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Laboratorio</span></a>
+    <div class="ttl glass"><small>Anatomía</small><b>Atlas humano</b></div>
+    <div class="sp"></div>
+    <button class="ib glass son" id="bSon" aria-label="Sonido"><svg class="i"><use href="#i-son"/></svg></button>
+  </div>
+  <div class="cuerpo">
+    <div class="plano atl" id="pl"><canvas id="cv" aria-label="Esqueleto en 3D"></canvas><svg class="et" id="et"></svg>
+      <div class="vistas" id="vistas"><button data-v="3d"><svg><use href="#i-3d"/></svg>3D</button><button data-v="lam"><svg><use href="#i-lam"/></svg>Lámina</button></div>
+      <div class="lados" id="lados"><button data-l="0">Frente</button><button data-l="90">Lado</button><button data-l="180">Espalda</button></div>
+      <div class="herr"><button id="bSolo" aria-label="Ver solo este hueso" title="Ver solo este hueso"><svg><use href="#i-solo"/></svg></button><button id="bCen" aria-label="Volver a centrar" title="Volver a centrar"><svg><use href="#i-cen"/></svg></button></div>
+      <div class="nomb" id="nomb" aria-live="polite"></div>
+      <div class="cred">Modelo adaptado de <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a> y BodyParts3D © DBCLS · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+      <div class="carga" id="carga">Cargando el esqueleto…</div>
+    </div>
+    <div class="ficha">
+      <div class="caja control"><h3>Sistema</h3><div class="tira" id="sis"><button class="on"><i style="background:#E8D3A8"></i>Óseo</button><button data-p="Muscular"><i style="background:#FF5C5C"></i>Muscular <small>pronto</small></button><button data-p="Órganos"><i style="background:#FF9600"></i>Órganos <small>pronto</small></button><button data-p="Nervioso"><i style="background:#FFC800"></i>Nervioso <small>pronto</small></button></div>
+        <h3 style="margin-top:12px">Zona</h3><div class="tira z" id="zonas"></div></div>
+      <div class="caja hu" id="hu"></div>
+    </div>
+  </div>
+</div>
+<script src="assets/mc-config.js"></script>
+<script src="assets/auth.js?v=5"></script>
+<script src="assets/arcade-beta.js"></script>
+<script src="assets/lab-rayos.js"></script>
+<script src="assets/lab-sonido.js"></script>
+<script src="assets/lab-plano.js"></script>
+<script src="assets/lab-reto.js"></script>
+<script src="assets/laboratorio/atlas-datos.js"></script>
+<script src="assets/laboratorio/atlas-3d.js"></script>
+<script>
+/* Atlas humano: gratis para todos (sin MCLabPuerta). Huesos y textos: assets/laboratorio/atlas-datos.js */
+var son=MCLabComun('atlas'), A=window.MC_ATLAS, $=function(i){ return document.getElementById(i); }, pl=$('pl'), cv=$('cv'), et=$('et');
+var S={vista:'3d',zona:'',lado:0,sel:null,solo:false}, RETO=null, P=[], ro, esc3, cam, orb, cam2, rt, listo=false;
+var TOP=64, BOT=86;
+function corto(){ return pl.clientWidth<500; }
+
+/* ===== cargar el modelo ===== */
+function arrancar(){
+  try{ ro=new T3.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); }catch(e){ $('carga').textContent='Tu navegador no puede mostrar modelos 3D. Prueba con Chrome actualizado.'; return; }
+  ro.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  Promise.all([fetch('assets/laboratorio/atlas-oseo.bin').then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }),T3.MeshoptDecoder.ready]).then(function(x){ montar(new Uint8Array(x[0])); })
+    .catch(function(){ $('carga').innerHTML='No se pudo cargar el esqueleto. Revisa tu internet y recarga la página.'; });
+}
+function montar(b){
+  var M=A.oseo; esc3=new T3.Scene(); var g=new T3.Group(); g.scale.setScalar(M.s); g.position.set(M.min[0],M.min[1],M.min[2]); esc3.add(g);
+  M.p.forEach(function(p,i){ var nv=p[2],ni=p[3],o=p[4],v=new Uint8Array(nv*8),ix=new Uint8Array(ni*4);
+    T3.MeshoptDecoder.decodeVertexBuffer(v,nv,8,b.subarray(o,o+p[5])); T3.MeshoptDecoder.decodeIndexBuffer(ix,ni,4,b.subarray(o+p[5],o+p[5]+p[6]));
+    var q=new T3.BufferGeometry(); q.setAttribute('position',new T3.BufferAttribute(new Uint16Array(v.buffer),4)); q.setIndex(new T3.BufferAttribute(new Uint32Array(ix.buffer),1)); q.computeVertexNormals();
+    var f=A.info(p[0]), mt=new T3.MeshStandardMaterial({roughness:.62,side:T3.DoubleSide}), m=new T3.Mesh(q,mt), id=i+1;
+    m.userData={n:p[0],l:p[1],f:f,z:f[2],base:/^Cart/.test(f[1])?0x9DB9C9:/^Diente/.test(f[1])?0xFBF7EC:0xEAD9B8,mt:mt,id:new T3.MeshBasicMaterial({side:T3.DoubleSide})};
+    m.userData.id.color.setRGB((id&255)/255,(id>>8)/255,0,T3.NoColorSpace); g.add(m); P.push(m); });
+  esc3.updateMatrixWorld(true); P.forEach(function(m){ m.userData.caja=new T3.Box3().setFromObject(m); });
+  var claro=document.documentElement.getAttribute('data-modo')==='claro';
+  esc3.add(new T3.HemisphereLight(0xffffff,claro?0xB9A58A:0x2A2050,claro?1.9:1.35)); var d=new T3.DirectionalLight(0xFFF1DD,claro?1.7:2.4); d.position.set(1.5,2.5,3); esc3.luz=d; esc3.add(d);
+  var r=new T3.DirectionalLight(claro?0xffffff:0x8F7CFF,1.3); r.position.set(-2,1,-2); esc3.add(r);
+  cam=new T3.PerspectiveCamera(24,1,.02,40); cam2=new T3.OrthographicCamera(-1,1,1,-1,.01,40); rt=new T3.WebGLRenderTarget(2,2);
+  orb=new T3.OrbitControls(cam,cv); orb.enablePan=true; orb.minDistance=.12; orb.maxDistance=9; orb.addEventListener('change',pintar);
+  listo=true; $('carga').hidden=true; zona(''); if(window.ResizeObserver) new ResizeObserver(medir).observe(pl); else addEventListener('resize',medir);
+}
+
+/* ===== cámara y dibujo ===== */
+function enZona(m){ return !S.zona||m.userData.z===S.zona; }
+function cajaDe(l){ var c=new T3.Box3(); l.forEach(function(m){ c.union(m.userData.caja); }); return c; }
+function margen(){ return RETO?[20,30]:[TOP,BOT]; }
+var ulW=0, ulH=0;
+function medir(){ if(!listo) return; var w=pl.clientWidth,h=pl.clientHeight; if(!w||!h||(w===ulW&&h===ulH)) return; var camb=ulW&&Math.abs(h-ulH)<90&&w===ulW; ulW=w; ulH=h; ro.setSize(w,h,false); rt.setSize(Math.round(w/2),Math.round(h/2)); if(camb&&S.vista==='3d'){ lente(); pintar(); } else encuadrar(); }
+function lente(){ var w=pl.clientWidth,h=pl.clientHeight,k=margen(); cam.aspect=w/h; cam.setViewOffset(w,h,0,-(k[0]-k[1])/2,w,h); cam.updateProjectionMatrix(); }
+/* pone la cámara para que la zona (o el hueso) entre completa entre los botones de arriba y de abajo */
+function encuadrar(lista){
+  if(!listo) return; if(!ulW){ medir(); return; }
+  var w=pl.clientWidth,h=pl.clientHeight,k=margen(),c=cajaDe(lista||P.filter(enZona)),ce=c.getCenter(new T3.Vector3()),t=c.getSize(new T3.Vector3()),util=h-k[0]-k[1];
+  if(S.vista==='lam'){
+    var a=S.lado*Math.PI/180, an=S.lado===90?t.z:t.x, alto=Math.max(t.y*1.03,an*util/(w*(corto()?.44:.5))), H=alto*h/util;
+    cam2.left=-H*w/h/2; cam2.right=H*w/h/2; cam2.top=H/2; cam2.bottom=-H/2; cam2.setViewOffset(w,h,0,-(k[0]-k[1])/2,w,h);
+    cam2.position.set(ce.x+Math.sin(a)*5,ce.y,ce.z+Math.cos(a)*5); cam2.lookAt(ce); cam2.updateProjectionMatrix(); cam2.updateMatrixWorld(); pintar(); return;
+  }
+  lente(); var tan=Math.tan(12*Math.PI/180), an2=Math.hypot(t.x,t.z*.6), D=Math.max(t.y*1.08*h/util,an2*1.1*h/w)/(2*tan)+t.z*.25; D=Math.max(D,.2);
+  orb.target.copy(ce); cam.position.set(ce.x+D*.36,ce.y+D*.06,ce.z+D*.93); orb.update(); pintar();
+}
+var pend=0;
+function pintar(){ if(pend||!listo) return; pend=requestAnimationFrame(function(){ pend=0; dibujar(); }); }
+function dibujar(){
+  var lam=S.vista==='lam'&&!RETO, c=lam?cam2:cam;
+  P.forEach(function(m){ var u=m.userData, sel=S.sel&&!RETO&&u.n===S.sel.userData.n&&u.l===S.sel.userData.l, marca=RETO&&RETO.marca[u.n], z=enZona(m);
+    m.visible=RETO?true:S.solo&&S.sel&&!lam?sel:lam?z:true; var fan=!RETO&&!lam&&!z&&!sel;
+    u.mt.color.setHex(marca?{sel:0xE0458A,bien:0x58CC02,mal:0xFF5C5C}[marca]:sel?0xE0458A:u.base);
+    if(u.mt.transparent!==fan){ u.mt.transparent=fan; u.mt.opacity=fan?.07:1; u.mt.depthWrite=!fan; u.mt.needsUpdate=true; } m.material=u.mt; });
+  esc3.luz.position.copy(c.position).sub(lam?new T3.Vector3():orb.target).normalize().multiplyScalar(4); esc3.luz.position.y+=2.2; esc3.luz.position.x+=1;
+  ro.render(esc3,c); if(lam) rotular();
+}
+/* dibujo escondido con un color por hueso: dice qué hueso hay en cada punto */
+function mapa(c){
+  P.forEach(function(m){ m.userData.v=m.visible; if(!RETO&&S.vista==='3d'&&!enZona(m)&&m!==S.sel) m.visible=false; m.material=m.userData.id; });
+  ro.setRenderTarget(rt); ro.setClearColor(0,0); ro.clear(); ro.render(esc3,c); var b=new Uint8Array(rt.width*rt.height*4); ro.readRenderTargetPixels(rt,0,0,rt.width,rt.height,b); ro.setRenderTarget(null);
+  P.forEach(function(m){ m.visible=m.userData.v; m.material=m.userData.mt; }); return b;
+}
+function tocado(e){
+  var r=cv.getBoundingClientRect(), b=mapa(S.vista==='lam'&&!RETO?cam2:cam), x0=(e.clientX-r.left)/r.width*rt.width, y0=(1-(e.clientY-r.top)/r.height)*rt.height, mej=null, md=1e9;
+  for(var dy=-5;dy<=5;dy++) for(var dx=-5;dx<=5;dx++){ var x=Math.floor(x0+dx),y=Math.floor(y0+dy); if(x<0||y<0||x>=rt.width||y>=rt.height) continue; var k=(y*rt.width+x)*4, id=b[k]+b[k+1]*256, d=dx*dx+dy*dy; if(id&&d<md){ md=d; mej=P[id-1]; } }
+  return mej;
+}
+var ini=null;
+cv.addEventListener('pointerdown',function(e){ ini=ini?{no:1}:{x:e.clientX,y:e.clientY}; });
+addEventListener('pointercancel',function(){ ini=null; });
+addEventListener('pointerup',function(e){ var i=ini; ini=null; if(!listo||!i||i.no||e.target!==cv||Math.hypot(e.clientX-i.x,e.clientY-i.y)>7) return;
+  var m=tocado(e); if(RETO){ if(m&&RETO.toca&&!RETO.fin){ RETO.elige=m.userData.n; RETO.marca={}; RETO.marca[m.userData.n]='sel'; son('tic'); RT.listo(true); pintar(); } return; }
+  if(m){ son('tic'); elegir(m); } });
+
+/* ===== rótulos de la Lámina ===== */
+function rotular(){
+  var b=mapa(cam2), W=rt.width, H=rt.height, w=pl.clientWidth, h=pl.clientHeight, ac={}, L=[[],[]], ch=corto(), i, x, y;
+  for(y=0;y<H;y++) for(x=0;x<W;x++){ i=(y*W+x)*4; var id=b[i]+b[i+1]*256; if(id){ var a=ac[id]||(ac[id]=[0,0,0]); a[0]++; a[1]+=x; a[2]+=y; } }
+  /* cuánto se ve del hueso frente a lo que ocuparía completo: los casi tapados no se rotulan */
+  function seVe(m,a){ var c=m.userData.caja, x0=9,x1=-9,y0=9,y1=-9; [c.min.x,c.max.x].forEach(function(X){ [c.min.y,c.max.y].forEach(function(Y){ [c.min.z,c.max.z].forEach(function(Z){ var v=new T3.Vector3(X,Y,Z).project(cam2); x0=Math.min(x0,v.x); x1=Math.max(x1,v.x); y0=Math.min(y0,v.y); y1=Math.max(y1,v.y); }); }); }); return a[0]>=5&&a[0]/((x1-x0)*W/2*(y1-y0)*H/2)>.07; }
+  var R=A.rotulos[S.zona].map(function(r){ return Array.isArray(r)?r:[r,A.info(r)[0].replace(/ \(.*/,'')]; }), xs=0, n=0;
+  Object.keys(ac).forEach(function(k){ var a=ac[k]; xs+=a[1]; n+=a[0]; }); var medio=xs/n;
+  R.forEach(function(r){ var c=P.map(function(m,k){ return [m,k+1]; }).filter(function(q){ return q[0].userData.n===r[0]&&ac[q[1]]&&seVe(q[0],ac[q[1]]); }); if(!c.length) return;
+    c.sort(function(p,q){ return ac[p[1]][1]/ac[p[1]][0]-ac[q[1]][1]/ac[q[1]][0]; }); var s=c.length>1?(L[0].length<=L[1].length?0:1):null, q=c[s===1?c.length-1:0], a=ac[q[1]], cx=a[1]/a[0], cy=a[2]/a[0], md=1e9, px=cx, py=cy;
+    if(s===null) s=Math.abs(cx-medio)<W*.03?(L[0].length<=L[1].length?0:1):cx<medio?0:1;
+    /* el punto visible del hueso más cercano a su centro */
+    for(y=0;y<H;y++) for(x=0;x<W;x++){ i=(y*W+x)*4; if(b[i]+b[i+1]*256===q[1]){ var d=(x-cx)*(x-cx)+(y-cy)*(y-cy); if(d<md){ md=d; px=x; py=y; } } }
+    L[s].push([r[1],(px+.5)/W*w,(1-(py+.5)/H)*h,q[0],r[0]]); });
+  var c0=cajaDe(P.filter(enZona)), an=(S.lado===90?c0.max.z-c0.min.z:c0.max.x-c0.min.x)/(cam2.right-cam2.left)*w/2+(ch?12:46), t='', alto=ch?19:21, y0=TOP+10, y1=h-BOT+8;
+  L.forEach(function(l,s){ l.sort(function(p,q){ return p[2]-q[2]; }); var ys=[], u=y0-alto; l.forEach(function(r){ u=Math.max(r[2],u+alto); ys.push(u); }); u=y1+alto; for(var k=l.length-1;k>=0;k--){ ys[k]=Math.min(ys[k],u-alto); u=ys[k]; }
+    l.forEach(function(r,k){ var X=s?Math.min(w/2+an,w-r[0].length*(ch?6:7)-10):Math.max(w/2-an,r[0].length*(ch?6:7)+10), Y=ys[k], on=S.sel&&S.sel.userData.n===r[4], j=P.indexOf(r[3]);
+      t+='<path d="M'+r[1].toFixed(1)+' '+r[2].toFixed(1)+'L'+(X+(s?-10:10)).toFixed(1)+' '+Y.toFixed(1)+'L'+X.toFixed(1)+' '+Y.toFixed(1)+'"/><circle cx="'+r[1].toFixed(1)+'" cy="'+r[2].toFixed(1)+'" r="2.8"/><text data-i="'+j+'"'+(on?' class="on"':'')+' x="'+(X+(s?5:-5)).toFixed(1)+'" y="'+(Y+4).toFixed(1)+'" text-anchor="'+(s?'start':'end')+'">'+r[0]+'</text>'; }); });
+  et.innerHTML=t;
+}
+et.addEventListener('click',function(e){ var t=e.target.closest('text'); if(t){ son('tic'); elegir(P[+t.dataset.i]); } });
+
+/* ===== panel ===== */
+function elegir(m){ S.sel=m; if(m&&S.zona&&m.userData.z!==S.zona){ S.zona=''; botones(); } if(!m) S.solo=false; ficha(); pintar(); }
+function ladoTxt(m){ return m.userData.l==='l'?'Izquierdo':m.userData.l==='r'?'Derecho':''; }
+function ficha(){
+  var m=S.sel, h; $('bSolo').classList.toggle('on',S.solo); $('bSolo').style.visibility=m?'':'hidden';
+  if(!m){ var z=A.ztxt[S.zona]; h='<h3>Zona elegida</h3><h2>'+z[0]+'</h2><p class="dato">'+z[1]+'</p><p style="margin:12px 0 0;font:700 13px Nunito;color:var(--dim)">Toca un hueso para ver su nombre y sus datos. Arrastra para girar y pellizca o usa la rueda para acercar.</p>'; $('nomb').textContent=''; }
+  else { var f=m.userData.f, l=ladoTxt(m); h='<h3>'+(/^Cart/.test(f[1])?'Cartílago elegido':/^Diente/.test(f[1])?'Diente elegido':'Hueso elegido')+'</h3><h2>'+f[0]+'</h2><p class="t">'+f[1]+'</p><div class="fila"><span>Región</span><b>'+f[3]+'</b></div>'+(l?'<div class="fila"><span>Lado del cuerpo</span><b>'+l+'</b></div>':'')+'<div class="fila"><span>Se une con</span><b>'+f[4]+'</b></div><p class="dato"><b>Para el examen:</b> '+f[5]+'</p>'; $('nomb').textContent=f[0]; }
+  $('hu').innerHTML=h;
+}
+function botones(){
+  $('zonas').innerHTML=A.zonas.map(function(z){ return '<button data-z="'+z[0]+'" class="'+(z[0]===S.zona?'on':'')+'">'+z[1]+'</button>'; }).join('');
+  document.querySelectorAll('#vistas button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===S.vista); });
+  document.querySelectorAll('#lados button').forEach(function(b){ b.classList.toggle('on',+b.dataset.l===S.lado); });
+  pl.classList.toggle('lam',S.vista==='lam'&&!RETO); if(orb) orb.enabled=S.vista==='3d'||!!RETO;
+}
+function zona(z){ S.zona=z; S.sel=null; S.solo=false; botones(); ficha(); encuadrar(); }
+$('zonas').onclick=function(e){ var b=e.target.closest('button'); if(b&&listo){ son('tic'); zona(b.dataset.z); } };
+$('sis').onclick=function(e){ var b=e.target.closest('[data-p]'); if(b){ son('mal'); var s=b.querySelector('small'); s.textContent='¡ya viene!'; setTimeout(function(){ s.textContent='pronto'; },1500); } };
+$('vistas').onclick=function(e){ var b=e.target.closest('button'); if(!b||!listo) return; son('tic'); S.vista=b.dataset.v; S.solo=false; botones(); ficha(); encuadrar(); };
+$('lados').onclick=function(e){ var b=e.target.closest('button'); if(!b||!listo) return; son('tic'); S.lado=+b.dataset.l; botones(); encuadrar(); };
+$('bCen').onclick=function(){ if(!listo) return; son('tic'); S.solo=false; ficha(); encuadrar(); };
+$('bSolo').onclick=function(){ if(!listo||!S.sel) return; son('tic'); S.solo=!S.solo; ficha(); encuadrar(S.solo?[S.sel]:null); };
+botones(); ficha(); arrancar();
+
+/* ============ MODO RETO (assets/lab-reto.js) ============ */
+var AZ=MCAzar, FAC=['Femur','Humerus','Tibia','Clavicle','Scapula','Hip bone','Radius','Ulna','Patella','Fibula','Mandible','Frontal bone','Sacrum','Body of sternum'], GRA=FAC.concat(['Parietal bone','Temporal bone','Maxilla','Zygomatic bone','Calcaneus','Manubrium of sternum']);
+function mezcla(a){ return a.slice().sort(function(){ return Math.random()-.5; }); }
+function nom(n){ return A.info(n)[0]; }
+function toca(caja,R,n){ RETO={marca:{},toca:true}; pintar(); R.texto(caja,'Toca','Toca este hueso: <em>'+nom(n)+'</em>. Puedes girar el esqueleto.');
+  return {listo:false,comprobar:function(){ var ok=RETO.elige===n; RETO.fin=1; if(!ok&&RETO.elige) RETO.marca[RETO.elige]='mal'; RETO.marca[n]='bien'; pintar(); return {ok:ok,msg:(ok?'':'Tocaste: '+nom(RETO.elige)+'. ')+nom(n)+': '+A.info(n)[5]}; }}; }
+var TEO=[['¿Cuántos huesos tiene el esqueleto <em>adulto</em>?',['206','208','300','180'],'Son 80 del esqueleto axial y 126 del apendicular.'],
+ ['¿Cuántas vértebras <em>torácicas</em> hay?',['12','7','5','4'],'Son 7 cervicales, 12 torácicas y 5 lumbares.'],
+ ['¿Cuántos pares de costillas son <em>verdaderas</em>?',['7','12','3','2'],'Hay 7 pares verdaderos, 3 falsos y 2 flotantes.'],
+ ['¿Qué hueso <em>no se articula</em> con ningún otro?',['Hioides','Vómer','Rótula','Clavícula'],'El hioides solo se une a músculos y ligamentos.'],
+ ['¿Cuál es el hueso <em>más pequeño</em> del cuerpo?',['Estribo','Martillo','Lagrimal','Pisiforme'],'El estribo está en el oído medio.'],
+ ['¿Cuál es el único hueso <em>móvil</em> de la cara?',['Mandíbula','Maxilar superior','Cigomático','Vómer'],'La mandíbula se articula con los temporales.'],
+ ['¿Cuántos huesos tiene el <em>carpo</em> de una mano?',['8','7','5','14'],'El carpo tiene 8 huesos; el tarso, 7.'],
+ ['¿Qué hueso aloja a la <em>hipófisis</em>?',['Esfenoides','Etmoides','Temporal','Occipital'],'La hipófisis está en la silla turca del esfenoides.'],
+ ['El <em>coxal</em> resulta de la fusión de:',['Ilion, isquion y pubis','Ilion, sacro y pubis','Sacro, cóccix e isquion','Fémur, ilion y pubis'],'Los tres se unen en el acetábulo.'],
+ ['¿Qué tipo de hueso es la <em>rótula</em>?',['Sesamoideo','Largo','Plano','Irregular'],'Es el sesamoideo más grande del cuerpo.']];
+var RT=MCReto({sim:'atlas',nombre:'Reto · Sistema óseo',
+  alEntrar:function(){ S.sel=null; S.solo=false; S.zona=''; S.vista='3d'; RT.t=mezcla(TEO); RT.f=mezcla(FAC); RT.g=mezcla(GRA); RETO={marca:{}}; botones(); ficha(); ulW=0; medir(); },
+  alSalir:function(){ RETO=null; botones(); ulW=0; medir(); },
+  nueva:function(i,caja,R){
+    if(i===0){ R.t=mezcla(TEO); R.f=mezcla(FAC); R.g=mezcla(GRA); encuadrar(); return toca(caja,R,R.f[0]); }
+    if(i===3) return toca(caja,R,R.g.filter(function(n){ return n!==R.f[0]&&n!==R.f[1]; })[0]);
+    if(i===1){ var n=R.f[1]; RETO={marca:{}}; RETO.marca[n]='sel'; pintar(); return R.opciones(caja,'¿Qué hueso está <em>marcado en rosado</em>?',[nom(n)].concat(mezcla(FAC.filter(function(x){ return x!==n; })).slice(0,3).map(nom)),0,A.info(n)[5]); }
+    RETO={marca:{}}; pintar(); var q=R.t[i===2?0:1]; return R.opciones(caja,q[0],q[1],0,q[2]); }
+});
+</script>
+</body>
+</html>
