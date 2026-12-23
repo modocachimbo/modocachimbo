@@ -46,6 +46,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/anuncios.js — Anuncios flotantes (solo en el inicio) · modo claro
 - assets/app.js — App instalable
 - assets/img/nyxel-osc.png / nyxel-cla.png — Isotipo de Nyxel Studio para «Desarrollado por Nyxel» al pie de la bienvenida (oscuro = blanco, claro = azul)
+- assets/img/lenguaje/autores/ — Fotos de autores para las [FICHA] de teoría (licencia libre; el crédito va en la línea FOTO: del texto)
 - assets/app/icono-32.png — Ícono de la pestaña (favicon): cara del búho del logo. Los otros íconos de assets/app/ son los de la app instalada
 - assets/arcade-beta.js — Arcade en beta (supabase/80-arcade-beta.sql)
 - assets/arcade/nova-adventure.html — Juego Nova Adventure (se abre en un iframe desde arcade.html); assets/arcade/portada-*.webp = portadas de juegos; assets/lobby-v13/nova.webp y astra.webp = búhos sueltos

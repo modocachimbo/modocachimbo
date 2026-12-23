@@ -37,7 +37,7 @@
                                 [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
    [NEMOTECNIA] Para qué sirve → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)
    [EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
-   [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato
+   [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato (opcional: FOTO: assets/… | crédito)
    [CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: …
    [TEXTO] Título · autor     → fragmento para leer, con ==resaltado==
    [CASO] Título              → caso clínico o de la vida real: la historia; PREGUNTA: … (se piensa) y luego RESPUESTA: … con viñetas «- » (se destapa)
@@ -197,7 +197,15 @@
     }
     if (t === 'ficha' || t === 'texto') {
       var kf = (b.resto || '').indexOf('·'), fi = { tipo: t, nombre: (kf < 0 ? b.resto : b.resto.slice(0, kf)).trim(), sub: kf < 0 ? '' : b.resto.slice(kf + 1).trim() };
-      if (t === 'ficha') { fi.items = items(L); if (!fi.nombre || !fi.items.length) errores.push('[FICHA] necesita nombre y datos (línea ' + n + ')'); }
+      if (t === 'ficha') {
+        L = L.filter(function (l) {
+          var mf = l.trim().match(/^FOTO\s*:\s*(.+)$/i); if (!mf) return true;
+          var c = mf[1].split('|'); fi.foto = c[0].trim(); fi.credito = (c[1] || '').trim();
+          if (!/^(https:\/\/|assets\/)/.test(fi.foto)) errores.push('[FICHA] FOTO necesita un enlace https:// o una ruta assets/… (línea ' + n + ')');
+          return false;
+        });
+        fi.items = items(L); if (!fi.nombre || !fi.items.length) errores.push('[FICHA] necesita nombre y datos (línea ' + n + ')');
+      }
       else { fi.parrafos = parrafos(L); if (!fi.parrafos.length) errores.push('[TEXTO] vacío (línea ' + n + ')'); }
       return fi;
     }

@@ -474,7 +474,7 @@ html[data-modo="claro"] .nv-intermedio .et{color:#A65400}html[data-modo="claro"]
 .ejr-p span{font-size:15px;color:var(--dim)}.ejr-p b{display:block;color:var(--t);font-size:18px;margin-top:2px}
 .ejr-r{margin-top:10px;background:rgba(88,204,2,.14);border:2px solid var(--verde);border-radius:14px;padding:10px 13px;font-size:16px;animation:sube .3s ease}
 .ejr-b{display:block;width:100%;margin-top:12px;padding:12px;border-radius:14px;background:var(--azul);color:#fff;font:1000 14px Nunito;text-transform:uppercase;border-bottom:4px solid #0A6FB0}
-.fic{display:flex;gap:14px;align-items:center}.fic-a{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:1000 24px Nunito;color:#fff;background:linear-gradient(160deg,var(--mor),#5B32B8);border:3px solid #C6A6FF}
+.fic{display:flex;gap:14px;align-items:center}.fic-a{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:1000 24px Nunito;color:#fff;background:linear-gradient(160deg,var(--mor),#5B32B8);border:3px solid #C6A6FF;overflow:hidden}.fic-a.con{width:92px;height:92px}.fic-a>*{grid-area:1/1}.fic-a img{width:100%;height:100%;object-fit:cover;display:block}.fic-c{color:var(--dim);font-size:11.5px;margin-top:8px}html[data-modo="claro"] .fic-c{color:#5B6B67}
 .fic strong{display:block;font-size:20px;line-height:1.2}.fic small{color:var(--dim);font-size:14px}
 .fic-d{display:grid;gap:6px;margin-top:12px}.fic-d>div{display:grid;grid-template-columns:120px 1fr;gap:10px;background:var(--s2);border-radius:12px;padding:8px 11px;font-size:14.5px}.fic-d b{color:var(--lima)}
 .blk.txo p{font-size:17px;line-height:1.7;border-left:4px solid var(--mor);padding-left:14px}.txo-a{display:block;text-align:right;color:var(--dim);font-size:13.5px;margin-top:10px}
@@ -513,7 +513,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=13"></script>
+<script src="assets/teoria.js?v=14"></script>
 <script src="assets/teoria-laminas.js?v=9"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -871,7 +871,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
     }).join('') + '</div></div>';
     if (b.tipo === 'ejemplo') return '<div class="blk ejr">' + et(n, 'Ejemplo resuelto') + '<div class="ejr-q">' + tx(b.enunciado) + '</div><div class="ejr-p">' + b.pasos.map(function (x, k) { return '<div class="oculto"><i>' + (k + 1) + '</i><span>' + tx(x.t) + (x.d ? '<b>' + tx(x.d) + '</b>' : '') + '</span></div>'; }).join('') + '</div><div class="ejr-r oculto">Respuesta: <b>' + tx(b.respuesta) + '</b></div><button class="ejr-b" data-paso>Ver paso 1</button></div>';
     if (b.tipo === 'caso') return '<div class="blk caso">' + et(n, /^(biologia|anatomia)$/.test(CURSO) ? 'Caso clínico' : 'Caso de la vida real') + '<div class="caso-c"><img src="' + buho('pensativo') + '" alt=""><div><strong>' + tx(b.titulo) + '</strong>' + pars(b.historia) + '</div></div><div class="caso-q">' + tx(b.pregunta) + '</div><div class="caso-r oculto">' + pars(b.respuesta) + '</div><button class="ejr-b" data-caso>Ver respuesta</button></div>';
-    if (b.tipo === 'ficha') return '<div class="blk">' + et(n, 'Ficha') + '<div class="fic"><div class="fic-a" aria-hidden="true">' + esc(b.nombre.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').slice(0, 2)) + '</div><div><strong>' + tx(b.nombre) + '</strong>' + (b.sub ? '<small>' + tx(b.sub) + '</small>' : '') + '</div></div><div class="fic-d">' + b.items.map(function (x) { return '<div><b>' + tx(x.t) + '</b><span>' + tx(x.d) + '</span></div>'; }).join('') + '</div></div>';
+    if (b.tipo === 'ficha') return '<div class="blk">' + et(n, 'Ficha') + '<div class="fic"><div class="fic-a' + (b.foto ? ' con' : '') + '"' + (b.foto ? '' : ' aria-hidden="true"') + '><span>' + esc(b.nombre.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').slice(0, 2)) + '</span>' + (b.foto ? '<img src="' + esc(b.foto) + '" alt="' + esc(b.nombre) + '" onerror="this.parentNode.classList.remove(\'con\');this.remove()">' : '') + '</div><div><strong>' + tx(b.nombre) + '</strong>' + (b.sub ? '<small>' + tx(b.sub) + '</small>' : '') + '</div></div><div class="fic-d">' + b.items.map(function (x) { return '<div><b>' + tx(x.t) + '</b><span>' + tx(x.d) + '</span></div>'; }).join('') + '</div>' + (b.credito ? '<div class="fic-c">Foto: ' + tx(b.credito) + '</div>' : '') + '</div>';
     if (b.tipo === 'texto') return '<div class="blk txo">' + et(n, 'Lee con atención') + pars(b.parrafos) + (b.nombre ? '<small class="txo-a"><b>' + tx(b.nombre) + '</b>' + (b.sub ? ' · ' + tx(b.sub) : '') + '</small>' : '') + '</div>';
     if (b.tipo === 'causas') { var li = function (l) { return l.map(function (x) { return '<span>' + tx(x) + '</span>'; }).join(''); }; return '<div class="blk">' + et(n, 'Causas y consecuencias') + '<div class="cau"><div class="cau-l" style="--c:#FF9600"><small>Causas</small>' + li(b.causas) + '</div><div class="cau-h">' + tx(b.hecho) + '</div><div class="cau-l" style="--c:#1CB0F6"><small>Consecuencias</small>' + li(b.efectos) + '</div></div></div>'; }
     if (b.tipo === 'ojo') return '<div class="blk ojo">' + et('!', 'Ojo, cae en el examen') + pars(b.parrafos) + '</div>';

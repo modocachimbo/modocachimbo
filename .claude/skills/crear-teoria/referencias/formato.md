@@ -37,7 +37,7 @@ POR QUÉ: explicación que se muestra al final de la parte
                              [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
 [NEMOTECNIA] Para qué sirve → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)
 [EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
-[FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato
+[FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato. Foto opcional: FOTO: assets/img/<curso>/autores/nombre.webp | crédito (solo licencia libre)
 [CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: …
 [TEXTO] Título · autor     → fragmento para leer, con ==resaltado==
 [CASO] Título              → caso clínico o de la vida real: la historia; PREGUNTA: … (se piensa) y luego RESPUESTA: … con viñetas «- » (se destapa)
