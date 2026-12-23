@@ -40,7 +40,7 @@
   // Rótulo de la parte k: cápsula centrada en (x,y) con su línea hasta el punto (px,py)
   function L(nombres, k, x, y, px, py) {
     if (nombres[k] == null) return '';
-    var t = esc(nombres[k]), w = t.length * 8 + (/ARN[mt]/.test(t) ? 52 : 40), c = CO[k % 6];
+    var t = esc(nombres[k]), w = t.length * 8 + (/ARN[mt]/.test(t) ? 52 : 40 + 5 * (t.match(/[MWmw]/g) || []).length), c = CO[k % 6];
     x = Math.max(w / 2 + 3, Math.min(437 - w / 2, x));
     return '<g class="lp-s" data-pt="' + k + '"><g' + ap((.7 + .18 * k).toFixed(2)) + '>' +
       (px == null ? '' : D('M' + x + ' ' + y + 'L' + px + ' ' + py, 0, '#100C22', 5) + D('M' + x + ' ' + y + 'L' + px + ' ' + py, 0, c, 2.5) + C(px, py, 5, c, ' stroke="#100C22" stroke-width="1.5"')) +
@@ -1278,6 +1278,150 @@
     s += flecha('M276 82H326', RO) + punta(336, 82, 0, RO) + T(302, 64, 'traducción', 12.5, '#FF9CC8') + perlas(pnRuta(14, function (t) { var a = t * 3.6 * Math.PI, r = 8 + 28 * t; return [388 + r * Math.cos(a), 84 + r * .95 * Math.sin(a)]; }), 8) + T(388, 164, 'proteína', 16, '#FFC06B');
     s += flecha('M36 36C6 36 6 124 34 126', AZ) + T(62, 14, 'replicación', 12.5, '#8FDBFF');
     return svg(s, 176, 'Del ADN al ARN mensajero y del ARN mensajero a la proteína');
+  };
+  // Fondo de panel con degradado y borde de color
+  function panel(x, y, w, h, a, b, c, id) { return '<defs><radialGradient id="cmQ' + id + '" cx=".5" cy=".35" r=".85"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></radialGradient></defs>' + R(x, y, w, h, 18, 'url(#cmQ' + id + ')', ' stroke="' + c + '" stroke-opacity=".6" stroke-width="2"'); }
+  // Doce redes en orden de creación, cada una con un ícono propio (no son los logotipos) y su año
+  LAM.redes = function (N) {
+    var anio = [2003, 2004, 2005, 2006, 2009, 2010, 2010, 2011, 2011, 2013, 2015, 2016];
+    var col = ['#0A66C2', '#1877F2', '#E32020', '#14141E', '#1FA855', '#D8388A', '#C8102E', '#FFD21A', '#7C3AED', '#2AA3E0', '#5865F2', '#1B1426'];
+    var blanco = '#fff', ico = [
+      R(-15, -7, 30, 21, 4, blanco) + D('M-6 -7V-12H6V-7', 0, blanco, 3.5) + D('M-15 3H15', 0, col[0], 2.5) + R(-3, 0, 6, 6, 1.5, col[0]),
+      C(-7, -6, 6.5, blanco) + C(9, -4, 5, blanco, ' fill-opacity=".75"') + D('M-19 14C-19 -1 5 -1 5 14Z', blanco) + D('M7 14C8 8 6 5 3 3C10 0 19 4 19 14Z', blanco, 0, 0, ' fill-opacity=".75"'),
+      R(-19, -13, 38, 26, 7, blanco) + D('M-5 -7L8 0L-5 7Z', col[2]),
+      D('M-14 -14L14 14M14 -14L-14 14', 0, blanco, 5.5),
+      D('M-16 15L-13 5C-20 -10 -8 -18 2 -17C14 -16 19 -6 16 3C13 13 1 16 -7 12Z', blanco) + D('M-7 -8C-8 2 0 9 8 7L9 3L4 1L2 3C-1 2 -3 0 -4 -3L-2 -5L-4 -9Z', col[4]),
+      R(-16, -16, 32, 32, 9, 'none', ' stroke="#fff" stroke-width="4"') + C(0, 0, 7.5, 'none', ' stroke="#fff" stroke-width="4"') + C(9.5, -9.5, 2.2, blanco),
+      G('rotate(28)', D('M-7 -17H7L5 -4L10 2H-10L-5 -4Z', blanco) + D('M0 2V17', 0, blanco, 3)),
+      D('M-13 15V-4C-13 -20 13 -20 13 -4V15L8 11L4 15L0 11L-4 15L-8 11Z', blanco, '#1B1426', 1.5) + C(-5, -4, 2.2, '#1B1426') + C(5, -4, 2.2, '#1B1426'),
+      D('M-15 -15H16V4L7 12H0L-6 17V12H-15Z', blanco) + D('M-2 -8V2M7 -8V2', 0, col[8], 3.5),
+      D('M-18 0L18 -15L11 15L0 7L-6 14L-6 4Z', blanco) + D('M-6 4L11 -9L0 7', 0, col[9], 1.8),
+      D('M-17 4C-17 -20 17 -20 17 4', 0, blanco, 4.5) + R(-21, 0, 9, 14, 4, blanco) + R(12, 0, 9, 14, 4, blanco) + D('M16 13C14 18 8 18 4 18', 0, blanco, 3),
+      C(-4, 9, 7, blanco) + D('M2 9V-15C5 -9 9 -7 14 -7', 0, blanco, 4.5) + D('M5 -14C8 -9 11 -7.5 15 -7.5', 0, '#5CE1E6', 2)
+    ];
+    var s = cmDefs(), k, x, y; for (k = 0; k < 12; k++) {
+      x = 2 + (k % 3) * 147; y = 2 + Math.floor(k / 3) * 136;
+      s += panel(x, y, 142, 130, '#33406E', '#0F1430', CO[k % 6], 'r' + k) + G('translate(' + (x + 71) + ' ' + (y + 70) + ')', R(-25, -23, 52, 50, 14, '#000', ' fill-opacity=".35"') + R(-27, -27, 54, 52, 14, col[k], ' stroke="#fff" stroke-opacity=".5" stroke-width="1.5"') + D('M-22 -20C-10 -26 10 -26 22 -20', 0, '#fff', 2.5, ' stroke-opacity=".35"') + G('translate(0 -1) scale(1)', ico[k])) + T(x + 71, y + 120, anio[k], 17, '#fff');
+    }
+    for (k = 0; k < 12; k++) s += L(N, k, 73 + (k % 3) * 147, 22 + Math.floor(k / 3) * 136);
+    return svg(s, 546, 'Doce redes sociales en orden de creación, de LinkedIn en 2003 a TikTok en 2016');
+  };
+  // Figuras del diagrama de flujo con su significado
+  LAM.simbolos = function () {
+    var s = R(2, 2, 436, 294, 16, '#1E1A3C');
+    s += R(26, 22, 128, 40, 20, LI) + T(90, 48, 'Inicio', 17, '#0E1024') + D('M40 88H168L148 128H20Z', AZ) + T(94, 114, 'Nota: 14', 16, '#0E1024') + D('M94 146L168 180L94 214L20 180Z', NA) + T(94, 186, '¿aprobó?', 15.5, '#0E1024');
+    s += flecha('M92 64V82', '#fff') + punta(92, 84, 90, '#fff') + flecha('M94 130V141', '#fff') + punta(94, 144, 90, '#fff') + flecha('M170 180H212', '#fff') + punta(214, 180, 0, '#fff') + T(192, 171, 'sí', 15, '#fff') + R(220, 160, 100, 40, 3, RO) + T(270, 186, 'Celebrar', 16, '#0E1024');
+    s += flecha('M94 216V238', '#fff') + punta(94, 241, 90, '#fff') + T(114, 234, 'no', 15, '#fff') + R(36, 244, 116, 40, 3, RO) + T(94, 270, 'Estudiar', 16, '#0E1024') + T(166, 270, 'proceso', 15.5, '#FF9CC8', 'start') + D('M36 264H10V108H22', 0, '#8B84B3', 3) + punta(26, 108, 0, '#8B84B3');
+    s += T(176, 48, 'óvalo: inicio o fin', 15.5, LI, 'start') + T(186, 114, 'paralelogramo: dato', 15.5, '#8FDBFF', 'start') + T(332, 186, 'proceso', 15.5, '#FF9CC8', 'start') + T(166, 150, 'rombo: decisión', 15.5, '#FFC06B', 'start');
+    return svg(s, 298, 'Óvalo de inicio, paralelogramo de datos, rombo de decisión y rectángulo de proceso');
+  };
+  // 1 pragmática · 2 semántica · 3 sintaxis · 4 morfología · 5 fonología: de la unidad mayor a la menor
+  LAM.nivelengua = function (N) {
+    function ficha(x, y, w, t, c, z) { return R(x - w / 2 + 2, y - 15, w, 34, 8, '#000', ' fill-opacity=".35"') + R(x - w / 2, y - 18, w, 34, 8, c, ' stroke="#fff" stroke-opacity=".5" stroke-width="1.5"') + T(x, y + 5, t, z || 17, '#0E1024'); }
+    var bg = [['#4A5A18', '#141A0A'], ['#14506B', '#081C2C'], ['#6B2348', '#1D0A16'], ['#6B4212', '#1E1206'], ['#4A2C78', '#150C26']], s = cmDefs();
+    bg.forEach(function (c, k) { s += panel(2, 2 + k * 112, 436, 106, c[0], c[1], CO[k], 'n' + k); });
+    s += persona(54, 66, .56, 1, { f: 1, p: 'a', h: 'a', r: 'a' }) + persona(386, 66, .56, -1, { m: 1, p: 'b', h: 'b', r: 'b' }) + globo(88, 46, 128, 40, 74, 70, '#fff', ['¿Tienes frío?']) + globo(228, 46, 128, 40, 366, 70, '#CFF5B8', ['Cierro, ya.']);
+    s += ficha(66, 170, 84, '«niño»', '#8FDBFF') + T(130, 176, '=', 24, '#fff') + G('translate(172 170)', C(0, 0, 27, '#BDEBFF', ' fill-opacity=".25" stroke="#8FDBFF" stroke-width="2"') + G('scale(.42)', persona(0, -10, 1, 1, { p: 'a', h: 'a', r: 'b' }))) + T(216, 166, 'persona que está', 15.5, '#fff', 'start') + T(216, 186, 'en la niñez', 15.5, '#fff', 'start');
+    s += ficha(46, 270, 58, 'Los', '#FFB3D3') + ficha(122, 270, 84, 'niñitos', '#FFB3D3') + ficha(218, 270, 80, 'juegan', '#FF7DB5') + D('M18 294V302H163V294M179 294V302H257V294', 0, '#fff', 2.4) + T(90, 319, 'sujeto', 14, '#fff') + T(218, 319, 'predicado', 14, '#fff');
+    s += [['niñ', 74, 64], ['it', 152, 50], ['o', 220, 44], ['s', 284, 44]].map(function (p, i) { return ficha(p[1], 396, p[2], p[0], ['#FFC06B', '#FFD79C', '#FFE4BC', '#FFF0DA'][i], 19); }).join('') + ['raíz', 'pequeño', 'masculino', 'plural'].map(function (t, i) { return T([74, 146, 222, 292][i], 430, t, 13.5, '#fff'); }).join('');
+    s += ['/n/', '/i/', '/ñ/', '/o/'].map(function (t, i) { return C(60 + i * 62, 508, 24, 'url(#cmPl)', ' stroke="#B98CFF" stroke-width="3"') + T(60 + i * 62, 514, t, 18, '#3A1C66'); }).join('') + ondas(290, 508, 5, 14, '#D9BFFF', 1) + T(150, 550, 'sonidos que distinguen palabras', 13.5, '#fff');
+    s += flecha('M418 520V70', LI) + punta(418, 60, -90, LI);
+    return svg(s + [0, 1, 2, 3, 4].map(function (k) { return L(N, k, 336, 22 + k * 112); }).join(''), 562, 'Los niveles de la lengua, del fonema al uso en contexto, con la frase Los niñitos juegan');
+  };
+  // Seis disciplinas que unen la lingüística con otra ciencia
+  LAM.ciencias = function (N) {
+    var cere = 'M-30 6C-38 -8 -26 -24 -12 -22C-6 -32 14 -30 18 -20C32 -20 36 -4 28 4C32 16 18 24 8 18C-2 26 -14 22 -16 16C-24 18 -30 14 -30 6Z';
+    var s = cmDefs() + paneles(6, 148, [['#4A5A18', '#141A0A'], ['#14506B', '#081C2C'], ['#6B2348', '#1D0A16'], ['#6B4212', '#1E1206'], ['#4A2C78', '#150C26'], ['#23551F', '#0A180A']], function (k) {
+      if (k === 0) return persona(54, 92, .56, 1, { f: 1, p: 'a', h: 'a', r: 'a' }) + persona(108, 92, .56, 1, { p: 'b', h: 'b', r: 'b' }) + persona(162, 92, .56, -1, { f: 1, p: 'b', h: 'a', r: 'c' });
+      if (k === 1) return persona(66, 92, .62, 1, { p: 'a', h: 'a', r: 'c' }) + G('translate(150 82)', C(0, 0, 32, '#fff', ' fill-opacity=".92"') + C(-38, 14, 6, '#fff') + C(-49, 22, 3.5, '#fff') + D('M0 14C-18 2 -13 -14 0 -6C13 -14 18 2 0 14Z', 'url(#lxSa)') + T(0, 26, 'mamá', 13, '#1B1730'));
+      if (k === 2) return G('translate(108 88) scale(1.5)', D(cere, '#FF9CB8', '#8E1F52', 1.8) + D('M-20 -8C-12 -14 -8 -4 -14 2M-4 -22C-8 -10 6 -10 2 0M16 -16C10 -8 24 -6 18 4M-22 8C-12 4 -6 12 -8 18M6 6C12 2 18 10 12 16', 0, '#8E1F52', 1.8) + E(-17, 0, 8, 7, LI, ' fill-opacity=".75" class="pulso"') + E(12, 3, 9, 7, AZ, ' fill-opacity=".75" class="pulso"')) + T(36, 130, 'Broca', 13.5, LI) + T(178, 130, 'Wernicke', 13.5, '#8FDBFF');
+      if (k === 3) return persona(58, 92, .6, 1, { f: 1, p: 'b', h: 'b', r: 'a' }) + D('M40 62L58 46L80 64L58 56Z', '#D8263C', '#5E1240', 1.5) + G('translate(152 88)', R(-38, -34, 76, 68, 5, '#B0243A') + [-26, -9, 8, 25].map(function (y, i) { return D('M-38 ' + y + 'L-28 ' + (y - 7) + 'L-18 ' + y + 'L-8 ' + (y - 7) + 'L2 ' + y + 'L12 ' + (y - 7) + 'L22 ' + y + 'L32 ' + (y - 7) + 'L38 ' + (y - 2), 0, [LI, '#FFC06B', '#5CCBFF', '#fff'][i], 3.4); }).join('') + D('M-34 34V42M-22 34V42M-10 34V42M2 34V42M14 34V42M26 34V42', 0, '#FFC06B', 2.4));
+      if (k === 4) return telefono(58, 90, .95, C(0, -6, 11, MO) + D('M-4 -11V-1M0 -14V2M4 -11V-1', 0, '#fff', 2) + R(-13, 13, 26, 8, 4, '#C9D3EE')) + globo(92, 48, 110, 32, 76, 82, '#fff', ['¿Qué hora es?']) + globo(92, 94, 110, 32, 76, 98, '#E3CBFF', ['Son las tres']);
+      return R(24, 48, 116, 72, 6, '#1D4A30', ' stroke="#B47C36" stroke-width="5"') + T(82, 78, 'Hello = Hola', 15, '#fff') + T(82, 102, 'Allin = Bien', 15, '#D8F7A8') + persona(176, 92, .56, -1, { f: 1, m: 1, p: 'a', h: 'b', r: 'b' });
+    });
+    return svg(s + [0, 1, 2, 3, 4, 5].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 154); }).join(''), 464, 'Seis ciencias que estudian el lenguaje junto con la lingüística');
+  };
+  // 1 universal · 2 innato · 3 racional · 4 aprendible · 5 doble articulación · 6 creativo
+  LAM.caracteres = function (N) {
+    var s = cmDefs() + paneles(6, 158, [['#4A5A18', '#141A0A'], ['#14506B', '#081C2C'], ['#6B2348', '#1D0A16'], ['#6B4212', '#1E1206'], ['#4A2C78', '#150C26'], ['#23551F', '#0A180A']], function (k) {
+      if (k === 0) return G('translate(108 98)', C(0, 0, 42, 'url(#cmRb)', ' stroke="#BDEBFF" stroke-width="2"') + D('M-30 -22C-18 -34 -4 -30 -6 -18C-8 -6 -22 -8 -20 4C-18 16 -8 22 -12 32C-24 24 -40 0 -30 -22ZM8 -30C22 -30 36 -14 38 0C28 -4 18 0 20 12C20 22 10 26 8 14C6 2 -2 -8 8 -30Z', '#58B02A')) + globo(8, 54, 58, 28, 74, 78, '#fff', ['Hola']) + globo(144, 50, 66, 28, 142, 80, '#fff', ['Allin']) + globo(150, 116, 60, 28, 140, 112, '#fff', ['Hello']);
+      if (k === 1) return G('translate(74 100)', C(0, -2, 36, 'url(#cmPa)') + E(-35, 0, 6, 9, 'url(#cmPa)') + E(35, 0, 6, 9, 'url(#cmPa)') + D('M-6 -36C-4 -48 12 -46 6 -38', 0, '#33211C', 4) + C(-13, -4, 5, '#1B1426') + C(13, -4, 5, '#1B1426') + C(-11.5, -6, 1.6, '#fff') + C(14.5, -6, 1.6, '#fff') + E(0, 13, 9, 7, '#6A0A17') + E(0, 16, 5, 2.5, '#FF8E9C') + E(-22, 8, 6, 4, '#FF6B7E', ' fill-opacity=".45"') + E(22, 8, 6, 4, '#FF6B7E', ' fill-opacity=".45"') + D('M-30 24C-14 40 14 40 30 24L36 44H-36Z', '#8FDBFF')) + globo(128, 62, 78, 34, 108, 104, '#fff', ['¡ma-má!']);
+      if (k === 2) return persona(70, 104, .74, 1, { p: 'b', h: 'b', r: 'b' }) + G('translate(158 84)', C(0, 0, 25, '#FFD86B', ' class="pulso" fill-opacity=".35"') + D('M-8 13C-20 2 -14 -18 0 -18C14 -18 20 2 8 13V18H-8Z', '#FFD21A', '#9A5E00', 1.8) + D('M-7 22H7M-5 27H5', 0, '#C9D3EE', 3) + D('M-6 0L0 6L6 0M0 6V14', 0, '#9A5E00', 2) + C(-40, 30, 4, '#FFD86B') + C(-29, 20, 5.5, '#FFD86B'));
+      if (k === 3) return libro(64, 98, 1.1, ['A', 'ñ']) + flecha('M110 98H138', '#FFC06B') + punta(142, 98, 0, '#FFC06B') + [['Hola', 68], ['Hello', 98], ['Oi', 128]].map(function (p, i) { return R(152, p[1] - 13, 54, 26, 13, ['#C5EE8F', '#BDEBFF', '#FFC9DF'][i]) + T(179, p[1] + 5, p[0], 14, '#0E1024'); }).join('');
+      if (k === 4) return [['g', 40], ['a', 74], ['t', 108], ['o', 142], ['s', 176]].map(function (p, i) { return C(p[1], 132, 15, ['#D9BFFF', '#D9BFFF', '#D9BFFF', '#FFC06B', '#8FDBFF'][i], ' stroke="#fff" stroke-width="1.5"') + T(p[1], 137, p[0], 15, '#0E1024') + D('M' + p[1] + ' 116L' + [74, 74, 74, 142, 176][i] + ' 92', 0, '#fff', 1.8, ' stroke-opacity=".7"'); }).join('') + R(44, 62, 60, 30, 8, '#B98CFF') + T(74, 83, 'gat', 17, '#0E1024') + R(124, 62, 36, 30, 8, NA) + T(142, 83, 'o', 17, '#0E1024') + R(166, 62, 34, 30, 8, AZ) + T(183, 83, 's', 17, '#0E1024');
+      return persona(56, 104, .7, 1, { f: 1, m: 1, p: 'a', h: 'a', r: 'c' }) + globo(92, 54, 116, 84, 78, 108, '#fff', ['La luna se', 'comió un', 'ceviche azul']);
+    });
+    return svg(s + [0, 1, 2, 3, 4, 5].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 164); }).join(''), 494, 'Seis características del lenguaje humano, cada una con un dibujo');
+  };
+  // La palabra «gatos» dividida dos veces
+  LAM.articulacion = function () {
+    var s = R(2, 2, 436, 244, 16, '#1A1740') + R(140, 14, 160, 42, 12, LI) + T(220, 43, 'gatos', 25, '#0E1024');
+    s += [[120, 'gat', '#B98CFF', 84], [238, 'o', NA, 54], [328, 's', AZ, 54]].map(function (p) { return D('M220 58L' + p[0] + ' 92', 0, '#fff', 2.2, ' stroke-opacity=".7"') + R(p[0] - p[3] / 2, 92, p[3], 38, 10, p[2]) + T(p[0], 118, p[1], 22, '#0E1024'); }).join('') + T(120, 148, 'animal', 13.5, '#E3CBFF') + T(238, 148, 'masculino', 13.5, '#FFC06B') + T(328, 148, 'plural', 13.5, '#8FDBFF');
+    s += [[72, '/g/', 0], [120, '/a/', 0], [168, '/t/', 0], [238, '/o/', 1], [328, '/s/', 2]].map(function (p) { return D('M' + [120, 238, 328][p[2]] + ' 154L' + p[0] + ' 170', 0, '#fff', 2, ' stroke-opacity=".6"') + C(p[0], 190, 20, '#F1EEFB', ' stroke="' + ['#B98CFF', NA, AZ][p[2]] + '" stroke-width="3"') + T(p[0], 196, p[1], 17, '#1B1730'); }).join('');
+    s += T(220, 234, '1.ª: morfemas · 2.ª: fonemas', 17, LI);
+    return svg(s, 248, 'Gatos se divide en los morfemas gat, o, s y luego en los fonemas g, a, t, o, s');
+  };
+  // Sincronía: una foto. Diacronía: una película
+  LAM.ejes = function () {
+    var s = R(2, 2, 160, 216, 16, '#14304A') + R(170, 2, 268, 216, 16, '#3A1A3A');
+    s += G('translate(82 96) rotate(-4)', R(-52, -62, 104, 118, 4, '#fff', ' stroke="#8B99BC" stroke-width="1.5"') + R(-44, -54, 88, 76, 2, 'url(#lxPu)') + T(0, -8, 'hijo', 27, '#1B1730') + T(0, 44, 'hoy', 16, '#1B1730')) + T(82, 200, 'sincronía', 18, '#8FDBFF');
+    s += R(180, 46, 248, 100, 4, '#0B0E1C') + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (i) { return R(186 + i * 19, 50, 10, 8, 2, '#fff') + R(186 + i * 19, 134, 10, 8, 2, '#fff'); }).join('') + [['filium', '#D9B98A', 'latín'], ['fijo', '#E9D3AA', 's. XIII'], ['hijo', '#FFF0C4', 'hoy']].map(function (p, i) { return R(185 + i * 81, 64, 76, 64, 3, p[1]) + T(223 + i * 81, 96, p[0], 20, '#33211C') + T(223 + i * 81, 118, p[2], 14, '#5E2F16'); }).join('');
+    s += flecha('M196 164H404', RO) + punta(412, 164, 0, RO) + T(304, 200, 'diacronía', 18, '#FF9CC8');
+    return svg(s, 220, 'Una foto con la palabra hijo y una película con filium, fijo e hijo');
+  };
+  // Lenguaje, lengua, norma y habla: de lo más amplio a lo más concreto
+  LAM.triada = function (N) {
+    var s = cmDefs() + fondo(470, '#22306B', '#0A0D20') + [[40, 50], [392, 60], [60, 400], [404, 420], [24, 220], [420, 250]].map(function (p, i) { return C(p[0], p[1], 1.6 + i % 3, '#fff', ' fill-opacity=".6"'); }).join('');
+    s += C(220, 246, 212, '#3A4C1A', ' stroke="' + LI + '" stroke-width="3"') + C(220, 280, 166, '#14506B', ' stroke="' + AZ + '" stroke-width="3"') + C(220, 318, 122, '#6B2348', ' stroke="' + RO + '" stroke-width="3"') + C(220, 362, 76, '#6B4212', ' stroke="' + NA + '" stroke-width="3"');
+    s += T(220, 94, 'toda la humanidad', 16, '#E4F08A') + T(220, 176, 'castellano · quechua · inglés', 15.5, '#BDEBFF') + T(220, 257, '«palta» en el Perú', 15.5, '#FFC9DF');
+    s += persona(186, 366, .58, 1, { f: 1, m: 1, p: 'a', h: 'a', r: 'a' }) + globo(208, 326, 82, 44, 200, 366, '#fff', ['¡Rica esta', 'palta!']) + ondas(218, 392, 4, 14, '#FFC06B', 1);
+    return svg(s + L(N, 0, 220, 64) + L(N, 1, 220, 146) + L(N, 2, 220, 226) + L(N, 3, 220, 306), 470, 'Círculos uno dentro de otro: el lenguaje contiene la lengua, la norma y el habla');
+  };
+  // 1 diatópica · 2 diastrática · 3 diafásica · 4 diacrónica
+  LAM.variedades = function (N) {
+    var s = cmDefs() + paneles(4, 216, [['#4A5A18', '#141A0A'], ['#14506B', '#081C2C'], ['#6B2348', '#1D0A16'], ['#6B4212', '#1E1206']], function (k) {
+      if (k === 0) return G('translate(52 134)', D('M-34 22L-6 -26L6 -8L14 -18L36 22Z', '#6A7FB8', '#26305E', 1.5) + D('M-6 -26L6 -8L14 -18L20 -8L10 -4L0 -10L-10 -8L-15 -10Z', '#fff') + D('M-38 24H40', 0, '#4EB02A', 5)) + D('M108 106V176', 0, '#fff', 2, ' stroke-dasharray="5 6" stroke-opacity=".6"') + G('translate(164 134)', D('M-38 24C-26 14 -14 30 0 20C14 12 26 28 40 20V30H-38Z', AZ) + C(18, -18, 11, '#FFD21A') + D('M-24 18C-22 0 -20 -8 -14 -16', 0, '#8A5A2A', 5) + D('M-14 -16C-28 -26 -34 -16 -36 -10M-14 -16C-20 -32 -4 -34 2 -26M-14 -16C-2 -16 2 -8 2 -2', 0, '#4EB02A', 5)) + globo(10, 48, 94, 40, 48, 108, '#fff', ['choclo', '(Perú)']) + globo(112, 48, 94, 40, 166, 108, '#fff', ['elote', '(México)']) + T(108, 198, 'cambia el lugar', 15.5, LI);
+      if (k === 1) return persona(54, 128, .66, 1, { f: 1, m: 1, p: 'a', h: 'a', r: 'b' }) + persona(162, 128, .66, -1, { m: 1, p: 'b', h: 'b', r: 'c' }) + globo(8, 48, 98, 40, 60, 98, '#fff', ['aunque', 'haya frío']) + globo(110, 48, 98, 40, 156, 98, '#fff', ['aunque', 'haiga frío']) + T(108, 198, 'cambia el grupo', 15.5, '#8FDBFF');
+      if (k === 2) return persona(52, 128, .66, 1, { p: 'a', h: 'a', r: 'b' }) + D('M52 152L47 160L52 174L57 160Z', '#D8263C', '#5E1240', 1) + persona(162, 128, .66, -1, { m: 1, p: 'a', h: 'a', r: 'c' }) + globo(8, 48, 98, 40, 58, 98, '#fff', ['Buenos días,', 'doctora']) + globo(112, 48, 94, 40, 156, 98, '#fff', ['¡Habla,', 'causa!']) + T(108, 198, 'cambia la situación', 15.5, '#FF9CC8');
+      return [['vuestra merced', 62, '#D9B98A'], ['vusted', 110, '#E9D3AA'], ['usted', 158, '#FFF0C4']].map(function (p, i) { return R(34, p[1] - 15, 134, 30, 8, p[2], ' stroke="#8A5A2A" stroke-width="1.5"') + T(101, p[1] + 6, p[0], 16, '#33211C') + (i < 2 ? flecha('M101 ' + (p[1] + 17) + 'V' + (p[1] + 28), '#FFC06B') + punta(101, p[1] + 31, 90, '#FFC06B') : ''); }).join('') + G('translate(190 110)', D('M-13 -30H13M-13 30H13', 0, '#FFC06B', 4) + D('M-11 -28C-11 -8 11 8 11 28H-11C-11 8 11 -8 11 -28Z', '#fff', '#8A5A2A', 1.5, ' fill-opacity=".85"') + D('M-9 27C-6 14 6 14 9 27Z', '#FFC21A')) + T(108, 198, 'cambia el tiempo', 15.5, '#FFC06B');
+    });
+    return svg(s + [0, 1, 2, 3].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 222); }).join(''), 446, 'Las cuatro variaciones de la lengua: por lugar, grupo social, situación y tiempo');
+  };
+  // Mapa del Perú (contorno aproximado, el mismo de los sitios arqueológicos) con siete lenguas originarias
+  LAM.lenguasperu = function (N) {
+    function X(l) { return +((l + 81.6) * 25 + 48).toFixed(1); } function Y(l) { return +(-l * 25 + 14).toFixed(1); }
+    var b = [[-80.3, -3.4], [-79.0, -4.9], [-78.4, -3.4], [-75.6, -0.1], [-73.0, -2.4], [-70.1, -2.6], [-69.9, -4.2], [-72.9, -5.2], [-73.9, -7.3], [-73.0, -9.4], [-70.5, -9.4], [-70.5, -11.0], [-69.6, -10.9], [-68.7, -12.5], [-69.0, -14.2], [-69.4, -15.2], [-69.0, -16.3], [-69.5, -17.5], [-70.4, -18.35], [-71.4, -17.7], [-72.1, -17.0], [-74.0, -15.8], [-75.2, -15.3], [-76.2, -13.9], [-76.8, -12.4], [-77.2, -11.9], [-77.7, -11.0], [-78.5, -9.4], [-79.0, -8.2], [-79.6, -7.0], [-80.0, -6.4], [-81.1, -5.8], [-81.3, -4.7], [-80.6, -3.6]];
+    function via(a) { return 'M' + a.map(function (p) { return X(p[0]) + ' ' + Y(p[1]); }).join('L'); }
+    var s = fondo(484, '#14406B', '#081528') + '<defs><clipPath id="lpC"><path d="' + via(b) + 'Z"/></clipPath>' + grad('lpS', '#2E7D3A', '#14512A') + '</defs>' + D(via(b) + 'Z', '#000', 0, 0, ' fill-opacity=".4" transform="translate(4 6)"') + '<g clip-path="url(#lpC)">' + R(0, 0, 440, 484, 0, 'url(#lpS)');
+    var co = [[-81.6, -3], [-80.2, -5.2], [-79.2, -7.2], [-78.2, -9.4], [-77.1, -11.2], [-76.2, -13], [-74.6, -14.8], [-72, -16.4], [-70.2, -17.8]], an = [[-79.3, -5], [-78.3, -7.4], [-77.2, -9.4], [-75.8, -11.6], [-74.2, -13.2], [-71.8, -14.6], [-69.6, -16.4]];
+    s += D(via(co), 0, '#E3C07A', 34) + D(via(an), 0, '#B4763A', 36) + D(via(an), 0, '#D9A066', 16, ' stroke-opacity=".55"');
+    s += [[-78.6, -6.6], [-77.6, -8.8], [-76.2, -10.9], [-74.6, -12.8], [-72.2, -14.2], [-70.4, -15]].map(function (p) { return D('M' + (X(p[0]) - 11) + ' ' + (Y(p[1]) + 8) + 'L' + X(p[0]) + ' ' + (Y(p[1]) - 10) + 'L' + (X(p[0]) + 11) + ' ' + (Y(p[1]) + 8) + 'Z', '#7A4A22') + D('M' + (X(p[0]) - 5) + ' ' + (Y(p[1]) - 2) + 'L' + X(p[0]) + ' ' + (Y(p[1]) - 10) + 'L' + (X(p[0]) + 5) + ' ' + (Y(p[1]) - 2) + 'L' + X(p[0]) + ' ' + (Y(p[1]) - 5) + 'Z', '#fff'); }).join('');
+    s += D(via([[-77.4, -4.6], [-75.2, -4.7], [-73.4, -3.9], [-71.6, -3.6], [-69.8, -4.2]]), 0, '#5CCBFF', 4.5) + D(via([[-74, -11], [-74.4, -8.6], [-75, -6.4], [-73.6, -4.6]]), 0, '#5CCBFF', 3.5) + '</g>' + D(via(b) + 'Z', 0, '#F1EEFB', 2.4);
+    s += E(X(-69.7), Y(-15.8), 13, 6, '#5CCBFF', ' stroke="#fff" stroke-width="1.5" transform="rotate(38 ' + X(-69.7) + ' ' + Y(-15.8) + ')"');
+    [[-78.1, -4.9], [-74.4, -4.9], [-74.4, -8.5], [-74.3, -11.2], [-73.4, -13.9], [-75.8, -12.7], [-70.3, -16.6]].forEach(function (p, k) { s += C(X(p[0]), Y(p[1]), 9, CO[k % 6], ' stroke="#0E1024" stroke-width="2"') + C(X(p[0]), Y(p[1]), 15, 'none', ' stroke="' + CO[k % 6] + '" stroke-width="2" stroke-opacity=".7" class="pulso"'); });
+    s += T(66, 352, 'OCÉANO', 14, '#6FA8D8') + T(66, 370, 'PACÍFICO', 14, '#6FA8D8');
+    function P(k, x, y, l, a) { return L(N, k, x, y, X(l), Y(a)); }
+    return svg(s + P(0, 62, 40, -78.1, -4.9) + P(1, 372, 34, -74.4, -4.9) + P(2, 366, 184, -74.4, -8.5) + P(3, 376, 224, -74.3, -11.2) + P(4, 108, 440, -73.4, -13.9) + P(5, 60, 280, -75.8, -12.7) + P(6, 250, 466, -70.3, -16.6), 484, 'Mapa del Perú con siete lenguas originarias y la zona donde se hablan');
+  };
+  // Balanza de la diglosia
+  LAM.diglosia = function () {
+    var s = cmDefs() + R(2, 2, 436, 236, 16, '#1E2A50') + D('M220 200V48M176 206H264', 0, '#C9D3EE', 7) + D('M104 42L336 92', 0, '#C9D3EE', 7) + C(220, 67, 9, '#FFC21A', ' stroke="#9A5E00" stroke-width="2"');
+    s += D('M104 44L62 100M104 44L146 100M336 94L290 150M336 94L382 150', 0, '#8B99BC', 2.4) + D('M54 100H154C150 122 58 122 54 100Z', '#5CCBFF', '#0F6CA6', 2) + D('M282 150H390C386 174 286 174 282 150Z', '#FF7DB5', '#8E1F52', 2);
+    s += R(58, 72, 92, 28, 7, '#D3F2FF', ' stroke="#0F6CA6" stroke-width="1.5"') + T(104, 92, 'quechua', 18, '#0A3A5E') + R(280, 112, 112, 38, 7, '#FFD9E8', ' stroke="#8E1F52" stroke-width="1.5"') + T(336, 138, 'castellano', 19, '#5E1240');
+    s += T(104, 146, 'en casa,', 15.5, '#fff') + T(104, 166, 'con la familia', 15.5, '#fff') + T(336, 200, 'oficinas, bancos,', 15.5, '#fff') + T(336, 220, 'escuela, noticias', 15.5, '#fff');
+    return svg(s, 240, 'Una balanza inclinada: el castellano pesa más porque se usa en oficinas y escuelas; el quechua queda en casa');
+  };
+  // Árbol de las lenguas romances con la palabra «noche»
+  LAM.romances = function (N) {
+    var s = cmDefs() + '<defs>' + grad('roC', '#2C5C93', '#E8B27A') + grad('roT', '#8A5A2A', '#4E2C10') + '<clipPath id="roK"><rect width="440" height="500" rx="16"/></clipPath></defs><g clip-path="url(#roK)">' + R(0, 0, 440, 500, 0, 'url(#roC)') + C(220, 300, 60, '#FFE6A8', ' fill-opacity=".45"') + D('M0 430C90 400 160 424 220 414C300 402 370 424 440 408V500H0Z', '#3E7A2A') + D('M0 456C100 436 200 460 440 440V500H0Z', '#2A5A1E');
+    // columnas romanas
+    s += [40, 84, 372, 412].map(function (x, i) { var h = [70, 46, 40, 76][i]; return R(x - 9, 432 - h, 18, h, 1, 'url(#cmPl)', ' stroke="#8B99BC" stroke-width="1"') + D('M' + (x - 4) + ' ' + (434 - h) + 'V430M' + (x + 3) + ' ' + (434 - h) + 'V430', 0, '#A9B5CF', 1.4) + R(x - 13, 428, 26, 7, 1, '#E6ECF7') + (i % 3 ? '' : R(x - 13, 426 - h, 26, 7, 1, '#E6ECF7')); }).join('');
+    // tronco y ramas
+    s += D('M196 450C206 400 202 340 200 300H240C238 340 234 400 246 450C262 456 180 458 196 450Z', 'url(#roT)') + D('M216 320C190 250 130 270 76 262M222 320C200 220 140 180 92 162M220 320C214 200 180 110 158 76M222 320C228 200 268 110 286 76M220 320C246 220 300 180 350 162M226 320C250 250 310 270 366 262', 0, '#6A4018', 11);
+    var h = [[76, 262, 'noapte'], [92, 162, 'notte'], [152, 66, 'nuit'], [290, 66, 'nit'], [350, 162, 'noche'], [366, 262, 'noite']];
+    h.forEach(function (p, k) { s += [[-34, 6, 26], [34, 6, 26], [0, -14, 34], [0, 18, 28]].map(function (q) { return C(p[0] + q[0], p[1] + q[1] + 4, q[2], '#1D5A22'); }).join('') + [[-34, 4, 25], [34, 4, 25], [0, -16, 33], [0, 16, 27]].map(function (q) { return C(p[0] + q[0], p[1] + q[1], q[2], '#3E9A34'); }).join('') + C(p[0] - 10, p[1] - 26, 12, '#7BD05A', ' fill-opacity=".5"') + R(p[0] - 40, p[1] + 5, 80, 27, 13, '#FFF7DC') + T(p[0], p[1] + 25, p[2], 18, '#5E2F16'); });
+    s += R(168, 356, 104, 42, 10, '#FFF7DC', ' stroke="#8A5A2A" stroke-width="2"') + T(220, 374, 'nox, noctis', 15.5, '#5E2F16') + T(220, 391, '(noche)', 13, '#8A5A2A') + '</g>';
+    return svg(s + L(N, 0, 220, 432) + h.map(function (p, k) { return L(N, k + 1, p[0], p[1] - 16); }).join(''), 500, 'Árbol con el latín vulgar en el tronco y seis lenguas romances en las ramas, cada una con la palabra noche');
   };
   window.MCLaminas = LAM;
 })();
