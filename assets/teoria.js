@@ -31,7 +31,7 @@
    [CIFRAS]                   → una por línea: 4 | kcal por gramo
    [TRUCO] CHONPS             → abajo, qué significa
    [GLOSARIO] Título          → tarjetas que giran: Término | definición
-   [LÍNEA] Título             → línea de tiempo: 1532 | hecho
+   [LÍNEA] Título             → línea de tiempo: 1532 | hecho. Con detalle: 2004 | Facebook | facebook | ejemplo corto, y debajo sus viñetas con -
    [LÁMINA] planta · Título    → dibujo grande con sus partes señaladas; una por línea: Nombre | explicación (los nombres salen en el dibujo; dibujos en assets/teoria-laminas.js)
    [MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto) | grupo · detalle
                                 [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
@@ -56,7 +56,8 @@
     'LÁMINA': 'lamina', 'LAMINA': 'lamina', 'MAPA': 'mapa',
     'NEMOTECNIA': 'nemo', 'MNEMOTECNIA': 'nemo', 'EJEMPLO': 'ejemplo', 'FICHA': 'ficha', 'CAUSAS': 'causas', 'TEXTO': 'texto', 'CASO': 'caso'
   };
-  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento', 'acidograso', 'bicapa', 'esteroide', 'rutas', 'rupestre', 'caral', 'mapalitico', 'maparcaico', 'periodos', 'espejo', 'glualimentos', 'glucho', 'gluosas', 'glunombre', 'glusoluble', 'gluoligo', 'gluhomo', 'gluinulina', 'glusalud', 'lipagua', 'omega', 'jabon', 'glucolipido', 'terpenos', 'aspirina', 'sudan', 'cabezacola', 'lipoprot', 'idavuelta', 'nolinguistica', 'chat', 'afiches', 'protealimentos', 'activacion', 'atp', 'empaque', 'dogma', 'simbolos', 'articulacion', 'ejes', 'diglosia', 'orgconcep', 'orgmental', 'orgsemantico', 'orgmente', 'orgsinop', 'orgdoble', 'orgpez', 'orgcargos', 'orgvenn', 'orglinea', 'orguve', 'orgcruz'];
+  var REDES = ['linkedin', 'facebook', 'youtube', 'x', 'whatsapp', 'instagram', 'pinterest', 'snapchat', 'twitch', 'telegram', 'discord', 'tiktok'];
+  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento', 'acidograso', 'bicapa', 'esteroide', 'rutas', 'rupestre', 'caral', 'mapalitico', 'maparcaico', 'periodos', 'espejo', 'glualimentos', 'glucho', 'gluosas', 'glunombre', 'glusoluble', 'gluoligo', 'gluhomo', 'gluinulina', 'glusalud', 'lipagua', 'omega', 'jabon', 'glucolipido', 'terpenos', 'aspirina', 'sudan', 'cabezacola', 'lipoprot', 'idavuelta', 'nolinguistica', 'chat', 'afiches', 'protealimentos', 'activacion', 'atp', 'empaque', 'dogma', 'simbolos', 'articulacion', 'ejes', 'diglosia', 'orgconcep', 'orgmental', 'orgsemantico', 'orgmente', 'orgsinop', 'orgdoble', 'orgpez', 'orgcargos', 'orgvenn', 'orglinea', 'orguve', 'orgcruz', 'redclases'];
   var LAMINAS = ['planta', 'celula', 'osa', 'epimeros', 'anillo', 'osas', 'disacaridos', 'digestion', 'almidon', 'glucogeno', 'celulosa', 'seres', 'glucemia', 'lactosa', 'grasos', 'adipocito', 'ceras', 'membrana', 'mielina', 'esteroides', 'vitaminas', 'arteria', 'digegrasa', 'enlaces', 'componentes', 'reacciones', 'circuito', 'funciones', 'organizadores', 'proteformas', 'aminoacido', 'peptidico', 'niveles', 'desnatura', 'falciforme', 'enzima', 'factores', 'inhibidores', 'nucleotido', 'bases', 'fosfodiester', 'dobleh', 'arn', 'replicacion', 'transcripcion', 'traduccion', 'redes', 'nivelengua', 'ciencias', 'caracteres', 'triada', 'variedades', 'lenguasperu', 'romances'];
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
   var RX_OPC = /^\s*([A-Ea-e])\s*[\)\.]\s+(.+)$/;
@@ -159,6 +160,19 @@
       var fs = L.filter(function (l) { return l.trim() && !/^\s*\|?\s*:?-{2,}/.test(l); }).map(function (l) { return l.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|').map(function (c) { return c.trim(); }); });
       if (fs.length < 2) errores.push('[TABLA] necesita encabezado y al menos 1 fila (línea ' + n + ')');
       return { tipo: t, titulo: b.resto || '', filas: fs };
+    }
+    // Línea de tiempo con detalle: 2004 | Facebook | facebook | ejemplo, y debajo sus viñetas
+    if (t === 'linea' && L.some(function (l) { return /^\s*-/.test(l); })) {
+      var hitos = [];
+      L.forEach(function (l) {
+        if (!l.trim()) return;
+        if (/^\s*-/.test(l)) { if (hitos.length) hitos[hitos.length - 1].l.push(l); else errores.push('[LÍNEA] la primera línea debe ser: año | nombre (línea ' + n + ')'); return; }
+        var c = l.split('|').map(function (x) { return x.trim(); });
+        if (!c[1]) errores.push('[LÍNEA] escribe año | nombre en «' + l.trim() + '» (línea ' + n + ')');
+        if (c[2] && REDES.indexOf(c[2]) < 0) errores.push('[LÍNEA] no existe el ícono «' + c[2] + '» (línea ' + n + ')');
+        hitos.push({ t: c[0], n: c[1] || '', ico: c[2] || '', ej: c[3] || '', l: [] });
+      });
+      return { tipo: t, titulo: b.resto || '', detalle: true, items: hitos.map(function (h) { return { t: h.t, d: h.n, ico: h.ico, ej: h.ej, parrafos: parrafos(h.l) }; }) };
     }
     if (t === 'cifras' || t === 'glosario' || t === 'linea') {
       var it2 = items(L);

@@ -228,6 +228,14 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
 .flip .a,.flip .r{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;align-content:center;text-align:center;padding:8px;border:2px solid var(--b);border-bottom:4px solid var(--c);background:var(--s2)}
 .flip .a{font-weight:1000;color:var(--c);font-size:15px}.flip .a small{display:block;font-size:10px;color:var(--faint)}
 .flip .r{transform:rotateY(180deg);font-size:12.5px;line-height:1.35}
+/* Línea de tiempo vertical con detalle: año sobre la línea y, al lado, la card */
+.tlv{position:relative;margin-top:8px;display:grid;gap:12px}.tlv::before{content:"";position:absolute;left:33px;top:14px;bottom:20px;width:4px;border-radius:9px;background:#292245}
+.tlv-i{position:relative;display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;align-items:start}.tlv-a{position:relative;justify-self:stretch;text-align:center;margin-top:12px;padding:5px 0;border-radius:12px;background:var(--c);color:#0E1024;font-size:17px;font-weight:1000;line-height:1.25;box-shadow:0 0 0 5px var(--s)}
+.tlv-c{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:stretch;background:var(--s2);border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:18px;padding:12px 12px 12px 16px}.tlv-c::before{content:"";position:absolute;left:-18px;top:24px;width:16px;height:4px;background:var(--c)}
+.tlv-t strong{display:block;color:var(--c);font-size:18px;font-weight:1000;line-height:1.2;margin-bottom:6px}.tlv-t .vi{margin:0}
+.tlv-e{display:grid;align-content:center;justify-items:center;gap:8px;text-align:center;border-radius:14px;padding:10px 8px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 26%,#0E1024),#0E1024)}.tlv-e svg{width:64px;height:64px;display:block}.tlv-e small{color:#fff;font-size:12.5px;font-weight:800;line-height:1.3}
+@media(max-width:520px){.tlv::before{left:10px}.tlv-i{grid-template-columns:minmax(0,1fr);gap:8px;padding-left:28px}.tlv-i::before{content:"";position:absolute;left:3px;top:9px;width:18px;height:18px;border-radius:50%;background:var(--c);border:4px solid var(--s);box-sizing:border-box}.tlv-a{justify-self:start;margin:0;padding:4px 14px;box-shadow:none}.tlv-i.igual::before,.tlv-i.igual .tlv-a{display:none}.tlv-c{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.tlv-c::before{display:none}.tlv-e{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:12px;padding:8px 10px}.tlv-e svg{width:46px;height:46px}}
+html[data-modo="claro"] .tlv::before{background:#E2E4E8}html[data-modo="claro"] .tlv-c{background:#fff}html[data-modo="claro"] .tlv-t strong{color:color-mix(in srgb,var(--c) 72%,#13322C)}html[data-modo="claro"] .tlv-e{background:color-mix(in srgb,var(--c) 14%,#fff)}html[data-modo="claro"] .tlv-e small{color:#13322C}
 .linea{position:relative;padding-left:26px;margin-top:4px}.linea::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:4px;border-radius:9px;background:#292245}
 .linea div{position:relative;margin-bottom:12px}.linea div::before{content:"";position:absolute;left:-24px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--c);border:3px solid var(--s)}
 .linea b{color:var(--c);font-size:15px}.linea small{display:block;color:var(--dim);font-size:13px}
@@ -514,7 +522,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
 <script src="assets/teoria.js?v=14"></script>
-<script src="assets/teoria-laminas.js?v=9"></script>
+<script src="assets/teoria-laminas.js?v=10"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -893,6 +901,10 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
     if (b.tipo === 'cifras') return '<div class="blk">' + et(n, b.titulo || 'Cifras clave') + '<div class="cifras">' + b.items.map(function (t, k) { return '<div class="cifra" style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
     if (b.tipo === 'glosario') return '<div class="blk">' + et(n, b.titulo || 'Glosario · toca para girar') + '<div class="flips n' + b.items.length + '">' + b.items.map(function (t, k) { return '<button class="flip" style="--c:' + COLORES[k % COLORES.length] + '"><div><div class="a">' + tx(t.t) + '<small>toca</small></div><div class="r">' + tx(t.d) + '</div></div></button>'; }).join('') + '</div></div>';
+    if (b.tipo === 'linea' && b.detalle) return '<div class="blk">' + et(n, b.titulo || 'Línea de tiempo') + '<div class="tlv">' + b.items.map(function (t, k) {
+      var igual = k && b.items[k - 1].t === t.t, ic = t.ico && LAMS.redes && LAMS.redes.icono ? LAMS.redes.icono(t.ico) : '';
+      return '<div class="tlv-i' + (igual ? ' igual' : '') + '" style="--c:' + COLORES[k % COLORES.length] + '"><b class="tlv-a">' + tx(t.t) + '</b><div class="tlv-c"><div class="tlv-t"><strong>' + tx(t.d) + '</strong>' + pars(t.parrafos) + '</div>' + (ic || t.ej ? '<div class="tlv-e">' + ic + (t.ej ? '<small>' + tx(t.ej) + '</small>' : '') + '</div>' : '') + '</div></div>';
+    }).join('') + '</div></div>';
     if (b.tipo === 'linea') return '<div class="blk">' + et(n, b.titulo || 'Línea de tiempo') + '<div class="linea">' + b.items.map(function (t, k) { return '<div style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'laboratorio') return '<div class="blk lab">' + et(n, 'Pruébalo tú') + (b.texto ? '<p>' + tx(b.texto) + '</p>' : '<p>Juega con el simulador y mira cómo cambia.</p>') + '<a href="lab-' + esc(b.sim) + '.html">' + MATRAZ + 'Abrir en el Laboratorio</a></div>';
     return '';
