@@ -73,7 +73,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/cursos.js — Registro de cursos (assets/cursos.json)
 - assets/datos-nuevo.js — «Completa tus datos» (solo en el inicio)
 - assets/descarga-pdf-anterior.js — RESPALDO del formato anterior del PDF (antes del 01/12/2026). No se carga en nin
-- assets/descarga-pdf.js — Descarga en PDF (con marca de agua y N.º único); ventana en dos columnas en PC (≥860px), sin barra visible, modo claro con colores de área claros; colorArea() da el color del área (claro sin lima) para la ventana y el botón; .mcd-solo en claro igual al botón PDF del tema
+- assets/descarga-pdf.js — Descarga en PDF (con marca de agua y N.º único); ventana en dos columnas en PC (≥860px), sin barra visible, modo claro con colores de área claros; colorArea() da el color del área (claro sin lima) para la ventana y el botón; .mcd-solo en claro igual al botón PDF del tema; tipo «teoria» (teoria.html): 3 formatos, Cuadernillo / Digital / Hoja A4, y portada a elegir; los dibuja assets/teoria-pdf.js
 - assets/duelo-invita.js — Invitaciones a duelos de tus amigos
 - assets/errores.js — Botón de errores de hoy (modo claro: botón blanco con flecha verde hoja)
 - assets/examenes.css — estilos de la página (ver nombre)
@@ -130,6 +130,8 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/tema.js — Temáticas por fechas (Halloween, …)
 - assets/teoria-barra.js — Barra «Teoría» en el tema de CPU (<curso>/libros/tema.htm
 - assets/teoria.js — Teoría interactiva: formato de texto → partes (bloques: concepto, tarjetas, árbol, definición, compara, tabla, cifras, truco, glosario, línea, V/F…; [TEMA] (barra de otro color), viñetas «- »/«-- », FUENTE: en preguntas de examen; figuras animadas). teoria.html la muestra como ruta de pasos numerados (mapa de la parte a la izquierda en PC, «Continuar» dice qué sigue); preguntas al final de cada parte de una en una (teoria.html: preguntas/pregHTML/pasarQ); [LÁMINA], [MAPA] (con grupos y ejemplos en viñetas), [NEMOTECNIA], [EJEMPLO], [FICHA], [CAUSAS], [CASO], [TEXTO] `[LÁMINA]` sin título se une al bloque de arriba; `NIVEL:` en las preguntas.
+- assets/teoria-anuncios.js — Anuncios de la web para el «Ejemplar de regalo» (MCAnuncios.LISTA: 17 motivos × 4 tamaños; máx. 3 por PDF y rotan en cada descarga; `pausa` = no sale). Lo carga teoria-pdf.js
+- assets/teoria-pdf.js — PDF de la Teoría (MCTeoriaPDF): arma las hojas de todo el tema (si trae varios [TEMA], van todos, seguidos y con su franja; 3 portadas (PORTADAS: búho (por defecto), mural con las láminas de FOCO, un color por tema) y contraportada con QR; «Ejemplar de regalo» solo admin: sin datos y con 3 anuncios como máximo (teoria-anuncios.js), partes, preguntas del tema con clave donde sobra espacio, «Mis apuntes», QR, marca de agua), las vuelve imagen y las acomoda en cuadernillo compaginado, digital (2 por A4) o A4. Lo carga descarga-pdf.js; necesita SQL 211
 - assets/teoria-laminas.js — dibujos SVG de [LÁMINA] (planta, celula, osa, anillo, digestion, enlaces, componentes, reacciones, glucemia…; de Lípidos: grasos, adipocito, ceras, membrana, mielina, esteroides, vitaminas, arteria, digegrasa): cada uno señala sus partes con los nombres que vienen en el texto; y los dibujos de acompañamiento de [FIGURA] (glu…, lipagua, omega, jabon, terpenos, aspirina, sudan…)
 - assets/tienda-iconos.js — Dibujos de las tarjetas de la Tienda (generados; ver tienda.html) 
 - assets/tutorial.js — Tutorial de primera visita

@@ -6,12 +6,12 @@
    - Historial con buscador por N.º, correo, apodo o título
    - Bloquear o desbloquear a un alumno
    Los códigos de descarga se crean en Panel → Códigos (paquete «Descargas PDF»).
-   Datos: supabase/53-descargas-pdf.sql y 54-descarga-aparte.sql
+   Datos: supabase/53-descargas-pdf.sql, 54-descarga-aparte.sql y 211-descarga-teoria.sql
    ========================================================= */
 const DSC = { datos: null, q: '' };
 const DSC_TIPOS = [
   ['libro', 'Libros'], ['seminario', 'Seminarios'], ['banqueo', 'Banqueo'], ['fijas', 'Fijas'], ['falladas', 'Mis falladas'],
-  ['simulacro', 'Simulacro'], ['examen', 'Exámenes'], ['vocabulario', 'Vocabulario'], ['tarjetas', 'Flashcards']
+  ['simulacro', 'Simulacro'], ['examen', 'Exámenes'], ['vocabulario', 'Vocabulario'], ['tarjetas', 'Flashcards'], ['teoria', 'Teoría']
 ];
 
 (function estilosDescargas() {

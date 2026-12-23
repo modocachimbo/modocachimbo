@@ -1,0 +1,392 @@
+/* =========================================================
+   Modo Cachimbo · PDF de la Teoría interactiva
+   ---------------------------------------------------------
+   Lo carga assets/descarga-pdf.js cuando se descarga una teoría (doc.formato = 'teoria').
+   Toma los mismos bloques que dibuja teoria.html (window.MCTeoriaPag), los pone en hojas
+   con fondo blanco y aclara los dibujos para imprimir. No lleva preguntas ni casos clínicos.
+   Formatos (MODELOS):
+     1 Cuadernillo · 2 páginas por A4 echado, compaginadas para imprimir por ambos lados y doblar
+     2 Digital     · 2 páginas seguidas por A4 echado
+     3 A4          · una página por hoja
+   Cada página se pasa a imagen dentro de un SVG (foreignObject), así sale igual que en pantalla
+   y la marca de agua no se puede borrar. Colores y medidas: css() y MEDIDA.
+   ========================================================= */
+(function () {
+  if (window.MCTeoriaPDF) return;
+  var MODELOS = {
+    1: { nombre: 'Cuadernillo', desc: 'Imprime, dobla y engrapa' },
+    2: { nombre: 'Digital', desc: '2 páginas por hoja' },
+    3: { nombre: 'Hoja A4', desc: '1 página por hoja' }
+  };
+  // z = tamaño del contenido; lado = margen; esc = nitidez de la imagen (página de 794 × 1123 px)
+  var MEDIDA = { media: { z: .96, lado: 36, esc: 1.7 }, a4: { z: .75, lado: 46, esc: 2.3 } };
+  var AW = 794, AH = 1123, ANCHO_CSS = 1366;   // ANCHO_CSS: ancho con el que se aplican los estilos de PC
+  var FUENTE = 'https://fonts.googleapis.com/css2?family=Nunito:wght@600..1000&display=swap';
+  var LIB = { jspdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', qr: 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js' };
+  var REC = null;   // letra, logo y búhos ya bajados
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function js(src) { return new Promise(function (ok, mal) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { mal(new Error('No se pudo cargar lo necesario. Revisa tu internet e intenta otra vez.')); }; document.head.appendChild(s); }); }
+  function pedir(u, tipo) { return fetch(u).then(function (r) { if (!r.ok) throw new Error('No se pudo cargar lo necesario. Revisa tu internet e intenta otra vez.'); return r[tipo](); }); }
+  function aDatos(u) { return pedir(u, 'blob').then(function (b) { return new Promise(function (ok, mal) { var f = new FileReader(); f.onload = function () { ok(f.result); }; f.onerror = mal; f.readAsDataURL(b); }); }); }
+  // La letra va dentro de cada imagen (si no, el PDF saldría con otra): solo los trozos «latin» de Nunito
+  function letra() {
+    return pedir(FUENTE, 'text').then(function (css) {
+      var l = css.match(/\/\* latin(?:-ext)? \*\/\s*@font-face\s*\{[^}]*\}/g) || css.match(/@font-face\s*\{[^}]*\}/g) || [];
+      return Promise.all(l.map(function (f) { var u = (/url\(([^)]+)\)/.exec(f) || [])[1]; return u ? aDatos(u.replace(/["']/g, '')).then(function (d) { return f.replace(/url\([^)]+\)/, 'url(' + d + ')'); }) : ''; }));
+    }).then(function (l) { return l.join('\n'); });
+  }
+  // Se baja todo antes de contar la descarga: si algo falla, no se descuenta
+  function preparar(raiz) {
+    if (REC) return REC;
+    var m = window.MCAuth && MCAuth.mascota ? MCAuth.mascota() : 'nova', b = raiz + 'assets/buho/simulacro/' + m + '-';
+    REC = Promise.all([letra(), pedir(raiz + 'assets/img/logo-mc-horizontal-claro.svg', 'text'), aDatos(b + '1.webp'), aDatos(b + '4.webp'), aDatos(b + '6.webp'),
+      window.jspdf ? null : js(LIB.jspdf), window.qrcode ? null : js(LIB.qr).catch(function () {})])
+      .then(function (r) { return { letra: r[0], logo: r[1].replace(/<\?xml[^>]*>/, ''), portada: r[2], contra: r[3], lee: r[4] }; });
+    REC.catch(function () { REC = null; });
+    return REC;
+  }
+  function qr(url, nivel) {
+    if (!window.qrcode) return '';
+    try { var q = qrcode(0, nivel || 'M'); q.addData(url); q.make(); return q.createSvgTag({ cellSize: 4, margin: 4, scalable: true }).replace(/black/g, '#1B2A4A'); } catch (e) { return ''; }
+  }
+
+  function css(M) {
+    var L = M.lado, chica = M.z < .9;
+    return '*{animation:none!important;transition:none!important}html,body{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important}body::before,body::after{display:none!important}' +
+      '.blk,.tj,.raiz,.mne span,.fig .ap{opacity:1!important}.blk,.tj{transform:none!important}.fig .dib{stroke-dasharray:none!important;stroke-dashoffset:0!important}' +
+      '.hoja{position:relative;width:' + AW + 'px;height:' + AH + 'px;overflow:hidden;background:#fff;color:#1B2A4A;font-family:Nunito,Arial,sans-serif;font-weight:700}' +
+      '.hoja .cab{position:absolute;left:' + L + 'px;right:' + L + 'px;top:26px;height:42px;display:flex;align-items:center;border-bottom:2px solid #16A82B}.hoja .cab>svg{height:25px;width:auto}' +
+      '.hoja .cab div{margin-left:auto;text-align:right;line-height:1.1}.hoja .cab small{display:block;font:900 ' + (chica ? 8.5 : 11) + 'px Nunito;letter-spacing:.2em;color:#0F7A1F;text-transform:uppercase}.hoja .cab b{font:1000 ' + (chica ? 15 : 18) + 'px Nunito;color:#1B2A4A}' +
+      '.hoja .hpie{position:absolute;left:' + L + 'px;right:' + L + 'px;bottom:20px;border-top:1px solid #c9cfda;padding-top:5px;display:flex;justify-content:space-between;font:700 ' + (chica ? 9.6 : 12.5) + 'px Nunito;color:#555}' +
+      '.wm{position:absolute;inset:-30% -45%;transform:rotate(-30deg);pointer-events:none;z-index:5}.wm div{position:absolute;white-space:pre;font:600 15px Nunito;color:rgba(27,42,74,.065)}' +
+      '.zona{position:absolute;left:' + L / M.z + 'px;top:' + 80 / M.z + 'px;width:' + (AW - 2 * L) / M.z + 'px;height:' + (AH - 134) / M.z + 'px;zoom:' + M.z + '}' +
+      '.it{position:absolute}.it .blk{margin:0!important;box-shadow:none!important;border-width:1.5px!important;border-radius:14px!important;padding:12px 15px!important}' +
+      '.it .duo{margin:0!important;border:1.5px solid #D9DEE6!important;border-radius:14px;overflow:hidden;box-shadow:none!important}.it .duo>.blk{border:0!important}.it .duo.fus>.blk+.blk{padding:0 15px 12px!important}' +
+      '.it .fig{background:#fff!important;border:0!important;padding:2px!important}.it .fig svg{max-height:350px}.it .fig svg.alta{max-height:470px}' +
+      '.it .et{color:#0F7A1F!important;font-size:13.5px!important}.it li,.it p{line-height:1.42!important}.it .vi li{margin-bottom:5px!important}' +
+      '.it .lam-g{grid-template-columns:1.25fr 1fr!important}.it .lp{padding:5px 9px!important;border-width:1.5px!important;border-left-width:5px!important;background:#fff!important}.it .lps{gap:5px!important}' +
+      '.it .tjs{grid-template-columns:repeat(4,1fr)!important}.it .tjs.n3,.it .tjs.n5,.it .tjs.n6,.it .tjs.n9{grid-template-columns:repeat(3,1fr)!important}.it .tjs.n2{grid-template-columns:1fr 1fr!important}.it .tj{padding:8px 11px!important}' +
+      '.it .pie{border:0!important;padding:0!important;margin:4px 0 0!important}.it .nemo{background:#FFF3F8!important}' +
+      '.glo{display:grid;grid-template-columns:1fr 1fr;gap:6px}.glo div{border:1.5px solid #D9DEE6;border-left:5px solid var(--c);border-radius:10px;padding:6px 11px;font:700 14px/1.35 Nunito;color:#3d4b66}.glo b{color:#1B2A4A;font-size:15px}' +
+      '.not{border:1.5px dashed #B9C2CF;border-radius:14px;padding:9px 15px;background:repeating-linear-gradient(#fff 0 33px,#DDE3EA 33px 34.5px) 0 14px/100% 100% no-repeat;background-clip:content-box}.not b{font:1000 13.5px Nunito;letter-spacing:.06em;text-transform:uppercase;color:#6b7388;background:#fff;padding-right:10px}' +
+      '.prac{border:1.5px solid #16A82B;border-radius:14px;padding:11px 15px 8px;box-sizing:border-box;display:flex;flex-direction:column;background:#fff}.prac h4{margin:0 0 8px;font:1000 14px Nunito;letter-spacing:.06em;text-transform:uppercase;color:#0F7A1F}' +
+      '.prac .cols{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.prac .cols>div{display:flex;flex-direction:column;justify-content:space-evenly}.prac .pq{padding:0 0 11px;font:700 14px/1.34 Nunito;color:#1B2A4A}.prac .pq>b{font-weight:900}.prac .pq>b i{font-style:normal;color:#16A82B;margin-right:5px}.prac .pq em{font:800 11px Nunito;color:#6b7388;margin-left:5px;white-space:nowrap}' +
+      '.prac .pq span{display:block;padding-left:20px;margin-top:3px;font-size:13.5px;color:#3d4b66}.prac .jun{display:flex;flex-wrap:wrap;gap:0 16px;padding-left:20px}.prac .jun span{padding:0}.prac .pq span b{color:#0F7A1F}.prac .cl{border-top:1px dashed #B9C2CF;padding-top:5px;font:800 11.5px Nunito;color:#6b7388;transform:rotate(180deg);text-align:left}' +
+      '.tit{display:flex;align-items:center;gap:16px;background:#EAF7EC;border-radius:16px;padding:12px 22px;border-left:13px solid #1B2A4A}.tit i{font:1000 34px Nunito;color:#16A82B}.tit b{font:1000 25px/1.15 Nunito;color:#1B2A4A;display:block}.tit small{font:900 11px Nunito;letter-spacing:.16em;color:#0F7A1F}' +
+      '.cie{display:flex;gap:18px;align-items:center;border:2px solid #16A82B;border-radius:16px;padding:14px 20px}.cie svg{width:112px;height:112px;flex:none}.cie b{font:1000 21px Nunito;display:block}.cie span{font:700 15px/1.4 Nunito;color:#3d4b66}' +
+      '.tema{display:flex;align-items:center;gap:16px;background:var(--tc);border-radius:16px;padding:13px 24px;color:#fff}.tema small{font:900 13px Nunito;letter-spacing:.16em;white-space:nowrap}.tema b{font:1000 33px/1.1 Nunito}' +
+      '.port .bl{position:absolute;left:26px;top:26px;width:742px;height:566px;border-radius:30px;background:var(--ca);overflow:hidden}.port .bl>svg{position:absolute;inset:0}' +
+      '.port .lg{position:absolute;left:58px;top:56px;background:#fff;border-radius:16px;padding:11px 18px}.port .lg svg{height:46px;width:auto;display:block}.port .cu2{position:absolute;right:58px;top:66px;font:1000 21px Nunito;color:#fff;border:2.5px solid #fff;border-radius:99px;padding:7px 22px}' +
+      '.port h1{position:absolute;left:58px;top:166px;width:680px;margin:0;font:1000 112px/.94 Nunito;letter-spacing:-.02em;color:#fff;text-align:left}.port h1.m{font-size:98px}.port h1.l{font-size:66px;line-height:1}' +
+      '.port .pas{position:absolute;left:58px;top:452px;display:grid;gap:10px;justify-items:start}.port .pas b{font:1000 23px Nunito;color:#1B2A4A;background:#FFCD00;border-radius:11px;padding:6px 16px}.port .pas span{font:900 19px Nunito;color:#fff}' +
+      '.port .bu{position:absolute;right:44px;top:276px;height:372px;width:auto}' +
+      '.port .temas{position:absolute;left:44px;right:44px;top:664px;display:grid;gap:26px;text-align:left}.port .temas b{display:block;font:1000 22px Nunito;color:var(--tc);border-bottom:3px solid var(--tc);padding-bottom:4px;margin-bottom:10px}' +
+      '.port ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.port ol.dos{grid-template-columns:1fr 1fr;gap:9px 26px}.port li{display:flex;gap:10px;align-items:center;font:900 15.5px/1.15 Nunito;color:#1B2A4A}.port li i{flex:none;width:27px;height:27px;border-radius:8px;background:var(--tc);color:#fff;display:grid;place-items:center;font:1000 14.5px Nunito}.port .temas.t3 li{font-size:13px}.port .temas.uno li{font-size:18px}' +
+      '.port .fr{position:absolute;left:26px;right:26px;bottom:26px;height:138px;border:2.5px solid var(--ca);border-radius:24px;display:flex;align-items:center;gap:18px;padding:0 14px 0 26px}.port .fr p{flex:1;margin:0;display:flex;gap:8px;font:900 18px Nunito;color:#1B2A4A}.port .fr u{flex:1;border-bottom:2px solid #1B2A4A}.port .fr div{text-align:right;font:1000 17px/1.2 Nunito;color:#1B2A4A}.port .fr small{display:block;font:800 14px Nunito;color:#3d4b66}.port .fr svg{width:112px;height:112px;flex:none}' +
+      '.port .t svg,.port .cir svg{width:100%;height:100%;display:block}.port .lp-s{display:none}' +
+      '.mur{position:absolute;left:26px;top:26px;width:742px;height:640px;display:grid;gap:10px;grid-template:"a a b" 210px "a a c" 200px "d d e" 210px/1fr 1fr 250px}.mur.m4{grid-template-areas:"a a b" "a a c" "d d d"}.mur .t{border-radius:24px;overflow:hidden;background:#12243A}' +
+      '.tar{position:absolute;left:60px;top:470px;width:674px;height:290px;box-sizing:border-box;background:#fff;border-radius:30px;padding:26px 32px;border:3px solid var(--ca);text-align:left}.tar>svg{height:44px;width:auto;display:block}.tar small{display:block;font:1000 15px Nunito;letter-spacing:.14em;color:var(--ca);margin-top:14px;text-transform:uppercase}.port .tar h1{position:static;width:368px;color:#1B2A4A;font:1000 74px/.97 Nunito;margin-top:4px}.port .tar h1.m{font-size:54px;width:370px}.port .tar h1.l{font-size:41px;line-height:1.03}.tar img{position:absolute;right:-6px;bottom:0;height:326px;width:auto}' +
+      '.port.mu .temas{top:780px;gap:24px}.port.mu .temas b{display:none}.port.mu .temas.t3 li{font-size:12.5px}.port.mu ol{gap:5px}.port.mu li{font-size:14.5px;line-height:1.08}.port.mu .temas.uno li{font-size:16px}.port.mu li i{height:23px}.port.mu .fr{height:122px}' +
+      '.ban{position:absolute;left:26px;top:26px;width:742px;height:920px;border-radius:30px;overflow:hidden}.ban>div{position:absolute;inset:0}.port.co .cu2{border:0;padding:0;top:70px}.port .cir{position:absolute;box-sizing:border-box;border-radius:50%;overflow:hidden;border:9px solid #fff;background:#12243A}.port.co h1{width:auto;white-space:nowrap}.port.co ol{position:absolute;gap:6px;text-align:left}.port.co li{color:#fff;font-size:15.5px}.port.co li i{background:#fff;color:var(--tc)}' +
+      '.contra h2{position:absolute;left:60px;top:62px;width:400px;margin:0;font:1000 54px/1 Nunito;letter-spacing:-.01em;color:#1B2A4A;text-align:left}.contra .sub{position:absolute;left:60px;top:246px;width:320px;margin:0;font:800 20px/1.35 Nunito;color:#3d4b66}.contra .bu{right:36px;top:64px;height:290px}.port h1.l~.bu,.port h1.m~.bu{top:346px;height:302px}' +
+      '.contra .trae{position:absolute;left:44px;right:44px;top:398px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.contra .trae div{border:2px solid #D9DEE6;border-left:9px solid var(--c);border-radius:15px;padding:18px 18px}.contra .trae b{display:block;font:1000 20px Nunito;color:#1B2A4A}.contra .trae span{font:750 15px/1.3 Nunito;color:#3d4b66}' +
+      '.contra .gr{position:absolute;left:26px;right:26px;bottom:26px;height:330px;border-radius:30px;background:var(--ca);overflow:hidden}.contra .gr>svg{position:absolute;inset:0}.contra .gr .q{position:absolute;left:32px;top:35px;width:260px;height:260px;background:#fff;border-radius:22px;display:grid;place-items:center}.contra .gr .q svg{width:244px;height:244px}' +
+      '.contra .gr .t{position:absolute;left:324px;right:30px;top:50%;transform:translateY(-50%);color:#fff}.contra .gr .t b{display:block;font:1000 40px/1.05 Nunito}.contra .gr .t span{display:block;font:850 18px/1.35 Nunito;margin-top:10px}.contra .gr .t em{display:inline-block;font:1000 23px Nunito;color:#1B2A4A;background:#FFCD00;border-radius:11px;padding:6px 16px;margin-top:14px}';
+  }
+
+  /* ---------- Dibujos: fondo oscuro → blanco y letras claras → tinta ---------- */
+  function luz(c) {
+    var m = /^#([0-9a-f]{6}|[0-9a-f]{3})$/i.exec(c || ''); if (!m) return null;
+    var h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+    return (parseInt(h.slice(0, 2), 16) * .3 + parseInt(h.slice(2, 4), 16) * .59 + parseInt(h.slice(4), 16) * .11) / 255;
+  }
+  var TINTA = { '#C6E000': '#5C6B00', '#FFD86B': '#8F6200', '#8FDBFF': '#0A5C96', '#FF9CA6': '#B3202F', '#D9BFFF': '#6B2FB3', '#FFC87A': '#A65400' };
+  function cada(el, q, f) { Array.prototype.forEach.call(el.querySelectorAll(q), f); }
+  function aclarar(s) {
+    var vb = s.viewBox && s.viewBox.baseVal; if (vb && vb.height > vb.width * 1.2) s.classList.add('alta');
+    cada(s, 'rect', function (r) {
+      if (r.closest('clipPath,defs')) return;
+      var f = luz(r.getAttribute('fill'));
+      if (+r.getAttribute('width') >= 150 && +r.getAttribute('height') >= 90) {
+        r.setAttribute('fill', '#fff'); r.setAttribute('fill-opacity', '1');
+        if (r.getAttribute('stroke')) r.setAttribute('stroke-opacity', '1'); else { r.setAttribute('stroke', '#D9DEE6'); r.setAttribute('stroke-width', '1.5'); }
+      } else if (f != null && f < .16) r.setAttribute('fill', '#fff');
+    });
+    cada(s, '.lp-s path', function (d) { if (d.getAttribute('stroke') === '#100C22') d.setAttribute('stroke', '#fff'); });
+    cada(s, 'text', function (t) {
+      if (t.textContent === 'H₂O') return;
+      var f = (t.getAttribute('fill') || '').toUpperCase(), l = luz(f), a = t.previousElementSibling;
+      if (a && /circle|ellipse/.test(a.tagName) && t.textContent.length < 4) return;   // letra dentro de una esfera
+      if (l == null || l > .38) t.setAttribute('fill', TINTA[f] || '#1B2A4A');
+    });
+    cada(s, 'path', function (d) {
+      var b = (d.getAttribute('stroke') || '').toLowerCase() === '#fff', r = (d.getAttribute('fill') || '').toLowerCase() === '#fff';
+      if (b && (r || (+d.getAttribute('stroke-width') >= 3.5 && !d.getAttribute('stroke-opacity')))) { d.setAttribute('stroke', '#1B2A4A'); if (r) d.setAttribute('fill', '#1B2A4A'); }
+    });
+  }
+
+  /* ---------- Portada y contraportada ---------- */
+  var AREA = { 'ciencia-tecnologia': '#16A82B', matematica: '#0A6EB4', comunicacion: '#7B3FBF', 'ciencias-sociales': '#C2570C' };
+  var WEB = 'https://modocachimbo.com/';
+  var TRAE = [['#16A82B', 'Teoría ilustrada', 'Láminas, nemotecnias y preguntas'], ['#0A6EB4', 'Simulacros', 'Con ranking, como el día del examen'], ['#C2570C', 'Exámenes pasados', 'Practica con los que ya se tomaron'],
+    ['#7B3FBF', 'Laboratorio', 'Atlas humano en 3D y simuladores'], ['#C2256B', 'Duelos', 'Reta a tus amigos y gana'], ['#0F7A1F', 'Flashcards y repaso', 'Para que no se te olvide']];
+  // Láminas que quedan bien en la portada y qué parte se muestra (viewBox). Van en orden de preferencia; «c» = sirve para el círculo.
+  // Lámina nueva → agrégala aquí para que también salga en la portada.
+  var FOCO = { celula: ['20 20 400 390'], adipocito: ['212 14 218 218', 'c'], celulosa: ['14 14 200 175', 'c'], membrana: ['20 70 400 200'], glucogeno: ['215 30 210 270', 'c'], planta: ['0 0 440 300'], mielina: ['110 190 220 200', 'c'], digestion: ['62 150 220 220', 'c'], seres: ['0 0 440 338'], esteroides: ['20 10 400 420'], ceras: ['0 0 440 350'], vitaminas: ['0 0 440 342'], arteria: ['0 30 440 160'], osas: ['0 0 440 316'] };
+  var PORTADAS = { 1: { nombre: 'Búho', desc: 'Color del área' }, 2: { nombre: 'Mural', desc: 'Con las láminas' }, 3: { nombre: 'Por tema', desc: 'Un color cada uno' } };
+  function laminasDe(doc) {   // por cada tema: sus láminas de FOCO, de mejor a peor
+    if (doc._lams) return doc._lams;
+    var or = Object.keys(FOCO), g = [], caja = document.implementation.createHTMLDocument('').body;
+    doc.partes.forEach(function (p) {
+      var t = p.ti || 0, u = g.filter(function (x) { return x.ti === t; })[0]; if (!u) g.push(u = { ti: t, l: [] });
+      caja.innerHTML = p.bloques.join('');
+      cada(caja, '.lam[data-l]', function (e) { var k = e.getAttribute('data-l'), s = e.querySelector('svg'); if (s && FOCO[k] && !u.l.some(function (x) { return x.k === k; })) u.l.push({ k: k, svg: s.outerHTML }); });
+    });
+    g.forEach(function (u) { u.l.sort(function (a, b) { return or.indexOf(a.k) - or.indexOf(b.k); }); });
+    return doc._lams = g;
+  }
+  function murales(doc) {   // una de cada tema por turnos
+    var g = laminasDe(doc), r = [], i, max = Math.max.apply(null, g.map(function (u) { return u.l.length; }));
+    for (i = 0; i < max; i++) g.forEach(function (u) { if (u.l[i]) r.push(u.l[i]); });
+    return r.slice(0, 5);
+  }
+  // Portadas que le quedan bien a esta teoría; la primera es la que sale marcada
+  function portadas(doc) { var r = [1]; if (murales(doc).length > 3) r.push(2); if (laminasDe(doc).length > 1 && laminasDe(doc).length < 4) r.push(3); return r; }
+  var nDib = 0;
+  function recorte(l) {
+    var n = '_p' + (++nDib);
+    return l.svg.replace(/viewBox="[^"]*"/, 'viewBox="' + FOCO[l.k][0] + '" preserveAspectRatio="xMidYMid slice"').replace(/<path[^>]*stroke="#fff" stroke-width="1\.5"[^>]*stroke-opacity="\.6"[^>]*>(<\/path>)?/g, '')
+      .replace(/ id="([^"]+)"/g, ' id="$1' + n + '"').replace(/url\(#([^)]+)\)/g, 'url(#$1' + n + ')').replace(/href="#([^"]+)"/g, 'href="#$1' + n + '"');
+  }
+  function trama(w, h) {   // hexágonos suaves de fondo
+    var r = 46, x, y, f = 0, o = ''; for (y = 0; y < h + r; y += r * 1.5, f++) for (x = f % 2 ? r * .87 : 0; x < w + r; x += r * 1.74) { if ((x * 7 + y * 3) % 5 < 2.6) o += 'M' + [0, 1, 2, 3, 4, 5].map(function (i) { var a = Math.PI / 3 * i + Math.PI / 6; return (x + Math.cos(a) * (r - 5)).toFixed(1) + ' ' + (y + Math.sin(a) * (r - 5)).toFixed(1); }).join('L') + 'Z'; }
+    return '<svg width="' + w + '" height="' + h + '"><path d="' + o + '" fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="3"/></svg>';
+  }
+
+  /* ---------- Armar las páginas ---------- */
+  var ANCHO = /class="duo|nemo|map-r|<table|class="lam|cmp|flips|tj|arbol|linea|cifras/;
+  // Hoja de trabajo aparte (iframe) con los estilos de la teoría en modo claro; se mide recién con la letra lista
+  function lienzo(R, M) {
+    var f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    f.style.cssText = 'position:fixed;left:-20000px;top:0;width:' + ANCHO_CSS + 'px;height:1200px;border:0;pointer-events:none';
+    document.body.appendChild(f);
+    var d = f.contentDocument, estilos = Array.prototype.map.call(document.querySelectorAll('style'), function (s) { return s.textContent; }).filter(function (t) { return t.indexOf('.lam-g') >= 0 || t.indexOf('.mcq-graf') >= 0; }).join('\n');
+    d.open(); d.write('<!doctype html><html lang="es" data-modo="claro"><head><meta charset="utf-8"><base href="' + esc(location.href) + '"></head><body></body></html>'); d.close();
+    var st = d.createElement('style'); st.textContent = R.letra + (window.MCAnuncios ? MCAnuncios.CSS : '') + '\n' + estilos + '\n' + css(M); d.head.appendChild(st);
+    return Promise.all(['700', '800', '900', '1000'].map(function (w) { return d.fonts.load(w + ' 16px Nunito', 'Añ1').catch(function () {}); })).then(function () { return { f: f, d: d, st: st }; });
+  }
+  function armar(doc, op, info, R, M, A) {
+    var Z = M.z, W = (AW - 2 * M.lado) / Z, HH = (AH - 134) / Z, G = 10, d = A.d;
+    var temas = [];   // un tema de la web puede traer 2 o 3 (Glúcidos y Lípidos): van todos seguidos, cada uno con su franja
+    doc.partes.forEach(function (p, i) { var u = temas[temas.length - 1]; if (!u || u.ti !== (p.ti || 0)) temas.push(u = { ti: p.ti || 0, nombre: p.tema || doc.titulo, partes: [] }); p.n = i + 1; u.partes.push(p); });
+    var varios = temas.length > 1, COL = ['#16A82B', '#C2570C', '#0A6EB4', '#C2256B', '#7B3FBF'];
+    function lista(ps) { return ps.map(function (p) { return '<li><i>' + p.n + '</i><span>' + esc(p.titulo) + '</span></li>'; }).join(''); }
+    var hojas = [], regalo = !!op.regalo, ca = AREA[doc.area] || '#16A82B', marca = esc(regalo ? 'modocachimbo.com' : info.apodo + ' · ' + info.email) + '          ';
+    var wm = '<div class="wm">' + Array.from({ length: 18 }, function (_, i) { return '<div style="top:' + (i * 6 - 4) + '%">' + marca + marca + marca + marca + marca + '</div>'; }).join('') + '</div>';
+    function nueva(clase, html) { var h = d.createElement('div'); h.className = 'hoja ver' + clase; h.innerHTML = html; d.body.appendChild(h); hojas.push(h); return h; }
+    var almacen = d.createElement('div'); almacen.className = 'zona'; almacen.style.position = 'relative'; d.body.appendChild(almacen);
+    function pieza(html) {
+      var e = d.createElement('div'); e.className = 'it'; e.innerHTML = html;
+      cada(e, '.oculto', function (x) { x.classList.remove('oculto'); }); cada(e, '.ejr-b', function (x) { x.remove(); });
+      cada(e, '.fig svg', aclarar);
+      cada(e, '.flips', function (fl) {   // las tarjetas que se giran salen con su respuesta al lado
+        var g = d.createElement('div'); g.className = 'glo';
+        g.innerHTML = Array.prototype.map.call(fl.querySelectorAll('.flip'), function (x) { var a = x.querySelector('.a'), s = a.querySelector('small'); if (s) s.remove(); return '<div style="' + x.getAttribute('style') + '"><b>' + a.innerHTML + ':</b> ' + x.querySelector('.r').innerHTML + '</div>'; }).join('');
+        fl.replaceWith(g); var t = e.querySelector('.et'); if (t) t.innerHTML = t.innerHTML.replace(' · toca para girar', '');
+      });
+      mate(e); almacen.appendChild(e); return e;
+    }
+    function mate(e) {
+      if (window.renderMathInElement && /\$/.test(e.textContent)) { try { renderMathInElement(e, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, output: 'mathml' }); } catch (x) {} }
+    }
+    function alto(e) { return e.getBoundingClientRect().height / Z; }
+    // Alto de una pieza a escala s; se mide una sola vez (medir es lo lento)
+    function medir(p, s, todo, w) {
+      var c = s.toFixed(2) + todo; if (p.alto[c]) return p.alto[c];
+      p.e.style.zoom = s; p.e.style.width = w / s + 'px'; return p.alto[c] = alto(p.e);
+    }
+    // Acomoda las piezas de una página a escala s y devuelve hasta dónde llegan (con «pone» las deja en su sitio). Las chicas van de dos en dos.
+    function acomodar(ps, s, g, pone) {
+      var y = [0, 0];
+      ps.forEach(function (p, i) {
+        var sig = ps[i + 1], todo = p.todo || (y[0] === y[1] && !(sig && !sig.todo)), w = todo ? W : (W - G) / 2, k = todo || y[0] <= y[1] ? 0 : 1, yy = todo ? Math.max(y[0], y[1]) : y[k], e = p.e.style, b = yy + medir(p, s, todo, w) + (g || G);
+        if (pone) { e.zoom = s; e.width = w / s + 'px'; e.top = yy / s + 'px'; e.left = (k ? (W + G) / 2 / s : 0) + 'px'; }
+        if (todo) y = [b, b]; else y[k] = b;
+      });
+      return Math.max(y[0], y[1]) - (g || G);
+    }
+    // Reparte todo en páginas llenas: achica un poco para que entre una pieza más (hasta «min») y agranda lo que quede suelto
+    function repartir(min) {
+      var pags = [], act = [], s0 = Math.max(1, min), s = s0;
+      function cerrar() {
+        var t = 1.24, h; for (; t > s && (h = acomodar(act, t)) > HH; t -= .03);
+        if (t <= s) { t = s; h = acomodar(act, t); }
+        pags.push({ ps: act, s: t, libre: HH - h }); act = []; s = s0;
+      }
+      piezas.forEach(function (p) {
+        act.push(p);
+        var t = s; while (acomodar(act, t) > HH && t > min) t = Math.max(min, t - .03);
+        if (acomodar(act, t) <= HH) { s = t; return; }
+        var pasa = [act.pop()]; while (act.length && act[act.length - 1].pega) pasa.unshift(act.pop());   // un título no se queda solo abajo
+        if (act.length) cerrar();
+        act = pasa;
+        s = 1; while (acomodar(act, s) > HH && s > .4) s -= .03;   // más alto que la página
+      });
+      cerrar();
+      var n = pags.length, m = !conPortada ? 1 : +op.modelo === 1 ? 4 : 2, blancas = conPortada ? (m - (n + 2) % m) % m : 0;
+      return { pags: pags, blancas: blancas, nota: blancas * 1.6 + pags.reduce(function (a, p) { return a + Math.pow(Math.max(0, p.libre) / HH, 2) * 1.5; }, 0) + n * .12 + Math.abs(1 - min) * 3 };
+    }
+    var codigo = qr(doc.url), conPortada = +op.modelo !== 3, n = doc.partes.length, piezas = [];
+    doc.partes.forEach(function (p) {
+      var k = temas.findIndex(function (t) { return t.partes[0] === p; });
+      if (varios && k >= 0) piezas.push({ alto: {}, todo: true, pega: true, tema: temas[k].nombre, e: pieza('<div class="tema" style="--tc:' + COL[k % COL.length] + '"><small>TEMA ' + (k + 1) + ' DE ' + temas.length + '</small><b>' + esc(temas[k].nombre) + '</b></div>') });
+      if (!p.bloques.length) return;
+      piezas.push({ alto: {}, todo: true, pega: true, e: pieza('<div class="tit"><i>' + p.n + '</i><div><small>PARTE ' + p.n + ' DE ' + n + '</small><b>' + esc(p.titulo) + '</b></div></div>') });
+      p.bloques.forEach(function (u, i) { piezas.push({ alto: {}, parte: i === p.bloques.length - 1 ? p.n - 1 : null, todo: ANCHO.test(u), e: pieza(u) }); });
+    });
+    piezas.push({ alto: {}, todo: true, e: pieza('<div class="cie">' + codigo + '<div><b>Ahora ponte a prueba</b><span>Escanea y practica las preguntas de ' + esc(doc.titulo) + ' en modocachimbo.com</span></div></div>') });
+    // Se prueban varios ajustes y queda el que deja menos espacio vacío (y menos páginas en blanco por la compaginación)
+    var mejor = [1, .95, .91, .88, 1.06, 1.12].map(function (m) { var r = repartir(m); r.min = m; return r; }).sort(function (a, b) { return a.nota - b.nota; })[0];
+    for (var q = 0; q < mejor.blancas; q++) mejor.pags.push({ ps: [], s: 1, libre: HH, blanca: true });
+    // Regalo: máximo 3 anuncios en todo el documento, donde más espacio sobra; en los demás huecos van preguntas
+    if (regalo && A.anuncios) {
+      var esc1 = W / 752, sitios = mejor.pags.filter(function (p) { return p.libre > 118 * esc1 && p.ps[p.ps.length - 1] !== piezas[piezas.length - 1]; }).sort(function (a, b) { return b.libre - a.libre; });
+      sitios = sitios.slice(0, Math.min(3, Math.ceil(sitios.length * .6)));
+      sitios.forEach(function (p, i) {   // el anuncio llena el hueco; si es grande y no da para página entera, lo demás queda para apuntes
+        var alto = p.libre - (p.blanca ? 0 : G), t = MCAnuncios.tam(alto / esc1), max = { S: 132, M: 290, L: 430, P: 9999 }[t] * esc1;
+        p.anuncio = { a: A.anuncios[i], t: t, alto: alto - max > 100 ? max : alto };
+      });
+    }
+
+    if (conPortada) {
+      var tl = doc.titulo.length, hay = portadas(doc), cual = hay.indexOf(+op.portada) >= 0 ? +op.portada : hay[0], ph, tit = esc(doc.titulo).replace(/ (y|e|de) /g, ' $1&nbsp;');   // la «y» no se queda sola al final del renglón
+      var pie = '<div class="fr"><p>Nombre: <u></u></p><div>Practica este tema<small>modocachimbo.com</small></div>' + codigo + '</div>' + wm;
+      var indice = '<div class="temas' + (varios ? temas.length > 2 ? ' t3' : '' : ' uno') + '" style="grid-template-columns:repeat(' + Math.min(3, temas.length) + ',1fr)">' + temas.map(function (t, k) { return '<div style="--tc:' + (varios ? COL[k % COL.length] : ca) + '">' + (varios ? '<b>' + esc(t.nombre) + '</b>' : '') + '<ol' + (!varios && n > (cual === 2 ? 4 : 7) ? ' class="dos"' : '') + '>' + lista(t.partes) + '</ol></div>'; }).join('') + '</div>';
+      if (cual === 2) {
+        var ms = murales(doc);
+        ph = nueva(' port mu', '<div class="mur' + (ms.length < 5 ? ' m4' : '') + '">' + ms.map(function (l, k) { return '<div class="t" style="grid-area:' + 'abcde'[k] + '">' + recorte(l) + '</div>'; }).join('') + '</div>' +
+          '<div class="tar">' + R.logo + '<small>' + esc(doc.curso) + ' · Teoría</small><h1 class="' + (tl > 24 ? 'l' : tl > 19 ? 'm' : '') + '">' + tit + '</h1><img src="' + R.lee + '" alt=""></div>' + indice + pie);
+      } else if (cual === 3) {
+        // Franjas en diagonal, una por tema. Medidas en px de la página: título, lista, círculo y búho
+        var tres = temas.length > 2, cor = tres ? [[0, 0], [360, 300], [660, 600], [920, 920]] : [[0, 0], [570, 304], [920, 920]];
+        var L3 = laminasDe(doc), fr = '', tx = '';
+        temas.forEach(function (t, k) {
+          var a = cor[k], b = cor[k + 1], f = k ? 11 : 0, c = COL[k % COL.length], nl = t.nombre.length, der = !tres && k === 1, ls = (L3.filter(function (u) { return u.ti === t.ti; })[0] || { l: [] }).l;
+          var l = ls.filter(function (x) { return FOCO[x.k][1]; })[0] || ls[0], tam = nl > 18 ? 40 : nl > 10 ? 60 : tres ? 66 : 100, y0 = tres ? [146, 402, 704][k] : [138, 592][k], y1 = y0 + (tres ? tam * 1.1 : 112);
+          fr += '<div style="background:' + c + ';clip-path:polygon(0 ' + (a[0] + f) + 'px,742px ' + (a[1] + f) + 'px,742px ' + b[1] + 'px,0 ' + b[0] + 'px)"></div>';
+          tx += '<h1 style="font-size:' + tam + 'px;line-height:1;top:' + y0 + 'px;' + (der ? 'left:auto;right:54px' : 'left:52px') + '">' + esc(t.nombre) + '</h1><ol style="--tc:' + c + ';top:' + y1 + 'px;' + (der ? 'right:44px;width:390px' : 'left:54px;width:' + (tres ? 480 : 390) + 'px') + '">' + lista(t.partes) + '</ol>';
+          if (l) tx += '<div class="cir" style="' + (tres ? 'width:176px;height:176px;right:54px;top:' + [148, 412, 716][k] + 'px' : k ? 'width:236px;height:236px;left:56px;top:670px' : 'width:228px;height:228px;right:46px;top:112px') + '">' + recorte(l) + '</div>';
+        });
+        ph = nueva(' port co', '<div class="ban">' + fr + '</div><div class="lg">' + R.logo + '</div><div class="cu2">' + esc(doc.curso) + ' · Teoría ilustrada</div>' + tx + (tres ? '' : '<img class="bu" style="height:205px;right:120px;top:376px" src="' + R.portada + '" alt="">') + pie);
+      } else ph = nueva(' port', '<div class="bl">' + trama(742, 566) + '</div><div class="lg">' + R.logo + '</div><div class="cu2">' + esc(doc.curso) + '</div><h1 class="' + (tl > 24 ? 'l' : tl > 11 ? 'm' : '') + '">' + tit + '</h1>' +
+        '<div class="pas"><b>Teoría ilustrada</b><span>' + (varios ? temas.length + ' temas · ' : '') + n + (n === 1 ? ' parte' : ' partes') + '</span></div><img class="bu" src="' + R.portada + '" alt="">' + indice + pie);
+      ph.style.setProperty('--ca', ca);
+    }
+    // Preguntas de práctica en un hueco: de las partes ya leídas, primero las más recientes. Devuelve cuánto alto usó
+    var banco = op.practica === false ? [] : (doc.practica || []).slice(), nPreg = 0, leida = -1;
+    function practicar(zona, y, hueco, completa) {
+      if (hueco < 112 || !banco.length) return 0;
+      var e = d.createElement('div'), cl = [], alt = [0, 0], cs, orden = banco.filter(function (x) { return x.p <= leida; }).sort(function (a, b) { return b.p - a.p || !!b.et - !!a.et; });
+      e.className = 'it prac'; e.style.cssText = 'top:' + y + 'px;left:0;width:' + W + 'px';
+      e.innerHTML = '<h4>Practica lo que leíste</h4><div class="cols"><div></div><div></div></div><div class="cl">Clave</div>'; zona.appendChild(e);
+      cs = e.querySelectorAll('.cols>div'); var techo = hueco - alto(e), fallos = 0;
+      orden.some(function (x) {
+        var k = alt[0] <= alt[1] ? 0 : 1, q = d.createElement('div'); q.className = 'pq';
+        q.innerHTML = '<b><i>' + (nPreg + 1) + '.</i>' + x.q + '</b>' + (x.et ? '<em>' + esc(x.et) + '</em>' : '') + '<div class="' + (x.op.every(function (o) { return o.length < 24; }) ? 'jun' : '') + '">' + x.op.map(function (o, i) { return '<span><b>' + 'ABCDE'[i] + ')</b> ' + o + '</span>'; }).join('') + '</div>';
+        mate(q); cs[k].appendChild(q); var h = alto(q);
+        if (alt[k] + h > techo) { q.remove(); return ++fallos > 30; }   // no entra: se prueba con otra más corta
+        alt[k] += h; nPreg++; cl.push(nPreg + '-' + 'ABCDE'[x.ok]); banco.splice(banco.indexOf(x), 1);
+      });
+      if (!cl.length) { e.remove(); return 0; }
+      if (!alt[1]) e.querySelector('.cols').style.gridTemplateColumns = '1fr';
+      e.querySelector('.cl').textContent = 'Clave: ' + cl.join('   ');
+      var usado = alto(e); if (hueco - usado < (completa ? 200 : 130) || op.apuntes === false && !completa) { e.style.height = hueco + 'px'; usado = hueco; }
+      return usado;
+    }
+    var actual = '';
+    mejor.pags.forEach(function (p, i) {
+      p.ps.forEach(function (x, j) { if (x.tema && (!actual || j === 0)) actual = x.tema; });
+      var zona = nueva('', '<div class="cab">' + R.logo + '<div><small>' + esc(doc.curso) + ' · Teoría</small><b>' + esc(p.blanca || !varios ? doc.titulo : actual) + '</b></div></div><div class="zona"></div>' + wm +
+        '<div class="hpie"><span>' + (regalo ? '<b>modocachimbo.com</b>' : 'modocachimbo.com · Solo para uso personal</span><span>N.º ' + esc(info.num) + ' · ' + esc(info.apodo)) + '</span><span>' + (i + 1) + '</span></div>').querySelector('.zona');
+      p.ps.forEach(function (x) { zona.appendChild(x.e); if (x.tema) actual = x.tema; if (x.parte != null) leida = x.parte; });
+      var fin = p.ps.length ? acomodar(p.ps, p.s, 0, true) : -G, usa = p.anuncio ? p.anuncio.alto + G : 0, libre = HH - fin - usa, pr = practicar(zona, fin + G, libre - G, p.blanca);
+      if (pr) { fin += pr + G; libre -= pr + G; }
+      var notas = (p.blanca && !pr && !p.anuncio) || (op.apuntes !== false && libre > 105);
+      if (!notas && !pr && p.ps.length > 1) {   // lo poco que sobra se reparte entre los bloques
+        var g = G; while (g < 34 && acomodar(p.ps, p.s, g + 2) <= HH - usa) g += 2; acomodar(p.ps, p.s, g, true);
+      }
+      if (p.anuncio) {
+        var x = MCAnuncios.html(p.anuncio.a, p.anuncio.t, qr, doc.reto, doc.url), e = d.createElement('div'); e.className = x.clase + (p.anuncio.t === 'L' && p.anuncio.alto / esc1 > 385 ? ' an-alto' : ''); e.innerHTML = x.html;
+        e.style.cssText = '--c:' + x.color + ';zoom:' + esc1 + ';top:' + (HH - p.anuncio.alto) / esc1 + 'px;height:' + p.anuncio.alto / esc1 + 'px'; zona.appendChild(e);
+      }
+      if (notas) { var m = d.createElement('div'); m.className = 'it not'; m.style.cssText = 'top:' + (fin + G) + 'px;left:0;width:' + W + 'px;height:' + (libre - G) + 'px'; m.innerHTML = '<b>Mis apuntes</b>'; zona.appendChild(m); }
+    });
+    almacen.remove();
+    if (conPortada) {
+      nueva(' port contra', '<h2>Ya lo leíste. Ahora ponte a prueba.</h2><p class="sub">Prepárate para la UNJFSC con los 19 cursos en un solo lugar.</p><img class="bu" src="' + R.contra + '" alt="">' +
+        '<div class="trae">' + TRAE.map(function (t) { return '<div style="--c:' + t[0] + '"><b>' + t[1] + '</b><span>' + t[2] + '</span></div>'; }).join('') + '</div>' +
+        '<div class="gr">' + trama(742, 330) + '<div class="q">' + (regalo ? qr(WEB) : codigo) + '</div><div class="t"><b>Escanea y entra</b><span>' + (regalo ? 'Crea tu cuenta gratis. Si quieres más, hay planes por área o con todos los cursos.' : 'Practica las preguntas de este tema.') + '</span><em>modocachimbo.com</em></div></div>' + wm).style.setProperty('--ca', ca);
+    }
+    A.hojas = hojas; A.esc = M.esc;
+  }
+
+  /* ---------- Página → imagen ---------- */
+  function incrustar(h) {   // fotos de la teoría: se meten dentro de la página
+    return Promise.all(Array.prototype.map.call(h.querySelectorAll('img'), function (im) {
+      if (/^data:/.test(im.getAttribute('src') || '')) return null;
+      return aDatos(im.src).then(function (u) { im.setAttribute('src', u); });
+    }));
+  }
+  function aImagen(A, h, repetir) {
+    return incrustar(h).then(function () {
+      var raiz = A.d.documentElement.cloneNode(false), cab = A.d.createElement('head'), cu = A.d.createElement('body');
+      cab.appendChild(A.st.cloneNode(true)); cu.appendChild(h.cloneNode(true)); raiz.appendChild(cab); raiz.appendChild(cu);
+      var x = new XMLSerializer().serializeToString(raiz);
+      var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + ANCHO_CSS + '" height="' + AH + '"><foreignObject width="100%" height="100%">' + x + '</foreignObject></svg>');
+      return new Promise(function (ok, mal) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { mal(new Error('No se pudo armar una página del PDF.')); }; im.src = url; });
+    }).then(function (im) {
+      // iPhone: la primera vez la letra y las fotos de adentro pueden no estar listas; se espera y se dibuja otra vez
+      return new Promise(function (ok) { setTimeout(function () { ok(im); }, repetir ? 350 : 0); });
+    }).then(function (im) {
+      var c = document.createElement('canvas'), k = A.esc; c.width = Math.round(AW * k); c.height = Math.round(AH * k);
+      var x = c.getContext('2d'), pinta = function () { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, ANCHO_CSS * k, AH * k); };
+      pinta(); if (repetir) pinta();
+      var u = c.toDataURL('image/jpeg', .82); c.width = c.height = 0; return u;
+    });
+  }
+  // Orden de las páginas en cada cara: [izquierda, derecha]
+  function caras(n, modelo) {
+    var r = [], i;
+    if (modelo === 1) for (i = 0; i < n / 4; i++) r.push([n - 1 - 2 * i, 2 * i], [1 + 2 * i, n - 2 - 2 * i]);
+    else for (i = 0; i < n; i += 2) r.push([i, i + 1]);
+    return r;
+  }
+  function generar(doc, op, info, avance, raiz) {
+    op = Object.assign({}, op); var modelo = +op.modelo || 1; op.modelo = modelo;
+    var ios = /iP(hone|ad|od)|Macintosh.*Version\/.*Safari/.test(navigator.userAgent || ''), A;
+    var M = modelo === 3 ? MEDIDA.a4 : MEDIDA.media;
+    return preparar(raiz).then(function (R) {
+      // Anuncios: solo en el ejemplar de regalo
+      return Promise.resolve(op.regalo ? (window.MCAnuncios ? null : js(raiz + 'assets/teoria-anuncios.js?v=1')) : null).then(function () {
+        if (!op.regalo) return null;
+        var l = op.anuncios || MCAnuncios.turno(3, !!doc.reto); return MCAnuncios.fotos(l, raiz, aDatos).then(function () { return l; });
+      }).then(function (an) { return lienzo(R, M).then(function (l) { l.anuncios = an; return l; }); }).then(function (l) { A = l; armar(doc, op, info, R, M, A); });
+    }).then(function () {
+      var PDF = window.jspdf.jsPDF, n = A.hojas.length, ech = modelo !== 3, imgs = [], i = 0;
+      var pdf = new PDF({ unit: 'mm', format: 'a4', orientation: ech ? 'l' : 'p', compress: true });
+      pdf.setProperties({ title: doc.titulo + ' · Modo Cachimbo', subject: op.regalo ? 'Ejemplar de regalo' : 'N.º ' + info.num, author: 'Modo Cachimbo', keywords: op.regalo ? '' : info.email, creator: 'Modo Cachimbo' });
+      function paso() {
+        if (i >= n) return null;
+        if (avance) avance(i + 1, n);
+        return aImagen(A, A.hojas[i], ios).then(function (u) { imgs.push(u); i++; return new Promise(function (r) { setTimeout(r, 0); }).then(paso); });
+      }
+      return Promise.resolve(paso()).then(function () {
+        if (!ech) imgs.forEach(function (u, k) { if (k) pdf.addPage('a4', 'p'); pdf.addImage(u, 'JPEG', 0, 0, 210, 297, undefined, 'FAST'); });
+        else caras(n, modelo).forEach(function (c, k) { if (k) pdf.addPage('a4', 'l'); c.forEach(function (q, z) { if (imgs[q]) pdf.addImage(imgs[q], 'JPEG', z * 148.5, 0, 148.5, 210, undefined, 'FAST'); }); });
+        A.f.remove(); return { pdf: pdf, paginas: pdf.getNumberOfPages() };
+      });
+    }).catch(function (e) { if (A) A.f.remove(); throw e; });
+  }
+  window.MCTeoriaPDF = { MODELOS: MODELOS, PORTADAS: PORTADAS, portadas: portadas, preparar: preparar, generar: generar };
+})();

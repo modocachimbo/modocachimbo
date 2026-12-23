@@ -41,7 +41,7 @@
     fuentes: 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,900&family=Nunito:wght@400;700;800;900&display=swap'
   };
 
-  var TIPOS = { libro: 'Libros', seminario: 'Seminarios', banqueo: 'Banqueo', fijas: 'Fijas', falladas: 'Mis falladas', simulacro: 'Simulacro', examen: 'Exámenes', vocabulario: 'Vocabulario', tarjetas: 'Flashcards' };
+  var TIPOS = { libro: 'Libros', seminario: 'Seminarios', banqueo: 'Banqueo', fijas: 'Fijas', falladas: 'Mis falladas', simulacro: 'Simulacro', examen: 'Exámenes', vocabulario: 'Vocabulario', tarjetas: 'Flashcards', teoria: 'Teoría' };
   var AREAS = {
     comunicacion: { nom: 'Comunicación', cursos: ['lenguaje', 'literatura', 'raz-verbal'] },
     matematica: { nom: 'Matemática', cursos: ['algebra', 'aritmetica', 'geometria', 'trigonometria', 'estadistica'] },
@@ -1616,6 +1616,7 @@
     return Promise.all(tareas);
   }
   function generar(doc, op, info, avance) {
+    if (doc.formato === 'teoria') return MCTeoriaPDF.generar(doc, op, info, avance, RAIZ);
     return prepararLibrerias().then(function () { return precargar(doc); }).then(function (tam) {
       if (op && op.modelo) doc = Object.assign({}, doc, { modelo: op.modelo });
       var A = new Armador(doc, info, op, tam);
@@ -1714,8 +1715,10 @@
       '.mcd-op.on .mcd-sw{background:var(--ac)}.mcd-op.on .mcd-sw:after{transform:translateX(18px);background:#0B0818}' +
       '.mcd-op.fijo{cursor:default}.mcd-op.fijo .mcd-sw{opacity:.55}' +
       '.mcd-fms{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
+      '.mcd-fms.tres{grid-template-columns:repeat(3,1fr)}.mcd-fms.tres .mcd-fm{padding:12px 5px 11px}.mcd-mini.t1,.mcd-mini.t2{width:88px;height:62px}.mcd-mini.t3{height:62px;width:46px}.mcd-mini[class*=" t"]{display:flex;background:#fff}.mcd-mini u{flex:1;margin:7px 6px;border-top:7px solid #16A82B;border-radius:2px;background:repeating-linear-gradient(#fff 0 4px,#D3DAE3 4px 7px)}.mcd-mini.t1 u:first-child{margin-right:7px}.mcd-mini.t1 u+u{margin-left:7px}.mcd-mini.t1:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #FF5FA2;margin-left:-1px}' +
       '.mcd-fm{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px 11px;border:2px solid #2A2346;border-bottom-width:4px;border-radius:16px;background:#1D1834;cursor:pointer;color:#EEEAF7;font-family:inherit;text-align:center}' +
       '.mcd-fm.on{border-color:var(--ac);background:rgba(28,176,246,.08)}.mcd-fm b{font-size:14.5px;font-weight:900}.mcd-fm small{display:block;font-size:11.5px;color:#A99FC8;line-height:1.3;margin-top:1px}' +
+      '.mcd-ports[hidden]{display:none}.mcd-ports .mcd-sec{margin-top:14px}.mcd-pt{display:flex;flex-direction:row;align-items:center;gap:9px;text-align:left}.mcd-pt svg{width:38px;height:54px;flex:none;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.3)}.mcd-fms.tres .mcd-pt{padding:8px 8px 9px}' +
       '.mcd-mini{position:relative;width:54px;height:72px;border-radius:6px;overflow:hidden;box-shadow:0 5px 14px rgba(0,0,0,.35)}' +
       '.mcd-mini.f1{background:#fff}.mcd-mini.f1:before{content:"";position:absolute;left:0;top:0;bottom:0;width:11px;background:#1B2A4A}.mcd-mini.f1:after{content:"";position:absolute;left:16px;right:5px;top:9px;height:24px;border-radius:4px;background:linear-gradient(150deg,#E8F1FB,#F4F9E2)}' +
       '.mcd-mini.f1 i{position:absolute;left:16px;height:4px;border-radius:2px}.mcd-mini.f2{background:#0E1A31}.mcd-mini.f2:before{content:"";position:absolute;left:-10px;right:-10px;top:30px;height:15px;background:#C5F209;transform:rotate(-8deg)}' +
@@ -1771,6 +1774,11 @@
   }
 
   function opcionesPara(doc, e) {
+    if (doc.formato === 'teoria') return [
+      ['teoria', 'Teoría ilustrada', doc.partes.length + (doc.partes.length === 1 ? ' parte' : ' partes') + ' con láminas y nemotecnias' + (doc.temas > 1 ? ' · ' + doc.temas + ' temas' : ''), true, true],
+      ['practica', 'Preguntas del tema', 'Donde sobra espacio, con su clave al pie', true],
+      ['apuntes', 'Mis apuntes', 'Renglones solo si no alcanzan las preguntas', true]]
+      .concat(e && e.jefe ? [['regalo', 'Ejemplar de regalo', 'Solo admin: sin nombre ni correo, con cintas y QR de la web', false]] : []);
     var qs = doc.secciones ? todas(doc.secciones) : [], hayMcq = qs.some(function (q) { return !esAbierta(q); });
     if (doc.formato === 'vocabulario') return [
       ['palabras', 'Palabras', (doc.palabras || []).length + ' palabras con sinónimos y antónimos', true, true],
@@ -1855,8 +1863,10 @@
         '</div><div><small>Descargar en PDF</small><h3>' + esc(doc.titulo) + '</h3><p>' + esc(doc.subtitulo || TIPOS[reg.tipo] || '') + '</p></div></div>';
     };
     var estado = MCAuth && MCAuth.usuario && MCAuth.usuario() ? rpc('descargas_estado').catch(function () { return null; }) : Promise.resolve({ sesion: false });
-    Promise.all([estado, Promise.resolve().then(reg.datos)]).then(function (rs) {
-      var e = rs[0], doc = rs[1];
+    // El ejemplar de regalo de la teoría solo lo puede sacar el admin
+    var jefe = reg.tipo === 'teoria' && MCAuth && MCAuth.usuario && MCAuth.usuario() ? rpc('es_admin').catch(function () { return false; }) : false;
+    Promise.all([estado, Promise.resolve().then(reg.datos), jefe]).then(function (rs) {
+      var e = rs[0], doc = rs[1]; if (e) e.jefe = rs[2] === true;
       if (!doc) throw new Error('No hay nada que descargar todavía.');
       if (!e) { caja.innerHTML = cab(doc) + '<div class="mcd-err">No se pudo revisar tu acceso. Revisa tu internet e intenta otra vez.</div>'; return; }
       if (!e.sesion) {
@@ -1866,13 +1876,25 @@
       }
       if (e.bloqueado) { caja.innerHTML = cab(doc) + '<div class="mcd-err">Tu cuenta no puede descargar PDF por ahora. Si crees que es un error, escríbele a tu profe.</div>'; return; }
       if (!e.acceso) { ov.remove(); hojaCodigo(reg); return; }
-      var ops = opcionesPara(doc, e), conModelo = ['simulacro', 'tema', 'agrupado', 'vocabulario', 'tarjetas'].indexOf(doc.formato) >= 0, modelo = +(leer(K_MODELO) || 1);
-      if (!MODELOS[modelo]) modelo = 1;
-      var fms = !conModelo ? '' : '<div class="mcd-sec">Formato</div><div class="mcd-fms" role="radiogroup" aria-label="Formato del PDF">' + Object.keys(MODELOS).map(function (k) {
+      var ops = opcionesPara(doc, e), conModelo = ['simulacro', 'tema', 'agrupado', 'vocabulario', 'tarjetas', 'teoria'].indexOf(doc.formato) >= 0;
+      var esTeo = doc.formato === 'teoria', MODS = esTeo ? MCTeoriaPDF.MODELOS : MODELOS, kMod = esTeo ? K_MODELO + '_teoria' : K_MODELO, modelo = +(leer(kMod) || 1);
+      if (!MODS[modelo]) modelo = 1;
+      var fms = !conModelo ? '' : '<div class="mcd-sec">Formato</div><div class="mcd-fms' + (esTeo ? ' tres' : '') + '" role="radiogroup" aria-label="Formato del PDF">' + Object.keys(MODS).map(function (k) {
         var mini = k === '1' ? '<i style="top:40px;right:7px;background:#e1e6ee"></i><i style="top:48px;right:16px;background:#e1e6ee"></i><i style="top:58px;width:8px;background:#7B3FC4"></i><i style="top:58px;left:27px;width:8px;background:#0B6BCB"></i><i style="top:58px;left:38px;width:8px;background:#4F7A00"></i>'
           : '<i style="top:52px"></i><i style="top:60px"></i>';
-        return '<button type="button" class="mcd-fm' + (+k === modelo ? ' on' : '') + '" data-m="' + k + '" role="radio" aria-checked="' + (+k === modelo) + '"><span class="mcd-mini f' + k + '">' + mini + '</span><span><b>' + MODELOS[k].nombre + '</b><small>' + MODELOS[k].desc + '</small></span></button>';
+        if (esTeo) mini = k === '3' ? '<u></u>' : '<u></u><u></u>';
+        return '<button type="button" class="mcd-fm' + (+k === modelo ? ' on' : '') + '" data-m="' + k + '" role="radio" aria-checked="' + (+k === modelo) + '"><span class="mcd-mini ' + (esTeo ? 't' : 'f') + k + '">' + mini + '</span><span><b>' + MODS[k].nombre + '</b><small>' + MODS[k].desc + '</small></span></button>';
       }).join('') + '</div>';
+      // Portada (solo cuadernillo y digital): salen las que le quedan bien a este tema
+      if (esTeo) {
+        var PS = MCTeoriaPDF.portadas(doc), pSel = +(leer(K_MODELO + '_portada') || 0); if (PS.indexOf(pSel) < 0) pSel = PS[0];
+        var DIB = { 1: '<rect x="2" y="2" width="34" height="27" rx="3" fill="#16A82B"/><circle cx="26" cy="22" r="8" fill="#4B2E2B"/><circle cx="23.500" cy="21" r="2" fill="#C5F209"/><circle cx="28.500" cy="21" r="2" fill="#C5F209"/><path d="M5 9h14M5 14h9" stroke="#fff" stroke-width="3"/><path d="M4 37h13M4 42h13M21 37h13M21 42h13" stroke="#C3CBD6" stroke-width="2"/>',
+          2: '<rect x="2" y="2" width="22" height="18" rx="2.500" fill="#4B4FC4"/><circle cx="13" cy="11" r="6" fill="#B07BFF"/><rect x="26" y="2" width="10" height="8" rx="2" fill="#FFC21A"/><rect x="26" y="12" width="10" height="8" rx="2" fill="#6DBB3A"/><rect x="2" y="22" width="34" height="11" rx="2" fill="#1CB0F6"/><rect x="5" y="25" width="28" height="13" rx="2.500" fill="#fff" stroke="#16A82B"/><path d="M8 31h13" stroke="#1B2A4A" stroke-width="3"/><path d="M4 42h13M21 42h13" stroke="#C3CBD6" stroke-width="2"/>',
+          3: '<path d="M2 5a3 3 0 013-3h28a3 3 0 013 3v9L2 26z" fill="#16A82B"/><path d="M2 28l34-12v26a3 3 0 01-3 3H5a3 3 0 01-3-3z" fill="#C2570C"/><path d="M6 8h13M19 32h13" stroke="#fff" stroke-width="3"/><circle cx="29" cy="9" r="4" fill="#fff"/><circle cx="10" cy="36" r="4" fill="#fff"/>' };
+        if (PS.length > 1) fms += '<div class="mcd-ports"' + (modelo === 3 ? ' hidden' : '') + '><div class="mcd-sec">Portada</div><div class="mcd-fms' + (PS.length > 2 ? ' tres' : '') + '" role="radiogroup" aria-label="Portada del PDF">' + PS.slice().sort().map(function (k) {
+          return '<button type="button" class="mcd-fm mcd-pt' + (k === pSel ? ' on' : '') + '" data-p="' + k + '" role="radio" aria-checked="' + (k === pSel) + '"><svg viewBox="0 0 38 54" aria-hidden="true"><rect width="38" height="54" fill="#fff"/>' + DIB[k] + '<rect x="2" y="47" width="34" height="5" rx="1.500" fill="none" stroke="#16A82B"/></svg><span><b>' + MCTeoriaPDF.PORTADAS[k].nombre + '</b></span></button>';
+        }).join('') + '</div></div>';
+      }
       var cupo = e.quedan_dia == null ? '' : '<div class="mcd-cupo"><span>' + Array.from({ length: Math.min(e.limite_dia, 20) }, function (_, i) { return '<i' + (i < e.usadas_dia ? ' class="usado"' : '') + '></i>'; }).join('') + '</span>Te quedan ' + e.quedan_dia + ' de ' + e.limite_dia + ' hoy</div>';
       caja.innerHTML = cab(doc) + fms + (doc.formato === 'temas' ? ventanaTemas(doc) : '') + '<div class="mcd-sec">¿Qué incluye?</div>' +
         ops.map(function (o) { return '<div class="mcd-op' + (o[3] ? ' on' : '') + (o[4] ? ' fijo' : '') + '" data-k="' + o[0] + '" role="switch" aria-checked="' + !!o[3] + '" tabindex="0"><span class="tx"><b>' + o[1] + '</b><small>' + o[2] + '</small></span><span class="mcd-sw"></span></div>'; }).join('') +
@@ -1889,27 +1911,29 @@
         caja.appendChild(izq); caja.appendChild(der); caja.classList.add('mcd-dos');
       })();
       Array.prototype.forEach.call(caja.querySelectorAll('.mcd-op:not(.fijo)'), function (o) {
-        var t = function () { var on = o.classList.toggle('on'); o.setAttribute('aria-checked', String(on)); };
+        var t = function () { var on = o.classList.toggle('on'); o.setAttribute('aria-checked', String(on)); if (o.dataset.k === 'regalo') caja.querySelector('.mcd-info span').textContent = on ? 'Sin nombre, correo ni N.º: solo dice modocachimbo.com. Es para imprimir y regalar.' : 'Lleva tu apodo y correo como marca de agua y un N.º único. Es solo para ti: no lo compartas.'; };
         o.addEventListener('click', t); o.addEventListener('keydown', function (ev) { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); t(); } });
       });
       Array.prototype.forEach.call(caja.querySelectorAll('.mcd-fm'), function (b) {
         b.addEventListener('click', function () {
-          Array.prototype.forEach.call(caja.querySelectorAll('.mcd-fm'), function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', String(x === b)); });
-          guardar(K_MODELO, b.dataset.m);
+          Array.prototype.forEach.call(b.parentNode.children, function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', String(x === b)); });
+          if (b.dataset.p) return guardar(K_MODELO + '_portada', b.dataset.p);
+          guardar(kMod, b.dataset.m);
+          var ps = caja.querySelector('.mcd-ports'); if (ps) ps.hidden = b.dataset.m === '3';
         });
       });
       if (doc.formato === 'temas') vivoTemas(caja, doc);
       if (e.quedan_dia === 0) caja.querySelector('.mcd-msg').innerHTML = '<div class="mcd-err">Ya usaste tus ' + e.limite_dia + ' descargas de hoy. Mañana tienes más.</div>';
       // Simulacro que ya descargaste: se puede volver a bajar gratis (supabase/200)
-      if (reg.tipo === 'simulacro') rpc('descarga_repetible', { p_tipo: 'simulacro', p_ref: doc.ref || location.pathname }).then(function (si) {
+      if (reg.tipo === 'simulacro' || reg.tipo === 'teoria') rpc('descarga_repetible', { p_tipo: reg.tipo, p_ref: doc.ref || location.pathname }).then(function (si) {
         if (si !== true) return;
         var go = caja.querySelector('.mcd-go'); if (go) go.disabled = false;
-        caja.querySelector('.mcd-msg').innerHTML = '<div class="mcd-ok">Ya descargaste este simulacro: puedes bajarlo otra vez <b>gratis</b>.</div>';
+        caja.querySelector('.mcd-msg').innerHTML = '<div class="mcd-ok">Ya descargaste ' + (esTeo ? 'esta teoría' : 'este simulacro') + ': puedes bajar' + (esTeo ? 'la otra vez, en cualquier formato,' : 'lo otra vez') + ' <b>gratis</b>.</div>';
       }, function () {});
       caja.querySelector('.mcd-go').addEventListener('click', function () {
         var op = {}; Array.prototype.forEach.call(caja.querySelectorAll('.mcd-op'), function (o) { op[o.dataset.k] = o.classList.contains('on'); });
         if (doc.formato === 'temas') { op.desde = +caja.querySelector('#mcdDesde').value; op.hasta = +caja.querySelector('#mcdHasta').value; }
-        var fm = caja.querySelector('.mcd-fm.on'); if (fm) op.modelo = +fm.dataset.m;
+        var fm = caja.querySelector('.mcd-fm.on[data-m]'), pt = caja.querySelector('.mcd-fm.on[data-p]'); if (fm) op.modelo = +fm.dataset.m; if (pt) op.portada = +pt.dataset.p;
         var btn = this, msg = caja.querySelector('.mcd-msg');
         btn.disabled = true; ocupado = true;
         msg.innerHTML = '<div class="mcd-barra"><i></i></div><div class="mcd-est">Registrando tu descarga…</div>';
@@ -1917,7 +1941,7 @@
         var equipoTxt = (function () { var u = navigator.userAgent || ''; return (/Android/i.test(u) ? 'Android' : /iPhone|iPad/i.test(u) ? 'iPhone/iPad' : /Windows/i.test(u) ? 'Windows' : /Mac/i.test(u) ? 'Mac' : 'Otro'); })();
         var num = null;   // N.º ya contado: si el PDF falla después, se devuelve (supabase/181)
         // Las librerías se bajan antes de contar la descarga: si no cargan, no se descuenta nada
-        prepararLibrerias().then(function () {
+        (esTeo ? MCTeoriaPDF.preparar(RAIZ) : prepararLibrerias()).then(function () {
           return rpc('pedir_descarga', { p: { tipo: reg.tipo, ref: doc.ref || location.pathname, titulo: doc.titulo, equipo: equipoTxt } });
         }).then(function (r) {
           if (!r || r.error) throw new Error((r && r.error) || 'No se pudo registrar la descarga.');
@@ -1932,11 +1956,11 @@
           return generar(doc, op, { apodo: r.apodo || 'Alumno', email: r.email || '', fecha: r.fecha || '', num: r.num }, function (i, n) {
             barra.style.width = Math.round(100 * i / n) + '%'; est.textContent = 'Armando la página ' + i + ' de ' + n + '…';
           }).then(function (res) {
-            var nombre = 'ModoCachimbo-' + slug(doc.titulo) + '-' + r.num + '.pdf';
+            var nombre = 'ModoCachimbo-' + slug(doc.titulo) + (esTeo ? '-' + slug(MODS[op.modelo].nombre) : '') + '-' + (op.regalo ? 'REGALO' : r.num) + '.pdf';
             res.pdf.save(nombre);
             num = null;
             ocupado = false; btn.disabled = false;
-            msg.innerHTML = '<div class="mcd-ok">¡Listo! Se descargó <b>' + esc(nombre) + '</b> (' + res.paginas + ' páginas). N.º ' + esc(r.num) + '.' + (r.repetida ? ' Volver a bajarlo no se descontó.' : r.quedan_dia != null ? ' Te quedan ' + r.quedan_dia + ' hoy.' : '') + '</div>';
+            msg.innerHTML = '<div class="mcd-ok">¡Listo! Se descargó <b>' + esc(nombre) + '</b> (' + res.paginas + ' páginas). N.º ' + esc(r.num) + '.' + (r.repetida ? ' Volver a bajarlo no se descontó.' : r.quedan_dia != null ? ' Te quedan ' + r.quedan_dia + ' hoy.' : '') + (esTeo && op.modelo === 1 ? '<br><b>Al imprimir:</b> A4 echado, por ambos lados y volteando por el <b>borde corto</b>. Luego dobla al medio.' : '') + '</div>';
           });
         }).catch(function (err) {
           var texto = esc(err && err.message || 'No se pudo descargar.');
@@ -2012,6 +2036,7 @@
       a.setAttribute('aria-label', 'Descargar en PDF');
       // Con sesión pero sin el código: directo a la pantalla del código (sin ventana previa)
       a.addEventListener('click', function (e) { e.preventDefault(); if (a.dataset.acc === 'no') hojaCodigo(reg); else abrir(reg); });
+      botones = botones.filter(function (b) { return b[0].isConnected; });   // en la teoría el botón se dibuja en cada vista
       botones.push([a, l.texto || 'PDF']); pintarCandado(a, l.texto || 'PDF');
       if (l.envolver) { var f = document.createElement('div'); f.className = 'mcd-fila'; f.appendChild(a); a = f; }
       l.padre.insertBefore(a, l.antes || null);
@@ -2053,6 +2078,24 @@
       }
     });
   });
+  // Teoría interactiva: teoria.html deja window.MCTeoriaPag y avisa cada vez que dibuja una vista (el botón va en su barra de arriba)
+  if (archivo === 'teoria.html') {
+    var ponerTeoria = function () {
+      if (!window.MCTeoriaPag) return;
+      registrar({
+        tipo: 'teoria', area: AREA_DE[MCTeoriaPag.curso],
+        lugar: function () { var t = document.querySelector('.top'); return t && { padre: t, antes: t.querySelector('.home'), solo: true, clase: 'mcd-solo pdf-teo', texto: 'PDF' }; },
+        datos: function () {
+          return (window.MCTeoriaPDF ? Promise.resolve() : cargarJs(RAIZ + 'assets/teoria-pdf.js?v=1')).then(function () {
+            var t = MCTeoriaPag.documento(), c = MCTeoriaPag.curso, nom = NOM_CURSO[c] || 'Teoría', ts = {};
+            t.partes.forEach(function (p) { ts[p.ti] = 1; }); t.temas = Object.keys(ts).length;
+            return Object.assign(t, { formato: 'teoria', tipo: 'teoria', area: AREA_DE[c] || 'general', curso: nom, subtitulo: nom + ' · Teoría' });
+          });
+        }
+      });
+    };
+    document.addEventListener('mc:teoria-vista', ponerTeoria); ponerTeoria();
+  }
   // Exámenes pasados: ver.html (window.MC_TEMA con examen: true). Se agrupan por área y asignatura
   if (archivo === 'ver.html' && ruta[ruta.length - 3] === 'examenes') {
     registrar({
