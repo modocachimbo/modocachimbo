@@ -43,7 +43,7 @@
       while ((m = re.exec(texto))) l.push([m[1], url]);
       re = /(?:src|href)="(https:\/\/(?:fonts\.googleapis\.com\/css2\?|cdn\.jsdelivr\.net\/npm\/katex@)[^"]+)"/g;
       while ((m = re.exec(texto))) l.push([m[1].replace(/&amp;/g, '&'), url]);
-      re = /['"]((?:assets)\/[\w\-\/.]+\.(?:js|css|webp|png|svg|json)(?:\?v=\d+)?)['"]/g;
+      re = /['"]((?:assets)\/[\w\-\/.]+\.(?:js|css|webp|png|svg|json|bin)(?:\?v=\d+)?)['"]/g;
       while ((m = re.exec(texto))) l.push([m[1], RAIZ]);
       // Célula: las ilustraciones de cada organela (detalle-<id>.webp) se arman en el código
       if (/assets\/laboratorio\/detalle-/.test(texto)) {
