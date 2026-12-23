@@ -1,0 +1,24 @@
+# Dibujos nuevos
+
+Todos están en `assets/teoria-laminas.js` (SVG hecho con código, sin imágenes). Busca una lámina parecida y copia su estructura; no leas el archivo entero, es largo.
+
+**Lámina con partes** (`[LÁMINA] nombre`)
+1. En `teoria-laminas.js`, agrega una función a `LAM` que recibe los nombres `N` y devuelve `svg(dibujo, alto, 'descripción')`. El ancho siempre es 440.
+2. Señala cada parte con `L(N, k, x, y, px, py)`: k = número de parte desde 0, (x, y) = centro del rótulo, (px, py) = punto señalado.
+3. Agrega el nombre a `LAMINAS` en `assets/teoria.js`.
+
+**Dibujo de acompañamiento** (`[FIGURA] nombre`): igual, sin partes, y el nombre va en `FIGURAS`.
+
+**Portada del PDF:** si la lámina es bonita, agrégala a `FOCO` en `assets/teoria-pdf.js` para que salga en el mural.
+
+Ayudas que ya hay: `T` texto, `C` círculo, `E` elipse, `R` rectángulo, `D` trazo, `G` grupo, `esfera`, `bola`, `tubo`, `hoja`, `HX3`, `mol`, `agua`, `flecha`, `punta`.
+
+## Estilo aprobado
+- **Muy elaborado**, aunque tome más tiempo: la teoría se arma una sola vez. Modelos: `planta`, `celula`, `digestion`, `membrana`, `reacciones`.
+- Degradados radiales con luz arriba a la izquierda, sombras, estructuras internas reales y lupa con el detalle microscópico.
+- Colores fijos: glucosa azul, fructosa naranja, galactosa rosa; oxígeno rojo, hidrógeno blanco.
+- Enlaces: el α sale por abajo y el β va cruzado, con el agua saliendo.
+- Sin filtros SVG: pesan en el celular.
+- Los rótulos no tapan el dibujo ni otras letras, y cada línea llega a la parte exacta que nombra.
+- La letra es siempre Nunito.
+- Las láminas llevan fondo oscuro en ambos modos; lo demás del modo claro va solo con `html[data-modo="claro"]`, sin tocar el oscuro.

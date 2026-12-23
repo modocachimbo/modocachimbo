@@ -1,0 +1,699 @@
+[TEMA] Lípidos
+[PARTE] Lípidos: concepto, funciones y clasificación
+[DEFINICIÓN] Lípidos
+ORIGEN: Del griego lipos, «grasa».
+Biomoléculas orgánicas **insolubles en agua**. Son la ==reserva de energía a largo plazo==.
+
+[CONCEPTO] Características
+- Son ==ternarios==: **C, H y O** (poco O).
+-- Algunos llevan **P** y **N** (fosfolípidos).
+- ==Apolares== o hidrofóbicos: no se mezclan con el agua.
+- Solubles en **solventes orgánicos**.
+-- Éter, cloroformo, benceno, acetona.
+- Menos densos que el agua: ==flotan==.
+- Untuosos al tacto y con brillo.
+- **No son polímeros**: no repiten unidades.
+- La célula los fabrica en el ==REL== (retículo liso).
+
+[FIGURA] lipagua
+El aceite flota: es apolar y menos denso.
+
+[TARJETAS] Funciones
+Energética | reserva a ==largo plazo==: 1 g da ==9 kcal== (o 9,3), el doble que un glúcido
+Estructural | fosfolípidos y colesterol de membranas
+Electroaislante | la mielina de las neuronas
+Termoaislante | la grasa bajo la piel guarda el calor
+Protectora | ceras: cutina de las hojas
+Hormonal | esteroides: testosterona, estrógenos
+Vitamínica | vitaminas A, D, E y K
+
+[CONCEPTO] Componentes
+- ==Alcohol:== la parte con grupos –OH.
+-- **Glicerol** (3 C): triglicéridos y fosfolípidos.
+-- **Esfingosina** (18 C): esfingolípidos.
+-- **Miricilo** (30 C): cera de abeja.
+- ==Ácido graso:== cadena de C e H con un **carboxilo**.
+-- Suele tener de **12 a 24 C** y deriva del **acetilo** (2 C).
+
+[LÁMINA] componentes
+Alcohol | glicerol, esfingosina o miricilo
+Ácido graso | se une por su cabeza –COOH
+Carboxilo | –COOH: se une al –OH del alcohol
+
+[CONCEPTO] Formación del enlace éster
+- ==Esterificación:== **forma** el enlace éster.
+-- Une el –OH del alcohol con el –COOH del ácido graso.
+-- Glicerol + 3 ácidos grasos → triglicérido + **3 aguas**.
+- ==Saponificación:== lo contrario, **rompe** el enlace con una base.
+-- Triglicérido + 3 NaOH → **3 jabones** + glicerol.
+-- Con **NaOH** sale jabón sólido; con **KOH**, jabón blando.
+
+[LÁMINA] reacciones
+Esterificación | se unen y ==sale agua==
+Enlace éster | une el glicerol con cada ácido graso
+Agua | salen 3: una por cada enlace
+Saponificación | la base NaOH ==rompe== los 3 enlaces
+Jabón | ácido graso + sodio: es una sal
+Glicerol | queda libre, con sus 3 –OH
+
+[MAPA] Lípidos · Clasificación
+Simples | solo C, H y O | Triglicéridos: grasas / aceites; Ceras (céridos): cera de abeja / lanolina / cutina y suberina / cerumen | | Saponificables · con ácidos grasos: forman jabón
+Complejos | llevan P, N o glúcidos | Fosfolípidos: lecitina / cefalina / esfingomielina; Glucolípidos: cerebrósidos / gangliósidos | | Saponificables · con ácidos grasos: forman jabón
+Derivados | no se unen a ácidos grasos | Esteroides: colesterol / hormonas sexuales / cortisol / ácidos biliares / vitamina D; Terpenos: mentol / carotenos / vitaminas A, E y K; Eicosanoides: prostaglandinas | | Insaponificables · no forman jabón
+
+[ENGANCHE] ¿Por qué el aceite no se mezcla con el agua aunque lo agites fuerte?
+A) Porque el aceite es más pesado que el agua
+B) Porque el aceite es apolar y el agua es polar
+C) Porque el agua está más fría
+CLAVE: B
+POR QUÉ: Lo polar se junta con lo polar. Los lípidos son apolares y además menos densos: flotan en otra capa.
+
+[VF]
+V: Un gramo de lípido da unas 9 kcal. | Más del doble que un glúcido (4 kcal).
+F: Los lípidos se disuelven bien en agua. | Son apolares: se disuelven en éter o cloroformo.
+V: Los esteroides son insaponificables. | No tienen ácidos grasos.
+
+[ENTENDISTE] Relaciona cada lípido con su función: / 1. Mielina / 2. Triglicéridos / 3. Ceras / 4. Estrógenos / a. Hormonal · b. Electroaislante · c. Termoaislante · d. Protectora
+NIVEL: intermedio
+A) 1c, 2b, 3d, 4a
+B) 1b, 2d, 3c, 4a
+C) 1b, 2c, 3d, 4a
+D) 1a, 2c, 3d, 4b
+E) 1b, 2c, 3a, 4d
+CLAVE: C
+POR QUÉ: La mielina aísla el impulso eléctrico; la grasa, el calor. Las ceras protegen y los estrógenos son hormonas.
+
+[ENTENDISTE] Un plato tiene 20 g de lípidos y 30 g de glúcidos. ¿Cuántas kcal aporta en total?
+NIVEL: intermedio
+A) 300
+B) 200
+C) 350
+D) 450
+E) 120
+CLAVE: A
+POR QUÉ: 20 × 9 = 180 y 30 × 4 = 120. Total: 300 kcal.
+
+[ENTENDISTE] Un ave migratoria guarda grasa y no glucógeno para su viaje. ¿Cuál es la mejor razón?
+NIVEL: avanzado
+A) La grasa se quema sin oxígeno
+B) El glucógeno no da energía
+C) La grasa se disuelve en la sangre
+D) El glucógeno es apolar
+E) La grasa da más kcal por gramo y se guarda sin agua
+CLAVE: E
+POR QUÉ: Un gramo de grasa da más del doble y el glucógeno retiene agua: con grasa el ave lleva la misma energía con menos peso.
+
+[ENTENDISTE] Una sustancia no se disuelve en agua, sí en cloroformo, y con NaOH no forma jabón. ¿Cuál puede ser?
+NIVEL: avanzado
+A) Triglicérido
+B) Colesterol
+C) Cera de abeja
+D) Lecitina
+E) Glucosa
+CLAVE: B
+POR QUÉ: Es un lípido (soluble en cloroformo) insaponificable, sin ácidos grasos: un esteroide como el colesterol.
+
+[PARTE] Ácidos grasos
+[CONCEPTO] Ácidos grasos
+- Cadena larga de **C e H** + un grupo ==carboxilo== (–COOH).
+- Casi siempre con número **par** de carbonos.
+- Son ==anfipáticos==:
+-- Cabeza polar (–COOH): ama el agua.
+-- Cola apolar (cadena): rechaza el agua.
+
+[FIGURA] cabezacola
+Una molécula con dos caras.
+
+[COMPARA] Tipos: Saturados vs Insaturados
+**Sin** dobles enlaces | **Con** dobles enlaces
+Cadena **recta** | Cadena **doblada**
+**Sólidos** a temperatura ambiente | **Líquidos** a temperatura ambiente
+Origen animal | Origen vegetal
+Palmítico, esteárico | Oleico, linoleico, linolénico
+
+[LÁMINA] grasos
+Saturado | recto: se apilan y queda **sólido** (mantequilla)
+Cis | natural: se **dobla** y queda **líquido** (aceite)
+Trans | artificial: sigue **recto** y queda sólido
+Carboxilo | –COOH: la cabeza polar
+Doble enlace | C=C: solo en los insaturados
+
+[CONCEPTO] Punto de fusión
+- **Sube** con cadenas más ==largas==.
+- **Baja** con más ==dobles enlaces==.
+-- Por eso la mantequilla es sólida y el aceite, líquido.
+
+[CONCEPTO] Cis y trans
+- **Cis:** los H al mismo lado. Es la forma natural.
+- **Trans:** los H a lados opuestos.
+-- Aparecen al **hidrogenar** aceites (margarinas).
+-- Suben el LDL y bajan el HDL: dañan el corazón.
+
+[DATO] En el Perú las grasas trans industriales están **prohibidas desde julio de 2021**. Antes había que poner «Contiene grasas trans: evitar su consumo».
+
+[GLOSARIO] Ácidos grasos que caen
+Palmítico | saturado de 16 C
+Esteárico | saturado de 18 C
+Oleico | 18 C, 1 doble enlace (ω-9): aceite de oliva, palta
+Linoleico | 18 C, 2 dobles enlaces (ω-6): esencial
+Linolénico | 18 C, 3 dobles enlaces (ω-3): esencial
+Araquidónico | 20 C, 4 dobles enlaces: hace eicosanoides
+
+[NEMOTECNIA] Los tres de 18 carbonos
+FRASE: Suben 1, 2, 3 y bajan 9, 6, 3
+O | Oleico | 1 doble enlace · **ω-9**
+LEI | Linoleico | 2 dobles enlaces · **ω-6**
+LÉN | Linolénico | 3 dobles enlaces · **ω-3**
+
+[CONCEPTO] Ácidos grasos esenciales
+- **No los fabricamos**: vienen de la dieta.
+- ==Linoleico== (ω-6): maíz, girasol.
+- ==Linolénico== (ω-3): sacha inchi, chía, linaza.
+
+[FIGURA] omega
+Comida con omega-3.
+
+[CONCEPTO] Cómo limpia el jabón
+- El jabón es ==anfipático==.
+-- **Cola:** se mete en la grasa.
+-- **Cabeza:** mira al agua.
+- En agua forma ==micelas==: colas adentro, cabezas afuera.
+- La grasa queda encerrada y el agua se la lleva.
+
+[FIGURA] jabon
+**Micela:** así el jabón saca la grasa.
+
+[ENTENDISTE] ¿Qué ácido graso es esencial?
+A) Palmítico
+B) Esteárico
+C) Linoleico
+D) Oleico
+CLAVE: C
+POR QUÉ: El linoleico y el linolénico no los fabricamos: deben venir de la dieta.
+
+[VF]
+V: Los ácidos grasos insaturados tienen dobles enlaces. | Por eso su cadena se dobla.
+F: La saponificación forma glicerol y azúcar. | Forma jabón (y glicerol si parte de una grasa).
+V: Los ácidos grasos son anfipáticos. | Cabeza polar y cola apolar.
+
+[ENTENDISTE] Ordena de mayor a menor punto de fusión estos ácidos de 18 C: / 1. Linoleico / 2. Esteárico / 3. Oleico
+NIVEL: intermedio
+A) 1, 2, 3
+B) 2, 1, 3
+C) 3, 2, 1
+D) 2, 3, 1
+E) 1, 3, 2
+CLAVE: D
+POR QUÉ: A más dobles enlaces, menor punto de fusión: esteárico (0), oleico (1) y linoleico (2).
+
+[ENTENDISTE] Un ácido graso tiene 18 C, tres dobles enlaces y no lo fabricamos. ¿Cuál es?
+NIVEL: intermedio
+A) Linolénico (ω-3)
+B) Oleico (ω-9)
+C) Linoleico (ω-6)
+D) Palmítico
+E) Araquidónico
+CLAVE: A
+POR QUÉ: Tres dobles enlaces y esencial: linolénico, un omega-3.
+
+[ENTENDISTE] El oleico (cis) y su forma trans tienen los mismos átomos, pero solo el trans es sólido a temperatura ambiente. ¿Por qué?
+NIVEL: avanzado
+A) El trans tiene más carbonos
+B) El trans perdió su carboxilo
+C) El cis no tiene doble enlace
+D) El trans es recto y sus cadenas se apilan mejor
+E) El trans es polar
+CLAVE: D
+POR QUÉ: El cis se dobla y no se apila bien. El trans queda recto, como un saturado.
+
+[ENTENDISTE] El agua sola no saca la grasa de un plato, pero con jabón sí. ¿Qué hace el jabón?
+NIVEL: avanzado
+A) Convierte la grasa en azúcar
+B) La encierra en micelas: colas en la grasa, cabezas al agua
+C) Vuelve apolar al agua
+D) Rompe la grasa en isoprenos
+E) Evapora la grasa
+CLAVE: B
+POR QUÉ: El jabón es anfipático: sus colas atrapan la grasa y sus cabezas la dejan irse con el agua.
+
+[PARTE] Lípidos simples: acilglicéridos y ceras
+[CONCEPTO] Acilglicéridos
+- ==Glicerol== + 1, 2 o 3 ácidos grasos.
+-- Monoglicérido, diglicérido, ==triglicérido==.
+- Unidos por enlaces **éster**.
+- Son las **grasas neutras**: la reserva de energía.
+- Se guardan en los ==adipocitos== (tejido adiposo).
+- También **abrigan** y amortiguan golpes.
+
+[LÁMINA] adipocito
+Tejido adiposo | muchos adipocitos con vasos de sangre
+Adipocito | la célula que guarda grasa
+Gota de grasa | ocupa casi toda la célula
+Núcleo | queda empujado al borde
+Triglicérido | glicerol + 3 ácidos grasos
+Enlace éster | une el glicerol con cada ácido graso
+
+[COMPARA] Triglicéridos: Grasas vs Aceites
+**Sólidas** (sebos) | **Líquidos**
+Ácidos grasos ==saturados== | Ácidos grasos ==insaturados==
+Origen animal | Origen vegetal
+Manteca, mantequilla | Oliva, maíz, girasol
+
+[OJO] Hay excepciones: el **aceite de pescado** es animal pero líquido, y el **aceite de coco** es vegetal pero sólido.
+
+[DATO] El camello guarda **grasa** en la joroba: al quemarla también obtiene **agua metabólica**.
+
+[CONCEPTO] Ceras (céridos)
+- Ácido graso + ==alcohol de cadena larga==.
+- **Totalmente insolubles**: ==impermeabilizan== y protegen.
+- Sólidas y blandas al calor.
+- La de abeja es el ==palmitato de miricilo==.
+
+[LÁMINA] ceras
+De abeja | palmitato de miricilo: el panal
+Lanolina | lana de oveja
+Cerumen | protege el oído
+Cutina | cutícula de las hojas: evita que pierdan agua
+Suberina | corcho de los tallos
+Espermaceti | cabeza del cachalote
+
+[NEMOTECNIA] Las seis ceras
+FRASE: PALA CUSU CERES
+PA | Palmitato de miricilo | panal de abeja
+LA | Lanolina | lana de oveja
+CU | Cutina | hojas
+SU | Suberina | corcho
+CER | Cerumen | oído
+ES | Espermaceti | cachalote
+
+[ENTENDISTE] Las abejas producen un tipo de lípido que utilizan para construir sus panales. Esta sustancia es duradera y les permite almacenar miel y polen. ¿A qué clase de lípido pertenece dicha sustancia, y cuál es una de sus funciones biológicas más relevantes?
+FUENTE: CPU 2026-II
+A) Triglicéridos, función de reserva energética.
+B) Fosfolípidos, función estructural en membranas.
+C) Esteroides, función reguladora hormonal.
+D) Terpenos, función pigmentaria y aromática.
+E) Ceras, función protectora y estructural.
+CLAVE: E
+POR QUÉ: La cera de abeja es una cera: insoluble, protectora y estructural.
+
+[ENTENDISTE] En un laboratorio, la muestra A al hidrolizarse libera monosacáridos de seis carbonos; la muestra B, tratada con lipasas, libera glicerol y ácidos grasos. ¿Qué biomoléculas son A y B, respectivamente?
+FUENTE: CPU 2026-II
+A) Lípido y glúcido.
+B) Glúcido y proteína.
+C) Proteína y lípido.
+D) Ácido nucleico y glúcido.
+E) Glúcido y lípido.
+CLAVE: E
+POR QUÉ: Hexosas = glúcido (A). Glicerol + ácidos grasos = triglicérido, un lípido (B).
+
+[ENTENDISTE] Al formarse un triglicérido, ¿qué se une y cuánta agua sale?
+NIVEL: intermedio
+A) 3 gliceroles + 1 ácido graso; 1 H₂O
+B) 1 glicerol + 2 ácidos grasos; 2 H₂O
+C) 1 glicerol + 3 ácidos grasos; 3 H₂O
+D) 1 esfingosina + 3 ácidos grasos; 3 H₂O
+E) 1 glicerol + 3 ácidos grasos; 1 H₂O
+CLAVE: C
+POR QUÉ: Se forman 3 enlaces éster y cada uno libera un agua.
+
+[ENTENDISTE] Relaciona cada cera con su lugar: / 1. Lanolina / 2. Suberina / 3. Cutina / 4. Cerumen / a. Oído · b. Corcho · c. Lana · d. Hojas
+NIVEL: intermedio
+A) 1c, 2d, 3b, 4a
+B) 1a, 2b, 3d, 4c
+C) 1d, 2b, 3c, 4a
+D) 1c, 2a, 3d, 4b
+E) 1c, 2b, 3d, 4a
+CLAVE: E
+POR QUÉ: Lanolina: lana. Suberina: corcho. Cutina: cutícula de las hojas. Cerumen: oído.
+
+[ENTENDISTE] ¿Qué se obtiene al saponificar por completo 1 triglicérido con NaOH?
+NIVEL: avanzado
+A) 1 jabón y 3 gliceroles
+B) 3 jabones y 1 glicerol, con 3 NaOH
+C) 3 jabones y 1 glicerol, con 1 NaOH
+D) 3 ácidos grasos y 3 aguas
+E) 1 cera y 1 glicerol
+CLAVE: B
+POR QUÉ: Hay 3 enlaces éster: cada uno gasta 1 NaOH y da 1 jabón. Queda libre 1 glicerol.
+
+[ENTENDISTE] El aceite de coco es vegetal, pero se pone sólido en un día frío. ¿Qué indica sobre su composición?
+NIVEL: avanzado
+A) Tiene sobre todo ácidos grasos saturados
+B) Tiene mucho linolénico
+C) Es una cera
+D) No tiene glicerol
+E) Tiene colesterol
+CLAVE: A
+POR QUÉ: Los saturados son rectos, se apilan y se vuelven sólidos con facilidad.
+
+[PARTE] Lípidos complejos: los de la membrana
+[CONCEPTO] Fosfolípidos (fosfoglicéridos)
+- Glicerol + **2 ácidos grasos** + ==fosfato== + aminoalcohol.
+- Son ==anfipáticos==:
+-- Cabeza polar: fosfato.
+-- Dos colas apolares: ácidos grasos.
+- En agua forman la ==bicapa lipídica==: la base de la membrana.
+
+[LÁMINA] membrana
+Cabeza polar | fosfato y aminoalcohol: ==ama el agua==
+Colas apolares | ácidos grasos: ==rechazan el agua==
+Colesterol | regula la fluidez de la membrana
+Proteína | deja pasar sustancias
+Glucocálix | azúcares por fuera: reconocimiento
+Fosfolípido | una cola suele ir doblada (cis)
+
+[TARJETAS] Fosfolípidos que caen
+Lecitina | fosfatidilcolina: abunda en los tejidos y la yema de huevo
+Cefalina | fosfatidiletanolamina: tejido nervioso y plaquetas
+Cardiolipina | membrana ==interna== de la mitocondria
+Surfactante | lecitina del pulmón: evita que el alvéolo colapse
+
+[CASO] El bebé que nació antes de tiempo
+Un bebé nace a las 28 semanas. Respira muy rápido, se le hunde el pecho y se pone morado.
+PREGUNTA: ¿Qué lípido le falta y para qué sirve?
+RESPUESTA: Le falta ==surfactante== pulmonar. Es el **síndrome de dificultad respiratoria**.
+- El surfactante es rico en **lecitina**, un fosfolípido.
+- Baja la tensión superficial: el **alvéolo** no se cierra al botar el aire.
+- El pulmón fabrica suficiente recién hacia las **34 a 36 semanas**.
+- Le ponen surfactante en el pulmón y le dan oxígeno.
+
+[CONCEPTO] Esfingolípidos
+- Base: **esfingosina** (aminoalcohol) en vez de glicerol.
+- Esfingosina + ácido graso = ==ceramida==.
+- **Esfingomielina:** forma la ==vaina de mielina==.
+-- Aísla los axones: el impulso viaja más rápido.
+- La **ceramida** también protege la piel y el pelo.
+
+[LÁMINA] mielina
+Soma | el cuerpo de la neurona
+Axón | lleva el impulso
+Vaina de mielina | rica en ==esfingomielina==: aísla
+Nodo de Ranvier | espacio sin mielina: el impulso salta
+Capas de membrana | una célula se enrolla muchas veces
+
+[CASO] Marco ve borroso y siente hormigueo
+Marco tiene 26 años. Ve borroso de un ojo, siente hormigueo en las piernas y se cansa mucho. Sus músculos y sus ojos están sanos.
+PREGUNTA: ¿Qué parte de la neurona se está dañando?
+RESPUESTA: La ==vaina de mielina==. Puede ser **esclerosis múltiple**.
+- Sus defensas atacan la **mielina** del cerebro y la médula.
+- Sin ese aislante, el impulso va **lento o se corta**.
+- Suele empezar entre los **20 y 40 años**.
+
+[CONCEPTO] Glucolípidos
+- Ceramida + **glúcidos**.
+- **Cerebrósidos:** ceramida + 1 osa.
+-- Tejido nervioso.
+- **Gangliósidos:** ceramida + oligosacárido.
+-- Sustancia gris; sirven como **receptores**.
+- Forman parte del ==glucocálix==.
+
+[FIGURA] glucolipido
+Una osa o varias: cambia el nombre.
+
+[ENTENDISTE] ¿Qué lípido forma la bicapa de la membrana celular?
+A) Triglicéridos
+B) Fosfolípidos
+C) Ceras
+D) Terpenos
+CLAVE: B
+POR QUÉ: Tienen cabeza polar y dos colas apolares: así forman la bicapa.
+
+[VF]
+V: Los fosfolípidos tienen fosfato. | Es su cabeza polar.
+F: La esfingomielina tiene glicerol. | Tiene esfingosina.
+V: Los gangliósidos son glucolípidos. | Ceramida + oligosacárido.
+
+[ENTENDISTE] ¿Qué fosfolípido es típico de la membrana interna de la mitocondria?
+NIVEL: intermedio
+A) Lecitina
+B) Cefalina
+C) Esfingomielina
+D) Ceramida
+E) Cardiolipina
+CLAVE: E
+POR QUÉ: La cardiolipina abunda en la membrana interna mitocondrial.
+
+[ENTENDISTE] Al hidrolizar un lípido se obtiene esfingosina, un ácido graso y una galactosa. ¿Qué era?
+NIVEL: intermedio
+A) Lecitina
+B) Gangliósido
+C) Triglicérido
+D) Cerebrósido
+E) Esfingomielina
+CLAVE: D
+POR QUÉ: Ceramida (esfingosina + ácido graso) + una sola osa = cerebrósido.
+
+[ENTENDISTE] En agua, un jabón (1 cola) forma micelas y un fosfolípido (2 colas) forma bicapas. ¿A qué se debe?
+NIVEL: avanzado
+A) El fosfolípido es apolar
+B) Con 2 colas es más ancho y encaja mejor lado a lado
+C) El jabón no tiene cabeza polar
+D) El fosfolípido no tiene colas
+E) El jabón tiene glicerol
+CLAVE: B
+POR QUÉ: Con una cola la molécula parece un cono y forma esferas. Con dos es casi un cilindro y forma láminas.
+
+[ENTENDISTE] Un pez de aguas muy frías tiene más ácidos grasos insaturados en sus membranas. ¿Para qué le sirve?
+NIVEL: avanzado
+A) Para que sus membranas sigan fluidas
+B) Para flotar
+C) Para fabricar glucosa
+D) Para que sus membranas sean rígidas
+E) Para eliminar el colesterol
+CLAVE: A
+POR QUÉ: Las colas dobladas no se juntan tanto: así la membrana no se endurece con el frío.
+
+[PARTE] Insaponificables: terpenos, esteroides y eicosanoides
+[CONCEPTO] Terpenos (isoprenoides)
+- Formados por unidades de ==isopreno== (5 C).
+- **Esencias:** mentol, limoneno.
+- **Pigmentos:** β-caroteno (naranja), xantófila (amarillo).
+- **Vitaminas:** ==A, E y K==.
+- **Fitol:** la cola de la clorofila.
+- **Caucho** natural.
+
+[FIGURA] terpenos
+Olores, colores y caucho.
+
+[CONCEPTO] Esteroides
+- Núcleo de 4 anillos: ==ciclopentanoperhidrofenantreno==.
+-- También llamado **esterano**.
+- 3 anillos de 6 C + 1 anillo de 5 C.
+
+[FIGURA] esteroide
+Los anillos A, B, C (6 C) y D (5 C).
+
+[LÁMINA] esteroides · Todo lo que sale del colesterol
+Colesterol | el ==precursor==; también va en la membrana animal
+H. sexuales | testosterona, estrógenos, progesterona
+Cortisol | hormona del estrés
+Sales biliares | emulsionan las grasas
+Vitamina D | se forma en la piel con luz UV
+Ecdisona | hormona de la muda en insectos
+
+[OJO] El **colesterol** solo está en células **animales**. Las plantas tienen **fitosteroles**.
+
+[CONCEPTO] Eicosanoides
+- Derivan del ==ácido araquidónico== (20 C).
+- **Prostaglandinas:** inflamación, fiebre y dolor.
+-- La ==aspirina== las bloquea.
+- **Tromboxanos:** coagulación.
+- **Leucotrienos:** alergias y asma.
+
+[FIGURA] aspirina
+La aspirina corta el paso a las prostaglandinas.
+
+[LÁMINA] vitaminas · Vitaminas que se disuelven en grasa
+Vitamina A | **retinol**: visión. Falta: ceguera nocturna
+Vitamina D | **calciferol**: absorbe calcio. Falta: raquitismo
+Vitamina E | **tocoferol**: antioxidante de las membranas
+Vitamina K | **fitomenadiona**: coagulación. Falta: hemorragias
+
+[NEMOTECNIA] Vitaminas liposolubles
+FRASE: KEDA: se ==queda== en la grasa
+K | Fitomenadiona | coagulación
+E | Tocoferol | antioxidante
+D | Calciferol | calcio y huesos
+A | Retinol | visión
+
+[ENTENDISTE] ¿Cuál es el núcleo de los esteroides?
+A) Isopreno
+B) Glicerol
+C) Ciclopentanoperhidrofenantreno
+D) Esfingosina
+CLAVE: C
+POR QUÉ: Es el núcleo de 4 anillos (esterano). El isopreno forma los terpenos.
+
+[VF]
+V: Las vitaminas A, E y K son terpenos. | Se forman con isopreno.
+F: Las plantas tienen colesterol. | Tienen fitosteroles.
+V: La aspirina bloquea las prostaglandinas. | Por eso baja la fiebre y el dolor.
+
+[ENTENDISTE] El β-caroteno tiene 40 carbonos. ¿Cuántas unidades de isopreno lo forman?
+NIVEL: intermedio
+A) 4
+B) 5
+C) 8
+D) 10
+E) 40
+CLAVE: C
+POR QUÉ: Cada isopreno tiene 5 C: 40 ÷ 5 = 8.
+
+[ENTENDISTE] Relaciona cada vitamina con su nombre: / 1. Vitamina A / 2. Vitamina D / 3. Vitamina E / 4. Vitamina K / a. Tocoferol · b. Retinol · c. Fitomenadiona · d. Calciferol
+NIVEL: intermedio
+A) 1b, 2d, 3a, 4c
+B) 1a, 2d, 3b, 4c
+C) 1b, 2c, 3a, 4d
+D) 1d, 2b, 3a, 4c
+E) 1b, 2a, 3d, 4c
+CLAVE: A
+POR QUÉ: A: retinol. D: calciferol. E: tocoferol. K: fitomenadiona.
+
+[ENTENDISTE] Un paciente con el conducto biliar tapado sangra con facilidad. ¿Cuál es la mejor explicación?
+NIVEL: avanzado
+A) Le falta vitamina C
+B) La bilis fabrica plaquetas
+C) Sin bilis hay más glucosa
+D) La bilis es un anticoagulante
+E) Sin bilis absorbe mal la vitamina K
+CLAVE: E
+POR QUÉ: La K es liposoluble: necesita bilis para absorberse. Sin K la sangre coagula mal.
+
+[ENTENDISTE] La aspirina baja la fiebre y el dolor. ¿En qué paso actúa?
+NIVEL: avanzado
+A) Destruye el colesterol
+B) Impide que el ácido araquidónico pase a prostaglandinas
+C) Elimina el ácido linoleico
+D) Bloquea la vitamina D
+E) Convierte las prostaglandinas en glucosa
+CLAVE: B
+POR QUÉ: Bloquea la enzima que convierte el araquidónico en prostaglandinas, que causan fiebre y dolor.
+
+[PARTE] Lípidos y salud
+[CONCEPTO] Digestión de los lípidos
+- **Bilis** (sales biliares): ==emulsiona== las grasas.
+-- Las parte en gotitas, no las digiere.
+- **Lipasa pancreática:** triglicéridos → ácidos grasos + glicerol.
+- Se absorben y viajan en **quilomicrones**.
+
+[LÁMINA] digegrasa
+Grasa | llega en gotas grandes
+Bilis | la hace el hígado: parte la grasa en gotitas
+Lipasa | la hace el páncreas: corta el triglicérido
+Vellosidad | absorbe los ácidos grasos
+Quilomicrón | lleva la grasa por la linfa
+
+[CASO] A Rosa le duele después del chicharrón
+Rosa tiene 42 años. Cada vez que come algo muy grasoso le da un dolor fuerte arriba y a la derecha de la barriga, que dura horas.
+PREGUNTA: ¿Qué órgano sospechas y qué tiene que ver la grasa?
+RESPUESTA: La ==vesícula biliar==, probablemente con **cálculos**.
+- La vesícula guarda la bilis que hace el hígado.
+- Con la comida grasosa se aprieta para soltarla.
+- Un **cálculo** tapa la salida y aparece el dolor.
+- Muchos cálculos se forman por exceso de ==colesterol== en la bilis.
+
+[CONCEPTO] Transporte en la sangre
+- Los lípidos no se disuelven en la sangre.
+- Viajan en ==lipoproteínas==:
+-- **Quilomicrones:** grasas de la dieta.
+-- **VLDL:** grasas hechas en el hígado.
+-- **LDL:** lleva colesterol a los tejidos.
+-- **HDL:** regresa el colesterol al hígado.
+
+[FIGURA] lipoprot
+De la más grande a la más pequeña.
+
+[COMPARA] Colesterol: LDL vs HDL
+«Colesterol ==malo==» | «Colesterol ==bueno==»
+Lleva colesterol a las arterias | Lo devuelve al hígado
+Alto = riesgo de **aterosclerosis** | Alto = **protege** el corazón
+Mejor **menos de 100** mg/dL | Mejor **60 o más** mg/dL
+
+[NEMOTECNIA] ¿Cuál es el bueno?
+FRASE: H de héroe, L de ladrón
+H | HDL | héroe: **limpia** las arterias
+L | LDL | ladrón: **tapa** las arterias
+
+[CONCEPTO] Enfermedades
+- **Aterosclerosis:** placas de grasa en las arterias.
+-- Puede causar infarto o derrame.
+- **Obesidad:** exceso de tejido adiposo.
+- **Hipercolesterolemia:** colesterol total de ==200 mg/dL== o más.
+
+[LÁMINA] arteria
+Arteria sana | la sangre pasa libre
+LDL | deja colesterol en la pared
+HDL | recoge colesterol y lo lleva al hígado
+Placa | grasa acumulada: estrecha el paso
+Coágulo | tapa la arteria: infarto o derrame
+
+[CASO] Don Julio y el dolor de pecho
+Don Julio tiene 58 años, fuma y come frituras casi a diario. Al subir escaleras le aprieta el pecho. Su análisis: LDL 190 y HDL 32 mg/dL.
+PREGUNTA: ¿Qué le pasa a sus arterias?
+RESPUESTA: Tienen ==aterosclerosis==: placas de grasa que las estrechan.
+- Su **LDL** está muy alto: deja colesterol en la pared.
+- Su **HDL** está bajo: casi no limpia.
+- Al esforzarse, al corazón le llega poco oxígeno: por eso duele.
+- Si un coágulo tapa la arteria, hay **infarto**.
+
+[CONCEPTO] Reconocer lípidos
+- **Sudán III:** tiñe las grasas de ==rojo anaranjado==.
+- Dejan **mancha translúcida** en el papel.
+- Con NaOH se **saponifican**: forman jabón.
+
+[FIGURA] sudan
+Dos pruebas fáciles para la grasa.
+
+[ENTENDISTE] ¿Qué lipoproteína se conoce como «colesterol bueno»?
+A) LDL
+B) HDL
+C) Quilomicrón
+D) VLDL
+CLAVE: B
+POR QUÉ: La HDL devuelve el colesterol al hígado y protege las arterias.
+
+[VF]
+V: El Sudán III tiñe los lípidos de rojo. | Es la prueba típica de grasas.
+F: La LDL protege contra la aterosclerosis. | Esa es la HDL; la LDL la favorece.
+V: Los quilomicrones llevan las grasas de la dieta. | Salen del intestino.
+
+[ENTENDISTE] Si falta bilis, la lipasa digiere mal las grasas. ¿Por qué?
+NIVEL: intermedio
+A) La bilis es la que corta el triglicérido
+B) La lipasa se vuelve bilis
+C) La grasa queda en gotas grandes y la lipasa alcanza poca superficie
+D) La grasa se vuelve soluble
+E) La bilis fabrica la lipasa
+CLAVE: C
+POR QUÉ: La bilis emulsiona: muchas gotitas dan más superficie para que la lipasa trabaje.
+
+[ENTENDISTE] Un alimento da Sudán III (+), lugol (–) y Fehling (+). ¿Qué contiene?
+NIVEL: intermedio
+A) Almidón y grasa
+B) Solo almidón
+C) Grasa y sacarosa
+D) Grasa y un azúcar reductor
+E) Solo proteínas
+CLAVE: D
+POR QUÉ: Sudán III: grasa. Lugol negativo: no hay almidón. Fehling positivo: hay azúcar reductor. Así sale la leche.
+
+[ENTENDISTE] Dos personas tienen colesterol total de 195 mg/dL: / Ana: LDL 145 y HDL 30 / Beto: LDL 100 y HDL 70 / ¿Quién tiene más riesgo en sus arterias?
+NIVEL: avanzado
+A) Ana: más LDL y menos HDL
+B) Beto: su HDL es muy alto
+C) Los dos igual: mismo total
+D) Ninguno: están bajo 200
+E) No se puede saber nada con LDL y HDL
+CLAVE: A
+POR QUÉ: El total es igual, pero Ana tiene mucho del que tapa y poco del que limpia.
+
+[ENTENDISTE] Una persona nace con pocos receptores de LDL en sus células. ¿Qué se espera?
+NIVEL: avanzado
+A) HDL muy alta y arterias limpias
+B) Falta total de colesterol en sangre
+C) Quilomicrones en la orina
+D) Diabetes tipo 1
+E) LDL muy alta en sangre desde joven
+CLAVE: E
+POR QUÉ: Sin receptores la LDL no entra a las células y se queda en la sangre: es la hipercolesterolemia familiar.
+

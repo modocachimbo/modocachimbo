@@ -201,3 +201,6 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 - 208: plan por 1 semana (periodo «semanal», 7 días) en Amatista y Leyenda (yape_plan_precio)
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
+
+## Claude (.claude/, no se publica en la web)
+- .claude/skills/crear-teoria/ — skill para crear la Teoría interactiva: SKILL.md (pasos y reglas) · referencias/ (formato del texto, dibujos) · ejemplos/ · scripts/armar.js (valida el texto, escribe <curso>/teoria/<código>.json y lo enlaza en Libros; --revisar solo valida) · scripts/captura.js (capturas PC/celular, claro/oscuro)

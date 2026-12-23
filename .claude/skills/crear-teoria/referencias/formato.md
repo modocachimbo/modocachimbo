@@ -1,0 +1,93 @@
+# Formato del texto
+
+Una marca al inicio de la línea; lo que sigue hasta la próxima marca es su contenido. Copiado de `assets/teoria.js` (2026-12-23): si tienes el repositorio, manda lo que diga ese archivo.
+
+```
+Cómo se escribe (una marca al inicio de la línea; lo que sigue
+hasta la próxima marca es su contenido):
+
+[PARTE] Título de la parte
+[ENGANCHE] Pregunta curiosa para antes de leer
+A) opción  B) opción  C) opción   (una por línea)
+CLAVE: B
+POR QUÉ: explicación que se muestra al final de la parte
+[TEMA] Nombre              → las partes siguientes son de otro tema (barra de otro color)
+[CONCEPTO] Título          → párrafos; «- » viñeta, «-- » sub-viñeta; **negrita**, ==resaltado==, $fórmula$
+[FÓRMULA] $E = \rho g V$   → la línea de abajo es la nota
+[TARJETAS] Título          → una por línea: Nombre | detalle
+[ÁRBOL] Raíz               → una rama por línea: Nombre | detalle
+[PASOS] Título             → un paso por línea
+[OJO] texto que cae en el examen
+[DATO] ¿Sabías que…?
+[GRÁFICO: tipo] … [/GRÁFICO]  (mismos gráficos que en las preguntas)
+[IMAGEN] https://…         → la línea de abajo es el pie
+[FIGURA] glucosa           → figuras animadas: glucosa, enlace, trigliceridos, fotosintesis, fischer, haworth, anomeros, reserva, estructural (si va justo después de un bloque, se pone al lado)
+[LABORATORIO] lab-celula   → botón al simulador; abajo, el texto
+[ENTENDISTE] pregunta + A) B) C) + CLAVE + POR QUÉ (y si quieres NIVEL: intermedio o avanzado)
+--- bloques del kit (2026-12) ---
+[DEFINICIÓN] Término        → ORIGEN: del griego… (opcional) y párrafos
+[COMPARA] Título: A vs B   → (título opcional) una fila por línea: izquierda | derecha
+[TABLA] Título             → filas con | ; la 1.ª es el encabezado
+[CIFRAS]                   → una por línea: 4 | kcal por gramo
+[TRUCO] CHONPS             → abajo, qué significa
+[GLOSARIO] Título          → tarjetas que giran: Término | definición
+[LÍNEA] Título             → línea de tiempo: 1532 | hecho
+[LÁMINA] planta · Título    → dibujo grande con sus partes señaladas; una por línea: Nombre | explicación (los nombres salen en el dibujo; dibujos en assets/teoria-laminas.js)
+[MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto) | grupo · detalle
+                             [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
+[NEMOTECNIA] Para qué sirve → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)
+[EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
+[FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato
+[CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: …
+[TEXTO] Título · autor     → fragmento para leer, con ==resaltado==
+[CASO] Título              → caso clínico o de la vida real: la historia; PREGUNTA: … (se piensa) y luego RESPUESTA: … con viñetas «- » (se destapa)
+[VF]                       → una por línea: V: enunciado | por qué  (o F:)
+```
+
+## Preguntas
+```
+[ENTENDISTE] ¿Qué enlace une dos glucosas en la maltosa?
+FUENTE: CPU 2025-I        ← solo si de verdad salió ahí
+NIVEL: intermedio         ← intermedio o avanzado; sin esta línea es básica
+A) β(1→4)
+B) α(1→4)
+CLAVE: B
+POR QUÉ: explicación corta.
+```
+De 2 a 5 opciones. En una pregunta de relacionar, separa las líneas con ` / `.
+
+## Láminas que ya existen (`[LÁMINA] nombre`)
+Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
+
+- `planta`: Luz solar, CO₂, Agua, Cloroplasto, Oxígeno, Glucosa
+- `celula`: Glucocálix, ADN, ARN, Glucógeno, Mitocondria, Glucosa
+- `osa`: Carbonilo, C quirales, Último quiral, Grupo –OH, Alcohol primario
+- `epimeros`: Manosa, Glucosa, Galactosa
+- `anillo`: O del anillo, C anomérico, –OH anomérico, C6, Borde grueso
+- `osas`: Glucosa, Fructosa, Galactosa, Ribosa, Desoxirribosa, Ribulosa
+- `disacaridos`: Maltosa, Lactosa, Sacarosa
+- `digestion`: Boca, Estómago, Páncreas, I. delgado, I. grueso
+- `almidon`: Papa, Amiloplasto, Amilosa, Amilopectina
+- `glucogeno`: Hígado, Músculo, Glucogenina, Ramas
+- `celulosa`: Pared celular, Fibra, Microfibrilla, β-glucosas, Puentes de H
+- `seres`: Planta, Hongo, Artrópodo, Bacteria
+- `glucemia`: Páncreas, Insulina, Célula, Glucagón, Hígado
+- `lactosa`: Lactosa, Lactasa, Se absorben, Bacterias, Sin lactosa
+- `grasos`: Saturado, Cis, Trans, Carboxilo, Doble enlace
+- `adipocito`: Tejido adiposo, Adipocito, Gota de grasa, Núcleo, Triglicérido, Enlace éster
+- `ceras`: De abeja, Lanolina, Cerumen, Cutina, Suberina, Espermaceti
+- `membrana`: Cabeza polar, Colas apolares, Colesterol, Proteína, Glucocálix, Fosfolípido
+- `mielina`: Soma, Axón, Vaina de mielina, Nodo de Ranvier, Capas de membrana
+- `esteroides`: Colesterol, H. sexuales, Cortisol, Sales biliares, Vitamina D, Ecdisona
+- `vitaminas`: Vitamina A, Vitamina D, Vitamina E, Vitamina K
+- `arteria`: Arteria sana, LDL, HDL, Placa, Coágulo
+- `digegrasa`: Grasa, Bilis, Lipasa, Vellosidad, Quilomicrón
+- `enlaces`: Alfa α(1→4), Beta β(1→4), C1, C4, Agua
+- `componentes`: Alcohol, Ácido graso, Carboxilo
+- `reacciones`: Esterificación, Enlace éster, Agua, Saponificación, Jabón, Glicerol
+
+## Figuras que ya existen (`[FIGURA] nombre`)
+`glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`
+
+## Simuladores para `[LABORATORIO]`
+`lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`
