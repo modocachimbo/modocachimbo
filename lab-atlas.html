@@ -21,23 +21,22 @@
 .plano.atl{position:relative;overflow:hidden}
 .atl canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .atl canvas:active{cursor:grabbing}.atl.lam canvas{cursor:pointer;touch-action:pan-y}
-.atl.lam{background:#F7EFE0}
 .vistas{position:absolute;z-index:3;left:50%;top:12px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:15px;background:rgba(14,10,34,.88);border:1px solid var(--borde)}
 .vistas button,.lados button{display:flex;align-items:center;gap:8px;height:40px;padding:0 15px;border-radius:11px;font:800 13.5px "Nunito";color:#B9AFD6;white-space:nowrap}
 .vistas button.on,.lados button.on{background:#D63A7F;color:#fff}
 .vistas svg,.herr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lados{position:absolute;z-index:3;left:50%;bottom:34px;transform:translateX(-50%);display:none;gap:4px;padding:3px;border-radius:13px;background:rgba(14,10,34,.88)}
+.lados{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);display:none;gap:4px;padding:3px;border-radius:13px;background:rgba(14,10,34,.88)}
 .lados button{height:34px;padding:0 13px;font-size:12.5px}.lam .lados{display:flex}
-.herr{position:absolute;z-index:3;right:12px;bottom:34px;display:flex;flex-direction:column;gap:8px}.lam .herr{display:none}
+.herr{position:absolute;z-index:3;right:12px;bottom:14px;display:flex;flex-direction:column;gap:8px}.lam .herr{display:none}
 .herr button{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(14,10,34,.88);border:1px solid var(--borde);color:#D8D0EE}
 .herr button.on{background:#D63A7F;color:#fff;border-color:#D63A7F}
-.nomb{position:absolute;z-index:2;left:50%;bottom:38px;transform:translateX(-50%);max-width:calc(100% - 140px);padding:9px 16px;border-radius:13px;background:#D63A7F;color:#fff;font:800 14.5px/1.2 "Sora";text-align:center;pointer-events:none}
+.nomb{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100% - 140px);padding:9px 16px;border-radius:13px;background:#D63A7F;color:#fff;font:800 14.5px/1.2 "Sora";text-align:center;pointer-events:none}
 .nomb:empty,.lam .nomb{display:none}
-.cred{position:absolute;z-index:2;left:14px;right:14px;bottom:9px;font:700 10.5px/1.3 "Nunito";color:#9A90B8}.cred a{color:inherit;text-decoration:underline}
-.lam .cred{color:#6B6355}
+.cred{margin:2px 4px 0;font:700 11px/1.45 "Nunito";color:var(--faint)}.cred a{color:inherit;text-decoration:underline}
 .et{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.plano.atl .et{display:none}.plano.atl.lam .et{display:block}
-.et text{font:800 12.5px "Nunito";fill:#3B2A1C;pointer-events:auto;cursor:pointer}.et text.on{fill:#B3205F}
-.et path{stroke:#B5476F;stroke-width:1.1;fill:none;opacity:.75}.et circle{fill:#B5476F}
+.et text{font:800 12.5px "Nunito";fill:#EDE7FA;pointer-events:auto;cursor:pointer}.et text.on{fill:#FF9CC8}
+.et path{stroke:#FF7DB4;stroke-width:1.1;fill:none;opacity:.7}.et circle{fill:#FF5C9F}
+html[data-modo="claro"] .et text{fill:#13322C}html[data-modo="claro"] .et text.on{fill:#B3205F}html[data-modo="claro"] .et path{stroke:#C2437A}html[data-modo="claro"] .et circle{fill:#C2266B}
 .carga{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:800 14px "Nunito";color:var(--dim);text-align:center;padding:20px}.carga[hidden]{display:none}
 .tira{display:grid;gap:7px;grid-template-columns:1fr 1fr}.tira.z{grid-template-columns:repeat(3,1fr)}
 .tira button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 8px;border-radius:12px;background:#0E0A22;border:1px solid var(--borde);font:800 12.5px/1.1 "Nunito";color:var(--dim);white-space:nowrap}
@@ -58,14 +57,12 @@ html.reto-on :is(.vistas,.nomb){display:none}
   .tira button{padding:0 13px;flex:1 0 auto}
 }
 @media (max-height:480px) and (orientation:landscape){.plano.atl{height:86vh;min-height:270px}}
-@media (max-width:500px){.et text{font-size:11px}.cred{font-size:9.5px}}
+@media (max-width:500px){.et text{font-size:11px}}
 html[data-modo="claro"] .ttl small,html[data-modo="claro"] .hu .t{color:#C2266B}
 html[data-modo="claro"] .preg{background:#FDEDF4;border-color:#F3B6D0}html[data-modo="claro"] .preg small{color:#C2266B}
-html[data-modo="claro"] .atl.lam{background:#F7EFE0}
 html[data-modo="claro"] :is(.vistas,.lados,.herr button){background:rgba(255,255,255,.95);border:1px solid #E2E4E8}
 html[data-modo="claro"] :is(.vistas,.lados,.herr) button:not(.on){color:#3D4F4A}
 html[data-modo="claro"] .herr button.on{background:#D63A7F;border-color:#D63A7F}
-html[data-modo="claro"] .cred{color:#5B6B67}
 html[data-modo="claro"] .tira button{background:#F3F4F6}html[data-modo="claro"] .tira button.on{background:#FDEDF4}
 html[data-modo="claro"] .hu .fila{border-color:#EDEFF1}html[data-modo="claro"] .hu .dato{background:#FDEDF4}html[data-modo="claro"] .hu .dato b{color:#C2266B}
 </style>
@@ -93,13 +90,13 @@ html[data-modo="claro"] .hu .fila{border-color:#EDEFF1}html[data-modo="claro"] .
       <div class="lados" id="lados"><button data-l="0">Frente</button><button data-l="90">Lado</button><button data-l="180">Espalda</button></div>
       <div class="herr"><button id="bSolo" aria-label="Ver solo este hueso" title="Ver solo este hueso"><svg><use href="#i-solo"/></svg></button><button id="bCen" aria-label="Volver a centrar" title="Volver a centrar"><svg><use href="#i-cen"/></svg></button></div>
       <div class="nomb" id="nomb" aria-live="polite"></div>
-      <div class="cred">Modelo adaptado de <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a> y BodyParts3D © DBCLS · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
       <div class="carga" id="carga">Cargando el esqueleto…</div>
     </div>
     <div class="ficha">
       <div class="caja control"><h3>Sistema</h3><div class="tira" id="sis"><button class="on"><i style="background:#E8D3A8"></i>Óseo</button><button data-p="Muscular"><i style="background:#FF5C5C"></i>Muscular <small>pronto</small></button><button data-p="Órganos"><i style="background:#FF9600"></i>Órganos <small>pronto</small></button><button data-p="Nervioso"><i style="background:#FFC800"></i>Nervioso <small>pronto</small></button></div>
         <h3 style="margin-top:12px">Zona</h3><div class="tira z" id="zonas"></div></div>
       <div class="caja hu" id="hu"></div>
+      <p class="cred">Modelo adaptado de <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a> y BodyParts3D © DBCLS · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
     </div>
   </div>
 </div>
@@ -116,7 +113,7 @@ html[data-modo="claro"] .hu .fila{border-color:#EDEFF1}html[data-modo="claro"] .
 /* Atlas humano: gratis para todos (sin MCLabPuerta). Huesos y textos: assets/laboratorio/atlas-datos.js */
 var son=MCLabComun('atlas'), A=window.MC_ATLAS, $=function(i){ return document.getElementById(i); }, pl=$('pl'), cv=$('cv'), et=$('et');
 var S={vista:'3d',zona:'',lado:0,sel:null,solo:false}, RETO=null, P=[], ro, esc3, cam, orb, cam2, rt, listo=false;
-var TOP=64, BOT=86;
+var TOP=64, BOT=66;
 function corto(){ return pl.clientWidth<500; }
 
 /* ===== cargar el modelo ===== */
@@ -146,7 +143,7 @@ function montar(b){
 /* ===== cámara y dibujo ===== */
 function enZona(m){ return !S.zona||m.userData.z===S.zona; }
 function cajaDe(l){ var c=new T3.Box3(); l.forEach(function(m){ c.union(m.userData.caja); }); return c; }
-function margen(){ return RETO?[20,30]:[TOP,BOT]; }
+function margen(){ return RETO?[20,20]:[TOP,BOT]; }
 var ulW=0, ulH=0;
 function medir(){ if(!listo) return; var w=pl.clientWidth,h=pl.clientHeight; if(!w||!h||(w===ulW&&h===ulH)) return; var camb=ulW&&Math.abs(h-ulH)<90&&w===ulW; ulW=w; ulH=h; ro.setSize(w,h,false); rt.setSize(Math.round(w/2),Math.round(h/2)); if(camb&&S.vista==='3d'){ lente(); pintar(); } else encuadrar(); }
 function lente(){ var w=pl.clientWidth,h=pl.clientHeight,k=margen(); cam.aspect=w/h; cam.setViewOffset(w,h,0,-(k[0]-k[1])/2,w,h); cam.updateProjectionMatrix(); }
