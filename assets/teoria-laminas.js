@@ -746,6 +746,8 @@
     return svg(s + T(220, 208, 'morado: la proteína', 13, '#CDB2FF'), 218, 'Quilomicrón, VLDL, LDL y HDL de mayor a menor tamaño');
   };
   // 1 enlace α(1→4) · 2 enlace β(1→4) · 3 carbono 1 · 4 carbono 4 · 5 agua que sale
+  // gota de agua que sale al unir dos moléculas (usa el degradado enW)
+  function agua(x, y) { return D('M' + x + ' ' + (y - 27) + 'C' + (x - 19) + ' ' + (y - 3) + ' ' + (x - 22) + ' ' + (y + 5) + ' ' + (x - 20) + ' ' + (y + 11) + 'C' + (x - 14) + ' ' + (y + 28) + ' ' + (x + 14) + ' ' + (y + 28) + ' ' + (x + 20) + ' ' + (y + 11) + 'C' + (x + 22) + ' ' + (y + 5) + ' ' + (x + 19) + ' ' + (y - 3) + ' ' + x + ' ' + (y - 27) + 'Z', 'url(#enW)', '#DDF4FF', 2) + D('M' + (x - 12) + ' ' + (y + 8) + 'q1 7 6 9', 0, '#fff', 2.5) + T(x, y + 11, 'H₂O', 14, '#fff'); }
   LAM.enlaces = function (N) {
     var s = '<defs>' + grad('enA', '#133F5E', '#0C1226') + grad('enB', '#4C1A3A', '#160D20') + grad('enG', '#7FD8FF', '#1583BE') + grad('enW', '#2FA9E8', '#0B4E80') + '</defs>';
     // glucosa en Haworth; palos: 1 = arriba, -1 = abajo
@@ -755,7 +757,6 @@
       o += D('M-28 -28V-44M54 0V-17M-54 0V-17M-54 0V17', 0, '#8FA3C8', 2.5) + D('M-28 -28H28L54 0L28 28H-28L-54 0Z', 'url(#enG)', '#0B4468', 3, ' fill-opacity=".9"') + D('M-54 0L-28 28H28L54 0', 0, '#07304C', 6.5) + D('M-24 -22H16', 0, '#fff', 3, ' stroke-opacity=".6"');
       return G('translate(' + x + ' ' + y + ')', o + T(0, 5, 'Glucosa', 13, '#06243A') + esfera(28, -28, 9.5, 'Sa') + T(28, -24, 'O', 11, '#fff') + esfera(54, 0, 7.5, 'Or') + esfera(-54, 0, 7.5, 'Na')) + T(x + 39, y + 5, '1', 13, '#06243A') + T(x - 39, y + 5, '4', 13, '#06243A');
     }
-    function agua(x, y) { return D('M' + x + ' ' + (y - 27) + 'C' + (x - 19) + ' ' + (y - 3) + ' ' + (x - 22) + ' ' + (y + 5) + ' ' + (x - 20) + ' ' + (y + 11) + 'C' + (x - 14) + ' ' + (y + 28) + ' ' + (x + 14) + ' ' + (y + 28) + ' ' + (x + 20) + ' ' + (y + 11) + 'C' + (x + 22) + ' ' + (y + 5) + ' ' + (x + 19) + ' ' + (y - 3) + ' ' + x + ' ' + (y - 27) + 'Z', 'url(#enW)', '#DDF4FF', 2) + D('M' + (x - 12) + ' ' + (y + 8) + 'q1 7 6 9', 0, '#fff', 2.5) + T(x, y + 11, 'H₂O', 14, '#fff'); }
     [0, 1].forEach(function (b) {
       var y = b * 280, c = b ? RO : LI, y1 = y + 76, y2 = y + 224, h = b ? -1 : 1;
       s += R(2, y + 2, 436, 272, 18, 'url(#' + (b ? 'enB' : 'enA') + ')', ' stroke="' + (b ? AZ : LI) + '" stroke-opacity=".6" stroke-width="2"');
@@ -770,6 +771,21 @@
       s += T(396, y2 + 40, b ? 'celobiosa' : 'maltosa', 14, b ? '#FF9CC8' : LI);
     });
     return svg(s + L(N, 0, 226, 24) + L(N, 1, 268, 304) + L(N, 2, 100, 162, 148, 78) + L(N, 3, 380, 162, 292, 78) + L(N, 4, 116, 432, 207, 421), 556, 'Enlace alfa 1-4 y enlace beta 1-4 entre dos glucosas; en cada uno sale una molécula de agua');
+  };
+  // 1 alcohol · 2 ácido graso · 3 carboxilo · 4 enlace éster · 5 agua
+  LAM.componentes = function (N) {
+    function pan(y, h, c) { return R(2, y, 436, h, 18, '#14182F', ' stroke="' + c + '" stroke-opacity=".55" stroke-width="2"'); }
+    function oh(x, y, der) { return D('M' + x + ' ' + y + 'H' + (x + der * 20), 0, '#8E1022', 4) + esfera(x + der * 20, y, 8, 'Sa') + esfera(x + der * 32, y - 3, 5, 'Ap'); }
+    var s = '<defs>' + grad('enW', '#2FA9E8', '#0B4E80') + '</defs>', q;
+    // los tres alcoholes, cada uno con sus carbonos
+    s += pan(2, 176, LI) + D('M46 62V130', 0, '#3F6E96', 7) + [62, 96, 130].map(function (y) { return oh(46, y, 1) + esfera(46, y, 11, 'Az'); }).join('') + T(56, 164, 'Glicerol · 3 C', 14, '#8FDBFF');
+    q = zig(150, 76, 18, 15, 5); s += D('M' + q[0][0] + ' ' + q[0][1] + 'V52M' + q[2][0] + ' ' + q[2][1] + 'V52', 0, '#8E1022', 4) + cola(q, 7, 'Az') + esfera(q[0][0], 50, 8, 'Sa') + esfera(q[2][0], 50, 8, 'Mo') + T(274, 104, 'Esfingosina · 18 C', 14, '#8FDBFF');
+    q = zig(150, 134, 30, 9.2, 4); s += oh(q[0][0], q[0][1], -1) + cola(q, 5, 'Az') + T(274, 164, 'Miricilo · 30 C', 14, '#8FDBFF');
+    // ácido graso
+    s += pan(186, 114, AZ) + carboxilo(66, 254) + cola(zig(66, 254, 22, 16, 7), 8) + T(60, 291, '–COOH', 13, '#FF9CA6') + T(270, 288, 'cadena de C e H', 14, '#FFD86B');
+    // unidos: éster + agua
+    s += G('translate(0 14)', pan(294, 160, RO) + D('M66 336V404', 0, '#3F6E96', 7) + oh(66, 336, 1) + oh(66, 404, 1) + [336, 370, 404].map(function (y) { return esfera(66, y, 11, 'Az'); }).join('') + '<g class="pulso">' + R(78, 334, 74, 52, 16, RO, ' fill-opacity=".28" stroke="' + RO + '" stroke-width="2.5"') + '</g>' + D('M76 370H132', 0, '#8E1022', 5) + D('M129 368V350M135 368V350', 0, '#8E1022', 3) + esfera(104, 370, 9.5, 'Sa') + T(104, 374, 'O', 11, '#fff') + esfera(132, 348, 8.5, 'Sa') + T(132, 352, 'O', 10, '#fff') + cola(zig(132, 370, 19, 15.5, 6), 8) + T(66, 438, 'alcohol', 13, '#8FDBFF') + T(310, 402, 'ácido graso', 14, '#FFD86B') + flecha('M150 402C170 412 180 414 196 416', '#7FD8FF') + agua(226, 418));
+    return svg(s + L(N, 0, 220, 24) + L(N, 1, 290, 207) + L(N, 2, 140, 207, 68, 252) + L(N, 3, 262, 334, 152, 364) + L(N, 4, 330, 446, 247, 438), 472, 'Alcoholes, ácido graso y cómo se unen con un enlace éster soltando agua');
   };
   window.MCLaminas = LAM;
 })();
