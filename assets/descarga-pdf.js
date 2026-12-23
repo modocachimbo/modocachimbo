@@ -1775,7 +1775,7 @@
 
   function opcionesPara(doc, e) {
     if (doc.formato === 'teoria') return [
-      ['teoria', 'Teoría ilustrada', doc.partes.length + (doc.partes.length === 1 ? ' parte' : ' partes') + ' con láminas y nemotecnias' + (doc.temas > 1 ? ' · ' + doc.temas + ' temas' : ''), true, true],
+      ['teoria', 'Teoría ilustrada', doc.partes.length + (doc.partes.length === 1 ? ' parte' : ' partes') + ' con láminas y ejemplos' + (doc.temas > 1 ? ' · ' + doc.temas + ' temas' : ''), true, true],
       ['practica', 'Preguntas del tema', 'Donde sobra espacio, con su clave al pie', true],
       ['apuntes', 'Mis apuntes', 'Renglones solo si no alcanzan las preguntas', true]]
       .concat(e && e.jefe ? [['regalo', 'Ejemplar de regalo', 'Solo admin: sin nombre ni correo, para imprimir y regalar', false]] : []);
@@ -2086,7 +2086,7 @@
         tipo: 'teoria', area: AREA_DE[MCTeoriaPag.curso],
         lugar: function () { var t = document.querySelector('.top'); return t && { padre: t, antes: t.querySelector('.home'), solo: true, clase: 'mcd-solo pdf-teo', texto: 'PDF' }; },
         datos: function () {
-          return (window.MCTeoriaPDF ? Promise.resolve() : cargarJs(RAIZ + 'assets/teoria-pdf.js?v=5')).then(function () {
+          return (window.MCTeoriaPDF ? Promise.resolve() : cargarJs(RAIZ + 'assets/teoria-pdf.js?v=6')).then(function () {
             var t = MCTeoriaPag.documento(), c = MCTeoriaPag.curso, nom = NOM_CURSO[c] || 'Teoría', ts = {};
             t.partes.forEach(function (p) { ts[p.ti] = 1; }); t.temas = Object.keys(ts).length;
             return Object.assign(t, { formato: 'teoria', tipo: 'teoria', area: AREA_DE[c] || 'general', curso: nom, subtitulo: nom + ' · Teoría' });

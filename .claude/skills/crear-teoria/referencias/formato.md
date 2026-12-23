@@ -25,6 +25,7 @@ POR QUÉ: explicación que se muestra al final de la parte
 [FIGURA] glucosa           → figuras animadas: glucosa, enlace, trigliceridos, fotosintesis, fischer, haworth, anomeros, reserva, estructural (si va justo después de un bloque, se pone al lado)
 [LABORATORIO] lab-celula   → botón al simulador; abajo, el texto
 [ENTENDISTE] pregunta + A) B) C) + CLAVE + POR QUÉ (y si quieres NIVEL: intermedio o avanzado)
+Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» con espacios; sale debajo, con barra de color. También con --)
 --- bloques del kit (2026-12) ---
 [DEFINICIÓN] Término        → ORIGEN: del griego… (opcional) y párrafos
 [COMPARA] Título: A vs B   → (título opcional) una fila por línea: izquierda | derecha
@@ -37,9 +38,10 @@ POR QUÉ: explicación que se muestra al final de la parte
   En vez del ícono puede ir la foto del personaje: assets/img/<curso>/autores/x.webp (dos: «a.webp + b.webp») y una línea FOTOS: créditos
 [LÁMINA] planta · Título    → dibujo grande con sus partes señaladas; una por línea: Nombre | explicación (los nombres salen en el dibujo; dibujos en assets/teoria-laminas.js)
   [LÁMINA: zigzag] nombre → una card por parte, con su dibujo a un lado y al otro (láminas de paneles en 2 columnas: ciencias, caracteres, funciones, variedades, acentos, vocalicas, diacritica, casostilde, mayus, homofonas, comas, puntos, dobles)
+    Con ejemplos (mejor si compara usos): Nombre | ==Tú==: la persona. > ==Tú== lees. / ==Tu==: de quién es. > ==Tu== libro. («/» separa usos; «>» abre la oración)
 [MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto) | grupo · detalle
                              [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
-[NEMOTECNIA] Para qué sirve → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)
+[NEMOTECNIA] (ya NO se usa en temas nuevos; la web aún la lee) → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)
 [EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
 [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato. Foto opcional: FOTO: assets/img/<curso>/autores/nombre.webp | crédito (solo licencia libre)
 [CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: …

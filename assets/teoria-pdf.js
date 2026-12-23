@@ -64,6 +64,7 @@
       '.it{position:absolute}.it .blk{margin:0!important;box-shadow:none!important;border-width:1.5px!important;border-radius:14px!important;padding:12px 15px!important}' +
       '.it .duo{margin:0!important;border:1.5px solid #D9DEE6!important;border-radius:14px;overflow:hidden;box-shadow:none!important}.it .duo>.blk{border:0!important}.it .duo.fus>.blk+.blk{padding:0 15px 12px!important}' +
       '.it .fig{background:#fff!important;border:0!important;padding:2px!important}.it .fig svg{max-height:350px}.it .fig svg.alta{max-height:470px}' +
+      '.it .zz-i{grid-template-columns:230px minmax(0,1fr)!important}.it .zz-i:nth-child(even){grid-template-columns:minmax(0,1fr) 230px!important}.it .zz-d{background:none!important}.it .zz:has(>.zz-i:nth-child(5)){grid-template-columns:1fr 1fr}.it .zz:has(>.zz-i:nth-child(5))>.zz-i{grid-template-columns:44% minmax(0,1fr)!important;gap:10px}.it .zz:has(>.zz-i:nth-child(5))>.zz-i .zz-d{order:0}' +   // en papel, el dibujo va chico y con fondo blanco; con 5 cards o más, en dos columnas
       '.it .et{color:#0F7A1F!important;font-size:13.5px!important}.it li,.it p{line-height:1.42!important}.it .vi li{margin-bottom:5px!important}' +
       '.it .zg{gap:5px!important}.it .zg-r{grid-template-columns:225px 1fr!important;gap:14px!important}.it .zg-r:nth-child(even){grid-template-columns:1fr 225px!important}.it .zg-r:nth-child(even) .fig{order:2}.it .zg-r+.zg-r{padding-top:5px!important}.it .zg-t h4{font-size:14px!important}.it .zg-t h4 i{width:20px!important;height:20px!important;font-size:12px!important}.it .zg-t p{margin:1px 0 3px!important;font-size:11.5px!important}.it .zg-t ul{grid-template-columns:1fr 1fr;gap:2px 10px!important}.it .zg-t li{font-size:11.5px!important;border-left-width:3px!important;padding-left:7px!important}.it .zg-t li.zg-h{grid-column:1/-1;border:0!important;padding:2px 0 0!important;font-size:9.5px!important}.it .zg .fig{padding:0!important}' +
       '.it .lam-g{grid-template-columns:1.25fr 1fr!important}.it .lp{padding:5px 9px!important;border-width:1.5px!important;border-left-width:5px!important;background:#fff!important}.it .lps{gap:5px!important}' +
@@ -130,7 +131,7 @@
   /* ---------- Portada y contraportada ---------- */
   var AREA = { 'ciencia-tecnologia': '#16A82B', matematica: '#0A6EB4', comunicacion: '#7B3FBF', 'ciencias-sociales': '#C2570C' };
   var WEB = 'https://modocachimbo.com/';
-  var TRAE = [['#16A82B', 'Teoría ilustrada', 'Láminas, nemotecnias y preguntas'], ['#0A6EB4', 'Simulacros', 'Con ranking, como el día del examen'], ['#C2570C', 'Exámenes pasados', 'Practica con los que ya se tomaron'],
+  var TRAE = [['#16A82B', 'Teoría ilustrada', 'Láminas, ejemplos y preguntas'], ['#0A6EB4', 'Simulacros', 'Con ranking, como el día del examen'], ['#C2570C', 'Exámenes pasados', 'Practica con los que ya se tomaron'],
     ['#7B3FBF', 'Laboratorio', 'Atlas humano en 3D y simuladores'], ['#C2256B', 'Duelos', 'Reta a tus amigos y gana'], ['#0F7A1F', 'Flashcards y repaso', 'Para que no se te olvide']];
   // Láminas que quedan bien en la portada y qué parte se muestra (viewBox). Van en orden de preferencia; «c» = sirve para el círculo.
   // Lámina nueva → agrégala aquí para que también salga en la portada.
@@ -166,7 +167,7 @@
   }
 
   /* ---------- Armar las páginas ---------- */
-  var ANCHO = /class="duo|nemo|map-r|<table|class="lam|cmp|flips|tj|arbol|linea|cifras/;
+  var ANCHO = /class="duo|nemo|map-r|<table|class="lam|cmp|flips|tj|arbol|linea|tlv|class="zz|cifras/;
   // Hoja de trabajo aparte (iframe) con los estilos de la teoría en modo claro; se mide recién con la letra lista
   function lienzo(R, M) {
     var f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
