@@ -1021,17 +1021,26 @@
     s += dip(98, 426, RO) + mas(326, 426) + agua(376, 424) + baja(484, 'proteasa') + dos(568);
     return svg(s + L(N, 0, 220, 24) + L(N, 1, 152, 309, 152, 252) + L(N, 2, 376, 296, 376, 260) + L(N, 3, 220, 356) + L(N, 4, 220, 636), 660, 'Condensación: dos aminoácidos forman un dipéptido y sale agua. Hidrólisis: el agua rompe el enlace peptídico');
   };
-  // 1 primaria · 2 hélice alfa · 3 lámina beta · 4 terciaria · 5 cuaternaria
+  // 1 primaria · 2 secundaria · 3 terciaria · 4 cuaternaria: en vertical, con sus enlaces y ejemplos al lado
   LAM.niveles = function (N) {
-    var s = pnDefs() + pnPan(2, 2, 436, 116, LI, 'pnA') + pnPan(2, 126, 215, 184, AZ, 'pnD') + pnPan(223, 126, 215, 184, RO, 'pnC') + pnPan(2, 318, 215, 206, NA, 'pnE') + pnPan(223, 318, 215, 206, '#B98CFF', 'pnB'), i;
-    var aa = ['Met', 'Gli', 'Val', 'Lis', 'Cis', 'Glu', 'Ser', 'Leu', 'Fen', 'His'], cs = ['Na', 'Az', 'Ro', 'Ve', 'Or', 'Mo'];
-    s += D('M30 76H410', 0, '#E9E4FF', 7) + aa.map(function (a, k) { return esfera(31 + k * 42, 76, 18, cs[k * 5 % 6]) + T(31 + k * 42, 81, a, 12.5, TI); }).join('');
-    s += resorte(26, 222, 166, 32, 5, '#0A4A78', '#1CB0F6', '#D3F2FF', 15) + [0, 1, 2, 3].map(function (k) { return D('M' + (49 + k * 33) + ' 205v32', 0, '#fff', 2.6, ' stroke-dasharray="1 6"'); }).join('') + T(110, 298, 'como un resorte', 13, '#8FDBFF');
-    s += [190, 228, 266].map(function (y, k) { return (k < 2 ? [0, 1, 2, 3].map(function (q) { return D('M' + (258 + q * 34) + ' ' + (y + 12) + 'v14', 0, '#fff', 2.6, ' stroke-dasharray="1 6"'); }).join('') : '') + plegada(240, y, 180, k % 2 ? -1 : 1, '#2C7A18', '#9BE05A'); }).join('') + T(330, 298, 'como un acordeón', 13, '#B5F08A');
-    s += E(110, 494, 76, 8, '#000', ' fill-opacity=".35"') + tubo('M34 440C20 400 48 372 72 384C92 394 74 420 92 430', 11, '#6B3A00', '#FFC06B', '#FFF0CF') + G('rotate(28 130 410)', resorte(98, 402, 84, 15, 4, '#8A4200', '#FF9600', '#FFE2B0', 9)) + tubo('M176 446C200 476 160 494 138 482C118 470 100 492 80 484C54 474 74 446 58 448C44 450 40 446 34 440', 11, '#6B3A00', '#FFC06B', '#FFF0CF') + G('rotate(-14 110 456)', plegada(88, 466, 78, 1, '#A8641A', '#FFD08A'));
-    s += D('M92 430L112 442', 0, '#FFE066', 5) + esfera(92, 430, 7, 'Or') + esfera(112, 442, 7, 'Or') + T(57, 420, 'S–S', 12, '#FFE066') + T(110, 515, 'una cadena', 13, '#FFC06B');
-    s += hemoglobina(330, 432, 1.08) + T(268, 370, 'α', 17, '#fff') + T(392, 370, 'β', 17, '#fff') + T(268, 502, 'β', 17, '#fff') + T(392, 502, 'α', 17, '#fff') + T(330, 515, '4 cadenas', 13, '#D9BFFF');
-    return svg(s + L(N, 0, 220, 26) + L(N, 1, 110, 150) + L(N, 2, 330, 150) + L(N, 3, 110, 342) + L(N, 4, 330, 342), 526, 'Los cuatro niveles de las proteínas: secuencia, hélice alfa y lámina beta, forma tridimensional y varias cadenas juntas');
+    var s = pnDefs(), Y = [2, 172, 356, 552], H = [150, 164, 176, 176], g = ['pnA', 'pnD', 'pnE', 'pnB'], k;
+    // icono de cada enlace: [dibujo, nombre, nuevo]
+    function enl(y, l, ej) {
+      return T(256, y, 'Enlaces', 13.5, '#fff', 'start') + l.map(function (e, q) {
+        var yy = y + 22 + q * 21, ic = { p: D('M258 ' + yy + 'h18', 0, '#A9A3C8', 4) + esfera(258, yy, 5.5, 'Az') + esfera(277, yy, 5.5, 'Na'), h: D('M257 ' + yy + 'h22', 0, '#4CC4FF', 3.4, ' stroke-dasharray="1 6"'), s: D('M258 ' + yy + 'h18', 0, '#FFE066', 4.5) + esfera(258, yy, 5.5, 'Or') + esfera(277, yy, 5.5, 'Or'), i: esfera(259, yy, 7, 'Sa') + T(259, yy + 4.5, '+', 13, '#fff') + esfera(276, yy, 7, 'Az') + T(276, yy + 4, '–', 13, '#fff'), v: esfera(262, yy, 7.5, 'Ca') + esfera(273, yy, 7.5, 'Ca') }[e[0]];
+        return ic + T(290, yy + 5, e[1], 13.5, e[2] ? '#FFE066' : '#C9C3E6', 'start');
+      }).join('') + T(256, y + 22 + l.length * 21 + 8, ej, 13.5, '#B5F08A', 'start');
+    }
+    for (k = 0; k < 4; k++) s += pnPan(2, Y[k], 436, H[k], CO[k], g[k]) + D('M242 ' + (Y[k] + 16) + 'V' + (Y[k] + H[k] - 16), 0, '#fff', 1.5, ' stroke-opacity=".16"');
+    [161, 345, 541].forEach(function (y) { s += C(122, y + 1, 14, '#fff') + punta(122, y + 3, 90, '#100C22'); });
+    var cs = ['Na', 'Az', 'Ro', 'Ve', 'Or', 'Mo'], aa = ['Met', 'Gli', 'Val', 'Lis', 'Cis', 'Glu', 'Ser', 'His'], q = aa.map(function (a, n) { return n < 5 ? [30 + n * 45, 72] : [210 - (n - 5) * 45, 118]; });
+    s += D('M30 72H210C238 72 238 118 210 118H120', 0, '#A9A3C8', 7) + aa.map(function (a, n) { return esfera(q[n][0], q[n][1], 17, cs[n * 5 % 6]) + T(q[n][0], q[n][1] + 5, a, 12.5, TI); }).join('') + T(56, 123, '…', 22, '#fff') + enl(48, [['p', 'Peptídico', 1]], 'Ej.: insulina (51 aa)');
+    s += resorte(18, 252, 92, 24, 4, '#0A4A78', '#1CB0F6', '#D3F2FF', 11) + [0, 1, 2].map(function (n) { return D('M' + (33 + n * 23) + ' 240v24', 0, '#4CC4FF', 2.4, ' stroke-dasharray="1 5"'); }).join('') + [232, 270].map(function (y, n) { return (n ? '' : [0, 1, 2].map(function (z) { return D('M' + (148 + z * 24) + ' 243v16', 0, '#4CC4FF', 2.4, ' stroke-dasharray="1 5"'); }).join('')) + plegada(136, y, 98, n ? -1 : 1, '#2C7A18', '#9BE05A'); }).join('') + T(62, 316, 'hélice alfa', 13, '#8FDBFF') + T(184, 316, 'lámina beta', 13, '#B5F08A') + enl(202, [['p', 'Peptídico'], ['h', 'Puentes de H', 1]], 'Ej.: queratina (α)') + T(256, 303, 'y fibroína (β)', 13.5, '#B5F08A', 'start');
+    s += G('translate(14 -9)', E(110, 526, 76, 7, '#000', ' fill-opacity=".35"') + G('translate(0 36)', tubo('M34 440C20 400 48 372 72 384C92 394 74 420 92 430', 11, '#6B3A00', '#FFC06B', '#FFF0CF') + G('rotate(28 130 410)', resorte(98, 402, 84, 15, 4, '#8A4200', '#FF9600', '#FFE2B0', 9)) + tubo('M176 446C200 476 160 494 138 482C118 470 100 492 80 484C54 474 74 446 58 448C44 450 40 446 34 440', 11, '#6B3A00', '#FFC06B', '#FFF0CF') + G('rotate(-14 110 456)', plegada(88, 466, 78, 1, '#A8641A', '#FFD08A')) + D('M92 430L112 442', 0, '#FFE066', 5) + esfera(92, 430, 7, 'Or') + esfera(112, 442, 7, 'Or') + T(57, 420, 'S–S', 12, '#FFC06B')));
+    s += enl(382, [['p', 'Peptídico'], ['h', 'Puentes de H'], ['s', 'Disulfuro (S–S)', 1], ['i', 'Iónico', 1], ['v', 'Hidrofóbicas', 1]], 'Ej.: mioglobina, enzimas');
+    s += hemoglobina(122, 650, .98) + T(48, 634, 'α', 17, '#fff') + T(196, 634, 'β', 17, '#fff') + T(48, 690, 'β', 17, '#fff') + T(196, 690, 'α', 17, '#fff');
+    s += enl(578, [['p', 'Peptídico'], ['h', 'Puentes de H'], ['s', 'Disulfuro (algunas)'], ['i', 'Iónico'], ['v', 'Van der Waals', 1]], 'Ej.: hemoglobina');
+    return svg(s + L(N, 0, 120, 26) + L(N, 1, 120, 196) + L(N, 2, 120, 380) + L(N, 3, 120, 576), 730, 'Los cuatro niveles de las proteínas en vertical: primaria, secundaria, terciaria y cuaternaria, con los enlaces que participan y ejemplos');
   };
   function llama(x, y, k) { return G('translate(' + x + ' ' + y + ') scale(' + k + ')', D('M0 -34C6 -16 24 -8 22 12C20 28 8 34 0 34C-10 34 -22 26 -22 10C-22 -2 -14 -6 -12 -18C-6 -14 -4 -8 -4 -4C2 -12 2 -22 0 -34Z', 'url(#lxCg)', '#8E2F0A', 1.5) + D('M1 -6C4 4 13 8 11 18C10 26 5 30 0 30C-6 30 -11 25 -10 17C-9 10 -2 6 1 -6Z', 'url(#lxOr)')); }
   function limon(x, y, k) { var i, h = E(2, 26, 24, 5, '#000', ' fill-opacity=".35"') + C(0, 0, 25, 'url(#lxPc)', ' stroke="#2A650C" stroke-width="1.5"') + C(0, 0, 21, '#F4FFDD') + C(0, 0, 18.5, '#CDEB8B'); for (i = 0; i < 8; i++) { var a = i * Math.PI / 4; h += D('M0 0L' + (18.5 * Math.cos(a)).toFixed(1) + ' ' + (18.5 * Math.sin(a)).toFixed(1), 0, '#F4FFDD', 2.4); } return G('translate(' + x + ' ' + y + ') scale(' + k + ')', h + C(0, 0, 3, '#F4FFDD') + D('M-12 -12Q-5 -17 3 -16', 0, '#fff', 2.5, ' stroke-opacity=".8"')); }
@@ -1107,6 +1116,7 @@
     s += D('M84 124H146V134L176 150M254 150L304 138', 0, '#8FA3C8', 7) + D('M70 108L52 82M70 140L52 168M56 124H34', 0, '#8FA3C8', 5) + pnFos(78, 124, 25) + esfera(50, 80, 10, 'Sa') + T(50, 84, 'O⁻', 10, '#fff') + esfera(50, 170, 10, 'Sa') + T(50, 174, 'O⁻', 10, '#fff') + esfera(32, 124, 10, 'Sa') + T(32, 128, 'O', 10, '#fff');
     s += pnPent(212, 162, 46, 'e') + esfera(212, 120, 9, 'Sa') + T(212, 124, 'O', 10, '#fff') + esfera(146, 124, 8, 'Ca') + [['1′', 243, 156], ['2′', 230, 192], ['3′', 194, 192], ['4′', 181, 156]].map(function (p) { return T(p[1], p[2], p[0], 13, TI); }).join('') + T(158, 112, '5′', 13, '#fff');
     s += baseMol(352, 118, 26, 'A', 1, 1);
+    s += [[118, 124, LI, 24, 'enlace fosfoéster'], [279, 144, RO, 214, 'enlace β-N-glucosídico']].map(function (p) { return C(p[0], p[1], 7, p[2], ' stroke="#0E1024" stroke-width="2" class="pulso"') + C(p[3], 276, 7, p[2], ' stroke="#0E1024" stroke-width="2"') + T(p[3] + 14, 281, p[4], 14, '#fff', 'start'); }).join('');
     s += pnPan(2, 310, 215, 108, RO, 'pnB') + pnPan(223, 310, 215, 108, '#7BE03A', 'pnC') + pnPent(62, 366, 32, 'e') + D('M80 388v14', 0, '#8FA3C8', 4) + T(98, 408, 'H', 15, '#fff') + T(142, 352, 'Desoxirribosa', 14.5, '#FF9CC8') + T(142, 374, 'en el ADN', 13.5, '#fff') + pnPent(283, 366, 32, 'e') + D('M301 388v14', 0, '#8FA3C8', 4) + T(322, 408, 'OH', 15, '#FF9CA6') + T(366, 352, 'Ribosa', 14.5, '#B5F08A') + T(366, 374, 'en el ARN', 13.5, '#fff');
     return svg(s + L(N, 0, 76, 218, 78, 148) + L(N, 1, 194, 226, 208, 190) + L(N, 2, 334, 212, 346, 150) + L(N, 3, 226, 54) + L(N, 4, 110, 26), 420, 'Nucleótido: fosfato, pentosa y base; sin fosfato es un nucleósido. Abajo, desoxirribosa del ADN y ribosa del ARN');
   };
@@ -1241,6 +1251,47 @@
     s += D('M187 182L150 146', 0, '#E9E4FF', 6) + esfera(187, 183, 15, 'Or') + T(187, 187, 'Pro', 11.5, TI) + esfera(152, 150, 15, 'Na') + T(152, 154, 'Met', 11.5, TI) + D('M206 176Q230 160 256 176', 0, '#FFE066', 3.5, ' class="pulso" stroke-dasharray="3 6"');
     s += arnt(388, 214, .72, 'AGA', ['Ve', 'Ser']) + flecha('M388 290V318', '#4DE0CC') + punta(388, 326, 90, '#4DE0CC');
     return svg(s + L(N, 0, 82, 428, 110, 392) + L(N, 1, 392, 398, 400, 362) + L(N, 2, 214, 430, 196, 350) + L(N, 3, 60, 292, 146, 316) + L(N, 4, 382, 74, 390, 130) + L(N, 5, 96, 60, 148, 138), 456, 'El ribosoma lee el ARN mensajero; los ARN de transferencia traen aminoácidos y se forma el polipéptido');
+  };
+
+  // 1 estructural · 2 catalítica · 3 reguladora · 4 reserva · 5 defensa · 6 contráctil · 7 transporte
+  LAM.protefunciones = function (N) {
+    var s = pnDefs() + paneles(6, 150, [['#6B4212', '#1E1206'], ['#1C4A2E', '#0B1712'], ['#6B2348', '#1D0A16'], ['#4E4A14', '#15140A'], ['#14506B', '#081C2C'], ['#5A1626', '#180A12']], function (k) {
+      var h = '', i, j;
+      if (k === 0) {   // cuerno y telaraña
+        h = D('M24 138C16 92 40 54 98 46C66 64 58 98 66 138Z', 'url(#lxPi)', '#5E3A1E', 2) + D('M24 138C16 92 40 54 98 46C66 64 58 98 66 138Z', '#8A5A2E', 0, 0, ' fill-opacity=".55"') + D('M23 126Q44 134 64 126M22 113Q42 121 63 113M24 100Q42 108 62 101M28 87Q44 95 64 89M35 75Q48 82 67 78M46 64Q56 71 73 67M60 55Q68 60 82 57', 0, '#4A2A10', 2.6) + D('M31 120C28 92 42 70 62 58', 0, '#fff', 3, ' stroke-opacity=".4"');
+        for (i = 0; i < 8; i++) h += D('M156 92L' + (156 + 46 * Math.cos(i * Math.PI / 4)).toFixed(1) + ' ' + (92 + 44 * Math.sin(i * Math.PI / 4)).toFixed(1), 0, '#E9E4FF', 1.6);
+        for (j = 1; j < 5; j++) { var p = []; for (i = 0; i <= 8; i++) p.push([156 + j * 10 * Math.cos(i * Math.PI / 4), 92 + j * 9.6 * Math.sin(i * Math.PI / 4)]); h += D(pnD(p), 0, '#E9E4FF', 1.8); }
+        return h + E(156, 90, 6, 8, 'url(#lxCa)') + C(156, 80, 4.5, 'url(#lxCa)') + D('M150 86l-9 -5M150 91l-10 1M151 95l-8 6M162 86l9 -5M162 91l10 1M161 95l8 6', 0, '#8B8B9C', 1.8);
+      }
+      if (k === 1) return sus(108, 70, .72) + enz(108, 88, .74) + D('M158 90h16', 0, '#fff', 3.5) + punta(182, 90, 0, '#fff') + D('M34 90h12', 0, '#fff', 3.5) + punta(54, 90, 0, '#fff');
+      if (k === 2) return D('M108 40C92 66 74 82 74 104C74 124 90 136 108 136S142 124 142 104C142 82 124 66 108 40Z', 'url(#lxHo)', '#6A0A17', 2) + D('M86 100C86 90 92 82 97 76', 0, '#fff', 4, ' stroke-opacity=".6"') + HX3(108, 104, 15, AZ) + T(108, 109, 'Glu', 11, '#fff') + D('M44 62V104', 0, LI, 5) + punta(44, 112, 90, LI) + T(42, 138, 'insulina', 13, '#D9F2A0') + D('M174 114V74', 0, NA, 5) + punta(174, 66, -90, NA) + T(174, 138, 'glucagón', 13, '#FFC06B');
+      if (k === 3) {
+        h = G('translate(48 92) rotate(-12)', D('M0 -34C18 -34 27 -4 27 10C27 28 14 36 0 36S-27 28 -27 10C-27 -4 -18 -34 0 -34Z', 'url(#lxPu)', '#B98A3A', 1.5) + E(-9, -10, 5, 9, '#fff', ' fill-opacity=".8"')) + vaso(108, 92, 1.15);
+        for (i = 0; i < 5; i++) h += G('translate(168 ' + (62 + i * 12) + ')', E(-8, 0, 7.5, 4.6, 'url(#lxOr)', ' stroke="#9A5E00" stroke-width=".8" transform="rotate(38 -8 0)"') + E(8, 0, 7.5, 4.6, 'url(#lxOr)', ' stroke="#9A5E00" stroke-width=".8" transform="rotate(-38 8 0)"'));
+        return h + E(168, 52, 4.6, 8, 'url(#lxOr)', ' stroke="#9A5E00" stroke-width=".8"') + D('M168 116V138', 0, '#C98300', 3);
+      }
+      if (k === 4) {
+        h = G('translate(108 92) rotate(-14)', R(-40, -18, 80, 36, 18, 'url(#lxBa)', ' stroke="#0F3A20" stroke-width="2"') + D('M-26 -8H16', 0, '#fff', 4, ' stroke-opacity=".5"') + D('M-14 6q6 -8 12 0t12 0', 0, '#0F3A20', 2.4) + D('M40 0q12 -10 20 0t18 0', 0, '#2F7D4A', 3));
+        return h + [[52, 62, 128], [130, 58, 190], [52, 124, 48], [122, 127, 0]].map(function (a) { return G('translate(' + a[0] + ' ' + a[1] + ') rotate(' + a[2] + ') scale(.8)', D('M0 20V4L-11 -11M0 4L11 -11', 0, '#33156F', 9) + D('M0 20V4L-11 -11M0 4L11 -11', 0, '#B98CFF', 5.5)); }).join('');
+      }
+      h = '';
+      for (i = 0; i < 3; i++) { var y = 58 + i * 34; h += cadenaB(pnRuta(11, function (t) { return [18 + 76 * t, y]; }), 5, 'Na') + cadenaB(pnRuta(11, function (t) { return [122 + 76 * t, y]; }), 5, 'Na'); if (i < 2) { h += D('M58 ' + (y + 17) + 'H158', 0, '#5E0815', 12) + D('M58 ' + (y + 17) + 'H158', 0, '#E8475A', 8.5); for (j = 0; j < 8; j++) if (j < 3 || j > 4) h += D('M' + (62 + j * 13.2) + ' ' + (y + 17) + 'l' + (j < 4 ? -5 : 5) + ' ' + (j % 2 ? 9 : -9), 0, '#FFB3BC', 3.4) + ''; } }
+      return h + T(46, 143, 'actina', 13, '#FFC06B') + T(158, 143, 'miosina', 13, '#FF9CA6');
+    });
+    s += R(2, 470, 436, 134, 18, '#1A0A12', ' stroke="' + CO[0] + '" stroke-opacity=".6" stroke-width="2"') + D('M4 512H436V584H4Z', '#E58A8F') + D('M4 519H436V577H4Z', 'url(#lxVn)');
+    s += [[50, 548, 1.5], [122, 548, 1.5]].map(function (g) { return globulo(g[0], g[1], g[2], -8); }).join('') + [[34, 526], [70, 530], [104, 528], [140, 566], [54, 568]].map(function (o) { return esfera(o[0], o[1], 6, 'Az') + esfera(o[0] + 8, o[1], 6, 'Az'); }).join('');
+    s += [[204, 'Fe', 'Na'], [272, 'Cu', 'Cg']].map(function (m) { return ovillo(m[0], 546, .42, '#33156F', '#8A55DD', '#E3CBFF') + esfera(m[0], 546, 11, m[2]) + T(m[0], 550, m[1], 11.5, TI); }).join('');
+    s += esfera(356, 548, 24, 'Or') + pnRuta(16, function (t) { var a = t * 2 * Math.PI; return [356 + 24 * Math.cos(a), 548 + 24 * Math.sin(a)]; }).map(function (q) { return esfera(q[0], q[1], 4.6, 'Az'); }).join('') + T(356, 553, 'lípidos', 12, TI) + T(86, 597, 'O₂', 13, '#8FDBFF');
+    return svg(s + [0, 1, 2, 3, 4, 5].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 24 + Math.floor(k / 2) * 156); }).join('') + L(N, 6, 220, 492), 606, 'Funciones de las proteínas: estructural, catalítica, reguladora, reserva, defensa, contráctil y transporte');
+  };
+  // Aminoácido neutro y su ion dipolar en agua
+  LAM.zwitterion = function () {
+    function m(x, a, b, ca, cb) { return D('M' + (x - 58) + ' 78H' + (x + 58) + 'M' + x + ' 40V116', 0, '#8FA3C8', 5) + R(x - 92, 62, 56, 32, 15, ca, ' stroke="#0E1024" stroke-width="2"') + T(x - 64, 83, a, 15, TI) + R(x + 34, 62, 62, 32, 15, cb, ' stroke="#0E1024" stroke-width="2"') + T(x + 65, 83, b, 14.5, TI) + esfera(x, 78, 17, 'Ca') + T(x, 84, 'Cα', 14, '#fff') + esfera(x, 38, 12, 'Ap') + T(x, 43, 'H', 13, TI) + esfera(x, 118, 14, 'Mo') + T(x, 124, 'R', 15, '#fff'); }
+    return svg(m(98, 'NH₂', 'COOH', '#9BE05A', '#FF9C8A') + m(342, 'NH₃⁺', 'COO⁻', '#6FD0FB', '#FF7DB5') + D('M206 104H228', 0, '#fff', 4) + punta(238, 104, 0, '#fff') + T(220, 130, 'en agua', 13.5, '#8FDBFF') + T(98, 160, 'neutro', 15, '#FFC06B') + T(342, 160, 'ion dipolar', 15, '#FFC06B'), 172, 'Aminoácido neutro con NH2 y COOH; en agua queda como zwitterión con NH3 positivo y COO negativo');
+  };
+  LAM.quiral = function () {
+    function m(x, d) { return D('M' + x + ' 76V34M' + x + ' 76V120', 0, '#8FA3C8', 4, ' stroke-dasharray="2 7"') + D('M' + x + ' 76L' + (x - d * 56) + ' 66V86Z', '#C9D3EE', '#0E1024', 1) + D('M' + x + ' 76L' + (x + d * 50) + ' 67V85Z', '#C9D3EE', '#0E1024', 1) + C(x, 76, 16, 'url(#lxCa)') + T(x, 82, 'Cα', 13, '#fff') + '<g class="pulso">' + C(x - d * 68, 76, 23, 'url(#lxAz)', ' stroke="#fff" stroke-width="2"') + '</g>' + T(x - d * 68, 81, 'NH₃⁺', 13, '#fff') + esfera(x + d * 60, 76, 13, 'Ap') + T(x + d * 60, 81, 'H', 13, TI) + R(x - 28, 12, 56, 26, 13, '#FF7DB5') + T(x, 30, 'COO⁻', 14, TI) + esfera(x, 126, 14, 'Mo') + T(x, 132, 'R', 15, '#fff'); }
+    return svg(m(112, 1) + m(328, -1) + D('M220 12V146', 0, '#fff', 2.5, ' stroke-dasharray="6 7" stroke-opacity=".7"') + T(112, 166, 'L: en tus proteínas', 14.5, '#B5F08A') + T(328, 166, 'D: poco común', 14.5, '#FF9CC8'), 178, 'Configuración L, con el grupo amino a la izquierda, y D, con el grupo amino a la derecha, como imágenes en espejo');
   };
 
   // ---- Figuras chicas ----
