@@ -7,13 +7,14 @@
      est  = estilo: solido · claro · ticket · globo · sol
      gratis = solo si de verdad es gratis (assets/planes.js · detalle). No poner precios: el papel no se actualiza.
      pausa = no sale todavía (Arcade y Cachimbo Music pueden estar solo para admin e influencers); quitarlo cuando se abran a todos
+     cursos = en estos cursos puede salir como el anuncio del curso (los demás de cada curso: assets/teoria-anuncios-curso.js)
      dib  = dibujo de 300 × 220; F(clave) = foto de FOTOS
    ========================================================= */
 (function () {
   if (window.MCAnuncios) return;
   var WEB = 'https://modocachimbo.com/', TX = '#1B2A4A';
   var FOTOS = { nova1: 'buho/simulacro/nova-1', nova2: 'buho/simulacro/nova-2', nova3: 'buho/simulacro/nova-3', nova4: 'buho/simulacro/nova-4', nova5: 'buho/simulacro/nova-5', nova6: 'buho/simulacro/nova-6', nova7: 'buho/simulacro/nova-7', nova8: 'buho/simulacro/nova-8', nova9: 'buho/simulacro/nova-9',
-    astra2: 'buho/simulacro/astra-2', astra3: 'buho/simulacro/astra-3', astra6: 'buho/simulacro/astra-6', astra8: 'buho/simulacro/astra-8', astra9: 'buho/simulacro/astra-9', atlas: 'laboratorio/atlas-portada', celula: 'laboratorio/celula-animal', aventura: 'arcade/portada-nova-adventure' };
+    astra2: 'buho/simulacro/astra-2', astra3: 'buho/simulacro/astra-3', astra6: 'buho/simulacro/astra-6', astra8: 'buho/simulacro/astra-8', astra9: 'buho/simulacro/astra-9', atlas: 'laboratorio/atlas-portada', celula: 'laboratorio/celula-animal', vegetal: 'laboratorio/celula-vegetal', aventura: 'arcade/portada-nova-adventure' };
   var DATOS = {};   // foto → data URI ya bajada
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -57,8 +58,12 @@
     { id: 'gratis', est: 'ticket', c: '#C2256B', url: 'index.html', gratis: true, cara: 'nova9', t: 'Vale por empezar hoy', x: 'Crea tu cuenta gratis y entra con lo de ciclos pasados.', p: ['Libros y práctica de ciclos pasados', 'Exámenes pasados y Temas fijos', 'Laboratorio y test vocacional'], fotos: ['nova9'],
       dib: function () { return C(150, 112, 104, '#FFE3EF') + F('nova9', 40, 2, 220, 214); } },
     { id: 'cursos', est: 'claro', c: '#16A82B', url: 'index.html', cara: 'nova6', t: '19 cursos en un solo lugar', x: 'Todo el temario de admisión de la UNJFSC.', p: ['Libros y teoría', 'Práctica con preguntas', 'Repaso y simulacro'], fotos: [],
-      dib: function () { return [['Biología', '#16A82B'], ['Química', '#16A82B'], ['Física', '#16A82B'], ['Álgebra', '#0A6EB4'], ['Aritmética', '#0A6EB4'], ['Geometría', '#0A6EB4'], ['Lenguaje', '#7B3FBF'], ['Literatura', '#7B3FBF'], ['Raz. Verbal', '#7B3FBF'], ['Historia', '#C2570C'], ['Geografía', '#C2570C'], ['y 8 más', '#FFCD00']].map(function (q, i) { var x = 4 + i % 3 * 99, y = 10 + (i / 3 | 0) * 52; return R(x, y, 93, 44, 12, q[1]) + T(x + 46.5, y + 28, q[0], 15.5, i === 11 ? TX : '#fff'); }).join(''); } }
-  ];
+      dib: function () { return [['Biología', '#16A82B'], ['Química', '#16A82B'], ['Física', '#16A82B'], ['Álgebra', '#0A6EB4'], ['Aritmética', '#0A6EB4'], ['Geometría', '#0A6EB4'], ['Lenguaje', '#7B3FBF'], ['Literatura', '#7B3FBF'], ['Raz. Verbal', '#7B3FBF'], ['Historia', '#C2570C'], ['Geografía', '#C2570C'], ['y 8 más', '#FFCD00']].map(function (q, i) { var x = 4 + i % 3 * 99, y = 10 + (i / 3 | 0) * 52; return R(x, y, 93, 44, 12, q[1]) + T(x + 46.5, y + 28, q[0], 15.5, i === 11 ? TX : '#fff'); }).join(''); } },
+    { id: 'vocabulario', cursos: ['raz-verbal', 'lenguaje', 'literatura'], est: 'ticket', c: '#0A6EB4', url: 'vocabulario.html', cara: 'astra2', t: 'Que ninguna palabra te gane', x: 'Vocabulario con sinónimos, antónimos y ejemplos.', p: ['Sinónimos y antónimos', 'Ejemplos de uso', 'Viene en el plan Leyenda'], fotos: ['astra2'],
+      dib: function () { return R(6, 12, 176, 196, 18, '#fff', 'stroke="#0A6EB4" stroke-width="4"') + R(6, 12, 176, 56, 18, '#0A6EB4') + R(6, 50, 176, 18, 0, '#0A6EB4') + T(94, 50, 'efímero', 30, '#fff') + T(22, 96, 'que dura poco', 17, TX, 'start') + R(20, 112, 148, 38, 11, '#DDF3E0') + T(94, 137, '= pasajero', 19, '#0F7A1F') + R(20, 158, 148, 38, 11, '#FFE3EF') + T(94, 183, '≠ duradero', 19, '#C2256B') + F('astra2', 158, 50, 146, 160); } },
+    { id: 'grupo', est: 'claro', c: '#0F7A1F', url: 'index.html', gratis: true, cara: 'nova8', t: 'No estudies solo', x: 'Únete al grupo de WhatsApp desde la web.', p: ['Comparte tus dudas', 'Con otros postulantes', 'Entra desde el inicio de la web'], fotos: ['nova1', 'astra9'],
+      dib: function () { return P('M34 10H176q18 0 18 18v44q0 18-18 18H70l-26 22 4-22H34q-18 0-18-18V28q0-18 18-18z', '#DDF3E0', 'stroke="#0F7A1F" stroke-width="3.5"') + T(105, 44, '¿Alguien resolvió', 17) + T(105, 66, 'la pregunta 12?', 17) + P('M206 60h66q16 0 16 16v18q0 16-16 16h-4l4 18-22-18h-44q-16 0-16-16V76q0-16 16-16z', '#0F7A1F') + T(239, 92, '¡Yo! Mira', 17, '#fff') + F('nova1', 10, 112, 118, 104) + F('astra9', 160, 112, 118, 104); } }
+  ], CURSOS = [];   // los llena assets/teoria-anuncios-curso.js
 
   // Todas las clases llevan «an-»: teoria.html ya usa .globo, .op, .reto… y sus estilos se mezclaban
   var CSS = '.an{position:absolute;left:0;box-sizing:border-box;width:752px;border-radius:20px;overflow:hidden;font-family:Nunito;color:#fff;background:var(--c);display:flex;align-items:center;transform-origin:0 0}.an *{box-sizing:border-box}' +
@@ -97,16 +102,24 @@
     var d = '<div class="an-d">' + (S ? '<img src="' + DATOS[a.cara] + '" alt="">' : '<svg viewBox="0 0 300 220">' + a.dib() + '</svg>') + '</div>';
     return { clase: 'an an-' + t + ' an-' + a.est + (a.reto ? ' an-reto' : ''), color: a.c, html: d + '<div class="an-t">' + cab + (t === 'L' ? ul + q : t === 'P' ? (a.reto ? '' : ul) + q : '') + '</div>' + (t === 'L' || t === 'P' ? '' : q) };
   }
-  // Los 2 que tocan en esta descarga: van en orden, así en cada descarga salen otros
-  function turno(n, hayReto, conCuenta) {   // quien descarga con su plan ya tiene cuenta: no sale «Vale por empezar hoy»
+  // Los que tocan en esta descarga: van en orden, así en cada descarga salen otros
+  // Primero el del curso (rota entre los suyos) y luego los generales
+  function turno(n, hayReto, conCuenta, curso) {   // quien descarga con su plan ya tiene cuenta: no sale «Vale por empezar hoy»
     var K = 'mc_anuncios_turno', i = 0, r = [], l = LISTA.filter(function (a) { return !a.pausa && (!a.reto || hayReto) && !(conCuenta && a.id === 'gratis'); });
+    var suyos = CURSOS.filter(function (a) { return a.curso === curso; }).concat(l.filter(function (a) { return (a.cursos || []).indexOf(curso) >= 0; })), KC = K + '_' + curso, j = 0;
+    if (suyos.length) {
+      try { j = (+localStorage.getItem(KC) || 0) % suyos.length; localStorage.setItem(KC, j + 1); } catch (e) {}
+      r.push(suyos[j]); n--;
+      l = l.filter(function (a) { return a.url !== suyos[j].url || a.url === 'index.html'; });   // que no salgan dos de lo mismo
+    }
+    var tope = r.length + n;
     try { i = +localStorage.getItem(K) || 0; localStorage.setItem(K, (i + n) % (l.length * n)); } catch (e) {}
-    for (; r.length < n; i++) r.push(l[i % l.length]);
+    for (; r.length < tope; i++) r.push(l[i % l.length]);
     return r;
   }
   function fotos(l, raiz, aDatos) {
     var k = {}; l.forEach(function (a) { k[a.cara] = 1; a.fotos.forEach(function (f) { k[f] = 1; }); });
     return Promise.all(Object.keys(k).map(function (f) { return DATOS[f] || aDatos(raiz + 'assets/' + FOTOS[f] + '.webp').then(function (u) { DATOS[f] = u; }); }));
   }
-  window.MCAnuncios = { LISTA: LISTA, CSS: CSS, cual: cual, tam: tam, html: html, turno: turno, fotos: fotos };
+  window.MCAnuncios = { LISTA: LISTA, CURSOS: CURSOS, D: { F: F, R: R, C: C, T: T, P: P, rep: rep }, CSS: CSS, cual: cual, tam: tam, html: html, turno: turno, fotos: fotos };
 })();

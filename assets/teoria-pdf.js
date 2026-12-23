@@ -369,8 +369,8 @@
     var ios = /iP(hone|ad|od)|Macintosh.*Version\/.*Safari/.test(navigator.userAgent || ''), A;
     var M = modelo === 3 ? MEDIDA.a4 : MEDIDA.media;
     return preparar(raiz).then(function (R) {
-      return Promise.resolve(window.MCAnuncios ? null : js(raiz + 'assets/teoria-anuncios.js?v=2')).then(function () {
-        var l = op.anuncios || MCAnuncios.turno(3, !!doc.reto, !op.regalo); return MCAnuncios.fotos(l, raiz, aDatos).then(function () { return l; });
+      return Promise.resolve(window.MCAnuncios ? null : js(raiz + 'assets/teoria-anuncios.js?v=3').then(function () { return js(raiz + 'assets/teoria-anuncios-curso.js?v=1'); })).then(function () {
+        var l = op.anuncios || MCAnuncios.turno(3, !!doc.reto, !op.regalo, String(doc.ref || '').split('/')[0]); return MCAnuncios.fotos(l, raiz, aDatos).then(function () { return l; });
       }).then(function (an) { return lienzo(R, M).then(function (l) { l.anuncios = an; return l; }); }).then(function (l) { A = l; armar(doc, op, info, R, M, A); });
     }).then(function () {
       var PDF = window.jspdf.jsPDF, n = A.hojas.length, ech = modelo !== 3, imgs = [], i = 0;
