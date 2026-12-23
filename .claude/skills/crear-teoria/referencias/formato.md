@@ -12,7 +12,7 @@ A) opción  B) opción  C) opción   (una por línea)
 CLAVE: B
 POR QUÉ: explicación que se muestra al final de la parte
 [TEMA] Nombre              → las partes siguientes son de otro tema (barra de otro color)
-[CONCEPTO] Título          → párrafos; «- » viñeta, «-- » sub-viñeta; **negrita**, ==resaltado==, $fórmula$
+[CONCEPTO] Título          → párrafos; «- » viñeta, «-- » sub-viñeta; **negrita**, ==resaltado==, _cursiva_ (nombres científicos: _Vibrio cholerae_), $fórmula$
   Foto del autor opcional: FOTO: assets/img/<curso>/autores/x.webp | crédito
 [FÓRMULA] $E = \rho g V$   → la línea de abajo es la nota
 [TARJETAS] Título          → una por línea: Nombre | detalle
@@ -129,6 +129,17 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `replicacion`: Helicasa, ADN polimerasa, Cadena líder, Fragmentos de Okazaki, Ligasa
 - `transcripcion`: ARN polimerasa, ADN molde, Intrones, Exones, ARNm maduro
 - `traduccion`: Ribosoma, ARNm, Codón, Anticodón, ARNt, Polipéptido
+- `virus`: Genoma, Cápside, Capsómero, Envoltura, Espículas
+- `capsides` (zigzag, con título): Icosaédrica, Helicoidal, Compleja
+- `cicloviral`: Fijación, Penetración, Síntesis, Ensamblaje, Lisis, Profago, División, Inducción
+- `vih`: Fijación, Transcriptasa inversa, Integrasa, Provirus, Síntesis, Gemación
+- `viroprion`: Viroide, Proteína normal, Prión, Contagia su forma, Placas
+- `bacteria`: Cápsula, Pared celular, Membrana, Nucleoide, Plásmido, Ribosomas 70S, Pili, Flagelo
+- `formasbact`: Cocos, Diplococos, Estreptococos, Estafilococos, Bacilos, Vibrios, Espirilos, Espiroquetas
+- `gram`: Peptidoglucano, Ácidos teicoicos, Membrana externa, LPS, Porina
+- `fision`: Duplica su ADN, Se alarga, Tabique, Dos células
+- `recombina` (zigzag, con título): Transformación, Transducción, Conjugación
+- `arqueas` (zigzag, con título): Metanógenas, Halófilas, Termófilas
 - `morfemas`: Lexema, Derivativo, Flexivo, Libre
 - `afijos`: Prefijo, Sufijo, Interfijo
 - `formacion`: Yuxtaposición, Composición propiamente dicha, Parasíntesis con prefijo, Parasíntesis con dos raíces
@@ -138,7 +149,7 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `denota`: Denotación, Connotación
 
 ## Figuras que ya existen (`[FIGURA] nombre`)
-`zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `publico`, `vocales`, `preguntas`, `letrasbv`, `letrasgj`, `letrash`, `letrasz`, `letrasll`, `familiaflor`, `verbopartes`, `cambiano`, `triangulosig`, `nofumar`, `dosplanos`, `transito`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
+`escalaviral`, `endospora`, `bacteutil`, `zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `publico`, `vocales`, `preguntas`, `letrasbv`, `letrasgj`, `letrash`, `letrasz`, `letrasll`, `familiaflor`, `verbopartes`, `cambiano`, `triangulosig`, `nofumar`, `dosplanos`, `transito`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`

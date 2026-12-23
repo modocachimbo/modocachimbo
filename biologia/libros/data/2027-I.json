@@ -556,6 +556,7 @@
   {
     "num": "03",
     "name": "Virus y procariotas",
+    "teoria": "bio-virus-procariotas",
     "questions": [
       {
         "text": "Se observan al microscopio células muy pequeñas con pleomorfismo y son resistentes a la lisozima. ¿Qué tipo de células son?",
