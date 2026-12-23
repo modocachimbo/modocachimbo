@@ -55,6 +55,7 @@ html[data-modo="claro"] .et text{fill:#13322C}html[data-modo="claro"] .et text.o
 .carga{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:800 14px "Nunito";color:var(--dim);text-align:center;padding:20px}.carga[hidden]{display:none}
 .tira{display:grid;gap:7px;grid-template-columns:1fr 1fr}.tira.z{grid-template-columns:repeat(3,1fr)}
 .tira button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 8px;border-radius:12px;background:#0E0A22;border:1px solid var(--borde);font:800 12.5px/1.1 "Nunito";color:var(--dim);white-space:nowrap}
+.tira.m{gap:5px}.tira.m button{min-height:33px}.tira.m button:first-child{grid-column:1/-1}
 .tira button.on{border-color:#E0458A;color:var(--tx);background:rgba(224,69,138,.15)}
 .tira button i{width:10px;height:10px;border-radius:50%;flex:none}.tira button small{font:800 10px "Nunito";color:var(--faint)}
 .hu h2{margin:0;font:800 22px/1.15 "Sora"}.hu .t{margin:5px 0 8px;font:800 13px "Nunito";color:#FF7DB4}
@@ -112,8 +113,8 @@ html[data-modo="claro"] .hu .fila{border-color:#EDEFF1}html[data-modo="claro"] .
       <div class="carga" id="carga">Cargando el esqueleto…</div>
     </div>
     <div class="ficha">
-      <div class="caja control"><h3>Sistema</h3><div class="tira" id="sis"><button class="on" data-s="oseo"><i style="background:#E8D3A8"></i>Óseo</button><button data-s="muscular"><i style="background:#FF5C5C"></i>Muscular</button><button data-p="Órganos"><i style="background:#FF9600"></i>Órganos <small>pronto</small></button><button data-p="Nervioso"><i style="background:#FFC800"></i>Nervioso <small>pronto</small></button></div>
-        <h3 style="margin-top:12px">Zona</h3><div class="tira z" id="zonas"></div>
+      <div class="caja control"><h3>Sistema</h3><div class="tira" id="sis"><button class="on" data-s="oseo"><i style="background:#E8D3A8"></i>Óseo</button><button data-s="muscular"><i style="background:#FF5C5C"></i>Muscular</button><button data-s="organos"><i style="background:#FF9600"></i>Órganos</button><button data-p="Nervioso"><i style="background:#FFC800"></i>Nervioso <small>pronto</small></button></div>
+        <h3 style="margin-top:12px" id="titZ">Zona</h3><div class="tira z" id="zonas"></div>
         <div id="bxCapa" hidden><h3 style="margin-top:12px">Capa</h3><div class="tira" id="capas"><button data-c="0">Superficial</button><button data-c="1">Profunda</button></div></div></div>
       <div class="caja hu" id="hu"></div>
       <p class="cred">Modelo adaptado de <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a> y BodyParts3D © DBCLS · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
@@ -132,7 +133,7 @@ html[data-modo="claro"] .hu .fila{border-color:#EDEFF1}html[data-modo="claro"] .
 <script>
 /* Atlas humano: gratis para todos (sin MCLabPuerta). Cada sistema trae sus datos en assets/laboratorio/atlas-*.js (MC_ATLAS.sis) y su modelo en .bin; el muscular se baja recién al elegirlo */
 /* archivos de cada sistema [datos, modelo]: van aquí con su ruta completa para que el paquete sin internet los encuentre */
-var ARCH={oseo:['assets/laboratorio/atlas-datos.js','assets/laboratorio/atlas-oseo.bin'],muscular:['assets/laboratorio/atlas-muscular.js','assets/laboratorio/atlas-muscular.bin']};
+var ARCH={oseo:['assets/laboratorio/atlas-datos.js','assets/laboratorio/atlas-oseo.bin'],muscular:['assets/laboratorio/atlas-muscular.js','assets/laboratorio/atlas-muscular.bin'],organos:['assets/laboratorio/atlas-organos.js','assets/laboratorio/atlas-organos.bin']};
 var son=MCLabComun('atlas'), A=window.MC_ATLAS, $=function(i){ return document.getElementById(i); }, pl=$('pl'), cv=$('cv'), et=$('et');
 var S={sis:'oseo',capa:0,quita:{},vista:'3d',zona:'',lado:0,sel:null,solo:false}, RETO=null, P=[], ro, esc3, cam, orb, cam2, rt, listo=false;
 var TOP=64, BOT=66;
@@ -153,7 +154,7 @@ var bajando='';
 function sistema(k){
   if(k===S.sis||bajando||!listo) return;
   if(A.sis[k]&&A.sis[k].puesto) return pon(k);
-  bajando=k; $('carga').hidden=false; $('carga').textContent='Cargando los músculos…';
+  bajando=k; $('carga').hidden=false; $('carga').textContent='Cargando el modelo…';
   (A.sis[k]?Promise.resolve():new Promise(function(si,no){ var e=document.createElement('script'); e.src=ARCH[k][0]; e.onload=si; e.onerror=function(){ e.remove(); no(); }; document.head.appendChild(e); }))
     .then(function(){ return baja(ARCH[k][1]); }).then(function(b){ montar(k,b); bajando=''; $('carga').hidden=true; pon(k); })
     .catch(function(){ bajando=''; $('carga').textContent='No se pudo cargar. Revisa tu internet y vuelve a tocar el botón.'; setTimeout(function(){ if(!bajando) $('carga').hidden=true; },3500); });
@@ -184,9 +185,10 @@ function empezar(){
 /* ===== cámara y dibujo ===== */
 /* en los demás sistemas el esqueleto acompaña de fondo: sus zonas columna y tórax sirven para tronco y espalda */
 function esFondo(m){ return m.userData.s!==S.sis; }
-function enZona(m){ var u=m.userData, z=S.zona; return !z||u.z===z||(esFondo(m)&&((z==='tro'||z==='esp')&&(u.z==='col'||u.z==='tor'||/^(Hip bone|Scapula|Clavicle)$/.test(u.n))||z==='cab'&&/^(Atlas|Axis|Vertebra C)/.test(u.n)||z==='sup'&&/^(Scapula|Clavicle)$/.test(u.n))); }
+/* un órgano puede ser de varios aparatos («dig end»); los marcados fuera no salen en «Todo» */
+function enZona(m){ var u=m.userData, z=S.zona; if(!z) return !u.f.fuera||esFondo(m); return (' '+u.z+' ').indexOf(' '+z+' ')>=0||(esFondo(m)&&((z==='tro'||z==='esp')&&(u.z==='col'||u.z==='tor'||/^(Hip bone|Scapula|Clavicle)$/.test(u.n))||z==='cab'&&/^(Atlas|Axis|Vertebra C)/.test(u.n)||z==='sup'&&/^(Scapula|Clavicle)$/.test(u.n))); }
 function deZona(m){ return !esFondo(m)&&enZona(m); }
-function puesto(m){ var u=m.userData; return u.s==='oseo'||u.s===S.sis&&(RETO||enZona(m)&&!(S.capa&&u.f.sup)&&!S.quita[clave(m)]); }
+function puesto(m){ var u=m.userData; return u.s==='oseo'||u.s===S.sis&&enZona(m)&&(RETO||!(S.capa&&(u.f.sup===true||u.f.sup&&u.f.sup===S.zona))&&!S.quita[clave(m)]); }
 function cajaDe(l){ var c=new T3.Box3(); l.forEach(function(m){ c.union(m.userData.caja); }); return c; }
 function margen(){ return RETO?[20,20]:[TOP,BOT]; }
 var ulW=0, ulH=0;
@@ -208,16 +210,17 @@ var pend=0;
 function pintar(){ if(pend||!listo) return; pend=requestAnimationFrame(function(){ pend=0; dibujar(); }); }
 function dibujar(){
   var lam=S.vista==='lam'&&!RETO, c=lam?cam2:cam;
+  var hue=sis().fantasma, aisla=hue&&RETO&&!RETO.toca&&Object.keys(RETO.marca).length;
   P.forEach(function(m){ var u=m.userData, sel=S.sel&&!RETO&&u.n===S.sel.userData.n&&u.l===S.sel.userData.l, marca=RETO&&RETO.marca[u.n], z=enZona(m);
-    m.visible=puesto(m)&&(RETO?true:S.solo&&S.sel&&!lam?sel:lam?z:true); var fan=!RETO&&!lam&&!z&&!sel;
+    m.visible=puesto(m)&&(RETO?true:S.solo&&S.sel&&!lam?sel:lam?z||hue&&esFondo(m):true); var fan=hue&&esFondo(m)||aisla&&!marca||!RETO&&!lam&&!z&&!sel;
     u.mt.color.setHex(marca?{sel:0xE0458A,bien:0x58CC02,mal:0xFF5C5C}[marca]:sel?(u.ten?0xF2A5C8:0xE0458A):u.base);
-    if(u.mt.transparent!==fan){ u.mt.transparent=fan; u.mt.opacity=fan?.07:1; u.mt.depthWrite=!fan; u.mt.needsUpdate=true; } m.material=u.mt; });
+    if(u.mt.transparent!==fan){ u.mt.transparent=fan; u.mt.opacity=fan?(hue&&!esFondo(m)?.16:.07):1; u.mt.depthWrite=!fan; u.mt.needsUpdate=true; } m.material=u.mt; });
   esc3.luz.position.copy(c.position).sub(lam?new T3.Vector3():orb.target).normalize().multiplyScalar(4); esc3.luz.position.y+=2.2; esc3.luz.position.x+=1;
   ro.render(esc3,c); if(lam) rotular();
 }
 /* dibujo escondido con un color por hueso: dice qué hueso hay en cada punto */
 function mapa(c){
-  P.forEach(function(m){ m.userData.v=m.visible; if(!RETO&&S.vista==='3d'&&!enZona(m)&&m!==S.sel) m.visible=false; m.material=m.userData.id; });
+  P.forEach(function(m){ m.userData.v=m.visible; if(sis().fantasma&&esFondo(m)||!RETO&&S.vista==='3d'&&!enZona(m)&&m!==S.sel) m.visible=false; m.material=m.userData.id; });
   ro.setRenderTarget(rt); ro.setClearColor(0,0); ro.clear(); ro.render(esc3,c); var b=new Uint8Array(rt.width*rt.height*4); ro.readRenderTargetPixels(rt,0,0,rt.width,rt.height,b); ro.setRenderTarget(null);
   P.forEach(function(m){ m.visible=m.userData.v; m.material=m.userData.mt; }); return b;
 }
@@ -256,7 +259,7 @@ function rotular(){
   var b=mapa(cam2), W=rt.width, H=rt.height, w=pl.clientWidth, h=pl.clientHeight, ac={}, L=[[],[]], ch=corto(), i, x, y;
   for(y=0;y<H;y++) for(x=0;x<W;x++){ i=(y*W+x)*4; var id=b[i]+b[i+1]*256; if(id){ var a=ac[id]||(ac[id]=[0,0,0]); a[0]++; a[1]+=x; a[2]+=y; } }
   /* cuánto se ve del hueso frente a lo que ocuparía completo: los casi tapados no se rotulan */
-  function seVe(m,a){ var c=m.userData.caja, x0=9,x1=-9,y0=9,y1=-9; [c.min.x,c.max.x].forEach(function(X){ [c.min.y,c.max.y].forEach(function(Y){ [c.min.z,c.max.z].forEach(function(Z){ var v=new T3.Vector3(X,Y,Z).project(cam2); x0=Math.min(x0,v.x); x1=Math.max(x1,v.x); y0=Math.min(y0,v.y); y1=Math.max(y1,v.y); }); }); }); return a[0]>=5&&a[0]/((x1-x0)*W/2*(y1-y0)*H/2)>(S.sis==='oseo'?.07:.035); }
+  function seVe(m,a){ var c=m.userData.caja, x0=9,x1=-9,y0=9,y1=-9; [c.min.x,c.max.x].forEach(function(X){ [c.min.y,c.max.y].forEach(function(Y){ [c.min.z,c.max.z].forEach(function(Z){ var v=new T3.Vector3(X,Y,Z).project(cam2); x0=Math.min(x0,v.x); x1=Math.max(x1,v.x); y0=Math.min(y0,v.y); y1=Math.max(y1,v.y); }); }); }); return a[0]>=5&&a[0]/((x1-x0)*W/2*(y1-y0)*H/2)>(sis().visto||.07); }
   var R=(sis().capas?sis().rotulos[S.zona][S.capa]:sis().rotulos[S.zona]).map(function(r){ return Array.isArray(r)?r:[r,ch&&(sis().corto||{})[r]||sis().info(r).nom.replace(/ \(.*/,'')]; }), xs=0, n=0;
   Object.keys(ac).forEach(function(k){ var a=ac[k]; xs+=a[1]; n+=a[0]; }); var medio=xs/n;
   R.forEach(function(r){ var c=P.map(function(m,k){ return [m,k+1]; }).filter(function(q){ return q[0].userData.n===r[0]&&q[0].userData.rot&&ac[q[1]]&&seVe(q[0],ac[q[1]]); }); if(!c.length) return;
@@ -278,19 +281,21 @@ function elegir(m){ S.sel=m; if(m&&!enZona(m)){ S.zona=''; botones(); } if(!m) S
 function ladoTxt(m){ return m.userData.l==='l'?'Izquierdo':m.userData.l==='r'?'Derecho':''; }
 function ficha(){
   var m=S.sel, h; $('bSolo').classList.toggle('on',S.solo); $('bSolo').style.visibility=m?'':'hidden'; $('bQuita').hidden=!m||esFondo(m)||S.sis==='oseo';
-  if(!m){ var z=sis().ztxt[S.zona]; h='<h3>Zona elegida</h3><h2>'+z[0]+'</h2><p class="dato">'+z[1]+'</p><p style="margin:12px 0 0;font:700 13px Nunito;color:var(--dim)">Toca un '+sis().uno+' para ver su nombre y sus datos. Arrastra para girar y pellizca o usa la rueda para acercar.'+(sis().capas?' Con «Capa» o el ojo tachado ves los que están debajo.':'')+'</p>'; $('nomb').textContent=''; }
+  if(!m){ var z=sis().ztxt[S.zona]; h='<h3>Zona elegida</h3><h2>'+z[0]+'</h2><p class="dato">'+z[1]+'</p><p style="margin:12px 0 0;font:700 13px Nunito;color:var(--dim)">Toca un '+sis().uno+' para ver su nombre y sus datos. Arrastra para girar y pellizca o usa la rueda para acercar.'+(conCapa()?' Con «Capa» o el ojo tachado ves los que están debajo.':'')+'</p>'; $('nomb').textContent=''; }
   else { var f=m.userData.f, l=ladoTxt(m); h='<h3>'+f.clase+'</h3><h2>'+f.nom+'</h2><p class="t">'+f.tipo+'</p>'+f.filas.concat(l?[['Lado del cuerpo',l]]:[]).map(function(x){ return '<div class="fila"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'; }).join('')+'<p class="dato"><b>Para el examen:</b> '+f.dato+'</p>'; $('nomb').textContent=f.nom; }
   $('hu').innerHTML=h;
 }
 function botones(){
   $('zonas').innerHTML=sis().zonas.map(function(z){ return '<button data-z="'+z[0]+'" class="'+(z[0]===S.zona?'on':'')+'">'+z[1]+'</button>'; }).join('');
   document.querySelectorAll('#sis [data-s]').forEach(function(b){ b.classList.toggle('on',b.dataset.s===S.sis); });
-  $('bxCapa').hidden=!sis().capas; document.querySelectorAll('#capas button').forEach(function(b){ b.classList.toggle('on',+b.dataset.c===S.capa); });
+  $('titZ').textContent=sis().titulo||'Zona'; $('zonas').classList.toggle('m',sis().zonas.length>9); $('bxCapa').hidden=!conCapa(); document.querySelectorAll('#capas button').forEach(function(b){ b.classList.toggle('on',+b.dataset.c===S.capa); });
   document.querySelectorAll('#vistas button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===S.vista); });
   document.querySelectorAll('#lados button').forEach(function(b){ b.classList.toggle('on',+b.dataset.l===S.lado); });
   pl.classList.toggle('lam',S.vista==='lam'&&!RETO); if(orb) orb.enabled=S.vista==='3d'||!!RETO;
 }
-function zona(z){ S.zona=z; S.quita={}; S.sel=null; S.solo=false; botones(); ficha(); encuadrar(); }
+/* la capa Profunda solo aparece si en la zona hay algo que quitar */
+function conCapa(){ return !!sis().capas&&P.some(function(m){ var u=m.userData; return u.s===S.sis&&enZona(m)&&(u.f.sup===true||u.f.sup&&u.f.sup===S.zona); }); }
+function zona(z){ S.zona=z; if(!conCapa()) S.capa=0; S.quita={}; S.sel=null; S.solo=false; botones(); ficha(); encuadrar(); }
 $('zonas').onclick=function(e){ var b=e.target.closest('button'); if(b&&listo){ son('tic'); zona(b.dataset.z); } };
 $('capas').onclick=function(e){ var b=e.target.closest('button'); if(!b||!listo) return; son('tic'); S.capa=+b.dataset.c; S.quita={}; if(S.sel&&!puesto(S.sel)) S.sel=null; S.solo=false; botones(); ficha(); pintar(); };
 $('sis').onclick=function(e){ var k=e.target.closest('[data-s]'); if(k){ son('tic'); sistema(k.dataset.s); return; } var b=e.target.closest('[data-p]'); if(b){ son('mal'); var s=b.querySelector('small'); s.textContent='¡ya viene!'; setTimeout(function(){ s.textContent='pronto'; },1500); } };
