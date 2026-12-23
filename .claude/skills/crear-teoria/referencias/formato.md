@@ -28,6 +28,7 @@ POR QUÉ: explicación que se muestra al final de la parte
 --- bloques del kit (2026-12) ---
 [DEFINICIÓN] Término        → ORIGEN: del griego… (opcional) y párrafos
 [COMPARA] Título: A vs B   → (título opcional) una fila por línea: izquierda | derecha
+  Para ahorrar filas: «dato // dato» pone dos en la misma celda. Última fila «Nemo: ==frase==» si la lista tiene nemotecnia
 [TABLA] Título             → filas con | ; la 1.ª es el encabezado
 [CIFRAS]                   → una por línea: 4 | kcal por gramo
 [TRUCO] CHONPS             → abajo, qué significa
