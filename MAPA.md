@@ -19,6 +19,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - laboratorio.html — Catálogo del Laboratorio; lab-*.html — un simulador cada uno: atomo, balanceo,
   celula, circuito, funciones, mitosis, mru, optica, parabolico, plano-inclinado, punnett, tabla, triangulos, trigo
 - lab-atlas.html — Atlas humano (gratis): sistemas óseo, muscular, órganos (por aparatos) y nervioso con ojo y oído en 3D y Lámina rotulada, zonas, capas, quitar músculo, Reto. Datos (nombres, textos, rótulos, preguntas): assets/laboratorio/atlas-datos.js (óseo) atlas-muscular.js, atlas-organos.js y atlas-nervioso.js (se bajan al elegirlos); atlas-oseo.bin, atlas-muscular.bin, atlas-organos.bin y atlas-nervioso.bin (modelos Z-Anatomy y BodyParts3D, CC BY-SA 4.0); atlas-3d.js (three.js + meshoptimizer empaquetados, no editar); atlas-portada.webp (tarjeta)
+- lab-celulas.html — Células (gratis, se entra desde Atlas humano): tarjetas que se voltean, por parte del cuerpo; Repasar / Ya me la sé (localStorage mc_celulas). Textos: assets/laboratorio/celulas-datos.js; dibujos SVG propios: assets/laboratorio/celulas-dibujos.js
 - sw.js — Service worker (app instalable, caché)
 
 ## Cursos y áreas (generados desde plantilla)
