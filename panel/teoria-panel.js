@@ -87,6 +87,8 @@ const TE_PLANTILLAS = {
   truco: '[TRUCO] CHONPS\nQué significa cada letra.\n',
   glosario: '[GLOSARIO] Glosario\nTérmino | definición\nTérmino | definición\n',
   linea: '[LÍNEA] Línea de tiempo\n1532 | hecho\n1821 | hecho\n',
+  lamina: '[LÁMINA] celula · Título de la lámina\nParte 1 | qué es\nParte 2 | qué es\n',
+  mapa: '[MAPA] Tema\nRama | detalle | hijo; hijo; hijo\nRama | detalle | hijo; hijo\n',
   vf: '[VF]\nV: enunciado verdadero | por qué\nF: enunciado falso | por qué\n'
 };
 const TE_AYUDA = `Cada marca va al inicio de una línea; lo que sigue hasta la próxima marca es su contenido.
@@ -115,8 +117,10 @@ POR QUÉ: …                → se muestra cuando el alumno responde
 [TRUCO] PALABRA           → letras de colores + qué significa
 [GLOSARIO] Título         → tarjetas que giran: «Término | definición»
 [LÍNEA] Título            → línea de tiempo: «1532 | hecho»
+[LÁMINA] celula · Título  → dibujo grande con sus partes: «Nombre | explicación», en el orden del dibujo (planta, celula, osa, epimeros, anillo, osas, disacaridos, digestion, almidon, glucogeno, celulosa, seres, glucemia)
+[MAPA] Raíz               → mapa conceptual: «Rama | detalle | hijo; hijo»
 [VF]                      → «V: enunciado | por qué» o «F: …» (va con las preguntas)
-Las preguntas (ENGANCHE, ENTENDISTE, VF) se muestran al final de cada parte.
+Las preguntas (ENGANCHE, ENTENDISTE, VF) se muestran al final de cada parte, de una en una.
 
 Texto: **negrita**  ==resaltado en lima==  $fórmula$`;
 
@@ -201,7 +205,7 @@ function renderEditorTeoria() {
           <label>Código${E.nuevo ? '' : ' (no cambia)'}<input class="inp" id="teCodigo" maxlength="50" placeholder="bio-glucidos" value="${esc(E.codigo)}"${E.nuevo ? '' : ' disabled'}></label>
         </div>
         <div class="te-barra" id="teMarcas">
-          ${Object.keys(TE_PLANTILLAS).map(k => `<button type="button" data-m="${k}" class="${k === 'enganche' ? 'eng' : ''}">${{ parte: '+ Parte', enganche: '+ Enganche', concepto: 'Concepto', formula: 'Fórmula', tarjetas: 'Tarjetas', arbol: 'Árbol', pasos: 'Pasos', ojo: 'Ojo', dato: 'Dato', grafico: 'Gráfico', imagen: 'Imagen', figura: 'Figura', laboratorio: 'Laboratorio', entendiste: '¿Entendiste?', definicion: 'Definición', compara: 'Compara', tabla: 'Tabla', cifras: 'Cifras', truco: 'Truco', glosario: 'Glosario', linea: 'Línea de tiempo', vf: 'V o F' }[k]}</button>`).join('')}
+          ${Object.keys(TE_PLANTILLAS).map(k => `<button type="button" data-m="${k}" class="${k === 'enganche' ? 'eng' : ''}">${{ parte: '+ Parte', enganche: '+ Enganche', concepto: 'Concepto', formula: 'Fórmula', tarjetas: 'Tarjetas', arbol: 'Árbol', pasos: 'Pasos', ojo: 'Ojo', dato: 'Dato', grafico: 'Gráfico', imagen: 'Imagen', figura: 'Figura', laboratorio: 'Laboratorio', entendiste: '¿Entendiste?', definicion: 'Definición', compara: 'Compara', tabla: 'Tabla', cifras: 'Cifras', truco: 'Truco', glosario: 'Glosario', linea: 'Línea de tiempo', lamina: 'Lámina', mapa: 'Mapa conceptual', vf: 'V o F' }[k]}</button>`).join('')}
         </div>
         <textarea class="inp" id="teTexto" spellcheck="true" placeholder="[PARTE] …">${esc(E.texto)}</textarea>
         <div id="teErr"></div>

@@ -32,6 +32,8 @@
    [TRUCO] CHONPS             → abajo, qué significa
    [GLOSARIO] Título          → tarjetas que giran: Término | definición
    [LÍNEA] Título             → línea de tiempo: 1532 | hecho
+   [LÁMINA] planta · Título    → dibujo grande con sus partes señaladas; una por línea: Nombre | explicación (los nombres salen en el dibujo; dibujos en assets/teoria-laminas.js)
+   [MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto)
    [VF]                       → una por línea: V: enunciado | por qué  (o F:)
    ========================================================= */
 (function () {
@@ -43,9 +45,11 @@
     'GRÁFICO': 'grafico', 'GRAFICO': 'grafico', 'IMAGEN': 'imagen', 'FIGURA': 'figura', 'LABORATORIO': 'laboratorio',
     'ENTENDISTE': 'check', '¿ENTENDISTE?': 'check',
     'DEFINICIÓN': 'definicion', 'DEFINICION': 'definicion', 'COMPARA': 'compara', 'TABLA': 'tabla', 'CIFRAS': 'cifras',
-    'TRUCO': 'truco', 'GLOSARIO': 'glosario', 'LÍNEA': 'linea', 'LINEA': 'linea', 'VF': 'vf'
+    'TRUCO': 'truco', 'GLOSARIO': 'glosario', 'LÍNEA': 'linea', 'LINEA': 'linea', 'VF': 'vf',
+    'LÁMINA': 'lamina', 'LAMINA': 'lamina', 'MAPA': 'mapa'
   };
-  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento', 'acidograso', 'bicapa', 'esteroide', 'rutas', 'rupestre', 'caral', 'mapalitico', 'maparcaico', 'periodos'];
+  var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento', 'acidograso', 'bicapa', 'esteroide', 'rutas', 'rupestre', 'caral', 'mapalitico', 'maparcaico', 'periodos', 'espejo'];
+  var LAMINAS = ['planta', 'celula', 'osa', 'epimeros', 'anillo', 'osas', 'disacaridos', 'digestion', 'almidon', 'glucogeno', 'celulosa', 'seres', 'glucemia'];
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
   var RX_OPC = /^\s*([A-Ea-e])\s*[\)\.]\s+(.+)$/;
 
@@ -167,6 +171,20 @@
       if (!af.length) errores.push('[VF] sin enunciados (línea ' + n + ')');
       return { tipo: t, items: af };
     }
+    if (t === 'lamina') {
+      var kl = (b.resto || '').search(/[·:]/), nl = (kl < 0 ? b.resto || '' : b.resto.slice(0, kl)).trim().toLowerCase(), il = items(L);
+      if (LAMINAS.indexOf(nl) < 0) errores.push('[LÁMINA] «' + nl + '» no existe. Hay: ' + LAMINAS.join(', ') + ' (línea ' + n + ')');
+      if (!il.length) errores.push('[LÁMINA] escribe sus partes, una por línea: Nombre | explicación (línea ' + n + ')');
+      return { tipo: t, lamina: nl, titulo: kl < 0 ? '' : b.resto.slice(kl + 1).trim(), items: il };
+    }
+    if (t === 'mapa') {
+      var rm = L.filter(function (l) { return l.trim(); }).map(function (l) {
+        var c = l.split('|').map(function (x) { return x.trim(); });
+        return { t: c[0], d: c[1] || '', hijos: (c[2] || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean), dib: (c[3] || '').toLowerCase() };
+      });
+      if (!rm.length) errores.push('[MAPA] sin ramas (línea ' + n + ')');
+      return { tipo: t, raiz: b.resto || 'Mapa', ramas: rm };
+    }
     if (t === 'laboratorio') {
       var sim = (b.resto || '').trim().toLowerCase().replace(/\.html$/, '').replace(/^lab-/, '');
       if (!/^[a-z0-9-]+$/.test(sim)) errores.push('[LABORATORIO] escribe el simulador, por ejemplo lab-celula (línea ' + n + ')');
@@ -234,5 +252,5 @@
   function avance(curso, codigo) { try { return JSON.parse(localStorage.getItem(claveAvance(curso, codigo)) || '{}') || {}; } catch (e) { return {}; } }
   function guardarAvance(curso, codigo, a) { try { localStorage.setItem(claveAvance(curso, codigo), JSON.stringify(a)); } catch (e) {} }
 
-  window.MCTeoria = { parsear: parsear, figuras: FIGURAS, letras: LETRAS, avance: avance, guardarAvance: guardarAvance };
+  window.MCTeoria = { parsear: parsear, figuras: FIGURAS, laminas: LAMINAS, letras: LETRAS, avance: avance, guardarAvance: guardarAvance };
 })();

@@ -401,11 +401,64 @@ html[data-modo="claro"] .vfb{border-color:#CBD0D6;color:#13322C;background:#fff}
 html[data-modo="claro"] .vf-f{color:#13322C}
 html[data-modo="claro"] .fb.si{color:#287A00}html[data-modo="claro"] .fb.no{color:#B32424}
 html[data-modo="claro"] .reto h3{color:#13322C}
+/* láminas con partes, mapa conceptual y preguntas de una en una (2026-12-23) */
+.lam-g{display:grid;gap:12px;margin-top:4px}
+.lam .fig{margin-top:0;padding:8px}.lam .fig svg{max-width:560px}
+.lps{display:grid;gap:7px;align-content:center}
+.lp{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--s2);border:2px solid var(--b);border-left:5px solid var(--c);border-radius:14px;padding:8px 10px;transition:opacity .2s}
+.lp i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#0E1024;display:grid;place-items:center;font:1000 13px Nunito}
+.lp b{display:block;font-size:15px;line-height:1.3}.lp small{display:block;color:var(--dim);font-size:13.5px;line-height:1.35;font-weight:800}
+.lp small b{display:inline;font-size:inherit;color:var(--t)}
+.lp.on{border-color:var(--c)}
+.lp-s{cursor:pointer;transition:opacity .2s}
+.foco [data-pt]:not(.on){opacity:.25}
+.fluye{animation:fluye 1s linear infinite}@keyframes fluye{to{stroke-dashoffset:-15}}
+.pulso{animation:pulso 1.4s ease-in-out infinite}@keyframes pulso{50%{opacity:.82}}
+@media(min-width:900px){.lam-g{grid-template-columns:1.3fr 1fr;align-items:center}}
+.mapc{display:grid;justify-items:center;margin-top:4px}
+.map-r{display:grid;gap:10px;width:100%;position:relative;padding:16px 0 0 20px}
+.map-r::before{content:'';position:absolute;left:6px;top:0;bottom:40px;width:3px;border-radius:3px;background:#3a3360}
+.map-b{position:relative;display:grid;gap:7px;align-content:start}
+.map-b::before{content:'';position:absolute;left:-14px;top:36px;width:14px;height:3px;background:#3a3360}
+.map-t{border:2px solid var(--c);border-bottom-width:5px;border-radius:16px;background:var(--s2);padding:10px;text-align:center}
+.map-d{display:block;width:120px;height:30px;margin:0 auto 5px}
+.map-t b{display:block;color:var(--c);font-size:16px;line-height:1.2}.map-t small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+.map-h{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.map-h span{background:var(--s2);border:2px solid var(--b);border-radius:10px;padding:5px 9px;font-size:13px}
+@media(min-width:760px){
+ .map-r{grid-template-columns:repeat(var(--n),1fr);padding:34px 0 0}
+ .map-r::before{left:calc(50%/var(--n));right:calc(50%/var(--n));top:16px;bottom:auto;width:auto;height:3px}
+ .map-r::after{content:'';position:absolute;left:50%;top:0;width:3px;height:18px;margin-left:-1.5px;background:#3a3360}
+ .map-b::before{left:50%;top:-18px;width:3px;height:18px;margin-left:-1.5px}
+ .map-h{display:grid}.map-h span{text-align:center}
+}
+@media(max-width:520px){.tj b{font-size:14px;overflow-wrap:normal;hyphens:auto}}
+.q-caja{max-width:720px;scroll-margin-top:14px}
+.q-cab{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:14px}.q-cab b{white-space:nowrap}
+.q-pts{display:flex;gap:5px;flex:1}.q-pts i{flex:1;max-width:44px;height:8px;border-radius:9px;background:#292245}
+.q-pts i.on{background:var(--dim)}.q-pts i.si{background:var(--verde)}.q-pts i.no{background:var(--rojo)}
+.q-caja.sale{opacity:0;transform:translateX(-26px);transition:opacity .2s,transform .2s}
+.q-caja.entra{animation:qentra .3s ease}@keyframes qentra{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.vf2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sigq{position:relative;overflow:hidden;display:block;width:100%;margin-top:12px;padding:13px;border-radius:14px;background:var(--lima);color:#151A03;font:1000 14.5px Nunito;text-transform:uppercase;letter-spacing:.03em;border-bottom:4px solid #8fa300}
+.sigq span{position:relative}
+.sigq.auto::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.4);transform-origin:left;animation:llena 4s linear both}@keyframes llena{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.q-fin{display:flex;gap:16px;align-items:center}.q-fin img{width:96px;flex:none}.q-fin strong{font:1000 34px Nunito;color:var(--lima)}.q-fin>div{flex:1}
+@media (prefers-reduced-motion:reduce){.fluye,.pulso,.q-caja.entra{animation:none}}
+html[data-modo="claro"] .lp,html[data-modo="claro"] .map-t,html[data-modo="claro"] .map-h span{background:#fff;border-color:#E2E4E8;color:#13322C}
+html[data-modo="claro"] .lp{border-left-color:var(--c)}html[data-modo="claro"] .lp.on,html[data-modo="claro"] .map-t{border-color:var(--c)}
+html[data-modo="claro"] .lp small,html[data-modo="claro"] .map-t small{color:#5B6B67}html[data-modo="claro"] .lp small b{color:#13322C}
+html[data-modo="claro"] .map-t b{color:color-mix(in srgb,var(--c) 60%,#13322C)}
+html[data-modo="claro"] .map-r::before,html[data-modo="claro"] .map-r::after,html[data-modo="claro"] .map-b::before{background:#CBD0D6}
+html[data-modo="claro"] .q-cab{color:#13322C}html[data-modo="claro"] .q-pts i:not(.on):not(.si):not(.no){background:#E2E4E8}
+html[data-modo="claro"] .q-fin strong{color:#16A82B}
+html[data-modo="claro"] .sigq{background:#16A82B;color:#fff;border-bottom-color:#0F7A1F}
 </style>
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js"></script>
+<script src="assets/teoria.js?v=2"></script>
+<script src="assets/teoria-laminas.js"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -511,7 +564,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
         return '<g transform="translate(' + x + ' 92)"' + ap(d) + '><path d="M-40 -4 L-20 -30 L20 -30 L40 -4 L20 22 L-20 22 Z" fill="' + col + '" fill-opacity=".18" stroke="' + col + '" stroke-width="4" stroke-linejoin="round"/><text y="2" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="12" fill="#EEEAF7">' + txt + '</text></g>';
       }
       var s = '<svg viewBox="0 0 440 190" role="img" aria-label="Dos monosacáridos se unen y sale agua">';
-      s += hexa(110, '#C6E000', 'Glucosa', 0) + hexa(330, '#FF9600', 'Fructosa', .3);
+      s += hexa(110, '#1CB0F6', 'Glucosa', 0) + hexa(330, '#FF9600', 'Fructosa', .3);
       s += '<path class="dib" style="animation-delay:.8s" d="M150 88 H290" stroke="#EEEAF7" stroke-width="5" stroke-linecap="round" fill="none"/>';
       s += '<g' + ap(1.6) + '><circle cx="220" cy="88" r="11" fill="#FF5FA2"/><text x="220" y="92" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="12" fill="#fff">O</text><text x="220" y="62" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#FF5FA2">enlace glucosídico</text></g>';
       s += '<g class="gota"' + ap(1.6) + '><path d="M220 112 c-8 12 -10 18 -10 22 a10 10 0 0 0 20 0 c0-4 -2-10 -10-22z" fill="#1CB0F6"/><text x="238" y="132" font-family="Nunito" font-weight="1000" font-size="13" fill="#7FD8FF">H₂O</text></g>';
@@ -724,20 +777,30 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 
   // ---------- Bloques ----------
   function et(n, t) { return '<div class="et">' + (n === '' ? '' : '<b>' + n + '</b>') + esc(t) + '</div>'; }
-  function pregBtns(b, ya, correcta) {
-    return b.opciones.map(function (o, k) {
-      var cl = ya != null ? (k === correcta ? ' ok' : k === ya ? ' mal' : '') : '';
-      return '<button class="op' + cl + '" data-k="' + k + '"' + (ya != null ? ' disabled' : '') + '><span class="l">' + LET[k] + '</span>' + tx(o) + '</button>';
-    }).join('');
+  var LAMS = window.MCLaminas || {};
+  // Lámina: el dibujo con sus partes numeradas y, al lado, la lista (tocar una parte la enfoca en los dos)
+  function lamina(b, n) {
+    var LC = ['#C6E000', '#1CB0F6', '#FF5FA2', '#FF9600', '#B98CFF', '#7BE03A'];
+    return '<div class="blk lam">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
+      b.items.map(function (t, k) { return '<button class="lp" data-pt="' + k + '" style="--c:' + LC[k % LC.length] + '"><i>' + (k + 1) + '</i><span><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + tx(t.d) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div></div>';
+  }
+  // Mapa conceptual: raíz → ramas con su dibujito → hijos
+  function dibRama(q, c) {
+    var h = function (x, y, c2) { return '<path transform="translate(' + x + ' ' + y + ')" d="M-11 0L-5.500 -8H5.500L11 0L5.500 8H-5.500Z" fill="' + (c2 || c) + '"/>'; }, l = function (a, b2) { return '<path d="M' + a + ' 15H' + b2 + '" stroke="' + c + '" stroke-width="3"/>'; };
+    var z = { uno: h(60, 15), dos: l(40, 80) + h(42, 15) + h(78, 15), muchos: l(8, 112) + h(12, 15) + h(36, 15) + h(60, 15) + h(84, 15) + h(108, 15), mixto: l(30, 90) + h(26, 15) + h(50, 15) + '<circle cx="86" cy="15" r="12" fill="#8B84B3"/>' }[q];
+    return z ? '<svg class="map-d" viewBox="0 0 120 30" aria-hidden="true">' + z + '</svg>' : '';
+  }
+  function mapaC(b, n) {
+    return '<div class="blk">' + et(n, 'Mapa conceptual') + '<div class="mapc"><span class="raiz">' + tx(b.raiz) + '</span><div class="map-r" style="--n:' + b.ramas.length + '">' + b.ramas.map(function (r, k) {
+      var c = COLORES[k % COLORES.length];
+      return '<div class="map-b" style="--c:' + c + '"><div class="map-t">' + dibRama(r.dib, c) + '<b>' + tx(r.t) + '</b>' + (r.d ? '<small>' + tx(r.d) + '</small>' : '') + '</div><div class="map-h">' + r.hijos.map(function (x) { return '<span>' + tx(x) + '</span>'; }).join('') + '</div></div>';
+    }).join('') + '</div></div></div>';
   }
   function bloque(b, i, n) {
+    if (b.tipo === 'lamina') return lamina(b, n);
+    if (b.tipo === 'mapa') return mapaC(b, n);
     if (b.tipo === 'ojo') return '<div class="blk ojo">' + et('!', 'Ojo, cae en el examen') + pars(b.parrafos) + '</div>';
     if (b.tipo === 'dato') return '<div class="blk dato">' + et('i', '¿Sabías que…?') + pars(b.parrafos) + '</div>';
-    if (b.tipo === 'check' || b.tipo === 'enganche') {
-      var id = b.tipo === 'enganche' ? 'e' : String(i), r = (av().res || {})[CUR + '-' + id], ya = r == null ? null : r;
-      return '<div class="blk" data-check="' + id + '">' + et('?', b.fuente ? 'Pregunta de examen · ' + b.fuente : b.tipo === 'enganche' ? 'Pregunta de la lección' : '¿Entendiste?') + '<div class="check"><img src="' + buho('pensativo') + '" alt=""><div><div class="q">' + tx(b.pregunta) + '</div>' +
-        pregBtns(b, ya, b.correcta) + '</div></div><div class="fb' + (ya == null ? '' : ya === b.correcta ? ' si' : ' no') + '">' + (ya == null ? '' : (ya === b.correcta ? '<b>¡Bien!</b> ' : '<b>Casi.</b> ') + tx(b.explica || '')) + '</div></div>';
-    }
     if (b.tipo === 'concepto') return '<div class="blk">' + et(n, b.titulo) + pars(b.parrafos) + '</div>';
     if (b.tipo === 'formula') return '<div class="blk">' + et(n, 'Fórmula') + '<div class="formula">' + tx(b.f) + (b.nota ? '<small>' + tx(b.nota) + '</small>' : '') + '</div></div>';
     if (b.tipo === 'tarjetas') return '<div class="blk">' + et(n, b.titulo || 'Recuerda') + '<div class="tjs n' + b.items.length + '">' + b.items.map(function (t, k) { return '<div class="tj" style="--c:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.12 * k) + 's"><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + tx(t.d) + '</small>' : '') + '</div>'; }).join('') + '</div></div>';
@@ -748,7 +811,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
       return '<div class="blk">' + et(n, 'Míralo') + '<div class="fig">' + (g.html || '<p class="pie">Gráfico: ' + esc(g.error || '') + '</p>') + '</div></div>';
     }
     if (b.tipo === 'imagen') return '<div class="blk">' + et(n, 'Míralo') + '<div class="img"><img src="' + esc(b.src) + '" alt="" loading="lazy"></div>' + (b.pie ? '<div class="pie">' + tx(b.pie) + '</div>' : '') + '</div>';
-    if (b.tipo === 'figura') return '<div class="blk">' + et(n, 'Míralo') + (FIG[b.figura] ? '<div class="fig">' + FIG[b.figura]() + '</div>' : '') + (b.pie ? '<div class="pie">' + tx(b.pie) + '</div>' : '') + '</div>';
+    if (b.tipo === 'figura') return '<div class="blk">' + et(n, 'Míralo') + (FIG[b.figura] || LAMS[b.figura] ? '<div class="fig">' + (FIG[b.figura] || LAMS[b.figura])([], HAW) + '</div>' : '') + (b.pie ? '<div class="pie">' + tx(b.pie) + '</div>' : '') + '</div>';
     if (b.tipo === 'definicion') return '<div class="blk">' + et(n, 'Definición') + '<div class="defi"><span class="term">' + tx(b.termino) + '</span>' + (b.origen ? '<span class="etim">' + tx(b.origen) + '</span>' : '') + '</div>' + pars(b.parrafos) + '</div>';
     if (b.tipo === 'compara') return '<div class="blk">' + et(n, b.titulo || 'Compara') + '<div class="cmp"><div class="cmp-h"><span style="--c:var(--azul)">' + tx(b.a) + '</span><i>vs</i><span style="--c:var(--rosa)">' + tx(b.b) + '</span></div>' + b.filas.map(function (f, k) { return '<div class="cmp-f" style="--i:' + k + '"><div>' + tx(f[0] || '') + '</div><div>' + tx(f[1] || '') + '</div></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
@@ -756,9 +819,44 @@ html[data-modo="claro"] .reto h3{color:#13322C}
     if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
     if (b.tipo === 'glosario') return '<div class="blk">' + et(n, b.titulo || 'Glosario · toca para girar') + '<div class="flips n' + b.items.length + '">' + b.items.map(function (t, k) { return '<button class="flip" style="--c:' + COLORES[k % COLORES.length] + '"><div><div class="a">' + tx(t.t) + '<small>toca</small></div><div class="r">' + tx(t.d) + '</div></div></button>'; }).join('') + '</div></div>';
     if (b.tipo === 'linea') return '<div class="blk">' + et(n, b.titulo || 'Línea de tiempo') + '<div class="linea">' + b.items.map(function (t, k) { return '<div style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
-    if (b.tipo === 'vf') return '<div class="blk">' + et('?', 'Verdadero o falso') + b.items.map(function (t, k) { return '<div class="vf" data-v="' + (t.v ? 1 : 0) + '"><div class="vf-f"><span>' + tx(t.t) + '</span><div class="bb"><button class="vfb" data-r="1">V</button><button class="vfb" data-r="0">F</button></div></div>' + (t.d ? '<small class="vf-d">' + tx(t.d) + '</small>' : '') + '</div>'; }).join('') + '</div>';
     if (b.tipo === 'laboratorio') return '<div class="blk lab">' + et(n, 'Pruébalo tú') + (b.texto ? '<p>' + tx(b.texto) + '</p>' : '<p>Juega con el simulador y mira cómo cambia.</p>') + '<a href="lab-' + esc(b.sim) + '.html">' + MATRAZ + 'Abrir en el Laboratorio</a></div>';
     return '';
+  }
+
+  // ---------- Preguntas: una a la vez, en el mismo lugar ----------
+  // Todas las de la parte en orden: la de la lección, los «¿Entendiste?» y cada V/F por separado.
+  // La respuesta se guarda en avance.res con la clave «parte-qN» (N = orden de la pregunta, no del bloque).
+  function preguntas(p) {
+    var l = p.enganche ? [{ et: 'Pregunta de la lección', q: p.enganche.pregunta, op: p.enganche.opciones, ok: p.enganche.correcta, ex: p.enganche.explica }] : [];
+    p.bloques.forEach(function (b) {
+      if (b.tipo === 'check') l.push({ et: b.fuente ? 'Pregunta de examen · ' + b.fuente : '¿Entendiste?', q: b.pregunta, op: b.opciones, ok: b.correcta, ex: b.explica });
+      if (b.tipo === 'vf') b.items.forEach(function (t) { l.push({ et: 'Verdadero o falso', q: t.t, op: ['Verdadero', 'Falso'], ok: t.v ? 0 : 1, ex: t.d, vf: true }); });
+    });
+    return l;
+  }
+  function resp(k) { var r = (av().res || {})[CUR + '-q' + k]; return r == null ? null : r; }
+  var QK = 0, relojQ = null;
+  function puntosQ(Q) { return '<div class="q-pts">' + Q.map(function (x, k) { var r = resp(k); return '<i class="' + (r == null ? (k === QK ? 'on' : '') : r === x.ok ? 'si' : 'no') + '"></i>'; }).join('') + '</div>'; }
+  function retoHTML(p) {
+    var Q = preguntas(p);
+    for (QK = 0; QK < Q.length && resp(QK) != null;) QK++;
+    return QK < Q.length ? pregHTML(Q) : resumenQ(Q);
+  }
+  function pregHTML(Q) {
+    var x = Q[QK];
+    return '<div class="q-cab"><b>Pregunta ' + (QK + 1) + ' de ' + Q.length + '</b>' + puntosQ(Q) + '</div><div class="blk ver q1">' + et('?', x.et) +
+      '<div class="check"><img src="' + buho('pensativo') + '" alt=""><div><div class="q">' + tx(x.q) + '</div><div class="q-ops' + (x.vf ? ' vf2' : '') + '">' +
+      x.op.map(function (o, k) { return '<button class="op" data-k="' + k + '"><span class="l">' + (x.vf ? 'VF'[k] : LET[k]) + '</span>' + tx(o) + '</button>'; }).join('') + '</div></div></div><div class="fb" aria-live="polite"></div></div>';
+  }
+  function resumenQ(Q) {
+    var ok = Q.filter(function (x, k) { return resp(k) === x.ok; }).length, bien = ok >= Q.length * .7;
+    return '<div class="q-cab"><b>Preguntas terminadas</b>' + puntosQ(Q) + '</div><div class="blk ver q1 q-fin"><img src="' + buho(bien ? 'feliz' : 'pensativo') + '" alt=""><div><strong>' + ok + ' de ' + Q.length + '</strong><p>' + (ok === Q.length ? '¡Todas correctas!' : bien ? '¡Muy bien! Ya dominas esta parte.' : 'Repasa las láminas y vuelve a intentarlo.') + '</p><button class="reini" data-otra>\u21BA Repetir las preguntas</button></div></div>';
+  }
+  function pasarQ() {
+    clearTimeout(relojQ); relojQ = null;
+    var c = app.querySelector('.q-caja'); if (!c) return;
+    var pone = function () { c.innerHTML = retoHTML(P[CUR]); c.classList.remove('sale'); c.classList.add('entra'); katex(c); var y = c.getBoundingClientRect(); if (y.top < 0 || y.top > innerHeight * .6) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    c.classList.remove('entra'); c.classList.add('sale'); setTimeout(pone, 220);
   }
 
   // ---------- Una parte ----------
@@ -774,10 +872,10 @@ html[data-modo="claro"] .reto h3{color:#13322C}
     H += '<h2 class="disp lec" style="--tc:' + TC[(p.ti || 0) % TC.length] + '"><small>' + (p.tema ? '<span class="tema">' + esc(p.tema) + '</span> · ' : '') + 'Parte ' + (n + 1) + ' de ' + P.length + '</small>' + esc(p.titulo) + '</h2>';
     // Como en el Ordinario: primero la lección; en PC «Ojo» y «¿Sabías que?» a la derecha
     // y, después de la lección, las preguntas (la de la lección y los «¿Entendiste?»).
-    var uni = [], preg = [], num = 0;
-    var NOMBRE = { formula: 'Fórmula', definicion: 'Definición', arbol: 'Clasificación', figura: 'Míralo', imagen: 'Míralo', grafico: 'Míralo', truco: 'Truco para recordar', glosario: 'Glosario', ojo: 'Ojo, cae en el examen', dato: '¿Sabías que…?', laboratorio: 'Pruébalo tú' };
+    var uni = [], num = 0;
+    var NOMBRE = { formula: 'Fórmula', definicion: 'Definición', arbol: 'Clasificación', figura: 'Míralo', imagen: 'Míralo', grafico: 'Míralo', truco: 'Truco para recordar', glosario: 'Glosario', ojo: 'Ojo, cae en el examen', dato: '¿Sabías que…?', laboratorio: 'Pruébalo tú', lamina: 'Lámina', mapa: 'Mapa conceptual' };
     p.bloques.forEach(function (b, k) {
-      if (b.tipo === 'check' || b.tipo === 'vf') { preg.push(bloque(b, k, 0)); return; }
+      if (b.tipo === 'check' || b.tipo === 'vf') return; // van al final, de una en una
       var ult0 = uni[uni.length - 1];
       // Una [FIGURA] justo después de un bloque va dentro de su tarjeta (al lado en PC, debajo en celular)
       if (b.tipo === 'figura' && ult0 && !ult0.fig) { ult0.html = '<div class="duo">' + ult0.html + bloque(b, k, '') + '</div>'; ult0.fig = true; return; }
@@ -785,7 +883,6 @@ html[data-modo="claro"] .reto h3{color:#13322C}
       var tit = String(b.titulo || b.termino || NOMBRE[b.tipo] || '').replace(/\*\*/g, '').replace(/^\d+\s*[·.]\s*/, '');
       uni.push({ html: bloque(b, k, esp ? 0 : ''), n: esp ? (b.tipo === 'ojo' ? '!' : 'i') : ++num, t: tit, esp: esp });
     });
-    if (p.enganche) preg.unshift(bloque(p.enganche, 'e', 0));
     // RUTA (2026-12-17): los bloques son pasos de una ruta con su número en un cuadro;
     // se ve uno a la vez («Continuar» dice cuál sigue) y en PC el mapa de la parte va a la izquierda.
     var aR = av(), rv = Math.min(uni.length, Math.max(1, ((aR.rev || {})[n]) || 1));
@@ -798,7 +895,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
     H += '<div class="flujo">' + uni.map(function (u, i) { return '<div class="u' + est(i) + (i < rv ? '' : ' oculto') + (u.esp ? ' esp' : '') + '" data-t="' + esc(u.t) + '" data-n="' + u.n + '"><span class="nodo">' + u.n + '</span><div class="cu">' + u.html + '</div></div>'; }).join('');
     var sig = uni[rv];
     H += '<div class="sigue' + (listo ? ' oculto' : '') + '"><span class="nodo">' + (sig ? sig.n : '') + '</span><div class="cu"><small class="prox">Sigue: <b>' + esc(sig ? sig.t : '') + '</b></small><button class="cont" data-cont>Continuar</button><small class="cuenta"><b>' + rv + '</b> de ' + uni.length + ' · <button class="vt" data-todo>ver todo</button></small></div></div></div>';
-    if (preg.length) H += '<div class="reto' + (listo ? '' : ' oculto') + '"><h3 class="disp">Ahora ponte <span class="hl">a prueba</span></h3><div class="reto-g">' + preg.join('') + '</div></div>';
+    if (preguntas(p).length) H += '<div class="reto' + (listo ? '' : ' oculto') + '"><h3 class="disp">Ahora ponte <span class="hl">a prueba</span></h3><div class="q-caja">' + retoHTML(p) + '</div></div>';
     H += '<div class="nav-fin' + (listo ? '' : ' oculto') + '">' + nav + '</div></div></div>';
     return H;
   }
@@ -807,10 +904,8 @@ html[data-modo="claro"] .reto h3{color:#13322C}
   function fin() {
     var a = av(); a.vista = P.length; a.fin = true; guardarAv(a);
     var con = 0, ok = 0, res = a.res || {};
-    P.forEach(function (p, i) {
-      var qs = (p.enganche ? [['e', p.enganche]] : []).concat(p.bloques.map(function (b, k) { return [String(k), b]; }).filter(function (x) { return x[1].tipo === 'check'; }));
-      qs.forEach(function (x) { con++; if (res[i + '-' + x[0]] === x[1].correcta) ok++; });
-    });
+    P.forEach(function (p, i) { preguntas(p).forEach(function (x, k) { con++; if (res[i + '-q' + k] === x.ok) ok++; }); });
+    if (!Object.keys(res).some(function (k) { return /-q\d/.test(k); })) con = 0; // aún no responde ninguna
     var H = cab('Teoría · ' + D.titulo, '#');
     H += '<div class="fin"><img src="' + buho('feliz') + '" alt=""><h1 class="disp">¡Teoría <span class="hl">completa</span>!</h1><p>Ya sabes ' + esc(D.titulo) + '. Ahora ponlo a prueba con las preguntas del tema.</p>';
     H += '<div class="premio"><div><b>' + P.length + '/' + P.length + '</b><small>partes</small></div>' + (con ? '<div><b style="color:var(--rosa)">' + ok + '/' + con + '</b><small>preguntas acertadas</small></div>' : '') + '</div>';
@@ -826,6 +921,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
   }
   function mostrar() {
     if (!D) return;
+    clearTimeout(relojQ); relojQ = null;
     var h = location.hash.slice(1).split('/'), H;
     if (h[0] === 'p') H = parte(Math.max(0, Math.min(P.length - 1, +h[1] || 0)));
     else if (h[0] === 'fin') H = fin();
@@ -842,7 +938,16 @@ html[data-modo="claro"] .reto h3{color:#13322C}
   }
   document.addEventListener('mc:katex', function () { katex(app); });
   app.addEventListener('click', function (ev) {
+    var pt = ev.target.closest('[data-pt]');
+    if (pt) {
+      var lm = pt.closest('.lam'), kp = pt.getAttribute('data-pt'), ya2 = pt.classList.contains('on');
+      lm.classList.toggle('foco', !ya2);
+      lm.querySelectorAll('[data-pt]').forEach(function (x) { x.classList.toggle('on', !ya2 && x.getAttribute('data-pt') === kp); });
+      son('toque'); return;
+    }
     var t = ev.target.closest('button,a'); if (!t) return;
+    if (t.hasAttribute('data-sigq')) { son('toque'); pasarQ(); return; }
+    if (t.hasAttribute('data-otra')) { var ao = av(); Object.keys(ao.res || {}).forEach(function (k) { if (k.indexOf(CUR + '-q') === 0) delete ao.res[k]; }); guardarAv(ao); son('toque'); pasarQ(); return; }
     if (t.classList.contains('flip')) { t.classList.toggle('v'); son('toque'); return; }
     if (t.hasAttribute('data-cont') || t.hasAttribute('data-todo')) {
       var us = app.querySelectorAll('.flujo > .u'), ocultos = app.querySelectorAll('.flujo > .u.oculto');
@@ -862,26 +967,24 @@ html[data-modo="claro"] .reto h3{color:#13322C}
       if (primero) setTimeout(function () { primero.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
       return;
     }
-    if (t.classList.contains('vfb')) {
-      var fila = t.closest('.vf'); if (fila.classList.contains('hecho')) return; fila.classList.add('hecho');
-      var bien = t.getAttribute('data-r') === fila.getAttribute('data-v');
-      t.classList.add(bien ? 'ok' : 'mal'); if (!bien) fila.querySelector('.vfb[data-r="' + fila.getAttribute('data-v') + '"]').classList.add('ok');
-      son(bien ? 'bien' : 'mal'); return;
-    }
     if (t.matches('.top .back') && t.getAttribute('href') === '#') { ev.preventDefault(); location.hash = ''; return; }
     if (t.hasAttribute('data-reinicio')) { var a3 = av(); a3.rev = {}; a3.res = {}; a3.fin = false; a3.vista = 1; guardarAv(a3); if (location.hash === '#p/0') mostrar(); else location.hash = 'p/0'; son('toque'); return; }
     if (t.hasAttribute('data-mp')) { var dst = app.querySelectorAll('.flujo > .u')[+t.getAttribute('data-mp')]; if (dst) dst.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (t.hasAttribute('data-ir')) { location.hash = 'p/' + t.getAttribute('data-ir'); son('toque'); return; }
-    var n = CUR;
-    var blk = t.closest('.blk');
-    if (t.classList.contains('op') && blk && blk.hasAttribute('data-check')) {
-      var id = blk.getAttribute('data-check'), b = id === 'e' ? P[n].enganche : P[n].bloques[+id], k2 = +t.getAttribute('data-k');
-      var aa = av(); aa.res = aa.res || {}; aa.res[n + '-' + id] = k2; guardarAv(aa);
-      blk.querySelectorAll('.op').forEach(function (o, j) { o.disabled = true; if (j === b.correcta) o.classList.add('ok'); });
-      var fb = blk.querySelector('.fb');
-      if (k2 === b.correcta) { fb.className = 'fb si'; fb.innerHTML = '<b>¡Bien!</b> ' + tx(b.explica || ''); son('bien'); }
-      else { t.classList.add('mal'); fb.className = 'fb no'; fb.innerHTML = '<b>Casi.</b> ' + tx(b.explica || ''); son('mal'); }
-      katex(fb);
+    var caja = t.closest('.q-caja');
+    if (t.classList.contains('op') && caja) {
+      var Q = preguntas(P[CUR]), x = Q[QK], k2 = +t.getAttribute('data-k'), bien = k2 === x.ok;
+      var aa = av(); aa.res = aa.res || {}; aa.res[CUR + '-q' + QK] = k2; guardarAv(aa);
+      caja.querySelectorAll('.op').forEach(function (o, j) { o.disabled = true; if (j === x.ok) o.classList.add('ok'); });
+      if (!bien) t.classList.add('mal');
+      var fb = caja.querySelector('.fb'), ultima = QK === Q.length - 1;
+      fb.className = 'fb ' + (bien ? 'si' : 'no');
+      // Si acierta pasa sola a los 4 s (el botón se va llenando); si falla espera a que lea y toque
+      fb.innerHTML = '<div><b>' + (bien ? '¡Bien!' : 'Casi.') + '</b> ' + tx(x.ex || '') + '</div><button class="sigq' + (bien ? ' auto' : '') + '" data-sigq><span>' + (ultima ? 'Ver resultado' : 'Siguiente pregunta') + '</span></button>';
+      caja.querySelector('.check img').src = buho(bien ? 'feliz' : 'triste');
+      caja.querySelector('.q-pts').outerHTML = puntosQ(Q);
+      son(bien ? 'bien' : 'mal'); katex(fb);
+      if (bien) relojQ = setTimeout(pasarQ, 4000);
     }
   });
   window.addEventListener('hashchange', mostrar);
