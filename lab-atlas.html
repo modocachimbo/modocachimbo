@@ -56,6 +56,7 @@ html[data-modo="claro"] .et text{fill:#13322C}html[data-modo="claro"] .et text.o
 .tira{display:grid;gap:7px;grid-template-columns:1fr 1fr}.tira.z{grid-template-columns:repeat(3,1fr)}
 .tira button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 8px;border-radius:12px;background:#0E0A22;border:1px solid var(--borde);font:800 12.5px/1.1 "Nunito";color:var(--dim);white-space:nowrap}
 .tira.m{gap:5px}.tira.m button{min-height:33px}.tira.m button:first-child{grid-column:1/-1}
+.tira a.cel{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 13px;border-radius:12px;background:#0E0A22;border:1px solid var(--borde);font:800 12.5px/1.1 "Nunito";color:var(--dim);white-space:nowrap}.tira a.cel i{width:10px;height:10px;border-radius:50%}
 .tira button.on{border-color:#E0458A;color:var(--tx);background:rgba(224,69,138,.15)}
 .tira button i{width:10px;height:10px;border-radius:50%;flex:none}.tira button small{font:800 10px "Nunito";color:var(--faint)}
 .hu h2{margin:0;font:800 22px/1.15 "Sora"}.hu .t{margin:5px 0 8px;font:800 13px "Nunito";color:#FF7DB4}
@@ -71,7 +72,7 @@ html.reto-on :is(.vistas,.nomb){display:none}
   html.reto-on .plano.atl{height:46vh;min-height:300px}
   .control{padding:10px}.control h3{display:none}
   .tira,.tira.z{display:flex;overflow-x:auto;scrollbar-width:none}.tira::-webkit-scrollbar{display:none}.tira+h3+.tira,#bxCapa{margin-top:7px}
-  .tira button{padding:0 13px;flex:1 0 auto}
+  .tira button,.tira a.cel{padding:0 13px;flex:1 0 auto}
 }
 @media (max-height:480px) and (orientation:landscape){.plano.atl{height:86vh;min-height:270px}}
 @media (max-width:500px){.et text{font-size:11px}}
@@ -80,7 +81,7 @@ html[data-modo="claro"] .preg{background:#FDEDF4;border-color:#F3B6D0}html[data-
 html[data-modo="claro"] :is(.vistas,.lados,.herr button){background:rgba(255,255,255,.95);border:1px solid #E2E4E8}
 html[data-modo="claro"] :is(.vistas,.lados,.herr) button:not(.on){color:#3D4F4A}
 html[data-modo="claro"] .herr button.on{background:#D63A7F;border-color:#D63A7F}
-html[data-modo="claro"] .tira button{background:#F3F4F6}html[data-modo="claro"] .tira button.on{background:#FDEDF4}
+html[data-modo="claro"] :is(.tira button,.tira a.cel){background:#F3F4F6}html[data-modo="claro"] .tira button.on{background:#FDEDF4}
 html[data-modo="claro"] .hu .fila{border-color:#EDEFF1}html[data-modo="claro"] .hu .dato{background:#FDEDF4}html[data-modo="claro"] .hu .dato b{color:#C2266B}
 </style>
 <link rel="stylesheet" href="assets/volver.css">
@@ -113,7 +114,7 @@ html[data-modo="claro"] .hu .fila{border-color:#EDEFF1}html[data-modo="claro"] .
       <div class="carga" id="carga">Cargando el esqueleto…</div>
     </div>
     <div class="ficha">
-      <div class="caja control"><h3>Sistema</h3><div class="tira" id="sis"><button class="on" data-s="oseo"><i style="background:#E8D3A8"></i>Óseo</button><button data-s="muscular"><i style="background:#FF5C5C"></i>Muscular</button><button data-s="organos"><i style="background:#FF9600"></i>Órganos</button><button data-s="nervioso"><i style="background:#FFC800"></i>Nervioso</button></div>
+      <div class="caja control"><h3>Sistema</h3><div class="tira" id="sis"><button class="on" data-s="oseo"><i style="background:#E8D3A8"></i>Óseo</button><button data-s="muscular"><i style="background:#FF5C5C"></i>Muscular</button><button data-s="organos"><i style="background:#FF9600"></i>Órganos</button><button data-s="nervioso"><i style="background:#FFC800"></i>Nervioso</button><a class="cel" href="lab-celulas.html"><i style="background:#E0458A"></i>Células</a></div>
         <h3 style="margin-top:12px" id="titZ">Zona</h3><div class="tira z" id="zonas"></div>
         <div id="bxCapa" hidden><h3 style="margin-top:12px">Capa</h3><div class="tira" id="capas"><button data-c="0">Superficial</button><button data-c="1">Profunda</button></div></div></div>
       <div class="caja hu" id="hu"></div>
