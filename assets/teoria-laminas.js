@@ -1436,23 +1436,27 @@
     s += T(108, 188, 'célula: 10 a 100 µm', 13.5, '#8FDBFF') + T(256, 150, 'bacteria', 14, '#B5F08A') + T(256, 167, '1 a 10 µm', 13, '#fff') + T(388, 162, 'virus', 14, '#FF9CC8') + T(388, 179, '20 a 300 nm', 13, '#fff');
     return svg(s, 200, 'Comparación de tamaño: célula, bacteria y virus');
   };
-  // 1 genoma · 2 cápside · 3 capsómero · 4 envoltura · 5 espículas
+  // 1 ácido nucleico · 2 capsómero · 3 cápside · 4 envoltura · 5 gp120 · 6 gp41 · 7 transcriptasa inversa
   LAM.virus = function (N) {
-    var s = '<defs><radialGradient id="vpF"><stop offset="0" stop-color="#3A2468"/><stop offset="1" stop-color="#0E0A20"/></radialGradient></defs>' + R(0, 0, 440, 400, 14, 'url(#vpF)'), i, a, cx = 220, cy = 204;
-    for (i = 0; i < 24; i++) s += C((i * 83) % 440, (i * 131) % 400, 1.2 + i % 3, '#D9BFFF', ' fill-opacity=".25"');
-    for (i = 0; i < 20; i++) { a = i * 18; s += G('translate(' + cx + ' ' + cy + ') rotate(' + a + ')', D('M0 -118V-140', 0, '#0A0D20', 9) + D('M0 -118V-140', 0, '#FFB3D3', 5) + E(-6, -147, 7, 9, 'url(#lxRo)', ' stroke="#8E1F52"') + E(6, -147, 7, 9, 'url(#lxRo)', ' stroke="#8E1F52"')); }
-    s += C(cx, cy, 124, '#5A3410') + C(cx, cy, 98, '#1A1236');
-    for (i = 0; i < 60; i++) { a = i * Math.PI / 30; s += D('M' + (cx + 116 * Math.cos(a)).toFixed(1) + ' ' + (cy + 116 * Math.sin(a)).toFixed(1) + 'L' + (cx + 104 * Math.cos(a)).toFixed(1) + ' ' + (cy + 104 * Math.sin(a)).toFixed(1), 0, '#FFD86B', 2.6); }
-    for (i = 0; i < 60; i++) { a = i * Math.PI / 30; s += esfera(cx + 119 * Math.cos(a), cy + 119 * Math.sin(a), 6, 'Na'); }
-    for (i = 0; i < 50; i++) { a = i * Math.PI / 25; s += esfera(cx + 100 * Math.cos(a), cy + 100 * Math.sin(a), 5.4, 'Nb'); }
-    // cápside: hexágono de capsómeros
-    var v = [0, 1, 2, 3, 4, 5].map(function (n) { var g = -Math.PI / 2 + n * Math.PI / 3; return [cx + 78 * Math.cos(g), cy + 78 * Math.sin(g)]; });
-    s += D(pnD(v) + 'Z', '#120A2A', '#33156F', 12);
-    v.forEach(function (p, n) { var q = v[(n + 1) % 6], m; for (m = 0; m < 5; m++) s += esfera(p[0] + (q[0] - p[0]) * m / 5, p[1] + (q[1] - p[1]) * m / 5, 9.2, m ? 'Mo' : 'Az'); });
-    // genoma: cinta enrollada
-    var g = pnRuta(110, function (t) { var z = t * 7 * Math.PI, r = 10 + 37 * t; return [cx + r * Math.cos(z), cy + r * Math.sin(z)]; });
-    s += D(pnD(g), 0, '#0A0D20', 8.5) + D(pnD(g), 0, '#8FA600', 5.5) + g.filter(function (p, n) { return n % 3 === 0; }).map(function (p, n) { return C(p[0].toFixed(1), p[1].toFixed(1), 2.5, ['#FF9CC8', '#8FDBFF', '#FFE066', '#B5F08A'][n % 4]); }).join('');
-    return recorta(svg(s + L(N, 0, 60, 376, 206, 226) + L(N, 1, 66, 28, 176, 153) + L(N, 2, 372, 28, 286, 164) + L(N, 3, 360, 376, 292, 299) + L(N, 4, 220, 384, 220, 352), 400, 'Virus con envoltura en corte: genoma, cápside de capsómeros, envoltura y espículas'));
+    var s = pnDefs() + pnPan(2, 2, 168, 416, AZ, 'pnA') + pnPan(176, 2, 262, 416, RO, 'pnD'), i, a, cx = 86, cy = 210, r;
+    function cinta(p, w, c) { return D(pnD(p), 0, '#0A0D20', w + 3) + D(pnD(p), 0, c || '#8FA600', w) + p.filter(function (q, n) { return n % 3 === 0; }).map(function (q, n) { return C(q[0].toFixed(1), q[1].toFixed(1), w * .45, ['#FF9CC8', '#8FDBFF', '#FFE066', '#B5F08A'][n % 4]); }).join(''); }
+    s += T(86, 28, 'DESNUDO', 14.5, '#8FDBFF') + T(307, 28, 'CON ENVOLTURA: VIH', 14.5, '#FF9CC8');
+    // desnudo: hexágono de capsómeros y su genoma
+    var v = [0, 1, 2, 3, 4, 5].map(function (n) { var g = -Math.PI / 2 + n * Math.PI / 3; return [cx + 66 * Math.cos(g), cy + 66 * Math.sin(g)]; });
+    s += E(cx, 298, 50, 6, '#000', ' fill-opacity=".35"') + D(pnD(v) + 'Z', '#120A2A', '#33156F', 12);
+    v.forEach(function (p, n) { var q = v[(n + 1) % 6], m; for (m = 0; m < 4; m++) s += esfera(p[0] + (q[0] - p[0]) * m / 4, p[1] + (q[1] - p[1]) * m / 4, 9.4, m ? 'Mo' : 'Az'); });
+    s += cinta(pnRuta(80, function (t) { var z = t * 6 * Math.PI, q = 7 + 30 * t; return [cx + q * Math.cos(z), cy + q * Math.sin(z)]; }), 5);
+    // VIH: espículas (gp120 + gp41), bicapa, matriz, cápside cónica
+    cx = 307; cy = 212; r = 88;
+    for (i = 0; i < 14; i++) { a = i * 360 / 14; s += G('translate(' + cx + ' ' + cy + ') rotate(' + a.toFixed(1) + ')', D('M0 ' + (6 - r) + 'V' + (-r - 15), 0, '#0A0D20', 8) + D('M0 ' + (6 - r) + 'V' + (-r - 15), 0, '#FFC06B', 5) + [[-6, 0], [6, 0], [0, -5]].map(function (q) { return esfera(q[0], -r - 18 + q[1], 6, 'Ro'); }).join('')); }
+    s += C(cx, cy, r + 4, '#3A2608') + C(cx, cy, r - 15, '#1A1236');
+    for (i = 0; i < 48; i++) { a = i * Math.PI / 24; s += D('M' + (cx + (r - 1) * Math.cos(a)).toFixed(1) + ' ' + (cy + (r - 1) * Math.sin(a)).toFixed(1) + 'L' + (cx + (r - 11) * Math.cos(a)).toFixed(1) + ' ' + (cy + (r - 11) * Math.sin(a)).toFixed(1), 0, '#FFD86B', 2.2) + esfera(cx + (r + 1) * Math.cos(a), cy + (r + 1) * Math.sin(a), 5.4, 'Az'); }
+    for (i = 0; i < 42; i++) { a = i * Math.PI / 21; s += esfera(cx + (r - 14) * Math.cos(a), cy + (r - 14) * Math.sin(a), 4.8, 'Ac'); }
+    var con = 'M-22 -48Q0 -60 22 -48L40 38Q0 60 -40 38Z';
+    s += G('translate(' + cx + ' ' + cy + ')', D(con, '#33156F', '#0A0D20', 12) + D(con, '#1B0A40', '#A66BEF', 8) + D(con, 0, '#E3CBFF', 8, ' stroke-dasharray="1 9"'));
+    s += [-9, 11].map(function (dx) { return cinta(pnRuta(40, function (t) { return [cx + dx + 5 * Math.sin(t * 5 * Math.PI), cy - 38 + 68 * t]; }), 4); }).join('');
+    s += [[-20, 26], [24, 14]].map(function (q) { return E(cx + q[0], cy + q[1], 9, 7, 'url(#lxVe)', ' stroke="#0A0D20" stroke-width="1.5"'); }).join('');
+    return svg(s + L(N, 0, 86, 344, 86, 222) + L(N, 1, 72, 60, 50, 168) + L(N, 2, 118, 98, 118, 160) + L(N, 3, 372, 354, 356, 288) + L(N, 4, 226, 66, 260, 118) + L(N, 5, 382, 66, 352, 118) + L(N, 6, 306, 394, 287, 240), 420, 'Virus desnudo y virus con envoltura (VIH), en corte');
   };
   LAM.capsides = function (N, _h, k) {
     k = k || 0; var s = '', i, j, v;
@@ -1543,17 +1547,37 @@
     // nucleoide
     var nu = pnD(pnRuta(200, function (t) { var g = t * 2 * Math.PI; return [172 + 46 * Math.sin(5 * g) * (.7 + .3 * Math.cos(3 * g)), 212 + 30 * Math.cos(7 * g) * (.75 + .25 * Math.sin(2 * g))]; })) + 'Z';
     s += E(172, 212, 58, 40, '#0A1A30', ' fill-opacity=".7"') + D(nu, 0, '#0A0D20', 6) + D(nu, 0, '#1CB0F6', 3.6) + D(nu, 0, '#D3F2FF', 1, ' stroke-opacity=".8"');
-    s += vpAnillo(256, 186, 13, 13, 8, 2.4, '#FF9CC8', '#FF5FA2', 2.2) + vpAnillo(262, 240, 10, 10, 6, 2.2, '#FF9CC8', '#FF5FA2', 2.2);
-    return recorta(svg(s + L(N, 0, 70, 380, 52, 290) + L(N, 1, 216, 380, 196, 291) + L(N, 2, 372, 380, 278, 268) + L(N, 3, 152, 70, 168, 200) + L(N, 4, 288, 70, 260, 174) + L(N, 5, 222, 26, 220, 156) + L(N, 6, 52, 28, 30, 92) + L(N, 7, 384, 150, 384, 220), 410, 'Bacteria en corte con su cápsula, pared, membrana, nucleoide, plásmidos, ribosomas, pili y flagelo'));
+    s += vpAnillo(256, 186, 13, 13, 8, 2.4, '#FF9CC8', '#FF5FA2', 2.2) + vpAnillo(262, 236, 10, 10, 6, 2.2, '#FF9CC8', '#FF5FA2', 2.2) + [[280, 212, 8], [286, 226, 5.5], [98, 224, 7]].map(function (q) { return esfera(q[0], q[1], q[2], 'Or'); }).join('');
+    return recorta(svg(s + L(N, 0, 70, 380, 52, 290) + L(N, 1, 216, 380, 196, 291) + L(N, 2, 372, 380, 278, 268) + L(N, 3, 152, 70, 168, 200) + L(N, 4, 288, 70, 260, 174) + L(N, 5, 222, 26, 220, 156) + L(N, 6, 52, 28, 30, 92) + L(N, 7, 384, 150, 384, 220) + L(N, 8, 373, 284, 282, 214), 410, 'Bacteria en corte con su cápsula, pared, membrana, nucleoide, plásmidos, ribosomas, pili y flagelo'));
+  };
+  // 1 filamento · 2 gancho · 3 cuerpo basal · 4 átrica · 5 monótrica · 6 lofótrica · 7 anfítrica · 8 anfilofótrica · 9 perítrica
+  LAM.flagelos = function (N) {
+    var s = pnDefs() + pnPan(2, 2, 436, 176, NA, 'pnE'), i;
+    // motor en la envoltura de la bacteria: el filamento sale hacia la derecha
+    s += R(2, 2, 60, 176, 18, '#0F3A3A') + R(40, 4, 26, 172, 0, '#0F3A3A');
+    for (i = 0; i < 12; i++) s += esfera(70, 11 + i * 14, 6.4, 'Na') + esfera(94, 11 + i * 14, 6.4, 'Na') + D('M77 ' + (11 + i * 14) + 'H87', 0, '#FFD86B', 2);
+    s += R(104, 4, 15, 172, 3, 'url(#lxMo)') + D('M111 8V174', 0, '#E3CBFF', 6, ' stroke-opacity=".5" stroke-dasharray="1 10"');
+    s += R(58, 82, 74, 14, 5, 'url(#lxAz)', ' stroke="#0A0D20" stroke-width="1.5"') + [[54, 64, 13, 50], [72, 60, 11, 58], [90, 66, 9, 46], [106, 68, 11, 42]].map(function (q) { return R(q[0], q[1], q[2], q[3], 5, 'url(#lxRo)', ' stroke="#0A0D20" stroke-width="1.5"'); }).join('') + D('M48 50A34 40 0 0 0 48 128', 0, '#7BE03A', 3.5) + punta(49, 131, 40, '#7BE03A');
+    s += D('M130 89C146 89 152 92 158 104', 0, '#0A0D20', 19) + D('M130 89C146 89 152 92 158 104', 0, '#7BE03A', 14) + D('M132 86C146 86 153 89 159 98', 0, '#E6FFC9', 3.5, ' stroke-opacity=".7"');
+    var fl = pnD(pnRuta(80, function (t) { return [158 + 268 * t, 104 + 22 * Math.sin(t * 5 * Math.PI)]; }));
+    s += D(fl, 0, '#0A0D20', 13) + D(fl, 0, '#FFC06B', 9) + D(fl, 0, '#8A4200', 9, ' stroke-opacity=".4" stroke-dasharray="1.5 7" style="stroke-linecap:butt"') + G('translate(0 -2)', D(fl, 0, '#FFF0CF', 2.4, ' stroke-opacity=".8"'));
+    s += T(30, 166, 'interior', 12.5, '#7ED6C4');
+    function o(x, y, g, l) { l = l || 26; return G('translate(' + x + ' ' + y + ') rotate(' + g + ')', D(pnD(pnRuta(20, function (t) { return [l * t, 4 * Math.sin(t * 3 * Math.PI)]; })), 0, '#FFC06B', 2.6)); }
+    var q3 = [-32, 0, 32], F = ['', o(27, 0, 0, 34), q3.map(function (g) { return o(26, g * .16, g, 32); }).join(''), o(27, 0, 0, 32) + o(-27, 0, 180, 32), q3.map(function (g) { return o(26, g * .16, g, 30) + o(-26, g * .16, 180 - g, 30); }).join(''), [[-18, -13, -115], [0, -13, -90], [18, -13, -65], [-18, 13, 125], [0, 13, 90], [18, 13, 55], [27, 0, 0], [-27, 0, 180]].map(function (z) { return o(z[0], z[1], z[2], z[1] ? 16 : 24); }).join('')];
+    s += F.map(function (d, n) { var k = n + 3, x = 2 + (n % 3) * 146.5, y = 186 + (n > 2 ? 112 : 0); return '<g class="lp-s" data-pt="' + k + '">' + pnPan(x, y, 143, 106, CO[k % 6], ['pnC', 'pnA', 'pnD', 'pnB', 'pnA', 'pnC'][n]) + G('translate(' + (x + 71.5) + ' ' + (y + 48) + ')', d + vpBac(0, 0, 56, 28, 'Ve')) + num(k, x + 16, y + 16) + T(x + 71.5, y + 98, esc(N[k] || ''), 14, '#fff') + '</g>'; }).join('');
+    return svg(s + L(N, 0, 322, 34, 296, 86) + L(N, 1, 184, 34, 146, 82) + L(N, 2, 200, 158, 96, 106), 406, 'Partes del flagelo bacteriano y tipos de bacteria según sus flagelos');
   };
   LAM.formasbact = function (N) {
-    var s = pnDefs(), gp = ['pnD', 'pnD', 'pnD', 'pnD', 'pnA', 'pnA', 'pnC', 'pnC'];
+    var s = pnDefs(), gp = ['pnD', 'pnD', 'pnD', 'pnD', 'pnD', 'pnD', 'pnA', 'pnA', 'pnC', 'pnC'];
     function co(l, c, r) { return l.map(function (p) { return esfera(p[0], p[1], r || 13, c) + E(p[0] - 4, p[1] - 5, 3.4, 2.2, '#fff', ' fill-opacity=".7"'); }).join(''); }
     function esp(n, am, w, l, c1, c2) { var p = pnD(pnRuta(n * 14, function (t) { return [-l / 2 + l * t, am * Math.sin(t * n * 2 * Math.PI)]; })); return G('rotate(-24)', D(p, 0, '#0A0D20', w + 3) + D(p, 0, c1, w) + G('translate(-1 -1.5)', D(p, 0, c2, w * .28, ' stroke-opacity=".8"'))); }
-    var F = [co([[-22, -14], [14, -20], [-4, 12], [28, 14]], 'Mo'), co([[-26, -12], [-3, -12], [4, 16], [27, 16]], 'Mo', 12.5), co([[-36, 10], [-20, -1], [-1, -6], [18, -2], [35, 8]], 'Mo', 10.5), co([[-20, -10], [0, -16], [19, -8], [-10, 6], [10, 8], [0, 24], [-26, 10], [26, 12]], 'Mo', 11.5),
+    var F = [co([[-22, -14], [14, -20], [-4, 12], [28, 14]], 'Mo'), co([[-26, -12], [-3, -12], [4, 16], [27, 16]], 'Mo', 12.5), co([[-13, -13], [13, -13], [-13, 13], [13, 13]], 'Mo'), co([[-6, -20], [16, -20], [24, -8], [24, 13]], 'Mo') + co([[-18, -8], [6, -8], [-18, 15], [6, 15]], 'Mo'),
+      co([[-36, 10], [-20, -1], [-1, -6], [18, -2], [35, 8]], 'Mo', 10.5), co([[-20, -10], [0, -16], [19, -8], [-10, 6], [10, 8], [0, 24], [-26, 10], [26, 12]], 'Mo', 11.5),
       G('rotate(-20)', vpBac(-6, -14, 64, 22, 'Az') + vpBac(12, 16, 60, 22, 'Az')), G('translate(-6 0) rotate(-12) scale(.9)', D('M-28 14C-18 -20 18 -22 26 2', 0, '#0A0D20', 24) + D('M-28 14C-18 -20 18 -22 26 2', 0, '#1CB0F6', 20) + D('M-26 6C-16 -20 12 -22 20 -8', 0, '#D3F2FF', 4, ' stroke-opacity=".75"') + D('M30 12C36 22 42 14 46 26', 0, '#8FDBFF', 3)), esp(2.5, 11, 13, 80, '#4EB02A', '#D5F7A8') + G('rotate(-24)', D('M43 0q6 -8 10 0', 0, '#B5F08A', 2.5)), esp(7, 7, 5.5, 92, '#7BE03A', '#F4FFDD')];
-    s += F.map(function (d, k) { var x = 2 + (k % 4) * 110, y = 2 + (k >> 2) * 134, z = (N[k] || '').length > 12 ? 13.2 : 14; return '<g class="lp-s" data-pt="' + k + '">' + pnPan(x, y, 106, 128, CO[k % 6], gp[k]) + G('translate(' + (x + 53) + ' ' + (y + 62) + ')', d) + num(k, x + 16, y + 16) + T(x + 53, y + 118, esc(N[k] || ''), z, '#fff') + '</g>'; }).join('');
-    return svg(s, 266, 'Formas y agrupaciones de las bacterias');
+    s += F.map(function (d, k) {   // filas de 4, 3 y 3
+      var f4 = k < 4, w = f4 ? 106 : 143, x = f4 ? 2 + k * 110 : 2 + ((k - 4) % 3) * 146.5, y = f4 ? 2 : k < 7 ? 128 : 254;
+      return '<g class="lp-s" data-pt="' + k + '">' + pnPan(x, y, w, 120, CO[k % 6], gp[k]) + G('translate(' + (x + w / 2) + ' ' + (y + 56) + ')', d) + num(k, x + 16, y + 16) + T(x + w / 2, y + 110, esc(N[k] || ''), 14.5, '#fff') + '</g>'; }).join('');
+    return svg(s, 376, 'Formas y agrupaciones de las bacterias');
   };
   // 1 peptidoglucano · 2 ácidos teicoicos · 3 membrana externa · 4 LPS · 5 porina
   LAM.gram = function (N) {
