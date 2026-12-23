@@ -772,20 +772,34 @@
     });
     return svg(s + L(N, 0, 226, 24) + L(N, 1, 268, 304) + L(N, 2, 100, 162, 148, 78) + L(N, 3, 380, 162, 292, 78) + L(N, 4, 116, 432, 207, 421), 556, 'Enlace alfa 1-4 y enlace beta 1-4 entre dos glucosas; en cada uno sale una molécula de agua');
   };
-  // 1 alcohol · 2 ácido graso · 3 carboxilo · 4 enlace éster · 5 agua
+  // 1 alcohol · 2 ácido graso · 3 carboxilo
   LAM.componentes = function (N) {
     function pan(y, h, c) { return R(2, y, 436, h, 18, '#14182F', ' stroke="' + c + '" stroke-opacity=".55" stroke-width="2"'); }
     function oh(x, y, der) { return D('M' + x + ' ' + y + 'H' + (x + der * 20), 0, '#8E1022', 4) + esfera(x + der * 20, y, 8, 'Sa') + esfera(x + der * 32, y - 3, 5, 'Ap'); }
-    var s = '<defs>' + grad('enW', '#2FA9E8', '#0B4E80') + '</defs>', q;
+    var s = '', q;
     // los tres alcoholes, cada uno con sus carbonos
     s += pan(2, 176, LI) + D('M46 62V130', 0, '#3F6E96', 7) + [62, 96, 130].map(function (y) { return oh(46, y, 1) + esfera(46, y, 11, 'Az'); }).join('') + T(56, 164, 'Glicerol · 3 C', 14, '#8FDBFF');
     q = zig(150, 76, 18, 15, 5); s += D('M' + q[0][0] + ' ' + q[0][1] + 'V52M' + q[2][0] + ' ' + q[2][1] + 'V52', 0, '#8E1022', 4) + cola(q, 7, 'Az') + esfera(q[0][0], 50, 8, 'Sa') + esfera(q[2][0], 50, 8, 'Mo') + T(274, 104, 'Esfingosina · 18 C', 14, '#8FDBFF');
     q = zig(150, 134, 30, 9.2, 4); s += oh(q[0][0], q[0][1], -1) + cola(q, 5, 'Az') + T(274, 164, 'Miricilo · 30 C', 14, '#8FDBFF');
     // ácido graso
     s += pan(186, 114, AZ) + carboxilo(66, 254) + cola(zig(66, 254, 22, 16, 7), 8) + T(60, 291, '–COOH', 13, '#FF9CA6') + T(270, 288, 'cadena de C e H', 14, '#FFD86B');
-    // unidos: éster + agua
-    s += G('translate(0 14)', pan(294, 160, RO) + D('M66 336V404', 0, '#3F6E96', 7) + oh(66, 336, 1) + oh(66, 404, 1) + [336, 370, 404].map(function (y) { return esfera(66, y, 11, 'Az'); }).join('') + '<g class="pulso">' + R(78, 334, 74, 52, 16, RO, ' fill-opacity=".28" stroke="' + RO + '" stroke-width="2.5"') + '</g>' + D('M76 370H132', 0, '#8E1022', 5) + D('M129 368V350M135 368V350', 0, '#8E1022', 3) + esfera(104, 370, 9.5, 'Sa') + T(104, 374, 'O', 11, '#fff') + esfera(132, 348, 8.5, 'Sa') + T(132, 352, 'O', 10, '#fff') + cola(zig(132, 370, 19, 15.5, 6), 8) + T(66, 438, 'alcohol', 13, '#8FDBFF') + T(310, 402, 'ácido graso', 14, '#FFD86B') + flecha('M150 402C170 412 180 414 196 416', '#7FD8FF') + agua(226, 418));
-    return svg(s + L(N, 0, 220, 24) + L(N, 1, 290, 207) + L(N, 2, 140, 207, 68, 252) + L(N, 3, 262, 334, 152, 364) + L(N, 4, 330, 446, 247, 438), 472, 'Alcoholes, ácido graso y cómo se unen con un enlace éster soltando agua');
+    return svg(s + L(N, 0, 220, 24) + L(N, 1, 290, 207) + L(N, 2, 140, 207, 68, 252), 304, 'Los tres alcoholes de los lípidos y un ácido graso con su carboxilo');
+  };
+  // 1 esterificación · 2 enlace éster · 3 agua · 4 saponificación · 5 jabón · 6 glicerol
+  LAM.reacciones = function (N) {
+    var F = [-28, 0, 28], s = '<defs>' + grad('enW', '#2FA9E8', '#0B4E80') + grad('reA', '#133F5E', '#0C1226') + grad('reB', '#4C1A3A', '#160D20') + '</defs>';
+    function mas(x, y) { return T(x, y + 8, '+', 26, '#fff'); }
+    function gli(x, y, oh) { return D('M' + x + ' ' + (y - 28) + 'v56', 0, '#3F6E96', 7) + F.map(function (d) { return (oh ? D('M' + x + ' ' + (y + d) + 'h20', 0, '#8E1022', 4) + esfera(x + 21, y + d, 8, 'Sa') + esfera(x + 33, y + d - 2, 5, 'Ap') : '') + esfera(x, y + d, 10, 'Az'); }).join(''); }
+    // ácido graso (H al final de la cabeza) o jabón (Na en vez de H)
+    function gra(x, y, n, na) { return F.map(function (d) { return D('M' + (x - 17) + ' ' + (y + d) + 'h17M' + (x - 2) + ' ' + (y + d) + 'v-12M' + (x + 3) + ' ' + (y + d) + 'v-12', 0, '#8E1022', 3) + cola(zig(x, y + d, n, 13, 4.5), 6.5) + esfera(x, y + d - 12, 5.5, 'Sa') + esfera(x - 17, y + d, 7.5, 'Sa') + (na ? esfera(x - 33, y + d, 10.5, 'Mo') + T(x - 33, y + d + 4, 'Na', 10.5, '#fff') : esfera(x - 29, y + d - 2, 5, 'Ap')); }).join(''); }
+    function tri(x, y, n) { return F.map(function (d) { return D('M' + x + ' ' + (y + d) + 'h44M' + (x + 41) + ' ' + (y + d) + 'v-12M' + (x + 46) + ' ' + (y + d) + 'v-12', 0, '#8E1022', 3) + cola(zig(x + 44, y + d, n, 13, 4.5), 6.5) + esfera(x + 44, y + d - 12, 5.5, 'Sa') + esfera(x + 24, y + d, 7.5, 'Sa'); }).join('') + gli(x, y); }
+    function baja(y) { return D('M220 ' + y + 'v16', 0, '#fff', 4) + punta(220, y + 24, 90, '#fff'); }
+    [0, 1].forEach(function (b) { s += R(2, b * 312 + 2, 436, 304, 18, 'url(#' + (b ? 'reB' : 'reA') + ')', ' stroke="' + (b ? NA : LI) + '" stroke-opacity=".6" stroke-width="2"'); });
+    s += gli(40, 88, 1) + mas(104, 88) + gra(168, 88, 19) + T(52, 145, 'glicerol', 13, '#8FDBFF') + T(290, 145, '3 ácidos grasos', 13, '#FFD86B') + baja(150);
+    s += tri(36, 226, 17) + mas(318, 226) + G('translate(360 202) scale(.72)', agua(0, 0)) + G('translate(402 202) scale(.72)', agua(0, 0)) + G('translate(381 242) scale(.72)', agua(0, 0)) + T(230, 289, 'triglicérido', 13, '#FFD86B') + '<g class="pulso">' + R(47, 180, 41, 82, 12, RO, ' fill-opacity=".22" stroke="' + RO + '" stroke-width="2.5"') + '</g>';
+    s += tri(36, 400, 17) + mas(318, 400) + F.map(function (d) { return esfera(352, 400 + d, 11, 'Mo') + T(352, 404 + d, 'Na', 11, '#fff') + esfera(374, 400 + d, 9, 'Sa') + esfera(387, 398 + d, 5.5, 'Ap'); }).join('') + T(369, 456, '3 NaOH', 13, '#D9BFFF') + T(150, 456, 'triglicérido', 13, '#FFD86B') + baja(462);
+    s += gli(40, 538, 1) + mas(104, 538) + gra(176, 538, 18, 1);
+    return svg(s + L(N, 0, 220, 24) + L(N, 1, 110, 285, 72, 262) + L(N, 2, 380, 285, 381, 260) + L(N, 3, 220, 336) + L(N, 4, 280, 598, 280, 574) + L(N, 5, 66, 598, 40, 574), 620, 'Esterificación: glicerol y tres ácidos grasos forman triglicérido y tres aguas. Saponificación: triglicérido y tres NaOH dan glicerol y tres jabones');
   };
   window.MCLaminas = LAM;
 })();
