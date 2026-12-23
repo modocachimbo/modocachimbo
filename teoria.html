@@ -30,6 +30,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .top .back{font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px;min-width:0}
 .top .back span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top svg{width:18px;height:18px;flex:none}
+.pdf-teo.mcd-solo{margin:0 0 0 auto;padding:7px 12px;font-size:13px;flex:none}
 .home{margin-left:4px;width:36px;height:36px;flex:none;border-radius:12px;border:2px solid #322B52;border-bottom-width:4px;display:grid;place-items:center;background:var(--s2)}
 .home svg{width:16px;height:16px}
 .beta{margin-left:auto;font:900 11px Nunito;background:var(--rosa);color:#fff;padding:4px 8px;border-radius:8px;letter-spacing:.05em}
@@ -833,7 +834,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
   // Lámina: el dibujo con sus partes numeradas y, al lado, la lista (tocar una parte la enfoca en los dos)
   function lamina(b, n) {
     var LC = ['#C6E000', '#1CB0F6', '#FF5FA2', '#FF9600', '#B98CFF', '#7BE03A'];
-    return '<div class="blk lam">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
+    return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
       b.items.map(function (t, k) { return '<button class="lp" data-pt="' + k + '" style="--c:' + LC[k % LC.length] + '"><i>' + (k + 1) + '</i><span><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + tx(t.d) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div></div>';
   }
   // Mapa conceptual: raíz → ramas con su dibujito → hijos
@@ -930,19 +931,8 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
     c.classList.remove('entra'); c.classList.add('sale'); setTimeout(pone, 220);
   }
 
-  // ---------- Una parte ----------
-  var CUR = 0;
-  function parte(n) {
-    var p = P[n]; if (!p) return '';
-    CUR = n;
-    var a = av();
-    if ((a.vista || 0) < n + 1) { a.vista = n + 1; guardarAv(a); }
-    var H = cab('Teoría · ' + D.titulo, BORRADOR ? '#' : VOLVER);
-    var TC = ['var(--lima)', '#FF9600', '#1CB0F6', '#FF5FA2', '#A560FF'];
-    H += '<div class="pasos">' + P.map(function (x, k) { return '<i class="' + (k <= n ? 'on' : '') + '" style="--tc:' + TC[(x.ti || 0) % TC.length] + '"></i>'; }).join('') + '</div>';
-    H += '<h2 class="disp lec" style="--tc:' + TC[(p.ti || 0) % TC.length] + '"><small>' + (p.tema ? '<span class="tema">' + esc(p.tema) + '</span> · ' : '') + 'Parte ' + (n + 1) + ' de ' + P.length + '</small>' + esc(p.titulo) + '</h2>';
-    // Como en el Ordinario: primero la lección; en PC «Ojo» y «¿Sabías que?» a la derecha
-    // y, después de la lección, las preguntas (la de la lección y los «¿Entendiste?»).
+  // ---------- Bloques de una parte, ya agrupados (cada uno es un paso de la ruta) ----------
+  function unidades(p) {
     var uni = [], num = 0;
     var NOMBRE = { formula: 'Fórmula', definicion: 'Definición', arbol: 'Clasificación', figura: 'Míralo', imagen: 'Míralo', grafico: 'Míralo', truco: 'Truco para recordar', glosario: 'Glosario', ojo: 'Ojo, cae en el examen', dato: '¿Sabías que…?', laboratorio: 'Pruébalo tú', lamina: 'Lámina', mapa: 'Mapa conceptual', nemo: 'Nemotecnia', ejemplo: 'Ejemplo resuelto', caso: 'Caso clínico', causas: 'Causas y consecuencias', texto: 'Lee con atención' };
     p.bloques.forEach(function (b, k) {
@@ -956,6 +946,34 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
       var tit = String(b.titulo || b.termino || (b.tipo === 'ficha' && b.nombre) || NOMBRE[b.tipo] || '').replace(/\*\*/g, '').replace(/^\d+\s*[·.]\s*/, '');
       uni.push({ html: bloque(b, k, esp ? 0 : ''), n: esp ? (b.tipo === 'ojo' ? '!' : 'i') : ++num, t: tit, esp: esp });
     });
+    return uni;
+  }
+  // Lo que se descarga en PDF: las partes del tema que se está viendo (assets/teoria-pdf.js), sin casos ni simuladores; las preguntas van solo donde sobra espacio
+  function documentoPDF() {
+    var url = location.origin + location.pathname + '?curso=' + CURSO + '&c=' + COD;
+    // Una pregunta del tema (corta, mejor si es de examen) para el anuncio «¿La sabes?» de los PDF de regalo
+    var cortas = []; P.forEach(function (p) { p.bloques.forEach(function (b) { if (b.tipo === 'check' && b.pregunta.length < 130 && !/\$|<|\d\. /.test(b.pregunta) && b.opciones.join('').length < 110) cortas.push({ q: b.pregunta, op: b.opciones, fuente: b.fuente || '' }); }); });
+    var deExamen = cortas.filter(function (x) { return x.fuente; }); if (deExamen.length) cortas = deExamen;
+    // Preguntas de práctica: llenan el espacio que sobra en las páginas del PDF
+    var practica = []; P.forEach(function (p, i) { preguntas(p).forEach(function (x) { if (!x.vf && !/<img|<svg/.test(x.q)) practica.push({ p: i, q: tx(x.q).replace(/ \/ /g, '<br>'), op: x.op.map(tx), ok: x.ok, et: /examen/.test(x.et) ? x.et.replace('Pregunta de examen · ', '') : '' }); }); });
+    return { practica: practica, reto: cortas[Math.floor(Math.random() * cortas.length)] || null, titulo: D.titulo, ref: CURSO + '/teoria/' + COD, url: url,
+      partes: P.map(function (p) { return { titulo: p.titulo, ti: p.ti || 0, tema: p.tema || '', bloques: unidades(Object.assign({}, p, { bloques: p.bloques.filter(function (b) { return ['caso', 'laboratorio'].indexOf(b.tipo) < 0; }) })).map(function (u) { return u.html; }) }; }) };
+  }
+
+  // ---------- Una parte ----------
+  var CUR = 0;
+  function parte(n) {
+    var p = P[n]; if (!p) return '';
+    CUR = n;
+    var a = av();
+    if ((a.vista || 0) < n + 1) { a.vista = n + 1; guardarAv(a); }
+    var H = cab('Teoría · ' + D.titulo, BORRADOR ? '#' : VOLVER);
+    var TC = ['var(--lima)', '#FF9600', '#1CB0F6', '#FF5FA2', '#A560FF'];
+    H += '<div class="pasos">' + P.map(function (x, k) { return '<i class="' + (k <= n ? 'on' : '') + '" style="--tc:' + TC[(x.ti || 0) % TC.length] + '"></i>'; }).join('') + '</div>';
+    H += '<h2 class="disp lec" style="--tc:' + TC[(p.ti || 0) % TC.length] + '"><small>' + (p.tema ? '<span class="tema">' + esc(p.tema) + '</span> · ' : '') + 'Parte ' + (n + 1) + ' de ' + P.length + '</small>' + esc(p.titulo) + '</h2>';
+    // Como en el Ordinario: primero la lección; en PC «Ojo» y «¿Sabías que?» a la derecha
+    // y, después de la lección, las preguntas (la de la lección y los «¿Entendiste?»).
+    var uni = unidades(p);
     // RUTA (2026-12-17): los bloques son pasos de una ruta con su número en un cuadro;
     // se ve uno a la vez («Continuar» dice cuál sigue) y en PC el mapa de la parte va a la izquierda.
     var aR = av(), rv = Math.min(uni.length, Math.max(1, ((aR.rev || {})[n]) || 1));
@@ -1001,7 +1019,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
     else { var a0 = av(); H = parte(a0.fin ? 0 : Math.min(P.length - 1, a0.vista || 0)); }
     app.innerHTML = '<div class="vista">' + H + '</div>';
     window.scrollTo(0, 0);
-    katex(app);
+    katex(app); avisarVista();
     if (vigia) vigia.disconnect();
     var bl = app.querySelectorAll('.blk');
     if ('IntersectionObserver' in window) {
@@ -1009,6 +1027,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
       bl.forEach(function (b) { vigia.observe(b); });
     } else bl.forEach(function (b) { b.classList.add('ver'); });
   }
+  function avisarVista() { if (!BORRADOR) { window.MCTeoriaPag = { curso: CURSO, documento: documentoPDF }; document.dispatchEvent(new Event('mc:teoria-vista')); } }
   document.addEventListener('mc:katex', function () { katex(app); });
   app.addEventListener('click', function (ev) {
     var pt = ev.target.closest('[data-pt]');
@@ -1101,5 +1120,6 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 })();
 </script>
 <script src="assets/sonido.js"></script>
+<script src="assets/descarga-pdf.js?v=9" defer></script>
 </body>
 </html>
