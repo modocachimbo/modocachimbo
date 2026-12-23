@@ -28,7 +28,7 @@ Habla en español, claro y corto. La dueña cuida el gasto de tokens: lee solo l
 7. Al publicar: actualiza `MAPA.md` en el mismo commit si creaste un archivo o cambió lo que hace, y sube el número `?v=` de cada JS que tocaste donde se carga.
 
 ## Cómo se ordena cada parte
-Definición → mapa (solo en la parte 1) → concepto con su lámina → características en viñetas con figura al lado → tabla o comparación → nemotecnia → `[OJO]` → caso o dato curioso → preguntas (la web las junta al final y salen de una en una).
+Definición → mapa (solo en la parte 1) → concepto con su lámina → características en viñetas con figura al lado → tabla o comparación → `[OJO]` → caso o dato curioso → preguntas (la web las junta al final y salen de una en una).
 
 ## Reglas de ella (no las cambies)
 - **Termina cada idea donde empieza.** No repartas un tema en dos sitios ni lo repitas: nada de mapa más tabla con lo mismo. Los ejemplos de una clasificación van dentro de cada grupo.
@@ -38,8 +38,8 @@ Definición → mapa (solo en la parte 1) → concepto con su lámina → caract
 - **Nivel preuniversitario completo:** ni muy básico ni de universidad.
 - **Terminología correcta y sencilla.** También la leen estudiantes de medicina: usa el nombre propio del curso (en Biología, «cadena lateral» o «grupo R», no «radical R») y acláralo en pocas palabras la primera vez: «eritrocito (glóbulo rojo)». Sin tecnicismos de más. Antes de mandar la muestra, repasa todos los términos.
 - **Biomoléculas:** siempre explica e ilustra la formación del enlace, justo después de los componentes, y debajo lo contrario. Ya están: glucosídico (condensación e hidrólisis), éster (esterificación y saponificación), peptídico y fosfodiéster (condensación e hidrólisis).
-- **Ahorra espacio: la teoría se imprime.** Listas largas (10 aminoácidos) van en un `[COMPARA]` compacto, con la abreviatura entre paréntesis y la nemotecnia en la última fila, no en tarjetas de `[NEMOTECNIA]`.
-- **Nemotecnias:** 1 o 2 por parte. Comprueba letra por letra. Las suyas: MALASA ISO CELO TRE (disacáridos) y KEDA (vitaminas liposolubles).
+- **Ahorra espacio: la teoría se imprime.** Listas largas (10 aminoácidos) van en un `[COMPARA]` compacto, con la abreviatura entre paréntesis.
+- **Sin tarjetas de `[NEMOTECNIA]`:** ocupan mucho espacio y repiten contenido. Una nemotecnia va solo si ella la pide, en una línea debajo del cuadro («**Nemo aa esenciales:** ==frase==»).
 - **Casos y datos curiosos** de la vida real, mejor del Perú. Verifica lo médico en una fuente seria (NIDDK, Manual MSD) antes de escribirlo.
 - **Preguntas por parte:** 3 a 5 básicas (el `[ENGANCHE]` y cada línea de `[VF]` cuentan), 2 con `NIVEL: intermedio` y 2 con `NIVEL: avanzado`. Usa las de exámenes pasados con `FUENTE: CPU 2025-I`; **nunca inventes una fuente**. Si la pregunta es tuya, no pongas FUENTE. Reparte las claves entre A, B, C, D y E.
 - **Personajes con foto.** Si una ficha, línea de tiempo o concepto presenta a un autor, pon su foto (`FOTO:`), solo con licencia libre (Wikimedia Commons) y con su crédito. Si no hay, déjalo sin foto.
@@ -51,7 +51,7 @@ Definición → mapa (solo en la parte 1) → concepto con su lámina → caract
 ## Bloques que mejor van por curso
 | Cursos | Bloques |
 |---|---|
-| Biología, Anatomía | LÁMINA, MAPA, TABLA, NEMOTECNIA, CASO |
+| Biología, Anatomía | LÁMINA, MAPA, TABLA, CASO |
 | Química, Física | LÁMINA, FÓRMULA, EJEMPLO, LABORATORIO |
 | Álgebra, Aritmética, Geometría, Trigonometría, Estadística | FÓRMULA, EJEMPLO (2 o más por parte), PASOS, GRÁFICO, TABLA |
 | Raz. Verbal, Lenguaje, Literatura | TEXTO, COMPARA, FICHA, MAPA |

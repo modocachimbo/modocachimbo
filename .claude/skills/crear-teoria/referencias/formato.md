@@ -36,7 +36,7 @@ POR QUÉ: explicación que se muestra al final de la parte
 [LÍNEA] Título             → línea de tiempo: 1532 | hecho. Con detalle: 2004 | Facebook | facebook | ejemplo corto, y debajo viñetas con - (íconos: linkedin, facebook, youtube, x, whatsapp, instagram, pinterest, snapchat, twitch, telegram, discord, tiktok)
   En vez del ícono puede ir la foto del personaje: assets/img/<curso>/autores/x.webp (dos: «a.webp + b.webp») y una línea FOTOS: créditos
 [LÁMINA] planta · Título    → dibujo grande con sus partes señaladas; una por línea: Nombre | explicación (los nombres salen en el dibujo; dibujos en assets/teoria-laminas.js)
-  [LÁMINA: zigzag] nombre → una card por parte, con su dibujo a un lado y al otro (láminas de paneles en 2 columnas: ciencias, caracteres, funciones, variedades)
+  [LÁMINA: zigzag] nombre → una card por parte, con su dibujo a un lado y al otro (láminas de paneles en 2 columnas: ciencias, caracteres, funciones, variedades, acentos, vocalicas, diacritica, casostilde, mayus, homofonas, comas, puntos, dobles)
 [MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto) | grupo · detalle
                              [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
 [NEMOTECNIA] Para qué sirve → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)
@@ -100,6 +100,15 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `variedades`: Diatópica, Diastrática, Diafásica, Diacrónica
 - `lenguasperu`: Awajún, Kukama, Shipibo-konibo, Asháninka, Quechua, Jaqaru, Aimara
 - `romances`: Latín vulgar, Rumano, Italiano, Francés, Catalán, Español, Portugués
+- `acentos`: Aguda, Grave, Esdrújula, Sobresdrújula
+- `vocalicas`: Diptongo creciente, Diptongo decreciente, Diptongo homogéneo, Triptongo, Hiato simple, Hiato acentual
+- `diacritica`: Tú / tu, Él / el, Mí / mi, Sí / si, Té / te, Dé / de, Sé / se, Más / mas
+- `casostilde`: Adverbios en -mente, Compuesta sin guion, Compuesta con guion, Verbo con pronombre
+- `mayus`: Al empezar, Personas y animales, Lugares, Instituciones, Fiestas y épocas, Siglas
+- `homofonas`: Vaca / baca, Tubo / tuvo, Hola / ola, Casa / caza, Cocer / coser, Ciervo / siervo
+- `comas`: Enumerativa, Vocativa, Explicativa, Elíptica, Hiperbática, Conjuntiva
+- `puntos`: Punto, Punto y coma, Dos puntos, Puntos suspensivos
+- `dobles`: Interrogación y exclamación, Paréntesis, Comillas, Raya, Guion, Diéresis
 - `proteformas`: Hemoglobina, Anticuerpo, Colágeno, Queratina
 - `aminoacido`: Carbono alfa, Amino, Carboxilo, Hidrógeno, Cadena lateral
 - `peptidico`: Condensación, Enlace peptídico, Agua, Hidrólisis, Aminoácidos
@@ -120,7 +129,7 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `traduccion`: Ribosoma, ARNm, Codón, Anticodón, ARNt, Polipéptido
 
 ## Figuras que ya existen (`[FIGURA] nombre`)
-`zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
+`zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `publico`, `vocales`, `preguntas`, `letrasbv`, `letrasgj`, `letrash`, `letrasz`, `letrasll`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`
