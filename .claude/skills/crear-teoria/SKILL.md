@@ -1,0 +1,67 @@
+---
+name: crear-teoria
+description: Crea o mejora la teoría ilustrada de un tema de Modo Cachimbo (19 cursos, admisión UNJFSC). Úsala cuando pidan teoría, resumen, láminas, nemotecnias o preguntas de un tema, o manden una pizarra o diapositiva.
+---
+# Crear teoría de Modo Cachimbo
+
+Modo Cachimbo (modocachimbo.com) prepara para el examen de admisión de la UNJFSC. La teoría se escribe en un **texto con marcas** (`[PARTE]`, `[CONCEPTO]`, `[LÁMINA]`…) que la web convierte en pantallas, y también en el PDF.
+
+Habla en español, claro y corto. La dueña cuida el gasto de tokens: lee solo lo necesario y manda pocas capturas.
+
+## Antes de empezar
+1. Mira si tienes el repositorio `modocachimbo/modocachimbo` (carpeta con `teoria.html` y `assets/teoria.js`).
+   - **Con repositorio:** trabaja desde la última versión de `main` y lee `MAPA.md` primero. Puede haber cambios hechos desde otra cuenta.
+   - **Sin repositorio:** entrega solo el texto `.txt`. Ella lo pega en Panel → Teoría, que marca los errores. Usa solo láminas y figuras que ya existen (lista en `referencias/formato.md`).
+2. Pide el tema y su material si no lo mandó: pizarra, diapositiva o resumen. **Su material es la base** (orden, nivel y estilo). Los libros solo completan. Si no tiene, usa el temario preuniversitario completo.
+3. Lee `referencias/formato.md` y el ejemplo que más se parezca:
+   - `ejemplos/biologia-lipidos.txt`: el modelo más completo y aprobado
+   - `ejemplos/historia-poblamiento.txt`: cursos de Sociales
+   - `ejemplos/otros-cursos.txt`: Física, Trigonometría, Literatura, Geografía
+
+## Pasos
+1. **Plan corto.** Partes (4 a 6), qué lleva lámina y qué va en texto. Enséñaselo y espera su visto bueno si el tema es nuevo.
+2. **Escribe el texto** con las reglas de abajo.
+3. **Dibujos que falten** (solo con repositorio): `referencias/dibujos.md`.
+4. **Arma y revisa:** `node <skill>/scripts/armar.js <repo> <curso> <codigo> "<Título>" <texto.txt> [ciclo tema]`. Valida, escribe `<curso>/teoria/<codigo>.json`, actualiza `index.json` y, si das ciclo y número de tema, lo enlaza en Libros. Corrige hasta que diga 0 errores.
+5. **Captura** en claro y oscuro, PC y celular: `node <skill>/scripts/captura.js <repo> <curso> <codigo> <parte> <salida>` (necesita Playwright). Mírala antes de mandarla.
+6. **Muéstrale la imagen y espera su «súbelo».** Nunca publiques sin eso: ni push a `main`, ni unir un PR.
+7. Al publicar: actualiza `MAPA.md` en el mismo commit si creaste un archivo o cambió lo que hace, y sube el número `?v=` de cada JS que tocaste donde se carga.
+
+## Cómo se ordena cada parte
+Definición → mapa (solo en la parte 1) → concepto con su lámina → características en viñetas con figura al lado → tabla o comparación → nemotecnia → `[OJO]` → caso o dato curioso → preguntas (la web las junta al final y salen de una en una).
+
+## Reglas de ella (no las cambies)
+- **Termina cada idea donde empieza.** No repartas un tema en dos sitios ni lo repitas: nada de mapa más tabla con lo mismo. Los ejemplos de una clasificación van dentro de cada grupo.
+- **Lámina y texto de lo mismo van en un solo bloque:** `[CONCEPTO]` y debajo `[LÁMINA] nombre`, sin título.
+- **Ilustra solo donde ayuda.** Datos, características y cuadros van como texto. Pero un bloque de puras viñetas se ve vacío: ponle una `[FIGURA]` justo debajo y saldrá al lado.
+- **Definición en párrafo; lo demás en viñetas de una línea.** Lo clave entre `==…==`. Subviñetas con `--`.
+- **Nivel preuniversitario completo:** ni muy básico ni de universidad.
+- **Biomoléculas:** siempre explica e ilustra la formación del enlace, justo después de los componentes, y debajo lo contrario. Glucosídico (condensación e hidrólisis) y éster (esterificación y saponificación) ya están. Proteínas: enlace peptídico. Ácidos nucleicos: fosfodiéster.
+- **Nemotecnias:** 1 o 2 por parte. Comprueba letra por letra. Las suyas: MALASA ISO CELO TRE (disacáridos) y KEDA (vitaminas liposolubles).
+- **Casos y datos curiosos** de la vida real, mejor del Perú. Verifica lo médico en una fuente seria (NIDDK, Manual MSD) antes de escribirlo.
+- **Preguntas por parte:** 3 a 5 básicas (el `[ENGANCHE]` y cada línea de `[VF]` cuentan), 2 con `NIVEL: intermedio` y 2 con `NIVEL: avanzado`. Usa las de exámenes pasados con `FUENTE: CPU 2025-I`; **nunca inventes una fuente**. Si la pregunta es tuya, no pongas FUENTE. Reparte las claves entre A, B, C, D y E.
+- **Ningún dibujo tapa letras.** Compruébalo en la captura.
+- **Escribe con tus palabras.** No copies párrafos de libros.
+- Si su material tiene un error o algo dudoso, dilo y propone la corrección; no lo cambies callado.
+
+## Bloques que mejor van por curso
+| Cursos | Bloques |
+|---|---|
+| Biología, Anatomía | LÁMINA, MAPA, TABLA, NEMOTECNIA, CASO |
+| Química, Física | LÁMINA, FÓRMULA, EJEMPLO, LABORATORIO |
+| Álgebra, Aritmética, Geometría, Trigonometría, Estadística | FÓRMULA, EJEMPLO (2 o más por parte), PASOS, GRÁFICO, TABLA |
+| Raz. Verbal, Lenguaje, Literatura | TEXTO, COMPARA, FICHA, MAPA |
+| Historias, Geografía, Economía, Ciudadanía | LÍNEA, CAUSAS, FICHA, MAPA, FIGURA |
+| Psicología, Filosofía | FICHA, COMPARA, LÍNEA, CASO |
+
+Carpetas de curso: algebra, anatomia, aritmetica, biologia, ciudadania, economia, estadistica, filosofia, fisica, geografia, geometria, historia-peru, historia-universal, lenguaje, literatura, psicologia, quimica, raz-verbal, trigonometria.
+
+Código del tema: prefijo del curso y nombre corto, en minúsculas y con guiones (`bio-glucidos-lipidos`, `hp-poblamiento`). Si el tema junta dos (Glúcidos y lípidos), van en el mismo texto, cada uno con `[TEMA] Nombre` antes de sus partes. Para agregar uno a una teoría que ya existe, parte del campo `texto` de su JSON y no borres lo que hay.
+
+## Revisión final
+- [ ] `armar.js` da 0 errores
+- [ ] Fechas, fórmulas, cifras y claves comprobadas una por una
+- [ ] Nada repetido ni partido en dos sitios
+- [ ] Preguntas de los tres niveles, con claves repartidas
+- [ ] Capturas vistas en claro y oscuro, sin letras tapadas
+- [ ] Ella dijo «súbelo» antes de publicar

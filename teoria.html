@@ -198,7 +198,7 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .cont:active{transform:translateY(3px);border-bottom-width:2px}
 .cuenta{font-size:12.5px;color:var(--dim)}.cuenta b{color:var(--lima)}
 .vt{color:var(--dim);text-decoration:underline;font-size:12.5px}
-@media(max-width:520px){.wrap{padding-left:12px;padding-right:12px}.blk{padding:14px;border-radius:18px;margin-bottom:12px}.lec{font-size:26px;margin:8px 0 12px}.vs{gap:5px}.vs .lado{padding:8px}.vs ul{font-size:12.5px}.t th,.t td{padding:7px 6px;font-size:12.5px}.t td:not(:last-child){white-space:nowrap}}
+@media(max-width:520px){.wrap{padding-left:12px;padding-right:12px}.blk{padding:14px;border-radius:18px;margin-bottom:12px}.lec{font-size:26px;margin:8px 0 12px}.vs{gap:5px}.vs .lado{padding:8px}.vs ul{font-size:12.5px}.t th,.t td{padding:7px 6px;font-size:12.5px}.t th,.t td{overflow-wrap:normal;word-break:normal}}
 /* preguntas al final de la parte */
 .reto{margin-top:8px}.reto h3{font-size:26px;margin:6px 0 12px}
 .reto-g{display:grid;gap:14px;align-items:start}
@@ -510,8 +510,8 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=9"></script>
-<script src="assets/teoria-laminas.js?v=5"></script>
+<script src="assets/teoria.js?v=10"></script>
+<script src="assets/teoria-laminas.js?v=6"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -867,7 +867,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
       return '<div class="nm" style="--c:' + c + ';animation-delay:' + (.1 * k) + 's"><b>' + tx(x.s) + '</b><span>' + (ig ? '<em>' + tx(pre) + '</em>' + tx(x.t.slice(x.s.length)) : tx(x.t)) + '</span>' + (x.d ? '<small>' + tx(x.d) + '</small>' : '') + '</div>';
     }).join('') + '</div></div>';
     if (b.tipo === 'ejemplo') return '<div class="blk ejr">' + et(n, 'Ejemplo resuelto') + '<div class="ejr-q">' + tx(b.enunciado) + '</div><div class="ejr-p">' + b.pasos.map(function (x, k) { return '<div class="oculto"><i>' + (k + 1) + '</i><span>' + tx(x.t) + (x.d ? '<b>' + tx(x.d) + '</b>' : '') + '</span></div>'; }).join('') + '</div><div class="ejr-r oculto">Respuesta: <b>' + tx(b.respuesta) + '</b></div><button class="ejr-b" data-paso>Ver paso 1</button></div>';
-    if (b.tipo === 'caso') return '<div class="blk caso">' + et(n, 'Caso clínico') + '<div class="caso-c"><img src="' + buho('pensativo') + '" alt=""><div><strong>' + tx(b.titulo) + '</strong>' + pars(b.historia) + '</div></div><div class="caso-q">' + tx(b.pregunta) + '</div><div class="caso-r oculto">' + pars(b.respuesta) + '</div><button class="ejr-b" data-caso>Ver respuesta</button></div>';
+    if (b.tipo === 'caso') return '<div class="blk caso">' + et(n, /^(biologia|anatomia)$/.test(CURSO) ? 'Caso clínico' : 'Caso de la vida real') + '<div class="caso-c"><img src="' + buho('pensativo') + '" alt=""><div><strong>' + tx(b.titulo) + '</strong>' + pars(b.historia) + '</div></div><div class="caso-q">' + tx(b.pregunta) + '</div><div class="caso-r oculto">' + pars(b.respuesta) + '</div><button class="ejr-b" data-caso>Ver respuesta</button></div>';
     if (b.tipo === 'ficha') return '<div class="blk">' + et(n, 'Ficha') + '<div class="fic"><div class="fic-a" aria-hidden="true">' + esc(b.nombre.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').slice(0, 2)) + '</div><div><strong>' + tx(b.nombre) + '</strong>' + (b.sub ? '<small>' + tx(b.sub) + '</small>' : '') + '</div></div><div class="fic-d">' + b.items.map(function (x) { return '<div><b>' + tx(x.t) + '</b><span>' + tx(x.d) + '</span></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'texto') return '<div class="blk txo">' + et(n, 'Lee con atención') + pars(b.parrafos) + (b.nombre ? '<small class="txo-a"><b>' + tx(b.nombre) + '</b>' + (b.sub ? ' · ' + tx(b.sub) : '') + '</small>' : '') + '</div>';
     if (b.tipo === 'causas') { var li = function (l) { return l.map(function (x) { return '<span>' + tx(x) + '</span>'; }).join(''); }; return '<div class="blk">' + et(n, 'Causas y consecuencias') + '<div class="cau"><div class="cau-l" style="--c:#FF9600"><small>Causas</small>' + li(b.causas) + '</div><div class="cau-h">' + tx(b.hecho) + '</div><div class="cau-l" style="--c:#1CB0F6"><small>Consecuencias</small>' + li(b.efectos) + '</div></div></div>'; }

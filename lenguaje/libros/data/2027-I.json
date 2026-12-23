@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Teoría de la información",
+    "teoria": "len-teoria-informacion",
     "questions": [
       {
         "text": "Durante una sesión virtual de la Escuela de Ingeniería Civil de la UNJFSC mediante la plataforma Google Meet, el docente explica el cálculo de estructuras. De pronto, una fuerte interferencia en la red de internet en la ciudad universitaria de Huacho hace que los estudiantes escuchen el audio distorsionado y entrecortado, impidiendo que se comprendan las fórmulas expuestas. En este proceso comunicativo, el factor técnico-ambiental que altera la correcta recepción del mensaje se denomina de manera precisa:",

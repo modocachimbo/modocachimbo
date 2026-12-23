@@ -1,0 +1,46 @@
+[PARTE] Así se vería en otros cursos
+[EJEMPLO] Física · Un auto va a 20 m/s durante 5 s. ¿Qué distancia recorre?
+Anoto los datos | v = 20 m/s · t = 5 s
+Elijo la fórmula | d = v · t
+Reemplazo | d = 20 · 5
+RESPUESTA: 100 m
+
+[NEMOTECNIA] Trigonometría: razones
+FRASE: SOH CAH TOA
+SOH | **S**eno | **O**puesto / **H**ipotenusa
+CAH | **C**oseno | **A**dyacente / **H**ipotenusa
+TOA | **T**angente | **O**puesto / **A**dyacente
+
+[CAUSAS] Independencia del Perú
+C: Reformas borbónicas y más impuestos
+C: Ideas de la Ilustración
+C: Crisis de España por la invasión francesa
+E: Proclamación del 28 de julio de 1821
+E: Batallas de Junín y Ayacucho (1824)
+E: Nace la República
+
+[FICHA] César Vallejo · 1892–1938 · Vanguardismo
+Nació en | Santiago de Chuco, La Libertad
+Obras | Los heraldos negros, Trilce, Poemas humanos
+Tema clave | el dolor humano y la solidaridad
+
+[TEXTO] Los heraldos negros · César Vallejo
+Hay golpes en la vida, tan fuertes… ==¡Yo no sé!==
+
+[NEMOTECNIA] Geografía: las 8 regiones de Pulgar Vidal
+FRASE: CHA YU QUE SU, PU JA RU O
+CHA | Chala | 0–500 m
+YU | Yunga | 500–2300 m
+QUE | Quechua | 2300–3500 m
+SU | Suni | 3500–4000 m
+PU | Puna | 4000–4800 m
+JA | Janca | más de 4800 m
+RU | Rupa Rupa | selva alta: 400–1000 m
+O | Omagua | selva baja: 80–400 m
+
+[ENTENDISTE] ¿Qué región viene después de la Quechua, subiendo?
+A) Yunga
+B) Suni
+C) Puna
+CLAVE: B
+POR QUÉ: CHA YU QUE **SU**.
