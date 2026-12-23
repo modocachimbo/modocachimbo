@@ -433,6 +433,28 @@ html[data-modo="claro"] .reto h3{color:#13322C}
  .map-h{display:grid}.map-h span{text-align:center}
 }
 @media(max-width:520px){.tj b{font-size:14px;overflow-wrap:normal;hyphens:auto}}
+.nemo{border-color:#4a3a85;border-bottom-color:var(--rosa);background:linear-gradient(160deg,#2b1a52,#151127 75%)}.nemo .et{color:var(--rosa)}
+.blk .nemo-f{font-size:21px;font-weight:1000;line-height:1.3;margin:2px 0 12px}
+.nemo-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(min-width:760px){.nemo-g{grid-template-columns:repeat(var(--n),1fr)}}
+.nm{background:var(--s2);border:2px solid var(--b);border-radius:14px;padding:10px;text-align:center}
+.ver .nm{animation:sube .4s ease both}
+.nm>b{display:inline-block;background:var(--c);color:#0E1024;font:1000 20px Nunito;border-radius:10px;padding:4px 11px;border-bottom:4px solid rgba(0,0,0,.25)}
+.nm span{display:block;margin-top:8px;font-size:15px;font-weight:900}.nm em{font-style:normal;color:var(--c);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.nm small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.oculto{display:none!important}
+.ejr-q{font-size:17px;font-weight:900;line-height:1.45;background:var(--s2);border-left:5px solid var(--azul);border-radius:12px;padding:11px 13px}
+.ejr-p{display:grid;gap:8px;margin-top:10px}.ejr-p>div{display:flex;gap:10px;align-items:flex-start;animation:sube .3s ease}
+.ejr-p i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font:1000 13px Nunito}
+.ejr-p span{font-size:15px;color:var(--dim)}.ejr-p b{display:block;color:var(--t);font-size:18px;margin-top:2px}
+.ejr-r{margin-top:10px;background:rgba(88,204,2,.14);border:2px solid var(--verde);border-radius:14px;padding:10px 13px;font-size:16px;animation:sube .3s ease}
+.ejr-b{display:block;width:100%;margin-top:12px;padding:12px;border-radius:14px;background:var(--azul);color:#fff;font:1000 14px Nunito;text-transform:uppercase;border-bottom:4px solid #0A6FB0}
+.fic{display:flex;gap:14px;align-items:center}.fic-a{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:1000 24px Nunito;color:#fff;background:linear-gradient(160deg,var(--mor),#5B32B8);border:3px solid #C6A6FF}
+.fic strong{display:block;font-size:20px;line-height:1.2}.fic small{color:var(--dim);font-size:14px}
+.fic-d{display:grid;gap:6px;margin-top:12px}.fic-d>div{display:grid;grid-template-columns:120px 1fr;gap:10px;background:var(--s2);border-radius:12px;padding:8px 11px;font-size:14.5px}.fic-d b{color:var(--lima)}
+.blk.txo p{font-size:17px;line-height:1.7;border-left:4px solid var(--mor);padding-left:14px}.txo-a{display:block;text-align:right;color:var(--dim);font-size:13.5px;margin-top:10px}
+.cau{display:grid;gap:10px;align-items:center}.cau-l{display:grid;gap:6px}.cau-l small{color:var(--c);font:1000 12px Nunito;text-transform:uppercase;letter-spacing:.06em}
+.cau-l span{background:var(--s2);border-radius:11px;border-left:4px solid var(--c);padding:8px 11px;font-size:14.5px}
+.cau-h{text-align:center;background:var(--lima);color:#151A03;font-weight:1000;font-size:16px;border-radius:14px;padding:12px;border-bottom:4px solid #8fa300}
+@media(min-width:760px){.cau{grid-template-columns:1fr 170px 1fr}}
 .q-caja{max-width:720px;scroll-margin-top:14px}
 .q-cab{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:14px}.q-cab b{white-space:nowrap}
 .q-pts{display:flex;gap:5px;flex:1}.q-pts i{flex:1;max-width:44px;height:8px;border-radius:9px;background:#292245}
@@ -453,11 +475,17 @@ html[data-modo="claro"] .map-r::before,html[data-modo="claro"] .map-r::after,htm
 html[data-modo="claro"] .q-cab{color:#13322C}html[data-modo="claro"] .q-pts i:not(.on):not(.si):not(.no){background:#E2E4E8}
 html[data-modo="claro"] .q-fin strong{color:#16A82B}
 html[data-modo="claro"] .sigq{background:#16A82B;color:#fff;border-bottom-color:#0F7A1F}
+html[data-modo="claro"] .nemo{background:#FFF0F7;border-color:#FFC4DE;border-bottom-color:var(--rosa)}html[data-modo="claro"] .nemo .et{color:#C22B70}
+html[data-modo="claro"] .nm,html[data-modo="claro"] .ejr-q,html[data-modo="claro"] .fic-d>div,html[data-modo="claro"] .cau-l span{background:#fff;color:#13322C}
+html[data-modo="claro"] .nm{border-color:#F3D3E1}html[data-modo="claro"] .ejr-q{background:#EAF5FD}html[data-modo="claro"] .fic-d>div,html[data-modo="claro"] .cau-l span{background:#F6F7F9}
+html[data-modo="claro"] .nm em{color:color-mix(in srgb,var(--c) 62%,#13322C)}
+html[data-modo="claro"] .nm small,html[data-modo="claro"] .ejr-p span,html[data-modo="claro"] .fic small,html[data-modo="claro"] .txo-a{color:#5B6B67}
+html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{color:#0F7A1F}html[data-modo="claro"] .cau-l small{color:color-mix(in srgb,var(--c) 70%,#13322C)}html[data-modo="claro"] .cau-h{background:#16A82B;color:#fff;border-bottom-color:#0F7A1F}
 </style>
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=2"></script>
+<script src="assets/teoria.js?v=3"></script>
 <script src="assets/teoria-laminas.js"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -799,6 +827,14 @@ html[data-modo="claro"] .sigq{background:#16A82B;color:#fff;border-bottom-color:
   function bloque(b, i, n) {
     if (b.tipo === 'lamina') return lamina(b, n);
     if (b.tipo === 'mapa') return mapaC(b, n);
+    if (b.tipo === 'nemo') return '<div class="blk nemo">' + et(n, b.titulo ? 'Nemotecnia · ' + b.titulo : 'Nemotecnia') + (b.frase ? '<p class="nemo-f">' + tx(b.frase) + '</p>' : '') + '<div class="nemo-g" style="--n:' + (b.items.length <= 5 ? b.items.length : b.items.length % 4 === 0 ? 4 : 3) + '">' + b.items.map(function (x, k) {
+      var c = COLORES[k % COLORES.length], pre = x.t.slice(0, x.s.length), ig = pre.toUpperCase() === x.s.toUpperCase();
+      return '<div class="nm" style="--c:' + c + ';animation-delay:' + (.1 * k) + 's"><b>' + tx(x.s) + '</b><span>' + (ig ? '<em>' + tx(pre) + '</em>' + tx(x.t.slice(x.s.length)) : tx(x.t)) + '</span>' + (x.d ? '<small>' + tx(x.d) + '</small>' : '') + '</div>';
+    }).join('') + '</div></div>';
+    if (b.tipo === 'ejemplo') return '<div class="blk ejr">' + et(n, 'Ejemplo resuelto') + '<div class="ejr-q">' + tx(b.enunciado) + '</div><div class="ejr-p">' + b.pasos.map(function (x, k) { return '<div class="oculto"><i>' + (k + 1) + '</i><span>' + tx(x.t) + (x.d ? '<b>' + tx(x.d) + '</b>' : '') + '</span></div>'; }).join('') + '</div><div class="ejr-r oculto">Respuesta: <b>' + tx(b.respuesta) + '</b></div><button class="ejr-b" data-paso>Ver paso 1</button></div>';
+    if (b.tipo === 'ficha') return '<div class="blk">' + et(n, 'Ficha') + '<div class="fic"><div class="fic-a" aria-hidden="true">' + esc(b.nombre.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').slice(0, 2)) + '</div><div><strong>' + tx(b.nombre) + '</strong>' + (b.sub ? '<small>' + tx(b.sub) + '</small>' : '') + '</div></div><div class="fic-d">' + b.items.map(function (x) { return '<div><b>' + tx(x.t) + '</b><span>' + tx(x.d) + '</span></div>'; }).join('') + '</div></div>';
+    if (b.tipo === 'texto') return '<div class="blk txo">' + et(n, 'Lee con atención') + pars(b.parrafos) + (b.nombre ? '<small class="txo-a"><b>' + tx(b.nombre) + '</b>' + (b.sub ? ' · ' + tx(b.sub) : '') + '</small>' : '') + '</div>';
+    if (b.tipo === 'causas') { var li = function (l) { return l.map(function (x) { return '<span>' + tx(x) + '</span>'; }).join(''); }; return '<div class="blk">' + et(n, 'Causas y consecuencias') + '<div class="cau"><div class="cau-l" style="--c:#FF9600"><small>Causas</small>' + li(b.causas) + '</div><div class="cau-h">' + tx(b.hecho) + '</div><div class="cau-l" style="--c:#1CB0F6"><small>Consecuencias</small>' + li(b.efectos) + '</div></div></div>'; }
     if (b.tipo === 'ojo') return '<div class="blk ojo">' + et('!', 'Ojo, cae en el examen') + pars(b.parrafos) + '</div>';
     if (b.tipo === 'dato') return '<div class="blk dato">' + et('i', '¿Sabías que…?') + pars(b.parrafos) + '</div>';
     if (b.tipo === 'concepto') return '<div class="blk">' + et(n, b.titulo) + pars(b.parrafos) + '</div>';
@@ -873,14 +909,14 @@ html[data-modo="claro"] .sigq{background:#16A82B;color:#fff;border-bottom-color:
     // Como en el Ordinario: primero la lección; en PC «Ojo» y «¿Sabías que?» a la derecha
     // y, después de la lección, las preguntas (la de la lección y los «¿Entendiste?»).
     var uni = [], num = 0;
-    var NOMBRE = { formula: 'Fórmula', definicion: 'Definición', arbol: 'Clasificación', figura: 'Míralo', imagen: 'Míralo', grafico: 'Míralo', truco: 'Truco para recordar', glosario: 'Glosario', ojo: 'Ojo, cae en el examen', dato: '¿Sabías que…?', laboratorio: 'Pruébalo tú', lamina: 'Lámina', mapa: 'Mapa conceptual' };
+    var NOMBRE = { formula: 'Fórmula', definicion: 'Definición', arbol: 'Clasificación', figura: 'Míralo', imagen: 'Míralo', grafico: 'Míralo', truco: 'Truco para recordar', glosario: 'Glosario', ojo: 'Ojo, cae en el examen', dato: '¿Sabías que…?', laboratorio: 'Pruébalo tú', lamina: 'Lámina', mapa: 'Mapa conceptual', nemo: 'Nemotecnia', ejemplo: 'Ejemplo resuelto', causas: 'Causas y consecuencias', texto: 'Lee con atención' };
     p.bloques.forEach(function (b, k) {
       if (b.tipo === 'check' || b.tipo === 'vf') return; // van al final, de una en una
       var ult0 = uni[uni.length - 1];
       // Una [FIGURA] justo después de un bloque va dentro de su tarjeta (al lado en PC, debajo en celular)
       if (b.tipo === 'figura' && ult0 && !ult0.fig) { ult0.html = '<div class="duo">' + ult0.html + bloque(b, k, '') + '</div>'; ult0.fig = true; return; }
       var esp = ['ojo', 'dato'].indexOf(b.tipo) >= 0;
-      var tit = String(b.titulo || b.termino || NOMBRE[b.tipo] || '').replace(/\*\*/g, '').replace(/^\d+\s*[·.]\s*/, '');
+      var tit = String(b.titulo || b.termino || (b.tipo === 'ficha' && b.nombre) || NOMBRE[b.tipo] || '').replace(/\*\*/g, '').replace(/^\d+\s*[·.]\s*/, '');
       uni.push({ html: bloque(b, k, esp ? 0 : ''), n: esp ? (b.tipo === 'ojo' ? '!' : 'i') : ++num, t: tit, esp: esp });
     });
     // RUTA (2026-12-17): los bloques son pasos de una ruta con su número en un cuadro;
@@ -946,6 +982,12 @@ html[data-modo="claro"] .sigq{background:#16A82B;color:#fff;border-bottom-color:
       son('toque'); return;
     }
     var t = ev.target.closest('button,a'); if (!t) return;
+    if (t.hasAttribute('data-paso')) {
+      var ej = t.closest('.ejr'), oc = ej.querySelectorAll('.ejr-p>.oculto');
+      if (oc.length) oc[0].classList.remove('oculto');
+      if (oc.length <= 1) { ej.querySelector('.ejr-r').classList.remove('oculto'); t.remove(); } else t.textContent = 'Ver paso ' + (ej.querySelectorAll('.ejr-p>div').length - oc.length + 2);
+      katex(ej); son('toque'); return;
+    }
     if (t.hasAttribute('data-sigq')) { son('toque'); pasarQ(); return; }
     if (t.hasAttribute('data-otra')) { var ao = av(); Object.keys(ao.res || {}).forEach(function (k) { if (k.indexOf(CUR + '-q') === 0) delete ao.res[k]; }); guardarAv(ao); son('toque'); pasarQ(); return; }
     if (t.classList.contains('flip')) { t.classList.toggle('v'); son('toque'); return; }

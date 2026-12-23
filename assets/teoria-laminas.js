@@ -271,5 +271,63 @@
       return svg(s + L(N, 0, 220, 186, 220, 142) + L(N, 1, 60, 170, 126, 182) + L(N, 2, 106, 320, 106, 296) + L(N, 3, 356, 154, 312, 180) + L(N, 4, 334, 320, 312, 272), 340, 'Insulina y glucagón regulan la glucosa de la sangre');
     }
   };
+  // ---- Dibujos sin partes, para acompañar un texto ([FIGURA] nombre justo debajo del bloque) ----
+  LAM.glualimentos = function () {
+    var s = E(220, 196, 190, 20, 'rgba(255,255,255,.07)');
+    s += D('M44 150C30 118 60 88 104 88S180 118 166 150V188H44Z', '#D9943F', '#8A5414', 4) + D('M74 108L88 130M100 102L114 126M128 106L140 128', 0, '#FBE0B0', 7);
+    s += [[214, 150], [236, 150], [258, 150], [225, 168], [247, 168], [236, 186]].map(function (p) { return C(p[0], p[1], 13, '#8E4FE0', ' stroke="#4D228A" stroke-width="2.5"') + C(p[0] - 4, p[1] - 5, 3, '#DCC2FF'); }).join('') + D('M236 138C236 122 242 112 250 104', 0, '#7A5230', 5) + D('M242 124C256 108 274 110 282 122C268 132 252 132 242 124Z', VE);
+    s += vaso(340, 148, 1.45) + R(376, 168, 24, 24, 4, '#fff', ' stroke="#CFC8EA" stroke-width="2.5"') + R(394, 146, 22, 22, 4, '#fff', ' stroke="#CFC8EA" stroke-width="2.5"');
+    s += HX(110, 48, 20, AZ) + PE(236, 48, 20, NA) + HX(340, 48, 20, RO) + T(110, 82, 'glucosa', 13, '#8FDBFF') + T(236, 82, 'fructosa', 13, '#FFC06B') + T(340, 82, 'lactosa', 13, '#FF9CC8');
+    return svg(s, 224, 'Pan, uvas, leche y azúcar: alimentos con glúcidos');
+  };
+  LAM.glucho = function (N, HAW) {
+    var s = '';
+    [['C', '#8B84B3', 'carbono'], ['H', AZ, 'hidrógeno'], ['O', RO, 'oxígeno']].forEach(function (a, k) { var x = 90 + k * 130; s += '<g' + ap(.2 * k) + '>' + C(x, 38, 27, a[1], ' stroke="#100C22" stroke-width="3"') + C(x - 9, 29, 6, 'rgba(255,255,255,.4)') + T(x, 47, a[0], 26, '#fff') + T(x, 84, a[2], 14, GR) + '</g>'; });
+    s += G('translate(220 192) scale(1.2) translate(-220 -170)', HAW(214, 172, 'pir', [['H', 'OH'], ['H', 'OH'], ['OH', 'H'], ['H', 'OH'], ['CH₂OH', 'H']], AZ, .4, 0));
+    return svg(s + T(220, 305, 'α-glucosa · C₆H₁₂O₆', 17, LI), 318, 'Carbono, hidrógeno y oxígeno forman la glucosa');
+  };
+  LAM.gluosas = function () {
+    var s = '';
+    [[3, 'Triosa', LI], [5, 'Pentosa', NA], [6, 'Hexosa', AZ]].forEach(function (g, k) {
+      var x = 78 + k * 142, p = [], i; for (i = 0; i < g[0]; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / g[0]; p.push([(x + 44 * Math.cos(a)).toFixed(1), (74 + 44 * Math.sin(a)).toFixed(1)]); }
+      s += '<g' + ap(.25 * k) + '>' + D('M' + p.map(function (q) { return q.join(' '); }).join('L') + 'Z', g[2], g[2], 4, ' fill-opacity=".15"') + p.map(function (q) { return C(q[0], q[1], 13, g[2], ' stroke="#100C22" stroke-width="2"') + T(q[0], +q[1] + 5, 'C', 14, '#0E1024'); }).join('') + T(x, 148, g[1], 17, g[2]) + T(x, 168, g[0] + ' carbonos', 13.5, GR) + '</g>';
+    });
+    return svg(s, 180, 'Triosa, pentosa y hexosa según sus carbonos');
+  };
+  LAM.glunombre = function () {
+    var s = '';
+    [['ALDO', 'C=O en C1', NA], ['HEX', '6 carbonos', AZ], ['OSA', 'es azúcar', LI]].forEach(function (g, k) { var x = 20 + k * 136; s += '<g' + ap(.3 * k) + '>' + D('M' + x + ' 30H' + (x + 128) + 'V52C' + (x + 142) + ' 48 ' + (x + 142) + ' 76 ' + (x + 128) + ' 72V94H' + x + 'Z', g[2], '#100C22', 3) + T(x + 62, 71, g[0], 25, '#0E1024') + T(x + 62, 120, g[1], 15, g[2]) + '</g>'; });
+    return svg(s + T(220, 156, '= glucosa', 20), 170, 'Aldo más hex más osa: aldohexosa, como la glucosa');
+  };
+  LAM.glusoluble = function () {
+    var s = D('M130 40H310L292 224H148Z', 'rgba(159,221,255,.10)', '#CFEFFF', 5) + D('M136 92C170 80 200 104 232 92S288 84 304 92L292 220H149Z', 'rgba(28,176,246,.45)');
+    s += R(192, 22, 34, 34, 5, '#fff', ' stroke="#CFC8EA" stroke-width="3" transform="rotate(-14 209 39)"') + R(232, 46, 32, 32, 5, '#fff', ' stroke="#CFC8EA" stroke-width="3" transform="rotate(18 248 62)"');
+    s += [[178, 130], [214, 150], [252, 128], [190, 182], [236, 190], [270, 166]].map(function (p, k) { return '<g' + ap(.3 + .15 * k) + '>' + HX(p[0], p[1], 13, '#fff') + '</g>'; }).join('') + D('M330 30L262 196', 0, '#B9B2D6', 7) + E(258, 204, 13, 19, '#B9B2D6', ' transform="rotate(22 258 204)"');
+    return svg(s + T(66, 74, 'blancos', 16) + T(66, 124, 'dulces', 16, '#FF9CC8') + T(372, 124, 'solubles', 16, '#8FDBFF') + T(368, 176, 'cristales', 16, LI), 240, 'El azúcar es blanco, dulce, cristalino y se disuelve en agua');
+  };
+  LAM.gluoligo = function () {
+    var s = '', f = [['2 · disacárido', 2, 44], ['3 · trisacárido', 3, 116], ['hasta 10 osas', 6, 188]];
+    f.forEach(function (r, k) { var i; s += '<g' + ap(.3 * k) + '>' + T(12, r[2] + 6, r[0], 15, CO[k], 'start') + D('M164 ' + r[2] + 'h' + (r[1] - 1) * 48, 0, BL, 4); for (i = 0; i < r[1]; i++) s += i % 3 === 1 ? HX(164 + i * 48, r[2], 20, RO) : i % 3 === 2 ? PE(164 + i * 48, r[2], 20, NA) : HX(164 + i * 48, r[2], 20, AZ); s += '</g>'; });
+    return svg(s, 226, 'Cadenas de dos, tres y hasta diez osas');
+  };
+  LAM.gluhomo = function () {
+    var s = T(220, 24, 'Homopolisacárido: todas iguales', 16, '#8FDBFF') + T(220, 124, 'Heteropolisacárido: se mezclan', 16, '#FF9CC8'), i;
+    s += D('M26 62H414M26 162H414', 0, BL, 4); for (i = 0; i < 8; i++) s += '<g' + ap(.08 * i) + '>' + HX(38 + i * 52, 62, 21, AZ) + (i % 2 ? HX(38 + i * 52, 162, 21, RO) : PE(38 + i * 52, 162, 21, '#B98CFF')) + '</g>';
+    return svg(s, 196, 'Homopolisacárido y heteropolisacárido');
+  };
+  LAM.gluinulina = function () {
+    var s = D('M110 214C112 180 106 156 110 122', 0, '#3FA01E', 7) + D('M110 190C84 186 68 172 64 154C88 156 106 168 110 190Z', VE), i;
+    for (i = 0; i < 12; i++) s += E(110, 46, 11, 26, i % 2 ? '#FF5FA2' : '#E0337E', ' transform="rotate(' + i * 30 + ' 110 78)"'); for (i = 0; i < 8; i++) s += E(110, 60, 8, 15, '#FF9CC8', ' transform="rotate(' + (i * 45 + 12) + ' 110 78)"'); s += C(110, 78, 10, '#FFC800');
+    s += T(110, 240, 'dalia', 16) + D('M196 82H420', 0, BL, 4); for (i = 0; i < 5; i++) s += PE(208 + i * 50, 82, 21, NA); s += T(308, 124, 'inulina = solo fructosa', 15.5, '#FFC06B');
+    s += D('M262 204C268 188 266 176 264 166H296C294 176 292 188 298 204Z', '#F6E9D8') + D('M232 170C234 146 256 136 280 136S326 146 328 170Z', '#E03C3C', '#8E1022', 3) + C(262, 154, 5, '#fff') + C(292, 150, 6, '#fff') + T(280, 240, 'hongo: quitina', 16);
+    return svg(s, 252, 'Dalia con inulina y hongo con quitina');
+  };
+  LAM.glusalud = function () {
+    var s = '';
+    s += '<g' + ap(0) + '>' + R(44, 20, 84, 120, 20, '#2F6FD0', ' stroke="#CFE4FF" stroke-width="4"') + R(56, 36, 60, 44, 8, '#D8F5E0') + T(86, 67, '210', 24, '#B3261E') + C(86, 108, 13, '#CFE4FF') + D('M86 150C78 162 74 168 74 175A12 12 0 0 0 98 175C98 168 94 162 86 150Z', '#D8263C') + T(86, 212, 'diabetes', 15.5) + '</g>';
+    s += '<g' + ap(.25) + '>' + vaso(220, 92, 1.7) + D('M172 40L268 144', 0, '#E03C3C', 9) + T(220, 212, 'sin lactasa', 15.5) + '</g>';
+    s += '<g' + ap(.5) + '>' + D('M318 66C318 36 344 34 356 44C368 34 394 36 394 66C394 98 384 104 380 138C378 152 366 150 364 134C362 118 350 118 348 134C346 150 334 152 332 138C328 104 318 98 318 66Z', '#fff', '#BFD3E6', 4) + D('M344 62C350 54 364 56 368 64C374 74 362 84 352 80C342 78 338 70 344 62Z', '#5A3A22') + T(356, 212, 'caries', 15.5) + '</g>';
+    return svg(s, 226, 'Diabetes, intolerancia a la lactosa y caries');
+  };
   window.MCLaminas = LAM;
 })();
