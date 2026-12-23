@@ -745,5 +745,31 @@
     });
     return svg(s + T(220, 208, 'morado: la proteína', 13, '#CDB2FF'), 218, 'Quilomicrón, VLDL, LDL y HDL de mayor a menor tamaño');
   };
+  // 1 enlace α(1→4) · 2 enlace β(1→4) · 3 carbono 1 · 4 carbono 4 · 5 agua que sale
+  LAM.enlaces = function (N) {
+    var s = '<defs>' + grad('enA', '#133F5E', '#0C1226') + grad('enB', '#4C1A3A', '#160D20') + grad('enG', '#7FD8FF', '#1583BE') + grad('enW', '#2FA9E8', '#0B4E80') + '</defs>';
+    // glucosa en Haworth; palos: 1 = arriba, -1 = abajo
+    function glu(x, y) {
+      var p = [[-28, 28, 20], [28, 28, 20], [28, 28, -18], [-28, 28, -18]], o = '';
+      p.forEach(function (q) { o += D('M' + q[0] + ' ' + q[1] + 'v' + q[2], 0, '#8FA3C8', 2.5); });
+      o += D('M-28 -28V-44M54 0V-17M-54 0V-17M-54 0V17', 0, '#8FA3C8', 2.5) + D('M-28 -28H28L54 0L28 28H-28L-54 0Z', 'url(#enG)', '#0B4468', 3, ' fill-opacity=".9"') + D('M-54 0L-28 28H28L54 0', 0, '#07304C', 6.5) + D('M-24 -22H16', 0, '#fff', 3, ' stroke-opacity=".6"');
+      return G('translate(' + x + ' ' + y + ')', o + T(0, 5, 'Glucosa', 13, '#06243A') + esfera(28, -28, 9.5, 'Sa') + T(28, -24, 'O', 11, '#fff') + esfera(54, 0, 7.5, 'Or') + esfera(-54, 0, 7.5, 'Na')) + T(x + 39, y + 5, '1', 13, '#06243A') + T(x - 39, y + 5, '4', 13, '#06243A');
+    }
+    function agua(x, y) { return D('M' + x + ' ' + (y - 27) + 'C' + (x - 19) + ' ' + (y - 3) + ' ' + (x - 22) + ' ' + (y + 5) + ' ' + (x - 20) + ' ' + (y + 11) + 'C' + (x - 14) + ' ' + (y + 28) + ' ' + (x + 14) + ' ' + (y + 28) + ' ' + (x + 20) + ' ' + (y + 11) + 'C' + (x + 22) + ' ' + (y + 5) + ' ' + (x + 19) + ' ' + (y - 3) + ' ' + x + ' ' + (y - 27) + 'Z', 'url(#enW)', '#DDF4FF', 2) + D('M' + (x - 12) + ' ' + (y + 8) + 'q1 7 6 9', 0, '#fff', 2.5) + T(x, y + 11, 'H₂O', 14, '#fff'); }
+    [0, 1].forEach(function (b) {
+      var y = b * 280, c = b ? RO : LI, y1 = y + 76, y2 = y + 224, h = b ? -1 : 1;
+      s += R(2, y + 2, 436, 272, 18, 'url(#' + (b ? 'enB' : 'enA') + ')', ' stroke="' + (b ? AZ : LI) + '" stroke-opacity=".6" stroke-width="2"');
+      // antes: los dos –OH que van a reaccionar
+      s += D('M148 ' + y1 + 'v' + h * 32 + 'M292 ' + y1 + 'v32', 0, '#fff', 3.5) + glu(94, y1) + glu(346, y1);
+      s += '<g class="pulso">' + R(132, y1 + (b ? -57 : 31), 38, 25, 12, '#0A4A78', ' stroke="#7FD8FF" stroke-width="2"') + R(270, y1 + 31, 38, 25, 12, '#0A4A78', ' stroke="#7FD8FF" stroke-width="2"') + '</g>' + T(151, y1 + (b ? -39 : 49), 'OH', 15) + T(289, y1 + 49, 'HO', 15);
+      s += (b ? flecha('M172 ' + (y1 - 30) + 'C196 ' + (y1 - 14) + ' 208 ' + (y1 + 2) + ' 214 ' + (y1 + 16), '#7FD8FF') : flecha('M174 ' + (y1 + 38) + 'L192 ' + (y1 + 38), '#7FD8FF')) + flecha('M266 ' + (y1 + 42) + 'L248 ' + (y1 + 42), '#7FD8FF') + agua(220, y1 + 46);
+      s += D('M40 ' + (y + 148) + 'V' + (y + 168), 0, '#fff', 4) + punta(40, y + 176, 90, '#fff');
+      // después: unidas por el oxígeno
+      s += (b ? D('M176 ' + y2 + 'V' + (y2 - 34) + 'L264 ' + (y2 + 34) + 'V' + y2, 0, '#0A0D20', 10) + D('M176 ' + y2 + 'V' + (y2 - 34) + 'L264 ' + (y2 + 34) + 'V' + y2, 0, c, 5.5) + glu(122, y2) + glu(318, y2) + esfera(220, y2, 14, 'Sa') + T(220, y2 + 5, 'O', 15, '#fff')
+        : D('M176 ' + y2 + 'V' + (y2 + 34) + 'H264V' + y2, 0, '#0A0D20', 10) + D('M176 ' + y2 + 'V' + (y2 + 34) + 'H264V' + y2, 0, c, 5.5) + glu(122, y2) + glu(318, y2) + esfera(220, y2 + 34, 14, 'Sa') + T(220, y2 + 39, 'O', 15, '#fff'));
+      s += T(396, y2 + 40, b ? 'celobiosa' : 'maltosa', 14, b ? '#FF9CC8' : LI);
+    });
+    return svg(s + L(N, 0, 226, 24) + L(N, 1, 268, 304) + L(N, 2, 100, 162, 148, 78) + L(N, 3, 380, 162, 292, 78) + L(N, 4, 116, 432, 207, 421), 556, 'Enlace alfa 1-4 y enlace beta 1-4 entre dos glucosas; en cada uno sale una molécula de agua');
+  };
   window.MCLaminas = LAM;
 })();
