@@ -25,7 +25,7 @@ POR QUÉ: explicación que se muestra al final de la parte
 [FIGURA] glucosa           → figuras animadas: glucosa, enlace, trigliceridos, fotosintesis, fischer, haworth, anomeros, reserva, estructural (si va justo después de un bloque, se pone al lado)
 [LABORATORIO] lab-celula   → botón al simulador; abajo, el texto
 [ENTENDISTE] pregunta + A) B) C) + CLAVE + POR QUÉ (y si quieres NIVEL: intermedio o avanzado)
-Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» con espacios; sale debajo, con barra de color y «Ej.:» puesto por la web: no lo escribas. También con --)
+Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» con espacios; sale debajo, con barra de color y «Ejemplo:» puesto por la web: no lo escribas. También con --)
 --- bloques del kit (2026-12) ---
 [DEFINICIÓN] Término        → ORIGEN: del griego… (opcional) y párrafos
 [COMPARA] Título: A vs B   → (título opcional) una fila por línea: izquierda | derecha
