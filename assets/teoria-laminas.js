@@ -1538,19 +1538,23 @@
   LAM.capsides.zigzag = true;
   // 1 fijación · 2 penetración · 3 síntesis · 4 ensamblaje · 5 lisis · 6 profago · 7 división · 8 inducción
   LAM.cicloviral = function (N) {
-    var CR = '#8FDBFF', VI = '#FF5FA2', s = pnDefs() + pnPan(2, 2, 436, 338, RO, 'pnB') + pnPan(2, 348, 436, 170, '#7BE03A', 'pnC');
-    function crom(x, prof) { return vpAnillo(x, 0, 20, 10, 8, 2.2, CR, '#1CB0F6', 2) + (prof ? D('M' + (x - 9) + ' -9Q' + x + ' -13 ' + (x + 9) + ' -9', 0, '#0A0D20', 9) + D('M' + (x - 9) + ' -9Q' + x + ' -13 ' + (x + 9) + ' -9', 0, VI, 6) : ''); }
-    function adnv(x, y) { return D('M' + x + ' ' + y + 'q5 -9 10 0t10 0t10 0', 0, VI, 3.6); }
-    s += T(430, 26, 'CICLO LÍTICO', 13, '#FF9CC8', 'end') + T(410, 376, 'CICLO LISOGÉNICO', 13, '#B5F08A', 'end');
-    s += vpBac(74, 146, 116, 48, 'Ve', crom(0)) + fago(74, 122, .62, 1);
-    s += vpBac(220, 146, 116, 48, 'Ve', crom(24) + adnv(-44, 4)) + fago(196, 122, .62, 0) + D('M196 124V142', 0, VI, 3.5);
-    s += vpBac(366, 146, 116, 48, 'Ve', adnv(-46, -9) + adnv(10, 13) + vpCap(-30, 9, .62) + vpCap(-6, -8, .62) + vpCap(14, -9, .62) + D('M-12 6v14M32 -10v14M38 -8v14', 0, '#4CC4FF', 4));
-    s += vpBac(330, 272, 132, 62, 'Ve', [-42, -14, 14, 42].map(function (x) { return fago(x, 20, .38, 1); }).join(''));
-    s += vpBac(134, 272, 126, 62, 'Ve', '', 1) + [[92, 282, .42, -14], [128, 300, .42, 6], [166, 286, .42, 12], [206, 254, .42, 34]].map(function (f) { return fago(f[0], f[1], f[2], 1, f[3]); }).join('');
-    s += flecha('M136 146H152', '#fff') + punta(158, 146, 0, '#fff') + flecha('M282 146H298', '#fff') + punta(304, 146, 0, '#fff') + D('M356 176V230', 0, '#fff', 3.5) + punta(356, 236, 90, '#fff') + flecha('M258 272H222', '#fff') + punta(216, 272, 180, '#fff');
-    s += vpBac(78, 432, 116, 48, 'Ve', crom(0, 1)) + vpBac(222, 410, 92, 38, 'Ve', crom(0, 1)) + vpBac(222, 456, 92, 38, 'Ve', crom(0, 1)) + vpBac(364, 432, 116, 48, 'Ve', crom(22) + adnv(-46, 4));
-    s += flecha('M140 432H160', '#fff') + punta(168, 432, 0, '#fff') + flecha('M274 432H294', '#fff') + punta(301, 432, 0, '#fff') + D('M220 172C222 208 60 190 30 238C16 280 26 350 50 398', 0, '#7BE03A', 3.5, ' stroke-dasharray="7 8"') + punta(54, 402, 66, '#7BE03A') + D('M420 412C430 390 430 250 420 184', 0, '#FF9CC8', 3.5, ' stroke-dasharray="7 8"') + punta(418, 178, 258, '#FF9CC8');
-    return svg(s + L(N, 0, 74, 40) + L(N, 1, 220, 40) + L(N, 2, 366, 106) + L(N, 3, 322, 324) + L(N, 4, 134, 324) + L(N, 5, 78, 494) + L(N, 6, 222, 494) + L(N, 7, 364, 494), 520, 'Ciclo lítico y ciclo lisogénico de un bacteriófago');
+    var CR = '#8FDBFF', VI = '#FF5FA2', s = pnDefs() + pnPan(2, 2, 436, 434, RO, 'pnB') + pnPan(2, 444, 436, 208, '#7BE03A', 'pnC');
+    function crom(x, prof) { return vpAnillo(x, 0, 22, 11, 8, 2.2, CR, '#1CB0F6', 2) + (prof ? D('M' + (x - 9) + ' -10Q' + x + ' -14 ' + (x + 9) + ' -10', 0, '#0A0D20', 9) + D('M' + (x - 9) + ' -10Q' + x + ' -14 ' + (x + 9) + ' -10', 0, VI, 6) : ''); }
+    function adnv(x, y) { return D('M' + x + ' ' + y + 'q5 -9 10 0t10 0t10 0', 0, VI, 3.8); }
+    function nota(x, y, t, c) { return T(x, y, t, 12.5, c || '#fff'); }
+    s += T(430, 28, 'CICLO LÍTICO', 14, '#FF9CC8', 'end') + T(410, 474, 'CICLO LISOGÉNICO', 14, '#B5F08A', 'end');
+    s += vpBac(74, 172, 118, 56, 'Ve', crom(0)) + fago(74, 144, .76, 1) + D('M74 186V206', 0, CR, 1.8) + nota(74, 219, 'cromosoma', CR);
+    s += vpBac(220, 172, 118, 56, 'Ve', crom(26) + adnv(-46, 4)) + fago(196, 144, .76, 0) + D('M196 146V168', 0, VI, 3.8) + D('M184 182V206', 0, VI, 1.8) + nota(180, 219, 'ADN viral', '#FF9CC8') + nota(228, 96, 'cápside', '#D9BFFF').replace('middle', 'start') + nota(228, 111, 'vacía', '#D9BFFF').replace('middle', 'start');
+    s += vpBac(366, 172, 118, 56, 'Ve', adnv(-46, -11) + adnv(10, 15) + vpCap(-30, 11, .7) + vpCap(-6, -9, .7) + vpCap(15, -10, .7) + D('M-12 7v15M33 -12v15M40 -9v15', 0, '#4CC4FF', 4)) + nota(362, 134, 'ADN, cápsides y colas');
+    s += vpBac(330, 336, 142, 72, 'Ve', [-46, -15, 16, 47].map(function (x) { return fago(x, 24, .45, 1); }).join(''));
+    s += vpBac(138, 336, 136, 72, 'Ve', '', 1) + [[92, 348, .5, -14], [132, 368, .5, 6], [174, 352, .5, 12], [226, 306, .5, 34]].map(function (f) { return fago(f[0], f[1], f[2], 1, f[3]); }).join('');
+    s += flecha('M138 172H152', '#fff') + punta(158, 172, 0, '#fff') + flecha('M284 172H298', '#fff') + punta(304, 172, 0, '#fff') + D('M356 206V286', 0, '#fff', 3.5) + punta(356, 292, 90, '#fff') + flecha('M254 340H222', '#fff') + punta(216, 340, 180, '#fff');
+    s += nota(330, 425, 'cabeza + cola + fibras') + nota(138, 425, 'la lisozima rompe la pared');
+    s += vpBac(78, 542, 118, 56, 'Ve', crom(0, 1)) + vpBac(222, 516, 96, 44, 'Ve', crom(0, 1)) + vpBac(222, 568, 96, 44, 'Ve', crom(0, 1)) + vpBac(362, 542, 118, 56, 'Ve', crom(24) + adnv(-46, 4));
+    s += flecha('M142 542H158', '#fff') + punta(166, 542, 0, '#fff') + flecha('M276 542H290', '#fff') + punta(297, 542, 0, '#fff');
+    s += D('M236 204C236 246 120 232 72 242S20 290 20 340C20 420 30 470 48 504', 0, '#7BE03A', 3.5, ' stroke-dasharray="7 8"') + punta(51, 509, 62, '#7BE03A') + nota(142, 268, 'fagos como el lambda', '#B5F08A') + D('M418 522C432 480 432 290 420 212', 0, '#FF9CC8', 3.5, ' stroke-dasharray="7 8"') + punta(418, 206, 258, '#FF9CC8');
+    s += nota(78, 639, 'la bacteria no muere') + nota(222, 639, 'las dos con profago') + nota(362, 639, 'por luz UV o estrés');
+    return svg(s + L(N, 0, 74, 48) + L(N, 1, 204, 48) + L(N, 2, 366, 106) + L(N, 3, 330, 395) + L(N, 4, 138, 395) + L(N, 5, 78, 610) + L(N, 6, 222, 610) + L(N, 7, 362, 610), 654, 'Ciclo lítico y ciclo lisogénico de un bacteriófago');
   };
   // 1 fijación · 2 transcriptasa inversa · 3 integrasa · 4 provirus · 5 síntesis · 6 gemación
   LAM.vih = function (N) {
