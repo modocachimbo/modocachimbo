@@ -31,13 +31,13 @@ POR QUÉ: explicación que se muestra al final de la parte
 [CIFRAS]                   → una por línea: 4 | kcal por gramo
 [TRUCO] CHONPS             → abajo, qué significa
 [GLOSARIO] Título          → tarjetas que giran: Término | definición
-[LÍNEA] Título             → línea de tiempo: 1532 | hecho
+[LÍNEA] Título             → línea de tiempo: 1532 | hecho. Con detalle: 2004 | Facebook | facebook | ejemplo corto, y debajo viñetas con - (íconos: linkedin, facebook, youtube, x, whatsapp, instagram, pinterest, snapchat, twitch, telegram, discord, tiktok)
 [LÁMINA] planta · Título    → dibujo grande con sus partes señaladas; una por línea: Nombre | explicación (los nombres salen en el dibujo; dibujos en assets/teoria-laminas.js)
 [MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto) | grupo · detalle
                              [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
 [NEMOTECNIA] Para qué sirve → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)
 [EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
-[FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato
+[FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato. Foto opcional: FOTO: assets/img/<curso>/autores/nombre.webp | crédito (solo licencia libre)
 [CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: …
 [TEXTO] Título · autor     → fragmento para leer, con ==resaltado==
 [CASO] Título              → caso clínico o de la vida real: la historia; PREGUNTA: … (se piensa) y luego RESPUESTA: … con viñetas «- » (se destapa)
@@ -115,7 +115,7 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `traduccion`: Ribosoma, ARNm, Codón, Anticodón, ARNt, Polipéptido
 
 ## Figuras que ya existen (`[FIGURA] nombre`)
-`glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`
+`glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`
