@@ -39,6 +39,7 @@
    [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato
    [CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: …
    [TEXTO] Título · autor     → fragmento para leer, con ==resaltado==
+   [CASO] Título              → caso clínico o de la vida real: la historia; PREGUNTA: … (se piensa) y luego RESPUESTA: … con viñetas «- » (se destapa)
    [VF]                       → una por línea: V: enunciado | por qué  (o F:)
    ========================================================= */
 (function () {
@@ -52,10 +53,10 @@
     'DEFINICIÓN': 'definicion', 'DEFINICION': 'definicion', 'COMPARA': 'compara', 'TABLA': 'tabla', 'CIFRAS': 'cifras',
     'TRUCO': 'truco', 'GLOSARIO': 'glosario', 'LÍNEA': 'linea', 'LINEA': 'linea', 'VF': 'vf',
     'LÁMINA': 'lamina', 'LAMINA': 'lamina', 'MAPA': 'mapa',
-    'NEMOTECNIA': 'nemo', 'MNEMOTECNIA': 'nemo', 'EJEMPLO': 'ejemplo', 'FICHA': 'ficha', 'CAUSAS': 'causas', 'TEXTO': 'texto'
+    'NEMOTECNIA': 'nemo', 'MNEMOTECNIA': 'nemo', 'EJEMPLO': 'ejemplo', 'FICHA': 'ficha', 'CAUSAS': 'causas', 'TEXTO': 'texto', 'CASO': 'caso'
   };
   var FIGURAS = ['glucosa', 'enlace', 'trigliceridos', 'fotosintesis', 'fischer', 'haworth', 'anomeros', 'reserva', 'estructural', 'reconocimiento', 'acidograso', 'bicapa', 'esteroide', 'rutas', 'rupestre', 'caral', 'mapalitico', 'maparcaico', 'periodos', 'espejo', 'glualimentos', 'glucho', 'gluosas', 'glunombre', 'glusoluble', 'gluoligo', 'gluhomo', 'gluinulina', 'glusalud'];
-  var LAMINAS = ['planta', 'celula', 'osa', 'epimeros', 'anillo', 'osas', 'disacaridos', 'digestion', 'almidon', 'glucogeno', 'celulosa', 'seres', 'glucemia'];
+  var LAMINAS = ['planta', 'celula', 'osa', 'epimeros', 'anillo', 'osas', 'disacaridos', 'digestion', 'almidon', 'glucogeno', 'celulosa', 'seres', 'glucemia', 'lactosa'];
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
   var RX_OPC = /^\s*([A-Ea-e])\s*[\)\.]\s+(.+)$/;
 
@@ -203,6 +204,15 @@
       L.forEach(function (l) { var m6 = l.trim().match(/^([CE])\s*:\s*(.+)$/i); if (m6) (m6[1].toUpperCase() === 'C' ? ca : ef).push(m6[2]); else if (l.trim()) errores.push('[CAUSAS] cada línea empieza con C: o E: (línea ' + n + ')'); });
       if (!ca.length || !ef.length) errores.push('[CAUSAS] necesita al menos una C: y una E: (línea ' + n + ')');
       return { tipo: t, hecho: b.resto || '', causas: ca, efectos: ef };
+    }
+    if (t === 'caso') {
+      var zona = 'h', cs = { h: [], r: [] }, pg = '';
+      L.forEach(function (l) {
+        var m7 = l.trim().match(/^PREGUNTA\s*:\s*(.+)$/i), m8 = l.trim().match(/^RESPUESTA\s*:\s*(.*)$/i);
+        if (m7) { pg = m7[1]; return; } if (m8) { zona = 'r'; if (m8[1]) cs.r.push(m8[1], ''); return; } cs[zona].push(l);
+      });
+      if (!cs.h.join('').trim() || !cs.r.join('').trim()) errores.push('[CASO] necesita la historia y RESPUESTA: (línea ' + n + ')');
+      return { tipo: t, titulo: b.resto || 'Caso', historia: parrafos(cs.h), pregunta: pg || '¿Qué le pasa?', respuesta: parrafos(cs.r) };
     }
     if (t === 'lamina') {
       var kl = (b.resto || '').search(/[·:]/), nl = (kl < 0 ? b.resto || '' : b.resto.slice(0, kl)).trim().toLowerCase(), il = items(L);

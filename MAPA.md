@@ -128,7 +128,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/tema-nav.js — «Siguiente tema» en el modo estudio
 - assets/tema.js — Temáticas por fechas (Halloween, …)
 - assets/teoria-barra.js — Barra «Teoría» en el tema de CPU (<curso>/libros/tema.htm
-- assets/teoria.js — Teoría interactiva: formato de texto → partes (bloques: concepto, tarjetas, árbol, definición, compara, tabla, cifras, truco, glosario, línea, V/F…; [TEMA] (barra de otro color), viñetas «- »/«-- », FUENTE: en preguntas de examen; figuras animadas). teoria.html la muestra como ruta de pasos numerados (mapa de la parte a la izquierda en PC, «Continuar» dice qué sigue); preguntas al final de cada parte de una en una (teoria.html: preguntas/pregHTML/pasarQ); [LÁMINA], [MAPA], [NEMOTECNIA], [EJEMPLO], [FICHA], [CAUSAS], [TEXTO]
+- assets/teoria.js — Teoría interactiva: formato de texto → partes (bloques: concepto, tarjetas, árbol, definición, compara, tabla, cifras, truco, glosario, línea, V/F…; [TEMA] (barra de otro color), viñetas «- »/«-- », FUENTE: en preguntas de examen; figuras animadas). teoria.html la muestra como ruta de pasos numerados (mapa de la parte a la izquierda en PC, «Continuar» dice qué sigue); preguntas al final de cada parte de una en una (teoria.html: preguntas/pregHTML/pasarQ); [LÁMINA], [MAPA], [NEMOTECNIA], [EJEMPLO], [FICHA], [CAUSAS], [CASO], [TEXTO]
 - assets/teoria-laminas.js — dibujos SVG de [LÁMINA] (planta, celula, osa, anillo, digestion, glucemia…): cada uno señala sus partes con los nombres que vienen en el texto; y los dibujos de acompañamiento glu… de [FIGURA]
 - assets/tienda-iconos.js — Dibujos de las tarjetas de la Tienda (generados; ver tienda.html) 
 - assets/tutorial.js — Tutorial de primera visita
