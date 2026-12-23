@@ -37,7 +37,7 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
 [LÍNEA] Título             → línea de tiempo: 1532 | hecho. Con detalle: 2004 | Facebook | facebook | ejemplo corto, y debajo viñetas con - (íconos: linkedin, facebook, youtube, x, whatsapp, instagram, pinterest, snapchat, twitch, telegram, discord, tiktok)
   En vez del ícono puede ir la foto del personaje: assets/img/<curso>/autores/x.webp (dos: «a.webp + b.webp») y una línea FOTOS: créditos
 [LÁMINA] planta · Título    → dibujo grande con sus partes señaladas; una por línea: Nombre | explicación (los nombres salen en el dibujo; dibujos en assets/teoria-laminas.js)
-  [LÁMINA: zigzag] nombre → una card por parte, con su dibujo a un lado y al otro (láminas de paneles en 2 columnas: ciencias, caracteres, funciones, variedades, acentos, vocalicas, diacritica, casostilde, mayus, homofonas, comas, puntos, dobles)
+  [LÁMINA: zigzag] nombre → una card por parte, con su dibujo a un lado y al otro (láminas de paneles en 2 columnas: ciencias, caracteres, funciones, variedades, acentos, vocalicas, diacritica, casostilde, mayus, homofonas, comas, puntos, dobles, morfemas, afijos, formacion, otrosproc)
     Con ejemplos (mejor si compara usos): Nombre | ==Tú==: la persona. > ==Tú== lees. / ==Tu==: de quién es. > ==Tu== libro. («/» separa usos; «>» abre la oración)
 [MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto) | grupo · detalle
                              [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
@@ -129,9 +129,13 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `replicacion`: Helicasa, ADN polimerasa, Cadena líder, Fragmentos de Okazaki, Ligasa
 - `transcripcion`: ARN polimerasa, ADN molde, Intrones, Exones, ARNm maduro
 - `traduccion`: Ribosoma, ARNm, Codón, Anticodón, ARNt, Polipéptido
+- `morfemas`: Lexema, Derivativo, Flexivo, Libre
+- `afijos`: Prefijo, Sufijo, Interfijo
+- `formacion`: Yuxtaposición, Composición propiamente dicha, Parasíntesis con prefijo, Parasíntesis con dos raíces
+- `otrosproc`: Onomatopeya, Acortamiento, Sigla, Acrónimo
 
 ## Figuras que ya existen (`[FIGURA] nombre`)
-`zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `publico`, `vocales`, `preguntas`, `letrasbv`, `letrasgj`, `letrash`, `letrasz`, `letrasll`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
+`zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `publico`, `vocales`, `preguntas`, `letrasbv`, `letrasgj`, `letrash`, `letrasz`, `letrasll`, `familiaflor`, `verbopartes`, `cambiano`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`

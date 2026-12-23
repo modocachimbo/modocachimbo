@@ -833,6 +833,7 @@
   {
     "num": "04",
     "name": "Morfología y Procesos de Formación de Palabras",
+    "teoria": "len-morfologia",
     "questions": [
       {
         "text": "Un docente de la Escuela de Lengua y Literatura de la UNJFSC explica que las palabras de nuestra lengua no son bloques monolíticos, sino estructuras complejas compuestas por unidades mínimas con significado llamadas morfemas. Para ilustrarlo, escribe en la pizarra el término desestabilizadores. El análisis morfológico correcto de los componentes de dicha palabra es:",
