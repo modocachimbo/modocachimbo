@@ -45,6 +45,27 @@
 .chipsC button{display:flex;align-items:center;gap:7px;height:34px;padding:0 11px;border-radius:10px;background:#0E0A22;border:1px solid var(--borde);font:800 12.5px "Nunito";color:var(--dim)}
 .chipsC button i{width:10px;height:10px;border-radius:50%}
 .chipsC button.on{border-color:var(--c);color:var(--tx);background:rgba(255,255,255,.06)}
+/* barra «Resaltar»: abre familias, bloque y estado */
+.control{position:relative;z-index:6}.resalta{position:relative;z-index:6}
+.r-barra{display:flex;align-items:center;height:44px;border-radius:13px;background:#0E0A22;border:1px solid var(--borde)}
+.r-barra.activa,.resalta.abierta .r-barra{border-color:var(--c,#3AB4F0)}
+#rAbre{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:10px;padding:0 14px;font:800 14.5px "Nunito";color:var(--tx);text-align:left}
+#rAbre span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rAbre i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c,conic-gradient(#FF5C8A,#FFC800,#55C23A,#3AB4F0,#E07BFF,#FF5C8A))}
+.resalta svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#rAbre svg{color:var(--dim);transform:rotate(90deg);transition:transform .2s}.resalta.abierta #rAbre svg{transform:rotate(-90deg)}
+#rQuita{width:44px;height:100%;display:grid;place-items:center;color:var(--dim);border-left:1px solid var(--borde)}
+#rQuita[hidden],.r-menu[hidden]{display:none}
+.r-menu{position:absolute;left:0;right:0;top:50px;padding:12px;border-radius:15px;background:#151127;border:1px solid var(--borde);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.r-menu h3{margin:12px 0 8px}.r-menu h3:first-child{margin-top:0}
+.r-menu .chipsC{display:grid;grid-template-columns:1fr 1fr}
+.r-menu .chipsC button{min-width:0;height:36px;padding:0 7px;gap:6px;white-space:nowrap;font-size:11.8px}.r-menu .chipsC i{flex:none}
+.r-menu #blqs{grid-template-columns:repeat(4,1fr)}.r-menu #ests{grid-template-columns:repeat(3,1fr)}
+.r-menu :is(#blqs,#ests) button{justify-content:center}.r-menu :is(#blqs,#ests) i{display:none}
+.junto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.tend:empty{display:none}
+html[data-modo="claro"] .r-barra{background:#FFFFFF}
+html[data-modo="claro"] .r-menu{background:#FFFFFF;box-shadow:0 14px 34px rgba(20,40,60,.18)}
 .busca{display:flex;gap:8px}
 .busca input{flex:1;min-width:0;height:44px;border-radius:13px;background:#0E0A22;border:1px solid var(--borde);padding:0 14px;font:800 15px "Nunito";color:var(--tx)}
 .busca input:focus{outline:none;border-color:#3AB4F0}
@@ -89,7 +110,15 @@ html.reto-on .hoja{display:none}
 @media (max-width:860px),(orientation:portrait) and (max-width:1024px){
   .plano.tabla{height:var(--alto,520px);min-height:0}
   .det-fija{display:none}
+  /* el filtro va antes de la tabla */
+  html:not(.reto-on) .ficha{display:contents}
+  html:not(.reto-on) .control{order:-1}
 }
+@media (min-width:600px) and (max-width:860px),(orientation:portrait) and (min-width:600px) and (max-width:1024px){
+  html:not(.reto-on) .control{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+  .control .junto{margin-top:0}.control .dos,.control .tend{grid-column:1/-1}
+}
+@media (max-width:400px){.r-menu{padding:10px 8px}.r-menu .chipsC button{padding:0 6px;gap:5px;font-size:11px}}
 
 /* ---------- Modo claro (paleta oficial 2026-12), generado desde las reglas de arriba: solo html[data-modo="claro"]; el oscuro no cambia ---------- */
 html[data-modo="claro"] .preg{background:linear-gradient(135deg,rgba(58,180,240,.16),rgba(255,255,255,0.85)) !important}
@@ -177,16 +206,17 @@ html[data-modo="claro"] .el:not(.lleno):not(.hueco){background:color-mix(in srgb
   <div class="cuerpo">
     <div class="plano tabla" id="plano"><div class="tb" id="tb"></div></div>
     <div class="ficha">
-      <div class="caja"><h3>Busca y mira</h3>
-        <div class="busca"><input id="iBus" placeholder="Busca: Fe, 26, hierro…" autocomplete="off"></div>
-        <h3 style="margin-top:12px">Mostrar debajo del símbolo</h3>
-        <select class="mos" id="mos"></select>
+      <div class="caja control">
+        <div class="resalta" id="resalta">
+          <div class="r-barra" id="rBarra"><button id="rAbre" aria-expanded="false" aria-controls="rMenu"><i></i><span id="rTxt"></span><svg aria-hidden="true"><use href="#i-der"/></svg></button><button id="rQuita" aria-label="Quitar filtro" hidden><svg><use href="#i-x"/></svg></button></div>
+          <div class="r-menu" id="rMenu" hidden><h3>Familias</h3><div class="chipsC" id="cats"></div><h3>Bloque</h3><div class="chipsC" id="blqs"></div><h3>Estado</h3><div class="chipsC" id="ests"></div></div>
+        </div>
+        <div class="junto"><div class="busca"><input id="iBus" placeholder="Busca: Fe, 26…" aria-label="Buscar elemento" autocomplete="off"></div>
+        <select class="mos" id="mos" aria-label="Mostrar debajo del símbolo"></select></div>
         <div class="dos" style="margin-top:8px" id="color"><button data-c="cat">Colores por familia</button><button data-c="calor">Ver la tendencia</button></div>
         <p class="tend" id="tend"></p>
       </div>
       <div class="caja det det-fija" id="detF"></div>
-      <div class="caja"><h3>Familias (toca para resaltar)</h3><div class="chipsC" id="cats"></div>
-        <h3 style="margin-top:12px">Bloque y estado</h3><div class="chipsC" id="otros"></div></div>
       <p class="credito">Datos: PubChem (paquete periodic-table-data, licencia MIT).</p>
     </div>
   </div>
@@ -278,7 +308,7 @@ function pintar(){
   [[6,'57–71','Lantánidos','#E07BFF'],[7,'89–103','Actínidos','#FF8FC8']].forEach(function(x){ var xy=XY(3,x[0]); h+='<div class="el hueco'+(mini?' mini':'')+'" style="--c:'+x[3]+';left:'+xy[0]+'px;top:'+xy[1]+'px;width:'+T+'px;height:'+T+'px"><i>'+x[1]+'</i><small>'+x[2]+'</small></div>'; });
   if(calor){ var lx=XY(4,1)[0], ly=XY(4,1)[1]; h+='<div class="leyenda" style="left:'+lx+'px;top:'+ly+'px;width:'+(8*(T+G))+'px"><span>'+MOS.filter(function(m){ return m[0]===kk; })[0][1]+': de menor a mayor</span><div class="barra" style="background:linear-gradient(90deg,'+colorCalor(0)+','+colorCalor(.5)+','+colorCalor(1)+')"></div></div>'; }
   tb.innerHTML=h;
-  document.getElementById('tend').innerHTML=calor?TEND[kk]:'Toca un elemento para ver todos sus datos.';
+  document.getElementById('tend').innerHTML=calor?TEND[kk]:'';
 }
 tb.addEventListener('click',function(e){ var b=e.target.closest('.el[data-z]'); if(!b) return; var z=+b.dataset.z;
   if(RETO){ if(RETO.listo) return; RETO.elige=z; RETO.marca={}; RETO.marca[z]='sel'; son('tic'); RT.listo(true); pintar(); return; }
@@ -353,10 +383,24 @@ function pintarColor(){ document.querySelectorAll('#color button').forEach(funct
 document.querySelectorAll('#color button').forEach(function(b){ b.onclick=function(){ S.color=b.dataset.c; if(S.color==='calor'){ S.filtro=null; if(NUM[S.mos]===undefined||S.mos==='masa'){ S.mos='en'; sel.value='en'; } } son('tic'); pintarColor(); pintarFiltros(); pintar(); }; });
 function pintarFiltros(){
   document.getElementById('cats').innerHTML=Object.keys(CAT).map(function(k){ var on=S.filtro&&S.filtro.t==='cat'&&S.filtro.v===k; return '<button data-t="cat" data-v="'+k+'" class="'+(on?'on':'')+'" style="--c:'+CAT[k][1]+'"><i style="background:'+CAT[k][1]+'"></i>'+CAT[k][0]+'</button>'; }).join('');
-  document.getElementById('otros').innerHTML=[['blq','s','Bloque s'],['blq','p','Bloque p'],['blq','d','Bloque d'],['blq','f','Bloque f'],['est','s','Sólidos'],['est','l','Líquidos'],['est','g','Gases']].map(function(x){ var on=S.filtro&&S.filtro.t===x[0]&&S.filtro.v===x[1]; return '<button data-t="'+x[0]+'" data-v="'+x[1]+'" class="'+(on?'on':'')+'" style="--c:#3AB4F0"><i style="background:#3AB4F0"></i>'+x[2]+'</button>'; }).join('');
-  document.querySelectorAll('.chipsC button').forEach(function(b){ b.onclick=function(){ var t=b.dataset.t, v=b.dataset.v; S.filtro=S.filtro&&S.filtro.t===t&&S.filtro.v===v?null:{t:t,v:v}; if(S.filtro){ S.color='cat'; pintarColor(); } son('tic'); pintarFiltros(); pintar(); }; });
+  var OTROS=[['blq','s','Bloque s'],['blq','p','Bloque p'],['blq','d','Bloque d'],['blq','f','Bloque f'],['est','s','Sólidos'],['est','l','Líquidos'],['est','g','Gases']];
+  [['blq','blqs'],['est','ests']].forEach(function(g){ document.getElementById(g[1]).innerHTML=OTROS.filter(function(x){ return x[0]===g[0]; }).map(function(x){ var on=S.filtro&&S.filtro.t===x[0]&&S.filtro.v===x[1]; return '<button data-t="'+x[0]+'" data-v="'+x[1]+'" class="'+(on?'on':'')+'" style="--c:#3AB4F0">'+(x[0]==='blq'?x[1]:x[2])+'</button>'; }).join(''); });
+  var F=S.filtro, barra=document.getElementById('rBarra');
+  document.getElementById('rTxt').textContent=!F?'Resaltar: todas las familias':F.t==='cat'?CAT[F.v][0]:OTROS.filter(function(x){ return x[0]===F.t&&x[1]===F.v; })[0][2];
+  if(F) barra.style.setProperty('--c',F.t==='cat'?CAT[F.v][1]:'#3AB4F0'); else barra.style.removeProperty('--c');
+  barra.classList.toggle('activa',!!F); document.getElementById('rQuita').hidden=!F;
+  document.querySelectorAll('.chipsC button').forEach(function(b){ b.onclick=function(){ var t=b.dataset.t, v=b.dataset.v; S.filtro=S.filtro&&S.filtro.t===t&&S.filtro.v===v?null:{t:t,v:v}; if(S.filtro){ S.color='cat'; pintarColor(); } son('tic'); menuR(false); pintarFiltros(); pintar(); irFiltro(); }; });
 }
 function quita(t){ return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+/* en pantallas chicas la tabla se desliza sola hasta lo resaltado */
+function irFiltro(){ var e=S.filtro&&tb.querySelectorAll('.el.lleno'); if(!e||!e.length||pl.scrollWidth<=pl.clientWidth+4) return;
+  var a=1e9, z=0; e.forEach(function(x){ a=Math.min(a,x.offsetLeft); z=Math.max(z,x.offsetLeft+x.offsetWidth); });
+  pl.scrollTo({left:z-a>pl.clientWidth?a-OX:(a+z-pl.clientWidth)/2,behavior:'smooth'}); }
+function menuR(ab){ document.getElementById('rMenu').hidden=!ab; document.getElementById('resalta').classList.toggle('abierta',ab); document.getElementById('rAbre').setAttribute('aria-expanded',ab); }
+document.getElementById('rAbre').onclick=function(){ son('tic'); menuR(document.getElementById('rMenu').hidden); };
+document.getElementById('rQuita').onclick=function(){ S.filtro=null; son('tic'); menuR(false); pintarFiltros(); pintar(); };
+document.addEventListener('click',function(e){ if(!e.target.closest('#resalta')) menuR(false); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') menuR(false); });
 document.getElementById('iBus').oninput=function(){ var t=this.value.trim(); if(!t) return; var z=0;
   if(/^\d+$/.test(t)) z=+t; else { var k=SIM.indexOf(t.charAt(0).toUpperCase()+t.slice(1).toLowerCase()); if(k>=0) z=k+1; else { var q=quita(t); for(var i=0;i<118;i++) if(quita(NOM[i]).indexOf(q)===0){ z=i+1; break; } } }
   if(z>=1&&z<=118&&z!==S.sel){ elegir(z,false); var b=tb.querySelector('[data-z="'+z+'"]'); if(b) pl.scrollTo({left:Math.max(0,b.offsetLeft-pl.clientWidth/2+T/2),behavior:'smooth'}); } };
