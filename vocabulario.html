@@ -869,7 +869,10 @@ html[data-modo="claro"] body .modo .ic:not(#z) { color: #FFFFFF !important; }
   const MAZOS = { sin: ['Sinónimos', 'c'], ant: ['Antónimos', 'm'] };
 
   let banco = [], estado = {}, cambios = {};
-  const vista = { tab: 'todo', filtro: 'todas', busca: '', abiertas: new Set(), limite: 60, orden: leerOrden() };
+  // Desde un tema (assets/teoria-barra.js): ?ver= abre esa pestaña y ?volver= regresa al tema
+  const VER = ['sin', 'ant'].includes(params.get('ver')) ? params.get('ver') : 'todo';
+  const VOLVER = /^[a-z0-9-]+\/libros\/tema\.html\?year=[A-Za-z0-9-]+&tema=\d{1,3}$/.test(params.get('volver') || '') ? params.get('volver') : '';
+  const vista = { tab: VER, filtro: 'todas', busca: '', abiertas: new Set(), limite: 60, orden: leerOrden() };
   // Orden de la lista: A-Z (por defecto) o Recientes (lo último que se agregó primero)
   function leerOrden() { try { return localStorage.getItem('mc_voc_orden') === 'rec' ? 'rec' : 'az'; } catch (e) { return 'az'; } }
   // NUEVO: agregada en el panel hace menos de 7 días
@@ -1911,6 +1914,7 @@ html[data-modo="claro"] body .modo .ic:not(#z) { color: #FFFFFF !important; }
     document.title = 'Vocabulario · ' + nombre + ' · Modo Cachimbo';
     $('eyebrow').textContent = 'Vocabulario · ' + nombre;
     if (CURSO) { $('backLink').href = CURSO + '/index.html'; $('backLabel').textContent = nombre; }
+    if (VOLVER) { $('backLink').href = VOLVER; $('backLabel').textContent = 'Volver al tema'; }
     // El candado va primero: sin código no se cargan las palabras
     if (!(await conAcceso())) return;
     // Primero lo guardado en el teléfono (abre al instante); luego lo nuevo del servidor
