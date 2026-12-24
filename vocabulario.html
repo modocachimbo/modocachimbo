@@ -803,7 +803,7 @@ html[data-modo="claro"] .est-lista .fi-pal small, html[data-modo="claro"] .est-l
 }
 @media (max-width: 480px) { #quiz .qcard { padding: 14px 12px 20px; border-radius: 18px; } }
 html[data-modo="claro"] #quiz .qcard { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; box-shadow: 0 4px 14px rgba(19,50,44,.06); }
-html[data-modo="claro"] #quiz .qbar .track { background: #E2E4E8 !important; }
+html[data-modo="claro"] :is(#quiz .qbar, #juego .barra) .track { background: #E2E4E8 !important; }
 html[data-modo="claro"] #quiz .qglobo, html[data-modo="claro"] #quiz .qglobo::before, html[data-modo="claro"] #quiz .qfrase, html[data-modo="claro"] #quiz .qana { background: #F3F4F6 !important; }
 html[data-modo="claro"] #quiz .qop { background: #FFFFFF !important; border: 2px solid #D5D9DE !important; border-bottom: 5px solid #CBD0D6 !important; }
 html[data-modo="claro"] #quiz .qop .k { background: #F3F4F6; border-color: #D5D9DE !important; color: #3D4F4A; }
@@ -822,6 +822,75 @@ html[data-modo="claro"] #qHoja.mal .qh-t .ico { background: #E5484D; color: #FFF
 html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FFFFFF !important; }
 @media (hover: hover) { html[data-modo="claro"] #quiz .qop:hover:not(:disabled):not(.sel) { border-color: #16A82B !important; } }
 </style>
+<style id="voc-juegos">
+/* Entrada de Flashcards, Practicar y Reto, y pantallas de resultado */
+.cab-ico { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; }
+.cab-ico[hidden] { display: none; }
+.cab-ico svg { width: 25px; height: 25px; }
+.cab-ico.f { background: var(--accent); color: #2b3300; } .cab-ico.p { background: var(--mor); color: #2a1240; } .cab-ico.r { background: var(--nar); color: #3a1f00; }
+.cab-voc h1 { margin-right: auto; }
+.pcard { margin-top: 18px; padding: 20px; border-radius: 22px; border: 2px solid #2C2549; border-bottom-width: 5px; background: #151127; }
+.pcard .paso, .prep .pcard .paso:first-child { margin-top: 0; } .pcard .paso + .paso { margin-top: 20px; }
+.pcard .paso-ttl { font: 900 15px Nunito, sans-serif; color: #EEEAF7; }
+.pcard .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; }
+.pcard .chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; padding: 11px 6px; border-radius: 16px; background: #211B3A; border-color: #3F3668; font: 900 15.5px Nunito, sans-serif; }
+.pcard .chip small { margin: 0; font: 700 12px Nunito, sans-serif; color: #B9B0D6; }
+.pcard .chip.on, html[data-modo="claro"] .pcard .chip.on { background: #16A82B !important; border-color: #0F7A1F !important; color: #FFFFFF !important; }
+.pcard .chip.on small { color: #FFFFFF !important; }
+.pcard .reglas { margin-top: 18px; gap: 0; }
+.pcard .paso[hidden] + .record[hidden] + .reglas { margin-top: 0; }
+.pcard .regla { padding: 12px 2px; border: 0; border-radius: 0; background: none; font-size: 14.5px; color: #EEEAF7; }
+.pcard .regla + .regla { border-top: 2px solid #2C2549; }
+.pcard .regla .ri { width: 40px; height: 40px; border-radius: 12px; } .pcard .regla .ri svg { width: 22px; height: 22px; }
+.pcard .regla small { margin-top: 1px; color: #B9B0D6; }
+.pcard .record { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0; padding: 10px; border-radius: 14px; background: rgba(255,200,0,.1); color: #EEEAF7; font-size: 14.5px; }
+.pcard .record[hidden] { display: none; }
+.pcard .record .ico { width: 20px; height: 20px; color: var(--amb); }
+.pcard .resumen { margin: 18px 0 12px; font: 800 13.5px Nunito, sans-serif; color: #B9B0D6; }
+.prep .pcard .btn.primary { margin-top: 18px; } .prep .pcard .resumen + .btn.primary { margin-top: 0; }
+:is(#preparar, #fin, #juego) .btn.primary { background: #16A82B !important; border-color: #16A82B !important; color: #FFFFFF !important; box-shadow: 0 5px 0 #0F7A1F !important; }
+:is(#preparar, #fin, #juego) .btn.primary:active { box-shadow: 0 0 0 transparent !important; }
+#fin .btn.cel { background: var(--cel) !important; border-color: var(--cel) !important; color: #FFFFFF !important; box-shadow: 0 5px 0 var(--cel-d) !important; }
+#fin .btn.cel:active { box-shadow: 0 0 0 transparent !important; }
+.fin { border: 2px solid #2C2549; border-bottom-width: 5px; }
+.fin p { font: 700 14px/1.55 Nunito, sans-serif; color: #D5CEEA; }
+.fq-pal { margin: 18px 0 14px; padding: 4px 14px; border-radius: 16px; background: #1D1733; text-align: left; }
+.fq-pal h3 { padding: 10px 0 6px; font: 900 13.5px Nunito, sans-serif; color: #EEEAF7; }
+.fq-pal div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 9px 0; border-top: 2px solid #2C2549; font: 800 14px Nunito, sans-serif; }
+.fq-pal b { font-weight: 900; letter-spacing: .4px; }
+.fq-pal .c { color: #6fc8f3; } .fq-pal .m { color: #d9a6ff; }
+@media (max-width: 480px) { .pcard { padding: 16px 14px 20px; } .pcard .chips { gap: 8px; } .pcard .chip { font-size: 14.5px; } .cab-ico { width: 38px; height: 38px; border-radius: 12px; } }
+@media (min-width: 760px) {
+  body.en-prep .wrap { max-width: 720px; }
+  .fin { margin-top: 18px; padding: 20px 22px 24px; } .finq .buhof, .finq .buhof svg { width: 96px; height: 96px; } .fq-pal { margin: 12px 0; }
+  .pcard { padding: 24px; }
+  .pcard .reglas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .pcard .regla, .pcard .regla + .regla { flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 9px; padding: 16px 12px; border: 2px solid #2C2549; border-radius: 16px; background: #1D1733; }
+  .fin .botones { display: flex; flex-direction: row-reverse; gap: 12px; } .fin .botones .btn { flex: 1; margin: 0; font-size: 13.5px; padding: 14px 8px; }
+  #fin .botones { flex-wrap: wrap; } #fin .botones .btn.primary { flex: 1 1 100%; }
+  .fin .botones .btn[hidden] { display: none; }
+}
+html[data-modo="claro"] body .cab-ico { color: #FFFFFF; }
+html[data-modo="claro"] :is(.pcard, .fin) { background: #FFFFFF !important; border: 2px solid #E2E4E8 !important; border-bottom: 5px solid #CBD0D6 !important; box-shadow: 0 4px 14px rgba(19,50,44,.06); }
+html[data-modo="claro"] .pcard .chip:not(.on) { background: #FFFFFF !important; border: 2px solid #D5D9DE !important; border-bottom: 4px solid #CBD0D6 !important; }
+html[data-modo="claro"] .pcard .chip:not(.on) small, html[data-modo="claro"] .pcard .resumen { color: #3D4F4A !important; }
+html[data-modo="claro"] .pcard .regla { border-color: #E2E4E8 !important; border-width: 0 !important; border-radius: 0; }
+html[data-modo="claro"] .pcard .regla + .regla { border-top-width: 2px !important; }
+html[data-modo="claro"] .pcard .record { background: #FFF6D6; color: #13322C !important; }
+html[data-modo="claro"] .anillo .base { stroke: #E2E4E8; }
+html[data-modo="claro"] #juego .btn.rep { border-color: #ff9600 !important; color: #FFFFFF !important; }
+html[data-modo="claro"] #juego .reverso.sin, html[data-modo="claro"] #juego .reverso.ant { color: #FFFFFF !important; border: 2px solid var(--cel-d) !important; border-bottom: 7px solid var(--cel-d) !important; }
+html[data-modo="claro"] #juego .reverso.ant { border-color: var(--mor-d) !important; }
+html[data-modo="claro"] #juego .reverso .tag .num { color: #FFFFFF !important; }
+html[data-modo="claro"] #juego .reverso.sin .chek { box-shadow: 0 5px 0 var(--cel-d) !important; } html[data-modo="claro"] #juego .reverso.ant .chek { box-shadow: 0 5px 0 var(--mor-d) !important; }
+html[data-modo="claro"] .fin p { color: #3D4F4A; }
+html[data-modo="claro"] .fq-pal { background: #F3F4F6; } html[data-modo="claro"] .fq-pal h3 { color: #13322C; }
+html[data-modo="claro"] .fq-pal div { border-color: #E2E4E8; }
+html[data-modo="claro"] .fq-pal .c { color: #0A6EA6; } html[data-modo="claro"] .fq-pal .m { color: #7A35B5; }
+html[data-modo="claro"] .voltear-hint, html[data-modo="claro"] .voltear-hint b { color: #3D4F4A; }
+@media (min-width: 760px) { html[data-modo="claro"] .pcard .regla, html[data-modo="claro"] .pcard .regla + .regla { background: #F7F8F9 !important; border-width: 2px !important; border-radius: 16px; } }
+  @media (max-width: 380px) { #juego .acciones .btn { padding: 15px 6px; font-size: 14px; letter-spacing: 0; white-space: nowrap; } }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -832,7 +901,7 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
 
   <div class="eyebrow" id="eyebrow">Vocabulario</div>
   <!-- El botón Descargar PDF (assets/descarga-pdf.js) entra aquí, al lado del título -->
-  <div class="cab-voc"><h1 id="titulo">Vocabulario</h1></div>
+  <div class="cab-voc"><span class="cab-ico" id="cabIco" aria-hidden="true" hidden></span><h1 id="titulo">Vocabulario</h1></div>
   <p class="lead" id="lead"></p>
 
   <!-- Modo estudio -->
@@ -856,6 +925,7 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
 
   <!-- Preparar flashcards -->
   <div id="preparar" class="prep" hidden>
+    <div class="pcard">
     <div class="paso">
       <div class="paso-ttl"><span class="n">1</span> ¿Qué quieres repasar?</div>
       <div class="chips" id="chMazo"></div>
@@ -866,7 +936,7 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
     </div>
     <div class="resumen" id="resumen"></div>
     <button class="btn primary" id="btnEmpezar" type="button">Empezar</button>
-    <button class="btn volver-est" id="btnVolverEst" type="button">Volver al estudio</button>
+    </div>
   </div>
 
   <!-- Flashcards -->
@@ -912,14 +982,15 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
 
   <!-- Preparar Practicar / Reto -->
   <div id="prepQ" class="prep" hidden>
+    <div class="pcard">
     <div class="paso" id="pqPaso">
-      <div class="paso-ttl"><span class="n">1</span> ¿Qué quieres practicar?</div>
+      <div class="paso-ttl">¿Qué quieres practicar?</div>
       <div class="chips" id="pqMazo"></div>
     </div>
-    <div class="reglas" id="pqReglas"></div>
     <div class="record" id="pqRecord" hidden></div>
+    <div class="reglas" id="pqReglas"></div>
     <button class="btn primary" id="pqEmpezar" type="button">Empezar</button>
-    <button class="btn volver-est" id="pqVolver" type="button">Volver al estudio</button>
+    </div>
   </div>
 
   <!-- Practicar / Reto -->
@@ -944,6 +1015,7 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
     <h2 id="fqTitulo"></h2>
     <div id="fqCentro"></div>
     <div class="stats" id="fqStats"></div>
+    <div class="fq-pal" id="fqPal" hidden></div>
     <p id="fqTexto"></p>
     <div class="botones">
       <button class="btn primary" id="fqOtra" type="button">Otra vez</button>
@@ -988,9 +1060,21 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
   const esNueva = w => w.alta != null && hoy() - w.alta < 7;
   const prep = { mazo: 'todo', cant: 20 };
 
+  let enJuego = false, volverTxt = 'Volver';
+  $('backLink').addEventListener('click', e => {
+    if (!enJuego || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); Sonido.toque(); clearTimeout(Q.auto); pararReloj(); subir(); abrirEstudio(); window.scrollTo(0, 0);
+  });
+  // Ícono del juego junto al título (los mismos de los botones Flashcards, Practicar y Reto)
+  function cabIcono(clase, de) { $('cabIco').className = 'cab-ico ' + clase; $('cabIco').innerHTML = $(de).innerHTML; $('cabIco').hidden = false; }
   function mostrar(id) {
     ['estudio', 'preparar', 'juego', 'fin', 'prepQ', 'quiz', 'finQ', 'estado', 'lock'].forEach(x => { $(x).hidden = x !== id; });
     document.body.classList.toggle('en-estudio', id === 'estudio');
+    document.body.classList.toggle('en-prep', id === 'preparar' || id === 'prepQ');
+    $('cabIco').hidden = true;
+    // Dentro de un juego, el botón de arriba regresa a la pantalla de Vocabulario; en ella, al tema o al curso
+    enJuego = !['estudio', 'estado', 'lock'].includes(id);
+    $('backLabel').textContent = enJuego ? 'Vocabulario' : volverTxt;
     $('lead').hidden = !['estudio', 'preparar', 'prepQ'].includes(id);
     if (id !== 'quiz') $('qHoja').hidden = true;
   }
@@ -1326,10 +1410,10 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
   }
   function abrirPreparar() {
     mostrar('preparar');
-    $('titulo').textContent = 'Flashcards';
+    $('titulo').textContent = 'Flashcards'; cabIcono('f', 'icFlash');
     $('lead').textContent = 'Ves la palabra, recuerdas sus sinónimos o antónimos y volteas la tarjeta. Las que fallas vuelven a salir.';
     const n = cuentas();
-    const mazos = [['todo', 'Todo', String(n.sin + n.ant)]].concat(n.sin ? [['sin', 'Sinónimos', String(n.sin), 'c']] : [], n.ant ? [['ant', 'Antónimos', String(n.ant), 'm']] : []);
+    const mazos = [['todo', 'Todo', (n.sin + n.ant) + ' tarjetas']].concat(n.sin ? [['sin', 'Sinónimos', n.sin + ' tarjetas', 'c']] : [], n.ant ? [['ant', 'Antónimos', n.ant + ' tarjetas', 'm']] : []);
     if (!mazos.some(m => m[0] === prep.mazo)) prep.mazo = 'todo';
     const elegirMazo = v => { prep.mazo = v; chipsDe($('chMazo'), mazos, v, elegirMazo); pintarCant(); };
     elegirMazo(prep.mazo);
@@ -1337,7 +1421,7 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
   }
   function pintarCant() {
     const total = cartas(prep.mazo).length;
-    const lista = [[10, '10'], [20, '20'], [0, 'Todas', String(total)]].filter(x => !x[0] || x[0] < total).map(x => [String(x[0]), x[1], x[2]]);
+    const lista = [[10, '10', 'rápido'], [20, '20', 'normal'], [0, 'Todas', total + ' tarjetas']].filter(x => !x[0] || x[0] < total).map(x => [String(x[0]), x[1], x[2]]);
     if (prep.cant && prep.cant >= total) prep.cant = 0;
     const elegir = v => { prep.cant = +v; chipsDe($('chCant'), lista, v, elegir); resumen(); };
     elegir(String(prep.cant));
@@ -1348,7 +1432,6 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
     $('resumen').textContent = `${n} tarjetas` + (rep ? ` · ${rep} te tocan repasar hoy` : '') + (nuevas ? ` · ${nuevas} nuevas` : '');
   }
   $('btnFlash').addEventListener('click', () => { Sonido.empezar(); abrirPreparar(); });
-  $('btnVolverEst').addEventListener('click', () => { Sonido.toque(); abrirEstudio(); });
   $('btnEmpezar').addEventListener('click', () => { Sonido.empezar(); empezar(cartas(prep.mazo), prep.cant); });
 
   let cola = [], pos = 0, sabidas = 0, falladas = [], vistas = 0, total = 0;
@@ -1694,8 +1777,8 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
     Q.modo = modo;
     mostrar('prepQ'); window.scrollTo(0, 0);
     const reto = modo === 'reto';
-    $('titulo').textContent = reto ? 'Reto' : 'Practicar';
-    $('lead').textContent = reto ? 'Todas las palabras al azar. ¿Hasta dónde llegas?' : 'Juegos cortos para fijar las palabras. Sin tiempo y sin vidas: las que falles vuelven a salir al final.';
+    $('titulo').textContent = reto ? 'Reto' : 'Practicar'; reto ? cabIcono('r', 'icReto') : cabIcono('p', 'icPrac');
+    $('lead').textContent = reto ? 'Todas las palabras al azar. ¿Hasta dónde llegas?' : 'Sin tiempo y sin vidas: las que falles vuelven a salir al final.';
     $('pqPaso').hidden = reto;
     const regla = (c, ico, t, s) => `<div class="regla"><span class="ri ${c}">${ico}</span><span>${t}<small>${s}</small></span></div>`;
     $('pqReglas').innerHTML = reto
@@ -1708,10 +1791,10 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
         regla('com', ICO.subir, 'Sube la dificultad', 'Primero reconoces la palabra; cuando ya la dominas, la escribes.');
     const rc = record();
     $('pqRecord').hidden = !reto || !rc[0];
-    $('pqRecord').innerHTML = `Tu récord: <b>${rc[0]} puntos</b>`;
+    $('pqRecord').innerHTML = `${ICO.copa} Tu récord: <b>${rc[0]} puntos</b>`;
     if (!reto) {
       const n = cuentas();
-      const mazos = [['todo', 'Todo', String(n.sin + n.ant)]].concat(n.sin ? [['sin', 'Sinónimos', String(n.sin), 'c']] : [], n.ant ? [['ant', 'Antónimos', String(n.ant), 'm']] : []);
+      const mazos = [['todo', 'Todo', n.todo + ' palabras']].concat(n.sin ? [['sin', 'Sinónimos', n.sin + ' palabras', 'c']] : [], n.ant ? [['ant', 'Antónimos', n.ant + ' palabras', 'm']] : []);
       if (!mazos.some(m => m[0] === Q.mazo)) Q.mazo = 'todo';
       const elegir = v => { Q.mazo = v; chipsDe($('pqMazo'), mazos, v, elegir); };
       elegir(Q.mazo);
@@ -1719,7 +1802,6 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
   }
   $('btnPracticar').addEventListener('click', () => { Sonido.empezar(); abrirPrepQ('practicar'); });
   $('btnReto').addEventListener('click', () => { Sonido.empezar(); abrirPrepQ('reto'); });
-  $('pqVolver').addEventListener('click', () => { Sonido.toque(); abrirEstudio(); });
   $('pqEmpezar').addEventListener('click', () => { Sonido.empezar(); empezarQ(); });
 
   function empezarQ() {
@@ -1944,6 +2026,10 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
     }
     $('fqBuho').innerHTML = buho(animo, 120);
     $('fqTitulo').textContent = titulo; $('fqCentro').innerHTML = centro; $('fqTexto').textContent = texto;
+    // Las palabras que falló, con su respuesta
+    const mal = Q.falladas.slice(0, 6);
+    $('fqPal').hidden = !mal.length;
+    $('fqPal').innerHTML = mal.length ? '<h3>Para repasar</h3>' + mal.map(it => `<div><b>${esc(it.w.palabra)}</b><span class="${it.d === 'ant' ? 'm' : 'c'}">${it.d === 'ant' ? 'antónimo' : 'sinónimo'}: ${esc((it.w[it.d] || []).slice(0, 2).join(', '))}</span></div>`).join('') : '';
     mostrar('finQ'); window.scrollTo(0, 0);
     if ((animo === 'celebrando' || animo === 'feliz') && !matchMedia('(prefers-reduced-motion: reduce)').matches) confeti($('finQ'));
     vibrar([20, 60, 30]); Sonido.fin(animo === 'celebrando' ? 100 : animo === 'feliz' ? 70 : 40);
@@ -2027,6 +2113,7 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
     $('eyebrow').textContent = 'Vocabulario · ' + nombre;
     if (CURSO) { $('backLink').href = CURSO + '/index.html'; $('backLabel').textContent = nombre; }
     if (VOLVER) { $('backLink').href = VOLVER; $('backLabel').textContent = 'Volver al tema'; }
+    volverTxt = $('backLabel').textContent;
     // El candado va primero: sin código no se cargan las palabras
     if (!(await conAcceso())) return;
     // Primero lo guardado en el teléfono (abre al instante); luego lo nuevo del servidor

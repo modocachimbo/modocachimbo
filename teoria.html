@@ -566,6 +566,16 @@ html[data-modo="claro"] .nm{border-color:#F3D3E1}html[data-modo="claro"] .ejr-q{
 html[data-modo="claro"] .nm em{color:color-mix(in srgb,var(--c) 62%,#13322C)}
 html[data-modo="claro"] .nm small,html[data-modo="claro"] .ejr-p span,html[data-modo="claro"] .fic small,html[data-modo="claro"] .txo-a{color:#5B6B67}
 html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{color:#0F7A1F}html[data-modo="claro"] .cau-l small{color:color-mix(in srgb,var(--c) 70%,#13322C)}html[data-modo="claro"] .cau-h{background:#16A82B;color:#fff;border-bottom-color:#0F7A1F}
+/* final de la teoría: una tarjeta con el botón principal arriba y los otros dos en fila; verde con letra blanca en ambos modos */
+.fin{margin-top:10px;padding:20px 22px 24px;border-radius:24px;background:#171226;border:2px solid #322B52;border-bottom-width:5px}
+.fin p{color:#D9D4EA;font-weight:700;margin:0 0 14px}
+.fin-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.fin-b .cta{display:flex;align-items:center;justify-content:center;gap:9px;margin:0;padding:14px 10px;line-height:1.15}
+.fin-b .cta svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fin-b .cta:not(.o){grid-column:1/-1;font-size:17px;padding:16px;background:#16A82B;color:#fff;border-color:#16A82B;border-bottom-color:#0F7A1F}
+.fin-b .cta.o{color:#fff}.fin-b .cta:active{transform:translateY(2px)}
+@media(max-width:480px){.fin-l{display:none}.fin{padding:16px 14px 18px}.fin h1{font-size:32px}.fin-b .cta.o{font-size:13px;letter-spacing:.02em}}
+html[data-modo="claro"] .fin{background:#fff;border-color:#E2E4E8;border-bottom-color:#CBD0D6}html[data-modo="claro"] .fin p,html[data-modo="claro"] .fin .premio small{color:#13322C}
+html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-color:#E2E4E8;border-bottom-color:#CBD0D6}
 </style>
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
@@ -1127,8 +1137,9 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
     var H = cab('Teoría · ' + D.titulo, '#');
     H += '<div class="fin"><img src="' + buho('feliz') + '" alt=""><h1 class="disp">¡Teoría <span class="hl">completa</span>!</h1><p>Ya sabes ' + esc(D.titulo) + '. Ahora ponlo a prueba con las preguntas del tema.</p>';
     H += '<div class="premio"><div><b>' + P.length + '/' + P.length + '</b><small>partes</small></div>' + (con ? '<div><b style="color:var(--rosa)">' + ok + '/' + con + '</b><small>preguntas acertadas</small></div>' : '') + '</div>';
-    if (!BORRADOR) H += '<a class="cta" href="' + esc(VOLVER.replace('/tema.html', '/quiz.html')) + '">Practicar el tema</a><a class="cta o" href="' + esc(VOLVER) + '">Volver al tema</a>';
-    H += '<button class="cta o" data-reinicio>\u21BA Repasar desde el inicio</button></div>';
+    H += '<div class="fin-b">';
+    if (!BORRADOR) H += '<a class="cta" href="' + esc(VOLVER.replace('/tema.html', '/quiz.html')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Practicar el tema</a><a class="cta o" href="' + esc(VOLVER) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver al tema</a>';
+    H += '<button class="cta o" data-reinicio><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.6 10A8 8 0 1 1 4 14"/></svg><span>Repasar<span class="fin-l"> desde el inicio</span></span></button></div></div>';
     return H;
   }
 
