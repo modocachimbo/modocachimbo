@@ -136,12 +136,13 @@
     cada(s, 'circle', function (c) { var f = luz(c.getAttribute('fill')); if (+c.getAttribute('r') >= 70 && f != null && f < .35) c.setAttribute('fill', '#fff'); });   // círculos que son fondo de un texto
     cada(s, '.lp-s path', function (d) { if (d.getAttribute('stroke') === '#100C22') d.setAttribute('stroke', '#fff'); });
     cada(s, 'text', function (t) {
-      if (t.textContent === 'H₂O') return;
+      if (t.textContent === 'H₂O' || t.closest('[data-letra]')) return;
       var f = (t.getAttribute('fill') || '').toUpperCase(), l = luz(f), a = t.previousElementSibling;
       if (a && /circle|ellipse/.test(a.tagName) && t.textContent.length < 4) return;   // letra dentro de una esfera
       if (l == null || l > .38) t.setAttribute('fill', TINTA[f] || '#1B2A4A');
     });
     cada(s, 'path,ellipse,rect', function (d) { var f = PAPEL[d.getAttribute('fill')]; if (f) d.setAttribute('fill', f); });
+    cada(s, '[data-papel]', function (d) { d.setAttribute('fill', d.getAttribute('data-papel')); });   // la lámina dice su color en papel
     cada(s, 'path[fill="url(#vhB)"]', function (d) { d.setAttribute('fill', '#E3F2FC'); });   // citoplasma de la lámina vih
     cada(s, 'path', function (d) {
       var b = (d.getAttribute('stroke') || '').toLowerCase() === '#fff', r = (d.getAttribute('fill') || '').toLowerCase() === '#fff';

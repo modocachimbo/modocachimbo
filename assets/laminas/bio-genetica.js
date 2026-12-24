@@ -7,18 +7,69 @@
   function arv(x, y, r, a, l) {
     const c = a ? ['#FFE98A', '#F2C318', '#8A6400'] : ['#B9F07A', '#5DB02A', '#23600C']; let p = '', i;
     if (!l) { for (i = 0; i < 9; i++) { const g = i * 40 * Math.PI / 180, q = (i * 40 + 20) * Math.PI / 180; p += (i ? 'Q' + (r * 1.12 * Math.cos(g - .35)).toFixed(1) + ' ' + (r * 1.12 * Math.sin(g - .35)).toFixed(1) + ' ' : 'M') + (r * .86 * Math.cos(g)).toFixed(1) + ' ' + (r * .86 * Math.sin(g)).toFixed(1); } p += 'Z'; }
-    return G(`translate(${x} ${y})`, (l ? C(0, 0, r, c[1], ` stroke="${c[2]}" stroke-width="${r * .14}"`) : D(p, c[1], c[2], r * .14)) + E(-r * .32, -r * .36, r * .34, r * .22, c[0]) + (l ? '' : D(`M${-r * .5} ${r * .1}Q${-r * .1} ${-r * .15} ${r * .1} ${r * .3}M${r * .1} ${-r * .4}Q${r * .4} ${-r * .2} ${r * .5} ${r * .2}`, 0, c[2], r * .12)));
+    const q = (a, b) => (r * a).toFixed(1) + ' ' + (r * b).toFixed(1);
+    return G(`translate(${x} ${y})`, E(r * .1, r * 1.02, r * .8, r * .16, '#000', ' fill-opacity=".28"') + (l ? C(0, 0, r, c[1], ` stroke="${c[2]}" stroke-width="${r * .12}"`) : D(p, c[1], c[2], r * .12)) + D(`M${q(.78, -.2)}C${q(.86, .5)} ${q(.3, .92)} ${q(-.36, .74)}C${q(.2, .62)} ${q(.62, .3)} ${q(.78, -.2)}Z`, c[2], 0, 0, ' fill-opacity=".38"') + G('rotate(-32)', E(-r * .08, -r * .52, r * .4, r * .2, c[0])) + (l ? E(r * .3, r * .34, r * .13, r * .07, c[2], ' fill-opacity=".8"') : D(`M${q(-.62, .02)}Q${q(-.2, -.2)} ${q(.02, .34)}M${q(.06, -.5)}Q${q(.4, -.28)} ${q(.5, .14)}M${q(-.4, .46)}Q${q(-.1, .4)} ${q(.12, .62)}`, 0, c[2], r * .11)));
   }
-  const flor = (x, y, k, c, o) => G(`translate(${x} ${y}) scale(${k})`, [0, 72, 144, 216, 288].map(g => G(`rotate(${g})`, D('M0 0C-14 -10 -12 -28 0 -30C12 -28 14 -10 0 0Z', c, o, 2))).join('') + C(0, 0, 6, AM, ` stroke="${OS}" stroke-width="1.4"`));
+  const flor = (x, y, k, c, o) => G(`translate(${x} ${y}) scale(${k})`, [36, 108, 180, 252, 324].map(g => G(`rotate(${g})`, D('M0 -6C-4 -14 -4 -24 0 -30C4 -24 4 -14 0 -6Z', '#4EB02A', '#1D5A10', 1.4))).join('') + [0, 72, 144, 216, 288].map(g => G(`rotate(${g})`, D('M0 0C-20 -8 -19 -31 -5 -31Q0 -27 5 -31C19 -31 20 -8 0 0Z', c, o, 1.8) + D('M0 -5V-23M0 -9Q-4 -16 -8 -21M0 -9Q4 -16 8 -21', 0, o, 1.1, ' stroke-opacity=".5"') + D('M-11 -24Q-9 -28 -5 -28', 0, '#fff', 2.2, ' stroke-opacity=".6"'))).join('') + C(0, 0, 6.4, '#F2A900', ` stroke="${OS}" stroke-width="1.3"`) + [0, 60, 120, 180, 240, 300].map(g => { const a = g * Math.PI / 180; return C((3.6 * Math.cos(a)).toFixed(1), (3.6 * Math.sin(a)).toFixed(1), 1.3, '#FFF1A8'); }).join('') + C(0, 0, 1.3, '#FFF1A8'));
   const crom = (x, y, h, c) => R(x - 9, y, 18, h, 9, c, ` stroke="${OS}" stroke-width="2.5"`) + R(x - 5, y + 5, 4, h - 10, 2, '#fff', ' fill-opacity=".45"');
   const alelo = (x, y, t, c) => R(x - 13, y - 11, 26, 22, 6, c, ` stroke="${OS}" stroke-width="2"`) + T(x, y + 6, t, 16, '#0A0D20');
   const gam = (x, y, t, c, r) => C(x, y, r || 15, c || '#1C6FA6', ' stroke="#fff" stroke-width="2"') + T(x, y + 5.5, t, 15, '#fff');
   // persona: v varón, m mujer
   function per(x, y, k, m, o) {
-    o = o || {}; const ro = m ? '#FF5FA2' : '#1CB0F6', cab = o.pelo || '#4A2A10';
-    return G(`translate(${x} ${y}) scale(${k})`, (m ? D('M-17 -34C-22 -62 22 -62 17 -34C24 -20 22 -10 16 -6H-16C-22 -10 -24 -20 -17 -34Z', cab, OS, 2) : '') + D('M-24 34C-24 8 -14 0 0 0C14 0 24 8 24 34Z', ro, OS, 2) + R(-5, -12, 10, 15, 4, '#D99A6C') + E(0, -28, 14, 16, '#EDB98A', ` stroke="${OS}" stroke-width="2"`) + (m ? D('M-14 -30C-12 -46 12 -46 14 -30C6 -38 -4 -38 -14 -30Z', cab) : D('M-15 -30C-16 -52 16 -52 15 -30C8 -38 -8 -38 -15 -30Z', cab, OS, 1)) + C(-5, -26, 1.8, OS) + C(5, -26, 1.8, OS) + D(o.mal ? 'M-5 -16Q0 -20 5 -16' : 'M-5 -19Q0 -14 5 -19', 0, OS, 1.6));
+    o = o || {}; const ro = m ? '#FF5FA2' : '#1CB0F6', so = m ? '#C22E72' : '#0E78B0', cab = o.pelo || '#4A2A10', pi = o.piel || '#EDB98A', ps = o.sombra || '#C98A5C';
+    return G(`translate(${x} ${y}) scale(${k})`, (m ? D('M-18 -34C-24 -64 24 -64 18 -34C20 -22 27 -14 21 -4C14 2 8 -2 0 -2S-14 2 -21 -4C-27 -14 -20 -22 -18 -34Z', cab, OS, 2) : '') + D('M-25 34C-26 12 -18 2 -7 0H7C18 2 26 12 25 34Z', ro, OS, 2) + D('M-16 34C-17 24 -16 18 -14 13M16 34C17 24 16 18 14 13', 0, so, 2) + D('M-6 -12V0Q0 7 6 0V-12Z', ps, OS, 1.4) + D(m ? 'M-9 0Q0 11 9 0' : 'M-8 0L0 8L8 0', 0, '#fff', 2.4) + (m ? '' : D('M0 8V32', 0, so, 1.6) + C(0, 15, 1.2, '#fff') + C(0, 23, 1.2, '#fff'))
+      + C(-14, -26, 3.6, pi, ` stroke="${OS}" stroke-width="1.4"`) + C(14, -26, 3.6, pi, ` stroke="${OS}" stroke-width="1.4"`) + E(0, -27, 14, 16.5, pi, ` stroke="${OS}" stroke-width="2"`)
+      + (m ? D('M-15 -28C-15 -50 15 -50 15 -28C12 -34 6 -38 2 -40C-3 -35 -10 -33 -15 -28Z', cab) + D('M-9 -44Q0 -50 8 -45', 0, '#fff', 1.6, ' stroke-opacity=".35"') : D('M-15 -29C-18 -52 17 -54 16 -29C13 -33 13 -37 11 -39C4 -35 -6 -36 -11 -39C-12 -35 -14 -33 -15 -29Z', cab, OS, 1) + D('M-7 -46Q1 -50 8 -45', 0, '#fff', 1.6, ' stroke-opacity=".3"'))
+      + [-5.5, 5.500].map(q => E(q, -26, 3.2, 2.6, '#fff', ` stroke="${OS}" stroke-width=".8"`) + C(q, -26, 1.7, OS) + C(q + .6, -26.700, .6, '#fff')).join('') + D('M-8.500 -31Q-5.500 -33 -3 -31M3 -31Q5.500 -33 8.500 -31', 0, cab, 1.5) + D('M0 -25L-1.500 -21H1', 0, ps, 1.3) + E(-9, -20.500, 2.4, 1.5, '#FF7A8A', ' fill-opacity=".45"') + E(9, -20.500, 2.4, 1.5, '#FF7A8A', ' fill-opacity=".45"') + D(o.mal ? 'M-4.500 -15Q0 -18.500 4.500 -15' : 'M-4.500 -17.500Q0 -13 4.500 -17.500', 0, '#9A2F3A', 1.7));
   }
 
+  const st = (c, w) => ` stroke="${c || OS}" stroke-width="${w || 2}"`;
+  // gallina: 1 negra, 2 blanca, 3 mosaico (plumas negras y blancas)
+  function gallina(x, y, k, m) {
+    const c = m === 1 ? '#23232E' : '#F7F3EA', o = m === 1 ? '#8B84B3' : OS, w = m === 1 ? '#34343F' : '#E6DFD0', pl = '#8C8474', man = (a, b, g, z) => G(`translate(${a} ${b}) rotate(${g}) scale(${z || 1})`, D('M0 -6C5 -3 5 4 0 7C-5 4 -5 -3 0 -6Z', '#23232E'));
+    return G(`translate(${x} ${y}) scale(${k})`, E(4, 37, 24, 4, '#000', ' fill-opacity=".3"') + D('M0 20V34M-5 36L0 33L6 36M11 20V34M6 36L11 33L17 36', 0, '#F2A026', 2.8) + D('M-18 -2C-38 -4 -46 -22 -40 -38C-34 -32 -31 -30 -31 -40C-24 -36 -22 -30 -20 -36C-13 -30 -10 -18 -8 -8Z', c, o, 2) + D('M-36 -28C-30 -22 -26 -14 -20 -8M-29 -32C-24 -26 -20 -18 -16 -10', 0, m === 1 ? '#6E6A8A' : pl, 1.3)
+      + D('M-24 -8C-22 10 -14 23 5 23C25 23 33 8 29 -8C27 -18 29 -26 27 -33C24 -43 11 -42 10 -32C8 -18 -6 -8 -24 -8Z', c, o, 2) + (m === 3 ? [[-33, -26, -30], [-25, -30, -20], [-14, 2, 60], [18, -18, 10], [22, -4, 0], [14, 15, 40], [-2, 17, 70], [24, 8, 20], [14, -30, 0, .7], [-20, -14, -30], [22, -28, 10, .6]].map(q => man(...q)).join('') : '')
+      + D('M-12 -3C-2 -10 15 -8 17 1C13 13 -3 14 -13 7C-10 5 -13 1 -12 -3Z', w, o, 1.8) + (m === 3 ? [[-3, 0, 60], [7, 5, 70], [8, -4, 60, .8], [-5, 8, 80, .7]].map(q => man(...q)).join('') : '') + D('M-6 -1Q4 -5 11 0M-7 4Q4 1 12 5', 0, m === 1 ? '#6E6A8A' : pl, 1.2)
+      + D('M10 -37C7 -45 12 -49 14 -43C15 -51 21 -51 21 -43C25 -48 30 -43 26 -36Z', '#E2384A', '#7A0C1C', 1.5) + D('M27 -33L38 -29L27 -26Z', '#F2A026', '#7A4300', 1.5) + D('M25 -26C31 -25 31 -16 27 -15C23 -16 22 -23 25 -26Z', '#E2384A', '#7A0C1C', 1.4) + C(20.500, -33, 3, '#FFD86B', st(OS, 1)) + C(21, -33, 1.4, OS));
+  }
+  // ratón: c color, b panza, j ojo
+  function raton(x, y, k, c, b, j) {
+    const o = c === '#33333F' ? '#8B84B3' : OS;
+    return G(`translate(${x} ${y}) scale(${k})`, E(2, 15, 34, 3.6, '#000', ' fill-opacity=".3"') + D('M-28 9C-42 14 -46 -2 -56 5', 0, OS, 4.6) + D('M-28 9C-42 14 -46 -2 -56 5', 0, '#FFB3BC', 2.6) + C(17, -15, 7, c, st(o, 1.6)) + D('M-30 10C-35 -13 -10 -23 9 -14C22 -13 35 -3 41 6C43 11 38 14 32 14H-21C-27 14 -30 13 -30 10Z', c, o, 1.8) + D('M-14 13C-6 5 16 5 31 9C36 11 35 13 31 13Z', b) + D('M-20 -2C-10 -8 -2 0 -8 9', 0, o, 1.3, ' stroke-opacity=".6"') + D('M-22 -9C-14 -16 -4 -16 4 -13', 0, '#fff', 2, ' stroke-opacity=".28"') + C(9, -14, 8, c, st(o, 1.6)) + C(9.500, -13.500, 4.8, '#FFB3BC') + E(-13, 14, 7, 2.6, '#FFB3BC', st(OS, 1)) + E(16, 14, 5, 2.2, '#FFB3BC', st(OS, 1)) + C(26, -2, 2.8, j || OS, st(OS, .8)) + C(26.900, -3, .9, '#fff') + C(41, 6, 2.6, '#FF7A8A', st(OS, 1)) + D('M35 6L46 0M35 8L48 8M35 9L45 14', 0, '#fff', .9, ' stroke-opacity=".7"'));
+  }
+  // mosca Drosophila: g gris (si no, negra), a alas largas (si no, vestigiales)
+  function mosca(x, y, k, g, a) {
+    const c = g ? '#B79A6A' : '#2A2A34', o = g ? OS : '#8B84B3';
+    return G(`translate(${x} ${y}) scale(${k})`, D('M-8 -8L-20 -16M-9 0L-22 2M-8 6L-18 16M8 -8L20 -16M9 0L22 2M8 6L18 16', 0, o, 2) + E(0, 15, 8.5, 14, c, st(o, 1.8)) + D('M-8 11H8M-8 17H8M-6 23H6', 0, g ? '#5A4322' : '#6E6A8A', 2) + E(0, -4, 9, 9, c, st(o, 1.8)) + (a ? D('M-5 -6C-22 0 -26 26 -17 38C-6 32 -2 10 -3 -4ZM5 -6C22 0 26 26 17 38C6 32 2 10 3 -4Z', '#DDF1FF', '#5A86A8', 1.4, ' fill-opacity=".72"') + D('M-6 0C-14 10 -17 22 -16 34M6 0C14 10 17 22 16 34', 0, '#5A86A8', 1) : D('M-5 -5C-13 -4 -15 4 -11 9C-7 8 -4 2 -4 -3ZM5 -5C13 -4 15 4 11 9C7 8 4 2 4 -3Z', '#DDF1FF', '#5A86A8', 1.4, ' fill-opacity=".85"')) + E(0, -16, 8, 6.5, c, st(o, 1.6)) + E(-6, -17, 4, 5, '#E2384A', st('#7A0C1C', 1.2)) + E(6, -17, 4, 5, '#E2384A', st('#7A0C1C', 1.2)) + D('M-2 -22L-4 -27M2 -22L4 -27', 0, o, 1.4));
+  }
+  // eritrocito con sus antígenos: t = A, B, AB, O o D (Rh)
+  const ag = (x, y, q) => q === 'A' ? D(`M${x} ${y - 5}L${x + 5} ${y + 4}H${x - 5}Z`, AM, OS, 1.3) : q === 'D' ? R(x - 4, y - 4, 8, 8, 1.5, VE, st(OS, 1.3)) : C(x, y, 4, '#5AC8FF', st(OS, 1.3));
+  const glob = (x, y, r, t) => [0, 45, 90, 135, 180, 225, 270, 315].map((g, i) => { const a = g * Math.PI / 180; return t === 'O' ? '' : ag(+(x + (r + 2) * Math.cos(a)).toFixed(1), +(y + (r + 2) * Math.sin(a)).toFixed(1), t === 'AB' ? 'AB'[i % 2] : t); }).join('') + C(x, y, r, '#E2384A', st('#7A0C1C', 2)) + C(x, y, r * .55, '#B51F33') + D(`M${x - r * .7} ${y - r * .25}Q${x - r * .4} ${y - r * .8} ${x + r * .1} ${y - r * .8}`, 0, '#FF9CA8', 2.2);
+  const hoz = (x, y, k) => G(`translate(${x} ${y}) scale(${k}) rotate(-20)`, D('M-22 10C-16 -16 16 -16 22 10C12 -2 -12 -2 -22 10Z', '#E2384A', '#7A0C1C', 2) + D('M-12 -2C-6 -8 4 -8 10 -4', 0, '#FF9CA8', 2));
+  // en el PDF: data-papel = color de ese fondo en papel; data-letra = la letra conserva su color
+  const papel = c => ` data-papel="#${[1, 3, 5].map(i => Math.round(255 - (255 - parseInt(c.slice(i, i + 2), 16)) * .16).toString(16).padStart(2, '0')).join('')}"`;
+  const fija = h => `<g data-letra="1">${h}</g>`;
+  // gameto: óvalo con su alelo; cuadro de Punnett
+  const go = (x, y, t, c) => { const w = Math.max(30, t.length * 11 + 14); return `<g data-letra="1">${R(x - w / 2, y - 14, w, 28, 14, c, ` stroke="#fff" stroke-width="2" data-papel="${c}"`)}${T(x, y + 5.500, t + '  ', 16, '#fff')}</g>`; };
+  // cols y fils: [texto, color]; cel: [dibujo centrado en 0 0, texto, fondo]
+  function cuadro(X, Y, c, cols, fils, cel, z) {
+    return cols.map((q, i) => go(X + c * (i + .5), Y - 20, q[0], q[1])).join('') + fils.map((q, i) => go(X - 24, Y + c * (i + .5), q[0], q[1])).join('') + cel.map((q, i) => { const x = X + c * (i % cols.length), y = Y + c * Math.floor(i / cols.length); return R(x, y, c, c, 0, q[2], ' stroke="#fff" stroke-width="2"' + papel(q[2])) + G(`translate(${x + c / 2} ${y + c * .41})`, q[0]) + T(x + c / 2, y + c - 7, q[1] + '  ', z || 15, '#fff'); }).join('');
+  }
+  // cruce completo: líneas puras → F₁ → cuadro F₁ × F₁. d(k) dibuja RR, Rr y rr
+  function puras(N, o) {
+    const H = 392, d = o.d, g = o.g, X = 132, Y = 200, c = 90;
+    let s = euDefs() + R(0, 0, 440, H, 14, o.f1) + D(`M0 150H440V${H}H0Z`, o.f2);
+    s += G('translate(74 80)', d(0, 1.15)) + T(146, 90, '×', 28, '#fff') + G('translate(216 80)', d(2, 1.15)) + meF(262, 82, 302, 82, '#fff', 3.6) + G('translate(362 80)', d(1, 1.25)) + [[74, 0], [216, 2], [362, 1]].map(q => T(q[0], 140, o.t[q[1]] + '  ', 17, '#FFE066')).join('');
+    s += cuadro(X, Y, c, [[g[0], o.c[0]], [g[1], o.c[1]]], [[g[0], o.c[0]], [g[1], o.c[1]]], [0, 1, 1, 2].map(k => [d(k, .82), o.t[k], o.b[k]]));
+    s += [[236, 0, 1], [290, 1, 2], [344, 2, 1]].map(q => G(`translate(372 ${q[0]})`, d(q[1], .62)) + T(420, q[0] + 9, q[2] + '  ', 24, '#FFE066')).join('');
+    return recorta(svg(s + L(N, 0, 146, 20, 96, 54) + L(N, 1, 290, 20, 334, 56) + L(N, 2, 56, 168, X + 30, Y - 20) + L(N, 3, 386, 178, X + 2 * c - 2, Y + 8), H, o.a));
+  }
+  // cruce de dos padres: o.m y o.p = [dibujo, texto]; cuadro 2 × 2; o.l = rótulos
+  function pareja(N, o) {
+    const X = 128, Y = 160, c = 90, H = Y + 2 * c + 12;
+    let s = euDefs() + R(0, 0, 440, H, 14, o.f1) + D(`M0 114H440V${H}H0Z`, o.f2) + [[136, o.m], [302, o.p]].map(q => G(`translate(${q[0]} 54)`, q[1][0]) + T(q[0], 108, q[1][1] + '  ', 16, '#FFE066')).join('') + T(219, 66, '×', 28, '#fff') + cuadro(X, Y, c, o.cols, o.fils, o.cel, o.z) + (o.x || '');
+    return recorta(svg(s + o.l.map((q, i) => L(N, i, ...q)).join(''), H, o.a));
+  }
   LAM.locusgen = function (N) {
     const H = 590; let s = euDefs() + R(0, 0, 440, H, 14, NOCHE) + '<g transform="translate(0 34)">' + T(166, 26, 'del padre', 14, '#9BDCFF') + T(274, 26, 'de la madre', 14, '#FFB3D2');
     s += D('M150 40C140 40 140 60 140 100V300C140 360 132 420 140 470', 0, 0, 0) + crom(166, 38, 180, '#1C8FD6') + crom(166, 214, 270, '#1C8FD6') + crom(274, 38, 180, '#D9468A') + crom(274, 214, 270, '#D9468A') + [166, 274].map(x => E(x, 216, 13, 9, AM, ` stroke="${OS}" stroke-width="2"`)).join('');
@@ -47,18 +98,19 @@
   };
   LAM.guisantes.rejilla = 4;
 
+  LAM.uniforme = N => pareja(N, { f1: '#123018', f2: NOCHE, m: [arv(-10, -2, 29, 1, 1), 'AA'], p: [arv(10, -2, 29, 0, 1), 'aa'], cols: [['A', '#C28A00'], ['A', '#C28A00']], fils: [['a', '#3E8A1A'], ['a', '#3E8A1A']],
+    cel: [0, 1, 2, 3].map(() => [arv(0, -2, 23, 1, 1), 'Aa', '#4A3A08']), l: [[219, 18, 152, 38], [54, 140, 156, 140], [378, 246, 310, 246]], x: T(378, 276, '100 % Aa', 14, '#FFE066'), a: 'Principio de la uniformidad: AA por aa da toda la F1 Aa, amarilla' });
+
   LAM.leyuno = function (N) {
-    const H = 560; let s = euDefs() + R(0, 0, 440, H, 14, '#123018') + D(`M0 246H440V${H}H0Z`, NOCHE);
-    s += arv(150, 44, 28, 1, 1) + arv(300, 44, 28, 0, 1) + T(225, 52, '×', 30, '#fff') + T(104, 40, 'AA ', 20, '#FFE066', 'end') + T(346, 40, 'aa ', 20, '#B5F08A', 'start');
-    s += meF(150, 78, 150, 94, '#fff', 3.4) + meF(300, 78, 300, 94, '#fff', 3.4) + gam(150, 114, 'A', '#C28A00') + gam(300, 114, 'a', '#3E8A1A') + meF(166, 124, 204, 152, '#fff', 3.4) + meF(284, 124, 246, 152, '#fff', 3.4) + meFl('M150 114L222 176', C(0, 0, 9, AM), 2.8) + meFl('M300 114L228 176', C(0, 0, 9, VE), 2.8);
-    s += arv(225, 186, 30, 1, 1) + T(262, 184, 'Aa ', 20, '#FFE066', 'start') + T(262, 202, '100 % amarillas', 12.5, '#fff', 'start');
-    // F1 x F1
-    s += arv(150, 284, 22, 1, 1) + arv(290, 284, 22, 1, 1) + T(220, 292, '×', 26, '#fff') + T(150, 258, 'Aa ', 16, '#FFE066') + T(290, 258, 'Aa ', 16, '#FFE066');
+    const H = 372; let s = euDefs() + R(0, 0, 440, H, 14, NOCHE);
+    s += arv(146, 48, 24, 1, 1) + arv(294, 48, 24, 1, 1) + T(220, 57, '×', 28, '#fff') + T(114, 42, 'Aa ', 18, '#FFE066', 'end') + T(326, 42, 'Aa ', 18, '#FFE066', 'start');
+    // los dos alelos se separan: uno a cada gameto
+    s += [146, 294].map(x => [[-1, 'A', '#C28A00', AM], [1, 'a', '#3E8A1A', VE]].map(q => meF(x + q[0] * 10, 76, x + q[0] * 26, 100, '#fff', 3.2) + gam(x + q[0] * 34, 118, q[1], q[2]) + meFl(`M${x} 52L${x + q[0] * 34} 112`, C(0, 0, 7, q[3]), 2.8)).join('')).join('');
     // cuadro de Punnett
-    const X = 132, Y = 362, c = 82; s += gam(X + c / 2, Y - 20, 'A', '#C28A00', 14) + gam(X + c * 1.5, Y - 20, 'a', '#3E8A1A', 14) + gam(X - 20, Y + c / 2, 'A', '#C28A00', 14) + gam(X - 20, Y + c * 1.5, 'a', '#3E8A1A', 14);
-    s += [[0, 0, 'AA', 1], [1, 0, 'Aa', 1], [0, 1, 'Aa', 1], [1, 1, 'aa', 0]].map((q, i) => R(X + q[0] * c, Y + q[1] * c, c, c, 0, q[3] ? '#4A3A08' : '#1C4A10', ' stroke="#fff" stroke-width="2"') + meLa(X + q[0] * c + c / 2, Y + q[1] * c + 32, arv(0, 0, 21, q[3], 1), 2 + i * .3) + T(X + q[0] * c + c / 2, Y + q[1] * c + 74, q[2] + '  ', 17, '#fff')).join('');
-    s += arv(334, 406, 11, 1, 1) + arv(358, 406, 11, 1, 1) + arv(382, 406, 11, 1, 1) + T(400, 412, ':', 20, '#fff') + arv(418, 406, 11, 0, 1) + T(372, 440, '3 : 1', 22, '#FFE066');
-    return recorta(svg(s + L(N, 0, 60, 74, 126, 56) + L(N, 1, 386, 116, 316, 114) + L(N, 2, 130, 206, 198, 192) + L(N, 3, 384, 296, 312, 288) + L(N, 4, 374, 488, 296, 480), H, 'Primera ley de Mendel: de líneas puras a la proporción 3 a 1'));
+    const X = 132, Y = 196, c = 80; s += gam(X + c / 2, Y - 20, 'A', '#C28A00', 14) + gam(X + c * 1.5, Y - 20, 'a', '#3E8A1A', 14) + gam(X - 20, Y + c / 2, 'A', '#C28A00', 14) + gam(X - 20, Y + c * 1.5, 'a', '#3E8A1A', 14);
+    s += [[0, 0, 'AA', 1], [1, 0, 'Aa', 1], [0, 1, 'Aa', 1], [1, 1, 'aa', 0]].map(q => R(X + q[0] * c, Y + q[1] * c, c, c, 0, q[3] ? '#4A3A08' : '#1C4A10', ' stroke="#fff" stroke-width="2"') + arv(X + q[0] * c + c / 2, Y + q[1] * c + 31, 21, q[3], 1) + T(X + q[0] * c + c / 2, Y + q[1] * c + 72, q[2] + '  ', 17, '#fff')).join('');
+    s += arv(334, 330, 11, 1, 1) + arv(358, 330, 11, 1, 1) + arv(382, 330, 11, 1, 1) + T(400, 336, ':', 20, '#fff') + arv(418, 330, 11, 0, 1) + T(372, 363, '3 : 1', 22, '#FFE066');
+    return recorta(svg(s + L(N, 0, 60, 76, 124, 58) + L(N, 1, 392, 154, 340, 126) + L(N, 2, 62, 184, 136, 202) + L(N, 3, 366, 268, 358, 318), H, 'Primera ley de Mendel: los alelos se separan y la F2 sale 3 a 1'));
   };
 
   LAM.leydos = function (N) {
@@ -72,29 +124,76 @@
     return recorta(svg(s + L(N, 0, 382, 34, 324, 38) + L(N, 1, 54, 118, 106, 138) + L(N, 2, 74, 508, 68, 534) + L(N, 3, 150, 478, 158, 534) + L(N, 4, 312, 508, 264, 536) + L(N, 5, 366, 478, 358, 534), H, 'Segunda ley de Mendel: cuadro de 16 casillas, 9 a 3 a 3 a 1'));
   };
 
-  LAM.nomendel = function (N, _h, k) {
-    let s = R(0, 0, 200, 128, 0, k % 2 ? AGUA : NOCHE);
-    const vaca = (x, y, z, m) => G(`translate(${x} ${y}) scale(${z})`, D('M-30 -12C-30 -20 24 -22 30 -12L32 14H22V30H14V14H-16V30H-24V14C-32 12 -32 -2 -30 -12Z', m === 1 ? '#A8401A' : m === 2 ? '#F6F1E6' : '#C98A6A', OS, 2) + D('M28 -18L46 -22L52 -8L42 2L30 -4Z', m === 1 ? '#8E3010' : m === 2 ? '#fff' : '#B87454', OS, 2) + D('M34 -22L30 -32M44 -23L48 -33', 0, '#FFE2B0', 3) + C(43, -13, 2, OS) + (m === 3 ? D('M-22 -10l3 4M-14 -14l3 5M-6 -8l3 5M4 -14l3 5M12 -8l3 5M20 -14l3 5M-20 2l3 5M-10 0l3 5M0 2l3 5M10 2l3 5M20 0l3 5', 0, '#fff', 3) + D('M-18 -14l3 4M-10 -6l3 5M0 -14l3 5M8 -2l3 5M16 -14l3 5M-14 6l3 4M4 8l3 4', 0, '#8E3010', 3) : ''));
-    const rat = (x, y, z, c, o) => G(`translate(${x} ${y}) scale(${z})`, D('M-20 6C-36 10 -38 -6 -50 0', 0, '#FFB3BC', 3) + D('M-22 8C-24 -12 0 -20 14 -10C24 -6 30 2 32 6C24 12 -14 14 -22 8Z', c, OS, 2) + C(10, -12, 7, c, ` stroke="${OS}" stroke-width="2"`) + C(10, -12, 3.5, '#FFB3BC') + C(21, -1, 2, o || OS));
-    if (k === 0) s += flor(44, 32, .8, '#E03048', '#6A0A17') + T(100, 40, '×', 22, '#fff') + flor(156, 32, .8, '#fff', '#7A7A92') + meF(100, 50, 100, 66, '#fff', 3) + meLa(100, 90, flor(0, 0, .85, '#FF9EC0', '#8E1F52'), 2.4) + T(154, 96, 'rosada', 13, '#FFB3D2');
-    if (k === 1) s += vaca(46, 36, .72, 1) + T(98, 42, '×', 22, '#fff') + vaca(146, 36, .72, 2) + meF(100, 52, 100, 68, '#fff', 3) + vaca(96, 98, .84, 3) + T(164, 104, 'roano', 13, '#FFC79A');
-    if (k === 2) s += [['Iᴬ', RO, 40], ['Iᴮ', AZ, 100], ['i', '#A99FC8', 160]].map((q, i) => R(q[2] - 22, 14, 44, 32, 10, q[1], ` stroke="${OS}" stroke-width="2"`) + T(q[2], 37, q[0] + '  ', 20, '#fff')).join('') + D('M40 48L62 72M100 48L62 72M100 48L138 72M160 48L138 72', 0, '#fff', 2, ' stroke-dasharray="4 5"') + [[62, 'AB'], [138, 'B']].map((q, i) => mueve(E(q[0], 92, 26, 20, '#D8263C', ' stroke="#5E0815" stroke-width="2"') + E(q[0], 92, 13, 8, '#8E1022') + (i ? [[-26, 0], [26, 0], [0, -20], [0, 20]] : [[-26, 0], [26, 0]]).map(p => R(q[0] + p[0] - 4, 92 + p[1] - 4, 8, 8, 2, AZ, ` stroke="${OS}"`)).join('') + (i ? '' : [[0, -20], [0, 20]].map(p => C(q[0] + p[0], 92 + p[1], 5, RO, ` stroke="${OS}"`)).join('')), '0 0;0 -3;0 0', 2.4, i) + T(q[0], 97, q[1] + '   ', 14, '#fff')).join('');
-    if (k === 3) s += rat(52, 30, .95, '#33333F') + T(112, 36, '9  negros', 13.5, '#fff', 'start') + rat(52, 66, .95, '#9A5E30') + T(112, 72, '3  marrones', 13.5, '#FFC79A', 'start') + rat(52, 102, .95, '#fff', '#E03048') + T(112, 108, '4  albinos', 13.5, '#FFB3BC', 'start');
-    if (k === 4) { const h = [10, 22, 42, 62, 74, 62, 42, 22, 10], c = ['#FBE3CC', '#F3CFA8', '#E3B083', '#CB9062', '#AD7246', '#8A5530', '#6A3D20', '#4C2912', '#351B0A']; s += h.map((a, i) => R(18 + i * 18.4, 104 - a, 17, a, 3, c[i], ` stroke="${OS}" stroke-width="1.2"`)).join('') + D('M14 98C50 92 66 24 100 24S150 92 186 98', 0, '#FFE066', 3) + meFl('M14 98C50 92 66 24 100 24S150 92 186 98', meBri('#fff'), 4) + D('M12 105H188', 0, '#fff', 2) + T(100, 121, 'de claro a oscuro, sin saltos', 11.5, '#fff'); }
-    if (k === 5) s += R(76, 12, 48, 26, 8, AM, ` stroke="${OS}" stroke-width="2"`) + T(100, 31, '1 gen', 14, '#0A0D20') + [[34, 'ojo'], [78, 'corazón'], [122, 'hueso'], [166, 'sangre']].map((q, i) => meF(100, 40, q[0], 66, '#fff', 2.6) + meFl(`M100 40L${q[0]} 72`, meBri('#FFE066'), 2.4, i * .4)).join('') + E(34, 86, 17, 11, '#fff', ` stroke="${OS}" stroke-width="2"`) + C(34, 86, 7, '#1C8FD6') + C(34, 86, 3, OS) + D('M78 100C60 88 62 72 72 74Q77 75 78 80Q79 75 84 74C94 72 96 88 78 100Z', '#E03048', OS, 2) + D('M116 72C110 70 108 78 113 80L117 94C110 96 113 104 120 100C126 105 131 98 126 94L122 80C130 78 124 70 119 74Z', '#F3E3C8', OS, 2) + E(166, 86, 16, 12, '#D8263C', ' stroke="#5E0815" stroke-width="2"') + E(166, 86, 7, 4.5, '#8E1022') + T(34, 118, 'ojo ', 12, '#fff') + T(78, 118, 'corazón', 12, '#fff') + T(122, 118, 'hueso', 12, '#fff') + T(168, 118, 'sangre', 12, '#fff');
-    return meCel(s, 200, 128, N[k]);
+  LAM.domincompleta = N => puras(N, { f1: '#123018', f2: NOCHE, d: (k, z) => flor(0, 0, z, ['#E03048', '#FF9EC0', '#fff'][k], ['#6A0A17', '#8E1F52', '#7A7A92'][k]), g: ['Cᴿ', 'Cᴮ'], t: ['CᴿCᴿ', 'CᴿCᴮ', 'CᴮCᴮ'], c: ['#C22437', '#7A7A92'], b: ['#4A1020', '#5A2446', '#3A3A56'], a: 'Dominancia incompleta: roja por blanca da rosada; F2 1 a 2 a 1' });
+
+  LAM.codominancia = N => puras(N, { f1: AGUA, f2: '#123018', d: (k, z) => gallina(0, 0, z * .9, [1, 3, 2][k]), g: ['Cᴺ', 'Cᴮ'], t: ['CᴺCᴺ', 'CᴺCᴮ', 'CᴮCᴮ'], c: ['#33333F', '#7A7A92'], b: ['#4A5A6E', '#3E6A4A', '#2E5A7A'], a: 'Codominancia: gallina negra por blanca da plumaje mosaico' });
+
+  LAM.cruceabo = N => pareja(N, { f1: NOCHE, f2: AGUA, m: [G('translate(-6 4)', per(0, 0, .95, 1)) + glob(-54, 6, 15, 'A'), 'Iᴬi'], p: [G('translate(6 4)', per(0, 0, .95)) + glob(54, 6, 15, 'B'), 'Iᴮi'], cols: [['Iᴬ', '#C22E72'], ['i', '#6A6488']], fils: [['Iᴮ', '#0E78B0'], ['i', '#6A6488']],
+    cel: [[glob(0, -2, 19, 'AB') + fija(T(0, 4, 'AB  ', 14, '#fff')), 'IᴬIᴮ', '#4A2A6E'], [glob(0, -2, 19, 'B') + fija(T(0, 4, 'B  ', 15, '#fff')), 'Iᴮi', '#1A4A7A'], [glob(0, -2, 19, 'A') + fija(T(0, 4, 'A  ', 15, '#fff')), 'Iᴬi', '#6A2450'], [glob(0, -2, 19, 'O') + fija(T(0, 4, 'O  ', 15, '#fff')), 'ii', '#3A3A56']],
+    l: [[42, 20, 118, 32], [398, 20, 320, 32], [374, 300, 304, 304], [378, 206, 304, 206]], a: 'Cruce de grupo A por grupo B: hijos AB, B, A y O' });
+
+  LAM.crucerh = N => pareja(N, { f1: '#4A1626', f2: NOCHE, m: [G('translate(-6 4)', per(0, 0, .95, 1)) + glob(-54, 6, 15, 'D'), 'Rr'], p: [G('translate(6 4)', per(0, 0, .95)) + glob(54, 6, 15, 'D'), 'Rr'], cols: [['R', '#B07A00'], ['r', '#6A6488']], fils: [['R', '#B07A00'], ['r', '#6A6488']],
+    cel: [['D', 'RR'], ['D', 'Rr'], ['D', 'Rr'], ['O', 'rr']].map(q => [glob(0, -2, 19, q[0]) + fija(T(0, 4, q[0] === 'D' ? 'Rh+  ' : 'Rh−  ', 12.5, '#fff')), q[1], q[0] === 'D' ? '#5A4410' : '#3A3A56']),
+    l: [[219, 20, 154, 34], [380, 186, 306, 190], [380, 288, 308, 290]], x: T(380, 214, '3 de 4', 15, '#FFE066') + T(380, 316, '1 de 4', 15, '#C9D3EE'), a: 'Cruce de dos padres Rh positivo heterocigotos: 3 a 1' });
+
+  LAM.donacion = function (N) {
+    const H = 330; let s = euDefs() + R(0, 0, 440, H, 14, NOCHE); const p = [[220, 62, 'O'], [104, 164, 'A'], [336, 164, 'B'], [220, 266, 'AB']];
+    const bolsa = (x, y) => G(`translate(${x} ${y})`, D('M0 -26V-32M-6 -32H6', 0, '#C9D3EE', 3) + R(-15, -26, 30, 38, 7, '#F6E9EC', st(OS, 2)) + D('M-12 -8H12V4Q12 9 7 9H-7Q-12 9 -12 4Z', '#C22437') + D('M0 12V22', 0, '#C22437', 3) + R(-9, -21, 18, 9, 2, '#fff', st(OS, 1)));
+    s += [[192, 86, 134, 138], [248, 86, 306, 138], [220, 98, 220, 226], [134, 190, 186, 242], [306, 190, 254, 242]].map((q, i) => meF(...q, '#FFE066', 4) + meFl(`M${q[0]} ${q[1]}L${q[2]} ${q[3]}`, D('M0 -8C6 0 7 4 0 7C-7 4 -6 0 0 -8Z', '#E2384A', '#7A0C1C', 1.4), 2.2, i * .3)).join('');
+    s += [['M238 32C262 8 282 36 256 50', 254, 51, 150], ['M78 142C44 140 44 188 78 186', 80, 186, -5], ['M362 142C396 140 396 188 362 186', 360, 186, 185], ['M202 296C178 322 156 292 184 278', 186, 277, -30]].map(q => meQ(q[0], q[1], q[2], q[3], '#7BE03A', 3)).join('');
+    s += p.map(q => glob(q[0], q[1], 28, q[2]) + fija(T(q[0], q[1] + 8, q[2] + '  ', 22, '#fff'))).join('') + bolsa(36, 60) + bolsa(404, 60);
+    return recorta(svg(s + L(N, 0, 92, 18, 196, 50) + L(N, 1, 350, 304, 248, 276) + L(N, 2, 66, 236, 84, 188) , H, 'Quién dona a quién: O dona a todos y AB recibe de todos'));
   };
-  LAM.nomendel.rejilla = 3;
+
+  // cuadro de 16 casillas de dos genes; f(a, b) = [dibujo, fondo], a y b = número de dominantes
+  function dieciseis(X, Y, c, la, lb, col, f, z) {
+    const g = [[1, 1], [1, 0], [0, 1], [0, 0]], n = q => (q[0] ? la[0] : la[1]) + (q[1] ? lb[0] : lb[1]), par = (l, k) => k === 2 ? l[0] + l[0] : k ? l[0] + l[1] : l[1] + l[1];
+    return g.map((q, i) => go(X + c * (i + .5), Y - 19, n(q), col[i]) + go(X - 26, Y + c * (i + .5), n(q), col[i])).join('') + g.map((q, i) => g.map((r, j) => { const a = q[0] + r[0], b = q[1] + r[1], v = f(a, b), x = X + j * c, y = Y + i * c; return R(x, y, c, c, 0, v[1], ' stroke="#8B84B3" stroke-width="1.4"' + papel(v[1])) + G(`translate(${x + c / 2} ${y + c * .42})`, v[0]) + T(x + c / 2, y + c - 6, par(la, a) + par(lb, b), z || 12.5, '#fff'); }).join('')).join('');
+  }
+  const RAT = [['#33333F', '#6E6A8A'], ['#9A5E30', '#D9A877'], ['#FBF7F2', '#FFE3E0', '#E03048']];
+  LAM.epistasis = function (N) {
+    const H = 468, X = 112, Y = 140, c = 58; let s = euDefs() + R(0, 0, 440, H, 14, AGUA) + raton(130, 60, 1.05, ...RAT[0]) + T(224, 70, '×', 28, '#fff') + raton(318, 60, 1.05, ...RAT[0]) + T(130, 96, 'BbCc', 16, '#FFE066') + T(318, 96, 'BbCc', 16, '#FFE066');
+    s += dieciseis(X, Y, c, 'Bb', 'Cc', ['#33333F', '#7A7A92', '#9A5E30', '#A08A78'], (a, b) => [raton(2, 0, .54, ...RAT[!b ? 2 : a ? 0 : 1]), !b ? '#5A2A3A' : a ? '#2E4A6E' : '#4A2E14']);
+    s += [[62, 0, 9], [206, 1, 3], [350, 2, 4]].map((q, i) => raton(q[0], 440, .72, ...RAT[q[1]]) + T(q[0] + 50, 450, q[2] + '  ', 26, '#FFE066') + (i < 2 ? T(q[0] + 84, 448, ':', 22, '#fff') : '')).join('');
+    return recorta(svg(s + L(N, 0, 224, 20, 172, 46) + L(N, 1, 66, 400, 66, 426) + L(N, 2, 210, 400, 210, 426) + L(N, 3, 354, 400, 354, 426), H, 'Epistasis recesiva en ratones: 9 negros, 3 marrones y 4 albinos'));
+  };
+
+  LAM.poligenia = function (N) {
+    const pi = ['#F9DEC4', '#E7B88C', '#BE8353', '#83502E', '#4A2A18'], so = ['#E0B48E', '#C48A5A', '#94592F', '#5C3218', '#2C160A'];
+    const cara = (k, z) => G(`scale(${z})`, C(-14, 1, 3.4, pi[k], st(OS, 1.4)) + C(14, 1, 3.4, pi[k], st(OS, 1.4)) + E(0, 0, 14, 16, pi[k], st(OS, 1.8)) + D('M-15 -3C-18 -26 18 -26 15 -3C12 -8 11 -11 9 -13C3 -9 -5 -10 -10 -13C-11 -9 -13 -7 -15 -3Z', '#22140C', OS, 1) + [-5.5, 5.500].map(q => E(q, 1, 3, 2.4, '#fff') + C(q, 1, 1.5, OS)).join('') + D('M0 2L-1.500 6H1', 0, so[k], 1.4) + D('M-4 9.500Q0 13 4 9.500', 0, '#8E2F2F', 1.6));
+    const H = 478, X = 112, Y = 146, c = 58; let s = euDefs() + R(0, 0, 440, H, 14, NOCHE) + G('translate(130 60)', cara(2, 1.5)) + T(224, 70, '×', 28, '#fff') + G('translate(318 60)', cara(2, 1.5)) + T(130, 104, 'AaBb', 16, '#FFE066') + T(318, 104, 'AaBb', 16, '#FFE066');
+    s += dieciseis(X, Y, c, 'Aa', 'Bb', ['#6A3D20', '#9A6A42', '#9A6A42', '#C9A27E'], (a, b) => [cara(a + b, .95), ['#3A3A56', '#2E4A6E', '#1E5A5A', '#3A4A2A', '#4A2A44'][a + b]]);
+    // de 0 a 4 dominantes
+    s += [1, 4, 6, 4, 1].map((n, k) => { const x = 92 + k * 64, h = n * 8; return R(x - 20, 452 - h, 40, h, 5, pi[k], st('#fff', 1.6)) + T(x, 469, k + '  ', 13, '#fff') + T(x, 452 - h - 5, n + '  ', 15, '#FFE066'); }).join('');
+    return recorta(svg(s + L(N, 0, 224, 20, 156, 50) + L(N, 1, 46, 124, 116, 152) + L(N, 2, 386, 404, 302, 436), H, 'Poligenia: dos genes que suman dan cinco tonos en proporción 1, 4, 6, 4, 1'));
+  };
+
+  LAM.pleiotropia = N => pareja(N, { f1: '#4A1626', f2: NOCHE, m: [G('translate(-6 4)', per(0, 0, .95, 1)) + glob(-56, -4, 13, 'O') + hoz(-54, 24, .62), 'AS'], p: [G('translate(6 4)', per(0, 0, .95)) + glob(56, -4, 13, 'O') + hoz(56, 24, .62), 'AS'], cols: [['A', '#C22437'], ['S', '#7A3FC0']], fils: [['A', '#C22437'], ['S', '#7A3FC0']],
+    cel: [[glob(-14, -8, 13, 'O') + glob(14, 6, 13, 'O'), 'AA', '#1E5A3A'], [glob(-14, -6, 13, 'O') + hoz(16, 6, .7), 'AS', '#5A4410'], [glob(-14, -6, 13, 'O') + hoz(16, 6, .7), 'AS', '#5A4410'], [hoz(-13, -12, .78) + hoz(14, 0, .78) + hoz(-10, 14, .78), 'SS', '#6A1626']],
+    l: [[219, 20, 154, 34], [372, 178, 312, 196], [372, 294, 310, 290]], x: T(374, 206, 'sanos, resisten', 12, '#FFE066') + T(374, 221, 'la malaria', 12, '#FFE066') + T(374, 322, '1 de 4', 14, '#FF9CA6'), a: 'Anemia falciforme: un gen con muchos efectos; cruce AS por AS' });
+
+  const rata = (c, k) => raton(2, 0, k, ...(c ? ['#F2C318', '#FFE98A'] : ['#8C8CA0', '#C9C9D8']));
+  LAM.letales = N => pareja(N, { f1: '#123018', f2: NOCHE, m: [G('translate(-14 8)', rata(1, 1.05)), 'Aʸa'], p: [G('translate(14 8)', rata(1, 1.05)), 'Aʸa'], cols: [['Aʸ', '#B07A00'], ['a', '#6A6488']], fils: [['Aʸ', '#B07A00'], ['a', '#6A6488']],
+    cel: [[G('translate(0 0)', rata(1, .72), ' opacity=".35"') + D('M-22 -20L22 18M22 -20L-22 18', 0, '#FF5A4A', 6), 'AʸAʸ', '#5A1420'], [rata(1, .72), 'Aʸa', '#4A3A08'], [rata(1, .72), 'Aʸa', '#4A3A08'], [rata(0, .72), 'aa', '#2E3A56']],
+    l: [[219, 18, 172, 40], [54, 142, 134, 166], [378, 236, 312, 236]], x: rata(1, .5).replace('translate(2 0)', 'translate(366 274)') + rata(0, .5).replace('translate(2 0)', 'translate(366 312)') + T(420, 281, '2  ', 22, '#FFE066') + T(420, 319, '1  ', 22, '#FFE066'), a: 'Alelo letal: amarillo por amarillo da 2 a 1 entre los vivos' });
+
+  LAM.ligados = function (N) {
+    const H = 344; let s = euDefs() + R(0, 0, 440, H, 14, AGUA) + D(`M0 150H440V${H}H0Z`, NOCHE);
+    const cro = (x, y, a, b, c, ca, cb) => R(x - 8, y - 38, 16, 76, 8, c, st(OS, 2)) + R(x - 4, y - 33, 3.5, 64, 2, '#fff', ' fill-opacity=".4"') + [[a, -18, ca], [b, 20, cb]].map(q => R(x - 13, y + q[1] - 10, 26, 20, 6, q[2], st(OS, 1.8)) + T(x, y + q[1] + 5.500, q[0], 15, OS)).join('');
+    const g = '#E8CC94', n = '#A9A4C4', l = '#BDE6FF', v = '#FFB3D2';
+    s += mosca(70, 68, 1.35, 1, 1) + cro(130, 74, 'G', 'L', '#1C8FD6', g, l) + cro(164, 74, 'g', 'l', '#D9468A', n, v) + T(216, 82, '×', 28, '#fff') + mosca(374, 68, 1.35, 0, 0) + cro(274, 74, 'g', 'l', '#D9468A', n, v) + cro(308, 74, 'g', 'l', '#D9468A', n, v);
+    s += [[62, 1, 1, '41,5 %', '#2E5A3A', 'GgLl'], [167, 0, 0, '41,5 %', '#2E5A3A', 'ggll'], [272, 1, 0, '8,5 %', '#5A4410', 'Ggll'], [377, 0, 1, '8,5 %', '#5A4410', 'ggLl']].map(q => R(q[0] - 48, 196, 96, 136, 12, q[4], st('#8B84B3', 1.6) + papel(q[4])) + mosca(q[0], 236, 1.1, q[1], q[2]) + T(q[0], 304, q[5], 14, '#fff') + T(q[0], 324, q[3], 17, '#FFE066')).join('');
+    return recorta(svg(s + L(N, 0, 216, 18, 146, 44) + L(N, 1, 116, 174, 114, 206) + L(N, 2, 322, 174, 324, 206), H, 'Genes ligados en Drosophila: 83 por ciento parentales y 17 por ciento recombinantes'));
+  };
 
   LAM.detsexo = function (N, _h, k) {
     let s = R(0, 0, 160, 120, 0, k % 2 ? '#123018' : NOCHE);
     const cx = (x, y, z, c, h) => G(`translate(${x} ${y}) scale(${z})`, D(h ? 'M0 0C-3 -8 -3 -14 -6 -18M0 0C3 -8 3 -14 6 -18M0 0V14' : 'M-8 -18C-4 -6 4 6 8 18M8 -18C4 -6 -4 6 -8 18', 0, OS, 10) + D(h ? 'M0 0C-3 -8 -3 -14 -6 -18M0 0C3 -8 3 -14 6 -18M0 0V14' : 'M-8 -18C-4 -6 4 6 8 18M8 -18C4 -6 -4 6 -8 18', 0, c, 6.5) + C(0, 0, 3, AM));
-    const ave = (x, c, cr) => G(`translate(${x} 40)`, D('M-20 6C-26 -2 -34 -6 -36 -14C-28 -12 -22 -10 -16 -6C-6 -14 6 -12 12 -20C16 -28 28 -26 28 -16C28 -4 18 14 0 16C-10 16 -16 12 -20 6Z', c, OS, 2) + D('M28 -18L37 -14L28 -12Z', NA, OS, 1.4) + C(22, -18, 2, OS) + (cr ? D('M16 -24C14 -32 20 -30 20 -26C22 -34 28 -30 25 -25Z', '#E03048', OS, 1.4) : '') + D('M-2 16V26M6 15V25', 0, NA, 2.6)), NA = '#FF9600';
     const bicho = (x, c, l) => G(`translate(${x} 42)`, D(`M-${l} 2C-${l} -6 12 -10 20 -4C26 0 22 8 14 8H-${l - 6}C-${l + 2} 8 -${l} 4 -${l} 2Z`, c, OS, 2) + D('M-6 6L-16 -16L-26 20M4 8L0 22M12 8L14 22', 0, c, 3.4) + D('M18 -6L32 -20M20 -4L36 -12', 0, c, 2) + C(16, -1, 2, OS));
     const abj = (x, z, zg) => G(`translate(${x} 40) scale(${z})`, E(-6, -16, 15, 8, '#D9F1FF', ` fill-opacity=".8" stroke="${OS}" stroke-width="1.4" transform="rotate(20 -6 -16)"`) + E(-8, 0, zg ? 21 : 19, zg ? 13 : 10, '#FFC21A', ` stroke="${OS}" stroke-width="2"`) + D('M-18 -7V7M-9 -10V10M0 -9V9', 0, OS, 4) + C(15, -1, zg ? 9 : 7, '#4A2A10', ` stroke="${OS}"`) + (zg ? E(17, -3, 5, 6, '#C0392B') : C(17, -2, 2, '#fff')));
     const d = [['XX', 'XY'], ['ZW', 'ZZ'], ['XX', 'XO'], ['2n', 'n']][k];
     if (k === 0) s += per(40, 46, .7, 1) + per(118, 46, .7, 0) + cx(30, 90, .62, RO) + cx(50, 90, .62, RO) + cx(108, 90, .62, RO) + cx(130, 90, .62, AZ, 1);
-    if (k === 1) s += ave(42, '#B5794A') + ave(118, '#3A6FD0', 1) + cx(30, 90, .62, '#FFB347') + cx(52, 90, .5, '#A560FF', 1) + cx(108, 90, .62, '#FFB347') + cx(130, 90, .62, '#FFB347');
+    if (k === 1) s += gallina(42, 40, .74, 2) + gallina(118, 39, .8, 1) + cx(30, 90, .62, '#FFB347') + cx(52, 90, .5, '#A560FF', 1) + cx(108, 90, .62, '#FFB347') + cx(130, 90, .62, '#FFB347');
     if (k === 2) s += bicho(42, '#6BC02E', 30) + bicho(120, '#4E9A22', 22) + cx(30, 90, .62, RO) + cx(52, 90, .62, RO) + cx(110, 90, .62, RO) + C(132, 90, 10, 'none', ' stroke="#fff" stroke-width="2" stroke-dasharray="4 4"');
     if (k === 3) s += abj(42, 1) + abj(118, 1.1, 1) + [28, 40, 52].map(x => cx(x - 4, 90, .4, RO) + cx(x + 3, 90, .4, AZ)).join('') + [108, 120, 132].map(x => cx(x, 90, .42, RO)).join('');
     s += T(41, 117, '♀ ' + d[0], 13, '#FFB3D2') + T(119, 117, '♂ ' + d[1], 13, '#9BDCFF');
@@ -110,6 +209,10 @@
     s += [[62, [0, 0], 1], [168, [1, 0], 1], [276, [0, 2], 0], [382, [1, 2], 0]].map((q, i) => { const x = q[0], mal = i === 3, por = i === 1; return D(`M220 170V190H${x}V204`, 0, '#8B84B3', 2.4) + R(x - 48, 208, 96, 150, 14, mal ? '#5A1420' : AGUA, ` stroke="${mal ? '#FF5A4A' : por ? '#FFE066' : '#9BDCFF'}" stroke-width="2.5"`) + per(x, 276, .9, q[2], { mal }) + cx(x - 18, 332, .68, q[1][0]) + cx(x + 18, 332, .68, q[1][1] === 1, q[1][1] === 2) + T(x, 378, mal ? 'hemofílico' : por ? 'portadora' : q[2] ? 'sana  ' : 'sano  ', 13.5, mal ? '#FF9CA6' : por ? '#FFE066' : '#fff') + T(x, 396, '25 % ', 13, '#fff'); }).join('');
     return recorta(svg(s + L(N, 0, 52, 40, 112, 52) + L(N, 1, 390, 40, 330, 52) + L(N, 2, 116, 434, 116, 356) + L(N, 3, 330, 434, 330, 356), H, 'Hemofilia: hijos de madre portadora y padre sano'));
   };
+
+  LAM.daltonismo = N => pareja(N, { f1: NOCHE, f2: AGUA, m: [G('translate(0 4)', per(0, 0, .95, 1)), 'XᵈXᵈ'], p: [G('translate(0 4)', per(0, 0, .95)), 'XᴰY'], cols: [['Xᵈ', '#D8472E'], ['Xᵈ', '#D8472E']], fils: [['Xᴰ', '#C22E72'], ['Y', '#0E78B0']],
+    cel: [[0, 1], [0, 1], [1, 0], [1, 0]].map(q => [per(0, 5, .68, q[1]), q[1] ? 'XᴰXᵈ' : 'XᵈY', q[0] ? '#5A1420' : '#5A4410']),
+    l: [[46, 24, 122, 36], [398, 24, 318, 36], [376, 194, 308, 194], [376, 288, 308, 288]], a: 'Madre daltónica por padre sano: hijas portadoras e hijos daltónicos' });
 
   LAM.pedigri = function (N) {
     const H = 476; let s = '';
