@@ -1110,6 +1110,7 @@
   {
     "num": "05",
     "name": "Metabolismo",
+    "teoria": "bio-metabolismo",
     "questions": [
       {
         "text": "Durante la etapa fotoquímica de la fotosíntesis, la energía lumínica es capturada por los fotosistemas y convertida en energía química transferida por moléculas transportadoras. ¿Cuáles son los productos directos generados exclusivamente en la fase luminosa de la fotosíntesis?",
