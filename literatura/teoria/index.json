@@ -1,0 +1,62 @@
+[
+  {
+    "codigo": "lit-teoria-literaria",
+    "titulo": "Teoría literaria",
+    "partes": 7,
+    "actualizado": "2026-12-24T05:01:26.663Z"
+  },
+  {
+    "codigo": "lit-clasicismo-medievalismo",
+    "titulo": "Clasicismo y medievalismo",
+    "partes": 7,
+    "actualizado": "2026-12-24T05:01:03.145Z"
+  },
+  {
+    "codigo": "lit-renacimiento-neoclasicismo",
+    "titulo": "Renacimiento y Neoclasicismo",
+    "partes": 7,
+    "actualizado": "2026-12-24T05:00:40.098Z"
+  },
+  {
+    "codigo": "lit-romanticismo-realismo",
+    "titulo": "Romanticismo y Realismo",
+    "partes": 7,
+    "actualizado": "2026-12-24T04:51:39.043Z"
+  },
+  {
+    "codigo": "lit-vanguardismo",
+    "titulo": "Vanguardismo",
+    "partes": 6,
+    "actualizado": "2026-12-24T05:00:21.217Z"
+  },
+  {
+    "codigo": "lit-siglo-oro",
+    "titulo": "Siglo de Oro Español",
+    "partes": 7,
+    "actualizado": "2026-12-24T05:21:20.678Z"
+  },
+  {
+    "codigo": "lit-generacion-98-27",
+    "titulo": "Generación del 98 - 27",
+    "partes": 7,
+    "actualizado": "2026-12-24T05:12:37.645Z"
+  },
+  {
+    "codigo": "lit-peruana-1",
+    "titulo": "Literatura peruana I",
+    "partes": 7,
+    "actualizado": "2026-12-24T05:15:50.866Z"
+  },
+  {
+    "codigo": "lit-peruana-2",
+    "titulo": "Literatura Peruana II",
+    "partes": 7,
+    "actualizado": "2026-12-24T05:19:43.003Z"
+  },
+  {
+    "codigo": "lit-peruana-3",
+    "titulo": "Literatura Peruana III",
+    "partes": 7,
+    "actualizado": "2026-12-24T05:20:47.186Z"
+  }
+]

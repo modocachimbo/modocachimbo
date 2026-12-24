@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Teoría literaria",
+    "teoria": "lit-teoria-literaria",
     "questions": [
       {
         "text": "Por el monte enramado:\nVosotras do este prado\nPaced la yerba y la menuda grama,\nPaces, ovejas mías,\nPues de abril tornan los alegres días. (...)\n¿Qué especie lírica expresa los siguientes versos?",
@@ -278,6 +279,7 @@
   {
     "num": "02",
     "name": "Clasicismo y medievalismo",
+    "teoria": "lit-clasicismo-medievalismo",
     "questions": [
       {
         "text": "La llegada tardía de Ulises a Ítaca se debió a:",
@@ -554,6 +556,7 @@
   {
     "num": "03",
     "name": "Renacimiento y Neoclasicismo",
+    "teoria": "lit-renacimiento-neoclasicismo",
     "questions": [
       {
         "text": "Al contrario que el Medioevo, en el Renacimiento se da mucho más valor a la vida terrenal que a la eterna, popularizándose la frase Carpe Diem, que significa literalmente 'aprovecha el día', pero que realmente nos exhorta a que aprovechemos el tiempo que se nos ha regalado y disfrutemos de todos los placeres de esta vida sin pensar más allá de hoy.\nEn el anterior texto, ¿a qué rasgo del Renacimiento se alude?",
@@ -830,6 +833,7 @@
   {
     "num": "04",
     "name": "Romanticismo y Realismo",
+    "teoria": "lit-romanticismo-realismo",
     "questions": [
       {
         "text": "Son características del Romanticismo:\n1. Intensidad emocional, imaginación y subjetividad.\n2. Nacionalismo fervoroso.\n3. Predomina la razón sobre los sentimientos.\n4. Afinidad por la naturaleza.\n5. Sus temas son muy crudos.\nSon ciertas:",
@@ -1106,6 +1110,7 @@
   {
     "num": "05",
     "name": "Vanguardismo",
+    "teoria": "lit-vanguardismo",
     "questions": [
       {
         "text": "La metamorfosis se inicia cuando:",
@@ -1383,6 +1388,7 @@
   {
     "num": "06",
     "name": "Siglo de Oro Español",
+    "teoria": "lit-siglo-oro",
     "questions": [
       {
         "text": "Marque la alternativa que completa correctamente el siguiente enunciado:\n«El Siglo de Oro es una etapa de gran esplendor cultural en España, ya que las artes y las letras tienen como soporte al ______; sin embargo, le antecede una etapa de dominación ______».",
@@ -1625,7 +1631,7 @@
             "text": "II, III y IV"
           }
         ],
-        "correct": 4
+        "correct": 1
       },
       {
         "text": "Marque la alternativa que completa correctamente el siguiente enunciado relacionado con La vida es sueño, de Calderón:\n«En este drama filosófico, el libre albedrío o facultad humana para elegir entre el bien y el mal se plasma cuando ______».",
@@ -1659,6 +1665,7 @@
   {
     "num": "07",
     "name": "Generación del 98 - 27",
+    "teoria": "lit-generacion-98-27",
     "questions": [
       {
         "text": "Determine el enunciado que NO se relaciona con Antonio Machado.",
@@ -1935,6 +1942,7 @@
   {
     "num": "08",
     "name": "Literatura peruana I",
+    "teoria": "lit-peruana-1",
     "questions": [
       {
         "text": "Marque la alternativa que no corresponda a las características de la literatura peruana prehispánica.",
@@ -2211,6 +2219,7 @@
   {
     "num": "09",
     "name": "Literatura Peruana II",
+    "teoria": "lit-peruana-2",
     "questions": [
       {
         "text": "El es el precursor del romanticismo peruano por la temática intensamente amorosa, por su actitud, su vida y su muerte, y tradujo el Arte de amar de Ovidio, ¿a qué autor se hace referencia?",
@@ -2487,6 +2496,7 @@
   {
     "num": "10",
     "name": "Literatura Peruana III",
+    "teoria": "lit-peruana-3",
     "questions": [
       {
         "text": "¿Cuál de las siguientes afirmaciones es verdadera?",
