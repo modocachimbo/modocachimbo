@@ -2067,6 +2067,94 @@
     return recorta(celdaG(s, 112, N[k])).replace('border-radius:14px', 'border-radius:0');
   };
   LAM.uniones.rejilla = 5; LAM.osmosis.rejilla = 3; LAM.vesiculas.rejilla = 4; LAM.citoesq.rejilla = 3; LAM.vacuolas.rejilla = 3; LAM.endosimbiosis.rejilla = 3; LAM.cromosomas.rejilla = 4;
+  // Línea de tiempo de la citología: un dibujito por científico
+  LAM.historiacel = function (N, _h, k) {
+    k = k || 0;
+    function cel(x, y, r, g, n) { return E(x, y, r, r * .82, 'url(#' + (g || 'euP') + ')', ' stroke="#FFB347" stroke-width="2"') + (n === 0 ? '' : C(x, y, r * .36, 'url(#euN)', ' stroke="#E3CBFF" stroke-width="1"')); }
+    function veg(x, y, w, h) { return D(euR(x, y, w, h, 4), 'url(#euK)', '#B9E07A', 2.4) + C(x + w * .5, y + h * .5, 4.5, 'url(#euN)'); }
+    function micro(x, y, s) { return G('translate(' + x + ' ' + y + ') scale(' + s + ')', E(0, 34, 26, 4, '#000', ' fill-opacity=".4"') + R(-20, 27, 40, 6, 3, 'url(#lxNa)', ' stroke="#4A2400" stroke-width="1.5"') + D('M8 27C22 10 18 -8 4 -14', 0, '#4A2400', 7) + D('M8 27C22 10 18 -8 4 -14', 0, '#C98A3A', 4) + R(-16, 12, 26, 4, 2, '#E9E4FF') + G('rotate(-24)', R(-6, -34, 12, 38, 3, 'url(#lxOr)', ' stroke="#4A2400" stroke-width="1.5"') + R(-8, -40, 16, 8, 3, 'url(#lxNa)', ' stroke="#4A2400" stroke-width="1.5"') + R(-3.5, 4, 7, 8, 2, '#8A5A20', ' stroke="#4A2400" stroke-width="1"') + D('M-3 -28V0', 0, '#fff', 2, ' stroke-opacity=".5"'))); }
+    var F = [
+      function () { return micro(0, 0, .95); },
+      function () { var s = micro(-34, 4, .7), i, j, h = ''; for (j = 0; j < 4; j++) for (i = 0; i < 5; i++) h += D(euR(4 + i * 12 + (j % 2) * 6, -28 + j * 14, 11, 13, 3), '#3A200A', '#D9A566', 2.4); return s + lupa(34, 0, 29, h, 'euL1', '#7A4A1C'); },
+      function () { return micro(-34, 4, .7) + lupa(34, 0, 29, G('translate(28 -10) rotate(20)', vpBac(0, 0, 26, 11, 'Az')) + E(42, 8, 12, 7, 'url(#lxVb)') + C(42, 8, 3, 'url(#euN)') + D('M22 12q-6 6 -10 0', 0, '#FFC06B', 2) + E(24, 11, 4, 3, 'url(#lxNa)') + D('M54 -14q6 -6 4 -12', 0, '#FFC06B', 2) + E(52, -12, 4, 3, 'url(#lxNa)'), 'euL2', '#123A5C'); },
+      function () { return veg(-60, -30, 28, 28) + veg(-32, -30, 28, 28) + veg(-60, -2, 28, 28) + veg(-32, -2, 28, 28) + cel(18, -16, 15) + cel(46, -14, 15, 'euQ') + cel(20, 12, 15, 'euQ') + cel(47, 15, 15); },
+      function () { return cel(0, 0, 40, 'euP', 0) + C(0, 0, 17, '#1E0B47') + C(0, 0, 16, 'url(#euN)', ' stroke="#E3CBFF" stroke-width="2" stroke-dasharray="6 2.5"') + C(5, 4, 5, 'url(#euNu)') + D('M50 -26L22 -9', 0, '#FFE066', 2.8) + punta(19, -7, 150, '#FFE066'); },
+      function () { return hoja(-58, 22, 60, 17, -38, 'lxVe', 'lxPc') + D(euR(8, -28, 48, 54, 7), '#8CBF50', '#2E5A20', 1.5) + D(euR(13, -23, 38, 44, 5), '#33663A', '#FFB347', 1.6) + D(euR(20, -14, 24, 28, 8), 'url(#euA)', '#BDEBFF', 1.4) + C(20, -15, 5.5, 'url(#euN)') + euClo(44, 14, .16, 80) + euClo(26, 17, .16, 0); },
+      function () { return [[-34, -16], [-2, -20], [31, -14], [-18, 12], [16, 13], [46, 12], [-49, 12]].map(function (p, i) { return cel(p[0], p[1], 18, i % 2 ? 'euQ' : 'euP'); }).join(''); },
+      function () { var i, s = cel(0, 0, 40, 'euP', 0); for (i = 0; i < 40; i++) s += C((34 * Math.sqrt((i * 13 % 40) / 40) * Math.cos(i * 2.4)).toFixed(1), (27 * Math.sqrt((i * 13 % 40) / 40) * Math.sin(i * 2.4)).toFixed(1), 1.7, '#FFF0CF', ' fill-opacity=".85"'); return s + C(0, 0, 13, 'url(#euN)'); },
+      function () { return cel(-44, 0, 19) + D('M-20 0H-8', 0, '#fff', 3) + punta(-5, 0, 0, '#fff') + D('M22 -18C44 -18 44 18 22 18C12 18 6 10 6 0C6 -10 12 -18 22 -18Z', 'url(#euP)', '#FFB347', 2) + D('M48 -18C70 -18 70 18 48 18C38 18 34 10 34 0C34 -10 38 -18 48 -18Z', 'url(#euP)', '#FFB347', 2) + C(20, 0, 6.5, 'url(#euN)') + C(51, 0, 6.5, 'url(#euN)'); },
+      function () { return cel(-30, 0, 30) + euMito(-48, 8, .2, 30) + euMito(-14, 10, .2, -20) + D(euR(10, -27, 50, 54, 7), '#8CBF50', '#2E5A20', 1.5) + D(euR(15, -22, 40, 44, 5), '#33663A', '#FFB347', 1.6) + D(euR(22, -12, 26, 26, 8), 'url(#euA)', '#BDEBFF', 1.4) + C(21, -15, 5.5, 'url(#euN)'); },
+      function () { return C(-34, 0, 28, '#1E0B47') + C(-34, 0, 26.5, 'url(#euN)', ' stroke="#E3CBFF" stroke-width="2" stroke-dasharray="7 3"') + D('M-50 -4q8 -12 16 0t16 -2M-46 10q8 -8 14 0', 0, '#E9D3FF', 2, ' stroke-opacity=".7"') + G('translate(2 -4) rotate(-58)', helice(0, 0, 8, 58, 2.5, '#FF8FC0', '#8FDBFF')); },
+      function () { return E(0, 0, 52, 31, 'url(#euP)', ' stroke="#FFB347" stroke-width="2.5"') + [-18, -6, 6, 18].map(function (y) { return D('M-40 0Q0 ' + y * 2 + ' 40 0', 0, '#7BE03A', 1.6); }).join('') + [-14, -5, 5, 14].map(function (y) { return D('M-15 ' + y + 'l-8 -3M-15 ' + y + 'l-6 5', 0, '#0A0D20', 6) + D('M-15 ' + y + 'l-8 -3M-15 ' + y + 'l-6 5', 0, '#1CB0F6', 3.6) + D('M15 ' + y + 'l8 -3M15 ' + y + 'l6 5', 0, '#0A0D20', 6) + D('M15 ' + y + 'l8 -3M15 ' + y + 'l6 5', 0, '#FF5FA2', 3.6); }).join('') + esfera(-41, 0, 4, 'Or') + esfera(41, 0, 4, 'Or'); },
+      function () { return euMito(0, 0, 1.15, -12); },
+      function () { return euGolgi(0, -18, .82, 4) + [[-24, -34], [4, -34], [28, 30], [-10, 33]].map(function (p) { return esfera(p[0], p[1], 4.5, 'Ro'); }).join(''); },
+      function () { return E(0, 38, 26, 3.5, '#000', ' fill-opacity=".4"') + R(-22, 30, 44, 7, 3, 'url(#lxAp)', ' stroke="#24405A" stroke-width="1.5"') + [[-36, 9, 12], [-23, 15, 12], [-10, 11, 10], [1, 17, 13], [15, 12, 15]].map(function (q) { return R(-q[1], q[0], q[1] * 2, q[2], 3, 'url(#lxVa)', ' stroke="#24405A" stroke-width="1.5"') + D('M' + (-q[1] + 4) + ' ' + (q[0] + 3) + 'v' + (q[2] - 6), 0, '#fff', 2.4, ' stroke-opacity=".8"'); }).join('') + D('M0 -40V28', 0, '#FFE066', 2, ' stroke-dasharray="3 4"') + T(44, 4, 'e⁻', 15, '#FFE066') + D('M36 -2H6', 0, '#FFE066', 1.6, ' stroke-opacity=".6"'); },
+      function () { return G('translate(-50 0) rotate(-90) translate(0 0)', helice(0, 0, 17, 100, 2.5, '#FF5FA2', '#1CB0F6')); },
+      function () { return G('translate(0 0)', ribo(-4, 0, .42)) + D('M-58 13H54', 0, '#7A3E00', 5) + D('M-58 13H54', 0, '#FFB347', 3) + perlas([[22, -20], [31, -25], [40, -22], [47, -15], [56, -14]], 5); },
+      function () { return C(-14, 0, 31, '#4A0510') + C(-14, 0, 29, 'url(#lxHg)') + C(-14, 0, 21, '#3D1003', ' fill-opacity=".7"') + G('translate(-14 0) rotate(-20)', euMito(0, 0, .36, 0)) + [[-26, 12], [-4, 13], [-30, -8], [-2, -12]].map(function (p) { return D('M' + p[0] + ' ' + p[1] + 'l4 -4l4 4', 0, '#FFE066', 2.6); }).join('') + C(38, -14, 10, 'url(#lxHg)', ' stroke="#4A0510" stroke-width="1.5"') + C(44, 14, 7, 'url(#lxHg)', ' stroke="#4A0510" stroke-width="1.5"'); },
+      function () { return D('M-52 2C-52 -24 -34 -34 -10 -34C10 -34 20 -26 22 -14C16 -8 8 -6 8 0C8 6 16 8 22 14C18 28 6 34 -12 34C-36 34 -52 22 -52 2Z', 'url(#euP)', '#FFB347', 2.5) + C(-26, -4, 11, 'url(#euN)') + G('translate(34 0) rotate(8)', vpBac(0, 0, 30, 15, 'Na')) + euMito(-8, 20, .22, -10); },
+      function () { return G('translate(-60 -27)', euBic(0, 0, 11, 12, 0, function (i) { return i === 3 || i === 7; })) + E(-24, -1, 11, 27, 'url(#lxMo)', ' stroke="#0A0D20" stroke-width="1.5"') + E(24, 1, 11, 26, 'url(#lxVe)', ' stroke="#0A0D20" stroke-width="1.5"') + D('M-24 -28l-6 -8M-24 -28l6 -8', 0, '#C6E000', 3); }];
+    return celda('<defs></defs>' + euDefs() + F[k](), N[k]);
+  };
+  function euPL(x, y, r, l, d, g) { return D('M' + (x - r * .4) + ' ' + (y + d * r * .8) + 'q' + -r * .35 + ' ' + d * l * .3 + ' 0 ' + d * l * .55 + 't0 ' + d * l * .45 + 'M' + (x + r * .4) + ' ' + (y + d * r * .8) + 'q' + r * .35 + ' ' + d * l * .3 + ' 0 ' + d * l * .55 + 't' + r * .3 + ' ' + d * l * .42, 0, '#FFD86B', r * .3) + esfera(x, y, r, g || 'Az'); }
+  function euAzu(x, y, k, g) { return G('translate(' + x + ' ' + y + ') rotate(' + (g || 0) + ') scale(' + k + ')', D('M0 4V-44M0 -44L-15 -60M0 -44L15 -60M-15 -60V-78', 0, '#DDD3F7', 2.5) + HX3(0, -12, 8, AZ) + HX3(0, -29, 8, AZ) + HX3(0, -46, 8, NA) + HX3(-15, -61, 8, RO) + HX3(15, -61, 8, LI) + HX3(-15, -78, 8, AZ)); }
+  LAM.mosaico = function (N) {
+    var H = 728, s = euDefs() + '<defs>' + grad('euW', '#17466E', '#0B1630') + '</defs>' + R(0, 0, 440, H, 14, 'url(#euW)'), i, j, x, P = 15.5, n = 21, Y = 268, G2 = 98;
+    function cil(x, y, w, h, g, os) { return D('M' + (x - w) + ' ' + y + 'V' + (y + h) + 'A' + w + ' ' + w * .36 + ' 0 0 0 ' + (x + w) + ' ' + (y + h) + 'V' + y + 'Z', 'url(#lx' + g + ')', '#0A0D20', 1.5) + E(x, y, w, w * .36, os, ' stroke="#0A0D20" stroke-width="1.5"') + D('M' + (x - w * .55) + ' ' + (y + 10) + 'V' + (y + h - 6), 0, '#fff', w * .22, ' stroke-opacity=".35"'); }
+    // cara de arriba, de atrás hacia adelante, y costado derecho
+    for (j = 6; j >= 1; j--) {
+      for (i = 0; i < n; i++) s += esfera(16 + i * P + j * 15, Y - j * 11, 8 - j * .25, j > 4 ? 'Ao' : 'Az');
+      x = 16 + (n - 1) * P + j * 15; s += euPL(x, Y + G2 - j * 11, 7.6, 36, -1, 'Az') + euPL(x, Y - j * 11, 7.6, 36, 1, j > 4 ? 'Ao' : 'Az');
+      if (j === 5) s += cil(300, Y - 66, 13, 14, 'Mo', '#D9BFFF');
+      if (j === 3) s += cil(120, Y - 44, 13, 14, 'Ve', '#C9F28A') + euAzu(284, Y - 40, .95, 6);
+    }
+    // corte de adelante: dos monocapas
+    s += R(8, Y + 2, n * P, G2 - 4, 0, '#2A1C08', ' fill-opacity=".55"');
+    for (i = 0; i < n; i++) { if ((i > 4 && i < 8) || (i > 9 && i < 15)) continue; x = 16 + i * P; s += euPL(x, Y, 8, 40, 1) + euPL(x, Y + G2, 8, 40, -1); }
+    // colesterol entre las colas
+    [[1.5, 1], [8.5, 1], [16.5, 1], [18.5, -1]].forEach(function (c) { s += G('translate(' + (16 + c[0] * P) + ' ' + (c[1] > 0 ? Y + 13 : Y + G2 - 13) + ') scale(1 ' + c[1] + ')', D('M0 0V26L4 34', 0, '#1D5A10', 6.5) + D('M0 0V26L4 34', 0, '#8FE04A', 3.6) + [6, 14, 22].map(function (y) { return D('M-5 ' + (y - 2.5) + 'L0 ' + (y - 5.5) + 'L5 ' + (y - 2.5) + 'V' + (y + 2.5) + 'L0 ' + (y + 5.5) + 'L-5 ' + (y + 2.5) + 'Z', 'url(#lxVe)', '#1D5A10', 1); }).join('') + esfera(0, -2, 3.8, 'Sa')); });
+    // proteínas integrales: la primera lleva azúcares; las otras dos forman un canal
+    s += cil(109, Y - 8, 19, G2 + 18, 'Ro', '#FFB9D4') + D('M100 ' + (Y + G2 + 14) + 'q-12 14 4 20t6 16', 0, '#FF9CC8', 3.5) + cil(188, Y - 8, 17, G2 + 18, 'Mo', '#D9BFFF') + cil(230, Y - 8, 17, G2 + 18, 'Mo', '#D9BFFF') + D('M188 ' + (Y - 10) + 'C186 ' + (Y - 44) + ' 232 ' + (Y - 44) + ' 230 ' + (Y - 10), 0, '#0A0D20', 7) + D('M188 ' + (Y - 10) + 'C186 ' + (Y - 44) + ' 232 ' + (Y - 44) + ' 230 ' + (Y - 10), 0, '#C99BFF', 4) + D('M209 ' + (Y - 6) + 'V' + (Y + G2 + 18), 0, '#8FDBFF', 3, ' stroke-dasharray="3 6"') + euAzu(116, Y - 10, 1.05, 6);
+    // periférica y citoesqueleto por dentro
+    s += E(288, Y + G2 + 16, 30, 13, 'url(#lxNa)', ' stroke="#4A2400" stroke-width="1.5"') + E(278, Y + G2 + 12, 10, 4, '#fff', ' fill-opacity=".45"') + D('M22 ' + (Y + G2 + 32) + 'C120 ' + (Y + G2 + 20) + ' 200 ' + (Y + G2 + 44) + ' 288 ' + (Y + G2 + 30) + 'S380 ' + (Y + G2 + 36) + ' 420 ' + (Y + G2 + 20), 0, '#7A0C1C', 6) + D('M22 ' + (Y + G2 + 32) + 'C120 ' + (Y + G2 + 20) + ' 200 ' + (Y + G2 + 44) + ' 288 ' + (Y + G2 + 30) + 'S380 ' + (Y + G2 + 36) + ' 420 ' + (Y + G2 + 20), 0, '#FF8E94', 3.4, ' stroke-dasharray="1 6"');
+    s += T(424, 128, 'fuera', 14, '#9BDCFF', 'end') + T(426, Y + G2 + 14, 'dentro', 14, '#9BDCFF', 'end');
+    // ampliaciones
+    s += pnPan(6, 474, 210, 246, VE, 'pnA') + pnPan(224, 474, 210, 246, NA, 'pnC');
+    var a = zig(58, 560, 9, 9.5, 4, 1), k;
+    s += [[52, 1], [76, 0]].map(function (q) { var p = [], v = 'M' + q[0] + ' 566', k; for (k = 1; k < 11; k++) { var xx = q[0] + (k % 2 ? 5 : 0) + (q[1] === 0 && k > 5 ? (k - 5) * 3 : 0); v += 'L' + xx + ' ' + (566 + k * 10); p.push([xx, 566 + k * 10]); } return D(v, 0, '#8F6200', 5) + p.map(function (z) { return esfera(z[0], z[1], 5, 'Or'); }).join(''); }).join('') + esfera(66, 556, 11, 'Ca') + esfera(66, 540, 12, 'Na') + T(66, 545, 'P', 13, '#3A1E00') + esfera(66, 522, 14, 'Az');
+    s += T(112, 530, 'cabeza', 13.5, '#8FDBFF', 'start') + T(112, 546, 'hidrófila', 13.5, '#8FDBFF', 'start') + T(118, 610, 'colas', 13.5, '#FFD86B', 'start') + T(118, 626, 'hidrófobas', 13.5, '#FFD86B', 'start');
+    function hx(x, y, r) { var v = [], q; for (q = 0; q < 6; q++) v.push((x + r * Math.sin(q * Math.PI / 3)).toFixed(1) + ' ' + (y - r * Math.cos(q * Math.PI / 3)).toFixed(1)); return D('M' + v.join('L') + 'Z', 'url(#lxVe)', '#0A2A06', 2); }
+    s += D('M262 540L272 552', 0, '#fff', 3) + esfera(258, 534, 12, 'Sa') + T(258, 539, 'OH', 11, '#fff') + hx(280, 565, 15) + hx(306, 565, 15) + hx(319, 587.5, 15) + D('M334 580L349 584L352 600L338 608L326 600Z', 'url(#lxPc)', '#0A2A06', 2) + D('M346 604L342 622L352 634L346 650L356 664', 0, '#0A2A06', 7) + D('M346 604L342 622L352 634L346 650L356 664', 0, '#8FE04A', 4) + T(276, 531, 'hidrófila', 13.5, '#FF9CA6', 'start') + T(278, 628, 'hidrófobo', 13.5, '#B5F08A');
+    return recorta(svg(s + L(N, 0, 92, 100, 20, Y - 6) + L(N, 1, 94, 446, 18, Y + G2 + 4) + L(N, 2, 111, 492, 74, 520) + L(N, 3, 366, 492, 336, 590) + L(N, 4, 284, 448, 188, Y + G2 + 6) + L(N, 5, 340, 412, 292, Y + G2 + 18) + L(N, 6, 372, 60, 290, 170) + L(N, 7, 214, 60, 126, 196), H, 'Membrana celular: monocapas externa e interna, fosfolípidos, colesterol, proteínas integrales y periféricas, glucolípido y glucoproteína'));
+  };
+  LAM.movfosfo = function (N, _h, k) {
+    k = k || 0; var s = '', i, a, B = '#FFE066';
+    if (k === 0) s = euPL(0, -14, 13, 44, 1) + D('M-20 -4C-30 6 30 6 20 -4', 0, B, 3) + punta(20, -5, -60, B);
+    if (k === 1) s = [-44, 44].map(function (x) { return G('', euPL(x, -14, 10, 40, 1), ' opacity=".4"'); }).join('') + euPL(0, -14, 13, 44, 1) + D('M-14 32H-34M14 32H34', 0, B, 3) + punta(-36, 32, 180, B) + punta(36, 32, 0, B);
+    if (k === 2) s = [-46, -24, 24, 46].map(function (x) { return euPL(x, -28, 8, 24, 1) + euPL(x, 28, 8, 24, -1); }).join('') + euPL(0, -28, 9.5, 24, 1, 'Ro') + G('', euPL(0, 28, 9.5, 24, -1, 'Ro'), ' opacity=".55"') + D('M10 -24C20 -8 20 8 11 22', 0, B, 3) + punta(10, 24, 120, B);
+    if (k === 3) for (i = 0; i < 14; i++) { a = i * 360 / 14; s += G('rotate(' + a.toFixed(1) + ')', euPL(0, -32, 7, 20, 1)); }
+    if (k === 4) { s = C(0, 0, 37, 'none') + C(0, 0, 10, '#1CB0F6', ' fill-opacity=".5"') + [[-3, -2], [4, 2], [-1, 5]].map(function (p) { return esfera(p[0], p[1], 2.6, 'Ro'); }).join(''); for (i = 0; i < 20; i++) s += G('rotate(' + i * 18 + ')', euPL(0, -35, 5.4, 10, 1)); for (i = 0; i < 10; i++) s += G('rotate(' + i * 36 + ')', euPL(0, -14, 4.2, 9, -1)); }
+    return celda(s, N[k]);
+  };
+  LAM.porte = function (N, _h, k) {
+    k = k || 0; var s = R(0, 0, 140, 96, 0, '#1E1838') + R(0, 0, 140, 34, 0, '#123A5C'), i;
+    s += euBic(6, 30, 12, 11.6, 0, function (i) { return i > 3 && i < 8; });
+    s += D('M50 24C62 30 62 72 50 78H64C70 72 70 30 64 24Z', 'url(#lxMo)', '#0A0D20', 1.8) + D('M90 24C78 30 78 72 90 78H76C70 72 70 30 76 24Z', 'url(#lxMo)', '#0A0D20', 1.8);
+    function fl(x, d, c) { return D('M' + x + ' ' + (d > 0 ? 14 : 86) + 'V' + (d > 0 ? 80 : 22), 0, '#0A0D20', 7) + D('M' + x + ' ' + (d > 0 ? 14 : 86) + 'V' + (d > 0 ? 80 : 22), 0, c, 3.6) + punta(x, d > 0 ? 84 : 18, d * 90, c); }
+    if (k === 0) s += fl(70, 1, '#8FDBFF') + HX3(56, 12, 7, AZ) + HX3(84, 12, 7, AZ) + HX3(38, 14, 7, AZ) + HX3(102, 11, 7, AZ) + HX3(84, 87, 7, AZ);
+    else s += fl(63, 1, '#C99BFF') + fl(77, k === 1 ? 1 : -1, k === 1 ? '#8FDBFF' : '#FFD86B') + esfera(48, 12, 8, 'Mo') + T(48, 15.5, 'Na⁺', 8.5, '#fff') + esfera(28, 14, 8, 'Mo') + T(28, 17.5, 'Na⁺', 8.5, '#fff') + (k === 1 ? HX3(93, 12, 7, AZ) + HX3(95, 87, 7, AZ) + HX3(112, 85, 7, AZ) : esfera(94, 87, 8.5, 'Or') + T(94, 90.5, 'Ca²⁺', 8, '#3A2400') + esfera(94, 11, 8.5, 'Or') + T(94, 14.5, 'Ca²⁺', 8, '#3A2400') + esfera(114, 13, 8.5, 'Or') + T(114, 16.5, 'Ca²⁺', 8, '#3A2400'));
+    return recorta(celdaG(s, 96, N[k])).replace('border-radius:14px', 'border-radius:0');
+  };
+  // Postulados de la teoría celular (la foto de cada autor la pone la página)
+  LAM.teoriacel = function (N, _h, k) {
+    k = k || 0; var i, F = [
+      function () { return G('translate(-34 -6)', [[-28, -24], [0, -24], [-28, 4], [0, 4]].map(function (p) { return D(euR(p[0], p[1], 28, 28, 4), 'url(#euK)', '#B9E07A', 2.4) + C(p[0] + 14, p[1] + 14, 4.5, 'url(#euN)'); }).join('')) + G('translate(34 -4)', [[-15, -15], [14, -13], [-13, 13], [16, 14]].map(function (p, i) { return E(p[0], p[1], 16, 13, 'url(#eu' + (i % 2 ? 'Q' : 'P') + ')', ' stroke="#FFB347" stroke-width="2"') + C(p[0], p[1], 5, 'url(#euN)'); }).join('')); },
+      function () { return E(0, -3, 36, 29, 'url(#euP)', ' stroke="#FFB347" stroke-width="2.2"') + C(-10, -8, 11, 'url(#euN)', ' stroke="#E3CBFF" stroke-width="1"') + euMito(14, 6, .3, -20) + D('M-62 -3H-44', 0, '#8FDBFF', 3) + punta(-41, -3, 0, '#8FDBFF') + D('M41 -3H58', 0, '#FFE066', 3) + punta(61, -3, 0, '#FFE066') + T(-54, -11, 'O₂', 12, '#8FDBFF') + T(52, -11, 'CO₂', 11, '#FFE066'); },
+      function () { function c(x, y, r) { return E(x, y, r, r * .84, 'url(#euP)', ' stroke="#FFB347" stroke-width="2"') + C(x, y, r * .36, 'url(#euN)'); } function f(a, b, x, y, g) { return D('M' + a + 'L' + b, 0, '#fff', 2.4) + punta(x, y, g, '#fff'); } return c(-48, -4, 16) + f('-29 -4', '-20 -4', -17, -4, 0) + c(0, -20, 13) + c(0, 10, 13) + f('16 -20', '24 -20', 27, -20, 0) + f('16 10', '24 10', 27, 10, 0) + c(42, -27, 9) + c(58, -17, 9) + c(42, 7, 9) + c(58, 17, 9); },
+      function () { return C(-32, -4, 27, 'url(#euN)', ' stroke="#E3CBFF" stroke-width="2" stroke-dasharray="7 3"') + [[-42, -10, 'Az'], [-24, 2, 'Ro']].map(function (p) { return G('translate(' + p[0] + ' ' + p[1] + ') rotate(18)', D('M-5 -12Q1 0 -5 12M5 -12Q-1 0 5 12', 0, '#0A0D20', 7) + D('M-5 -12Q1 0 -5 12M5 -12Q-1 0 5 12', 0, p[2] === 'Az' ? '#1CB0F6' : '#FF5FA2', 4.4)); }).join('') + D('M0 -4H12', 0, '#fff', 2.6) + punta(15, -4, 0, '#fff') + G('translate(32 -27)', helice(0, 0, 11, 44, 1.5, '#FF5FA2', '#1CB0F6')); }];
+    return celda(euDefs() + F[k](), N[k]);
+  };
+  LAM.teoriacel.autores = true; LAM.historiacel.eje = true; LAM.movfosfo.rejilla = 5; LAM.porte.rejilla = 3;
   function panel(x, y, w, h, a, b, c, id) { return '<defs><radialGradient id="cmQ' + id + '" cx=".5" cy=".35" r=".85"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></radialGradient></defs>' + R(x, y, w, h, 18, 'url(#cmQ' + id + ')', ' stroke="' + c + '" stroke-opacity=".6" stroke-width="2"'); }
   // Doce redes en orden de creación, cada una con un ícono propio (no son los logotipos) y su año
   function iconosRedes() {
