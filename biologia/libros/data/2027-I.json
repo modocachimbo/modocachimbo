@@ -1664,6 +1664,7 @@
   {
     "num": "07",
     "name": "GENÉTICA",
+    "teoria": "bio-genetica",
     "questions": [
       {
         "text": "En una población de ratones, el color del pelaje está determinado por un gen que presenta dos variantes: una para pelaje oscuro y otra para pelaje claro. Cada variante ocupa el mismo espacio en la descendencia. ¿Cómo se denomina cada una de estas variantes alternativas de un gen que ocupan la misma posición en cromosomas homólogos?",

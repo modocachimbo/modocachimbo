@@ -63,6 +63,7 @@
   // Láminas que viven en su propio archivo, assets/laminas/<código>.js: v = versión que se baja; n = nombres
   var LAM_TEMA = {
     'bio-ciclo-celular': { v: 1, n: ['ciclocel', 'controlciclo', 'apopnec', 'mitosis', 'citocin', 'profaseuno', 'meiosis', 'gametogen', 'nodisyun'] },
+    'bio-genetica': { v: 1, n: ['locusgen', 'guisantes', 'leyuno', 'leydos', 'nomendel', 'detsexo', 'ligadox', 'pedigri', 'mutacrom', 'recombinante', 'pcr'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
