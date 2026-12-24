@@ -73,6 +73,7 @@
       '.wm{position:absolute;inset:-30% -45%;transform:rotate(-30deg);pointer-events:none;z-index:5}.wm div{position:absolute;white-space:pre;font:600 15px Nunito;color:rgba(27,42,74,.065)}' +
       '.zona{position:absolute;left:' + L / M.z + 'px;top:' + 80 / M.z + 'px;width:' + (AW - 2 * L) / M.z + 'px;height:' + (AH - 134) / M.z + 'px;zoom:' + M.z + '}' +
       '.it{position:absolute}.it .blk{margin:0!important;box-shadow:none!important;border-width:1.5px!important;border-radius:14px!important;padding:12px 15px!important}' +
+      '.fo>div{overflow:visible!important}.fo-d{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))!important}' +
       '.it .duo{margin:0!important;border:1.5px solid #D9DEE6!important;border-radius:14px;overflow:hidden;box-shadow:none!important}.it .duo>.blk{border:0!important}.it .duo.fus>.blk+.blk{padding:0 15px 12px!important}' +
       '.it .fig{background:#fff!important;border:0!important;padding:2px!important}.it .fig svg{max-height:350px}.it .fig svg.alta{max-height:470px}' +
       '.it .zz-i{grid-template-columns:230px minmax(0,1fr)!important}.it .zz-i:nth-child(even){grid-template-columns:minmax(0,1fr) 230px!important}.it .zz-d{background:none!important}.it .blk td:has(mark){line-height:inherit!important}.it .zz.zz-3{grid-template-columns:1fr}.it .zz.zz-3>.zz-i:nth-child(n){grid-template-columns:230px minmax(0,1fr)!important;align-content:center}.it .zz.zz-c{grid-template-columns:1fr 1fr}.it .zz.zz-c>.zz-i:nth-child(n){grid-template-columns:44% minmax(0,1fr)!important;gap:10px}.it .zz.zz-c>.zz-i:last-child:nth-child(odd){grid-template-columns:22% minmax(0,1fr)!important}.it .zz:has(>.zz-i:nth-child(5)){grid-template-columns:1fr 1fr}.it .zz:has(>.zz-i:nth-child(5))>.zz-i{grid-template-columns:44% minmax(0,1fr)!important;gap:10px}.it .zz:has(>.zz-i:nth-child(5))>.zz-i .zz-d{order:0}.it .zz:has(>.zz-i:nth-child(5)) .zz-t strong{font-size:16.5px;gap:7px}' +   // en papel, el dibujo va chico y con fondo blanco; con 5 cards o más, en dos columnas
@@ -225,17 +226,18 @@
     }
     function alto(e) { return e.getBoundingClientRect().height / Z; }
     function aire(e) { if (window.MCAireMarcas) MCAireMarcas(e); }   // separa los subrayados que quedan uno sobre otro (teoria.html)
+    function cabe(e) { if (window.MCKatex && MCKatex.cabe) MCKatex.cabe(e); }   // achica las ecuaciones que no entran en su caja (teoria.html)
     // Alto de una pieza a escala s; se mide una sola vez (medir es lo lento)
     function medir(p, s, todo, w) {
       var c = s.toFixed(2) + todo; if (p.alto[c]) return p.alto[c];
-      p.e.style.zoom = s; p.e.style.width = w / s + 'px'; aire(p.e); return p.alto[c] = alto(p.e);
+      p.e.style.zoom = s; p.e.style.width = w / s + 'px'; cabe(p.e); aire(p.e); return p.alto[c] = alto(p.e);
     }
     // Acomoda las piezas de una página a escala s y devuelve hasta dónde llegan (con «pone» las deja en su sitio). Las chicas van de dos en dos.
     function acomodar(ps, s, g, pone) {
       var y = [0, 0];
       ps.forEach(function (p, i) {
         var sig = ps[i + 1], todo = p.todo || (y[0] === y[1] && !(sig && !sig.todo)), w = todo ? W : (W - G) / 2, k = todo || y[0] <= y[1] ? 0 : 1, yy = todo ? Math.max(y[0], y[1]) : y[k], e = p.e.style, b = yy + medir(p, s, todo, w) + (g || G);
-        if (pone) { e.zoom = s; e.width = w / s + 'px'; e.top = yy / s + 'px'; e.left = (k ? (W + G) / 2 / s : 0) + 'px'; aire(p.e); }
+        if (pone) { e.zoom = s; e.width = w / s + 'px'; e.top = yy / s + 'px'; e.left = (k ? (W + G) / 2 / s : 0) + 'px'; cabe(p.e); aire(p.e); }
         if (todo) y = [b, b]; else y[k] = b;
       });
       return Math.max(y[0], y[1]) - (g || G);
