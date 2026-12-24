@@ -2855,6 +2855,99 @@
     s += R(12, 304, 346, 30, 9, '#9BE22D', ' stroke="#0E1024" stroke-width="2"') + T(185, 325, 'AHORA', 17, '#0E1024');
     return '<svg class="alta" viewBox="0 0 370 520" role="img" aria-label="Línea de tiempo: había cerrado, jugaba, canté, he leído, ahora, habré terminado y viajaría"><defs>' + COMUN + '</defs>' + s + '</svg>';
   };
+  // ---- Sintaxis de la oración ----
+  function busito(x, y, k) { return G('translate(' + x + ' ' + y + ') scale(' + k + ')', E(0, 30, 50, 5, '#000', ' fill-opacity=".35"') + R(-48, -26, 96, 48, 9, '#FFD21A', ' stroke="#7A4A00" stroke-width="2"') + [-40, -18, 4].map(function (v) { return R(v, -18, 18, 16, 3, '#BDEBFF', ' stroke="#0B4A72" stroke-width="1.5"'); }).join('') + R(27, -18, 15, 34, 3, '#BDEBFF', ' stroke="#0B4A72" stroke-width="1.5"') + D('M-48 6H26', 0, '#E33B3B', 5) + [-26, 24].map(function (v) { return C(v, 22, 9, '#1B1426') + C(v, 22, 4, '#C9D3EE'); }).join('')); }
+  function birrete(x, y, k) { return G('translate(' + x + ' ' + y + ') scale(' + k + ')', D('M-20 2V16C-10 24 10 24 20 16V2Z', '#2B2440', '#0E1024', 1.5) + D('M0 -14L38 0L0 14L-38 0Z', '#4A3F70', '#0E1024', 1.8) + D('M0 0L28 6V24', 0, '#FFD21A', 3) + C(28, 26, 4, '#FFD21A')); }
+  function tazon(x, y, k) { return G('translate(' + x + ' ' + y + ') scale(' + k + ')', E(0, 32, 40, 5, '#000', ' fill-opacity=".35"') + D('M-38 0C-36 24 -20 32 0 32C20 32 36 24 38 0Z', '#E33B3B', '#7A1420', 1.8) + E(0, 0, 38, 10, '#FFB54A', ' stroke="#7A1420" stroke-width="1.8"') + C(-12, -1, 4, '#7BE03A') + C(8, 2, 4, '#FF7A3D') + C(18, -2, 3, '#7BE03A') + [-14, 2, 18].map(function (v) { return D('M' + v + ' -14c-6 -7 6 -11 0 -19', 0, '#C9D3EE', 3, ' class="pulso"'); }).join('')); }
+  function pensar(x, y, rx, ry, px, py, d) { return C(px, py, 4, '#fff') + C(px + (x - rx - px) * .55, py - 9, 6, '#fff') + E(x, y, rx, ry, '#fff') + d; }
+  // 1 enunciativa · 2 interrogativa · 3 exclamativa · 4 exhortativa · 5 desiderativa · 6 dubitativa
+  LAM.actitudhab = function (N) {
+    var a = { p: 'a', h: 'a', r: 'b' }, b = { f: 1, p: 'b', h: 'b', r: 'a' }, c = { m: 1, p: 'b', h: 'c', r: 'c' };
+    var s = cmDefs() + paneles(6, 176, [OP[1], OP[4], OP[5], OP[2], OP[0], OP[3]], function (k) {
+      if (k === 0) return D('M8 116H208', 0, '#8B99BC', 4) + busito(112, 82, 1.15) + D('M20 70H44M14 86H42', 0, '#5CCBFF', 4, ' class="pulso"') + piezas(108, 149, [['el bus', 'l'], ['llegó', 'r']], 19);
+      if (k === 1) return persona(56, 88, .74, 1, b) + D('M150 122C126 92 118 80 118 66C118 28 182 28 182 66C182 80 174 92 150 122Z', '#FF5FA2', '#8E1C50', 2) + C(150, 66, 20, '#fff') + T(150, 77, '?', 30, '#8E1C50') + piezas(108, 149, [['¿dónde', 'r'], ['vives?', 'l']], 18);
+      if (k === 2) return D('M96 126V40H200V126', 0, '#fff', 5) + D('M112 42V126M130 42V126M148 42V126M166 42V126M184 42V126M98 58H198M98 76H198M98 94H198M98 112H198', 0, '#C9D3EE', 1.4) + casco(158, 78, 1.35) + D('M24 118C50 90 90 78 130 78', 0, '#FFD21A', 4, ' stroke-dasharray="7 7" class="pulso"') + T(46, 86, '¡!', 40, '#FFD21A') + piezas(108, 149, [['¡qué lindo', 'l'], ['gol!', 'r']], 17);
+      if (k === 3) return persona(60, 88, .74, 1, c) + globo(116, 42, 84, 42, 90, 84, '#fff', []) + T(158, 71, 'shhh', 24, '#8E1C50') + piezas(108, 149, [['guarden', 'r'], ['silencio', 'l']], 17);
+      if (k === 4) return persona(50, 92, .7, 1, a) + pensar(152, 72, 54, 34, 88, 74, birrete(152, 66, .85)) + piezas(108, 149, [['ojalá', 'r'], ['ingrese', 'l']], 19);
+      return persona(48, 90, .72, 1, b) + D('M130 122C130 96 142 90 154 88C166 90 178 96 178 122Z', 'none', '#C9D3EE', 3, ' stroke-dasharray="6 6"') + C(154, 68, 18, 'none', ' stroke="#C9D3EE" stroke-width="3" stroke-dasharray="6 6"') + T(154, 80, '?', 32, '#FFD21A') + T(106, 66, '?', 26, '#FFB54A') + T(196, 76, '?', 26, '#FFB54A') + piezas(108, 149, [['tal vez', 'r'], ['venga', 'l']], 19);
+    });
+    return svg(s + [0, 1, 2, 3, 4, 5].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 20 + Math.floor(k / 2) * 182); }).join(''), 548, 'El bus llegó, dónde vives, qué lindo gol, guarden silencio, ojalá ingrese y tal vez venga');
+  };
+  // 1 núcleo · 2 modificador directo · 3 modificador indirecto · 4 aposición
+  LAM.partessujeto = function (N) {
+    var b = { f: 1, p: 'b', h: 'b', r: 'a' };
+    var s = cmDefs() + paneles(4, 176, [OP[5], OP[1], OP[2], OP[4]], function (k) {
+      if (k === 0) return C(108, 84, 46, 'none', ' stroke="#FFD21A" stroke-width="3" stroke-dasharray="8 7" class="pulso"') + gato(108, 84, .92, '#F2A24A', '#8A4A12') + piezas(108, 151, [['el', 'o'], ['gato', 'r'], ['gordo', 'o']], 16);
+      if (k === 1) return G('translate(108 84) scale(1.35 1)', gato(0, 0, .95, '#F2A24A', '#8A4A12')) + piezas(108, 151, [['el', 'r'], ['gato', 'o'], ['gordo', 'r']], 16);
+      if (k === 2) return persona(58, 86, .74, 1, b) + gato(150, 86, .88, '#F2A24A', '#8A4A12') + D('M88 116C104 130 122 128 134 116', 0, '#FFD21A', 4, ' stroke-dasharray="6 6"') + piezas(108, 151, [['gato', 'o'], ['de Rosa', 'r']], 18);
+      return gato(80, 86, .92, '#F2A24A', '#8A4A12') + D('M112 92L132 76', 0, '#8A5A2E', 3) + R(130, 58, 70, 34, 6, '#FFF3DC', ' stroke="#8A5A2E" stroke-width="2.5"') + T(165, 81, 'Mishi', 19, '#8E1C50') + piezas(108, 151, [['Mishi,', 'o'], ['el gato', 'r']], 18);
+    });
+    return svg(s + [0, 1, 2, 3].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 20 + Math.floor(k / 2) * 182); }).join(''), 366, 'Gato es el núcleo; el y gordo, modificadores directos; de Rosa, modificador indirecto; el gato, aposición de Mishi');
+  };
+  // 1 objeto directo · 2 objeto indirecto · 3 circunstancial · 4 agente · 5 de régimen · 6 predicativo
+  LAM.complverbo = function (N) {
+    var a = { p: 'a', h: 'a', r: 'b' }, b = { f: 1, p: 'b', h: 'b', r: 'a' }, c = { m: 1, p: 'b', h: 'c', r: 'c' };
+    var s = cmDefs() + paneles(6, 176, [OP[5], OP[2], OP[1], OP[3], OP[4], OP[0]], function (k) {
+      if (k === 0) return persona(54, 86, .74, 1, a) + flecha('M92 84H112', '#FFB54A') + punta(118, 84, 0, '#FFB54A') + D('M136 96C130 62 160 44 182 58C202 72 192 118 162 120C146 120 138 110 136 96Z', '#FFB02E', '#A8500A', 2) + D('M176 54C178 44 184 42 190 42', 0, '#6E3F22', 4) + D('M182 50C192 38 204 42 208 48C200 58 190 56 182 50Z', '#4E9A22', '#2C6A10', 1.2) + E(158, 78, 7, 12, '#FFE08A', ' fill-opacity=".8"') + piezas(108, 150, [['comí', 'l'], ['un mango', 'r']], 17.5);
+      if (k === 1) return persona(44, 86, .7, 1, a) + persona(172, 86, .7, -1, b) + florT(98, 62, .8) + flecha('M88 116H128', '#FFD21A') + punta(134, 116, 0, '#FFD21A') + piezas(108, 151, [['di', 'l'], ['flores', 'o'], ['a mamá', 'r']], 15.5);
+      if (k === 2) return D('M8 128H208', 0, '#7BE03A', 5) + arbolS(42, 86, .95) + arbolS(186, 90, .8) + corredor(114, 82, .84) + piezas(108, 151, [['corro', 'l'], ['en el parque', 'r']], 15.5);
+      if (k === 3) return libro(92, 88, 1.25, ['A', 'z']) + G('translate(160 74) rotate(28)', D('M0 44L-5 28C-14 2 -8 -26 8 -40C18 -20 14 8 5 28Z', '#5CCBFF', '#0B4A72', 1.6) + D('M0 40C0 10 2 -10 7 -32', 0, '#fff', 2)) + piezas(108, 151, [['escrito', 'l'], ['por Vallejo', 'r']], 15.5);
+      if (k === 4) return persona(48, 92, .7, 1, c) + '<clipPath id="cvM"><ellipse cx="152" cy="72" rx="50" ry="30"/></clipPath>' + pensar(152, 72, 54, 34, 86, 76, '<g clip-path="url(#cvM)">' + R(96, 38, 112, 70, 0, '#BDEBFF') + C(178, 58, 9, '#FFD21A') + D('M96 74q9 -7 18 0t18 0t18 0t18 0t18 0t18 0V110H96Z', '#1CB0F6') + D('M126 72L142 72L138 80H130ZM134 71V50L146 68Z', '#FF5FA2', '#8E1C50', 1.2) + '</g>') + piezas(108, 151, [['sueño', 'l'], ['con el mar', 'r']], 16);
+      return persona(82, 86, .78, 1, a) + G('translate(158 98)', D('M-10 -22V-32H10V-22', 0, '#5E3A18', 4) + R(-26, -22, 52, 42, 6, '#C98A4A', ' stroke="#5E3A18" stroke-width="2"') + D('M-14 -22V20M14 -22V20', 0, '#5E3A18', 3)) + D('M32 56L22 46M30 74H16M134 56L144 46', 0, '#FFD21A', 4, ' class="pulso"') + piezas(108, 151, [['volvió', 'l'], ['feliz', 'r']], 19);
+    });
+    return svg(s + [0, 1, 2, 3, 4, 5].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 20 + Math.floor(k / 2) * 182); }).join(''), 548, 'Comí un mango, di flores a mamá, corro en el parque, escrito por Vallejo, sueño con el mar y volvió feliz');
+  };
+  // 1 copulativa · 2 disyuntiva · 3 adversativa · 4 explicativa · 5 consecutiva
+  LAM.coordinadas = function (N) {
+    var a = { p: 'a', h: 'a', r: 'b' }, b = { f: 1, p: 'b', h: 'b', r: 'a' }, c = { m: 1, p: 'b', h: 'c', r: 'c' };
+    var s = cmDefs() + paneles(5, 176, [OP[5], OP[4], OP[1], OP[3], OP[2]], function (k) {
+      if (k === 0) return persona(48, 84, .66, 1, b) + libro(50, 118, .62, ['', '']) + T(108, 92, '+', 40, '#FFD21A') + persona(168, 84, .66, -1, a) + R(146, 102, 44, 30, 3, '#fff', ' stroke="#5E3A18" stroke-width="2"') + florM(162, 116, 8) + D('M176 124L190 104', 0, '#FFB54A', 5) + piezas(108, 153, [['lee', 'l'], ['y', 'r'], ['dibuja', 'l']], 16);
+      if (k === 1) return busito(54, 84, .86) + T(114, 92, 'o', 34, '#FFD21A') + corredor(168, 82, .84) + piezas(108, 151, [['bus', 'l'], ['o', 'r'], ['caminas', 'l']], 17);
+      if (k === 2) return nubeA(52, 52, 1.1) + nubeA(170, 50, 1) + gotas(108, 54, [[-82, 14], [-62, 26], [-44, 12], [-70, 50], [50, 14], [70, 26], [88, 12], [80, 50]]) + persona(108, 104, .56, 1, a) + D('M138 122V66', 0, '#8A5A2E', 4) + D('M80 70C84 32 160 32 166 70Q152 60 138 70Q123 60 109 70Q94 60 80 70Z', '#E33B3B', '#7A1420', 2) + piezas(108, 153, [['llueve', 'l'], ['pero', 'r'], ['salgo', 'l']], 15.5);
+      if (k === 3) return persona(108, 96, .68, 1, c) + globo(12, 40, 62, 36, 84, 86, '#FFD21A', []) + T(43, 64, 'hola', 19, '#0E1024') + globo(142, 40, 62, 36, 132, 86, '#5CCBFF', []) + T(173, 64, 'hello', 19, '#0E1024') + piezas(108, 153, [['es decir', 'r'], ['dos lenguas', 'l']], 14.5);
+      return libro(50, 88, .95, ['A', 'z']) + flecha('M94 84H118', '#FFB54A') + punta(124, 84, 0, '#FFB54A') + birrete(170, 80, .95) + piezas(108, 151, [['estudió', 'l'], ['así que', 'r'], ['ingresó', 'l']], 13);
+    });
+    return svg(s + [0, 1, 2, 3, 4].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 20 + Math.floor(k / 2) * 182); }).join(''), 548, 'Lee y dibuja; bus o caminas; llueve, pero salgo; es decir, dos lenguas; estudió, así que ingresó');
+  };
+  // 1 sustantiva · 2 adjetiva · 3 adverbial
+  LAM.subordinadas = function (N) {
+    var a = { p: 'a', h: 'a', r: 'b' }, b = { f: 1, p: 'b', h: 'b', r: 'a' };
+    var s = cmDefs() + paneles(3, 176, [OP[4], OP[5], OP[3]], function (k) {
+      if (k === 0) return persona(50, 88, .72, 1, b) + globo(104, 44, 92, 50, 82, 88, '#fff', []) + T(150, 78, 'eso', 30, '#4A2C78') + piezas(108, 150, [['sé', 'l'], ['que vendrás', 'r']], 16.5);
+      if (k === 1) return perro(78, 84, 1.02) + ondas(122, 80, 4, 17, LI, 1) + piezas(108, 151, [['perro', 'l'], ['que ladra', 'r']], 17);
+      return tazon(62, 88, .95) + R(142, 38, 52, 88, 3, '#0B0E1C', ' stroke="#8A5A2E" stroke-width="5"') + persona(168, 88, .5, -1, a) + piezas(108, 151, [['comemos', 'l'], ['cuando llegas', 'r']], 13);
+    });
+    return svg(s + [0, 1, 2].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 20 + Math.floor(k / 2) * 182); }).join(''), 366, 'Sé que vendrás, el perro que ladra y comemos cuando llegas');
+  };
+  LAM.oracionpartes = function () {
+    var a = { p: 'a', h: 'a', r: 'b' }, b = { f: 1, p: 'b', h: 'b', r: 'a' };
+    return svg(cmDefs() + orgFondo(230, '#14506B', '#081C2C', 'op') + D('M20 132H420', 0, '#7BE03A', 5) + persona(70, 84, .62, 1, a) + persona(128, 84, .62, -1, b) + casco(270, 112, 1.25) + arbolS(360, 86, 1.1) + D('M176 100C200 78 230 80 250 100', 0, '#FFD21A', 3, ' stroke-dasharray="6 6"') + piezas(100, 164, [['los niños', 'd']], 19) + piezas(300, 164, [['juegan en el parque', 'r']], 17) + T(100, 212, 'sujeto', 20, '#5CCBFF') + T(300, 212, 'predicado', 20, '#9BE22D'), 230, 'Los niños, sujeto; juegan en el parque, predicado');
+  };
+  LAM.arbolsint = function () {
+    return svg(orgFondo(262, '#4A2C78', '#150C26', 'as') + D('M220 56L116 92M220 56L324 92M116 122L68 158M116 122L156 158M324 122L276 158M324 122L372 158', 0, '#8B99BC', 3) + piezas(220, 38, [['oración', 'i']], 19) + piezas(116, 106, [['s. nominal', 'd']], 16.5) + piezas(324, 106, [['s. verbal', 'r']], 16.5) + piezas(56, 176, [['mi', 'l']], 19) + piezas(154, 176, [['gato', 'd']], 19) + piezas(262, 176, [['come', 'r']], 19) + piezas(376, 176, [['pescado', 'l']], 19) + D('M154 200V214M262 200V214', 0, '#FFB54A', 3) + T(154, 234, 'núcleo', 18, '#FFB54A') + T(262, 234, 'núcleo', 18, '#FFB54A'), 262, 'Mi gato come pescado: sintagma nominal con núcleo gato y sintagma verbal con núcleo come');
+  };
+  LAM.concuerdasv = function () {
+    return svg(orgFondo(210, '#23551F', '#0A180A', 'cs') + D('M220 24V186', 0, '#8B99BC', 2, ' stroke-dasharray="6 6"') + ave(110, 62, 1.7, '#FFD21A', 1) + ave(290, 48, 1.05, '#5CCBFF', 1) + ave(370, 60, 1.05, '#FF8DBB', 1) + ave(312, 90, 1.05, '#FFB54A', 1) + piezas(110, 134, [['el ave', 'd'], ['vuela', 'r']], 18) + piezas(330, 134, [['las aves', 'd'], ['vuelan', 'r']], 16.5) + T(110, 186, 'singular', 18, '#5CCBFF') + T(330, 186, 'plural', 18, '#FF8DBB'), 210, 'El ave vuela; las aves vuelan: el verbo concuerda con el sujeto');
+  };
+  LAM.dospredicados = function () {
+    return svg(cmDefs() + orgFondo(236, '#6B2348', '#1D0A16', 'dp') + D('M220 24V212', 0, '#8B99BC', 2, ' stroke-dasharray="6 6"') + tazon(110, 72, 1.2) + persona(300, 82, .8, 1, { f: 1, p: 'b', h: 'b', r: 'a' }) + tazon(374, 98, .75) + piezas(110, 158, [['la sopa', 'o'], ['está', 'i'], ['caliente', 'r']], 14) + piezas(330, 158, [['Ana', 'o'], ['toma', 'r'], ['sopa', 'd']], 16) + T(110, 208, 'nominal: cómo es', 17, '#FFB54A') + T(330, 208, 'verbal: qué hace', 17, '#9BE22D'), 236, 'La sopa está caliente, predicado nominal; Ana toma sopa, predicado verbal');
+  };
+  LAM.puntofinal = function () {
+    return svg(orgFondo(190, '#6B4212', '#1E1206', 'pu') + piezas(200, 66, [['mañana', 'o'], ['viajaremos', 'r']], 24) + C(378, 80, 10, '#FF3B6B', ' stroke="#0E1024" stroke-width="2" class="pulso"') + D('M250 96V122', 0, '#9BE22D', 3) + D('M378 98V122', 0, '#FF8DBB', 3) + T(228, 146, 'verbo conjugado', 18, '#9BE22D') + T(378, 146, 'punto', 18, '#FF8DBB'), 190, 'Mañana viajaremos: verbo conjugado y punto final');
+  };
+  LAM.vocativo = function () {
+    var a = { p: 'a', h: 'a', r: 'b' }, b = { f: 1, p: 'b', h: 'b', r: 'a' }, c = { m: 1, p: 'b', h: 'c', r: 'c' };
+    return svg(cmDefs() + orgFondo(250, '#14506B', '#081C2C', 'vo') + persona(62, 92, .9, 1, c) + ondas(108, 88, 4, 17, LI, 1) + persona(214, 92, .9, -1, a) + R(312, 24, 96, 138, 4, '#0B0E1C', ' stroke="#8A5A2E" stroke-width="7"') + persona(360, 100, .8, -1, b) + piezas(214, 188, [['Luis,', 'f']], 20) + piezas(346, 188, [['tu mamá', 'd'], ['llegó', 'r']], 16) + T(214, 236, 'vocativo', 18, '#FF8DBB') + T(300, 236, 'sujeto', 18, '#5CCBFF') + T(390, 236, 'verbo', 18, '#9BE22D'), 250, 'Luis, tu mamá llegó: Luis es vocativo y tu mamá es el sujeto');
+  };
+  LAM.atriblo = function () {
+    return svg(cmDefs() + orgFondo(226, '#23551F', '#0A180A', 'al') + persona(72, 92, 1, 1, { f: 1, p: 'b', h: 'b', r: 'a' }) + D('M46 122C48 150 58 160 72 160C86 160 96 150 98 122', 0, '#C9D3EE', 4.5) + C(72, 162, 9, '#C9D3EE', ' stroke="#0E1024" stroke-width="2"') + piezas(282, 60, [['Ana', 'l'], ['es', 'o'], ['doctora', 'r']], 20) + flecha('M330 86C330 106 300 108 288 122', '#FFB54A') + punta(284, 128, 125, '#FFB54A') + piezas(282, 158, [['Ana', 'l'], ['lo', 'r'], ['es', 'o']], 22), 226, 'Ana es doctora; Ana lo es');
+  };
+  LAM.cambiaye = function () {
+    return svg(orgFondo(220, '#6B2348', '#1D0A16', 'ye') + piezas(220, 48, [['padre', 'l'], ['e', 'r'], ['hijo', 'l']], 24) + T(220, 94, 'y cambia a e', 18, '#9BE22D') + D('M30 110H410', 0, '#8B99BC', 2, ' stroke-dasharray="6 6"') + piezas(220, 150, [['siete', 'l'], ['u', 'd'], ['ocho', 'l']], 24) + T(220, 198, 'o cambia a u', 18, '#5CCBFF'), 220, 'Padre e hijo; siete u ocho');
+  };
+  LAM.pruebasub = function () {
+    return svg(orgFondo(220, '#4A2C78', '#150C26', 'ps') + [['eso', 'r', 'sustantiva', '#9BE22D'], ['el cual', 'd', 'adjetiva', '#5CCBFF'], ['¿cuándo?', 'f', 'adverbial', '#FF8DBB']].map(function (p, i) { var y = 44 + i * 66; return piezas(110, y, [[p[0], p[1]]], 21) + flecha('M186 ' + y + 'H236', '#FFB54A') + punta(244, y, 0, '#FFB54A') + T(334, y + 8, p[2], 23, p[3]); }).join(''), 220, 'Si se cambia por eso, sustantiva; por el cual, adjetiva; si responde a cuándo, adverbial');
+  };
   LAM.redes.icono = function (n) { return '<svg viewBox="-30 -30 60 60" aria-hidden="true">' + iconoRed(n, 0, 0, 1) + '</svg>'; };
   window.MCLaminas = LAM;
 })();
