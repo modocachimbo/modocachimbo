@@ -37,7 +37,7 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
 [LÍNEA] Título             → línea de tiempo: 1532 | hecho. Con detalle: 2004 | Facebook | facebook | ejemplo corto, y debajo viñetas con - (íconos: linkedin, facebook, youtube, x, whatsapp, instagram, pinterest, snapchat, twitch, telegram, discord, tiktok)
   En vez del ícono puede ir la foto del personaje: assets/img/<curso>/autores/x.webp (dos: «a.webp + b.webp») y una línea FOTOS: créditos
 [LÁMINA] planta · Título    → dibujo grande con sus partes señaladas; una por línea: Nombre | explicación (los nombres salen en el dibujo; dibujos en assets/teoria-laminas.js)
-  [LÁMINA: zigzag] nombre → una card por parte, con su dibujo a un lado y al otro (láminas de paneles en 2 columnas: ciencias, caracteres, funciones, variedades, acentos, vocalicas, diacritica, casostilde, mayus, homofonas, comas, puntos, dobles, morfemas, afijos, formacion, otrosproc, tiposigno, propsigno, denota, clasesnom, formanom, generonom, clasesadj, gradosadj, determinat, numerales, personasgram, usosse, clasespron, relaint, accidverbo, modosverbo, verboides, clasesverbo, conjugverbo, actitudhab, partessujeto, complverbo, coordinadas, subordinadas, prefgriegos, sufgriegos, preflatinos, elemlatinos, clasesin, clasesant, homografas, paronimas, nivelesleer, intenciones, sentidoctx, incompat, contenidotx, ubicaidea, argumentos, discontinuos)
+  [LÁMINA: zigzag] nombre → una card por parte, con su dibujo a un lado y al otro (láminas de paneles en 2 columnas: ciencias, caracteres, funciones, variedades, acentos, vocalicas, diacritica, casostilde, mayus, homofonas, comas, puntos, dobles, morfemas, afijos, formacion, otrosproc, tiposigno, propsigno, denota, clasesnom, formanom, generonom, clasesadj, gradosadj, determinat, numerales, personasgram, usosse, clasespron, relaint, accidverbo, modosverbo, verboides, clasesverbo, conjugverbo, actitudhab, partessujeto, complverbo, coordinadas, subordinadas, prefgriegos, sufgriegos, preflatinos, elemlatinos, clasesin, clasesant, homografas, paronimas, nivelesleer, intenciones, sentidoctx, incompat, contenidotx, ubicaidea, argumentos, discontinuos, preguntasin, clasesinx, distractores, clasesantx, criteriosant, trampasant, clasesserie, criteriosexc, criterioselim, trampaselim, relana1, relana2, trampasana, relconcept, epicasmay, liricasmay, dramasmay, simet, figrepite, partesodisea, tragicos, trescantares, tresreinos, tragshakes, rimastemas, ismosz, tecnicasz, ascmist, salidasq, nivolasz, librosl, trilogiar, huevosz, renacol, melgarz, pradaz, vallejoz)
     El tamaño en PC se elige solo según el texto: 3 partes van en fila; con texto corto (hasta unas 104 letras por parte) van dos por fila; con texto largo, una por fila con el dibujo chico.
     Con ejemplos (mejor si compara usos): Nombre | ==Tú==: la persona. > ==Tú== lees. / ==Tu==: de quién es. > ==Tu== libro. («/» separa usos; «>» abre la oración)
 [MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto) | grupo · detalle
@@ -46,7 +46,7 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
 [EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
 [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato. Foto opcional: FOTO: assets/img/<curso>/autores/nombre.webp | crédito (solo licencia libre)
 [CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: …
-[TEXTO] Título · autor     → fragmento para leer, con ==resaltado==
+[TEXTO] Título · autor     → fragmento para leer, con ==resaltado==; si es un poema, termina cada verso con « /» y sale uno por línea
 [CASO] Título              → caso clínico o de la vida real: la historia; PREGUNTA: … (se piensa) y luego RESPUESTA: … con viñetas «- » (se destapa)
 [ABIERTA] Pregunta         → pregunta para escribir la respuesta (se guarda en el equipo del alumno): PISTA: … (opcional), RESPUESTA: … (modelo, se destapa) y «- » lo que debe tener la respuesta
 [VF]                       → una por línea: V: enunciado | por qué  (o F:)
@@ -226,11 +226,48 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `contenidotx`: Científico, Humanístico, Literario, Filosófico
 - `ubicaidea`: Analizante, Sintetizante, Encuadrado, Sintetizante-analizante, Paralelo
 - `argumentos`: De autoridad, De datos, De ejemplo, De analogía
+- `preguntasin`: Por definición, Palabra sola, En contexto
+- `clasesinx`: Total, Parcial, De grado, Sintáctica
+- `distractores`: El contrario, El parecido, De otra categoría, Del mismo tema, De otro grado
+- `clasesantx`: Gradual, Complementaria, Recíproca, Por prefijo
+- `criteriosant`: Misma categoría, Mismo rasgo, Mayor oposición
+- `trampasant`: El sinónimo, El parecido, El tibio, Otra categoría
+- `clasesserie`: Sinónimos, Contrarios, Del mismo grupo, Parte y todo, Causa y efecto, En orden
+- `criteriosexc`: Por sinonimia, Por grupo, Por afinidad, Por las partes, Por causa, Por el rasgo exacto
+- `criterioselim`: Disociación, Redundancia, Contradicción
+- `trampaselim`: La muy general, La muy particular, La que repite palabras, La que opina
+- `relana1`: Sinonimia, Antonimia, Intensidad, Especie y género, Parte y todo, Elemento y conjunto
+- `relana2`: Causa y efecto, Agente e instrumento, Agente y lugar, Materia y producto, Instrumento y función, Objeto y característica
+- `trampasana`: El orden al revés, El mismo tema, La relación amplia, Otra categoría
+- `relconcept`: Inclusión necesaria, Inclusión posible, Complementarios, Equivalentes
+- `rimastemas`: La poesía, El amor ilusionado, El desengaño, La soledad y la muerte
+- `ismosz`: Futurismo, Cubismo, Dadaísmo, Expresionismo, Surrealismo, Creacionismo
+- `tecnicasz`: Monólogo interior, Ruptura del tiempo, Perspectiva múltiple, Dato escondido
+- `tragshakes`: Otelo, Macbeth, El rey Lear, Julio César
+- `partesodisea`: Telemaquia, Aventuras, Venganza
+- `tragicos`: Esquilo, Sófocles, Eurípides
+- `trescantares`: Destierro, Bodas, Afrenta de Corpes
+- `tresreinos`: Infierno, Purgatorio, Paraíso
+- `epicasmay`: Epopeya, Cantar de gesta, Poema épico
+- `liricasmay`: Oda, Elegía, Égloga
+- `dramasmay`: Tragedia, Comedia, Drama
+- `simet`: Símil, Metáfora impura, Metáfora pura
+- `figrepite`: Anáfora, Polisíndeton, Aliteración
+- `nivolasz`: Niebla, Abel Sánchez, La tía Tula, San Manuel Bueno, mártir
+- `librosl`: Romancero gitano, Poeta en Nueva York, Llanto por Ignacio Sánchez Mejías
+- `trilogiar`: Bodas de sangre, Yerma, La casa de Bernarda Alba
+- `huevosz`: Huevo de oro, Huevo de plata, Huevo de cobre
+- `renacol`: Amarilis, Clarinda, Fray Diego de Hojeda
+- `melgarz`: Yaravíes, Odas y elegías, Carta a Silvia, Fábulas
+- `pradaz`: Contra la herencia colonial, A favor del indio, Por la ciencia y los jóvenes
+- `vallejoz`: Modernista y posmodernista, Vanguardista, Social y humana
+- `ascmist`: Ascética, Mística
+- `salidasq`: Primera salida, Segunda salida, Tercera salida
 - `discontinuos`: Lista, Tabla, Gráfico, Mapa, Infografía, Aviso
 - `cuerpogriego` (rejilla, con título): Cefalo-, Oftalmo-, Rino-, Cardio-, Hepato-, Gastro-, Nefro-, Podo-
 
 ## Figuras que ya existen (`[FIGURA] nombre`)
-`peroxisoma`, `escalaviral`, `pruebavih`, `endospora`, `bacteutil`, `zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `publico`, `vocales`, `preguntas`, `letrasbv`, `letrasgj`, `letrash`, `letrasz`, `letrasll`, `familiaflor`, `verbopartes`, `cambiano`, `triangulosig`, `nofumar`, `dosplanos`, `transito`, `nucleosn`, `plurales`, `funcionadj`, `posadj`, `concordadj`, `distancias`, `detpron`, `reemplaza`, `cliticos`, `lelola`, `tiemposverbo`, `vozverbo`, `partesperif`, `lineaverbo` (vertical), `oracionpartes`, `arbolsint`, `concuerdasv`, `dospredicados`, `puntofinal`, `vocativo`, `atriblo`, `cambiaye`, `pruebasub`, `origenesp`, `lexicopartes`, `numciclos`, `hipotrampa`, `modusop`, `relsem`, `hiperflor`, `holobici`, `hojapoli`, `arboltexto`, `sombreros`, `pistas`, `extrapola`, `subrayado`, `titulojusto`, `temajusto`, `explimpli`, `cantidades`, `verbosinf`, `ratonera`, `tresojos`, `lineacuento`, `retratogato`, `trespisos`, `pasosreceta`, `dosglobos`, `mesatesis`, `discrepa`, `carastono`, `ejetrampa`, `textomarcado`, `respuestapasos`, `parrafoarg`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
+`peroxisoma`, `escalaviral`, `pruebavih`, `endospora`, `bacteutil`, `zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `publico`, `vocales`, `preguntas`, `letrasbv`, `letrasgj`, `letrash`, `letrasz`, `letrasll`, `familiaflor`, `verbopartes`, `cambiano`, `triangulosig`, `nofumar`, `dosplanos`, `transito`, `nucleosn`, `plurales`, `funcionadj`, `posadj`, `concordadj`, `distancias`, `detpron`, `reemplaza`, `cliticos`, `lelola`, `tiemposverbo`, `vozverbo`, `partesperif`, `lineaverbo` (vertical), `oracionpartes`, `arbolsint`, `concuerdasv`, `dospredicados`, `puntofinal`, `vocativo`, `atriblo`, `cambiaye`, `pruebasub`, `origenesp`, `lexicopartes`, `numciclos`, `hipotrampa`, `modusop`, `relsem`, `hiperflor`, `holobici`, `hojapoli`, `arboltexto`, `sombreros`, `pistas`, `extrapola`, `subrayado`, `titulojusto`, `temajusto`, `explimpli`, `cantidades`, `verbosinf`, `ratonera`, `tresojos`, `lineacuento`, `retratogato`, `trespisos`, `pasosreceta`, `dosglobos`, `mesatesis`, `discrepa`, `carastono`, `ejetrampa`, `textomarcado`, `respuestapasos`, `parrafoarg`, `tecnicasnn`, `ciudadfig`, `indigenafig`, `pacofig`, `trilcefig`, `posmoderno`, `temaschoc`, `modernope`, `realismope`, `rasgospalma`, `tradicionfig`, `rasgosromp`, `romperu`, `catitafig`, `rasgoscost`, `costumfig`, `emancipa`, `trescolonia`, `garcimundo`, `coplafig`, `cronicafig`, `tesisoll`, `ollantafig`, `mitoley`, `rasgosinca`, `oralidad`, `conflictol`, `simblorca`, `rasgosv`, `unionv`, `simbmachado`, `nivolafig`, `rasgosn`, `desastren`, `suenofig`, `comedianueva`, `temasbarr`, `barrocofig`, `quijsancho`, `amoslaz`, `picarofig`, `tiposnov`, `italiaespana`, `puentexv`, `dossiglos`, `icebergfig`, `dignidad`, `viejomar`, `rompec`, `temaskafka`, `samsafig`, `caligrama`, `simbfig`, `rasgosvang`, `causasvang`, `vangfig`, `temascrimen`, `raskofig`, `bovarismo`, `burguesfig`, `emmafig`, `naturalupa`, `rasgosreal`, `espejoreal`, `leyendasfig`, `romespana`, `otrosrom`, `faustofig`, `rasgosrom`, `sturm`, `romneo`, `fabulasfig`, `siforzado`, `tresunidades`, `lineaneo`, `serono`, `veronafig`, `arquetipos`, `petrarquismo`, `tresitalia`, `rasgosren`, `teoantropo`, `tresnum`, `donnangel`, `rasgosmed`, `medievalfig`, `eneasfig`, `romacopia`, `ciegove`, `teatrogr`, `itacafig`, `rutaodiseo`, `rasgosclas`, `clasicocar`, `figmueve`, `ideajuego`, `metosin`, `figmapa`, `dramasmen`, `escenario`, `medidaverso`, `liricasmen`, `lirafig`, `epicasmen`, `elemnarr`, `tresvoces`, `artepalabra`, `escaleraconc`, `abuelobaston`, `pruebasin`, `tiposimplicada`, `remolinoimp`, `dosmiradas`, `cajaconcepto`, `horvertana`, `gatollanta`, `ordenana`, `cogenericosana`, `estructuraana`, `puenteana`, `cualquieraposicion`, `tapaoracion`, `cadenapistas`, `dosrepetidas`, `temaenfoque`, `partesoracion`, `tijeraoracion`, `textoserie`, `nivelexc`, `formatosexc`, `intrusoexc`, `tresformas`, `afinaregla`, `ordenserie`, `reglaserie`, `trenserie`, `pareslibro`, `pistapero`, `ligeroctx`, `tachados`, `lineadistancia`, `escalatemp`, `dosformas`, `signocontrario`, `dosextremos`, `calmafuego`, `familiasin`, `piezapalabra`, `lupapista`, `pesadoctx`, `termogrado`, `partespreg`, `balanzasin`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`
