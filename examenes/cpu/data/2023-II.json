@@ -36,27 +36,27 @@
     "asignatura": "Lenguaje",
     "tema": "Gramática y ortografía",
     "topic": "Lenguaje · 2023-II",
-    "text": "Al decir: nadie puede ingresar ahí, so pena de ser multado por la policía.\nLos verboides en orden son:",
+    "text": "En la oración «Para aprobar el examen, Rosa siguió repasando el tema explicado en clase», los verboides en orden son:",
     "options": [
       {
         "letter": "A",
-        "text": "Infinitivo – gerundio"
+        "text": "Gerundio – infinitivo – participio"
       },
       {
         "letter": "B",
-        "text": "Participio – participio"
+        "text": "Infinitivo – participio – gerundio"
       },
       {
         "letter": "C",
-        "text": "Infinitivo – participio"
+        "text": "Participio – gerundio – infinitivo"
       },
       {
         "letter": "D",
-        "text": "Participio – gerundio"
+        "text": "Infinitivo – gerundio – participio"
       },
       {
         "letter": "E",
-        "text": "Gerundio – participio"
+        "text": "Gerundio – participio – infinitivo"
       }
     ],
     "correct": 3
