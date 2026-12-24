@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900;1000&family=Barlow+Condensed:ital,wght@1,800;1,900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" media="print" onload="this.media='all'">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/mhchem.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="document.dispatchEvent(new Event('mc:katex'))"></script>
 <style>
 /* Teoría interactiva de CPU: lee <curso>/teoria/<código>.json (se escribe en Panel → Teoría).
@@ -360,8 +361,15 @@ html[data-modo="claro"] .tlv::before{background:#E2E4E8}html[data-modo="claro"] 
 .pista{display:flex;gap:10px;align-items:center;background:rgba(255,95,162,.08);border:2px solid rgba(255,95,162,.35);border-radius:16px;padding:10px 12px;margin-bottom:14px;font-size:13.5px}
 .pista img{width:48px;flex:none}
 .pista .l{color:var(--rosa)}
-.formula{margin-top:10px;background:#100C22;border-radius:14px;padding:14px 12px;text-align:center;font:1000 22px Nunito;color:var(--lima);overflow-x:auto}
-.formula small{display:block;font:800 12.5px Nunito;color:var(--dim);margin-top:6px}
+/* Fórmula: la ecuación grande, cada letra con su color (\va…\vf) y la tabla «Donde» */
+.formula{margin-top:10px;background:radial-gradient(120% 140% at 50% 0,#2A2160,#100C22 70%);border:2px solid rgba(198,224,0,.35);border-radius:16px;padding:16px 12px;text-align:center;font:1000 22px Nunito;color:var(--lima)}
+.fo{display:grid;gap:10px;justify-content:center;grid-template-columns:minmax(0,auto)}.fo>div{overflow-x:auto;overflow-y:hidden;padding:4px 2px}.fo .katex{font-size:1.4em}.fo .katex-display{margin:0}
+.fo.va{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}.fo.va>div{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 8px}.fo.va .katex{font-size:1.2em}
+.formula small{display:block;font:800 13px/1.4 Nunito;color:var(--dim);margin-top:6px}
+.fo-d{display:grid;gap:6px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+.fo-d>div{display:flex;align-items:center;gap:10px;background:var(--s2);border-radius:12px;padding:7px 11px;font-size:15px;font-weight:800;line-height:1.3}
+.fo-d i{flex:none;min-width:34px;text-align:center;font-style:normal;font-size:19px;color:var(--lima)}.fo-d .katex{white-space:nowrap}.fo-d>div>span{flex:1;min-width:0;overflow-wrap:normal}.fo-d u{flex:none;max-width:45%;text-decoration:none;font-size:13px;color:var(--dim);background:rgba(255,255,255,.08);border-radius:8px;padding:2px 8px}
+.va-a{color:#FFC93C}.va-b{color:#5CC8FF}.va-c{color:#FF8FBE}.va-d{color:#8BE04E}.va-e{color:#C9A6FF}.va-f{color:#FF9F5A}
 .blk p+p{margin-top:10px}
 .pasos-l{display:grid;gap:8px;margin-top:6px;counter-reset:p}
 .pasos-l div{display:flex;gap:10px;align-items:flex-start;background:var(--s2);border:2px solid var(--b);border-radius:14px;padding:9px 11px;font-size:14.5px}
@@ -436,7 +444,9 @@ html[data-modo="claro"] .raiz{color:#fff}
 html[data-modo="claro"] .ramas::before,html[data-modo="claro"] .linea::before{background:#E2E4E8}
 html[data-modo="claro"] .t th{color:#fff}html[data-modo="claro"] .t td{color:#13322C}
 html[data-modo="claro"] .mne span{color:#13322C}
-html[data-modo="claro"] .formula{background:#EAF7EC;color:#0F7A1F}
+html[data-modo="claro"] .formula{background:radial-gradient(120% 140% at 50% 0,#F4FCF1,#E3F4E6);border-color:#A9DDB1;color:#0F5C1B}
+html[data-modo="claro"] .fo.va>div{background:#fff}html[data-modo="claro"] .fo-d>div{background:#F6F7F9}html[data-modo="claro"] .fo-d i{color:#0F7A1F}html[data-modo="claro"] .fo-d u{background:#E6EDE9;color:#3E504B}
+html[data-modo="claro"] .va-a{color:#B45F00}html[data-modo="claro"] .va-b{color:#0A6FB0}html[data-modo="claro"] .va-c{color:#C2256B}html[data-modo="claro"] .va-d{color:#2E7D0B}html[data-modo="claro"] .va-e{color:#7B3FBF}html[data-modo="claro"] .va-f{color:#C2410C}
 html[data-modo="claro"] .fig,html[data-modo="claro"] .duo .fig{background:#13322C}
 html[data-modo="claro"] .pie{color:#5B6B67}
 html[data-modo="claro"] .duo{background:#fff;border-color:#E2E4E8;border-bottom-color:#D3D8DE}
@@ -546,7 +556,7 @@ html[data-modo="claro"] .abi{background:#FFF9EF;border-color:#F5DDB4;border-bott
 html[data-modo="claro"] .ops li{background:#fff;border-color:#CFE6F7;color:#13322C}
 .ejr-p{display:grid;gap:8px;margin-top:10px}.ejr-p>div{display:flex;gap:10px;align-items:flex-start;animation:sube .3s ease}
 .ejr-p i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font:1000 13px Nunito}
-.ejr-p span{font-size:15px;color:var(--dim)}.ejr-p b{display:block;color:var(--t);font-size:18px;margin-top:2px}
+.ejr-p>div>span{flex:1;min-width:0;font-size:15px;color:var(--dim)}.ejr-p b .katex{font-size:1.15em}.ejr-p b{display:block;color:var(--t);font-size:18px;margin-top:2px}
 .ejr-r{margin-top:10px;background:rgba(88,204,2,.14);border:2px solid var(--verde);border-radius:14px;padding:10px 13px;font-size:16px;animation:sube .3s ease}
 .ejr-b{display:block;width:100%;margin-top:12px;padding:12px;border-radius:14px;background:var(--azul);color:#fff;font:1000 14px Nunito;text-transform:uppercase;border-bottom:4px solid #0A6FB0}
 .fic{display:flex;gap:14px;align-items:center}.fic-a{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:1000 24px Nunito;color:#fff;background:linear-gradient(160deg,var(--mor),#5B32B8);border:3px solid #C6A6FF;overflow:hidden}.fic-a.con{width:92px;height:92px}.fic-a>*{grid-area:1/1}.fic-a img{width:100%;height:100%;object-fit:cover;display:block}.fic-c{color:var(--dim);font-size:11.5px;margin-top:8px}html[data-modo="claro"] .fic-c{color:#5B6B67}
@@ -582,7 +592,7 @@ html[data-modo="claro"] .nemo{background:#FFF0F7;border-color:#FFC4DE;border-bot
 html[data-modo="claro"] .nm,html[data-modo="claro"] .ejr-q,html[data-modo="claro"] .fic-d>div,html[data-modo="claro"] .cau-l span{background:#fff;color:#13322C}
 html[data-modo="claro"] .nm{border-color:#F3D3E1}html[data-modo="claro"] .ejr-q{background:#EAF5FD}html[data-modo="claro"] .fic-d>div,html[data-modo="claro"] .cau-l span{background:#F6F7F9}
 html[data-modo="claro"] .nm em{color:color-mix(in srgb,var(--c) 62%,#13322C)}
-html[data-modo="claro"] .nm small,html[data-modo="claro"] .ejr-p span,html[data-modo="claro"] .fic small,html[data-modo="claro"] .txo-a{color:#5B6B67}
+html[data-modo="claro"] .nm small,html[data-modo="claro"] .ejr-p>div>span,html[data-modo="claro"] .fic small,html[data-modo="claro"] .txo-a{color:#5B6B67}
 html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{color:#0F7A1F}html[data-modo="claro"] .cau-l small{color:color-mix(in srgb,var(--c) 70%,#13322C)}html[data-modo="claro"] .cau-h{background:#16A82B;color:#fff;border-bottom-color:#0F7A1F}
 /* final de la teoría: una tarjeta con el botón principal arriba y los otros dos en fila; verde con letra blanca en ambos modos */
 .fin{margin-top:10px;padding:20px 22px 24px;border-radius:24px;background:#171226;border:2px solid #322B52;border-bottom-width:5px}
@@ -598,7 +608,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=43"></script>
+<script src="assets/teoria.js?v=44"></script>
 <script src="assets/teoria-laminas.js?v=59"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1071,7 +1081,11 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (b.tipo === 'ojo') return '<div class="blk ojo">' + et('!', 'Ojo, cae en el examen') + pars(b.parrafos) + '</div>';
     if (b.tipo === 'dato') return '<div class="blk dato">' + et('i', '¿Sabías que…?') + pars(b.parrafos) + '</div>';
     if (b.tipo === 'concepto') return '<div class="blk">' + (b.foto ? '<div class="cfo"><img src="' + esc(b.foto) + '" alt="" onerror="this.remove()">' + et(n, b.titulo) + '</div>' : et(n, b.titulo)) + pars(b.parrafos) + (b.credito ? '<div class="fic-c">Foto: ' + tx(b.credito) + '</div>' : '') + '</div>';
-    if (b.tipo === 'formula') return '<div class="blk">' + et(n, 'Fórmula') + '<div class="formula">' + tx(b.f) + (b.nota ? '<small>' + tx(b.nota) + '</small>' : '') + '</div></div>';
+    if (b.tipo === 'formula') {
+      var fos = b.formulas.map(function (x) { return '<div>' + tx(x.f.replace(/^\$([^$]+)\$$/, '$$$$$1$$$$')) + (x.d ? '<small>' + tx(x.d) + '</small>' : '') + '</div>'; }).join('');
+      return '<div class="blk">' + et(n, b.titulo || (b.formulas.length > 1 ? 'Fórmulas' : 'Fórmula')) + '<div class="formula"><div class="fo' + (b.formulas.length > 1 ? ' va' : '') + '">' + fos + '</div>' + (b.nota ? '<small>' + tx(b.nota) + '</small>' : '') + '</div>' +
+        (b.donde.length ? '<div class="fo-d">' + b.donde.map(function (x) { return '<div><i>' + tx(x.s) + '</i><span>' + tx(x.q) + '</span>' + (x.u ? '<u>' + tx(x.u) + '</u>' : '') + '</div>'; }).join('') + '</div>' : '') + '</div>';
+    }
     if (b.tipo === 'tarjetas') return '<div class="blk">' + et(n, b.titulo || 'Recuerda') + '<div class="tjs n' + b.items.length + '">' + b.items.map(function (t, k) { return '<div class="tj" style="--c:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.12 * k) + 's"><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + conEj(t.d) + '</small>' : '') + '</div>'; }).join('') + '</div></div>';
     if (b.tipo === 'arbol') return '<div class="blk">' + et(n, 'Clasificación') + '<div class="arbol"><span class="raiz">' + tx(b.raiz) + '</span><div class="ramas n' + b.items.length + '">' + b.items.map(function (t, k) { return '<div class="tj" style="--c:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.5 + .15 * k) + 's"><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + tx(t.d) + '</small>' : '') + '</div>'; }).join('') + '</div></div></div>';
     if (b.tipo === 'pasos') return '<div class="blk">' + et(n, b.titulo || 'Paso a paso') + '<div class="pasos-l">' + b.items.map(function (t) { return '<div><span>' + tx(t.d ? t.t + ': ' + t.d : t.t) + '</span></div>'; }).join('') + '</div></div>';
@@ -1227,9 +1241,44 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 
   // ---------- Router ----------
   var vigia = null, mueve = null;
-  function katex(el) {
-    if (window.renderMathInElement) { try { renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch (e) {} }
+  // Opciones de KaTeX (también las usa el PDF): \va…\vf pintan una letra; solo se confía en esas clases
+  function opcKatex(salida) {
+    var m = {}; 'abcdef'.split('').forEach(function (l) { m['\\v' + l] = '\\htmlClass{va-' + l + '}{#1}'; });
+    return { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, strict: false, macros: m, output: salida || 'htmlAndMathml',
+      trust: function (c) { return c.command === '\\htmlClass' && /^va-[a-f]$/.test(c['class']); } };
   }
+  window.MCKatex = opcKatex;
+  function katex(el) {
+    if (window.renderMathInElement) { try { renderMathInElement(el, opcKatex()); } catch (e) {} cabeKatex(el); vigilaKatex(el); }
+  }
+  // Los bloques escondidos miden 0: al aparecer, o al girar el celular, se vuelve a medir
+  var ojoKatex = window.ResizeObserver && new ResizeObserver(function (es) { es.forEach(function (e) { if (e.contentRect.width) cabeKatex(e.target); }); });
+  // La letra de las fórmulas llega después de dibujarlas y es más ancha
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { cabeKatex(document.body); });
+  function vigilaKatex(el) {
+    if (!ojoKatex) return;
+    var v = [];
+    el.querySelectorAll('.katex').forEach(function (k) { var b = k.closest('.blk') || el; if (v.indexOf(b) < 0) { v.push(b); ojoKatex.observe(b); } });
+  }
+  // Una ecuación más ancha que su caja (celular, tarjetas) se achica hasta que entre
+  function cabeKatex(el) {
+    var L = [];
+    el.querySelectorAll('.katex').forEach(function (k) {
+      var c = k.closest('.fo:not(.va)') ? k.closest('.formula') : k.parentElement, w = 0, una = k.closest('.fo');   // en .fo la ecuación va en una sola línea
+      while (c && c !== el && /^(inline|contents)/.test(getComputedStyle(c).display)) c = c.parentElement;
+      k.style.fontSize = '';
+      k.querySelectorAll('.base').forEach(function (b) { var a = b.scrollWidth || b.getBoundingClientRect().width; w = una ? w + a : Math.max(w, a); });
+      if (c && w > 90) L.push({ k: k, c: c, w: w });
+    });
+    L.forEach(function (x) { x.k.style.display = 'none'; });   // sin las ecuaciones, la caja mide lo que de verdad tiene
+    L.forEach(function (x) {
+      var s = getComputedStyle(x.c), f = x.c.closest('tr'); x.W = x.c.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+      if (f) x.W = Math.max(x.W, f.clientWidth / f.children.length - 20);
+    });
+    L.forEach(function (x) { x.k.style.display = ''; });
+    L.forEach(function (x) { if (x.W > 40 && x.w > x.W) x.k.style.fontSize = Math.max(.48, x.W / x.w * .97) * parseFloat(getComputedStyle(x.k).fontSize) + 'px'; });
+  }
+  window.MCKatex.cabe = cabeKatex;
   function mostrar() {
     if (!D) return;
     clearTimeout(relojQ); relojQ = null;
@@ -1363,6 +1412,6 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=25" defer></script>
+<script src="assets/descarga-pdf.js?v=26" defer></script>
 </body>
 </html>
