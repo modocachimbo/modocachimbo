@@ -2836,6 +2836,25 @@
   LAM.partesperif = function () {
     return svg(orgFondo(190, '#23551F', '#0A180A', 'pf') + [[90, 'tengo', 'i', 'auxiliar', 'se conjuga', '#FFB54A'], [208, 'que', 'o', 'enlace', 'une', '#C9D3EE'], [336, 'estudiar', 'r', 'principal', 'da el significado', '#9BE22D']].map(function (p) { return piezas(p[0], 60, [[p[1], p[2]]], 25) + D('M' + p[0] + ' 88V104', 0, p[5], 3) + T(p[0], 128, p[3], 19, p[5]) + T(p[0], 154, p[4], 16, '#8FDBFF'); }).join(''), 190, 'Tengo que estudiar: auxiliar tengo, enlace que y principal estudiar');
   };
+  // Seis tiempos en una línea vertical: cada uno con la escena de su ejemplo
+  LAM.lineaverbo = function () {
+    var a = { p: 'a', h: 'a', r: 'b' }, b = { f: 1, p: 'b', h: 'b', r: 'a' };
+    var esc6 = [
+      R(-34, -28, 68, 56, 0, '#C98A4A') + R(-20, -18, 40, 46, 2, '#5E3A18') + R(-15, -13, 30, 41, 1, '#A9713C') + D('M-34 -28H34V-18Q25 -10 17 -18Q8 -10 0 -18Q-8 -10 -17 -18Q-25 -10 -34 -18Z', '#E33B3B', '#7A1420', 1.2) + R(-26, -4, 52, 17, 3, '#FFF3DC', ' stroke="#5E3A18" stroke-width="1.5"') + T(0, 8.5, 'cerrado', 11.5, '#B3121F'),
+      R(-60, -30, 120, 60, 0, '#8FDBFF') + C(40, -16, 8, '#FFD21A') + D('M-60 2q8 -5 15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0V30H-60Z', '#1CB0F6') + D('M-60 14C-20 8 20 8 60 14V30H-60Z', '#FFE0A0') + persona(-16, 4, .36, 1, a) + casco(24, 14, .75),
+      R(-60, -30, 120, 60, 0, '#6B2348') + persona(-12, 4, .42, 1, b) + D('M10 16L18 4', 0, '#C9D3EE', 4) + C(20, 0, 6, '#8B99BC', ' stroke="#0E1024" stroke-width="1.2"') + D('M38 4V-16L50 -19V0', 0, '#FFD21A', 2.6) + E(35, 5, 4.2, 3.2, '#FFD21A') + E(47, 1, 4.2, 3.2, '#FFD21A'),
+      R(-60, -30, 120, 60, 0, '#23551F') + [['#FF5FA2', 12, -4], ['#FFD21A', -2, 3], ['#1CB0F6', -16, -2]].map(function (l) { return R(-32 + l[2], l[1], 64, 13, 3, l[0], ' stroke="#0E1024" stroke-width="1.5"') + R(-26 + l[2], l[1] + 3.5, 58, 6, 1, '#FFF3DC'); }).join(''),
+      R(-60, -30, 120, 60, 0, '#4A2C78') + C(-8, 0, 23, '#FFF3DC', ' stroke="#FFB54A" stroke-width="3.5"') + D('M-8 -17V-13M-8 17V13M-25 0H-21M9 0H5', 0, '#0E1024', 2) + D('M-8 0V-13M-8 0V9', 0, '#0E1024', 3) + D('M26 2L34 11L48 -10', 0, '#7BE03A', 6),
+      R(-60, -30, 120, 60, 0, '#14506B') + E(0, 0, 52, 26, '#fff') + '<clipPath id="lvC"><ellipse cx="0" cy="0" rx="48" ry="22.5"/></clipPath><g clip-path="url(#lvC)">' + R(-60, -30, 120, 60, 0, '#BDEBFF') + D('M-50 26L-16 -4L-4 6L14 -19L46 26Z', '#4E9A22', '#2C6A10', 1.2) + D('M-50 14H50V30H-50Z', '#7BE03A') + D('M-30 24V14H-18V8H-6V24ZM8 24V12H26V24Z', '#C9B79A', '#6E5A3A', 1.2) + '</g>'
+    ], q = [['habían cerrado', 'antes de otro pasado', '#5CCBFF'], ['jugaba', 'duraba o se repetía', '#5CCBFF'], ['canté', 'ya acabó', '#5CCBFF'], ['he leído', 'llega hasta hoy', '#5CCBFF'], ['habré terminado', 'antes de otro futuro', '#FF8DBB'], ['viajaría', 'solo si se cumple algo', '#FFB54A']];
+    var s = cmDefs() + '<clipPath id="lvP"><rect x="-60" y="-30" width="120" height="60" rx="12"/></clipPath><defs><linearGradient id="lvF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14506B"/><stop offset="1" stop-color="#1D0A2A"/></linearGradient></defs>' + R(2, 2, 366, 516, 16, 'url(#lvF)') + D('M150 24V440', 0, '#FFB54A', 4) + D('M150 440V494', 0, '#FFB54A', 4, ' stroke-dasharray="4 8"') + punta(150, 502, 90, '#FFB54A');
+    s += q.map(function (p, i) {
+      var y = 44 + i * 74 + (i > 3 ? 50 : 0);
+      return G('translate(74 ' + y + ')', '<g clip-path="url(#lvP)">' + esc6[i] + '</g>') + C(150, y, 8, p[2], ' stroke="#0E1024" stroke-width="2"') + piezas(262, y - 9, [[p[0], i === 5 ? 'i' : i > 3 ? 'f' : 'd']], 16.5) + T(262, y + 25, p[1], 14.5, p[2]);
+    }).join('');
+    s += R(12, 304, 346, 30, 9, '#9BE22D', ' stroke="#0E1024" stroke-width="2"') + T(185, 325, 'AHORA', 17, '#0E1024');
+    return '<svg class="alta" viewBox="0 0 370 520" role="img" aria-label="Línea de tiempo: había cerrado, jugaba, canté, he leído, ahora, habré terminado y viajaría"><defs>' + COMUN + '</defs>' + s + '</svg>';
+  };
   LAM.redes.icono = function (n) { return '<svg viewBox="-30 -30 60 60" aria-hidden="true">' + iconoRed(n, 0, 0, 1) + '</svg>'; };
   window.MCLaminas = LAM;
 })();
