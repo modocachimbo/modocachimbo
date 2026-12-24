@@ -388,6 +388,16 @@
     else for (i = 0; i < n; i += 2) r.push([i, i + 1]);
     return r;
   }
+  // Una fórmula más ancha que su caja se achica hasta que entre (en papel no se puede deslizar)
+  function ajustaFormulas(hojas) {
+    [].forEach.call(hojas, function (h) {
+      [].forEach.call(h.querySelectorAll('.fo>div'), function (d) {
+        var k = d.querySelector('.katex'), v = d.querySelector('.katex-display') || d;
+        d.style.overflow = v.style.overflow = 'hidden'; var q = Math.max(d.scrollWidth / (d.clientWidth || 1), v.scrollWidth / (v.clientWidth || 1));
+        if (k && q > 1) k.style.fontSize = Math.floor(parseFloat(getComputedStyle(k).fontSize) / q * 97) / 100 + 'px';
+      });
+    });
+  }
   function generar(doc, op, info, avance, raiz) {
     op = Object.assign({}, op); var modelo = +op.modelo || 1; op.modelo = modelo;
     var ios = /iP(hone|ad|od)|Macintosh.*Version\/.*Safari/.test(navigator.userAgent || ''), A;
@@ -396,7 +406,7 @@
       var R = rr[0]; R.mate = rr[1];
       return Promise.resolve(window.MCAnuncios ? null : js(raiz + 'assets/teoria-anuncios.js?v=3').then(function () { return js(raiz + 'assets/teoria-anuncios-curso.js?v=1'); })).then(function () {
         var l = op.anuncios || MCAnuncios.turno(3, !!doc.reto, !op.regalo, String(doc.ref || '').split('/')[0]); return MCAnuncios.fotos(l, raiz, aDatos).then(function () { return l; });
-      }).then(function (an) { return lienzo(R, M).then(function (l) { l.anuncios = an; return l; }); }).then(function (l) { A = l; armar(doc, op, info, R, M, A); });
+      }).then(function (an) { return lienzo(R, M).then(function (l) { l.anuncios = an; return l; }); }).then(function (l) { A = l; armar(doc, op, info, R, M, A); ajustaFormulas(A.hojas); });
     }).then(function () {
       var PDF = window.jspdf.jsPDF, n = A.hojas.length, ech = modelo !== 3, imgs = [], i = 0;
       var pdf = new PDF({ unit: 'mm', format: 'a4', orientation: ech ? 'l' : 'p', compress: true });
