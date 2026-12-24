@@ -1110,6 +1110,7 @@
   {
     "num": "05",
     "name": "Vanguardismo",
+    "teoria": "lit-vanguardismo",
     "questions": [
       {
         "text": "La metamorfosis se inicia cuando:",
@@ -1629,7 +1630,7 @@
             "text": "II, III y IV"
           }
         ],
-        "correct": 4
+        "correct": 1
       },
       {
         "text": "Marque la alternativa que completa correctamente el siguiente enunciado relacionado con La vida es sueño, de Calderón:\n«En este drama filosófico, el libre albedrío o facultad humana para elegir entre el bien y el mal se plasma cuando ______».",
