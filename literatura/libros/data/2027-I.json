@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Teoría literaria",
+    "teoria": "lit-teoria-literaria",
     "questions": [
       {
         "text": "Por el monte enramado:\nVosotras do este prado\nPaced la yerba y la menuda grama,\nPaces, ovejas mías,\nPues de abril tornan los alegres días. (...)\n¿Qué especie lírica expresa los siguientes versos?",
