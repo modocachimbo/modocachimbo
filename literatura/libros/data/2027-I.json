@@ -1942,6 +1942,7 @@
   {
     "num": "08",
     "name": "Literatura peruana I",
+    "teoria": "lit-peruana-1",
     "questions": [
       {
         "text": "Marque la alternativa que no corresponda a las características de la literatura peruana prehispánica.",
