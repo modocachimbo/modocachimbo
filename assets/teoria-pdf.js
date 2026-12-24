@@ -106,7 +106,7 @@
   var TINTA = { '#C6E000': '#5C6B00', '#FFD86B': '#8F6200', '#8FDBFF': '#0A5C96', '#FF9CA6': '#B3202F', '#D9BFFF': '#6B2FB3', '#FFC87A': '#A65400' };
   var PAPEL = {   // célula eucariota: fondos de citoplasma, agua y ampliaciones, en claro para no gastar tinta
     '#123A5C': '#E3F2FC', '#1E1838': '#F4F0FB', '#3A2608': '#FFF4DC', '#234F2E': '#E4F3DC', '#1B3B22': '#E4F3DC', '#33663A': '#E4F3DC', 'url(#euC)': '#E4F3DC', '#2A1208': '#FFF3EA', '#5A3A1C': '#FFE3CB', 'url(#euMi)': '#FBD9C4',
-    '#123018': '#F1FAEA', '#0F4020': '#CFEBBE', 'url(#euKi)': '#D6EDC4', '#1C1740': '#F1EEFB', '#3E2478': '#E6DAF9', '#4A2A5A': '#F3E6FA'
+    '#123018': '#F1FAEA', '#0F4020': '#CFEBBE', 'url(#euKi)': '#D6EDC4', '#1C1740': '#F1EEFB', '#3E2478': '#E6DAF9', '#4A2A5A': '#F3E6FA', '#0E3C5E': '#CDE9FA', '#123A1C': '#DFF3D2', '#4A2402': '#FFE3CB', '#0A0D21': '#C9D3EE'
   };
   function cada(el, q, f) { Array.prototype.forEach.call(el.querySelectorAll(q), f); }
   function aclarar(s) {
