@@ -1491,7 +1491,7 @@
   };
   // los 7 grupos de Baltimore: del genoma (izquierda) al ARNm (derecha), con el paso intermedio
   LAM.baltimore = function (N) {
-    var s = pnDefs() + pnPan(2, 2, 436, 416, AZ, 'pnA'), AD = '#4CC4FF', AR = '#FFB03A', y0 = 66, dy = 52;
+    var s = pnDefs() + pnPan(2, 2, 436, 570, AZ, 'pnA'), AD = '#4CC4FF', AR = '#FFB03A', y0 = 80, dy = 74;
     function hebra(x, y, c) { var d = 'M' + (x - 26) + ' ' + y + 'q6.5 -7 13 0t13 0t13 0t13 0'; return D(d, 0, '#0A0D20', 6.5) + D(d, 0, c, 3.8); }
     // a: colores de las cadenas; corta: la segunda cadena está incompleta
     function acido(x, y, a, corta) {
@@ -1502,16 +1502,18 @@
     function punta(x1, x2, y) { return D('M' + x1 + ' ' + y + 'H' + (x2 - 3), 0, '#5BB8EA', 2.6) + D('M' + (x2 - 8) + ' ' + (y - 5) + 'L' + x2 + ' ' + y + 'L' + (x2 - 8) + ' ' + (y + 5), 0, '#5BB8EA', 2.6); }
     var f = [[[AD, AD]], [[AD], 'ADN'], [[AR, AR]], [[AR]], [[AR]], [[AR], 'ADN'], [[AD, AD], 'ADN', 1]];
     s += T(88, 28, 'GRUPO', 13, '#8FDBFF') + T(222, 28, 'GENOMA', 13, '#8FDBFF') + T(309, 28, 'PASO PREVIO', 13, '#8FDBFF') + T(398, 28, 'ARNm (+)', 13, '#FFC06B');
+    var como = ['ARN polimerasa', 'se completa', 'enzima del virus', '', 'enzima del virus', 'transcriptasa inversa', 'se repara'];   // con qué se logra el paso
     f.forEach(function (g, k) {
       var y = y0 + dy * k;
-      if (k) s += D('M16 ' + (y - 26) + 'H424', 0, '#5BB8EA', 1.2, ' stroke-opacity=".3"');
+      if (k) s += D('M16 ' + (y - 37) + 'H424', 0, '#5BB8EA', 1.2, ' stroke-opacity=".3"');
       s += acido(222, y, g[0], g[2]);
       if (g[1]) s += punta(253, 277, y) + acido(309, y, [AD, AD]) + punta(341, 365, y);
       else if (k === 3) s += D('M254 ' + y + 'H362', 0, '#FFC06B', 2, ' stroke-dasharray="3 6"') + T(308, y - 7, 'ya es ARNm', 12.5, '#fff');
       else s += punta(253, 365, y);
+      if (como[k]) s += T(309, y + 27, como[k], 12.5, '#fff');
       s += hebra(398, y, AR) + L(N, k, 88, y);
     });
-    return svg(s, 420, 'Los siete grupos de Baltimore y su camino hasta el ARNm');
+    return svg(s, 574, 'Los siete grupos de Baltimore y su camino hasta el ARNm');
   };
   LAM.capsides = function (N, _h, k) {
     k = k || 0; var s = '', i, j, v;
@@ -1524,10 +1526,20 @@
       s = G('translate(220 118)', s) + T(66, 60, '20 caras', 15.5, '#FFE066') + T(66, 80, 'triangulares', 14, '#fff') + T(372, 196, '12 vértices', 15.5, '#FFE066');
     }
     if (k === 1) {
-      s = E(220, 218, 170, 8, '#000', ' fill-opacity=".35"');
-      for (i = 0; i < 22; i++) { var x = 62 + i * 13; for (j = 0; j < 7; j++) s += E(x + j * 3.2, 66 + j * 21, 9, 11.5, 'url(#lx' + ((i + j) % 2 ? 'Az' : 'Ac') + ')', ' stroke="#07304E" stroke-width="1"'); }
-      s += E(368, 130, 24, 76, '#0A1A30', ' stroke="#8FDBFF" stroke-width="2"') + D(pnD(pnRuta(60, function (t) { return [330 + 86 * t, 130 + 34 * Math.sin(t * 6 * Math.PI)]; })), 0, '#0A0D20', 9) + D(pnD(pnRuta(60, function (t) { return [330 + 86 * t, 130 + 34 * Math.sin(t * 6 * Math.PI)]; })), 0, '#C6E000', 5.5);
-      s += T(170, 42, 'capsómeros', 15.5, '#8FDBFF') + T(392, 42, 'ARN', 15.5, '#D9F2A0');
+      // cilindro visto de costado: cada vuelta de capsómeros es media elipse que se afina hacia los bordes
+      var cy = 132, RA = 64, rx = 21, x0 = 62, paso = 12.6, vu = 18, nb = 11, xf = x0 + paso * vu, q, a, f, lz, col = [[11, 74, 120], [28, 176, 246], [158, 224, 255]];
+      s = E(190, 216, 150, 8, '#000', ' fill-opacity=".35"') + D('M' + x0 + ' ' + (cy - RA) + 'H' + xf + 'V' + (cy + RA) + 'H' + x0 + 'A' + rx + ' ' + RA + ' 0 0 1 ' + x0 + ' ' + (cy - RA) + 'Z', '#07304E');
+      for (i = 0; i <= vu; i++) for (j = 0; j < nb; j++) {
+        a = ((j + .5) / nb - .5) * Math.PI; lz = Math.max(0, Math.cos(a + .55)); q = lz < .6 ? lz / .6 : 1 + (lz - .6) / .4; f = Math.min(1, Math.floor(q)); q -= f;
+        s += E(x0 + i * paso + paso * (j / nb - .5) - rx * Math.cos(a), cy + RA * Math.sin(a), 7.2, Math.max(3, RA * Math.PI / nb / 2 * Math.cos(a) + 1.2), 'rgb(' + col[f].map(function (c, m) { return Math.round(c + (col[f + 1][m] - c) * q); }).join(',') + ')', ' stroke="#07304E" stroke-width="1"');
+      }
+      // cara del corte: capsómeros en rueda y canal del centro, de donde sale el ARN enrollado
+      s += E(xf, cy, rx, RA, '#0E5E92', ' stroke="#D3F2FF" stroke-width="2"');
+      for (i = 0; i < 16; i++) { a = i * Math.PI / 8; s += D('M' + (xf + rx * .5 * Math.cos(a)).toFixed(1) + ' ' + (cy + RA * .5 * Math.sin(a)).toFixed(1) + 'L' + (xf + rx * Math.cos(a)).toFixed(1) + ' ' + (cy + RA * Math.sin(a)).toFixed(1), 0, '#8FDBFF', 1.6); }
+      s += E(xf, cy, rx * .52, RA * .52, '#061526', ' stroke="#8FDBFF" stroke-width="1.5"');
+      var vue = 4, pt = function (t) { var g = t * 2 * Math.PI * vue; return [xf + 2 + 104 * t - 8 * Math.cos(g), cy - 25 * Math.sin(g)]; }, tr = function (d) { var h = ''; for (var m = 0; m < vue * 2; m++) if ((m % 2 === 0) === d) { var c = pnD(pnRuta(14, function (u) { return pt((m + .5 + u) / (vue * 2) > 1 ? 1 : (m + .5 + u) / (vue * 2)); })); h += D(c, 0, '#0A0D20', 8.5) + D(c, 0, d ? '#C6E000' : '#7F9200', 5.2); } return h; };
+      s += tr(false) + tr(true);
+      s += D('M128 48L140 82', 0, '#8FDBFF', 2) + C(140, 84, 4, '#8FDBFF', ' stroke="#0E1024" stroke-width="1.5"') + T(120, 40, 'capsómeros', 15.5, '#8FDBFF') + T(360, 84, 'ARN', 15.5, '#D9F2A0') + T(360, 190, 'enrollado', 13.5, '#fff');
     }
     if (k === 2) {
       s = R(2, 206, 436, 42, 18, '#2F7D4A') + D('M4 208H436', 0, '#7ED69A', 5) + fago(220, 206, 1.9, 1);
