@@ -2495,6 +2495,7 @@
   {
     "num": "10",
     "name": "Sintaxis De La Oración",
+    "teoria": "len-sintaxis",
     "questions": [
       {
         "text": "Durante una jornada de limpieza pública cerca del campus de la avenida Mercedes Indacochea, un estudiante observa los siguientes enunciados pintados en los carteles de concientización ciudadana:\nI. \"Prohibido arrojar desperdicios en esta zona de Huacho\".\nII. \"Hizo un calor insoportable durante la tarde del simulacro\".\nIII. \"Los postulantes de la Faustino ingresaron temprano al aula magna\".\nDesde la perspectiva de la clasificación sintáctica, determine cuáles de ellos corresponden rigurosamente a Oraciones Unimembres:",
@@ -2602,7 +2603,7 @@
             "text": "Modificador directo del verbo transitivo."
           }
         ],
-        "correct": 0
+        "correct": 2
       },
       {
         "text": "Determine la opción que contenga una oración con Complemento Predicativo Objetivo (o atribuido al objeto directo), de acuerdo con los criterios de la gramática normativa de la RAE:",
@@ -2713,7 +2714,7 @@
         "correct": 1
       },
       {
-        "text": "Un grupo de estudiantes de la Facultad de Ingeniería Civil de la Faustino analiza un informe técnico que contiene la siguiente oración: \"El ingeniero residente de la obra dictó *una magistral conferencia para los alumnos damnificados* por el huaico en Huaral\". Sintácticamente, los segmentos del predicado destacados en cursiva (una magistral conferencia / para los alumnos damnificados) cumplen respectivamente las funciones de:",
+        "text": "Un grupo de estudiantes de la Facultad de Ingeniería Civil de la Faustino analiza un informe técnico que contiene la siguiente oración: \"El ingeniero residente de la obra dictó *una magistral conferencia a los alumnos damnificados* por el huaico en Huaral\". Sintácticamente, los segmentos del predicado destacados en cursiva (una magistral conferencia / a los alumnos damnificados) cumplen respectivamente las funciones de:",
         "topic": "Lenguaje · Sintaxis De La Oración",
         "options": [
           {
