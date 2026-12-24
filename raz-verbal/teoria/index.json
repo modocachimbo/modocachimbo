@@ -14,7 +14,13 @@
   {
     "codigo": "rv-comprension-textos-1",
     "titulo": "Comprensión de Textos I",
-    "partes": 8,
-    "actualizado": "2026-12-24T03:39:21.389Z"
+    "partes": 9,
+    "actualizado": "2026-12-24T03:52:30.114Z"
+  },
+  {
+    "codigo": "rv-comprension-textos-2",
+    "titulo": "Comprensión de textos II",
+    "partes": 9,
+    "actualizado": "2026-12-24T03:52:30.161Z"
   }
 ]

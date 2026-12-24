@@ -198,6 +198,7 @@
     function pieza(html) {
       var e = d.createElement('div'); e.className = 'it'; e.innerHTML = html;
       cada(e, '.oculto', function (x) { x.classList.remove('oculto'); }); cada(e, '.ejr-b', function (x) { x.remove(); });
+      cada(e, '.abi-l', function (x) { var r = d.createElement('div'); r.innerHTML = '<b>Tu respuesta</b>' + Array(5).join('<div style="height:24px;border-bottom:1.5px solid #B9C4C0"></div>'); x.replaceWith(r); }); cada(e, '.abi-n', function (x) { x.remove(); });
       cada(e, '.fig svg', aclarar);
       cada(e, '.flips', function (fl) {   // las tarjetas que se giran salen con su respuesta al lado
         var g = d.createElement('div'); g.className = 'glo';
