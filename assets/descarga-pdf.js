@@ -2086,7 +2086,7 @@
         tipo: 'teoria', area: AREA_DE[MCTeoriaPag.curso],
         lugar: function () { var t = document.querySelector('.top'); return t && { padre: t, antes: t.querySelector('.home'), solo: true, clase: 'mcd-solo pdf-teo', texto: 'PDF' }; },
         datos: function () {
-          return (window.MCTeoriaPDF ? Promise.resolve() : cargarJs(RAIZ + 'assets/teoria-pdf.js?v=13')).then(function () {
+          return (window.MCTeoriaPDF ? Promise.resolve() : cargarJs(RAIZ + 'assets/teoria-pdf.js?v=14')).then(function () {
             var t = MCTeoriaPag.documento(), c = MCTeoriaPag.curso, nom = NOM_CURSO[c] || 'Teoría', ts = {};
             t.partes.forEach(function (p) { ts[p.ti] = 1; }); t.temas = Object.keys(ts).length;
             return Object.assign(t, { formato: 'teoria', tipo: 'teoria', area: AREA_DE[c] || 'general', curso: nom, subtitulo: nom + ' · Teoría' });
