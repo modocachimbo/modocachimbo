@@ -456,6 +456,15 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .rj{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}.rj-i{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--s2);text-align:center;padding-bottom:9px}.lam .rj .fig{border-radius:0;padding:5px 4px}.rj-i svg{max-width:170px}.rj:not(.rj-g) h4{font-size:14px;margin:7px 1px 1px}.rj-g .rj-i svg{max-width:none;max-height:250px}.lam .rj-g .fig{padding:0;background:#14102A}@media(max-width:899px){.n3 .rj-i:last-child{grid-column:span 2}}
 .rj .ejm{border:0!important;padding-left:0!important;margin-left:0!important}.rj-i h4{margin:7px 6px 1px;font:1000 15.5px/1.2 Nunito;color:var(--t)}.rj-i p{margin:0 7px;color:var(--dim);font-weight:800;font-size:13px;line-height:1.4}
 @media(min-width:900px){.rj{grid-template-columns:repeat(var(--n),1fr)}}
+/* Historia en zigzag: una card ancha por autor, el dibujo cambia de lado (lámina .eje) y postulados con fotos (lámina .autores) */
+.eje{display:grid;gap:12px;margin-top:8px}.eje-i{border:2px solid var(--c);border-radius:18px;background:var(--s2);overflow:hidden;display:grid}.lam .eje .fig{border-radius:0;padding:6px;display:grid;place-items:center}.lam .eje .fig svg{width:100%;max-width:215px}
+.eje-t{padding:12px 16px 14px;align-self:center;min-width:0}.eje-h{display:flex;align-items:center;gap:10px;margin-bottom:5px}.eje-h img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--c)}.eje-h b{flex:none;background:var(--c);color:#0E1024;font:1000 15px/1 Nunito;padding:6px 11px;border-radius:99px}.eje-h h4{margin:0;font:1000 18px/1.2 Nunito;color:var(--t)}
+.eje-t p{margin:0 0 7px;color:var(--t);font-weight:800;font-size:16px;line-height:1.45}.eje-t ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.eje-t li{border-left:4px solid var(--c);padding-left:10px;color:var(--dim);font-weight:800;font-size:14.5px;line-height:1.4}
+.aus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.aus-i{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--s2);text-align:center;padding-bottom:10px}.lam .aus .fig{border-radius:0;padding:4px 4px 30px}.aus-i svg{max-width:190px}
+.aus-f{display:flex;justify-content:center;gap:8px;margin-top:-30px;position:relative}.aus-f figure{margin:0;flex:0 1 86px;min-width:0}.aus-o{display:grid;place-items:center;width:68px;height:68px;margin:auto;border-radius:50%;border:3px solid var(--c);background:#5B32B8;color:#fff;font:1000 24px Nunito;overflow:hidden}.aus-o{grid-template:1fr/1fr}.aus-o img{grid-area:1/1;width:100%;height:100%;object-fit:cover}.aus-f figcaption{color:var(--dim);font:800 12px/1.25 Nunito;margin-top:3px}.aus-f figcaption b{display:block;color:var(--t);font-weight:1000;font-size:13px}
+.aus-i h4{margin:7px 6px 1px;font:1000 16px/1.2 Nunito;color:var(--t)}.aus-i p{margin:0 8px;color:var(--dim);font-weight:800;font-size:13.5px;line-height:1.4}
+@media(max-width:899px){.aus-f{gap:3px}.aus-o{width:54px;height:54px}.aus-f figcaption b{font-size:12px}}
+@media(min-width:900px){.aus{grid-template-columns:repeat(4,1fr)}.eje-i{grid-template-columns:minmax(0,1fr) 252px}.eje-i>.fig{order:2}.eje-i.d{grid-template-columns:252px minmax(0,1fr)}.eje-i.d>.fig{order:0}}
 cite{font-style:italic}.zg{display:grid;gap:18px;margin-top:6px}.zg-r{display:grid;gap:10px;align-items:center}.zg-r+.zg-r{border-top:1.5px dashed var(--b);padding-top:18px}
 .zg-t h4{display:flex;align-items:center;gap:9px;margin:0;font:1000 19px/1.2 Nunito;color:var(--t)}.zg-t h4 i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--c);color:#0E1024;display:grid;place-items:center;font:1000 15px Nunito}
 .zg-t p{margin:4px 0 8px;color:var(--dim);font-weight:800;font-size:14.5px}.zg-t ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
@@ -555,8 +564,8 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=32"></script>
-<script src="assets/teoria-laminas.js?v=39"></script>
+<script src="assets/teoria.js?v=33"></script>
+<script src="assets/teoria-laminas.js?v=40"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -904,6 +913,15 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
       var p = t.d.split('|'), ej = (p[1] || '').split(' / ').filter(function (x) { return x.trim(); });
       return '<div class="zg-r" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><div class="zg-t"><h4><i>' + (k + 1) + '</i>' + tx(t.t) + '</h4><p>' + tx(p[0].trim()) + '</p><ul>' +
         ej.map(function (x) { if (/^\s*#/.test(x)) return '<li class="zg-h">' + tx(x.replace(/^\s*#\s*/, '').trim()) + '</li>'; var q = x.indexOf(':'); return '<li>' + (q < 0 ? '<b>' + tx(x.trim()) + '</b>' : '<b>' + tx(x.slice(0, q).replace(/\*\*/g, '').trim()) + '</b><span>' + tx(x.slice(q + 1).trim()) + '</span>') + '</li>'; }).join('') + '</ul></div></div>'; }).join('') + '</div></div>';
+    // Historia en zigzag: una card por autor, el dibujo a la derecha y a la izquierda (Año · Autor | hecho | dato / dato | foto opcional)
+    if (LAMS[b.lamina] && LAMS[b.lamina].eje) return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="eje">' + b.items.map(function (t, k) {
+      var q = t.t.split(' · '), e = t.d.split('|').map(function (x) { return x.trim(); });
+      return '<div class="eje-i' + (k % 2 ? ' d' : '') + '" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><div class="eje-t"><div class="eje-h">' + (e[2] ? '<img src="' + esc(e[2]) + '" alt="" onerror="this.remove()">' : '') + '<b>' + tx(q[0]) + '</b><h4>' + tx(q[1] || '') + '</h4></div><p>' + tx(e[0]) + '</p>' +
+        (e[1] ? '<ul>' + e[1].split(' / ').map(function (x) { return '<li>' + tx(x.trim()) + '</li>'; }).join('') + '</ul>' : '') + '</div></div>'; }).join('') + '</div></div>';
+    // Postulados con la foto de sus autores (Idea | explicación | Autor, año = assets/…; Autor, año = assets/…)
+    if (LAMS[b.lamina] && LAMS[b.lamina].autores) return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="aus">' + b.items.map(function (t, k) {
+      var p = t.d.split('|'), au = (p[1] || '').split(';').filter(function (x) { return x.trim(); }).map(function (x) { var q = x.split('='), z = q[0].split(','); return { n: z[0].trim(), a: (z[1] || '').trim(), f: (q[1] || '').trim() }; });
+      return '<div class="aus-i" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><div class="aus-f">' + au.map(function (a) { return '<figure><span class="aus-o">' + esc(a.n.slice(0, 1)) + (a.f ? '<img src="' + esc(a.f) + '" alt="' + esc(a.n) + '" onerror="this.remove()">' : '') + '</span><figcaption><b>' + tx(a.n) + '</b>' + esc(a.a) + '</figcaption></figure>'; }).join('') + '</div><h4>' + tx(t.t) + '</h4><p>' + tx(p[0].trim()) + '</p></div>'; }).join('') + '</div>' + (b.credito ? '<div class="fic-c">Fotos: ' + tx(b.credito) + '</div>' : '') + '</div>';
     // Rejilla: cada parte es una caja con su dibujo y debajo su nombre y su característica
     if (LAMS[b.lamina] && LAMS[b.lamina].rejilla) return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="rj' + (LAMS[b.lamina].rejilla < 5 ? ' rj-g n' + LAMS[b.lamina].rejilla : '') + '" style="--n:' + LAMS[b.lamina].rejilla + '">' + b.items.map(function (t, k) {
       return '<div class="rj-i" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><h4>' + tx(t.t) + '</h4><p>' + conEj(t.d) + '</p></div>'; }).join('') + '</div></div>';
@@ -1204,6 +1222,6 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=19" defer></script>
+<script src="assets/descarga-pdf.js?v=20" defer></script>
 </body>
 </html>

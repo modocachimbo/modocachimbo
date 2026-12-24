@@ -157,6 +157,11 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `vacuolas` (rejilla, con título): Central, Digestiva, Contráctil
 - `mitocondria`: Membrana externa, Espacio intermembrana, Membrana interna, Cresta, ATP sintasa, Matriz, ADN circular
 - `cloroplasto`: Membrana externa, Membrana interna, Tilacoide, Grana, Lumen, Estroma, ADN circular, Almidón
+- `historiacel` (historia en **zigzag**: una card ancha por autor y el dibujo cambia de lado; cada línea es `Año · Autor | hecho | dato / dato | foto opcional assets/…webp`; tiene 20 dibujos en este orden: Janssen, Hooke, Leeuwenhoek, Dutrochet, Brown, Schleiden, Schwann, Purkinje, Virchow, Schultze, Miescher, Flemming, Altmann, Golgi, Ruska, Watson y Crick, Palade, De Duve, Margulis, Singer y Nicolson)
+- `teoriacel` (4 postulados con foto de sus autores: `Idea | explicación | Autor, año = assets/img/…webp; Autor, año = …`, y al final `FOTOS: crédito`)
+- `mosaico` (membrana detallada, 8 partes): Monocapa externa, Monocapa interna, Fosfolípido, Colesterol, Proteína integral, Proteína periférica, Glucolípido, Glucoproteína
+- `movfosfo` (rejilla, con título): Rotación, Traslación, Flip-flop, Micela, Liposoma
+- `porte` (rejilla, con título): Uniporte, Simporte, Antiporte
 - `endosimbiosis` (rejilla, con título): Célula ancestral, Mitocondria, Cloroplasto
 - `nucleo`: Carioteca, Poro nuclear, Lámina nuclear, Nucléolo, Eucromatina, Heterocromatina, Retículo
 - `cromatina`: Doble hélice, Nucleosoma, Fibra de 30 nm, Bucles, Cromosoma
