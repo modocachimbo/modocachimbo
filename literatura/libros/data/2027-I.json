@@ -1388,6 +1388,7 @@
   {
     "num": "06",
     "name": "Siglo de Oro Español",
+    "teoria": "lit-siglo-oro",
     "questions": [
       {
         "text": "Marque la alternativa que completa correctamente el siguiente enunciado:\n«El Siglo de Oro es una etapa de gran esplendor cultural en España, ya que las artes y las letras tienen como soporte al ______; sin embargo, le antecede una etapa de dominación ______».",
