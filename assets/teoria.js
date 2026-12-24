@@ -74,6 +74,7 @@
     'ana-cardiovascular': { v: 1, n: ['corazon', 'paredcor', 'coronarias', 'conduccion', 'ciclocar', 'ecg', 'circula', 'cayado', 'placa'] },
     'ana-respiratorio': { v: 1, n: ['viasresp', 'laringe', 'alveolo', 'ventila', 'espiro', 'gasestrans', 'controlresp'] },
     'ana-digestivo': { v: 1, n: ['tubodig', 'dientes', 'capasdig', 'estomago', 'glandgas', 'biliar', 'vellosidad', 'grueso'] },
+    'ana-excretor': { v: 1, n: ['viasuri', 'rinoncorte', 'vejigacorte', 'nefrona', 'pasosorina', 'yuxta', 'raas', 'adhagua'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
   function archivos(texto) {   // qué archivos de dibujos necesita este texto

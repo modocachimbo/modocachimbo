@@ -1941,6 +1941,7 @@
   {
     "num": "08",
     "name": "Sistema Excretor",
+    "teoria": "ana-excretor",
     "questions": [
       {
         "text": "Cálculos renales, son formaciones de minerales y sales cristalizadas que se agrupan en el riñón. Pueden causar un dolor intenso al intentar ser expulsados por las vías urinarias. Mientras que las Células encargadas de la formación de la eritropoyetina y trombopoyetina en los riñones son:",
