@@ -143,6 +143,23 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `fision`: Duplica su ADN, Se alarga, Tabique, Dos células
 - `recombina` (zigzag, con título): Transformación, Transducción, Conjugación
 - `arqueas` (zigzag, con título): Metanógenas, Halófilas, Termófilas
+- `celanimal`: Núcleo, Nucléolo, Retículo, Golgi, Mitocondria, Centriolos, Membrana
+- `celvegetal`: Pared celular, Plasmodesmos, Cloroplasto, Vacuola central, Amiloplasto, Dictiosoma
+- `paredveg`: Lámina media, Pared primaria, Pared secundaria, Membrana, Plasmodesmo
+- `uniones` (rejilla, con título): Estrecha, Adherente, Desmosoma, Hemidesmosoma, Comunicante (gap)
+- `transporte`: Difusión simple, Canal, Transportador, Bomba Na⁺/K⁺, Cotransporte
+- `osmosis` (rejilla, con título): Hipotónico, Isotónico, Hipertónico
+- `vesiculas` (rejilla, con título): Fagocitosis, Pinocitosis, Por receptor, Exocitosis
+- `citoesq` (rejilla, con título): Microfilamentos, Filamentos intermedios, Microtúbulos
+- `centrocilio`: Centriolo, Material pericentriolar, Axonema, Dineína, Cuerpo basal
+- `endomembranas`: Carioteca, RER, REL, Vesícula, Golgi, Lisosoma, Secreción
+- `vacuolas` (rejilla, con título): Central, Digestiva, Contráctil
+- `mitocondria`: Membrana externa, Espacio intermembrana, Membrana interna, Cresta, ATP sintasa, Matriz, ADN circular
+- `cloroplasto`: Membrana externa, Membrana interna, Tilacoide, Grana, Lumen, Estroma, ADN circular, Almidón
+- `endosimbiosis` (rejilla, con título): Célula ancestral, Mitocondria, Cloroplasto
+- `nucleo`: Carioteca, Poro nuclear, Lámina nuclear, Nucléolo, Eucromatina, Heterocromatina, Retículo
+- `cromatina`: Doble hélice, Nucleosoma, Fibra de 30 nm, Bucles, Cromosoma
+- `cromosomas` (rejilla, con título): Metacéntrico, Submetacéntrico, Acrocéntrico, Telocéntrico
 - `morfemas`: Lexema, Derivativo, Flexivo, Libre
 - `afijos`: Prefijo, Sufijo, Interfijo
 - `formacion`: Yuxtaposición, Composición propiamente dicha, Parasíntesis con prefijo, Parasíntesis con dos raíces
@@ -159,7 +176,7 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `numerales`: Cardinal, Ordinal, Multiplicativo, Fraccionario
 
 ## Figuras que ya existen (`[FIGURA] nombre`)
-`escalaviral`, `pruebavih`, `endospora`, `bacteutil`, `zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `publico`, `vocales`, `preguntas`, `letrasbv`, `letrasgj`, `letrash`, `letrasz`, `letrasll`, `familiaflor`, `verbopartes`, `cambiano`, `triangulosig`, `nofumar`, `dosplanos`, `transito`, `nucleosn`, `plurales`, `funcionadj`, `posadj`, `concordadj`, `distancias`, `detpron`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
+`peroxisoma`, `escalaviral`, `pruebavih`, `endospora`, `bacteutil`, `zwitterion`, `quiral`, `glucosa`, `enlace`, `trigliceridos`, `fotosintesis`, `fischer`, `haworth`, `anomeros`, `reserva`, `estructural`, `reconocimiento`, `acidograso`, `bicapa`, `esteroide`, `rutas`, `rupestre`, `caral`, `mapalitico`, `maparcaico`, `periodos`, `espejo`, `glualimentos`, `glucho`, `gluosas`, `glunombre`, `glusoluble`, `gluoligo`, `gluhomo`, `gluinulina`, `glusalud`, `lipagua`, `omega`, `jabon`, `glucolipido`, `terpenos`, `aspirina`, `sudan`, `cabezacola`, `lipoprot`, `idavuelta`, `publico`, `vocales`, `preguntas`, `letrasbv`, `letrasgj`, `letrash`, `letrasz`, `letrasll`, `familiaflor`, `verbopartes`, `cambiano`, `triangulosig`, `nofumar`, `dosplanos`, `transito`, `nucleosn`, `plurales`, `funcionadj`, `posadj`, `concordadj`, `distancias`, `detpron`, `nolinguistica`, `chat`, `afiches`, `protealimentos`, `activacion`, `atp`, `empaque`, `dogma`, `simbolos`, `articulacion`, `ejes`, `diglosia`, `orgconcep`, `orgmental`, `orgsemantico`, `orgmente`, `orgsinop`, `orgdoble`, `orgpez`, `orgcargos`, `orgvenn`, `orglinea`, `orguve`, `orgcruz`, `redclases`
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`

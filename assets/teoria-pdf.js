@@ -67,7 +67,7 @@
       '.it .zz-i{grid-template-columns:230px minmax(0,1fr)!important}.it .zz-i:nth-child(even){grid-template-columns:minmax(0,1fr) 230px!important}.it .zz-d{background:none!important}.it .zz:has(>.zz-i:nth-child(5)){grid-template-columns:1fr 1fr}.it .zz:has(>.zz-i:nth-child(5))>.zz-i{grid-template-columns:44% minmax(0,1fr)!important;gap:10px}.it .zz:has(>.zz-i:nth-child(5))>.zz-i .zz-d{order:0}.it .zz:has(>.zz-i:nth-child(5)) .zz-t strong{font-size:16.5px;gap:7px}' +   // en papel, el dibujo va chico y con fondo blanco; con 5 cards o más, en dos columnas
       '.it .et{color:#0F7A1F!important;font-size:13.5px!important}.it li,.it p{line-height:1.42!important}.it .vi li{margin-bottom:5px!important}' +
       '.it .zg{gap:5px!important}.it .zg-r{grid-template-columns:225px 1fr!important;gap:14px!important}.it .zg-r:nth-child(even){grid-template-columns:1fr 225px!important}.it .zg-r:nth-child(even) .fig{order:2}.it .zg-r+.zg-r{padding-top:5px!important}.it .zg-t h4{font-size:14px!important}.it .zg-t h4 i{width:20px!important;height:20px!important;font-size:12px!important}.it .zg-t p{margin:1px 0 3px!important;font-size:11.5px!important}.it .zg-t ul{grid-template-columns:1fr 1fr;gap:2px 10px!important}.it .zg-t li{font-size:11.5px!important;border-left-width:3px!important;padding-left:7px!important}.it .zg-t li.zg-h{grid-column:1/-1;border:0!important;padding:2px 0 0!important;font-size:9.5px!important}.it .zg .fig{padding:0!important}' +
-      '.it .lam-g{grid-template-columns:1.25fr 1fr!important}.it .lp{padding:5px 9px!important;border-width:1.5px!important;border-left-width:5px!important;background:#fff!important}.it .lps{gap:5px!important}.it .rj{gap:6px!important}.it .rj-i{border-width:1.5px!important;border-radius:11px!important;background:#fff!important;padding-bottom:6px!important}.it .rj .fig svg{max-height:74px}.it .rj-i h4{font-size:13px!important;margin-top:2px!important}.it .rj-i p{font-size:11px!important}' +
+      '.it .lam-g{grid-template-columns:1.25fr 1fr!important}.it .lp{padding:5px 9px!important;border-width:1.5px!important;border-left-width:5px!important;background:#fff!important}.it .lps{gap:5px!important}.it .rj{gap:6px!important}.it .rj-i{border-width:1.5px!important;border-radius:11px!important;background:#fff!important;padding-bottom:6px!important}.it .rj .fig svg{max-height:74px}.it .rj-g .fig svg{max-height:112px}.it .rj-i h4{font-size:13px!important;margin-top:2px!important}.it .rj-i p{font-size:11px!important}' +
       '.it .tjs{grid-template-columns:repeat(4,1fr)!important}.it .tjs.n3,.it .tjs.n5,.it .tjs.n6,.it .tjs.n9{grid-template-columns:repeat(3,1fr)!important}.it .tjs.n2{grid-template-columns:1fr 1fr!important}.it .tj{padding:8px 11px!important}' +
       '.it .pie{border:0!important;padding:0!important;margin:4px 0 0!important}.it .nemo{background:#FFF3F8!important}' +
       '.glo{display:grid;grid-template-columns:1fr 1fr;gap:6px}.glo div{border:1.5px solid #D9DEE6;border-left:5px solid var(--c);border-radius:10px;padding:6px 11px;font:700 14px/1.35 Nunito;color:#3d4b66}.glo b{color:#1B2A4A;font-size:15px}' +
@@ -104,6 +104,10 @@
     return (parseInt(h.slice(0, 2), 16) * .3 + parseInt(h.slice(2, 4), 16) * .59 + parseInt(h.slice(4), 16) * .11) / 255;
   }
   var TINTA = { '#C6E000': '#5C6B00', '#FFD86B': '#8F6200', '#8FDBFF': '#0A5C96', '#FF9CA6': '#B3202F', '#D9BFFF': '#6B2FB3', '#FFC87A': '#A65400' };
+  var PAPEL = {   // célula eucariota: fondos de citoplasma, agua y ampliaciones, en claro para no gastar tinta
+    '#123A5C': '#E3F2FC', '#1E1838': '#F4F0FB', '#3A2608': '#FFF4DC', '#234F2E': '#E4F3DC', '#1B3B22': '#E4F3DC', '#33663A': '#E4F3DC', 'url(#euC)': '#E4F3DC', '#2A1208': '#FFF3EA', '#5A3A1C': '#FFE3CB', 'url(#euMi)': '#FBD9C4',
+    '#123018': '#F1FAEA', '#0F4020': '#CFEBBE', 'url(#euKi)': '#D6EDC4', '#1C1740': '#F1EEFB', '#3E2478': '#E6DAF9', '#4A2A5A': '#F3E6FA'
+  };
   function cada(el, q, f) { Array.prototype.forEach.call(el.querySelectorAll(q), f); }
   function aclarar(s) {
     var vb = s.viewBox && s.viewBox.baseVal; if (vb && vb.height > vb.width * 1.2) s.classList.add('alta');
@@ -123,6 +127,7 @@
       if (a && /circle|ellipse/.test(a.tagName) && t.textContent.length < 4) return;   // letra dentro de una esfera
       if (l == null || l > .38) t.setAttribute('fill', TINTA[f] || '#1B2A4A');
     });
+    cada(s, 'path,ellipse,rect', function (d) { var f = PAPEL[d.getAttribute('fill')]; if (f) d.setAttribute('fill', f); });
     cada(s, 'path[fill="url(#vhB)"]', function (d) { d.setAttribute('fill', '#E3F2FC'); });   // citoplasma de la lámina vih
     cada(s, 'path', function (d) {
       var b = (d.getAttribute('stroke') || '').toLowerCase() === '#fff', r = (d.getAttribute('fill') || '').toLowerCase() === '#fff';
@@ -137,7 +142,7 @@
     ['#7B3FBF', 'Laboratorio', 'Atlas humano en 3D y simuladores'], ['#C2256B', 'Duelos', 'Reta a tus amigos y gana'], ['#0F7A1F', 'Flashcards y repaso', 'Para que no se te olvide']];
   // Láminas que quedan bien en la portada y qué parte se muestra (viewBox). Van en orden de preferencia; «c» = sirve para el círculo.
   // Lámina nueva → agrégala aquí para que también salga en la portada.
-  var FOCO = { virus: ['182 84 250 250', 'c'], bacteria: ['10 100 340 220', 'c'], vih: ['0 20 440 240'], cicloviral: ['0 60 440 250'], gram: ['0 90 440 250'], celula: ['20 20 400 390'], adipocito: ['212 14 218 218', 'c'], celulosa: ['14 14 200 175', 'c'], membrana: ['20 70 400 200'], glucogeno: ['215 30 210 270', 'c'], planta: ['0 0 440 300'], mielina: ['110 190 220 200', 'c'], digestion: ['62 150 220 220', 'c'], seres: ['0 0 440 338'], esteroides: ['20 10 400 420'], ceras: ['0 0 440 350'], vitaminas: ['0 0 440 342'], arteria: ['0 30 440 160'], osas: ['0 0 440 316'], dobleh: ['20 40 180 390', 'c'], proteformas: ['0 0 440 386'], protefunciones: ['0 0 440 250'], niveles: ['0 0 440 250'], traduccion: ['30 110 320 300', 'c'], enzima: ['0 0 440 212'], replicacion: ['0 30 440 310'] };
+  var FOCO = { mitocondria: ['10 34 420 262'], celvegetal: ['28 44 384 362', 'c'], endomembranas: ['0 0 440 300'], cloroplasto: ['8 36 424 262'], nucleo: ['40 24 380 310', 'c'], virus: ['182 84 250 250', 'c'], bacteria: ['10 100 340 220', 'c'], vih: ['0 20 440 240'], cicloviral: ['0 60 440 250'], gram: ['0 90 440 250'], celula: ['20 20 400 390'], adipocito: ['212 14 218 218', 'c'], celulosa: ['14 14 200 175', 'c'], membrana: ['20 70 400 200'], glucogeno: ['215 30 210 270', 'c'], planta: ['0 0 440 300'], mielina: ['110 190 220 200', 'c'], digestion: ['62 150 220 220', 'c'], seres: ['0 0 440 338'], esteroides: ['20 10 400 420'], ceras: ['0 0 440 350'], vitaminas: ['0 0 440 342'], arteria: ['0 30 440 160'], osas: ['0 0 440 316'], dobleh: ['20 40 180 390', 'c'], proteformas: ['0 0 440 386'], protefunciones: ['0 0 440 250'], niveles: ['0 0 440 250'], traduccion: ['30 110 320 300', 'c'], enzima: ['0 0 440 212'], replicacion: ['0 30 440 310'] };
   var PORTADAS = { 1: { nombre: 'Búho', desc: 'Color del área' }, 2: { nombre: 'Mural', desc: 'Con las láminas' }, 3: { nombre: 'Por tema', desc: 'Un color cada uno' } };
   function laminasDe(doc) {   // por cada tema: sus láminas de FOCO, de mejor a peor
     if (doc._lams) return doc._lams;
