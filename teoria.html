@@ -568,8 +568,8 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=33"></script>
-<script src="assets/teoria-laminas.js?v=42"></script>
+<script src="assets/teoria.js?v=35"></script>
+<script src="assets/teoria-laminas.js?v=43"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -902,7 +902,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
   function claseZz(it) {
     var largo = it.reduce(function (s, x) { return s + (x.t + x.d).replace(/[=*_]/g, '').length; }, 0) / it.length;
     if (it.length === 3) return ' zz-3';
-    return largo > 104 || it.some(function (x) { return /[^\s=*_]{15}/.test(x.t); }) ? ' zz-l' : ' zz-c';
+    return largo > 104 || it.every(function (x) { return x.d.indexOf(' / ') > 0; }) || it.some(function (x) { return /[^\s=*_]{15}/.test(x.t); }) ? ' zz-l' : ' zz-c';
   }
   function zigzag(b, n) {
     var LC = ['#C6E000', '#1CB0F6', '#FF5FA2', '#FF9600', '#B98CFF', '#7BE03A'], f = LAMS[b.lamina]; LAMS.alto = 0;

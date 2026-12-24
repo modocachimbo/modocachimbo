@@ -279,6 +279,7 @@
   {
     "num": "02",
     "name": "Relaciones semánticas",
+    "teoria": "rv-relaciones-semanticas",
     "questions": [
       {
         "text": "Lea atentamente el siguiente enunciado:\n\"El banco aprobó el crédito solicitado por la empresa para ampliar sus operaciones comerciales en el extranjero.\"\nEn esta oración, la palabra banco se refiere a una institución financiera. Si se compara con la palabra banco utilizada para designar un asiento largo ubicado en parques o plazas, la relación FORMAL que se establece es:",
