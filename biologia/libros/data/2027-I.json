@@ -2218,6 +2218,7 @@
   {
     "num": "09",
     "name": "Ecología",
+    "teoria": "bio-ecologia",
     "questions": [
       {
         "text": "Un estudiante de biología realiza un muestreo en un bosque húmedo tropical y registra todas las especies de árboles, arbustos, aves, insectos y hongos presentes en un área de $10\\text{ hectáreas}$. Su objetivo es describir las interacciones ecológicas que ocurren entre estas distintas especies en ese espacio determinado. ¿Qué nivel de organización ecológica está estudiando el investigador al considerar todas las poblaciones de diferentes especies que interactúan en esa área?",
