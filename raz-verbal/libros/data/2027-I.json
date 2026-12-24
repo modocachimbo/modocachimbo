@@ -833,6 +833,7 @@
   {
     "num": "04",
     "name": "Sinonimia",
+    "teoria": "rv-sinonimia",
     "questions": [
       {
         "text": "Durante una conferencia sobre los desafíos ambientales del siglo XXI, el expositor señaló que era imprescindible <u>***mitigar***</u> los efectos del cambio climático mediante políticas sostenibles y acciones coordinadas entre los gobiernos. Varios estudiantes desconocían el significado exacto del término resaltado, por lo que el docente decidió explicarlo mediante un sinónimo.\n¿Qué palabra empleó el docente?",
@@ -929,7 +930,7 @@
           },
           {
             "letter": "C",
-            "text": "Complica."
+            "text": "Complicar."
           },
           {
             "letter": "D",

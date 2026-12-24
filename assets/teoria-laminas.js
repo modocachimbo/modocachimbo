@@ -3635,6 +3635,63 @@
   LAM.parrafoarg = function () {
     return svg(orgFondo(310, '#4A2C78', '#150C26', 'pg') + [['tesis', 'Estoy de acuerdo…', '#C6E000', 26], ['argumento', '…porque…', '#FFB54A', 94], ['ejemplo', 'Mi hermana estudia…', '#5CCBFF', 162], ['cierre', 'Por eso…', '#FF8DBB', 230]].map(function (o, k) { var y = o[3]; return D('M40 ' + y + 'H' + (k ? '92q0 14 16 14t16 -14' : '124') + 'H400V' + (y + 60) + 'H' + (k < 3 ? '124q0 14 -16 14t-16 -14' : '124') + 'H40Z', o[2], '#0E1024', 2.5); }).reverse().join('') + [['tesis', 'Estoy de acuerdo…', 26], ['argumento', '…porque…', 94], ['ejemplo', 'Mi hermana estudia…', 162], ['cierre', 'Por eso…', 230]].map(function (o) { return T(134, o[2] + 38, o[0], 20, '#0E1024', 'start') + T(388, o[2] + 38, o[1], 14.5, '#0E1024', 'end'); }).join(''), 310, 'Cuatro piezas que encajan: tesis, argumento, ejemplo y cierre');
   };
+  // Lámina en zigzag corta: fs = un dibujo por parte (216 × 176)
+  function zz3(N, desc, fs) {
+    var s = cmDefs() + paneles(fs.length, 176, OP8.slice(1).concat(OP8), function (k) { return fs[k](); });
+    return svg(s + fs.map(function (_, k) { return L(N, k, k % 2 ? 330 : 110, 20 + Math.floor(k / 2) * 182); }).join(''), Math.ceil(fs.length / 2) * 182 + 2, desc);
+  }
+  // ---- Sinonimia ----
+  // Idea al centro con palabras alrededor: c = [texto, dibujo], l = palabras (hasta 6)
+  function ramas(id, alto, a, b, c, l, desc) {
+    var n = l.length, cy = alto / 2, p = l.map(function (_, k) { var g = -Math.PI / 2 + (n % 2 ? 0 : Math.PI / n) + k * 2 * Math.PI / n; return [220 + 146 * Math.cos(g), cy + (alto / 2 - 32) * Math.sin(g)]; });
+    return svg(cmDefs() + orgFondo(alto, a, b, id) + p.map(function (q) { return D('M220 ' + cy + 'L' + q[0].toFixed(0) + ' ' + q[1].toFixed(0), 0, '#C9D3EE', 3); }).join('') + C(220, cy, 46, '#FFD21A', ' stroke="#9A5E00" stroke-width="3"') + (c[1] || '') + (c[0] ? T(220, cy + 6, c[0], c[0].length > 8 ? 14 : 17, '#1B1426') : '') + p.map(function (q, k) { return piezas(q[0], q[1], [[l[k], 'rdif'[k % 4]]], 15); }).join(''), alto, desc);
+  }
+  function fuegoS(x, y, k) { return G('translate(' + x + ' ' + y + ') scale(' + k + ')', D('M0 30C-26 30 -30 6 -16 -8C-14 2 -8 2 -8 -4C-10 -20 0 -28 6 -38C6 -22 26 -12 24 8C24 22 14 30 0 30Z', '#FF7A1A', '#A8320A', 2) + D('M0 28C-13 28 -14 14 -5 4C-2 10 3 6 4 -4C14 6 14 28 0 28Z', '#FFD21A')); }
+  LAM.preguntasin = function (N) {
+    return zz3(N, 'Tres formatos: por definición, palabra sola y en contexto', [
+      function () { return libro(108, 80, 1.15, ['', '']) + D('M64 74H100M64 84H94M116 74H152M116 84H146', 0, '#8A6DFF', 4) + piezas(108, 149, [['palabra', 'r'], ['significado', 'd']], 13); },
+      function () { return R(48, 50, 120, 72, 8, '#fff', ' stroke="#8B99BC" stroke-width="2"') + T(108, 82, 'CICATERO', 19, '#1B1426') + T(108, 110, '?', 24, '#C2410C') + piezas(108, 149, [['solo la palabra', 'i']], 14); },
+      function () { return hojaTx(38, 42, 140, 84, 5, { 2: '#FFE27A' }) + lupaM(120, 84, 17) + piezas(108, 149, [['dentro de una oración', 'f']], 13); }]);
+  };
+  LAM.clasesinx = function (N) {
+    return zz3(N, 'Sinonimia total, parcial, de grado y sintáctica', [
+      function () { return persona(72, 84, .62, 1, { f: 0, p: 'a', h: 'a', r: 'a' }) + persona(144, 84, .62, -1, { f: 0, p: 'a', h: 'a', r: 'a' }) + T(108, 84, '=', 34, LI) + piezas(108, 151, [['esposo', 'r'], ['marido', 'd']], 14); },
+      function () { return C(84, 82, 40, '#5CCBFF', ' fill-opacity=".55" stroke="#5CCBFF" stroke-width="3"') + C(132, 82, 40, '#FFB54A', ' fill-opacity=".55" stroke="#FFB54A" stroke-width="3"') + D('M108 50A40 40 0 0 1 108 114A40 40 0 0 1 108 50Z', LI, '#23551F', 2) + sello(108, 82, 1, 11) + piezas(108, 149, [['subir', 'd'], ['aumentar', 'i']], 14); },
+      function () { return caraT(56, 84, 22, '#FFD21A', 'triste') + caraT(146, 80, 36, '#FF8A5A', 'triste') + flecha('M82 84H100', LI) + punta(106, 84, 0, LI) + piezas(56, 149, [['miedo', 'i']], 13) + piezas(148, 149, [['pavor', 'f']], 18); },
+      function () { return hojaTx(24, 46, 70, 76, 5, { 0: '#9BE4FF', 3: '#FFE27A' }) + hojaTx(122, 46, 70, 76, 5, { 0: '#FFE27A', 3: '#9BE4FF' }) + T(108, 90, '=', 26, LI) + piezas(108, 149, [['dos oraciones, un sentido', 'r']], 12); }]);
+  };
+  LAM.distractores = function (N) {
+    return zz3(N, 'Cinco trampas en las opciones', [
+      function () { return D('M96 82H30M44 70L28 82L44 94', 0, '#5CCBFF', 9) + D('M120 82H186M172 70L188 82L172 94', 0, '#FF6B5E', 9) + piezas(56, 149, [['aliviar', 'd']], 14) + piezas(156, 149, [['agravar', 'f']], 14); },
+      function () { return piezas(108, 66, [['e', 'i'], ['ludir', 'l']], 22) + piezas(108, 112, [['a', 'f'], ['ludir', 'l']], 22) + T(108, 160, 'cambia una letra', 14, LI); },
+      function () { return R(28, 48, 70, 72, 8, '#5CCBFF', ' stroke="#0B4A72" stroke-width="2"') + R(118, 48, 70, 72, 8, '#FFB54A', ' stroke="#8A4200" stroke-width="2"') + caraT(63, 82, 20, '#FFD9A8', 'alegre') + D('M136 82H170V108H136ZM132 72H174V82H132ZM153 72V108M153 72C140 58 138 72 153 72C168 58 168 72 153 72', '#E3222E', '#7A1420', 2) + piezas(58, 149, [['dadivoso', 'd']], 13) + piezas(156, 149, [['dádiva', 'i']], 13); },
+      function () { return persona(68, 86, .62, 1, { f: 0, p: 'b', h: 'b', r: 'c' }) + [0, 1, 2, 3].map(function (k) { return E(146, 116 - k * 10, 24, 8, '#FFD21A', ' stroke="#9A5E00" stroke-width="2"'); }).join('') + D('M96 84H112', 0, '#fff', 3, ' stroke-dasharray="4 5"') + piezas(108, 152, [['empresario', 'i'], ['rico', 'r']], 13); },
+      function () { return caraT(58, 84, 25, '#FFD21A', 'alegre') + caraT(150, 80, 35, '#FFB02E', 'alegre') + D('M108 50L112 60M192 50L200 42M104 98L96 104M150 36V30', 0, LI, 4) + piezas(56, 149, [['contento', 'r']], 13) + piezas(158, 149, [['eufórico', 'f']], 14); }]);
+  };
+  LAM.balanzasin = function () {
+    return svg(cmDefs() + orgFondo(210, '#14506B', '#081C2C', 'bz') + D('M220 40V178M176 182H264', 0, '#C9D3EE', 7) + C(220, 40, 9, '#FFD21A') + D('M96 52H344', 0, '#FFD21A', 6) + D('M96 52L56 116M96 52L136 116M344 52L304 116M344 52L384 116', 0, '#C9D3EE', 2.5) + D('M44 118H148C140 142 52 142 44 118ZM292 118H396C388 142 300 142 292 118Z', '#FFB54A', '#8A4200', 2) + piezas(96, 101, [['contento', 'r']], 17) + piezas(344, 101, [['alegre', 'd']], 17) + T(220, 110, '', 1) + sello(220, 98, 1, 17) + T(96, 172, 'se escriben distinto', 15, LI) + T(344, 172, 'significan lo mismo', 15, '#5CCBFF'), 210, 'Contento y alegre pesan igual en la balanza');
+  };
+  LAM.partespreg = function () {
+    return svg(cmDefs() + orgFondo(236, '#4A2C78', '#150C26', 'pp') + piezas(220, 38, [['LOCUAZ', 'i']], 22) + T(330, 44, 'palabra base', 15, '#FFB54A', 'start').replace('x="330"', 'x="300"') + [['A) Callado', 0], ['B) Veloz', 0], ['C) Hablador', 1], ['D) Loco', 0], ['E) Hablar', 0]].map(function (o, k) { var y = 76 + k * 30; return R(60, y, 172, 25, 6, o[1] ? LI : '#E9F1FF', ' stroke="#0E1024" stroke-width="1.5"') + T(74, y + 18, o[0], 15, '#1B1426', 'start') + (o[1] ? D('M238 ' + (y + 12) + 'H284', 0, LI, 4) + T(292, y + 18, 'clave', 17, LI, 'start') : ''); }).join('') + D('M240 90C262 90 258 96 262 104M240 208C262 208 258 202 262 196', 0, '#FF8DBB', 3) + T(272, 108, 'distractores', 15, '#FF8DBB', 'start') + T(272, 202, 'distractores', 15, '#FF8DBB', 'start'), 236, 'Locuaz es la palabra base, hablador la clave y las demás son distractores');
+  };
+  LAM.termogrado = function () {
+    return svg(cmDefs() + orgFondo(210, '#6B4212', '#1E1206', 'tg') + [['tibio', 14, '#FFD21A', 'r', 15], ['caliente', 34, '#FF8A3A', 'i', 17], ['hirviendo', 60, '#FF4A3A', 'f', 19]].map(function (q, k) { var x = 78 + k * 142; return termo(x, 88, 1.35, q[1], q[2]) + piezas(x, 176, [[q[0], q[3]]], q[4]); }).join('') + [149, 291].map(function (x) { return flecha('M' + (x - 24) + ' 88H' + (x + 14), LI) + punta(x + 22, 88, 0, LI); }).join(''), 210, 'De tibio a caliente y a hirviendo');
+  };
+  LAM.pesadoctx = function () {
+    function bol(x) { return E(x, 96, 48, 12, '#fff', ' stroke="#8B99BC" stroke-width="2"') + D('M' + (x - 32) + ' 92C' + (x - 30) + ' 62 ' + (x + 30) + ' 62 ' + (x + 32) + ' 92Z', '#B5652A', '#5E2A0A', 2) + D('M' + (x - 12) + ' 60q-6 -8 0 -16M' + (x + 8) + ' 60q-6 -8 0 -16', 0, '#C9D3EE', 3); }
+    return svg(cmDefs() + orgFondo(224, '#6B2348', '#1D0A16', 'pc') + piezas(220, 30, [['pesado', 'i']], 20) + [bol(80), R(182, 66, 76, 46, 6, '#5CCBFF', ' stroke="#0B4A72" stroke-width="2.5"') + D('M204 66V54H236V66', 0, '#C9D3EE', 5) + D('M196 66V112M244 66V112', 0, '#0B4A72', 3), R(312, 54, 96, 56, 5, '#1B1426', ' stroke="#C9D3EE" stroke-width="4"') + caraT(360, 82, 18, '#FFD21A', 'neutra') + T(392, 72, 'z', 15, LI) + T(400, 64, 'z', 11, LI)].map(function (d, k) { var x = 80 + k * 140; return d + T(x, 136, ['un plato', 'una maleta', 'una película'][k], 15, '#FFB54A') + D('M' + x + ' 144V158', 0, LI, 4) + punta(x, 166, 90, LI) + piezas(x, 194, [[['indigesto', 'cargada', 'aburrida'][k], 'rdf'[k]]], 16); }).join(''), 224, 'Pesado: un plato indigesto, una maleta cargada, una película aburrida');
+  };
+  LAM.lupapista = function () {
+    return svg(cmDefs() + orgFondo(190, '#23551F', '#0A180A', 'lp') + R(24, 34, 392, 116, 10, '#fff', ' stroke="#8B99BC" stroke-width="2"') + R(100, 48, 104, 30, 5, '#FFE27A') + T(152, 69, 'mezquino', 19, '#1B1426') + T(48, 69, 'Es', 19, '#1B1426', 'start') + T(210, 69, ':', 19, '#1B1426', 'start') + R(42, 94, 300, 30, 5, '#BDEBFF') + T(192, 115, 'no comparte nada con nadie', 19, '#1B1426') + D('M250 90C262 60 238 56 216 60', 0, '#C2410C', 4) + punta(212, 61, 190, '#C2410C') + lupaM(368, 96, 22) + T(368, 104, '?', 24, '#C2410C') + T(180, 172, 'la explicación es la pista', 16, LI), 190, 'La pista «no comparte nada con nadie» explica mezquino');
+  };
+  LAM.piezapalabra = function () {
+    return svg(cmDefs() + orgFondo(190, '#4A5A18', '#141A0A', 'pz') + D('M64 40H150V60C166 52 166 88 150 80V100H64Z', '#FFB54A', '#8A4200', 2.5) + D('M196 40H332V100H196V80C212 88 212 52 196 60Z', '#5CCBFF', '#0B4A72', 2.5) + T(106, 78, 'in', 24, '#1B1426') + T(270, 78, 'cesante', 24, '#1B1426') + T(106, 122, 'no', 17, '#FFB54A') + T(266, 122, 'que para', 17, '#5CCBFF') + D('M220 116V132', 0, LI, 4) + punta(220, 140, 90, LI) + piezas(220, 164, [['incesante = continuo', 'r']], 17), 190, 'In más cesante: que no para, continuo');
+  };
+  LAM.familiasin = function () { return ramas('fs', 226, '#14506B', '#081C2C', ['tacaño'], ['avaro', 'mezquino', 'roñoso', 'cicatero'], 'Tacaño y sus sinónimos: avaro, mezquino, roñoso y cicatero'); };
+  LAM.calmafuego = function () {
+    return svg(cmDefs() + orgFondo(196, '#6B2348', '#1D0A16', 'cf') + [[84, 1.35, 74], [220, .95, 84], [350, .55, 96]].map(function (q) { return fuegoS(q[0], q[2], q[1]) + E(q[0], q[2] + 32 * q[1], 34 * q[1], 6, '#6E3F22'); }).join('') + [[130, 172], [264, 306]].map(function (q) { return flecha('M' + q[0] + ' 88H' + q[1], LI) + punta(q[1] + 8, 88, 0, LI); }).join('') + piezas(84, 158, [['mitigar', 'r']], 17) + piezas(220, 158, [['atenuar', 'd']], 17) + piezas(350, 158, [['aplacar', 'i']], 17), 196, 'Mitigar, atenuar y aplacar: hacer que algo sea menos fuerte');
+  };
+  // ---- fin Sinonimia ----
   LAM.redes.icono = function (n) { return '<svg viewBox="-30 -30 60 60" aria-hidden="true">' + iconoRed(n, 0, 0, 1) + '</svg>'; };
   window.MCLaminas = LAM;
 })();
