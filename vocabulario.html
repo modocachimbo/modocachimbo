@@ -751,6 +751,10 @@ html[data-modo="claro"] #quiz .qop.bien { background: #E4F6E7 !important; border
 html[data-modo="claro"] #quiz .qop.bien .k { background: #16A82B; border-color: #16A82B !important; color: #FFFFFF !important; }
 html[data-modo="claro"] #quiz .qop.mal { background: #FDECEC !important; border-color: #E5484D !important; color: #B3261E !important; }
 html[data-modo="claro"] #quiz .qop.mal .k { background: #E5484D; border-color: #E5484D !important; color: #FFFFFF !important; }
+/* En claro nada de texto gris: las alternativas que no se eligieron siguen oscuras, solo pierden relieve */
+html[data-modo="claro"] #quiz .qop.apaga { opacity: 1; background: #F7F8F9 !important; border-color: #E2E4E8 !important; color: #13322C !important; }
+html[data-modo="claro"] #quiz .qop.apaga .k { background: #FFFFFF; color: #13322C; }
+html[data-modo="claro"] :is(#prepQ, #finQ, #quiz) :is(.regla small, .record, .hint, .qana small) { color: #3D4F4A !important; }
 html[data-modo="claro"] #qHoja.mal { border-color: #F3B7B7; }
 html[data-modo="claro"] #qHoja.mal .qh-t { color: #B3261E; }
 html[data-modo="claro"] #qHoja.mal .qh-t .ico { background: #E5484D; color: #FFFFFF; }
