@@ -46,5 +46,17 @@
     "titulo": "El Pronombre",
     "partes": 7,
     "actualizado": "2026-12-24T00:28:49.253Z"
+  },
+  {
+    "codigo": "len-verbo",
+    "titulo": "El Verbo",
+    "partes": 8,
+    "actualizado": "2026-12-24T00:55:17.507Z"
+  },
+  {
+    "codigo": "len-sintaxis",
+    "titulo": "Sintaxis De La Oración",
+    "partes": 8,
+    "actualizado": "2026-12-24T01:02:08.801Z"
   }
 ]

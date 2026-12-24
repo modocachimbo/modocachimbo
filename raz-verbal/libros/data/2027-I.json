@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Etimología",
+    "teoria": "rv-etimologia",
     "questions": [
       {
         "text": "Durante una conferencia sobre medicina preventiva, el especialista explicó que una vacuna puede ser eficaz incluso antes de que aparezcan los síntomas de una enfermedad. En ese contexto, resaltó la importancia de los tratamientos <u>**profilácticos**</u> en poblaciones vulnerables.\n¿Cuál es el sentido que aporta el prefijo \"pro-\" en la palabra resaltada?",
