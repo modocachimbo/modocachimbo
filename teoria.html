@@ -450,9 +450,11 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .fluye{animation:fluye 1s linear infinite}@keyframes fluye{to{stroke-dashoffset:-15}}
 .pulso{animation:pulso 1.4s ease-in-out infinite}@keyframes pulso{50%{opacity:.82}}
 @media(min-width:900px){.lam-g{grid-template-columns:1.3fr 1fr;align-items:center}}
-.lam[data-l="virus"] .lam-g,.lam[data-l="cicloviral"] .lam-g,.lam[data-l="vih"] .lam-g,.lam[data-l="viroprion"] .lam-g,.lam[data-l="baltimore"] .lam-g{align-items:start}   /* dibujos altos: empiezan a la altura de la tarjeta 1 */
+.lam[data-l="virus"] .lam-g,.lam[data-l="cicloviral"] .lam-g,.lam[data-l="vih"] .lam-g,.lam[data-l="viroprion"] .lam-g,.lam[data-l="baltimore"] .lam-g,.lam[data-l="bacteria"] .lam-g{align-items:start}   /* dibujos altos: empiezan a la altura de la tarjeta 1 */
 @media(min-width:900px){.lam[data-l="virus"] .lam-g{align-items:stretch}.lam[data-l="virus"] .lps{align-content:space-between}}   /* las tarjetas se reparten hasta donde termina el dibujo */
-@media(min-width:900px){.lam-m .lam-g{grid-template-columns:1fr}.lam-m .lps{display:grid;grid-template-columns:repeat(3,1fr)}}   /* más de 8 partes: dibujo arriba y tarjetas en 3 columnas */
+.rj{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}.rj-i{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--s2);text-align:center;padding-bottom:9px}.lam .rj .fig{border-radius:0;padding:5px 4px}.rj-i svg{max-width:170px}
+.rj-i h4{margin:7px 6px 1px;font:1000 15.5px/1.2 Nunito;color:var(--t)}.rj-i p{margin:0 7px;color:var(--dim);font-weight:800;font-size:13px;line-height:1.4}
+@media(min-width:900px){.rj{grid-template-columns:repeat(var(--n),1fr)}}
 cite{font-style:italic}.zg{display:grid;gap:18px;margin-top:6px}.zg-r{display:grid;gap:10px;align-items:center}.zg-r+.zg-r{border-top:1.5px dashed var(--b);padding-top:18px}
 .zg-t h4{display:flex;align-items:center;gap:9px;margin:0;font:1000 19px/1.2 Nunito;color:var(--t)}.zg-t h4 i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--c);color:#0E1024;display:grid;place-items:center;font:1000 15px Nunito}
 .zg-t p{margin:4px 0 8px;color:var(--dim);font-weight:800;font-size:14.5px}.zg-t ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
@@ -552,8 +554,8 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=25"></script>
-<script src="assets/teoria-laminas.js?v=30"></script>
+<script src="assets/teoria.js?v=26"></script>
+<script src="assets/teoria-laminas.js?v=31"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -901,7 +903,10 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
       var p = t.d.split('|'), ej = (p[1] || '').split(' / ').filter(function (x) { return x.trim(); });
       return '<div class="zg-r" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><div class="zg-t"><h4><i>' + (k + 1) + '</i>' + tx(t.t) + '</h4><p>' + tx(p[0].trim()) + '</p><ul>' +
         ej.map(function (x) { if (/^\s*#/.test(x)) return '<li class="zg-h">' + tx(x.replace(/^\s*#\s*/, '').trim()) + '</li>'; var q = x.indexOf(':'); return '<li>' + (q < 0 ? '<b>' + tx(x.trim()) + '</b>' : '<b>' + tx(x.slice(0, q).replace(/\*\*/g, '').trim()) + '</b><span>' + tx(x.slice(q + 1).trim()) + '</span>') + '</li>'; }).join('') + '</ul></div></div>'; }).join('') + '</div></div>';
-    return '<div class="blk lam' + (b.items.length > 8 ? ' lam-m' : '') + '" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
+    // Rejilla: cada parte es una caja con su dibujo y debajo su nombre y su característica
+    if (LAMS[b.lamina] && LAMS[b.lamina].rejilla) return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="rj" style="--n:' + LAMS[b.lamina].rejilla + '">' + b.items.map(function (t, k) {
+      return '<div class="rj-i" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><h4>' + tx(t.t) + '</h4><p>' + tx(t.d) + '</p></div>'; }).join('') + '</div></div>';
+    return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
       b.items.map(function (t, k) { return '<button class="lp" data-pt="' + k + '" style="--c:' + LC[k % LC.length] + '"><i>' + (k + 1) + '</i><span><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + conEj(t.d) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div></div>';
   }
   // Mapa conceptual: raíz → ramas con su dibujito → hijos
@@ -1198,6 +1203,6 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=17" defer></script>
+<script src="assets/descarga-pdf.js?v=18" defer></script>
 </body>
 </html>
