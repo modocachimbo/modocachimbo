@@ -166,6 +166,18 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `nucleo`: Carioteca, Poro nuclear, Lámina nuclear, Nucléolo, Eucromatina, Heterocromatina, Retículo
 - `cromatina`: Doble hélice, Nucleosoma, Fibra de 30 nm, Bucles, Cromosoma
 - `cromosomas` (rejilla, con título): Metacéntrico, Submetacéntrico, Acrocéntrico, Telocéntrico
+- `metabol` (rejilla, con título): Catabolismo, Anabolismo
+- `vias` (rejilla, con título): Lineal, Cíclica, Ramificada
+- `atp`: Adenina, Ribosa, Tres fosfatos, Enlaces de alta energía, Hidrólisis, Fosforilación
+- `pigmentos` (rejilla, con título): Clorofila a, Clorofila b, Carotenoides, Ficobilinas
+- `faseluz`: Fotosistema II, Fotólisis, Citocromo b₆f, Fotosistema I, NADP⁺ reductasa, ATP sintasa
+- `calvin`: Fijación, RuBisCO, Reducción, Sale un G3P, Regeneración
+- `plantasc` (rejilla, con título): C3, C4, CAM
+- `glucolisis`: Hexocinasa, Isomerasa, Fosfofructocinasa, Aldolasa, Triosa isomerasa, G3P deshidrogenasa, Fosfoglicerato cinasa, Mutasa, Enolasa, Piruvato cinasa
+- `fermenta` (rejilla, con título): Láctica, Alcohólica
+- `krebs`: Citrato, Isocitrato, α-cetoglutarato, Succinil-CoA, Succinato, Fumarato, Malato, Oxalacetato
+- `cadenaresp`: Complejo I, Complejo II, Coenzima Q, Complejo III, Citocromo c, Complejo IV, ATP sintasa
+- `integra`: Glúcidos, Lípidos, Proteínas, Acetil-CoA, Ciclo de Krebs, Cadena respiratoria
 - `morfemas`: Lexema, Derivativo, Flexivo, Libre
 - `afijos`: Prefijo, Sufijo, Interfijo
 - `formacion`: Yuxtaposición, Composición propiamente dicha, Parasíntesis con prefijo, Parasíntesis con dos raíces
