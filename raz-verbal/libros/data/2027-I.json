@@ -1110,6 +1110,7 @@
   {
     "num": "05",
     "name": "Antónimos",
+    "teoria": "rv-antonimos",
     "questions": [
       {
         "text": "Durante el debate académico sobre la inteligencia artificial, la ponente sostuvo una postura **ambigua** respecto al uso de algoritmos en la educación. Sus respuestas no permitían saber si estaba a favor o en contra de su implementación masiva. ¿Cuál es el antónimo de la palabra resaltada?",
