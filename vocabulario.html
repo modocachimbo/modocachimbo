@@ -721,6 +721,46 @@ html[data-modo="claro"] .vtab.on.todo { color: #16A82B !important; border-color:
 html[data-modo="claro"] .vtab.on.todo b { background: #16A82B !important; }
 html[data-modo="claro"] body .modo .ic:not(#z) { color: #FFFFFF !important; }
 </style>
+<style id="voc-practica">
+/* Practicar y Reto: la pregunta y sus alternativas van en una tarjeta; botones verdes con letra blanca en claro y oscuro */
+#quiz .qcard { margin-top: 18px; padding: 18px 20px 24px; border-radius: 22px; border: 2px solid #2C2549; border-bottom-width: 5px; background: #151127; }
+#quiz .qcab { margin-top: 0; }
+#quiz .qglobo, #quiz .qglobo::before { background: #211B3A; border-color: #3A3260; }
+#quiz .qfrase, #quiz .qana { background: #1D1733; border-color: #322B52; }
+#quiz .qop { background: #211B3A; border-color: #3F3668; }
+#quiz .qop .k { background: #151127; border-color: #3F3668; color: #B9B0D6; }
+#quiz .qop.sel { background: rgba(28,176,246,.12); border-color: var(--cel); }
+#quiz .qop.bien { background: #1C3310; border-color: #58CC02; color: #7BE02E; }
+#quiz .qop.bien .k { background: #58CC02; border-color: #58CC02; color: #10240A; }
+#quiz .qop.mal { background: #3A1518; border-color: #FF6B6B; color: #FF8E8E; }
+#quiz .qop.mal .k { background: #FF6B6B; border-color: #FF6B6B; color: #2A0F0F; }
+:is(#prepQ, #quiz, #qHoja, #finQ) .btn.primary { background: #16A82B !important; border-color: #16A82B !important; color: #FFFFFF !important; box-shadow: 0 5px 0 #0F7A1F !important; }
+:is(#prepQ, #quiz, #qHoja, #finQ) .btn.primary:active { box-shadow: 0 0 0 transparent !important; }
+@media (hover: hover) {
+  #quiz .qop:hover:not(:disabled) { border-color: #6A5CA8; }
+  :is(#prepQ, #quiz, #qHoja, #finQ) .btn.primary:hover:not(:disabled) { filter: brightness(1.07); }
+}
+@media (max-width: 480px) { #quiz .qcard { padding: 14px 12px 20px; border-radius: 18px; } }
+html[data-modo="claro"] #quiz .qcard { background: #FFFFFF; border-color: #E2E4E8; border-bottom-color: #CBD0D6; box-shadow: 0 4px 14px rgba(19,50,44,.06); }
+html[data-modo="claro"] #quiz .qbar .track { background: #E2E4E8 !important; }
+html[data-modo="claro"] #quiz .qglobo, html[data-modo="claro"] #quiz .qglobo::before, html[data-modo="claro"] #quiz .qfrase, html[data-modo="claro"] #quiz .qana { background: #F3F4F6 !important; }
+html[data-modo="claro"] #quiz .qop { background: #FFFFFF !important; border: 2px solid #D5D9DE !important; border-bottom: 5px solid #CBD0D6 !important; }
+html[data-modo="claro"] #quiz .qop .k { background: #F3F4F6; border-color: #D5D9DE !important; color: #3D4F4A; }
+html[data-modo="claro"] #quiz .qop.sel { background: #E8F4FC !important; border-color: #0A6EB4 !important; color: #0A6EB4 !important; }
+html[data-modo="claro"] #quiz .qop.bien { background: #E4F6E7 !important; border-color: #16A82B !important; }
+html[data-modo="claro"] #quiz .qop.bien .k { background: #16A82B; border-color: #16A82B !important; color: #FFFFFF !important; }
+html[data-modo="claro"] #quiz .qop.mal { background: #FDECEC !important; border-color: #E5484D !important; color: #B3261E !important; }
+html[data-modo="claro"] #quiz .qop.mal .k { background: #E5484D; border-color: #E5484D !important; color: #FFFFFF !important; }
+/* En claro nada de texto gris: las alternativas que no se eligieron siguen oscuras, solo pierden relieve */
+html[data-modo="claro"] #quiz .qop.apaga { opacity: 1; background: #F7F8F9 !important; border-color: #E2E4E8 !important; color: #13322C !important; }
+html[data-modo="claro"] #quiz .qop.apaga .k { background: #FFFFFF; color: #13322C; }
+html[data-modo="claro"] :is(#prepQ, #finQ, #quiz) :is(.regla small, .record, .hint, .qana small) { color: #3D4F4A !important; }
+html[data-modo="claro"] #qHoja.mal { border-color: #F3B7B7; }
+html[data-modo="claro"] #qHoja.mal .qh-t { color: #B3261E; }
+html[data-modo="claro"] #qHoja.mal .qh-t .ico { background: #E5484D; color: #FFFFFF; }
+html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FFFFFF !important; }
+@media (hover: hover) { html[data-modo="claro"] #quiz .qop:hover:not(:disabled):not(.sel) { border-color: #16A82B !important; } }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -825,8 +865,10 @@ html[data-modo="claro"] body .modo .ic:not(#z) { color: #FFFFFF !important; }
       <button class="sonido" id="qSonido" type="button"></button>
     </div>
     <div class="qinfo" id="qInfo" hidden></div>
+    <div class="qcard">
     <div class="qcab"><div class="qbuho" id="qBuho"></div><div class="qglobo" id="qPide" aria-live="polite"></div></div>
     <div id="qCuerpo"></div>
+    </div>
   </div>
   <div class="qhoja" id="qHoja" hidden><div class="in"><div class="qh-t" id="qhT"></div><div class="qh-x" id="qhX"></div><button class="btn primary" id="qSeguir" type="button">Continuar</button></div></div>
 
