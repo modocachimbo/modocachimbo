@@ -68,6 +68,7 @@
     'bio-ecologia': { v: 1, n: ['nivelesec', 'zonasmar', 'crecpob', 'relaciones', 'redmar', 'piramide', 'magnifica', 'nitrogeno', 'carbono', 'sucesion', 'biomas', 'elnino', 'eutrof'] },
     'bio-origen-evolucion': { v: 1, n: ['hisorigen', 'cisne', 'quimicaevo', 'miller', 'tiempovida', 'jirafas', 'pinzones', 'fuerzas', 'seleccion', 'especiacion', 'homologos', 'pruebaevo', 'homininos'] },
     'ana-epitelial-conectivo': { v: 1, n: ['epicelula', 'epitelios', 'glandulas', 'secrecion', 'conectivo', 'tiposconec', 'cartilagos', 'adiposo', 'piel'] },
+    'ana-muscular-nervioso': { v: 1, n: ['musculos', 'fibramus', 'sarcomero', 'acopla', 'neurona', 'tiponeu', 'reflejo', 'neuroglia', 'impulso', 'sinapsis'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
