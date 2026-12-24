@@ -721,6 +721,67 @@ html[data-modo="claro"] .vtab.on.todo { color: #16A82B !important; border-color:
 html[data-modo="claro"] .vtab.on.todo b { background: #16A82B !important; }
 html[data-modo="claro"] body .modo .ic:not(#z) { color: #FFFFFF !important; }
 </style>
+<style id="voc-estudio">
+/* Pantalla principal: título y PDF en una línea; en PC, avance y juegos a la izquierda (fijos) y las palabras a la derecha */
+.cab-voc { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.cab-voc h1 { margin-top: 0; }
+.cab-voc .mcd-fila { flex: none; margin: 0; }
+.cab-voc .mcd-solo { padding: 8px 14px; font-size: 13px; }
+body:not(.en-estudio) .cab-voc .mcd-fila { display: none; }
+.est-lado { margin-top: 16px; }
+.est-lado .avance { margin-top: 0; background: #151127; }
+.avance .f span { white-space: nowrap; }
+.avance .bar i.cero { box-shadow: none; }
+.est-lado .modos { margin: 12px 0 0; }
+.modo small { color: #A99FC8; }
+.est-lista { margin-top: 20px; }
+.est-lista .vtabs { margin-top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+.est-lista .vtab { justify-content: center; padding: 10px 6px; }
+.est-lista .vtab, .est-lista .filtro, .est-lista .orden button { color: #B9B0D6; }
+.est-lista .vtab.on { color: var(--cel); } .est-lista .vtab.on.ant { color: var(--mor); }
+.est-lista .vtab.on.todo { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.est-lista .vtab.on.todo b { color: var(--accent); background: rgba(198,224,0,.18); }
+.est-lista .filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.est-lista .filtros::-webkit-scrollbar { display: none; }
+.est-lista .filtro { flex: none; padding: 7px 13px; }
+.est-lista .filtro.on, .est-lista .orden button.on { background: var(--accent); border-color: var(--accent); color: #2b3300; box-shadow: none; }
+.fila-orden { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; font: 900 14px Nunito, sans-serif; }
+.fila-orden + .lista { margin-top: 10px; }
+.fi-res { color: #A99FC8; }
+@media (hover: hover) { .modo:hover:not(:disabled) { border-color: #5A4C94; } .fi:hover { border-color: #463B74; } }
+@media (max-width: 420px) {
+  .est-lista .vtab { font-size: 13px; gap: 5px; } .est-lista .vtab b { padding: 1px 6px; font-size: 11px; }
+  .cab-voc .mcd-solo { padding: 7px 10px; font-size: 11.5px; }
+}
+@media (max-width: 380px) { .est-lista .vtab b { display: none; } }
+@media (min-width: 960px) {
+  body.en-estudio .wrap { max-width: 1000px; }
+  #estudio:not([hidden]) { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 20px; }
+  .est-lado { position: sticky; top: 20px; margin-top: 0; }
+  .est-lista { margin-top: 0; }
+  .est-lado .modos { grid-template-columns: 1fr; }
+  .est-lado .modo { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: 12px; row-gap: 1px; align-items: center; padding: 13px 14px; font-size: 16px; }
+  .est-lado .modo .ic { grid-row: 1 / 3; width: 42px; height: 42px; }
+  .est-lado .modo > span:not(.ic) { align-self: end; } .est-lado .modo small { align-self: start; font-size: 12.5px; }
+}
+html[data-modo="claro"] .est-lado .avance { background: #FFFFFF !important; border: 2px solid #E2E4E8 !important; border-bottom: 5px solid #CBD0D6 !important; }
+html[data-modo="claro"] .est-lado .avance .bar { background: #E2E4E8 !important; }
+html[data-modo="claro"] .est-lado .avance .bar i.cero { box-shadow: none !important; }
+html[data-modo="claro"] .est-lado .modo { border: 2px solid #E2E4E8 !important; border-bottom: 5px solid #CBD0D6 !important; }
+html[data-modo="claro"] .est-lado .modo small { color: #3D4F4A !important; }
+html[data-modo="claro"] .est-lista .vtab:not(.on) { color: #13322C !important; border-color: #E2E4E8 !important; border-bottom: 4px solid #CBD0D6 !important; }
+html[data-modo="claro"] .est-lista .vtab:not(.on) b { background: #EEF0F2 !important; color: #3D4F4A !important; }
+html[data-modo="claro"] .est-lista .buscar input { background: #FFFFFF !important; border-color: #D5D9DE !important; }
+html[data-modo="claro"] .est-lista .buscar input::placeholder { color: #5B6B67; opacity: 1; }
+html[data-modo="claro"] .est-lista .buscar svg { color: #3D4F4A; }
+html[data-modo="claro"] .est-lista .filtro:not(.on) { background: #FFFFFF !important; border-color: #D5D9DE !important; color: #13322C !important; }
+html[data-modo="claro"] .est-lista .orden { background: #FFFFFF; border-color: #D5D9DE !important; }
+html[data-modo="claro"] .est-lista .orden button:not(.on) { color: #13322C !important; }
+html[data-modo="claro"] .est-lista .filtro.on, html[data-modo="claro"] .est-lista .orden button.on { background: #16A82B !important; border-color: #16A82B !important; color: #FFFFFF !important; box-shadow: none !important; }
+html[data-modo="claro"] .est-lista .fi { border: 2px solid #E2E4E8 !important; border-bottom: 4px solid #CBD0D6 !important; }
+html[data-modo="claro"] .est-lista .fi-pal small, html[data-modo="claro"] .est-lista .fi-fle { color: #3D4F4A !important; }
+@media (hover: hover) { html[data-modo="claro"] .est-lado .modo:hover, html[data-modo="claro"] .est-lista .fi:hover { border-color: #16A82B !important; } }
+</style>
 <style id="voc-practica">
 /* Practicar y Reto: la pregunta y sus alternativas van en una tarjeta; botones verdes con letra blanca en claro y oscuro */
 #quiz .qcard { margin-top: 18px; padding: 18px 20px 24px; border-radius: 22px; border: 2px solid #2C2549; border-bottom-width: 5px; background: #151127; }
@@ -770,21 +831,27 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
   </div>
 
   <div class="eyebrow" id="eyebrow">Vocabulario</div>
-  <h1 id="titulo">Vocabulario</h1>
+  <!-- El botón Descargar PDF (assets/descarga-pdf.js) entra aquí, al lado del título -->
+  <div class="cab-voc"><h1 id="titulo">Vocabulario</h1></div>
   <p class="lead" id="lead"></p>
 
   <!-- Modo estudio -->
   <div id="estudio" hidden>
-    <div class="vtabs" id="tabs" role="tablist"></div>
+    <div class="est-lado">
     <div class="avance" id="avance"><div class="f">Tu avance <span id="avTxt"></span></div><div class="bar"><i id="avBar"></i></div></div>
     <div class="modos">
       <button class="modo f" id="btnFlash" type="button"><span class="ic" id="icFlash"></span><span>Flashcards</span><small>Repasa rápido</small></button>
       <button class="modo p" id="btnPracticar" type="button"><span class="ic" id="icPrac"></span><span>Practicar</span><small>Muy pronto</small></button>
       <button class="modo r" id="btnReto" type="button"><span class="ic" id="icReto"></span><span>Reto</span><small>Muy pronto</small></button>
     </div>
+    </div>
+    <div class="est-lista">
+    <div class="vtabs" id="tabs" role="tablist"></div>
     <div class="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="busca" type="search" placeholder="Buscar palabra…" autocomplete="off" aria-label="Buscar palabra"></div>
     <div class="filtros" id="filtros"></div>
+    <div class="fila-orden"><span id="cuantas" aria-live="polite"></span><div class="orden" id="orden" role="group" aria-label="Ordenar"></div></div>
     <div class="lista" id="lista"></div>
+    </div>
   </div>
 
   <!-- Preparar flashcards -->
@@ -923,6 +990,7 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
 
   function mostrar(id) {
     ['estudio', 'preparar', 'juego', 'fin', 'prepQ', 'quiz', 'finQ', 'estado', 'lock'].forEach(x => { $(x).hidden = x !== id; });
+    document.body.classList.toggle('en-estudio', id === 'estudio');
     $('lead').hidden = !['estudio', 'preparar', 'prepQ'].includes(id);
     if (id !== 'quiz') $('qHoja').hidden = true;
   }
@@ -1147,14 +1215,15 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
     const ws = delTab(vista.tab), ok = ws.filter(w => aprendida(w, vista.tab)).length;
     $('avance').classList.toggle('ant', vista.tab === 'ant');
     $('avTxt').textContent = ok + ' de ' + ws.length + ' aprendidas';
+    $('avBar').classList.toggle('cero', !ok);
     $('avBar').style.width = (ws.length ? ok / ws.length * 100 : 0) + '%';
   }
   function pintarFiltros() {
     const hayExamen = banco.some(w => w.examen.length);
     const fs = [['todas', 'Todas'], ['nuevas', 'Por aprender'], ['sabidas', 'Aprendidas']].concat(hayExamen ? [['examen', 'Salieron en examen']] : []);
-    $('filtros').innerHTML = fs.map(f => `<button class="filtro ${f[0] === vista.filtro ? 'on' : ''}" type="button" data-f="${f[0]}">${f[1]}</button>`).join('') +
-      `<div class="orden" role="group" aria-label="Ordenar">${[['az', 'A-Z'], ['rec', 'Recientes']].map(o => `<button class="${o[0] === vista.orden ? 'on' : ''}" type="button" data-o="${o[0]}" aria-pressed="${o[0] === vista.orden}">${o[1]}</button>`).join('')}</div>`;
-    $('filtros').querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => {
+    $('filtros').innerHTML = fs.map(f => `<button class="filtro ${f[0] === vista.filtro ? 'on' : ''}" type="button" data-f="${f[0]}">${f[1]}</button>`).join('');
+    $('orden').innerHTML = `${[['az', 'A-Z'], ['rec', 'Recientes']].map(o => `<button class="${o[0] === vista.orden ? 'on' : ''}" type="button" data-o="${o[0]}" aria-pressed="${o[0] === vista.orden}">${o[1]}</button>`).join('')}`;
+    $('orden').querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => {
       if (vista.orden === b.dataset.o) return;
       Sonido.toque(); vista.orden = b.dataset.o; vista.limite = 60;
       try { localStorage.setItem('mc_voc_orden', vista.orden); } catch (e) {}
@@ -1207,6 +1276,7 @@ html[data-modo="claro"] #qHoja.bien .qh-t .ico { background: #16A82B; color: #FF
   let lista = [];
   function pintarLista() {
     lista = visibles();
+    $('cuantas').textContent = lista.length + (lista.length === 1 ? ' palabra' : ' palabras');
     if (!lista.length) {
       $('lista').innerHTML = `<div class="vacio">${vista.busca ? 'Ninguna palabra coincide con tu búsqueda.' : vista.filtro === 'sabidas' ? 'Todavía no marcas ninguna como aprendida. Ábrela y toca "Marcar que ya la sé", o repásalas con Flashcards.' : vista.filtro === 'nuevas' ? '¡Ya te las sabes todas!' : 'No hay palabras aquí.'}</div>`;
       return;
