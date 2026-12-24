@@ -587,7 +587,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
 <script src="assets/teoria.js?v=40"></script>
-<script src="assets/teoria-laminas.js?v=50"></script>
+<script src="assets/teoria-laminas.js?v=51"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -1156,7 +1156,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   }
 
   // ---------- Router ----------
-  var vigia = null;
+  var vigia = null, mueve = null;
   function katex(el) {
     if (window.renderMathInElement) { try { renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch (e) {} }
   }
@@ -1177,6 +1177,11 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if ('IntersectionObserver' in window) {
       vigia = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ver'); vigia.unobserve(e.target); } }); }, { threshold: .15 });
       bl.forEach(function (b) { vigia.observe(b); });
+      // Dibujos con movimiento (SMIL): solo corren mientras se ven; quietos si el equipo pide menos movimiento
+      if (mueve) mueve.disconnect();
+      var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+      mueve = new IntersectionObserver(function (es) { es.forEach(function (e) { var s = e.target; if (!s.pauseAnimations) return; if (e.isIntersecting && !quieto) s.unpauseAnimations(); else s.pauseAnimations(); }); });
+      app.querySelectorAll('svg').forEach(function (s) { if (s.querySelector('animateMotion,animateTransform')) { if (quieto && s.pauseAnimations) s.pauseAnimations(); mueve.observe(s); } });
     } else bl.forEach(function (b) { b.classList.add('ver'); });
   }
   function avisarVista() { if (!BORRADOR) { window.MCTeoriaPag = { curso: CURSO, documento: documentoPDF }; document.dispatchEvent(new Event('mc:teoria-vista')); } }
@@ -1282,6 +1287,6 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=24" defer></script>
+<script src="assets/descarga-pdf.js?v=25" defer></script>
 </body>
 </html>

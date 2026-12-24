@@ -110,6 +110,7 @@
   };
   function cada(el, q, f) { Array.prototype.forEach.call(el.querySelectorAll(q), f); }
   function aclarar(s) {
+    cada(s, '.mv,animate,animateMotion,animateTransform', function (a) { a.parentNode.removeChild(a); });   // el papel no se mueve
     var vb = s.viewBox && s.viewBox.baseVal; if (vb && vb.height > vb.width * 1.2) s.classList.add('alta');
     cada(s, 'rect', function (r) {
       if (r.closest('clipPath,defs')) return;
