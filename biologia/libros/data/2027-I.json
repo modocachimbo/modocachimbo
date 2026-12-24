@@ -833,6 +833,7 @@
   {
     "num": "04",
     "name": "Célula Eucariota",
+    "teoria": "bio-celula-eucariota",
     "questions": [
       {
         "text": "Una diferencia estructural clave entre células eucariotas y procariotas es la asociación del ADN con proteínas histonas en eucariotas, mientras que el ADN procariota se considera \"desnudo\". Sobre esta base, se plantea la siguiente hipótesis: \"Si se extraen artificialmente todas las histonas de una célula eucariota, su ADN desnudo resultante sería funcionalmente idéntico al de una bacteria\". ¿Cuál de las siguientes afirmaciones evalúa correctamente esta hipótesis desde un punto de vista científico?",

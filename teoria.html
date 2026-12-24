@@ -214,7 +214,7 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .vt{color:var(--dim);text-decoration:underline;font-size:12.5px}
 @media(max-width:520px){.wrap{padding-left:12px;padding-right:12px}.blk{padding:14px;border-radius:18px;margin-bottom:12px}.lec{font-size:26px;margin:8px 0 12px}.vs{gap:5px}.vs .lado{padding:8px}.vs ul{font-size:12.5px}.t th,.t td{padding:7px 6px;font-size:12.5px}.t th,.t td{overflow-wrap:normal;word-break:normal}}
 /* tablas de 3 columnas en celular: la primera celda va arriba como título y las otras dos debajo */
-@media(max-width:520px){.t3,.t3 tbody{display:block}.t3 tr{display:grid;grid-template-columns:1fr 1.25fr}.t3 td:first-child{grid-column:1/-1;font-weight:1000;font-size:14px;padding-bottom:0}.t3 td:not(:first-child){border-top:0;padding-top:3px}.t3 th:first-child{display:none}}
+@media(min-width:521px){.t td:first-child{overflow-wrap:break-word;word-break:normal;hyphens:none}}@media(max-width:520px){.t3,.t3 tbody{display:block}.t3 tr{display:grid;grid-template-columns:1fr 1.25fr}.t3 td:first-child{grid-column:1/-1;font-weight:1000;font-size:14px;padding-bottom:0}.t3 td:not(:first-child){border-top:0;padding-top:3px}.t3 th:first-child{display:none}}
 /* preguntas al final de la parte */
 .reto{margin-top:8px}.reto h3{font-size:26px;margin:6px 0 12px}
 .reto-g{display:grid;gap:14px;align-items:start}
@@ -452,7 +452,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 @media(min-width:900px){.lam-g{grid-template-columns:1.3fr 1fr;align-items:center}}
 .lam[data-l="virus"] .lam-g,.lam[data-l="cicloviral"] .lam-g,.lam[data-l="vih"] .lam-g,.lam[data-l="viroprion"] .lam-g,.lam[data-l="baltimore"] .lam-g,.lam[data-l="bacteria"] .lam-g{align-items:start}   /* dibujos altos: empiezan a la altura de la tarjeta 1 */
 @media(min-width:900px){.lam[data-l="virus"] .lam-g{align-items:stretch}.lam[data-l="virus"] .lps{align-content:space-between}}   /* las tarjetas se reparten hasta donde termina el dibujo */
-.rj{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}.rj-i{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--s2);text-align:center;padding-bottom:9px}.lam .rj .fig{border-radius:0;padding:5px 4px}.rj-i svg{max-width:170px}
+.rj{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}.rj-i{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--s2);text-align:center;padding-bottom:9px}.lam .rj .fig{border-radius:0;padding:5px 4px}.rj-i svg{max-width:170px}.rj:not(.rj-g) h4{font-size:14px;margin:7px 1px 1px}.rj-g .rj-i svg{max-width:none;max-height:250px}.lam .rj-g .fig{padding:0;background:#14102A}@media(max-width:899px){.n3 .rj-i:last-child{grid-column:span 2}}
 .rj-i h4{margin:7px 6px 1px;font:1000 15.5px/1.2 Nunito;color:var(--t)}.rj-i p{margin:0 7px;color:var(--dim);font-weight:800;font-size:13px;line-height:1.4}
 @media(min-width:900px){.rj{grid-template-columns:repeat(var(--n),1fr)}}
 cite{font-style:italic}.zg{display:grid;gap:18px;margin-top:6px}.zg-r{display:grid;gap:10px;align-items:center}.zg-r+.zg-r{border-top:1.5px dashed var(--b);padding-top:18px}
@@ -554,8 +554,8 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=27"></script>
-<script src="assets/teoria-laminas.js?v=32"></script>
+<script src="assets/teoria.js?v=28"></script>
+<script src="assets/teoria-laminas.js?v=33"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -904,7 +904,7 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
       return '<div class="zg-r" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><div class="zg-t"><h4><i>' + (k + 1) + '</i>' + tx(t.t) + '</h4><p>' + tx(p[0].trim()) + '</p><ul>' +
         ej.map(function (x) { if (/^\s*#/.test(x)) return '<li class="zg-h">' + tx(x.replace(/^\s*#\s*/, '').trim()) + '</li>'; var q = x.indexOf(':'); return '<li>' + (q < 0 ? '<b>' + tx(x.trim()) + '</b>' : '<b>' + tx(x.slice(0, q).replace(/\*\*/g, '').trim()) + '</b><span>' + tx(x.slice(q + 1).trim()) + '</span>') + '</li>'; }).join('') + '</ul></div></div>'; }).join('') + '</div></div>';
     // Rejilla: cada parte es una caja con su dibujo y debajo su nombre y su característica
-    if (LAMS[b.lamina] && LAMS[b.lamina].rejilla) return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="rj" style="--n:' + LAMS[b.lamina].rejilla + '">' + b.items.map(function (t, k) {
+    if (LAMS[b.lamina] && LAMS[b.lamina].rejilla) return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="rj' + (LAMS[b.lamina].rejilla < 5 ? ' rj-g n' + LAMS[b.lamina].rejilla : '') + '" style="--n:' + LAMS[b.lamina].rejilla + '">' + b.items.map(function (t, k) {
       return '<div class="rj-i" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><h4>' + tx(t.t) + '</h4><p>' + tx(t.d) + '</p></div>'; }).join('') + '</div></div>';
     return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
       b.items.map(function (t, k) { return '<button class="lp" data-pt="' + k + '" style="--c:' + LC[k % LC.length] + '"><i>' + (k + 1) + '</i><span><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + conEj(t.d) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div></div>';
@@ -1203,6 +1203,6 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=18" defer></script>
+<script src="assets/descarga-pdf.js?v=19" defer></script>
 </body>
 </html>
