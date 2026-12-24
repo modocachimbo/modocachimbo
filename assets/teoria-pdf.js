@@ -210,17 +210,18 @@
       if (window.renderMathInElement && /\$/.test(e.textContent)) { try { renderMathInElement(e, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, output: 'mathml' }); } catch (x) {} }
     }
     function alto(e) { return e.getBoundingClientRect().height / Z; }
+    function aire(e) { if (window.MCAireMarcas) MCAireMarcas(e); }   // separa los subrayados que quedan uno sobre otro (teoria.html)
     // Alto de una pieza a escala s; se mide una sola vez (medir es lo lento)
     function medir(p, s, todo, w) {
       var c = s.toFixed(2) + todo; if (p.alto[c]) return p.alto[c];
-      p.e.style.zoom = s; p.e.style.width = w / s + 'px'; return p.alto[c] = alto(p.e);
+      p.e.style.zoom = s; p.e.style.width = w / s + 'px'; aire(p.e); return p.alto[c] = alto(p.e);
     }
     // Acomoda las piezas de una página a escala s y devuelve hasta dónde llegan (con «pone» las deja en su sitio). Las chicas van de dos en dos.
     function acomodar(ps, s, g, pone) {
       var y = [0, 0];
       ps.forEach(function (p, i) {
         var sig = ps[i + 1], todo = p.todo || (y[0] === y[1] && !(sig && !sig.todo)), w = todo ? W : (W - G) / 2, k = todo || y[0] <= y[1] ? 0 : 1, yy = todo ? Math.max(y[0], y[1]) : y[k], e = p.e.style, b = yy + medir(p, s, todo, w) + (g || G);
-        if (pone) { e.zoom = s; e.width = w / s + 'px'; e.top = yy / s + 'px'; e.left = (k ? (W + G) / 2 / s : 0) + 'px'; }
+        if (pone) { e.zoom = s; e.width = w / s + 'px'; e.top = yy / s + 'px'; e.left = (k ? (W + G) / 2 / s : 0) + 'px'; aire(p.e); }
         if (todo) y = [b, b]; else y[k] = b;
       });
       return Math.max(y[0], y[1]) - (g || G);
