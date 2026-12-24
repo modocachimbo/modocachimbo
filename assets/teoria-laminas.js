@@ -1383,11 +1383,6 @@
     s += D(b + 'V212H64Z', '#58CC02', 0, 0, ' fill-opacity=".16"') + D(a, 0, '#0A0D20', 9) + D(a, 0, '#FF5FA2', 5) + D(b, 0, '#0A0D20', 9) + D(b, 0, '#7BE03A', 5) + esfera(80, 130, 10, 'Na') + esfera(376, 172, 9, 'Or') + esfera(394, 172, 9, 'Az');
     return svg(s + T(262, 48, 'sin enzima', 15, '#FF9CC8', 'start') + T(262, 108, 'con enzima', 15, '#B5F08A', 'start') + T(92, 168, 'sustrato', 13.5) + T(372, 204, 'productos', 13.5), 244, 'La enzima baja la energía de activación');
   };
-  LAM.atp = function () {
-    var s = pnDefs() + D('M91 101L102 132M146 126L176 92H330', 0, '#8FA3C8', 6) + D('M224 92H258M282 92H316', 0, '#FFE066', 6) + baseMol(48, 84, 21, 'A', 1) + pnPent(126, 142, 32, 'e') + [204, 262, 320].map(function (x) { return pnFos(x, 92, 22); }).join('');
-    s += '<g class="pulso">' + [233, 291].map(function (x) { return T(x, 70, '~', 24, '#FFE066'); }).join('') + '</g>' + T(62, 162, 'adenina', 14, '#B5F08A') + T(126, 194, 'ribosa', 14, '#FFC06B') + T(262, 138, '3 fosfatos', 14, '#FFC06B') + flecha('M348 92H376', '#FFE066') + G('translate(408 92)', D('M4 -30L-16 6H0L-6 30L18 -8H2Z', 'url(#lxOr)', '#9A5E00', 2)) + T(400, 142, 'energía', 14, '#FFE066') + T(276, 194, 'ATP → ADP + Pi + energía', 15, '#fff');
-    return svg(s, 208, 'ATP: adenina, ribosa y tres fosfatos; al soltar uno da energía');
-  };
   LAM.empaque = function () {
     var s = pnDefs(), i;
     s += G('rotate(-90 64 70)', adn(64, 14, 126, 17, 56, 'ATGC', 6)) + T(64, 128, 'ADN', 14.5, '#8FDBFF');
