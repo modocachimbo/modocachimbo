@@ -88,6 +88,8 @@
     'fis-hidrostatica': { v: 1, n: ['densidades', 'ladrillos', 'chorros', 'tubou', 'prensa', 'flota', 'iceberg', 'continuidad'] },
     'fis-termicos': { v: 1, n: ['termometros', 'dilata', 'junta', 'equilibrio', 'propaga', 'curvafase'] },
     'fis-estatica': { v: 1, n: ['fuerzasdcl', 'hooke', 'dclplano', 'semaforo', 'lamyfig', 'poleas', 'friccion', 'planoangulo', 'momento', 'subibaja', 'palancas'] },
+    'fis-electrostatica': { v: 1, n: ['signocarga', 'electriza', 'grafcoulomb', 'lineascampo', 'campopunto', 'campounif', 'equipot', 'condensador', 'asociacond'] },
+    'fis-electrodinamica': { v: 1, n: ['circuitosimple', 'factoresres', 'graficaohm', 'serieparal', 'mixto', 'kirchhoff', 'medidores', 'efectojoule'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
   var CON_KIT = /^fis-/, KIT_FIS = 'assets/laminas/fis-kit.js?v=1';   // los de Física comparten sus piezas

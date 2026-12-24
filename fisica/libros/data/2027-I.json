@@ -2245,6 +2245,7 @@
   {
     "num": "09",
     "name": "Electrostática",
+    "teoria": "fis-electrostatica",
     "questions": [
       {
         "text": "La fuerza de atracción entre dos cargas eléctricas puntuales:",
@@ -2521,6 +2522,7 @@
   {
     "num": "10",
     "name": "Electrodinámica",
+    "teoria": "fis-electrodinamica",
     "questions": [
       {
         "text": "Se muestra un conductor en forma de paralelepípedo, cuando se conecta una fuente ideal de $40\\text{ V}$ entre $C$ y $D$ la corriente eléctrica que circula por el conductor es $0{,}1\\text{ A}$. Si se conecta una fuente ideal de $120\\text{ V}$ entre $A$ y $B$, ¿qué intensidad de corriente circulará por el conductor?\n[IMG-DER:assets/img/fisica/2027-I/t10-0xpljzwcnj.webp]",
