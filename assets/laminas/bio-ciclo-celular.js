@@ -9,8 +9,8 @@
   function cr(x, y, k, c, g, o) {
     o = o || {}; const l = o.l || 18; let h = '';
     if (o.uno) h = trazo(`M0 ${-l}Q3 0 0 ${l}`, c, 6) + (o.s ? trazo(`M1 ${l * .45}Q1 ${l * .7} 0 ${l}`, o.s, 6) : '') + C(1.4, 0, 3, '#FFD21A', ` stroke="${OS}"`);
-    else if (o.v) h = trazo(`M-10 ${l * .8}Q-3 ${l * .3} 0 ${-l * .3}Q3 ${l * .3} 10 ${l * .8}`, c, 6) + C(0, -l * .3, 3, '#FFD21A', ` stroke="${OS}"`);
-    else { const a = m => `M${3 * m} 0C${4 * m} ${-l * .4} ${8 * m} ${-l * .6} ${8 * m} ${-l}M${3 * m} 0C${4 * m} ${l * .4} ${8 * m} ${l * .6} ${8 * m} ${l}`; h = trazo(a(-1), c, 6) + trazo(a(1), c, 6) + (o.s ? trazo(`M7.500 ${l * .62}Q8 ${l * .8} 8 ${l}`, o.s, 6) : '') + E(0, 0, 5, 3.4, '#FFD21A', ` stroke="${OS}"`); }
+    else if (o.v) h = trazo(`M-10 ${l * .8}Q-3 ${l * .3} 0 ${-l * .3}Q3 ${l * .3} 10 ${l * .8}`, c, 6) + (o.s ? trazo(`M6.6 ${l * .5}Q8.500 ${l * .64} 10 ${l * .8}`, o.s, 6) : '') + C(0, -l * .3, 3, '#FFD21A', ` stroke="${OS}"`);
+    else { const a = m => `M${3 * m} 0C${4 * m} ${-l * .4} ${8 * m} ${-l * .6} ${8 * m} ${-l}M${3 * m} 0C${4 * m} ${l * .4} ${8 * m} ${l * .6} ${8 * m} ${l}`; h = trazo(a(-1), c, 6) + trazo(a(1), c, 6) + (o.s ? trazo(`M${7.5 * (o.iz ? -1 : 1)} ${l * .62}Q${8 * (o.iz ? -1 : 1)} ${l * .8} ${8 * (o.iz ? -1 : 1)} ${l}`, o.s, 6) : '') + E(0, 0, 5, 3.4, '#FFD21A', ` stroke="${OS}"`); }
     return G(`translate(${x} ${y}) rotate(${g || 0}) scale(${k})`, h);
   }
   const celula = (x, y, a, b, f) => E(x + 1, y + 3, a, b, '#000', ' fill-opacity=".3"') + E(x, y, a, b, f || AGUA, ' stroke="#8FDBFF" stroke-width="3"') + E(x, y, a - 4, b - 4, 'none', ' stroke="#8FDBFF" stroke-width="1" stroke-opacity=".5"');
@@ -69,24 +69,79 @@
   };
   LAM.apopnec.rejilla = 2;
 
+  // an: un atributo que cambia en el tiempo; v = valores, kt = momentos (0 a 1). El dibujo quieto (PDF) usa el valor propio del elemento
+  const an = (at, v, kt, t, b) => `<animate attributeName="${at}" values="${v}" keyTimes="${kt}" dur="${t}s" begin="${b || 0}s" repeatCount="indefinite" calcMode="spline" keySplines="${kt.split(';').slice(1).map(() => '.4 0 .4 1').join(';')}"/>`;
+  const conA = (h, a) => h.replace(/\/>/g, '>' + a + '</path>');
+  // cromátida que se dobla: recta mientras está unida a su hermana, en V cuando el huso la jala del centrómero (m = -1 a la izquierda, 1 a la derecha)
+  function cromatida(m, k, c, kt, t, b) {
+    const l = 18, un = `M${11 * m} ${-l}C${10 * m} -10 ${2.6 * m} -7 ${2.6 * m} 0C${2.6 * m} 7 ${10 * m} 10 ${11 * m} ${l}`, ve = `M${-16 * m} -14C${-6 * m} -10 ${3 * m} -7 ${3 * m} 0C${3 * m} 7 ${-6 * m} 10 ${-16 * m} 14`;
+    return G(`scale(${k})`, conA(trazo(ve, c, 6.4), an('d', [un, un, ve, ve].join(';'), kt, t, b)) + C(2.6 * m, 0, 3.4, '#FFD21A', ` stroke="${OS}"`));
+  }
+  // ella las prefiere solo dibujadas: quita el movimiento y deja el dibujo final
+  const quieto = h => h.replace(/<animate\w*[^>]*\/>/g, '');
+  function anafase(x, y) {
+    const t = 6, b = -3.6, kt = '0;.2;.72;1', ap = `<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.93;1" dur="${t}s" begin="${b}s" repeatCount="indefinite"/>`;
+    const el = (rx, ry, f, o) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${o}>${an('rx', `${rx - 9};${rx - 9};${rx};${rx}`, kt, t, b)}${an('ry', `${ry + 3};${ry + 3};${ry};${ry}`, kt, t, b)}</ellipse>`;
+    let s = el(94, 57, AGUA, 'stroke="#8FDBFF" stroke-width="3"') + el(90, 53, 'none', 'stroke="#8FDBFF" stroke-width="1" stroke-opacity=".5"'), cro = '';
+    s += huso(20, 180, y, 46, 4).replace('stroke-opacity=".75"', 'stroke-opacity=".4"');
+    // y en la placa, y al llegar, x al llegar (distancia al centro), color y tamaño
+    [[28, 35, 43, P1, .72], [56, 58, 54, P2, .72], [82, 80, 54, P1, .56], [106, 100, 43, P2, .56]].forEach(q => [-1, 1].forEach(m => {
+      const xf = x + m * q[2], x0 = x + m * 1.5, p = x + m * 81;
+      cro += `<line x1="${p}" y1="${y}" x2="${xf}" y2="${q[1]}" stroke="#FFD86B" stroke-width="2">${an('x1', `${x + m * 73};${x + m * 73};${p};${p}`, kt, t, b)}${an('x2', `${x0};${x0};${xf};${xf}`, kt, t, b)}${an('y2', `${q[0]};${q[0]};${q[1]};${q[1]}`, kt, t, b)}</line>`
+        + G(`translate(${xf} ${q[1]})`, `<g>${cromatida(m, q[4], q[3], kt, t, b)}<animateTransform attributeName="transform" type="translate" values="${x0 - xf} ${q[0] - q[1]};${x0 - xf} ${q[0] - q[1]};0 0;0 0" keyTimes="${kt}" calcMode="spline" keySplines=".4 0 .4 1;.4 0 .4 1;.4 0 .4 1" dur="${t}s" begin="${b}s" repeatCount="indefinite"/></g>`);
+    }));
+    // cohesina: une a las hermanas y se corta
+    cro += [28, 56, 82, 106].map(q => `<g opacity="0">${C(x, q, 4, 'none', ' stroke="#7BE03A" stroke-width="2.4"')}<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.17;.23;1" dur="${t}s" begin="${b}s" repeatCount="indefinite"/></g>`).join('');
+    s += `<g>${cro}${ap}</g>`;
+    return s + [-1, 1].map(m => `<g>${polo(x + m * 81, y)}<animateTransform attributeName="transform" type="translate" values="${-8 * m} 0;${-8 * m} 0;0 0;0 0" keyTimes="${kt}" calcMode="spline" keySplines=".4 0 .4 1;.4 0 .4 1;.4 0 .4 1" dur="${t}s" begin="${b}s" repeatCount="indefinite"/></g>`).join('');
+  }
+  function telofase(x, y) {
+    const t = 7, b = -5.6, kt = '0;.12;.78;1', a0 = 'M100 11C132 8 193 12 193 68C193 124 132 128 100 125C68 128 7 124 7 68C7 12 68 8 100 11Z', a1 = 'M100 46C110 4 194 4 194 68C194 132 110 132 100 90C90 132 6 132 6 68C6 4 90 4 100 46Z';
+    const op = (h, v, k, q) => `<g opacity="${q}">${h}<animate attributeName="opacity" values="${v}" keyTimes="${k}" dur="${t}s" begin="${b}s" repeatCount="indefinite"/></g>`;
+    let s = conA(D(a1, AGUA, '#8FDBFF', 3), an('d', [a0, a0, a1, a1].join(';'), kt, t, b));
+    // el huso se deshace y queda el puente del medio
+    s += op(huso(20, 180, y, 34, 7), '1;1;0;0', '0;.15;.5;1', 0) + D(`M80 ${y - 7}H120M80 ${y}H120M80 ${y + 7}H120`, 0, '#FFD86B', 1.6) + [15, 185].map(q => G(`translate(${q} ${y}) scale(.8)`, polo(0, 0))).join('');
+    [-1, 1].forEach(m => {
+      const q = x + m * 50;
+      // carioteca: primero pedazos, luego entera
+      s += op(E(q, y, 28, 31, '#3E2478', ' stroke="none"'), '0;0;1;1', '0;.3;.6;1', 1) + op(E(q, y, 28, 31, 'none', ' stroke="#D9BFFF" stroke-width="2.6" stroke-dasharray="9 9"'), '0;0;1;1', '0;.18;.35;1', 1) + op(E(q, y, 28, 31, 'none', ' stroke="#D9BFFF" stroke-width="2.6"'), '0;0;1;1', '0;.5;.68;1', 1);
+      // cromosomas que se aflojan y vuelven a ser cromatina
+      s += op([[-19, P1, .62], [-5, P2, .62], [8, P1, .48], [19, P2, .48]].map((c, i) => cr(q + m * (i % 3 ? 5 : -1), y + c[0], c[2], c[1], 90 * m, { v: 1 })).join(''), '1;1;0;0', '0;.36;.6;1', 0);
+      s += op(hilos(q, y, 1), '0;0;1;1', '0;.4;.66;1', 1) + op(C(q + 10, y - 15, 5.4, '#8A4FE0', ' stroke="#D9BFFF" stroke-width="1"'), '0;0;1;1', '0;.62;.78;1', 1);
+    });
+    // la membrana se estrecha
+    s += [[1, 42, 20], [-1, 94, 116]].map(f => `<g>${meF(100, f[2], 100, f[1], '#FF9CA6', 3)}<animateTransform attributeName="transform" type="translate" values="0 ${-32 * f[0]};0 ${-32 * f[0]};0 0;0 0" keyTimes="${kt}" calcMode="spline" keySplines=".4 0 .4 1;.4 0 .4 1;.4 0 .4 1" dur="${t}s" begin="${b}s" repeatCount="indefinite"/></g>`).join('');
+    return `<g>${s}<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.95;1" dur="${t}s" begin="${b}s" repeatCount="indefinite"/></g>`;
+  }
+
   LAM.mitosis = function (N, _h, k) {
     const W = 200, H = 136, x = 100, y = 68; let s = R(0, 0, W, H, 0, CREMA);
     if (k === 0) return meCel(s + celula(x, y, 90, 60) + nucleo(x, y, 46, 42) + hilos(x, y, 1.5) + C(x + 22, y - 18, 8, '#6A35C0') + polo(42, 38) + polo(56, 30) + [[30, 84], [160, 40], [156, 98], [46, 104]].map(p => E(p[0], p[1], 9, 5, 'url(#euM)', ` stroke="${OS}"`)).join(''), W, H, N[0]);
-    k--; if (k < 4) s += celula(x, y, 90, 60);
+    k--; if (k < 3) s += celula(x, y, 90, 60);
     if (k === 0) s += nucleo(x, y, 42, 40) + cr(82, 58, .75, P1, 20) + cr(116, 60, .75, P2, -18) + cr(92, 86, .5, P1, 70) + cr(118, 88, .5, P2, 100) + mueve(polo(46, 34), '0 0;-10 16;0 0', 5) + mueve(polo(154, 102), '0 0;10 -16;0 0', 5) + C(102, 44, 6, '#6A35C0', ' fill-opacity=".6"');
     if (k === 1) s += nucleo(x, y, 48, 46, 1) + huso(22, 178, y, 26, 7) + polo(22, y) + polo(178, y) + mueve(cr(78, 46, .75, P1, 40), '0 0;8 6;0 0', 3) + mueve(cr(122, 54, .75, P2, -30), '0 0;-7 4;0 0', 3, .4) + mueve(cr(86, 92, .5, P1, 20), '0 0;5 -5;0 0', 3, .8) + mueve(cr(118, 92, .5, P2, 60), '0 0;-6 -3;0 0', 3, .2);
     if (k === 2) s += D(`M${x} 12V124`, 0, '#fff', 1.6, ' stroke-dasharray="4 5" stroke-opacity=".6"') + huso(20, 180, y, 34, 9) + polo(20, y) + polo(180, y) + mueve([[28, P1, .62], [54, P2, .62], [80, P1, .46], [104, P2, .46]].map(q => cr(x, q[0], q[2], q[1], 0)).join(''), '0 0;2 0;-2 0;0 0', 2.4);
-    if (k === 3) s += huso(20, 180, y, 34, 9) + polo(20, y) + polo(180, y) + [[-1, 90], [1, -90]].map(m => mueve([[30, P1, .66], [54, P2, .66], [80, P1, .5], [102, P2, .5]].map(q => cr(x + m[0] * 34, q[0], q[2], q[1], m[1] * -1, { v: 1 })).join(''), `${-m[0] * 26} 0;${m[0] * 12} 0;${m[0] * 12} 0`, 3.4)).join('');
-    if (k === 4) s += D('M100 26C120 4 190 10 190 68C190 126 120 132 100 110C80 132 10 126 10 68C10 10 80 4 100 26Z', AGUA, '#8FDBFF', 3) + D('M66 60H134M66 68H134M66 76H134', 0, '#FFD86B', 1.3) + [52, 148].map(q => nucleo(q, y, 28, 30, 0) + hilos(q, y, .95) + C(q + 10, y - 14, 5, '#6A35C0')).join('') + meF(100, 4, 100, 20, '#FF9CA6', 3) + meF(100, 132, 100, 116, '#FF9CA6', 3);
-    return meCel(s, W, H, N[k + 1]);
+    if (k === 3) s += anafase(x, y);
+    if (k === 4) s += telofase(x, y);
+    return meCel(quieto(s), W, H, N[k + 1]);
   };
   LAM.mitosis.rejilla = 3;
 
   LAM.citocin = function (N, _h, k) {
     let s = R(0, 0, 280, 140, 0, CREMA);
-    if (!k) s += D('M140 34C166 2 268 8 268 70C268 132 166 138 140 106C114 138 12 132 12 70C12 8 114 2 140 34Z', AGUA, '#8FDBFF', 3.4) + [74, 206].map(q => nucleo(q, 70, 32, 32) + hilos(q, 70, 1.05) + E(q - 40 * (q < 140 ? 1 : -1), 92, 9, 5, 'url(#euM)', ` stroke="${OS}"`)).join('') + `<g>${E(140, 70, 9, 37, 'none', ' stroke="#FF5FA2" stroke-width="5"')}<animateTransform attributeName="transform" type="translate" values="0 0;0 0" dur="3s" repeatCount="indefinite"/></g>` + mueve(meF(140, 2, 140, 24, '#FFE066', 4), '0 0;0 6;0 0', 1.8) + mueve(meF(140, 138, 140, 116, '#FFE066', 4), '0 0;0 -6;0 0', 1.8) + T(140, 74, 'anillo   ', 12, '#fff');
-    else s += R(10, 10, 260, 120, 12, '#7FB24A', ' stroke="#16380A" stroke-width="2"') + D(euR(17, 17, 246, 106, 8), '#33663A', '#B9E07A', 2) + [66, 214].map(q => nucleo(q, 70, 32, 32) + hilos(q, 70, 1.05)).join('') + D('M112 46H168M112 58H168M112 70H168M112 82H168M112 94H168', 0, '#FFD86B', 1.6) + D('M140 44V96', 0, '#16380A', 13) + D('M140 44V96', 0, '#C9EA8C', 9) + [30, 106].map(q => esfera(140, q, 6, 'Ro')).join('') + [[104, 40], [176, 40], [104, 100], [176, 100], [118, 28], [162, 112]].map((p, i) => esfera(p[0], p[1], 5.5, 'Ro') + meFl(`M${p[0]} ${p[1]}L140 ${p[1] < 70 ? 34 : 106}`, esfera(0, 0, 5.5, 'Ro'), 2.6, i * .4)).join('') + mueve(meF(140, 58, 140, 24, '#FFE066', 3.4), '0 0;0 -3;0 0', 1.8) + mueve(meF(140, 82, 140, 116, '#FFE066', 3.4), '0 0;0 3;0 0', 1.8);
-    return meCel(s, 280, 140, N[k]);
+    if (!k) s += conA(D('M140 34C166 2 268 8 268 70C268 132 166 138 140 106C114 138 12 132 12 70C12 8 114 2 140 34Z', AGUA, '#8FDBFF', 3.4), an('d', 'M140 14C176 8 268 10 268 70C268 130 176 132 140 126C104 132 12 130 12 70C12 10 104 8 140 14Z;M140 52C152 2 268 0 268 70C268 140 152 138 140 88C128 138 12 140 12 70C12 0 128 2 140 52Z;M140 52C152 2 268 0 268 70C268 140 152 138 140 88C128 138 12 140 12 70C12 0 128 2 140 52Z', '0;.75;1', 5, -2)) + [74, 206].map(q => nucleo(q, 70, 32, 32) + hilos(q, 70, 1.05) + E(q - 40 * (q < 140 ? 1 : -1), 92, 9, 5, 'url(#euM)', ` stroke="${OS}"`)).join('') + `<ellipse cx="140" cy="70" rx="9" ry="37" fill="none" stroke="#FF5FA2" stroke-width="5">${an('ry', '56;18;18', '0;.75;1', 5, -2)}${an('rx', '11;6;6', '0;.75;1', 5, -2)}</ellipse>` + [1, -1].map(m => `<g>${meF(140, 70 - 48 * m, 140, 70 - 28 * m, '#FFE066', 4)}<animateTransform attributeName="transform" type="translate" values="0 ${-34 * m};0 0;0 0" keyTimes="0;.75;1" calcMode="spline" keySplines=".4 0 .4 1;.4 0 .4 1" dur="5s" begin="-2s" repeatCount="indefinite"/></g>`).join('');
+    else {
+      const t = 6, b = -4.2, kt = '0;.1;.7;1', cre = (at, a, z) => an(at, `${a};${a};${z};${z}`, kt, t, b);
+      s += R(10, 10, 260, 120, 12, '#7FB24A', ' stroke="#16380A" stroke-width="2"') + D(euR(17, 17, 246, 106, 8), '#33663A', '#B9E07A', 2) + [56, 224].map(q => nucleo(q, 70, 30, 32) + hilos(q, 70, 1)).join('');
+      // fragmoplasto: microtúbulos a los dos lados de la placa
+      s += D([30, 43, 56, 70, 84, 97, 110].map(y => `M94 ${y}H132M148 ${y}H186`).join(''), 0, '#FFD86B', 1.8);
+      // placa: nace al centro y crece hacia las dos paredes
+      s += [['#16380A', 13], ['#C9EA8C', 9]].map(q => `<line x1="140" x2="140" y1="30" y2="110" stroke="${q[0]}" stroke-width="${q[1]}" stroke-linecap="round">${cre('y1', 64, 30)}${cre('y2', 76, 110)}</line>`).join('');
+      s += [-1, 1].map(m => `<g>${D(`M130 ${70 + m * 41}L140 ${70 + m * 51}L150 ${70 + m * 41}`, 0, OS, 7) + D(`M130 ${70 + m * 41}L140 ${70 + m * 51}L150 ${70 + m * 41}`, 0, '#FFE066', 4)}<animateTransform attributeName="transform" type="translate" values="0 ${-34 * m};0 ${-34 * m};0 0;0 0" keyTimes="${kt}" calcMode="spline" keySplines=".4 0 .4 1;.4 0 .4 1;.4 0 .4 1" dur="${t}s" begin="${b}s" repeatCount="indefinite"/></g>`).join('');
+      // vesículas: llegan por la izquierda y por la derecha, primero al centro y después a los bordes
+      s += [70, 56, 84, 43, 97, 30, 110].map((y, i) => [-1, 1].map(m => { const a = .05 + i * .09, x = 140 + m * (i % 2 ? 26 : 38); return `<g>${esfera(x, y, 5.4, 'Ro')}<animateTransform attributeName="transform" type="translate" values="${140 + m * 48 - x} 0;${140 + m * 48 - x} 0;${140 + m * 5 - x} 0;${140 + m * 5 - x} 0" keyTimes="0;${a.toFixed(2)};${(a + .17).toFixed(2)};1" dur="${t}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${(a - .04).toFixed(2)};${a.toFixed(2)};${(a + .16).toFixed(2)};${(a + .19).toFixed(2)};1" dur="${t}s" begin="${b}s" repeatCount="indefinite"/></g>`; }).join('')).join('');
+    }
+    return meCel(quieto(s), 280, 140, N[k]);
   };
   LAM.citocin.rejilla = 2;
 
@@ -107,23 +162,25 @@
     const H = 760; let s = euDefs() + R(0, 0, 440, H, 14, CREMA) + D('M0 0H440V410H0Z', '#1E1838') + D('M0 408H440', 0, '#FFE066', 2, ' stroke-dasharray="6 7"') + T(428, 22, 'MEIOSIS I', 13, '#FFE066', 'end') + T(220, 400, 'MEIOSIS II', 13, '#FFE066');
     const fle = (x, y, x2, y2) => meF(x, y, x2, y2, '#fff', 4);
     // profase I
-    s += celula(220, 62, 74, 50) + nucleo(220, 62, 50, 38) + cr(202, 58, .82, P1, 0, { s: P2 }) + cr(222, 58, .82, P2, 0) + cr(244, 70, .58, P1, 0) + cr(258, 70, .58, P2, 0) + T(136, 40, '2n = 4', 15, '#9BDCFF', 'end') + fle(220, 116, 220, 134);
+    s += celula(220, 62, 74, 50) + nucleo(220, 62, 50, 38) + cr(202, 58, .82, P1, 0, { s: P2 }) + cr(222, 58, .82, P2, 0, { s: P1, iz: 1 }) + cr(244, 70, .58, P1, 0) + cr(258, 70, .58, P2, 0) + T(136, 40, '2n = 4', 15, '#9BDCFF', 'end') + fle(220, 116, 220, 134);
     // metafase I
-    s += celula(220, 188, 84, 50) + huso(142, 298, 188, 28, 7) + polo(142, 188) + polo(298, 188) + cr(208, 170, .7, P1, 0, { s: P2 }) + cr(232, 170, .7, P2, 0) + cr(210, 208, .5, P2, 0) + cr(231, 208, .5, P1, 0) + fle(220, 242, 220, 260);
-    // anafase I
-    s += celula(220, 308, 104, 46) + huso(124, 316, 308, 24, 7) + polo(122, 308) + polo(318, 308) + mueve(cr(172, 296, .7, P1, 90, { s: P2 }) + cr(172, 324, .5, P2, 90), '28 0;-12 0;-12 0', 3.6) + mueve(cr(268, 296, .7, P2, 90) + cr(268, 324, .5, P1, 90), '-28 0;12 0;12 0', 3.6);
+    s += celula(220, 188, 84, 50) + huso(142, 298, 188, 28, 7) + polo(142, 188) + polo(298, 188) + cr(208, 170, .7, P1, 0, { s: P2 }) + cr(232, 170, .7, P2, 0, { s: P1, iz: 1 }) + cr(210, 208, .5, P2, 0) + cr(231, 208, .5, P1, 0) + fle(220, 242, 220, 260);
+    // anafase I: cada homólogo, con sus dos cromátidas, va a un polo con los brazos hacia atrás
+    const doble = (m, k, c, o) => G(`scale(${k})`, [-1, 1].map(q => G(`rotate(${q * 17})`, trazo(`M${-19 * m} -13C${-8 * m} -9 ${m} -6 ${m} 0C${m} 6 ${-8 * m} 9 ${-19 * m} 13`, c, 5.6) + (o && q > 0 ? trazo(`M${-11 * m} 10Q${-15 * m} 11.500 ${-19 * m} 13`, o, 5.6) : ''))).join('') + C(m, 0, 4, '#FFD21A', ` stroke="${OS}"`));
+    s += celula(220, 308, 106, 47) + huso(122, 318, 308, 34, 4).replace('stroke-opacity=".75"', 'stroke-opacity=".4"');
+    s += [[-1, 287, .8, P1, P2], [-1, 328, .62, P2], [1, 287, .8, P2, P1], [1, 328, .62, P1]].map(q => D(`M${220 + q[0] * 97} 308L${220 + q[0] * 62} ${q[1]}`, 0, '#FFD86B', 2.2) + G(`translate(${220 + q[0] * 60} ${q[1]})`, doble(q[0], q[2], q[3], q[4]))).join('') + polo(122, 308) + polo(318, 308);
     s += fle(176, 354, 138, 376) + fle(264, 354, 302, 376);
     // telofase I → 2 células n
     const a = 110, b = 330;
-    s += celula(a, 428, 52, 40) + celula(b, 428, 52, 40) + cr(a - 14, 426, .7, P1, 0, { s: P2 }) + cr(a + 16, 430, .5, P2, 0) + cr(b - 14, 426, .7, P2, 0) + cr(b + 16, 430, .5, P1, 0) + T(a + 58, 420, 'n = 2', 14, '#9BDCFF', 'start') + T(b - 58, 420, 'n = 2', 14, '#FFB3D2', 'end') + fle(a, 472, a, 488) + fle(b, 472, b, 488);
+    s += celula(a, 428, 52, 40) + celula(b, 428, 52, 40) + cr(a - 14, 426, .7, P1, 0, { s: P2 }) + cr(a + 16, 430, .5, P2, 0) + cr(b - 14, 426, .7, P2, 0, { s: P1, iz: 1 }) + cr(b + 16, 430, .5, P1, 0) + T(a + 58, 420, 'n = 2', 14, '#9BDCFF', 'start') + T(b - 58, 420, 'n = 2', 14, '#FFB3D2', 'end') + fle(a, 472, a, 488) + fle(b, 472, b, 488);
     // metafase II (ejes verticales)
-    [[a, P1, P2, P2], [b, P2, P1, null]].forEach(q => { const x = q[0]; s += celula(x, 536, 56, 44) + husoV(x, 498, 574, 24, 7) + cr(x - 16, 536, .62, q[1], 90, q[3] ? { s: q[3] } : {}) + cr(x + 20, 536, .46, q[2], 90) + fle(x, 584, x, 598); });
+    [[a, P1, P2, P2], [b, P2, P1, P1]].forEach(q => { const x = q[0]; s += celula(x, 536, 56, 44) + husoV(x, 498, 574, 24, 7) + cr(x - 16, 536, .62, q[1], 90, q[3] ? { s: q[3] } : {}) + cr(x + 20, 536, .46, q[2], 90) + fle(x, 584, x, 598); });
     // anafase II
-    [[a, P1, P2, P2], [b, P2, P1, null]].forEach(q => { const x = q[0]; s += D(`M${x - 56} 640C${x - 56} 592 ${x + 56} 592 ${x + 56} 640C${x + 56} 690 ${x - 56} 690 ${x - 56} 640Z`, AGUA, '#8FDBFF', 3) + husoV(x, 606, 674, 22, 7) + mueve(cr(x - 14, 624, .56, q[1], 0, { v: 1 }) + cr(x + 18, 624, .42, q[2], 0, { v: 1 }), '0 10;0 -4;0 -4', 3.2) + mueve(cr(x - 14, 656, .56, q[1], 180, { v: 1 }) + cr(x + 18, 656, .42, q[2], 180, { v: 1 }), '0 -10;0 4;0 4', 3.2); });
+    [[a, P1, P2, P2], [b, P2, P1, P1]].forEach(q => { const x = q[0]; s += D(`M${x - 56} 640C${x - 56} 592 ${x + 56} 592 ${x + 56} 640C${x + 56} 690 ${x - 56} 690 ${x - 56} 640Z`, AGUA, '#8FDBFF', 3) + husoV(x, 606, 674, 22, 7) + [[1, 606, 617], [-1, 674, 663]].map(f => [[-15, .62, q[1], f[0] < 0 ? q[3] : null], [17, .48, q[2]]].map(c => D(`M${x} ${f[1]}L${x + c[0]} ${f[2] - f[0] * 2}`, 0, '#FFD86B', 2) + cr(x + c[0], f[2] + f[0] * 3, c[1], c[2], f[0] > 0 ? 0 : 180, { v: 1, s: c[3] })).join('')).join(''); });
     // cuatro células
-    [[54, P1, P2, null], [164, P1, P2, P2], [276, P2, P1, null], [386, P2, P1, null]].forEach(q => { s += celula(q[0], 722, 44, 30) + cr(q[0] - 12, 722, .62, q[1], 0, { uno: 1, s: q[3] }) + cr(q[0] + 13, 724, .46, q[2], 0, { uno: 1 }); });
+    [[54, P1, P2, null], [164, P1, P2, P2], [276, P2, P1, null], [386, P2, P1, P1]].forEach(q => { s += celula(q[0], 722, 44, 30) + cr(q[0] - 12, 722, .62, q[1], 0, { uno: 1, s: q[3] }) + cr(q[0] + 13, 724, .46, q[2], 0, { uno: 1 }); });
     s += fle(96, 680, 78, 694) + fle(124, 680, 142, 694) + fle(316, 680, 300, 694) + fle(344, 680, 364, 694);
-    return recorta(svg(s + L(N, 0, 356, 62, 236, 50) + L(N, 1, 64, 160, 206, 180) + L(N, 2, 64, 270, 160, 296) + L(N, 3, 220, 462, 156, 444) + L(N, 4, 220, 520, 144, 536) + L(N, 5, 220, 624, 132, 628) + L(N, 6, 220, 676, 180, 706), H, 'Meiosis: de una célula 2n a cuatro células n'));
+    return recorta(svg(s + L(N, 0, 356, 62, 236, 50) + L(N, 1, 64, 160, 206, 180) + L(N, 2, 64, 270, 172, 308) + L(N, 3, 220, 462, 156, 444) + L(N, 4, 220, 520, 144, 536) + L(N, 5, 220, 624, 132, 628) + L(N, 6, 220, 676, 180, 706), H, 'Meiosis: de una célula 2n a cuatro células n'));
   };
 
   LAM.gametogen = function (N) {
