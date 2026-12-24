@@ -46,7 +46,7 @@ Definición → mapa (solo en la parte 1) → concepto con su lámina → caract
 - **Personajes con foto.** Si una ficha, línea de tiempo o concepto presenta a un autor, pon su foto (`FOTO:`), solo con licencia libre (Wikimedia Commons) y con su crédito. Si no hay, déjalo sin foto.
 - **Láminas de varias partes en zigzag** (`[LÁMINA: zigzag]`): una card por parte. Las que forman un solo dibujo quedan enteras.
 - **Tablas a todo el ancho.** Nunca pongas una `[FIGURA]` después de una tabla: la encoge y deja un hueco. Ponla junto a la definición o a unas viñetas.
-- **Dibujo proporcional al texto.** Si cada parte dice poco, usa zigzag compacto (`LAM.x.compacta`) o una rejilla.
+- **Dibujo proporcional al texto.** El zigzag elige solo su tamaño en PC según el texto (`claseZz` en teoria.html): 3 partes van en fila, texto corto dos por fila, texto largo una por fila con dibujo chico.
 - **Ningún dibujo tapa letras.** Compruébalo en la captura.
 - **Escribe con tus palabras.** No copies párrafos de libros.
 - Si su material tiene un error o algo dudoso, dilo y propone la corrección; no lo cambies callado.
