@@ -2495,6 +2495,7 @@
   {
     "num": "10",
     "name": "Sistema Endocrino",
+    "teoria": "ana-endocrino",
     "questions": [
       {
         "text": "Una mujer de 42 años acude a consulta por debilidad, estreñimiento crónico, aumento de peso y la aparición de un engrosamiento de la piel de la cara y extremidades conocido como mixedema. Los exámenes inmunológicos detectan anticuerpos contra la enzima peroxidasa tiroidea (anti-TPO), confirmando una destrucción autoinmune progresiva del tejido folicular tiroideo (enfermedad de Hashimoto). Como mecanismo de compensación ante la caída de $T_3$ y $T_4$, ¿qué hormona hipofisaria se encontrará patológicamente elevada en la analítica de esta paciente?",

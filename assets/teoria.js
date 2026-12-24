@@ -76,6 +76,7 @@
     'ana-digestivo': { v: 1, n: ['tubodig', 'dientes', 'capasdig', 'estomago', 'glandgas', 'biliar', 'vellosidad', 'grueso'] },
     'ana-excretor': { v: 1, n: ['viasuri', 'rinoncorte', 'vejigacorte', 'nefrona', 'pasosorina', 'yuxta', 'raas', 'adhagua'] },
     'ana-reproductor': { v: 1, n: ['mascul', 'testiculo', 'celtest', 'femen', 'ovarioc', 'ciclomen', 'viajecig', 'placenta'] },
+    'ana-endocrino': { v: 1, n: ['glandendo', 'mecanismo', 'hipofisis', 'tiroides', 'retroneg', 'suprarren', 'islote', 'glucosahor'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
