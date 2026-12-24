@@ -280,6 +280,7 @@
   {
     "num": "02",
     "name": "Configuración electrónica y números cuánticos",
+    "teoria": "qui-configuracion",
     "questions": [
       {
         "text": "La estructura electrónica de los átomos se organiza en niveles, subniveles y orbitales, los cuales permiten explicar el comportamiento químico de los elementos. Considerando las propiedades de los orbitales y la capacidad máxima de electrones, determine la secuencia correcta de verdadero (V) o falso (F).\nI. Un orbital \"d\" posee como máximo 10 electrones.\nII. En un subnivel $l=2$ existen 5 orbitales.\nIII. En el nivel \"$n$\" pueden existir como máximo $2n^2$ electrones.",
@@ -556,6 +557,7 @@
   {
     "num": "03",
     "name": "Tabla Periódica",
+    "teoria": "qui-tabla-periodica",
     "questions": [
       {
         "text": "La clasificación periódica de los elementos químicos ha evolucionado gracias a los aportes de diversos científicos, destacando los trabajos de Dimitri Mendeleïev y Lothar Meyer. La organización de los elementos permitió relacionar sus propiedades físicas y químicas, dando origen a la tabla periódica moderna. Considerando los fundamentos históricos de la tabla periódica, determine la secuencia correcta de verdadero (V) o falso (F).\nI. Según Dimitri Mendeleïev, los elementos de un mismo grupo presentan propiedades semejantes.\nII. Mendeleïev mencionó que los elementos presentan una valencia y dos valencias en caso de pertenecer a un grupo par.\nIII. Para construir su tabla periódica, Mendeleïev estudió principalmente propiedades físicas de los elementos.\nIV. En la tabla periódica corta no existe ubicación de los elementos según su configuración electrónica.\nV. En la tabla de Mendeleïev, algunos elementos no seguían estrictamente el orden creciente de peso atómico.\nVI. Julius Meyer fue colaborador directo de Mendeleïev y lo ayudó a concluir la tabla periódica.\nVII. Según la periodicidad establecida por Mendeleïev, en su tabla de los elementos, fue posible predecir propiedades físicas y químicas de los elementos aún no descubiertos.\nVIII. Mendeleïev pudo predecir las propiedades de los elementos desconocidos a partir de las propiedades de los elementos vecinos.\nIX. Lothar Meyer estableció propiedades químicas de los elementos aún no descubiertos, tales como estado de oxidación, reactividad, probables compuestos a formar, densidad, punto de fusión, etc.",
@@ -833,6 +835,7 @@
   {
     "num": "04",
     "name": "Enlace Químico",
+    "teoria": "qui-enlace",
     "questions": [
       {
         "text": "Los enlaces químicos se forman cuando los átomos buscan alcanzar estabilidad electrónica. Dependiendo de si los elementos son metales o no metales, y de la diferencia de electronegatividad entre ellos, pueden originarse enlaces iónicos, covalentes o metálicos.\nEl tipo de enlace que se producirá entre un elemento $_{12}\\text{Y}$ y un elemento $_8\\text{X}$ es:",
@@ -1110,6 +1113,7 @@
   {
     "num": "05",
     "name": "Nomenclatura Inorgánica",
+    "teoria": "qui-nomenclatura",
     "questions": [
       {
         "text": "En la industria química y ambiental, los iones poliatómicos como nitratos, sulfatos y fosfatos participan en fertilizantes, detergentes y procesos biológicos. Para comprender su comportamiento químico es importante determinar el número de oxidación de sus elementos centrales.\nDeterminar respectivamente el número de oxidación de los elementos N, S, C y P en los siguientes iones:\nI. $\\text{NO}_2^{1-}$\nII. $\\text{SO}_4^{2-}$\nIII. $\\text{CO}_3^{2-}$\nIV. $\\text{PO}_4^{3-}$",
@@ -1386,6 +1390,7 @@
   {
     "num": "06",
     "name": "Estado gaseoso",
+    "teoria": "qui-gases",
     "questions": [
       {
         "text": "Suponiendo comportamiento de gas ideal, ¿cuáles de los siguientes enunciados son correctos?\nI. La presión que ejerce un gas a volumen constante es independiente de su temperatura.\nII. A temperatura constante, al aumentar la presión ejercida sobre una muestra de gas se provocará una disminución del volumen de muestra.\nIII. A presión constante, el volumen de un gas es inversamente proporcional a la temperatura absoluta.",
@@ -1662,6 +1667,7 @@
   {
     "num": "07",
     "name": "Reacciones Químicas",
+    "teoria": "qui-reacciones",
     "questions": [
       {
         "text": "Una reacción redox (abreviatura de reducción-oxidación) es un proceso químico en el que ocurre una transferencia de electrones entre dos sustancias. Este intercambio provoca un cambio en el estado de oxidación de los átomos involucrados.\nIdentificar una reacción redox:",
@@ -1938,6 +1944,7 @@
   {
     "num": "08",
     "name": "Unidades de Masa - Estequiometría",
+    "teoria": "qui-estequiometria",
     "questions": [
       {
         "text": "El potasio es un elemento químico esencial que actúa como un electrolito fundamental para el funcionamiento del cuerpo humano y el desarrollo de las plantas. En la naturaleza se presenta como un metal alcalino blando y plateado que reacciona violentamente con el agua. Determine el número de átomos que hay en 585 g de potasio.\nP.A. K=39; $N_A = 6 \\times 10^{23}$",
@@ -2214,6 +2221,7 @@
   {
     "num": "09",
     "name": "Soluciones",
+    "teoria": "qui-soluciones",
     "questions": [
       {
         "text": "En una mezcla homogénea formada por 20 g de azúcar y 200 g de agua, identifique el componente que actúa como soluto y el estado físico de la solución resultante.",
@@ -2490,6 +2498,7 @@
   {
     "num": "10",
     "name": "Química Orgánica",
+    "teoria": "qui-organica",
     "questions": [
       {
         "text": "El átomo de carbono tiene la capacidad de formar cuatro enlaces covalentes debido a la reorganización de sus electrones. Si en una molécula de metano ($\\text{CH}_4$), el carbono utiliza sus cuatro electrones de valencia para unirse a cuatro hidrógenos, ¿qué propiedad está demostrando principalmente?",

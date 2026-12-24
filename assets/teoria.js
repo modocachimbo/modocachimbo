@@ -90,6 +90,15 @@
     'fis-estatica': { v: 1, n: ['fuerzasdcl', 'hooke', 'dclplano', 'semaforo', 'lamyfig', 'poleas', 'friccion', 'planoangulo', 'momento', 'subibaja', 'palancas'] },
     'fis-electrostatica': { v: 1, n: ['signocarga', 'electriza', 'grafcoulomb', 'lineascampo', 'campopunto', 'campounif', 'equipot', 'condensador', 'asociacond'] },
     'fis-electrodinamica': { v: 1, n: ['circuitosimple', 'factoresres', 'graficaohm', 'serieparal', 'mixto', 'kirchhoff', 'medidores', 'efectojoule'] },
+    'qui-configuracion': { v: 1, n: ['nivelsub', 'orbitales', 'moeller', 'reglasconf', 'anomalas', 'numcuant', 'magnetismo'] },
+    'qui-tabla-periodica': { v: 1, n: ['tablabloques', 'tablametal', 'gruposa', 'tendencias', 'radioion', 'graficaei'] },
+    'qui-enlace': { v: 1, n: ['tiposenlace', 'lewisgrupos', 'escalaen', 'covalentes', 'sigmapi', 'hibridos', 'geometrias', 'polaridad', 'intermol', 'ebullhid'] },
+    'qui-nomenclatura': { v: 1, n: ['mapafunc', 'cruceval', 'especiales', 'polihidrata', 'sales4', 'productosq'] },
+    'qui-gases': { v: 1, n: ['variablesgas', 'barometrot', 'leyesgas', 'grafgas', 'volmolar', 'presparcial', 'difusion'] },
+    'qui-reacciones': { v: 1, n: ['evidencias', 'tiposreac', 'perfilreac', 'catalizador', 'redoxflujo', 'escalared'] },
+    'qui-estequiometria': { v: 1, n: ['puentemol', 'molejemplos', 'composicion', 'balanzamasa', 'sanguche'] },
+    'qui-soluciones': { v: 1, n: ['disolucion', 'saturacion', 'solubil', 'dilucionm', 'titulacion', 'escalaph'] },
+    'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
   var CON_KIT = /^fis-/, KIT_FIS = 'assets/laminas/fis-kit.js?v=1';   // los de Física comparten sus piezas
