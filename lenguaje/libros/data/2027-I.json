@@ -2218,6 +2218,7 @@
   {
     "num": "09",
     "name": "El Verbo",
+    "teoria": "len-verbo",
     "questions": [
       {
         "text": "Durante una sesión de debate en la Escuela de Derecho de la UNJFSC, un estudiante afirma: \"Si las autoridades universitarias <u>aprobaran</u> el nuevo presupuesto, la facultad <u>implementaría</u> laboratorios de última generación en Huacho\". Los verbos subrayados aprobaran e implementaría se hallan conjugados respectivamente en los modos:",
@@ -2247,7 +2248,7 @@
         "correct": 1
       },
       {
-        "text": "En el texto de un manual de prácticas de la Escuela de Ingeniería Metalúrgica de la Faustino se lee: \"El mineral ha sido **fundido** en el horno de alta temperatura tras **haber sido** sometido a un riguroso análisis químico preliminar\". Las formas no personales del verbo (verboids) resaltadas en el texto corresponden de manera exclusiva a:",
+        "text": "En el texto de un manual de prácticas de la Escuela de Ingeniería Metalúrgica de la Faustino se lee: \"El mineral ha sido **fundido** en el horno de alta temperatura tras **haber sido** sometido a un riguroso análisis químico preliminar\". Las formas no personales del verbo (verboides) resaltadas en el texto corresponden de manera exclusiva a:",
         "topic": "Lenguaje · El Verbo",
         "options": [
           {
@@ -2382,7 +2383,7 @@
         "correct": 0
       },
       {
-        "text": "En los pasadizos de la Facultad de Ciencias Económicas de la Faustino, dos compañeros conversan: \"Carlos <u>se limpia</u> los zapatos antes de ingresar al aula magna, mientras que Luis <u>se peina</u> frente al espejo del baño\". Los verbos subrayados se clasifican por su naturaleza sintáctica como:",
+        "text": "En los pasadizos de la Facultad de Ciencias Económicas de la Faustino, dos compañeros conversan: \"Carlos <u>se limpia</u> las manos antes de ingresar al aula magna, mientras que Luis <u>se peina</u> frente al espejo del baño\". Los verbos subrayados se clasifican por su naturaleza sintáctica como:",
         "topic": "Lenguaje · El Verbo",
         "options": [
           {
