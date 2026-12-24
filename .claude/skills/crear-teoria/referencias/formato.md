@@ -239,8 +239,6 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `trampasana`: El orden al revés, El mismo tema, La relación amplia, Otra categoría
 - `relconcept`: Inclusión necesaria, Inclusión posible, Complementarios, Equivalentes
 - `rimastemas`: La poesía, El amor ilusionado, El desengaño, La soledad y la muerte
-- `ascmist`: Ascética, Mística
-- `salidasq`: Primera salida, Segunda salida, Tercera salida
 - `ismosz`: Futurismo, Cubismo, Dadaísmo, Expresionismo, Surrealismo, Creacionismo
 - `tecnicasz`: Monólogo interior, Ruptura del tiempo, Perspectiva múltiple, Dato escondido
 - `tragshakes`: Otelo, Macbeth, El rey Lear, Julio César
@@ -261,6 +259,8 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `melgarz`: Yaravíes, Odas y elegías, Carta a Silvia, Fábulas
 - `pradaz`: Contra la herencia colonial, A favor del indio, Por la ciencia y los jóvenes
 - `vallejoz`: Modernista y posmodernista, Vanguardista, Social y humana
+- `ascmist`: Ascética, Mística
+- `salidasq`: Primera salida, Segunda salida, Tercera salida
 - `discontinuos`: Lista, Tabla, Gráfico, Mapa, Infografía, Aviso
 - `cuerpogriego` (rejilla, con título): Cefalo-, Oftalmo-, Rino-, Cardio-, Hepato-, Gastro-, Nefro-, Podo-
 
