@@ -1401,6 +1401,7 @@
   {
     "num": "06",
     "name": "Trabajo, energía y potencia",
+    "teoria": "fis-trabajo-energia",
     "questions": [
       {
         "text": "Calcule el trabajo realizado por F. En el sistema mostrado el trabajo realizado por F para mover la esfera desde A hacia B por la trayectoria mostrada es 6 KJ, y siempre forma un ángulo de 37° con la tangente de la trayectoria. Hallar \"R\".\n$F = (1800/\\pi)\\text{ N}$\n[IMG-DER:assets/img/fisica/2027-I/t06-oawr1ys3b8.webp]",
@@ -1678,6 +1679,7 @@
   {
     "num": "07",
     "name": "Hidrostática",
+    "teoria": "fis-hidrostatica",
     "questions": [
       {
         "text": "El peso de un cuerpo sólido en el aire es de $50\\text{ N}$; y el mismo cuerpo sumergido totalmente en un líquido cuya densidad es de $0{,}2\\text{ g/cm}^{3}$ pesa $45\\text{ N}$. El volumen del cuerpo sólido es:",
@@ -1964,6 +1966,7 @@
   {
     "num": "08",
     "name": "Fenómeno Térmicos",
+    "teoria": "fis-termicos",
     "questions": [
       {
         "text": "Se desea que la varilla mostrada toque la pared, por lo cual se requiere calentarla. Si la temperatura ambiental es $10\\ ^\\circ\\text{C}$, calcular la temperatura requerida para lograr el objetivo. $\\alpha = 1{,}5 \\times 10^{-5}\\ ^\\circ\\text{C}^{-1}$\n[IMG:assets/img/fisica/2027-I/t08-xz8es5xc5y.webp]",
