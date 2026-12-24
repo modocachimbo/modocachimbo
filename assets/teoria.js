@@ -13,7 +13,9 @@
    POR QUÉ: explicación que se muestra al final de la parte
    [TEMA] Nombre              → las partes siguientes son de otro tema (barra de otro color)
    [CONCEPTO] Título          → párrafos; «- » viñeta, «-- » sub-viñeta; **negrita**, ==resaltado==, _cursiva_, $fórmula$
-   [FÓRMULA] $E = \rho g V$   → la línea de abajo es la nota
+   [FÓRMULA] $E = \rho g V$   → debajo, una por línea: $símbolo$ | qué es | unidad  (tabla «Donde»); una línea sin | es la nota.
+     Título propio: [FÓRMULA: Empuje] $…$ · Más fórmulas del mismo grupo: otra línea que empiece con $…$, con « > cuándo se usa» si hace falta
+     Color por letra (igual en la fórmula y en «Donde»): \va{F} \vb{m} \vc{a} … hasta \vf · Química: $\ce{2H2 + O2 -> 2H2O}$ (mhchem) · Valor absoluto: \lvert x \rvert (el | separa columnas)
    [TARJETAS] Título          → una por línea: Nombre | detalle
    [ÁRBOL] Raíz               → una rama por línea: Nombre | detalle
    [PASOS] Título             → un paso por línea
@@ -78,12 +80,34 @@
     'ana-excretor': { v: 1, n: ['viasuri', 'rinoncorte', 'vejigacorte', 'nefrona', 'pasosorina', 'yuxta', 'raas', 'adhagua'] },
     'ana-reproductor': { v: 1, n: ['mascul', 'testiculo', 'celtest', 'femen', 'ovarioc', 'ciclomen', 'viajecig', 'placenta'] },
     'ana-endocrino': { v: 1, n: ['glandendo', 'mecanismo', 'hipofisis', 'tiroides', 'retroneg', 'suprarren', 'islote', 'glucosahor'] },
+    'qui-materia-atomo': { v: 1, n: ['clasmateria', 'separa', 'estadosmat', 'cambiosest', 'curvacal', 'modelosat', 'laminaoro', 'nucleido', 'ionforma', 'isotopos', 'ondapartes', 'espectro', 'saltoelec'] },
+    'fis-vectores': { v: 1, n: ['elemvector', 'tiposvector', 'porescalar', 'poligono', 'paralelog', 'casosres', 'abanico', 'compovector', 'notables', 'unitarios', 'sumaejes'] },
+    'fis-cinematica-1': { v: 1, n: ['elemmov', 'velocimetro', 'mrutira', 'encuentros', 'trenpuente', 'signoacel', 'galileo', 'grafmov', 'areavt'] },
+    'fis-cinematica-2': { v: 1, n: ['plumapiedra', 'lanzavertical', 'parabola', 'angulostiro', 'tirohorizontal', 'circular', 'transmision'] },
+    'fis-dinamica': { v: 1, n: ['segundaley', 'ascensor', 'sistemas', 'planodin', 'centripeta', 'gravita'] },
+    'fis-trabajo-energia': { v: 1, n: ['signotrabajo', 'caminospeso', 'areafd', 'energias', 'montana', 'pendulo', 'potenciafig', 'eficiencia'] },
+    'fis-hidrostatica': { v: 1, n: ['densidades', 'ladrillos', 'chorros', 'tubou', 'prensa', 'flota', 'iceberg', 'continuidad'] },
+    'fis-termicos': { v: 1, n: ['termometros', 'dilata', 'junta', 'equilibrio', 'propaga', 'curvafase'] },
+    'fis-estatica': { v: 1, n: ['fuerzasdcl', 'hooke', 'dclplano', 'semaforo', 'lamyfig', 'poleas', 'friccion', 'planoangulo', 'momento', 'subibaja', 'palancas'] },
+    'fis-electrostatica': { v: 1, n: ['signocarga', 'electriza', 'grafcoulomb', 'lineascampo', 'campopunto', 'campounif', 'equipot', 'condensador', 'asociacond'] },
+    'fis-electrodinamica': { v: 1, n: ['circuitosimple', 'factoresres', 'graficaohm', 'serieparal', 'mixto', 'kirchhoff', 'medidores', 'efectojoule'] },
+    'qui-configuracion': { v: 1, n: ['nivelsub', 'orbitales', 'moeller', 'reglasconf', 'anomalas', 'numcuant', 'magnetismo'] },
+    'qui-tabla-periodica': { v: 1, n: ['tablabloques', 'tablametal', 'gruposa', 'tendencias', 'radioion', 'graficaei'] },
+    'qui-enlace': { v: 1, n: ['tiposenlace', 'lewisgrupos', 'escalaen', 'covalentes', 'sigmapi', 'hibridos', 'geometrias', 'polaridad', 'intermol', 'ebullhid'] },
+    'qui-nomenclatura': { v: 1, n: ['mapafunc', 'cruceval', 'especiales', 'polihidrata', 'sales4', 'productosq'] },
+    'qui-gases': { v: 1, n: ['variablesgas', 'barometrot', 'leyesgas', 'grafgas', 'volmolar', 'presparcial', 'difusion'] },
+    'qui-reacciones': { v: 1, n: ['evidencias', 'tiposreac', 'perfilreac', 'catalizador', 'redoxflujo', 'escalared'] },
+    'qui-estequiometria': { v: 1, n: ['puentemol', 'molejemplos', 'composicion', 'balanzamasa', 'sanguche'] },
+    'qui-soluciones': { v: 1, n: ['disolucion', 'saturacion', 'solubil', 'dilucionm', 'titulacion', 'escalaph'] },
+    'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); FIGURAS = FIGURAS.concat(LAM_TEMA[k].f || []); });
+  var CON_KIT = /^fis-/, KIT_FIS = 'assets/laminas/fis-kit.js?v=1';   // los de Física comparten sus piezas
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
     var m, rx = /\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;
-    return Object.keys(LAM_TEMA).filter(function (k) { return LAM_TEMA[k].n.concat(LAM_TEMA[k].f || []).some(function (x) { return usa[x]; }); }).map(function (k) { return 'assets/laminas/' + k + '.js?v=' + LAM_TEMA[k].v; });
+    var ks = Object.keys(LAM_TEMA).filter(function (k) { return LAM_TEMA[k].n.concat(LAM_TEMA[k].f || []).some(function (x) { return usa[x]; }); });
+    return (ks.some(function (k) { return CON_KIT.test(k); }) ? [KIT_FIS] : []).concat(ks.map(function (k) { return 'assets/laminas/' + k + '.js?v=' + LAM_TEMA[k].v; }));
   }
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
   var RX_OPC = /^\s*([A-Ea-e])\s*[\)\.]\s+(.+)$/;
@@ -148,7 +172,15 @@
       var f = b.resto, resto = L.slice();
       if (!f) { while (resto.length && !resto[0].trim()) resto.shift(); f = (resto.shift() || '').trim(); }
       if (!f) errores.push('[FÓRMULA] vacía (línea ' + n + ')');
-      return { tipo: t, f: f, nota: parrafos(resto).join(' ') };
+      var FS = [], donde = [], notas = [], suma = function (l) { var c = l.split(/\s+>\s+/); FS.push({ f: c[0].trim(), d: c.slice(1).join(' > ').trim() }); };
+      if (f) suma(f);
+      resto.forEach(function (l) {
+        var s = l.trim();
+        if (s.charAt(0) === '$' && s.indexOf('|') > 0) { var c = s.split('|').map(function (x) { return x.trim(); }); donde.push({ s: c[0], q: c[1] || '', u: c[2] || '' }); }
+        else if (s.charAt(0) === '$') suma(s);
+        else notas.push(l);
+      });
+      return { tipo: t, titulo: (b.arg || '').trim(), f: f, formulas: FS, donde: donde, nota: parrafos(notas).join(' ') };
     }
     if (t === 'tarjetas' || t === 'arbol' || t === 'pasos') {
       var it = items(L);
@@ -169,7 +201,7 @@
     }
     if (t === 'figura') {
       var nom = (b.resto || '').trim().toLowerCase().replace(/[^a-z]/g, '');
-      if (FIGURAS.indexOf(nom) < 0) errores.push('[FIGURA] «' + b.resto + '» no existe. Hay: ' + FIGURAS.join(', ') + ' (línea ' + n + ')');
+      if (FIGURAS.indexOf(nom) < 0 && LAMINAS.indexOf(nom) < 0) errores.push('[FIGURA] «' + b.resto + '» no existe. Hay: ' + FIGURAS.join(', ') + ' (línea ' + n + ')');
       return { tipo: t, figura: nom, pie: parrafos(L).join(' ') };
     }
     if (t === 'definicion') {

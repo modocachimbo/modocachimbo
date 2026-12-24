@@ -14,7 +14,9 @@ POR QUÉ: explicación que se muestra al final de la parte
 [TEMA] Nombre              → las partes siguientes son de otro tema (barra de otro color)
 [CONCEPTO] Título          → párrafos; «- » viñeta, «-- » sub-viñeta; **negrita**, ==resaltado==, _cursiva_ (nombres científicos: _Vibrio cholerae_), $fórmula$
   Foto del autor opcional: FOTO: assets/img/<curso>/autores/x.webp | crédito
-[FÓRMULA] $E = \rho g V$   → la línea de abajo es la nota
+[FÓRMULA] $E = \rho g V$   → debajo, una por línea: $símbolo$ | qué es | unidad  (tabla «Donde»); una línea sin | es la nota.
+  Título propio: [FÓRMULA: Empuje] $…$ · Más fórmulas del mismo grupo: otra línea que empiece con $…$, con « > cuándo se usa» si hace falta
+  Color por letra (igual en la fórmula y en «Donde»): \va{F} \vb{m} \vc{a} … hasta \vf · Química: $\ce{2H2 + O2 -> 2H2O}$ (mhchem) · Valor absoluto: \lvert x \rvert (el | separa columnas)
 [TARJETAS] Título          → una por línea: Nombre | detalle
 [ÁRBOL] Raíz               → una rama por línea: Nombre | detalle
 [PASOS] Título             → un paso por línea
