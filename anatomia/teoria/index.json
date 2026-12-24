@@ -28,5 +28,11 @@
     "titulo": "Sistema cardiovascular",
     "partes": 3,
     "actualizado": "2026-12-24T05:08:14.967Z"
+  },
+  {
+    "codigo": "ana-respiratorio",
+    "titulo": "Sistema respiratorio",
+    "partes": 3,
+    "actualizado": "2026-12-24T05:10:45.545Z"
   }
 ]

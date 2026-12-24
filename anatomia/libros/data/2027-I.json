@@ -1387,6 +1387,7 @@
   {
     "num": "06",
     "name": "Sistema Respiratorio",
+    "teoria": "ana-respiratorio",
     "questions": [
       {
         "text": "Durante una práctica de anatomía, un grupo de estudiantes revisa una maqueta de la laringe para su examen parcial. Cada alumno menciona una característica anatómica distinta mientras el docente escucha atentamente las intervenciones. Uno de ellos comete un error conceptual relacionado con la función de la laringe y las vías respiratorias. El profesor decide convertir el momento en una pregunta evaluativa tipo DECO para reforzar el aprendizaje. Los estudiantes deben identificar cuál afirmación es incorrecta para evitar confusiones en el examen final. ¿Cuál de las siguientes afirmaciones NO es correcta sobre la laringe?",
