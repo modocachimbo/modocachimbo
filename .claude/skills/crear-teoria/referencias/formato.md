@@ -249,10 +249,10 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `tresreinos`: Infierno, Purgatorio, Paraíso
 - `tragshakes`: Otelo, Macbeth, El rey Lear, Julio César
 - `rimastemas`: La poesía, El amor ilusionado, El desengaño, La soledad y la muerte
-- `ismosz`: Futurismo, Cubismo, Dadaísmo, Expresionismo, Surrealismo, Creacionismo
-- `tecnicasz`: Monólogo interior, Ruptura del tiempo, Perspectiva múltiple, Dato escondido
 - `ascmist`: Ascética, Mística
 - `salidasq`: Primera salida, Segunda salida, Tercera salida
+- `ismosz`: Futurismo, Cubismo, Dadaísmo, Expresionismo, Surrealismo, Creacionismo
+- `tecnicasz`: Monólogo interior, Ruptura del tiempo, Perspectiva múltiple, Dato escondido
 - `discontinuos`: Lista, Tabla, Gráfico, Mapa, Infografía, Aviso
 - `cuerpogriego` (rejilla, con título): Cefalo-, Oftalmo-, Rino-, Cardio-, Hepato-, Gastro-, Nefro-, Podo-
 
