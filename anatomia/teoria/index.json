@@ -46,5 +46,11 @@
     "titulo": "Sistema excretor",
     "partes": 3,
     "actualizado": "2026-12-24T05:16:26.223Z"
+  },
+  {
+    "codigo": "ana-reproductor",
+    "titulo": "Sistema reproductor",
+    "partes": 3,
+    "actualizado": "2026-12-24T05:17:00.837Z"
   }
 ]
