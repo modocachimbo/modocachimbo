@@ -2495,6 +2495,7 @@
   {
     "num": "10",
     "name": "Inclusión e Implicancia",
+    "teoria": "rv-inclusion-implicancia",
     "questions": [
       {
         "text": "Señale las proposiciones falsas:\nI. El concepto EUTANASIA incluye al concepto MUERTE.\nII. El concepto JUEGO está incluido en el concepto LUDOPATÍA.\nIII. El concepto SONIDO y RUIDO son complementarios.\nIV. El concepto FRUTA está incluido en el concepto MANGO.",

@@ -3894,6 +3894,35 @@
     return svg(cmDefs() + orgFondo(214, '#14506B', '#081C2C', 'hv') + D('M220 22V194', 0, '#8B99BC', 2, ' stroke-dasharray="6 6"') + T(112, 36, 'horizontal', 17, LI) + T(328, 36, 'vertical', 17, '#FF8DBB') + piezas(58, 86, [['día', 'i']], 16) + piezas(164, 86, [['noche', 'd']], 16) + flA(88, 122, 86) + piezas(58, 156, [['blanco', 'i']], 16) + piezas(168, 156, [['negro', 'd']], 16) + flA(100, 130, 156) + piezas(276, 86, [['guante', 'i']], 16) + piezas(382, 86, [['media', 'd']], 16) + piezas(276, 156, [['mano', 'i']], 16) + piezas(382, 156, [['pie', 'd']], 16) + [276, 382].map(function (x) { return D('M' + x + ' 106V126', 0, '#FF8DBB', 4) + punta(x, 132, 90, '#FF8DBB'); }).join(''), 214, 'Horizontal: día y noche, blanco y negro. Vertical: guante y mano, media y pie');
   };
   // ---- fin Analogías ----
+  // ---- Inclusión e implicancia ----
+  function helic(x, y, k, h) { return G('translate(' + x + ' ' + y + ') scale(' + k + ')', D('M18 -4H56L62 -16H68V8H56L20 8Z', '#FFB54A', '#8A4200', 2) + E(0, 4, 30, 20, '#FFB54A', ' stroke="#8A4200" stroke-width="2.5"') + D('M-6 -10H-20C-26 -6 -28 2 -28 6H-6Z', '#BDEBFF', '#0B4A72', 2) + D('M-22 32H22M-12 22V32M12 22V32', 0, '#C9D3EE', 4) + (h ? D('M0 -16V-26M-50 -27H50', 0, '#E9F1FF', 5) + C(0, -27, 4, '#E3222E') : D('M0 -16V-24', 0, '#E9F1FF', 5))); }
+  LAM.relconcept = function (N) {
+    return zz3(N, 'Inclusión necesaria, posible, complementarios y equivalentes', [
+      function () { return helic(96, 86, 1.05, 1) + sello(188, 54, 1, 12) + piezas(108, 152, [['siempre con hélice', 'r']], 14); },
+      function () { return helic(64, 82, .8, 1) + D('M112 84H126', 0, '#fff', 3, ' stroke-dasharray="4 5"') + R(134, 58, 58, 58, 3, '#fff', ' stroke="#8B99BC" stroke-width="2"') + R(158, 66, 10, 28, 0, '#E3222E') + R(149, 75, 28, 10, 0, '#E3222E') + T(118, 62, '¿?', 20, '#FFB54A') + piezas(108, 151, [['a veces', 'i']], 15); },
+      function () { return D('M106 48A38 38 0 0 0 106 124C92 108 120 96 106 86C92 76 120 64 106 48Z', '#5CCBFF', '#0B4A72', 2) + D('M112 48A38 38 0 0 1 112 124C98 108 126 96 112 86C98 76 126 64 112 48Z', '#FFB54A', '#8A4200', 2) + piezas(108, 151, [['dos mitades', 'd']], 15); },
+      function () { return C(70, 82, 30, LI, ' stroke="#235A0C" stroke-width="2.5"') + C(146, 82, 30, LI, ' stroke="#235A0C" stroke-width="2.5"') + T(108, 92, '=', 28, '#fff') + D('M56 82h28M132 82h28', 0, '#235A0C', 5) + piezas(108, 151, [['mismo significado', 'r']], 14); }]);
+  };
+  LAM.cajaconcepto = function () {
+    return svg(cmDefs() + orgFondo(220, '#6B4212', '#1E1206', 'cc') + D('M150 118H290V186H150Z', '#C98A4A', '#5E3A18', 3) + D('M150 118L116 98L176 92L220 104L264 92L324 98L290 118Z', '#E8B070', '#5E3A18', 3) + T(220, 160, 'MULA', 24, '#1B1426') + [[84, 48, 'híbrido', 'r'], [178, 34, 'burro', 'd'], [268, 34, 'yegua', 'f'], [360, 48, 'cruce', 'i']].map(function (q, k) { return D('M' + (190 + k * 20) + ' 100Q' + ((q[0] + 220) / 2) + ' 84 ' + q[0] + ' ' + (q[1] + 16), 0, '#FFE27A', 2.5, ' stroke-dasharray="5 5"') + piezas(q[0], q[1], [[q[2], q[3]]], 17); }).join('') + T(220, 208, 'su definición las necesita', 15, LI), 220, 'Dentro de la palabra mula están híbrido, burro, yegua y cruce');
+  };
+  LAM.dosmiradas = function () {
+    return svg(cmDefs() + orgFondo(222, '#14506B', '#081C2C', 'dm') + D('M220 22V200', 0, '#8B99BC', 2, ' stroke-dasharray="6 6"') + T(112, 32, 'por grupo', 16, '#FFB54A') + T(328, 32, 'por definición', 16, LI) + C(112, 118, 68, '#FFB54A', ' fill-opacity=".2" stroke="#FFB54A" stroke-width="3"') + T(112, 76, 'animal', 17, '#FFB54A') + C(112, 128, 34, '#5CCBFF', ' stroke="#0B4A72" stroke-width="2.5"') + T(112, 134, 'perro', 17, '#1B1426') + C(328, 118, 68, '#5CCBFF', ' fill-opacity=".25" stroke="#5CCBFF" stroke-width="3"') + T(328, 76, 'perro', 17, '#5CCBFF') + C(328, 128, 34, LI, ' stroke="#235A0C" stroke-width="2.5"') + T(328, 134, 'animal', 17, '#1B1426') + sello(404, 64, 1, 13) + T(328, 208, 'así se pregunta', 15, LI), 222, 'Por grupo, animal contiene a perro; por definición, perro contiene a animal');
+  };
+  LAM.remolinoimp = function () { return ramas('ri', 230, '#4A2C78', '#150C26', ['asiento'], ['silla', 'sofá', 'banca', 'sillón'], 'Asiento está implicado en silla, sofá, banca y sillón'); };
+  LAM.tiposimplicada = function () {
+    return svg(cmDefs() + orgFondo(236, '#23551F', '#0A180A', 'ti') + [['grupo', 'célula', 'neurona, miocito', '#5CCBFF', 'd'], ['materia', 'madera', 'aserrín, viruta', '#FFB54A', 'i'], ['función', 'defensa', 'escudo, abogado', '#FF8DBB', 'f'], ['tema', 'agua', 'acuario, océano', LI, 'r']].map(function (q, k) { var y = 40 + k * 52; return T(22, y + 5, q[0], 16, q[3], 'start') + piezas(150, y, [[q[1], q[4]]], 17) + D('M200 ' + y + 'H228', 0, '#C9D3EE', 3) + R(234, y - 17, 184, 34, 7, '#E9F1FF', ' stroke="#0E1024" stroke-width="1.5"') + T(326, y + 6, q[2], 16, '#1B1426'); }).join(''), 236, 'La idea implicada puede ser grupo, materia, función o tema');
+  };
+  LAM.pruebasin = function () {
+    return svg(cmDefs() + orgFondo(216, '#6B2348', '#1D0A16', 'ps') + D('M220 22V194', 0, '#8B99BC', 2, ' stroke-dasharray="6 6"') + helic(104, 96, 1.25, 0) + D('M44 44H164M54 36L154 52', 0, '#FF5A4E', 4, ' stroke-dasharray="6 5"') + T(112, 164, 'sin hélice', 17, '#FFB54A') + piezas(112, 190, [['no existe', 'f']], 16) + helic(322, 94, 1.15, 1) + T(328, 164, 'sin aeropuerto', 17, '#5CCBFF') + piezas(328, 190, [['sí existe', 'r']], 16), 216, 'Sin hélice no hay helicóptero; sin aeropuerto, sí');
+  };
+  LAM.abuelobaston = function () {
+    return svg(cmDefs() + orgFondo(210, '#4A5A18', '#141A0A', 'ab') + persona(220, 92, .85, 1, { f: 0, p: 'a', h: 'c', r: 'a' }) + persona(84, 104, .62, 1, { f: 0, p: 'a', h: 'b', r: 'c' }) + D('M116 100H166', 0, LI, 5) + sello(141, 78, 1, 12) + D('M352 136V74C352 56 378 56 378 74', 0, '#C98A4A', 9) + D('M270 100H328', 0, '#FF8DBB', 4, ' stroke-dasharray="6 6"') + T(300, 86, '¿?', 18, '#FF8DBB') + piezas(84, 172, [['nieto', 'r']], 17) + piezas(220, 172, [['abuelo', 'i']], 17) + piezas(360, 172, [['bastón', 'o']], 17), 210, 'Abuelo necesita a nieto; bastón solo lo acompaña');
+  };
+  LAM.escaleraconc = function () {
+    return svg(cmDefs() + orgFondo(232, '#14506B', '#081C2C', 'ec') + [['animal', '#C6E000', 96], ['mamífero', '#5CCBFF', 132], ['felino', '#FFB54A', 168], ['gato', '#FF8DBB', 204], ['siamés', '#FFD21A', 240]].map(function (q, k) { var y = 20 + k * 40; return R(24, y, q[2], 36, 5, q[1], ' stroke="#0E1024" stroke-width="2"') + T(24 + q[2] / 2, y + 24, q[0], 17, '#1B1426'); }).join('') + D('M392 206V44', 0, LI, 5) + punta(392, 36, 270, LI) + T(378, 112, 'incluye', 16, LI, 'end') + T(378, 132, 'a los de arriba', 14, LI, 'end'), 232, 'Siamés incluye a gato, felino, mamífero y animal');
+  };
+  // ---- fin Inclusión e implicancia ----
   LAM.redes.icono = function (n) { return '<svg viewBox="-30 -30 60 60" aria-hidden="true">' + iconoRed(n, 0, 0, 1) + '</svg>'; };
   window.MCLaminas = LAM;
 })();
