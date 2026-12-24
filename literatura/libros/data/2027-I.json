@@ -2219,6 +2219,7 @@
   {
     "num": "09",
     "name": "Literatura Peruana II",
+    "teoria": "lit-peruana-2",
     "questions": [
       {
         "text": "El es el precursor del romanticismo peruano por la temática intensamente amorosa, por su actitud, su vida y su muerte, y tradujo el Arte de amar de Ovidio, ¿a qué autor se hace referencia?",
