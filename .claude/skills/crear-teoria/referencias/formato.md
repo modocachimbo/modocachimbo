@@ -43,6 +43,7 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
 [MAPA] Raíz                → mapa conceptual; una rama por línea: Rama | detalle | hijo; hijo; hijo | dibujo (uno, dos, muchos, mixto) | grupo · detalle
                              [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
 [NEMOTECNIA] (ya NO se usa en temas nuevos; la web aún la lee) → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)
+[FIGURA] tira              → «un dibujo por viñeta»: si la lámina se crea con tira('nombre', …) y da tantos dibujos (escena 240×135) como viñetas tiene el bloque de arriba, la web pone cada uno al lado de la suya (PC: columna a la derecha; celular: chico, junto al nombre). Preferirla en listas de 2 o más viñetas
 [EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
                              Las claves van seguidas en la misma línea (A) … B) …, I. … II. … o 1) … 2) …): la web las pone debajo del enunciado, cada una en su cuadro. En [ENTENDISTE] y [ABIERTA] hace lo mismo con los datos (Relaciona: I. …, II. … / A. …, B. … sale en dos columnas)
 [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato. Foto opcional: FOTO: assets/img/<curso>/autores/nombre.webp | crédito (solo licencia libre)

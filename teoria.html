@@ -246,6 +246,10 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
 .flip .r{transform:rotateY(180deg);font-size:12.5px;line-height:1.35}
 .tlv-f{display:flex;justify-content:center}.tlv-f img+img{margin-left:-22px}.tlv-f img:not(:only-child){width:78px;height:78px}.tlv-c:not(:has(.tlv-e)){grid-template-columns:minmax(0,1fr)}
 .cfo{display:flex;align-items:center;gap:14px;margin-bottom:10px}.cfo img{flex:none;width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #C6A6FF}.cfo .et{margin:0}
+/* Tira: cada viñeta con su propio dibujo */
+.vi.tira{gap:12px}.vi.tira li{display:flow-root}.tira-d{float:right;width:44%;max-width:200px;margin:0 0 8px 10px;border-radius:14px;overflow:hidden;border:2px solid var(--b)}.tira-d svg{display:block;width:100%;height:auto}.tira .ejm{clear:both}
+@media(min-width:900px){.vi.tira li{padding-right:246px;min-height:128px;position:relative;display:grid;align-content:center}.vi.tira li::before{top:calc(50% - 10px)}.tira-d{position:absolute;right:0;top:0;width:226px;max-width:none;margin:0}.vi.tira li+li{border-top:1px solid var(--b);padding-top:12px;min-height:140px}.vi.tira li+li .tira-d{top:12px}}
+html[data-modo="claro"] .tira-d{border-color:#E2E4E8}
 /* Lámina en zigzag: una card por parte, el dibujo cambia de lado */
 .zz{display:grid;gap:14px;margin-top:4px}.zz-i{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:center;background:var(--s2);border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-bottom:5px solid var(--c);border-radius:20px;padding:12px}
 .zz-i:nth-child(even){grid-template-columns:minmax(0,1fr) 230px}.zz-i:nth-child(even) .zz-d{order:2}.zz-d{border-radius:14px;overflow:hidden;align-self:stretch;display:grid;align-items:center}.zz-d svg{display:block;width:100%;height:auto}
@@ -594,7 +598,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
 <script src="assets/teoria.js?v=42"></script>
-<script src="assets/teoria-laminas.js?v=52"></script>
+<script src="assets/teoria-laminas.js?v=53"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -1129,6 +1133,12 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     c.classList.remove('entra'); c.classList.add('sale'); setTimeout(pone, 220);
   }
 
+  // Lámina «tira»: un dibujo por viñeta, al costado de la suya (PC: en columna a la derecha; celular: chico, junto al nombre)
+  function enTira(html, dib) {
+    var k = 0, n = (html.match(/<li style/g) || []).length;
+    if (n !== dib.length) return '';
+    return html.replace(/<ul class="vi">/g, '<ul class="vi tira">').replace(/<li style="[^"]*">/g, function (li) { return li + '<div class="tira-d">' + dib[k++] + '</div>'; });
+  }
   // ---------- Bloques de una parte, ya agrupados (cada uno es un paso de la ruta) ----------
   function unidades(p) {
     var uni = [], num = 0;
@@ -1137,7 +1147,10 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       if (b.tipo === 'check' || b.tipo === 'vf') return; // van al final, de una en una
       var ult0 = uni[uni.length - 1];
       // Una [FIGURA] justo después de un bloque va dentro de su tarjeta (al lado en PC, debajo en celular)
-      if (b.tipo === 'figura' && ult0 && !ult0.fig) { ult0.html = '<div class="duo">' + ult0.html + bloque(b, k, '') + '</div>'; ult0.fig = true; return; }
+      if (b.tipo === 'figura' && ult0 && !ult0.fig) {
+        var ti = LAMS[b.figura] && LAMS[b.figura].tira && enTira(ult0.html, LAMS[b.figura].tira());
+        if (ti) { ult0.html = ti; ult0.fig = true; return; }
+        ult0.html = '<div class="duo">' + ult0.html + bloque(b, k, '') + '</div>'; ult0.fig = true; return; }
       // Una [LÁMINA] sin título se une al bloque de arriba: el texto en 2 columnas (PC) y el dibujo debajo
       if (b.tipo === 'lamina' && !b.titulo && ult0 && !ult0.fig) { ult0.html = '<div class="duo fus">' + ult0.html + bloque(b, k, '') + '</div>'; ult0.fig = true; return; }
       var esp = ['ojo', 'dato'].indexOf(b.tipo) >= 0;
