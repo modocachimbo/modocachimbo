@@ -458,7 +458,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .pulso{animation:pulso 1.4s ease-in-out infinite}@keyframes pulso{50%{opacity:.82}}
 @media(min-width:900px){.lam-g{grid-template-columns:1.3fr 1fr;align-items:center}}
 .lam[data-l="virus"] .lam-g,.lam[data-l="cicloviral"] .lam-g,.lam[data-l="vih"] .lam-g,.lam[data-l="viroprion"] .lam-g,.lam[data-l="baltimore"] .lam-g,.lam[data-l="bacteria"] .lam-g{align-items:start}   /* dibujos altos: empiezan a la altura de la tarjeta 1 */
-@media(min-width:900px){.lam[data-l="virus"] .lam-g{align-items:stretch}.lam[data-l="virus"] .lps{align-content:space-between}}   /* las tarjetas se reparten hasta donde termina el dibujo */
+@media(min-width:900px){.lam.par .lam-g{align-items:stretch}.lam.par .lps{align-content:space-between}.lam[data-l="virus"] .lam-g{align-items:stretch}.lam[data-l="virus"] .lps{align-content:space-between}}   /* las tarjetas se reparten hasta donde termina el dibujo */
 .rj{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}.rj-i{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--s2);text-align:center;padding-bottom:9px}.lam .rj .fig{border-radius:0;padding:5px 4px}.rj-i svg{max-width:170px}.rj:not(.rj-g) h4{font-size:14px;margin:7px 1px 1px}.rj-g .rj-i svg{max-width:none;max-height:250px}.lam .rj-g .fig{padding:0;background:#14102A}@media(max-width:899px){.n3 .rj-i:last-child{grid-column:span 2}}
 .rj .ejm{border:0!important;padding-left:0!important;margin-left:0!important}.rj-i h4{margin:7px 6px 1px;font:1000 15.5px/1.2 Nunito;color:var(--t)}.rj-i p{margin:0 7px;color:var(--dim);font-weight:800;font-size:13px;line-height:1.4}
 @media(min-width:900px){.rj{grid-template-columns:repeat(var(--n),1fr)}}
@@ -586,8 +586,8 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=41"></script>
-<script src="assets/teoria-laminas.js?v=51"></script>
+<script src="assets/teoria.js?v=42"></script>
+<script src="assets/teoria-laminas.js?v=52"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -966,7 +966,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     // Rejilla: cada parte es una caja con su dibujo y debajo su nombre y su característica
     if (LAMS[b.lamina] && LAMS[b.lamina].rejilla) return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="rj' + (LAMS[b.lamina].rejilla < 5 ? ' rj-g n' + LAMS[b.lamina].rejilla : '') + '" style="--n:' + LAMS[b.lamina].rejilla + '">' + b.items.map(function (t, k) {
       return '<div class="rj-i" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><h4>' + tx(t.t) + '</h4><p>' + conEj(t.d) + '</p></div>'; }).join('') + '</div></div>';
-    return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
+    return '<div class="blk lam' + (LAMS[b.lamina] && LAMS[b.lamina].par ? ' par' : '') + '" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
       b.items.map(function (t, k) { return '<button class="lp" data-pt="' + k + '" style="--c:' + LC[k % LC.length] + '"><i>' + (k + 1) + '</i><span><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + conEj(t.d) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div></div>';
   }
   // Mapa conceptual: raíz → ramas con su dibujito → hijos
@@ -1156,7 +1156,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   }
 
   // ---------- Router ----------
-  var vigia = null;
+  var vigia = null, mueve = null;
   function katex(el) {
     if (window.renderMathInElement) { try { renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch (e) {} }
   }
@@ -1177,6 +1177,11 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if ('IntersectionObserver' in window) {
       vigia = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ver'); vigia.unobserve(e.target); } }); }, { threshold: .15 });
       bl.forEach(function (b) { vigia.observe(b); });
+      // Dibujos con movimiento (SMIL): solo corren mientras se ven; quietos si el equipo pide menos movimiento
+      if (mueve) mueve.disconnect();
+      var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+      mueve = new IntersectionObserver(function (es) { es.forEach(function (e) { var s = e.target; if (!s.pauseAnimations) return; if (e.isIntersecting && !quieto) s.unpauseAnimations(); else s.pauseAnimations(); }); });
+      app.querySelectorAll('svg').forEach(function (s) { if (s.querySelector('animateMotion,animateTransform')) { if (quieto && s.pauseAnimations) s.pauseAnimations(); mueve.observe(s); } });
     } else bl.forEach(function (b) { b.classList.add('ver'); });
   }
   function avisarVista() { if (!BORRADOR) { window.MCTeoriaPag = { curso: CURSO, documento: documentoPDF }; document.dispatchEvent(new Event('mc:teoria-vista')); } }
@@ -1250,7 +1255,13 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   });
   window.addEventListener('hashchange', mostrar);
 
+  var bajadas = {};
   function arrancar(datos, cursos) {
+    var faltan = MCTeoria.archivos(datos.texto).filter(function (u) { return !bajadas[u]; });
+    if (faltan.length) {   // dibujos propios del tema: primero se bajan
+      Promise.all(faltan.map(function (u) { bajadas[u] = 1; return new Promise(function (ok) { var s = document.createElement('script'); s.src = u; s.onload = s.onerror = ok; document.head.appendChild(s); }); })).then(function () { arrancar(datos, cursos); });
+      return;
+    }
     D = datos;
     var r = MCTeoria.parsear(D.texto || '');
     P = r.partes.filter(function (p) { return p.bloques.length; });
@@ -1282,6 +1293,6 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=24" defer></script>
+<script src="assets/descarga-pdf.js?v=25" defer></script>
 </body>
 </html>

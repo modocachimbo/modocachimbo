@@ -1387,6 +1387,7 @@
   {
     "num": "06",
     "name": "Ciclo Celular",
+    "teoria": "bio-ciclo-celular",
     "questions": [
       {
         "text": "Antes de que una célula somática entre en mitosis, debe asegurar que su material genético esté completamente duplicado para evitar anomalías cromosómicas en las células hijas. Esta replicación ocurre en un periodo específico del ciclo.\n¿Durante qué fase del ciclo celular se lleva a cabo la replicación del ADN?",
@@ -1663,6 +1664,7 @@
   {
     "num": "07",
     "name": "GENÉTICA",
+    "teoria": "bio-genetica",
     "questions": [
       {
         "text": "En una población de ratones, el color del pelaje está determinado por un gen que presenta dos variantes: una para pelaje oscuro y otra para pelaje claro. Cada variante ocupa el mismo espacio en la descendencia. ¿Cómo se denomina cada una de estas variantes alternativas de un gen que ocupan la misma posición en cromosomas homólogos?",
@@ -1939,6 +1941,7 @@
   {
     "num": "08",
     "name": "Taxonomía",
+    "teoria": "bio-taxonomia",
     "questions": [
       {
         "text": "En una práctica de laboratorio, un estudiante observa cortes histológicos de cuatro animales distintos. Identifica que uno de ellos presenta solo dos capas germinativas verdaderas (ectodermo y endodermo), sin mesodermo, y su cavidad gastrovascular tiene una única abertura que funciona como boca y ano. ¿Cuál de los siguientes organismos corresponde a la descripción de un animal diploblástico?",
@@ -2215,6 +2218,7 @@
   {
     "num": "09",
     "name": "Ecología",
+    "teoria": "bio-ecologia",
     "questions": [
       {
         "text": "Un estudiante de biología realiza un muestreo en un bosque húmedo tropical y registra todas las especies de árboles, arbustos, aves, insectos y hongos presentes en un área de $10\\text{ hectáreas}$. Su objetivo es describir las interacciones ecológicas que ocurren entre estas distintas especies en ese espacio determinado. ¿Qué nivel de organización ecológica está estudiando el investigador al considerar todas las poblaciones de diferentes especies que interactúan en esa área?",
@@ -2491,6 +2495,7 @@
   {
     "num": "10",
     "name": "Origen de la Vida y Evolución",
+    "teoria": "bio-origen-evolucion",
     "questions": [
       {
         "text": "El origen de la vida en la Tierra ha sido explicado por dos grandes corrientes: una que postula que la vida surgió a partir de materia inorgánica en el propio planeta, y otra que sugiere que llegó desde el espacio exterior. Ambas hipótesis se basan en evidencias químicas y astronómicas diferentes. ¿Cuál es la principal diferencia entre la teoría endógena y la teoría exógena sobre el origen de la vida?",

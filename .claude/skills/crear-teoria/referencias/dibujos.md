@@ -2,6 +2,12 @@
 
 Todos están en `assets/teoria-laminas.js` (SVG hecho con código, sin imágenes). Busca una lámina parecida y copia su estructura; no leas el archivo entero, es largo.
 
+**Un archivo por tema.** Los dibujos de un tema nuevo van en `assets/laminas/<código>.js` (copia el inicio de `assets/laminas/ana-oseo.js`: saca sus ayudas de `window.MCLamKit`) y sus nombres en `LAM_TEMA` de `assets/teoria.js`. El nombre no debe existir en otro archivo. Al cambiar el dibujo, sube su `v`.
+
+**Movimiento** (regla de ella): en los procesos, las moléculas se mueven con SMIL (`animateMotion`, `animateTransform`, `animate`) dentro del SVG. Debe entenderse también quieto, porque así sale en el PDF; la web lo pausa cuando no se ve.
+
+**Sin relleno** se escribe `'none'`: con `0`, círculos y elipses salen negros.
+
 **Lámina con partes** (`[LÁMINA] nombre`)
 1. En `teoria-laminas.js`, agrega una función a `LAM` que recibe los nombres `N` y devuelve `svg(dibujo, alto, 'descripción')`. El ancho siempre es 440.
 2. Señala cada parte con `L(N, k, x, y, px, py)`: k = número de parte desde 0, (x, y) = centro del rótulo, (px, py) = punto señalado.

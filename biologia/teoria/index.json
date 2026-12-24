@@ -27,6 +27,36 @@
     "codigo": "bio-metabolismo",
     "titulo": "Metabolismo",
     "partes": 7,
-    "actualizado": "2026-12-24T04:00:08.034Z"
+    "actualizado": "2026-12-24T04:13:21.871Z"
+  },
+  {
+    "codigo": "bio-ciclo-celular",
+    "titulo": "Ciclo celular",
+    "partes": 5,
+    "actualizado": "2026-12-24T04:23:58.705Z"
+  },
+  {
+    "codigo": "bio-genetica",
+    "titulo": "Genética",
+    "partes": 5,
+    "actualizado": "2026-12-24T04:29:04.255Z"
+  },
+  {
+    "codigo": "bio-taxonomia",
+    "titulo": "Taxonomía",
+    "partes": 5,
+    "actualizado": "2026-12-24T04:36:30.554Z"
+  },
+  {
+    "codigo": "bio-ecologia",
+    "titulo": "Ecología",
+    "partes": 5,
+    "actualizado": "2026-12-24T04:41:40.100Z"
+  },
+  {
+    "codigo": "bio-origen-evolucion",
+    "titulo": "Origen de la vida y evolución",
+    "partes": 5,
+    "actualizado": "2026-12-24T04:47:26.144Z"
   }
 ]
