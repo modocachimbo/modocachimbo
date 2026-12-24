@@ -1665,6 +1665,7 @@
   {
     "num": "07",
     "name": "Generación del 98 - 27",
+    "teoria": "lit-generacion-98-27",
     "questions": [
       {
         "text": "Determine el enunciado que NO se relaciona con Antonio Machado.",
