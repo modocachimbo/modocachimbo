@@ -1664,6 +1664,7 @@
   {
     "num": "07",
     "name": "Series Verbales y Término Excluido",
+    "teoria": "rv-series-termino-excluido",
     "questions": [
       {
         "text": "A lo largo de su vida, don Ricardo dedicó gran parte de su fortuna a financiar becas para estudiantes de escasos recursos, construir bibliotecas comunales y apoyar campañas de ayuda social. Sus vecinos afirmaban que nunca realizaba estas acciones para obtener reconocimiento, sino porque consideraba que compartir sus bienes era una obligación moral. Por ello, era conocido como un hombre pródigo, dadivoso, generoso, altruista y _______.\n¿Qué palabra continúa la serie?\n[ETIQUETA: Series verbales]",
@@ -1771,7 +1772,7 @@
             "text": "Ocultar."
           }
         ],
-        "correct": 1
+        "correct": 3
       },
       {
         "text": "Los cronistas describen al explorador como un personaje dispuesto a asumir riesgos extremos con tal de alcanzar sus objetivos. En numerosas ocasiones demostró osadía, arrojo, audacia, valentía y hasta cierta _______ que sorprendía a sus compañeros.\n¿Qué palabra continúa la serie?\n[ETIQUETA: Series verbales]",
