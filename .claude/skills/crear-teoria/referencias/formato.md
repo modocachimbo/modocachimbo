@@ -44,6 +44,7 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
                              [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
 [NEMOTECNIA] (ya NO se usa en temas nuevos; la web aún la lee) → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)
 [EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
+                             Las claves van seguidas en la misma línea (A) … B) …, I. … II. … o 1) … 2) …): la web las pone debajo del enunciado, cada una en su cuadro. En [ENTENDISTE] y [ABIERTA] hace lo mismo con los datos (Relaciona: I. …, II. … / A. …, B. … sale en dos columnas)
 [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato. Foto opcional: FOTO: assets/img/<curso>/autores/nombre.webp | crédito (solo licencia libre)
 [CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: …
 [TEXTO] Título · autor     → fragmento para leer, con ==resaltado==; si es un poema, termina cada verso con « /» y sale uno por línea
