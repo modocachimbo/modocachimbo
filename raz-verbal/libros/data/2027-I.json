@@ -2218,6 +2218,7 @@
   {
     "num": "09",
     "name": "Analogías",
+    "teoria": "rv-analogias",
     "questions": [
       {
         "text": "En toda sociedad existen profesionales cuya labor se desarrolla principalmente en instituciones especializadas. Por ejemplo, el médico realiza diagnósticos, tratamientos y seguimientos clínicos dentro de hospitales y centros de salud. De manera semejante, un abogado desarrolla gran parte de sus funciones en los espacios destinados a la administración de justicia.\nMÉDICO : HOSPITAL ::",
@@ -2433,7 +2434,7 @@
             "text": "Comer : famélico"
           }
         ],
-        "correct": 2
+        "correct": 0
       },
       {
         "text": "En el mundo animal existen nombres colectivos para designar agrupaciones de individuos de una misma especie. Así como un conjunto de leones puede formar una manada, otros animales presentan denominaciones específicas para sus agrupaciones.\nSi león es a manada entonces...",
@@ -2550,7 +2551,7 @@
         "correct": 2
       },
       {
-        "text": "¿Qué palara INCLUYE en las demás?",
+        "text": "¿Qué palabra INCLUYE a las demás?",
         "topic": "Razonamiento Verbal · Inclusión e Implicancia",
         "options": [
           {
@@ -2577,7 +2578,7 @@
         "correct": 2
       },
       {
-        "text": "¿Qué palara INCLUYE en las demás?",
+        "text": "¿Qué palabra INCLUYE a las demás?",
         "topic": "Razonamiento Verbal · Inclusión e Implicancia",
         "options": [
           {
@@ -2658,7 +2659,7 @@
         "correct": 1
       },
       {
-        "text": "¿Qué palara está implicada en las demás?",
+        "text": "¿Qué palabra está implicada en las demás?",
         "topic": "Razonamiento Verbal · Inclusión e Implicancia",
         "options": [
           {
@@ -2685,7 +2686,7 @@
         "correct": 3
       },
       {
-        "text": "¿Qué palara está implicada en las demás?",
+        "text": "¿Qué palabra está implicada en las demás?",
         "topic": "Razonamiento Verbal · Inclusión e Implicancia",
         "options": [
           {
@@ -2712,7 +2713,7 @@
         "correct": 1
       },
       {
-        "text": "¿Qué palara está implicada en las demás?",
+        "text": "¿Qué palabra está implicada en las demás?",
         "topic": "Razonamiento Verbal · Inclusión e Implicancia",
         "options": [
           {
@@ -2739,7 +2740,7 @@
         "correct": 2
       },
       {
-        "text": "¿Qué palara está implicada en las demás?",
+        "text": "¿Qué palabra está implicada en las demás?",
         "topic": "Razonamiento Verbal · Inclusión e Implicancia",
         "options": [
           {
