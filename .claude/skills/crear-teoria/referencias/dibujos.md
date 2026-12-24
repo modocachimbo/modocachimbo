@@ -6,6 +6,8 @@ Todos están en `assets/teoria-laminas.js` (SVG hecho con código, sin imágenes
 
 **Movimiento** (regla de ella): en los procesos, las moléculas se mueven con SMIL (`animateMotion`, `animateTransform`, `animate`) dentro del SVG. Debe entenderse también quieto, porque así sale en el PDF; la web lo pausa cuando no se ve.
 
+**En el PDF** el fondo oscuro se aclara solo; si una forma oscura queda debajo de letras, ponle `data-papel="#color claro"`, y a un grupo cuyas letras deben seguir blancas, `data-letra="1"`.
+
 **Sin relleno** se escribe `'none'`: con `0`, círculos y elipses salen negros.
 
 **Lámina con partes** (`[LÁMINA] nombre`)
