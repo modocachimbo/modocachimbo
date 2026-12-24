@@ -1664,6 +1664,7 @@
   {
     "num": "07",
     "name": "Sistema Digestivo",
+    "teoria": "ana-digestivo",
     "questions": [
       {
         "text": "El hígado consta de dos lóbulos principales, los cuales están formados por 8 segmentos. El conducto hepático común transporta la bilis producida por las células hepáticas hacia la vesícula biliar y el duodeno (la primera parte del intestino delgado). La bilis es un líquido de color amarillo claro o naranja. Indique Ud. la función de la bilis durante la digestión:",

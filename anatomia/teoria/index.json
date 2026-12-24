@@ -34,5 +34,11 @@
     "titulo": "Sistema respiratorio",
     "partes": 3,
     "actualizado": "2026-12-24T05:10:45.545Z"
+  },
+  {
+    "codigo": "ana-digestivo",
+    "titulo": "Sistema digestivo",
+    "partes": 3,
+    "actualizado": "2026-12-24T05:11:15.092Z"
   }
 ]
