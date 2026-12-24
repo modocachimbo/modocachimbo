@@ -247,12 +247,12 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `tragicos`: Esquilo, Sófocles, Eurípides
 - `trescantares`: Destierro, Bodas, Afrenta de Corpes
 - `tresreinos`: Infierno, Purgatorio, Paraíso
-- `tragshakes`: Otelo, Macbeth, El rey Lear, Julio César
 - `rimastemas`: La poesía, El amor ilusionado, El desengaño, La soledad y la muerte
 - `ascmist`: Ascética, Mística
 - `salidasq`: Primera salida, Segunda salida, Tercera salida
 - `ismosz`: Futurismo, Cubismo, Dadaísmo, Expresionismo, Surrealismo, Creacionismo
 - `tecnicasz`: Monólogo interior, Ruptura del tiempo, Perspectiva múltiple, Dato escondido
+- `tragshakes`: Otelo, Macbeth, El rey Lear, Julio César
 - `discontinuos`: Lista, Tabla, Gráfico, Mapa, Infografía, Aviso
 - `cuerpogriego` (rejilla, con título): Cefalo-, Oftalmo-, Rino-, Cardio-, Hepato-, Gastro-, Nefro-, Podo-
 
