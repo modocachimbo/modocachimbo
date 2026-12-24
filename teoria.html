@@ -525,6 +525,12 @@ html[data-modo="claro"] .nv-intermedio .et{color:#A65400}html[data-modo="claro"]
 .caso-q{margin-top:12px;font-size:17px;font-weight:1000;color:#5FE3D2}
 .caso-r{margin-top:10px;background:rgba(43,196,176,.12);border:2px solid #1F7F74;border-radius:14px;padding:11px 13px;animation:sube .3s ease}
 .caso .ejr-b{background:#1FA392;border-bottom-color:#126457}
+.abi{border-color:#5B4212;border-bottom-color:#FF9600}.abi .et{color:#FFB54A}
+.abi-p{color:var(--dim);font-size:15px;font-weight:800;margin:8px 0 0}.abi-l{display:block;margin-top:12px;font-size:14px;font-weight:1000;color:var(--t)}
+.abi textarea{display:block;width:100%;min-height:116px;margin-top:6px;padding:12px 14px;border-radius:14px;border:2px solid #4A4270;background:var(--s2);color:var(--t);font:800 16px/1.5 Nunito;resize:vertical;box-sizing:border-box}.abi textarea:focus{outline:none;border-color:#FF9600}
+.abi textarea::placeholder{color:var(--dim)}.abi-n{min-height:20px;margin-top:5px;font-size:13.5px;font-weight:900;color:var(--dim)}.abi-n.av{color:#FFB54A}.abi-r p{margin:4px 0 0}.abi-c{margin-top:14px}.abi-c label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:16px;font-weight:800;line-height:1.4;cursor:pointer}.abi-c input{flex:none;width:22px;height:22px;margin:0;accent-color:#16A82B}
+.abi .ejr-b{background:#16A82B;border-bottom-color:#0F7A1F}
+html[data-modo="claro"] .abi{background:#FFF9EF;border-color:#F5DDB4;border-bottom-color:#FF9600}html[data-modo="claro"] .abi .et{color:#A85200}html[data-modo="claro"] .abi textarea{background:#fff;border-color:#D9C9A8;color:#13322C}html[data-modo="claro"] .abi-p,html[data-modo="claro"] .abi-n,html[data-modo="claro"] .abi textarea::placeholder{color:#3D4F4A}html[data-modo="claro"] .abi-n.av{color:#A85200}
 .ejr-q{font-size:17px;font-weight:900;line-height:1.45;background:var(--s2);border-left:5px solid var(--azul);border-radius:12px;padding:11px 13px}
 .ejr-p{display:grid;gap:8px;margin-top:10px}.ejr-p>div{display:flex;gap:10px;align-items:flex-start;animation:sube .3s ease}
 .ejr-p i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font:1000 13px Nunito}
@@ -993,6 +999,12 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       return '<div class="nm" style="--c:' + c + ';animation-delay:' + (.1 * k) + 's"><b>' + tx(x.s) + '</b><span>' + (ig ? '<em>' + tx(pre) + '</em>' + tx(x.t.slice(x.s.length)) : tx(x.t)) + '</span>' + (x.d ? '<small>' + tx(x.d) + '</small>' : '') + '</div>';
     }).join('') + '</div></div>';
     if (b.tipo === 'ejemplo') return '<div class="blk ejr">' + et(n, 'Ejemplo resuelto') + '<div class="ejr-q">' + tx(b.enunciado) + '</div><div class="ejr-p">' + b.pasos.map(function (x, k) { return '<div class="oculto"><i>' + (k + 1) + '</i><span>' + tx(x.t) + (x.d ? '<b>' + tx(x.d) + '</b>' : '') + '</span></div>'; }).join('') + '</div><div class="ejr-r oculto">Respuesta: <b>' + tx(b.respuesta) + '</b></div><button class="ejr-b" data-paso>Ver paso 1</button></div>';
+    if (b.tipo === 'abierta') {
+      var ck = 'mc-abierta:' + COD + ':' + b.pregunta.slice(0, 60), gu = ''; try { gu = localStorage.getItem(ck) || ''; } catch (e) {}
+      return '<div class="blk abi">' + et(n, 'Pregunta abierta') + '<div class="ejr-q">' + tx(b.pregunta) + '</div>' + (b.pista ? '<p class="abi-p"><b>Pista:</b> ' + tx(b.pista) + '</p>' : '') +
+        '<label class="abi-l">Tu respuesta<textarea data-abi="' + esc(ck) + '" maxlength="1500" placeholder="Escribe aquí con tus palabras…">' + esc(gu) + '</textarea></label><div class="abi-n" aria-live="polite">Se guarda solo en este equipo.</div>' +
+        '<div class="ejr-r abi-r oculto"><b>Respuesta modelo</b><p>' + tx(b.respuesta) + '</p></div><div class="abi-c oculto"><b>Marca lo que tu respuesta sí tiene</b>' + b.debe.map(function (x) { return '<label><input type="checkbox"><span>' + tx(x) + '</span></label>'; }).join('') + '</div><button class="ejr-b" data-abierta>Comparar mi respuesta</button></div>';
+    }
     if (b.tipo === 'caso') return '<div class="blk caso">' + et(n, /^(biologia|anatomia)$/.test(CURSO) ? 'Caso clínico' : 'Caso de la vida real') + '<div class="caso-c"><img src="' + buho('pensativo') + '" alt=""><div><strong>' + tx(b.titulo) + '</strong>' + pars(b.historia) + '</div></div><div class="caso-q">' + tx(b.pregunta) + '</div><div class="caso-r oculto">' + pars(b.respuesta) + '</div><button class="ejr-b" data-caso>Ver respuesta</button></div>';
     if (b.tipo === 'ficha') return '<div class="blk">' + et(n, 'Ficha') + '<div class="fic"><div class="fic-a' + (b.foto ? ' con' : '') + '"' + (b.foto ? '' : ' aria-hidden="true"') + '><span>' + esc(b.nombre.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').slice(0, 2)) + '</span>' + (b.foto ? '<img src="' + esc(b.foto) + '" alt="' + esc(b.nombre) + '" onerror="this.parentNode.classList.remove(\'con\');this.remove()">' : '') + '</div><div><strong>' + tx(b.nombre) + '</strong>' + (b.sub ? '<small>' + tx(b.sub) + '</small>' : '') + '</div></div><div class="fic-d">' + b.items.map(function (x) { return '<div><b>' + tx(x.t) + '</b><span>' + tx(x.d) + '</span></div>'; }).join('') + '</div>' + (b.credito ? '<div class="fic-c">Foto: ' + tx(b.credito) + '</div>' : '') + '</div>';
     if (b.tipo === 'texto') return '<div class="blk txo">' + et(n, 'Lee con atención') + pars(b.parrafos) + (b.nombre ? '<small class="txo-a"><b>' + tx(b.nombre) + '</b>' + (b.sub ? ' · ' + tx(b.sub) : '') + '</small>' : '') + '</div>';
@@ -1066,7 +1078,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   // ---------- Bloques de una parte, ya agrupados (cada uno es un paso de la ruta) ----------
   function unidades(p) {
     var uni = [], num = 0;
-    var NOMBRE = { formula: 'Fórmula', definicion: 'Definición', arbol: 'Clasificación', figura: 'Míralo', imagen: 'Míralo', grafico: 'Míralo', truco: 'Truco para recordar', glosario: 'Glosario', ojo: 'Ojo, cae en el examen', dato: '¿Sabías que…?', laboratorio: 'Pruébalo tú', lamina: 'Lámina', mapa: 'Mapa conceptual', nemo: 'Nemotecnia', ejemplo: 'Ejemplo resuelto', caso: 'Caso clínico', causas: 'Causas y consecuencias', texto: 'Lee con atención' };
+    var NOMBRE = { formula: 'Fórmula', definicion: 'Definición', arbol: 'Clasificación', figura: 'Míralo', imagen: 'Míralo', grafico: 'Míralo', truco: 'Truco para recordar', glosario: 'Glosario', ojo: 'Ojo, cae en el examen', dato: '¿Sabías que…?', laboratorio: 'Pruébalo tú', lamina: 'Lámina', mapa: 'Mapa conceptual', nemo: 'Nemotecnia', ejemplo: 'Ejemplo resuelto', caso: 'Caso clínico', abierta: 'Pregunta abierta', causas: 'Causas y consecuencias', texto: 'Lee con atención' };
     p.bloques.forEach(function (b, k) {
       if (b.tipo === 'check' || b.tipo === 'vf') return; // van al final, de una en una
       var ult0 = uni[uni.length - 1];
@@ -1169,6 +1181,11 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   }
   function avisarVista() { if (!BORRADOR) { window.MCTeoriaPag = { curso: CURSO, documento: documentoPDF }; document.dispatchEvent(new Event('mc:teoria-vista')); } }
   document.addEventListener('mc:katex', function () { katex(app); });
+  app.addEventListener('input', function (ev) {
+    var a = ev.target; if (!a.hasAttribute('data-abi')) return;
+    try { localStorage.setItem(a.getAttribute('data-abi'), a.value); } catch (e) {}
+    var av = a.closest('.abi').querySelector('.abi-n'); if (av.classList.contains('av')) { av.classList.remove('av'); av.textContent = 'Se guarda solo en este equipo.'; }
+  });
   app.addEventListener('click', function (ev) {
     var pt = ev.target.closest('[data-pt]');
     if (pt) {
@@ -1179,6 +1196,11 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     }
     var t = ev.target.closest('button,a'); if (!t) return;
     if (t.hasAttribute('data-caso')) { var cz = t.closest('.caso'); cz.querySelector('.caso-r').classList.remove('oculto'); cz.querySelector('.caso-c img').src = buho('feliz'); t.remove(); katex(cz); son('toque'); return; }
+    if (t.hasAttribute('data-abierta')) {
+      var az = t.closest('.abi'), ta = az.querySelector('textarea');
+      if (ta.value.trim().split(/\s+/).length < 4) { var an = az.querySelector('.abi-n'); an.classList.add('av'); an.textContent = 'Primero escribe tu respuesta en una oración completa.'; ta.focus(); return; }
+      az.querySelectorAll('.oculto').forEach(function (x) { x.classList.remove('oculto'); }); t.remove(); son('toque'); return;
+    }
     if (t.hasAttribute('data-paso')) {
       var ej = t.closest('.ejr'), oc = ej.querySelectorAll('.ejr-p>.oculto');
       if (oc.length) oc[0].classList.remove('oculto');
@@ -1260,6 +1282,6 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=22" defer></script>
+<script src="assets/descarga-pdf.js?v=23" defer></script>
 </body>
 </html>

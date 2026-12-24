@@ -91,6 +91,7 @@ const TE_PLANTILLAS = {
   mapa: '[MAPA] Tema\nRama | detalle | hijo; hijo; hijo\nRama | detalle | hijo; hijo\n',
   nemo: '[NEMOTECNIA] Para recordar …\nFRASE: Frase fácil\nMA | Maltosa | detalle\nLA | Lactosa | detalle\n',
   ejemplo: '[EJEMPLO] Enunciado del problema\nQué hago | operación\nQué hago | operación\nRESPUESTA: …\n',
+  abierta: '[ABIERTA] ¿Cuál es la idea principal? Explica cómo lo sabes.\nPISTA: dónde mirar.\nRESPUESTA: Respuesta modelo completa.\n- lo que debe tener\n- lo que debe tener\n',
   caso: '[CASO] Título del caso\nHistoria corta de la persona.\nPREGUNTA: ¿Qué le pasa?\nRESPUESTA: Diagnóstico o explicación.\n- dato\n- dato\n',
   ficha: '[FICHA] Nombre · años o escuela\nObra | …\nIdea clave | …\n',
   causas: '[CAUSAS] Hecho\nC: causa\nC: causa\nE: consecuencia\nE: consecuencia\n',
@@ -127,6 +128,7 @@ POR QUÉ: …                → se muestra cuando el alumno responde
 [MAPA] Raíz               → mapa conceptual: «Rama | detalle | hijo; hijo» (con ejemplos: «Hijo: ejemplo / ejemplo»; [MAPA] Raíz · Título)
 [NEMOTECNIA] Para qué      → FRASE: … y «MA | Maltosa | detalle», una por línea
 [EJEMPLO] Enunciado       → problema resuelto: «Qué hago | operación» por línea y RESPUESTA: …
+[ABIERTA] Pregunta        → el alumno escribe: PISTA: … (opcional), RESPUESTA: … (modelo) y «- » lo que debe tener
 [CASO] Título             → caso clínico: historia, PREGUNTA: … y RESPUESTA: … (se destapa)
 [FICHA] Nombre · años     → autor o personaje: «Obra | dato»
 [CAUSAS] Hecho            → «C: causa» y «E: consecuencia»
@@ -217,7 +219,7 @@ function renderEditorTeoria() {
           <label>Código${E.nuevo ? '' : ' (no cambia)'}<input class="inp" id="teCodigo" maxlength="50" placeholder="bio-glucidos" value="${esc(E.codigo)}"${E.nuevo ? '' : ' disabled'}></label>
         </div>
         <div class="te-barra" id="teMarcas">
-          ${Object.keys(TE_PLANTILLAS).map(k => `<button type="button" data-m="${k}" class="${k === 'enganche' ? 'eng' : ''}">${{ parte: '+ Parte', enganche: '+ Enganche', concepto: 'Concepto', formula: 'Fórmula', tarjetas: 'Tarjetas', arbol: 'Árbol', pasos: 'Pasos', ojo: 'Ojo', dato: 'Dato', grafico: 'Gráfico', imagen: 'Imagen', figura: 'Figura', laboratorio: 'Laboratorio', entendiste: '¿Entendiste?', definicion: 'Definición', compara: 'Compara', tabla: 'Tabla', cifras: 'Cifras', truco: 'Truco', glosario: 'Glosario', linea: 'Línea de tiempo', lamina: 'Lámina', mapa: 'Mapa conceptual', nemo: 'Nemotecnia', ejemplo: 'Ejemplo resuelto', caso: 'Caso clínico', ficha: 'Ficha', causas: 'Causas y consecuencias', texto: 'Texto', vf: 'V o F' }[k]}</button>`).join('')}
+          ${Object.keys(TE_PLANTILLAS).map(k => `<button type="button" data-m="${k}" class="${k === 'enganche' ? 'eng' : ''}">${{ parte: '+ Parte', enganche: '+ Enganche', concepto: 'Concepto', formula: 'Fórmula', tarjetas: 'Tarjetas', arbol: 'Árbol', pasos: 'Pasos', ojo: 'Ojo', dato: 'Dato', grafico: 'Gráfico', imagen: 'Imagen', figura: 'Figura', laboratorio: 'Laboratorio', entendiste: '¿Entendiste?', definicion: 'Definición', compara: 'Compara', tabla: 'Tabla', cifras: 'Cifras', truco: 'Truco', glosario: 'Glosario', linea: 'Línea de tiempo', lamina: 'Lámina', mapa: 'Mapa conceptual', nemo: 'Nemotecnia', ejemplo: 'Ejemplo resuelto', caso: 'Caso clínico', abierta: 'Pregunta abierta', ficha: 'Ficha', causas: 'Causas y consecuencias', texto: 'Texto', vf: 'V o F' }[k]}</button>`).join('')}
         </div>
         <textarea class="inp" id="teTexto" spellcheck="true" placeholder="[PARTE] …">${esc(E.texto)}</textarea>
         <div id="teErr"></div>
