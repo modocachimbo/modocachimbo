@@ -16,5 +16,17 @@
     "titulo": "Cinemática II: caída libre, parabólico y circular",
     "partes": 3,
     "actualizado": "2026-12-24T15:19:40.890Z"
+  },
+  {
+    "codigo": "fis-dinamica",
+    "titulo": "Dinámica y gravitación",
+    "partes": 3,
+    "actualizado": "2026-12-24T15:23:59.093Z"
+  },
+  {
+    "codigo": "fis-estatica",
+    "titulo": "Estática",
+    "partes": 4,
+    "actualizado": "2026-12-24T15:23:57.446Z"
   }
 ]

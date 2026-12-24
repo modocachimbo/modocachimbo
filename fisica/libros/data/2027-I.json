@@ -847,6 +847,7 @@
   {
     "num": "04",
     "name": "Estática",
+    "teoria": "fis-estatica",
     "questions": [
       {
         "text": "Si la barra permanece en reposo, determine la relación entre el módulo de la tensión y la reacción del plano inclinado liso. Considere $\\alpha = 30^\\circ$ ($g = 10\\text{ m/s}^2$).\n[IMG-DER:assets/img/fisica/2027-I/t04-tacnsm0qhd.webp]",
@@ -1123,6 +1124,7 @@
   {
     "num": "05",
     "name": "Dinámica",
+    "teoria": "fis-dinamica",
     "questions": [
       {
         "text": "Mediante una cuerda inextensible de peso despreciable, un hombre jala horizontalmente un leño tal que este resbale con una aceleración constante de $5\\text{ m/s}^2$, ¿Con qué aceleración resbalará el hombre, cuyo peso es tres veces el del leño?; se considera un coeficiente de rozamiento cinético de 0,2 entre todas las superficies en contacto. $g = 10\\text{ m/s}^2$",

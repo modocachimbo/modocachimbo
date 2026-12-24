@@ -83,6 +83,8 @@
     'fis-vectores': { v: 1, n: ['elemvector', 'tiposvector', 'porescalar', 'poligono', 'paralelog', 'casosres', 'abanico', 'compovector', 'notables', 'unitarios', 'sumaejes'] },
     'fis-cinematica-1': { v: 1, n: ['elemmov', 'velocimetro', 'mrutira', 'encuentros', 'trenpuente', 'signoacel', 'galileo', 'grafmov', 'areavt'] },
     'fis-cinematica-2': { v: 1, n: ['plumapiedra', 'lanzavertical', 'parabola', 'angulostiro', 'tirohorizontal', 'circular', 'transmision'] },
+    'fis-estatica': { v: 1, n: ['fuerzasdcl', 'hooke', 'dclplano', 'semaforo', 'lamyfig', 'poleas', 'friccion', 'planoangulo', 'momento', 'subibaja', 'palancas'] },
+    'fis-dinamica': { v: 1, n: ['segundaley', 'ascensor', 'sistemas', 'planodin', 'centripeta', 'gravita'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
   var CON_KIT = /^fis-/, KIT_FIS = 'assets/laminas/fis-kit.js?v=1';   // los de Física comparten sus piezas
