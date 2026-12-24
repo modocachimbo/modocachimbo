@@ -63,7 +63,7 @@
   // Láminas que viven en su propio archivo, assets/laminas/<código>.js: v = versión que se baja; n = nombres
   var LAM_TEMA = {
     'bio-ciclo-celular': { v: 2, n: ['ciclocel', 'controlciclo', 'apopnec', 'mitosis', 'citocin', 'profaseuno', 'meiosis', 'gametogen', 'nodisyun'] },
-    'bio-genetica': { v: 3, n: ['locusgen', 'guisantes', 'uniforme', 'leyuno', 'leydos', 'nomendel', 'detsexo', 'ligadox', 'pedigri', 'mutacrom', 'recombinante', 'pcr'] },
+    'bio-genetica': { v: 3, n: ['locusgen', 'guisantes', 'uniforme', 'leyuno', 'leydos', 'domincompleta', 'codominancia', 'cruceabo', 'crucerh', 'donacion', 'epistasis', 'poligenia', 'pleiotropia', 'letales', 'ligados', 'detsexo', 'ligadox', 'daltonismo', 'pedigri', 'mutacrom', 'recombinante', 'pcr'] },
     'bio-taxonomia': { v: 1, n: ['categorias', 'cincoreinos', 'protozoos', 'hongoseta', 'plantasg', 'florpartes', 'monodi', 'simetrias', 'celomas', 'invertebr', 'artropodos', 'cordado', 'vertebrados'] },
     'bio-ecologia': { v: 1, n: ['nivelesec', 'zonasmar', 'crecpob', 'relaciones', 'redmar', 'piramide', 'magnifica', 'nitrogeno', 'carbono', 'sucesion', 'biomas', 'elnino', 'eutrof'] },
     'bio-origen-evolucion': { v: 1, n: ['hisorigen', 'cisne', 'quimicaevo', 'miller', 'tiempovida', 'jirafas', 'pinzones', 'fuerzas', 'seleccion', 'especiacion', 'homologos', 'pruebaevo', 'homininos'] },
