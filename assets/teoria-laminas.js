@@ -2246,10 +2246,11 @@
   }
   function meRayo(x, y, k, g) { return G('translate(' + x + ' ' + y + ') rotate(' + (g || 0) + ') scale(' + k + ')', D('M4 -30L-12 4H-1L-6 30L13 -8H2L12 -30Z', '#FFE066', '#9A5E00', 2)); }
   LAM.metabol = function (N, _h, k) {
-    k = k || 0; var s = R(0, 0, 260, 108, 0, k ? '#123018' : '#2A1208'), i, H = [[0, 0], [15, -9], [30, 0], [45, -9], [60, 0], [15, 9], [30, 18], [45, 9], [60, 18]];
+    k = k || 0; var s = R(0, 0, 260, 108, 0, ['#123018', '#2A1208', '#1C1740'][k]), i, H = [[0, 0], [15, -9], [30, 0], [45, -9], [60, 0], [15, 9], [30, 18], [45, 9], [60, 18]];
     function gr(x, y) { return D('M' + H.map(function (p) { return (x + p[0]) + ' ' + (y + p[1]); }).join('L'), 0, '#fff', 3, ' stroke-opacity=".35"') + H.map(function (p) { return HX3(x + p[0], y + p[1], 9.5, AZ); }).join(''); }
-    if (k === 0) s += gr(18, 44) + T(48, 88, 'glucógeno', 13, '#9BDCFF') + meF(94, 48, 150, 48, '#FFB347', 4) + meQ('M120 48Q124 24 146 22', 149, 22, 0, '#FFE066') + meATP(178, 22, .95) + [[172, 54], [196, 62], [220, 50], [240, 64]].map(function (p) { return HX3(p[0], p[1], 9.5, AZ); }).join('') + meCO2(184, 82) + meH2O(222, 82) + T(121, 70, 'rompe', 12.5, '#FFB347');
-    else s += [[18, 36], [40, 54], [16, 62], [44, 28], [62, 42]].map(function (p, i) { return esfera(p[0], p[1], 9, ['Ro', 'Ve', 'Or', 'Mo', 'Az'][i]); }).join('') + T(44, 88, 'aminoácidos', 13, '#FFD6E8') + meF(88, 52, 152, 52, '#B5F08A', 4) + meATP(98, 22, .85) + meQ('M116 24Q124 28 124 42', 124, 44, 90, '#FFE066') + T(121, 74, 'une', 12.5, '#B5F08A') + perlas([[170, 40], [184, 28], [202, 30], [212, 44], [202, 58], [184, 58], [176, 70], [190, 78], [208, 74], [224, 64], [234, 48], [230, 30]], 8.5, ['Ro', 'Ve', 'Or', 'Mo', 'Az']) + T(206, 102, 'proteína', 13, '#FFD6E8');
+    if (k === 1) s += gr(18, 44) + T(48, 88, 'glucógeno', 13, '#9BDCFF') + meF(94, 48, 150, 48, '#FFB347', 4) + meQ('M120 48Q124 24 146 22', 149, 22, 0, '#FFE066') + meATP(178, 22, .95) + [[172, 54], [196, 62], [220, 50], [240, 64]].map(function (p) { return HX3(p[0], p[1], 9.5, AZ); }).join('') + meCO2(184, 82) + meH2O(222, 82) + T(121, 70, 'rompe', 12.5, '#FFB347');
+    else if (k === 0) s += [[18, 36], [40, 54], [16, 62], [44, 28], [62, 42]].map(function (p, i) { return esfera(p[0], p[1], 9, ['Ro', 'Ve', 'Or', 'Mo', 'Az'][i]); }).join('') + T(44, 88, 'aminoácidos', 13, '#FFD6E8') + meF(88, 52, 152, 52, '#B5F08A', 4) + meATP(98, 22, .85) + meQ('M116 24Q124 28 124 42', 124, 44, 90, '#FFE066') + T(121, 74, 'une', 12.5, '#B5F08A') + perlas([[170, 40], [184, 28], [202, 30], [212, 44], [202, 58], [184, 58], [176, 70], [190, 78], [208, 74], [224, 64], [234, 48], [230, 30]], 8.5, ['Ro', 'Ve', 'Or', 'Mo', 'Az']) + T(206, 102, 'proteína', 13, '#FFD6E8');
+    else s += esfera(46, 54, 24, 'Az') + T(46, 62, 'A', 24, '#fff') + esfera(214, 54, 24, 'Ro') + T(214, 62, 'C', 24, '#fff') + meF(78, 44, 178, 44, '#B5F08A', 4) + meF(182, 66, 82, 66, '#FFB347', 4) + T(154, 34, 'síntesis', 14, '#B5F08A') + T(126, 90, 'lisis', 14, '#FFB347') + meATP(88, 18, .7) + meQ('M100 22Q108 26 110 34', 110, 37, 80, '#FFE066', 2.6) + meATP(186, 94, .7) + meQ('M158 70Q160 82 166 88', 168, 90, 40, '#FFE066', 2.6);
     return meCel(s, 260, 108, N[k]);
   };
   LAM.vias = function (N, _h, k) {
@@ -2307,7 +2308,7 @@
     return recorta(svg(s + L(N, 0, 92, 128, 40, M - 26) + L(N, 1, 66, 476, 100, M + 144) + L(N, 2, 158, 178, 166, M - 18) + L(N, 3, 252, 146, 280, M - 26) + L(N, 4, 326, 66, 334, 94) + L(N, 5, 372, 482, 386, M + 44), H, 'Membrana del tilacoide con los fotosistemas, el citocromo b6f, la NADP reductasa y la ATP sintasa'));
   };
   LAM.calvin = function (N) {
-    var H = 450, x0 = 220, y0 = 238, r = 122, s = euDefs() + R(0, 0, 440, H, 14, '#123018') + C(x0, y0, r + 26, '#0F4020', ' fill-opacity=".7"');
+    var H = 514, x0 = 220, y0 = 238, r = 122, s = euDefs() + R(0, 0, 440, H, 14, '#123018') + '<g transform="translate(0 32)">' + C(x0, y0, r + 26, '#0F4020', ' fill-opacity=".7"');
     function pt(a, q) { a = a * Math.PI / 180; return [x0 + (q || r) * Math.cos(a), y0 + (q || r) * Math.sin(a)]; }
     function arco(a, b, c) { var p = pt(a), q = pt(b); return meQ('M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + 'A' + r + ' ' + r + ' 0 0 1 ' + q[0].toFixed(1) + ' ' + q[1].toFixed(1), +q[0].toFixed(1), +q[1].toFixed(1), b + 94, c, 6); }
     s += arco(-122, -34, '#C6E000') + arco(4, 66, '#FF8DBB') + arco(108, 206, '#FFB347');
@@ -2316,14 +2317,14 @@
     s += mePr('M184 118C176 94 198 86 214 92C232 82 262 90 258 112C264 134 240 142 222 136C204 144 186 136 184 118Z', 'Mo', 'M198 100Q208 94 218 98') + D('M212 90Q218 104 228 90Z', '#33156F');
     // moléculas
     s += meC(96, 142, 5, 1, 1, 8.5) + T(96, 122, '3 RuBP (5C)', 14, '#9BDCFF');
-    s += meC(350, 196, 3, 1, 0, 9.5) + T(354, 224, '6 de 3-PG (3C)', 14, '#9BDCFF');
+    s += meC(350, 196, 3, 1, 0, 9.5) + T(354, 224, '6 de PGA (3C)', 14, '#9BDCFF');
     s += meC(252, 366, 3, 1, 0, 9.5) + T(212, 384, '6 de G3P (3C)', 13.5, '#9BDCFF', 'end');
     // energía
     s += meATP(280, 252, .92) + T(280, 282, '6 ATP', 13, '#FFE066') + meQ('M302 258Q318 264 326 270', 329, 272, 25, '#FFE066', 2.6) + meP(388, 292, '6 NADPH', '#FF8DBB', 12) + meQ('M354 300Q348 304 342 304', 339, 304, 180, '#FF8DBB', 2.6);
     s += meATP(160, 268, .92) + T(160, 298, '3 ATP', 13, '#FFE066') + meQ('M142 276Q128 284 120 288', 117, 289, 155, '#FFE066', 2.6);
     // salida
     s += meQ('M300 372Q330 388 344 398', 347, 400, 35, '#7BE03A', 5) + meC(384, 398, 3, 1, 0, 8.5) + T(330, 434, 'glucosa, almidón, sacarosa', 13, '#D5F7A8') + T(60, 398, '5 de G3P', 13, '#FFC06B') + T(60, 414, 'siguen', 13, '#FFC06B') + T(220, 208, 'ESTROMA', 13, '#B5F08A') + T(220, 225, '3 vueltas', 12, '#B5F08A');
-    return recorta(svg(s + L(N, 0, 336, 128, 296, 142) + L(N, 1, 96, 64, 190, 106) + L(N, 2, 384, 336, 324, 304) + L(N, 3, 176, 428, 312, 378) + L(N, 4, 78, 334, 112, 298), H, 'Ciclo de Calvin: fijación, reducción y regeneración'));
+    return recorta(svg(s + L(N, 0, 336, 128, 296, 142) + L(N, 1, 96, 64, 190, 106) + L(N, 2, 384, 336, 324, 304) + L(N, 3, 176, 428, 312, 378) + L(N, 4, 78, 334, 112, 298) + '</g>', H, 'Ciclo de Calvin: fijación, reducción y regeneración'));
   };
   LAM.plantasc = function (N, _h, k) {
     k = k || 0; var s = R(0, 0, 200, 150, 0, '#123018');
@@ -2376,7 +2377,7 @@
     return recorta(svg(s + Q.map(function (p, k) { return L(N, k, p[0], p[1] + 27 + (k === 3 || k === 4 ? 6 : 0)); }).join(''), H, 'Ciclo de Krebs: de acetil-CoA y oxalacetato a citrato y sus ocho pasos'));
   };
   LAM.cadenaresp = function (N) {
-    var H = 584, M = 308, s = euDefs() + R(0, 0, 440, H, 14, '#161028') + D('M0 118H440V' + (M + 34) + 'H0Z', '#5A3A1C') + D('M0 ' + (M + 34) + 'H440V' + H + 'H0Z', '#2A1208'), hu = [[22, 78], [96, 136], [176, 228], [272, 326], [372, 416]];
+    var H = 605, M = 312, s = euDefs() + R(0, 0, 440, H, 14, '#161028') + D('M0 118H440V' + (M + 34) + 'H0Z', '#5A3A1C') + D('M0 ' + (M + 34) + 'H440V' + H + 'H0Z', '#2A1208'), hu = [[22, 78], [96, 136], [176, 228], [272, 326], [372, 416]];
     // dónde ocurre
     s += D('M250 66L6 118M262 66L434 118', 0, '#fff', 1.5, ' stroke-opacity=".45"') + euMito(220, 48, 1.55, 0) + R(246, 52, 20, 16, 3, 'none', ' stroke="#fff" stroke-width="2.5"') + T(14, 136, 'ESPACIO INTERMEMBRANA', 12.5, '#FFE2C4', 'start') + T(14, H - 14, 'MATRIZ', 12.5, '#FFC79A', 'start');
     s += euBic(8, M, 31, 14.2, 0, function (i) { var x = 8 + i * 14.2; return hu.some(function (h) { return x > h[0] - 7 && x < h[1] + 7; }); });
@@ -2412,7 +2413,64 @@
     s += meF(276, 360, 318, 348, '#FF8DBB', 4) + meP(298, 326, 'NADH', '#FF8DBB', 12) + meP(306, 388, 'FADH₂', '#C6E000', 12) + D('M334 316H434M334 372H434', 0, '#FF9A4D', 4) + [[350, 'Mo'], [374, 'Ro'], [398, 'Na']].map(function (q) { return R(q[0] - 9, 318, 18, 52, 7, 'url(#lx' + q[1] + ')', ' stroke="#0A0D20" stroke-width="1.8"'); }).join('') + meSint(422, 344, .55, 1) + meF(420, 398, 412, 418, '#FFE066', 3.4) + meATP(396, 438, 1.3) + meH2O(342, 408, 1.05) + T(342, 434, 'H₂O ', 13, '#9BDCFF') + meF(352, 376, 346, 394, '#9BDCFF', 3);
     return recorta(svg(s + L(N, 0, 78, 82) + L(N, 1, 220, 82) + L(N, 2, 362, 82) + L(N, 3, 76, 278, 160, 256) + L(N, 4, 92, 456, 184, 412) + L(N, 5, 284, 456, 338, 374), H, 'Glúcidos, lípidos y proteínas llegan al acetil-CoA, al ciclo de Krebs y a la cadena respiratoria'));
   };
-  LAM.metabol.rejilla = 2; LAM.vias.rejilla = 3; LAM.pigmentos.rejilla = 4; LAM.plantasc.rejilla = 3; LAM.fermenta.rejilla = 2;
+  LAM.hojafoto = function (N) {
+    var H = 706, s = euDefs() + R(0, 0, 440, H, 14, '#0B1630') + D('M0 0H440V252H0Z', '#123A5C') + D('M0 252H440V' + H + 'H0Z', '#1C1740'), i, x;
+    // corte de la hoja
+    s += D('M60 30Q250 16 440 26V34Q250 24 60 38Z', '#FFF6C2') + D('M60 38Q250 24 440 34V54Q250 46 60 58Z', '#6BA82E', '#16380A', 2) + D('M60 58Q250 46 440 54V206Q250 214 60 206Z', '#33663A');
+    for (i = 0; i < 8; i++) { x = 66 + i * 47; s += D('M' + (x + 23) + ' ' + (36 + Math.abs(i - 4) * 1.2) + 'v16', 0, '#16380A', 2) + D(euR(x, 60, 42, 72, 13), '#7FC24A', '#16380A', 2) + E(x + 21, 96, 11, 24, '#C9F0FF', ' fill-opacity=".55"') + [[8, 72], [21, 68], [34, 74], [8, 92], [35, 94], [8, 112], [34, 114], [21, 124]].map(function (p) { return E(x + p[0], p[1], 4.6, 3.2, 'url(#lxVb)', ' stroke="#16380A" stroke-width=".8"'); }).join(''); }
+    s += [[88, 160, 19, 14], [128, 178, 18, 15], [170, 156, 20, 13], [330, 160, 20, 14], [414, 156, 20, 15], [392, 184, 15, 12], [90, 192, 14, 9], [196, 184, 15, 11]].map(function (p) { return E(p[0], p[1], p[2], p[3], '#8FD05A', ' stroke="#16380A" stroke-width="2"') + [[-9, -4], [8, -5], [0, 7]].map(function (q) { return E(p[0] + q[0], p[1] + q[1], 4, 2.8, 'url(#lxVb)', ' stroke="#16380A" stroke-width=".8"'); }).join(''); }).join('');
+    s += C(250, 166, 29, '#D5EFA6', ' stroke="#4A7A1C" stroke-width="3"') + [[240, 154], [254, 150], [264, 160], [250, 163]].map(function (p) { return C(p[0], p[1], 6, '#0E4468', ' stroke="#8FDBFF" stroke-width="2.4"'); }).join('') + [[238, 176], [250, 182], [262, 176], [250, 173]].map(function (p) { return C(p[0], p[1], 4.6, '#8E1F52', ' stroke="#FFB3D2" stroke-width="2"'); }).join('');
+    s += D('M60 206Q200 212 300 210V226Q200 230 60 224Z', '#6BA82E', '#16380A', 2) + D('M372 210Q410 210 440 206V222Q410 226 372 226Z', '#6BA82E', '#16380A', 2) + D('M300 206C324 202 330 216 326 230C316 234 300 232 298 226Z', '#A8E05B', '#16380A', 2) + D('M372 206C348 202 342 216 346 230C356 234 372 232 374 226Z', '#A8E05B', '#16380A', 2);
+    s += meCO2(300, 244, .8) + meF(318, 242, 334, 196, '#fff', 3) + meO2(388, 244, .8) + meF(340, 196, 372, 240, '#FFB3BC', 3) + T(276, 249, 'CO₂', 12.5, '#fff', 'end') + T(402, 249, 'O₂', 12.5, '#FFB3BC', 'start');
+    // hoja entera
+    s += G('translate(28 128)', D('M0 -58C28 -34 26 20 0 48C-26 20 -28 -34 0 -58Z', 'url(#lxHk)', '#16380A', 2) + D('M0 -52V66M0 -30L14 -40M0 -30L-14 -40M0 -10L17 -22M0 -10L-17 -22M0 10L15 0M0 10L-15 0M0 28L10 20M0 28L-10 20', 0, '#D5F7A8', 2)) + R(20, 112, 16, 12, 2, 'none', ' stroke="#fff" stroke-width="2"') + D('M36 112L60 34M36 124L60 206', 0, '#fff', 1.4, ' stroke-opacity=".5"');
+    // célula vegetal
+    s += '<g transform="translate(0 24)">' + D('M66 110L14 284M108 110L196 284', 0, '#fff', 1.4, ' stroke-opacity=".5"') + D(euR(12, 284, 186, 176, 18), '#7FB24A', '#2E5A20', 3) + D(euR(21, 293, 168, 158, 13), '#33663A', '#B9E07A', 2) + D('M58 322C80 304 130 306 142 326C156 352 152 404 136 422C112 438 70 434 58 414C46 390 46 346 58 322Z', 'url(#euA)', '#BDEBFF', 2) + T(99, 376, 'vacuola', 14, '#0A2740') + C(162, 322, 16, 'url(#euN)', ' stroke="#E3CBFF" stroke-width="1.5"') + [[38, 330, 70], [38, 380, 90], [48, 432, 30], [98, 442, 0], [150, 436, -25], [172, 392, 85], [84, 304, 0], [172, 356, 80]].map(function (p) { return G('translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')', E(0, 0, 13, 7, 'url(#lxVb)', ' stroke="#16380A" stroke-width="1.4"') + D('M-6 -3V3M0 -4V4M6 -3V3', 0, '#D5F7A8', 1.6)); }).join('');
+    // cloroplasto
+    s += D('M172 380L226 330M172 404L226 500', 0, '#fff', 1.4, ' stroke-opacity=".5"') + E(328, 414, 108, 92, '#16380A') + E(328, 414, 104, 88, 'url(#euK)') + E(328, 414, 96, 80, '#D5F7A8') + E(328, 414, 92, 76, '#16380A') + E(328, 414, 89, 73, 'url(#euKi)');
+    function pila(x, y, n, w) { var h = '', q; for (q = 0; q < n; q++) h += E(x, y + q * 11 + 3, w, 6, '#0D2A08') + E(x, y + q * 11, w, 5.6, 'url(#lxVb)', ' stroke="#16380A" stroke-width="1.2"') + E(x - w * .3, y + q * 11 - 1.5, w * .4, 1.5, '#F4FFDD', ' fill-opacity=".7"'); return h; }
+    s += D('M286 402H370M300 430H360', 0, '#0D2A08', 8) + D('M286 402H370M300 430H360', 0, '#6BA82E', 5) + pila(284, 386, 6, 22) + pila(336, 372, 8, 23) + pila(384, 392, 5, 18) + vpAnillo(322, 470, 14, 6, 6, 1.8, '#8FDBFF', '#1CB0F6', 2) + [[302, 358], [372, 364], [274, 464], [366, 470], [400, 456]].map(function (p) { return euRib(p[0], p[1], .7); }).join('');
+    // tilacoide con cuantosomas
+    s += '</g><g transform="translate(0 60)">' + D('M362 412L240 548M362 404L432 548', 0, '#fff', 1.4, ' stroke-opacity=".5"') + D(euR(232, 550, 202, 58, 28), 'url(#lxVb)', '#16380A', 3) + D(euR(246, 564, 174, 30, 15), '#D5F7A8', '#16380A', 1.5) + [258, 280, 302, 324, 346, 368, 390, 410].map(function (x) { return esfera(x, 556, 6.5, 'Hj') + esfera(x, 602, 6.5, 'Hj'); }).join('') + T(333, 584, 'lumen', 13, '#16380A') + T(333, 628, 'cuantosomas: puntos verdes', 12, '#D5F7A8') + '</g>';
+    return recorta(svg(s + L(N, 0, 200, 22, 236, 44) + L(N, 1, 92, 150, 116, 104) + L(N, 2, 210, 124, 244, 146) + L(N, 3, 404, 182, 358, 214) + L(N, 4, 92, 512, 92, 480) + L(N, 5, 344, 326, 330, 354) + L(N, 6, 90, 640, 240, 634) + L(N, 7, 90, 576, 298, 498), H, 'De la hoja al tilacoide: corte de la hoja, célula vegetal y cloroplasto'));
+  };
+  // Resumen vertical de la respiración, en movimiento (SMIL): lo que se mueve parte de su sitio, así en el PDF queda quieto y completo
+  LAM.respira = function (N) {
+    var H = 776, M = 574, s = euDefs() + R(0, 0, 440, H, 14, '#161028') + D('M0 0H440V166H0Z', '#123A5C') + D('M0 166H440V' + (M + 33) + 'H0Z', '#2A1208') + D('M0 ' + (M + 33) + 'H440V' + H + 'H0Z', '#5A3A1C');
+    function va(h, x, y, d, t, b) { return G('translate(' + x + ' ' + y + ')', '<g>' + h + '<animateMotion dur="' + t + 's" begin="' + (b || 0) + 's" repeatCount="indefinite" path="M0 0' + d + '"/><animate attributeName="opacity" values="1;1;0;1" keyTimes="0;.88;.97;1" dur="' + t + 's" begin="' + (b || 0) + 's" repeatCount="indefinite"/></g>'); }
+    function late(x, y, h) { return G('translate(' + x + ' ' + y + ')', '<g>' + h + '<animateTransform attributeName="transform" type="scale" values="1;1.14;1" dur="1.6s" repeatCount="indefinite"/></g>'); }
+    function e(b) { return esfera(0, 0, 5.5, 'Ac') + (b ? '' : T(0, 4, '–', 11, '#062A40')); }
+    // 1. citosol: glucólisis
+    s += T(12, 20, 'CITOSOL', 12.5, '#9BDCFF', 'start') + HX3(220, 32, 22, AZ) + T(220, 38, '6C', 15, '#fff') + T(250, 28, 'glucosa', 14, '#fff', 'start') + meF(220, 58, 220, 108, '#fff', 5) + D('M220 70Q184 72 170 78M220 70Q256 72 270 78', 0, 'none');
+    s += meC(180, 126, 3, 0, 0, 10) + meC(260, 126, 3, 0, 0, 10) + T(220, 151, '2 piruvatos (3C)', 13.5, '#fff') + meQ('M216 76Q180 76 154 84', 150, 85, 165, '#FF8DBB', 3) + meP(112, 88, '2 NADH', '#FF8DBB', 13) + meQ('M224 92Q262 92 288 92', 292, 92, 0, '#FFE066', 3) + late(320, 92, meATP(0, 0, .95)) + T(350, 97, '2 ATP', 15, '#FFE066', 'start');
+    // doble membrana, lanzadera y entrada del piruvato
+    s += D('M0 164H440M0 190H440', 0, '#5A2A00', 11) + D('M0 164H440M0 190H440', 0, '#FF9A4D', 7) + D('M0 164H440M0 190H440', 0, '#FFE2C4', 1.4, ' stroke-opacity=".7"') + R(26, 154, 34, 46, 9, 'url(#lxRo)', ' stroke="#0A0D20" stroke-width="2"') + R(203, 154, 34, 46, 9, 'url(#lxAz)', ' stroke="#0A0D20" stroke-width="2"') + T(12, 214, 'MATRIZ', 12.5, '#FFC79A', 'start')
+      .replace('x="12" y="214"', 'x="376" y="306"');
+    // tronco de NADH hacia la cadena
+    s += D('M84 90Q43 92 43 120V500Q43 520 52 530', 0, '#0A0D20', 9) + D('M84 90Q43 92 43 120V500Q43 520 52 530', 0, '#FF8DBB', 5) + punta(55, 536, 62, '#FF8DBB');
+    // 3. acetilación
+    s += meF(220, 200, 220, 252, '#fff', 5) + meQ('M216 226Q170 226 128 230', 124, 231, 175, '#FF8DBB', 3) + meP(88, 234, '2 NADH', '#FF8DBB', 13) + meQ('M224 232Q262 240 284 244', 288, 245, 12, '#FF9CA6', 3) + meCO2(310, 248, 1.1) + T(330, 253, '2 CO₂', 15, '#fff', 'start');
+    s += meC(170, 270, 2, 0, 0, 10) + D('M188 270H196', 0, '#fff', 4) + meP(208, 270, 'CoA', '#7BE03A', 10) + meC(240, 270, 2, 0, 0, 10) + D('M258 270H266', 0, '#fff', 4) + meP(278, 270, 'CoA', '#7BE03A', 10) + T(222, 296, '2 acetil-CoA (2C)', 13.5, '#D5F7A8') + meF(220, 302, 220, 322, '#D5F7A8', 4);
+    // 4. ciclo de Krebs (gira)
+    s += E(220, 388, 56, 56, '#5A3A1C', ' stroke="#0A0D20" stroke-width="15"') + C(220, 388, 56, 'none', ' stroke="#8A4200" stroke-width="10"') + '<g>' + D('M220 332A56 56 0 0 1 268.500 360M276 388A56 56 0 0 1 248 436.500M220 444A56 56 0 0 1 171.500 416M164 388A56 56 0 0 1 192 339.500', 0, '#FFB347', 9) + punta(272, 366, 60, '#FFB347') + punta(242, 440, 150, '#FFB347') + punta(168, 410, 240, '#FFB347') + punta(198, 336, 330, '#FFB347') + '<animateTransform attributeName="transform" type="rotate" from="0 220 388" to="360 220 388" dur="9s" repeatCount="indefinite"/></g>' + T(220, 392, '2', 30, '#FFE066') + T(220, 411, 'vueltas', 14, '#fff');
+    s += meQ('M156 376Q136 372 128 370', 124, 369, 188, '#FF8DBB', 3) + meP(90, 366, '6 NADH', '#FF8DBB', 13) + meQ('M166 420Q150 430 142 434', 139, 436, 150, '#C6E000', 3) + meP(104, 444, '2 FADH₂', '#C6E000', 13) + meQ('M284 396Q300 400 310 402', 314, 403, 12, '#FF9CA6', 3) + meCO2(336, 406, 1.1) + T(356, 411, '4 CO₂', 15, '#fff', 'start') + meQ('M268 430Q286 440 298 442', 302, 443, 12, '#FFE066', 3) + late(328, 444, meATP(0, 0, .95, 'GTP')) + T(356, 449, '2 GTP', 15, '#FFE066', 'start');
+    s += D('M52 234H46M54 366H46', 0, '#FF8DBB', 5) + meQ('M108 458Q118 490 118 528', 118, 534, 90, '#C6E000', 3.4);
+    // 5. cadena respiratoria: la matriz queda arriba
+    var hu = [[34, 80], [98, 140], [186, 230], [262, 310], [364, 404]];
+    s += euBic(8, M, 31, 14.2, 0, function (i) { var x = 8 + i * 14.2; return hu.some(function (h) { return x > h[0] - 7 && x < h[1] + 7; }); });
+    function cx(a, b, y0, y1, g, t) { var m = (a + b) / 2; return mePr('M' + a + ' ' + (y0 + 10) + 'Q' + a + ' ' + y0 + ' ' + (a + 12) + ' ' + y0 + 'H' + (b - 12) + 'Q' + b + ' ' + y0 + ' ' + b + ' ' + (y0 + 10) + 'V' + (y1 - 10) + 'Q' + b + ' ' + y1 + ' ' + (b - 12) + ' ' + y1 + 'H' + (a + 12) + 'Q' + a + ' ' + y1 + ' ' + a + ' ' + (y1 - 10) + 'Z', g, 'M' + (a + 9) + ' ' + (y0 + 7) + 'H' + (b - 10)) + T(m, y0 + 30, t, 18, '#fff'); }
+    s += cx(34, 80, M - 32, M + 84, 'Mo', 'I') + cx(98, 140, M - 34, M + 50, 'Ve', 'II') + cx(186, 230, M - 24, M + 84, 'Ro', 'III') + cx(262, 310, M - 24, M + 84, 'Na', 'IV') + meSint(384, M + 30, .95, -1);
+    s += esfera(163, M + 34, 12, 'Or') + T(163, M + 39, 'Q', 14, '#3A2400') + esfera(246, M + 86, 11, 'Ho') + T(246, M + 90.5, 'c', 14, '#fff');
+    s += D('M64 ' + (M + 14) + 'Q110 ' + (M + 76) + ' 156 ' + (M + 42) + 'M126 ' + (M + 14) + 'Q146 ' + (M + 16) + ' 154 ' + (M + 26) + 'M174 ' + (M + 34) + 'Q208 ' + (M + 30) + ' 214 ' + (M + 56) + 'Q222 ' + (M + 84) + ' 236 ' + (M + 86) + 'M254 ' + (M + 80) + 'Q284 ' + (M + 62) + ' 286 ' + (M + 14), 0, '#8FDBFF', 3, ' stroke-dasharray="2 7"') + va(e(), 64, M + 14, 'Q46 62 92 28L110 20Q144 16 150 42Q158 70 172 72Q220 60 222 0', 4) + va(e(), 126, M + 14, 'Q20 2 30 14L48 20Q82 16 88 42Q96 70 110 72Q158 60 160 0', 4, 2);
+    // 6. oxígeno y agua
+    s += meO2(242, 512, 1.1) + T(226, 517, '½ O₂', 13.5, '#FFB3BC', 'end') + meQ('M254 516Q264 526 270 536', 272, 540, 60, '#FFB3BC', 3) + meQ('M296 546Q300 530 308 520', 311, 517, -50, '#9BDCFF', 3) + va(meH2O(0, 0, 1.15), 322, 506, 'q14 -14 14 -34', 3.2);
+    // H⁺ bombeado hacia abajo y de vuelta por la ATP sintasa
+    s += [[57, 0], [208, .7], [286, 1.4]].map(function (q) { return D('M' + q[0] + ' ' + (M + 46) + 'V' + (M + 104), 0, '#FFE066', 3.6) + punta(q[0], M + 108, 90, '#FFE066') + va(meH(0, 0, 8), q[0], M + 44, 'V80', 2.6, q[1]); }).join('') + D('M384 ' + (M + 106) + 'V' + (M + 70), 0, '#FFE066', 3.6) + punta(384, M + 66, -90, '#FFE066') + va(meH(0, 0, 8), 384, M + 104, 'V-76', 2, 0) + va(meH(0, 0, 8), 384, M + 104, 'V-76', 2, 1);
+    s += [[22, 102], [84, 104], [110, 98], [164, 100], [184, 106], [234, 108], [262, 106], [316, 100], [340, 104], [410, 98], [428, 106], [250, 128], [226, 136]].map(function (p) { return meH(p[0], M + p[1], 7.5); }).join('') + T(220, M + 163, 'ESPACIO INTERMEMBRANA', 12.5, '#FFE2C4');
+    s += late(396, 488, meATP(0, 0, 1.15));
+    return recorta(svg(s + L(N, 0, 368, 58, 224, 66) + L(N, 1, 138, 178, 58, 178) + L(N, 2, 326, 214, 225, 212) + L(N, 3, 360, 346, 274, 366) + L(N, 4, 106, M + 134, 186, M + 66) + L(N, 5, 266, 482, 317, 503) + L(N, 6, 364, M + 134, 376, M + 56) + L(N, 7, 220, M + 184), H, 'Resumen vertical de la respiración celular: glucólisis, acetilación, ciclo de Krebs, cadena respiratoria y ATP sintasa'));
+  };
+  LAM.metabol.rejilla = 3; LAM.vias.rejilla = 3; LAM.pigmentos.rejilla = 4; LAM.plantasc.rejilla = 3; LAM.fermenta.rejilla = 2;
   function panel(x, y, w, h, a, b, c, id) { return '<defs><radialGradient id="cmQ' + id + '" cx=".5" cy=".35" r=".85"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></radialGradient></defs>' + R(x, y, w, h, 18, 'url(#cmQ' + id + ')', ' stroke="' + c + '" stroke-opacity=".6" stroke-width="2"'); }
   // Doce redes en orden de creación, cada una con un ícono propio (no son los logotipos) y su año
   function iconosRedes() {

@@ -167,7 +167,9 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `nucleo`: Carioteca, Poro nuclear, Lámina nuclear, Nucléolo, Eucromatina, Heterocromatina, Retículo
 - `cromatina`: Doble hélice, Nucleosoma, Fibra de 30 nm, Bucles, Cromosoma
 - `cromosomas` (rejilla, con título): Metacéntrico, Submetacéntrico, Acrocéntrico, Telocéntrico
-- `metabol` (rejilla, con título): Catabolismo, Anabolismo
+- `metabol` (rejilla, con título): Anabolismo, Catabolismo, Anfibolismo
+- `hojafoto` (con título): Haz y cutícula, Mesófilo, Tejido vascular, Estoma, Célula vegetal, Cloroplasto, Tilacoide, Estroma
+- `respira` (resumen vertical en movimiento): Glucólisis, Lanzaderas, Acetilación, Ciclo de Krebs, Cadena respiratoria, Agua, ATP sintasa, Total
 - `vias` (rejilla, con título): Lineal, Cíclica, Ramificada
 - `atp`: Adenina, Ribosa, Tres fosfatos, Enlaces de alta energía, Hidrólisis, Fosforilación
 - `pigmentos` (rejilla, con título): Clorofila a, Clorofila b, Carotenoides, Ficobilinas
