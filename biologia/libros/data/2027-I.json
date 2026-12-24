@@ -2495,6 +2495,7 @@
   {
     "num": "10",
     "name": "Origen de la Vida y Evolución",
+    "teoria": "bio-origen-evolucion",
     "questions": [
       {
         "text": "El origen de la vida en la Tierra ha sido explicado por dos grandes corrientes: una que postula que la vida surgió a partir de materia inorgánica en el propio planeta, y otra que sugiere que llegó desde el espacio exterior. Ambas hipótesis se basan en evidencias químicas y astronómicas diferentes. ¿Cuál es la principal diferencia entre la teoría endógena y la teoría exógena sobre el origen de la vida?",

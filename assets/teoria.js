@@ -66,6 +66,7 @@
     'bio-genetica': { v: 1, n: ['locusgen', 'guisantes', 'leyuno', 'leydos', 'nomendel', 'detsexo', 'ligadox', 'pedigri', 'mutacrom', 'recombinante', 'pcr'] },
     'bio-taxonomia': { v: 1, n: ['categorias', 'cincoreinos', 'protozoos', 'hongoseta', 'plantasg', 'florpartes', 'monodi', 'simetrias', 'celomas', 'invertebr', 'artropodos', 'cordado', 'vertebrados'] },
     'bio-ecologia': { v: 1, n: ['nivelesec', 'zonasmar', 'crecpob', 'relaciones', 'redmar', 'piramide', 'magnifica', 'nitrogeno', 'carbono', 'sucesion', 'biomas', 'elnino', 'eutrof'] },
+    'bio-origen-evolucion': { v: 1, n: ['hisorigen', 'cisne', 'quimicaevo', 'miller', 'tiempovida', 'jirafas', 'pinzones', 'fuerzas', 'seleccion', 'especiacion', 'homologos', 'pruebaevo', 'homininos'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
