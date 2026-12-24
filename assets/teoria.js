@@ -77,12 +77,16 @@
     'ana-excretor': { v: 1, n: ['viasuri', 'rinoncorte', 'vejigacorte', 'nefrona', 'pasosorina', 'yuxta', 'raas', 'adhagua'] },
     'ana-reproductor': { v: 1, n: ['mascul', 'testiculo', 'celtest', 'femen', 'ovarioc', 'ciclomen', 'viajecig', 'placenta'] },
     'ana-endocrino': { v: 1, n: ['glandendo', 'mecanismo', 'hipofisis', 'tiroides', 'retroneg', 'suprarren', 'islote', 'glucosahor'] },
+    'fis-vectores': { v: 1, n: ['elemvector', 'tiposvector', 'porescalar', 'poligono', 'paralelog', 'casosres', 'abanico', 'compovector', 'notables', 'unitarios', 'sumaejes'] },
+    'fis-cinematica-1': { v: 1, n: ['elemmov', 'velocimetro', 'mrutira', 'encuentros', 'trenpuente', 'signoacel', 'galileo', 'grafmov', 'areavt'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
+  var CON_KIT = /^fis-/, KIT_FIS = 'assets/laminas/fis-kit.js?v=1';   // los de Física comparten sus piezas
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
     var m, rx = /\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;
-    return Object.keys(LAM_TEMA).filter(function (k) { return LAM_TEMA[k].n.some(function (x) { return usa[x]; }); }).map(function (k) { return 'assets/laminas/' + k + '.js?v=' + LAM_TEMA[k].v; });
+    var ks = Object.keys(LAM_TEMA).filter(function (k) { return LAM_TEMA[k].n.some(function (x) { return usa[x]; }); });
+    return (ks.some(function (k) { return CON_KIT.test(k); }) ? [KIT_FIS] : []).concat(ks.map(function (k) { return 'assets/laminas/' + k + '.js?v=' + LAM_TEMA[k].v; }));
   }
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
   var RX_OPC = /^\s*([A-Ea-e])\s*[\)\.]\s+(.+)$/;
@@ -168,7 +172,7 @@
     }
     if (t === 'figura') {
       var nom = (b.resto || '').trim().toLowerCase().replace(/[^a-z]/g, '');
-      if (FIGURAS.indexOf(nom) < 0) errores.push('[FIGURA] «' + b.resto + '» no existe. Hay: ' + FIGURAS.join(', ') + ' (línea ' + n + ')');
+      if (FIGURAS.indexOf(nom) < 0 && LAMINAS.indexOf(nom) < 0) errores.push('[FIGURA] «' + b.resto + '» no existe. Hay: ' + FIGURAS.join(', ') + ' (línea ' + n + ')');
       return { tipo: t, figura: nom, pie: parrafos(L).join(' ') };
     }
     if (t === 'definicion') {

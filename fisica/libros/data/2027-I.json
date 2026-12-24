@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Vectores",
+    "teoria": "fis-vectores",
     "questions": [
       {
         "text": "Los vectores $\\vec{P}$ y $\\vec{Q}$ tienen como módulos 50 y 120 unidades respectivamente. Si la diferencia:\n$${\\large\\displaystyle |\\vec{P} - \\vec{Q}| = 130\\text{ u}}$$\nCalcule el valor de \"$\\alpha$\" (el ángulo comprendido entre ellos es $2\\alpha$):",
@@ -287,6 +288,7 @@
   {
     "num": "02",
     "name": "Cinemática I",
+    "teoria": "fis-cinematica-1",
     "questions": [
       {
         "text": "El gráfico muestra dos esferas que realizan MRU. Cuando la esfera (2) choca con la pared, su velocidad invierte su dirección y su módulo se reduce a la mitad. A partir del instante mostrado, ¿qué tiempo transcurre hasta que las esferas choquen?",
