@@ -1,0 +1,62 @@
+[
+  {
+    "codigo": "fis-vectores",
+    "titulo": "Vectores",
+    "partes": 3,
+    "actualizado": "2026-12-24T15:19:38.891Z"
+  },
+  {
+    "codigo": "fis-cinematica-1",
+    "titulo": "Cinemática I: MRU y MRUV",
+    "partes": 4,
+    "actualizado": "2026-12-24T15:19:39.970Z"
+  },
+  {
+    "codigo": "fis-cinematica-2",
+    "titulo": "Cinemática II: caída libre, parabólico y circular",
+    "partes": 3,
+    "actualizado": "2026-12-24T15:19:40.890Z"
+  },
+  {
+    "codigo": "fis-dinamica",
+    "titulo": "Dinámica y gravitación",
+    "partes": 3,
+    "actualizado": "2026-12-24T15:23:59.093Z"
+  },
+  {
+    "codigo": "fis-estatica",
+    "titulo": "Estática",
+    "partes": 4,
+    "actualizado": "2026-12-24T15:29:53.657Z"
+  },
+  {
+    "codigo": "fis-trabajo-energia",
+    "titulo": "Trabajo, energía y potencia",
+    "partes": 3,
+    "actualizado": "2026-12-24T15:29:50.463Z"
+  },
+  {
+    "codigo": "fis-hidrostatica",
+    "titulo": "Hidrostática",
+    "partes": 3,
+    "actualizado": "2026-12-24T15:29:51.865Z"
+  },
+  {
+    "codigo": "fis-termicos",
+    "titulo": "Fenómenos térmicos",
+    "partes": 3,
+    "actualizado": "2026-12-24T15:29:52.818Z"
+  },
+  {
+    "codigo": "fis-electrostatica",
+    "titulo": "Electrostática",
+    "partes": 3,
+    "actualizado": "2026-12-24T15:34:02.273Z"
+  },
+  {
+    "codigo": "fis-electrodinamica",
+    "titulo": "Electrodinámica",
+    "partes": 3,
+    "actualizado": "2026-12-24T15:34:03.324Z"
+  }
+]

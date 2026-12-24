@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Vectores",
+    "teoria": "fis-vectores",
     "questions": [
       {
         "text": "Los vectores $\\vec{P}$ y $\\vec{Q}$ tienen como módulos 50 y 120 unidades respectivamente. Si la diferencia:\n$${\\large\\displaystyle |\\vec{P} - \\vec{Q}| = 130\\text{ u}}$$\nCalcule el valor de \"$\\alpha$\" (el ángulo comprendido entre ellos es $2\\alpha$):",
@@ -287,6 +288,7 @@
   {
     "num": "02",
     "name": "Cinemática I",
+    "teoria": "fis-cinematica-1",
     "questions": [
       {
         "text": "El gráfico muestra dos esferas que realizan MRU. Cuando la esfera (2) choca con la pared, su velocidad invierte su dirección y su módulo se reduce a la mitad. A partir del instante mostrado, ¿qué tiempo transcurre hasta que las esferas choquen?",
@@ -567,6 +569,7 @@
   {
     "num": "03",
     "name": "Cinemática II",
+    "teoria": "fis-cinematica-2",
     "questions": [
       {
         "text": "Considere un movimiento de caída libre para una esfera soltada desde una altura H, tal como se muestra en el gráfico. Determine $x$.",
@@ -844,6 +847,7 @@
   {
     "num": "04",
     "name": "Estática",
+    "teoria": "fis-estatica",
     "questions": [
       {
         "text": "Si la barra permanece en reposo, determine la relación entre el módulo de la tensión y la reacción del plano inclinado liso. Considere $\\alpha = 30^\\circ$ ($g = 10\\text{ m/s}^2$).\n[IMG-DER:assets/img/fisica/2027-I/t04-tacnsm0qhd.webp]",
@@ -1120,6 +1124,7 @@
   {
     "num": "05",
     "name": "Dinámica",
+    "teoria": "fis-dinamica",
     "questions": [
       {
         "text": "Mediante una cuerda inextensible de peso despreciable, un hombre jala horizontalmente un leño tal que este resbale con una aceleración constante de $5\\text{ m/s}^2$, ¿Con qué aceleración resbalará el hombre, cuyo peso es tres veces el del leño?; se considera un coeficiente de rozamiento cinético de 0,2 entre todas las superficies en contacto. $g = 10\\text{ m/s}^2$",
@@ -1396,6 +1401,7 @@
   {
     "num": "06",
     "name": "Trabajo, energía y potencia",
+    "teoria": "fis-trabajo-energia",
     "questions": [
       {
         "text": "Calcule el trabajo realizado por F. En el sistema mostrado el trabajo realizado por F para mover la esfera desde A hacia B por la trayectoria mostrada es 6 KJ, y siempre forma un ángulo de 37° con la tangente de la trayectoria. Hallar \"R\".\n$F = (1800/\\pi)\\text{ N}$\n[IMG-DER:assets/img/fisica/2027-I/t06-oawr1ys3b8.webp]",
@@ -1673,6 +1679,7 @@
   {
     "num": "07",
     "name": "Hidrostática",
+    "teoria": "fis-hidrostatica",
     "questions": [
       {
         "text": "El peso de un cuerpo sólido en el aire es de $50\\text{ N}$; y el mismo cuerpo sumergido totalmente en un líquido cuya densidad es de $0{,}2\\text{ g/cm}^{3}$ pesa $45\\text{ N}$. El volumen del cuerpo sólido es:",
@@ -1959,6 +1966,7 @@
   {
     "num": "08",
     "name": "Fenómeno Térmicos",
+    "teoria": "fis-termicos",
     "questions": [
       {
         "text": "Se desea que la varilla mostrada toque la pared, por lo cual se requiere calentarla. Si la temperatura ambiental es $10\\ ^\\circ\\text{C}$, calcular la temperatura requerida para lograr el objetivo. $\\alpha = 1{,}5 \\times 10^{-5}\\ ^\\circ\\text{C}^{-1}$\n[IMG:assets/img/fisica/2027-I/t08-xz8es5xc5y.webp]",
@@ -2237,6 +2245,7 @@
   {
     "num": "09",
     "name": "Electrostática",
+    "teoria": "fis-electrostatica",
     "questions": [
       {
         "text": "La fuerza de atracción entre dos cargas eléctricas puntuales:",
@@ -2513,6 +2522,7 @@
   {
     "num": "10",
     "name": "Electrodinámica",
+    "teoria": "fis-electrodinamica",
     "questions": [
       {
         "text": "Se muestra un conductor en forma de paralelepípedo, cuando se conecta una fuente ideal de $40\\text{ V}$ entre $C$ y $D$ la corriente eléctrica que circula por el conductor es $0{,}1\\text{ A}$. Si se conecta una fuente ideal de $120\\text{ V}$ entre $A$ y $B$, ¿qué intensidad de corriente circulará por el conductor?\n[IMG-DER:assets/img/fisica/2027-I/t10-0xpljzwcnj.webp]",

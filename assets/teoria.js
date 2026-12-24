@@ -80,6 +80,16 @@
     'ana-reproductor': { v: 1, n: ['mascul', 'testiculo', 'celtest', 'femen', 'ovarioc', 'ciclomen', 'viajecig', 'placenta'] },
     'ana-endocrino': { v: 1, n: ['glandendo', 'mecanismo', 'hipofisis', 'tiroides', 'retroneg', 'suprarren', 'islote', 'glucosahor'] },
     'qui-materia-atomo': { v: 1, n: ['clasmateria', 'separa', 'estadosmat', 'cambiosest', 'curvacal', 'modelosat', 'laminaoro', 'nucleido', 'ionforma', 'isotopos', 'ondapartes', 'espectro', 'saltoelec'] },
+    'fis-vectores': { v: 1, n: ['elemvector', 'tiposvector', 'porescalar', 'poligono', 'paralelog', 'casosres', 'abanico', 'compovector', 'notables', 'unitarios', 'sumaejes'] },
+    'fis-cinematica-1': { v: 1, n: ['elemmov', 'velocimetro', 'mrutira', 'encuentros', 'trenpuente', 'signoacel', 'galileo', 'grafmov', 'areavt'] },
+    'fis-cinematica-2': { v: 1, n: ['plumapiedra', 'lanzavertical', 'parabola', 'angulostiro', 'tirohorizontal', 'circular', 'transmision'] },
+    'fis-dinamica': { v: 1, n: ['segundaley', 'ascensor', 'sistemas', 'planodin', 'centripeta', 'gravita'] },
+    'fis-trabajo-energia': { v: 1, n: ['signotrabajo', 'caminospeso', 'areafd', 'energias', 'montana', 'pendulo', 'potenciafig', 'eficiencia'] },
+    'fis-hidrostatica': { v: 1, n: ['densidades', 'ladrillos', 'chorros', 'tubou', 'prensa', 'flota', 'iceberg', 'continuidad'] },
+    'fis-termicos': { v: 1, n: ['termometros', 'dilata', 'junta', 'equilibrio', 'propaga', 'curvafase'] },
+    'fis-estatica': { v: 1, n: ['fuerzasdcl', 'hooke', 'dclplano', 'semaforo', 'lamyfig', 'poleas', 'friccion', 'planoangulo', 'momento', 'subibaja', 'palancas'] },
+    'fis-electrostatica': { v: 1, n: ['signocarga', 'electriza', 'grafcoulomb', 'lineascampo', 'campopunto', 'campounif', 'equipot', 'condensador', 'asociacond'] },
+    'fis-electrodinamica': { v: 1, n: ['circuitosimple', 'factoresres', 'graficaohm', 'serieparal', 'mixto', 'kirchhoff', 'medidores', 'efectojoule'] },
     'qui-configuracion': { v: 1, n: ['nivelsub', 'orbitales', 'moeller', 'reglasconf', 'anomalas', 'numcuant', 'magnetismo'] },
     'qui-tabla-periodica': { v: 1, n: ['tablabloques', 'tablametal', 'gruposa', 'tendencias', 'radioion', 'graficaei'] },
     'qui-enlace': { v: 1, n: ['tiposenlace', 'lewisgrupos', 'escalaen', 'covalentes', 'sigmapi', 'hibridos', 'geometrias', 'polaridad', 'intermol', 'ebullhid'] },
@@ -91,10 +101,12 @@
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
+  var CON_KIT = /^fis-/, KIT_FIS = 'assets/laminas/fis-kit.js?v=1';   // los de Física comparten sus piezas
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
     var m, rx = /\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;
-    return Object.keys(LAM_TEMA).filter(function (k) { return LAM_TEMA[k].n.some(function (x) { return usa[x]; }); }).map(function (k) { return 'assets/laminas/' + k + '.js?v=' + LAM_TEMA[k].v; });
+    var ks = Object.keys(LAM_TEMA).filter(function (k) { return LAM_TEMA[k].n.some(function (x) { return usa[x]; }); });
+    return (ks.some(function (k) { return CON_KIT.test(k); }) ? [KIT_FIS] : []).concat(ks.map(function (k) { return 'assets/laminas/' + k + '.js?v=' + LAM_TEMA[k].v; }));
   }
   var RX_MARCA = /^\s*\[\s*(\/?)\s*([¿?A-Za-zÁÉÍÓÚÑáéíóúñ]+)\s*(?::\s*([^\]]*))?\]\s*(.*)$/;
   var RX_OPC = /^\s*([A-Ea-e])\s*[\)\.]\s+(.+)$/;
@@ -188,7 +200,7 @@
     }
     if (t === 'figura') {
       var nom = (b.resto || '').trim().toLowerCase().replace(/[^a-z]/g, '');
-      if (FIGURAS.indexOf(nom) < 0) errores.push('[FIGURA] «' + b.resto + '» no existe. Hay: ' + FIGURAS.join(', ') + ' (línea ' + n + ')');
+      if (FIGURAS.indexOf(nom) < 0 && LAMINAS.indexOf(nom) < 0) errores.push('[FIGURA] «' + b.resto + '» no existe. Hay: ' + FIGURAS.join(', ') + ' (línea ' + n + ')');
       return { tipo: t, figura: nom, pie: parrafos(L).join(' ') };
     }
     if (t === 'definicion') {
