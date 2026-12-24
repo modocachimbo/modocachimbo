@@ -8,6 +8,8 @@ Todos están en `assets/teoria-laminas.js` (SVG hecho con código, sin imágenes
 **Física:** los archivos `fis-*.js` usan además `assets/laminas/fis-kit.js` (`window.MCFis`; se carga solo). Copia el inicio de `fis-electrodinamica.js`. Ayudas: `V(x,y,"F")` letra con flechita, `M()` texto de fórmula, `F(x1,y1,x2,y2,color,grosor)` flecha, `cota()`, `pil()` etiqueta, `ejes()` gráfica, `bloque()`, `muelle()`, `mueve(dibujo, s=>[x,y], segundos)` para animar con la ecuación real. Las figuras de `[FIGURA]` también pueden ser láminas de estos archivos.
 **Movimiento** (regla de ella): en los procesos, las moléculas se mueven con SMIL (`animateMotion`, `animateTransform`, `animate`) dentro del SVG. Debe entenderse también quieto, porque así sale en el PDF; la web lo pausa cuando no se ve.
 
+**En el PDF** el fondo oscuro se aclara solo; si una forma oscura queda debajo de letras, ponle `data-papel="#color claro"`, y a un grupo cuyas letras deben seguir blancas, `data-letra="1"`.
+
 **Sin relleno** se escribe `'none'`: con `0`, círculos y elipses salen negros.
 
 **Lámina con partes** (`[LÁMINA] nombre`)
