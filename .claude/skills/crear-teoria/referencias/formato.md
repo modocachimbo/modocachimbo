@@ -238,11 +238,6 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `relana2`: Causa y efecto, Agente e instrumento, Agente y lugar, Materia y producto, Instrumento y función, Objeto y característica
 - `trampasana`: El orden al revés, El mismo tema, La relación amplia, Otra categoría
 - `relconcept`: Inclusión necesaria, Inclusión posible, Complementarios, Equivalentes
-- `epicasmay`: Epopeya, Cantar de gesta, Poema épico
-- `liricasmay`: Oda, Elegía, Égloga
-- `dramasmay`: Tragedia, Comedia, Drama
-- `simet`: Símil, Metáfora impura, Metáfora pura
-- `figrepite`: Anáfora, Polisíndeton, Aliteración
 - `rimastemas`: La poesía, El amor ilusionado, El desengaño, La soledad y la muerte
 - `ascmist`: Ascética, Mística
 - `salidasq`: Primera salida, Segunda salida, Tercera salida
@@ -253,6 +248,11 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `tragicos`: Esquilo, Sófocles, Eurípides
 - `trescantares`: Destierro, Bodas, Afrenta de Corpes
 - `tresreinos`: Infierno, Purgatorio, Paraíso
+- `epicasmay`: Epopeya, Cantar de gesta, Poema épico
+- `liricasmay`: Oda, Elegía, Égloga
+- `dramasmay`: Tragedia, Comedia, Drama
+- `simet`: Símil, Metáfora impura, Metáfora pura
+- `figrepite`: Anáfora, Polisíndeton, Aliteración
 - `discontinuos`: Lista, Tabla, Gráfico, Mapa, Infografía, Aviso
 - `cuerpogriego` (rejilla, con título): Cefalo-, Oftalmo-, Rino-, Cardio-, Hepato-, Gastro-, Nefro-, Podo-
 
