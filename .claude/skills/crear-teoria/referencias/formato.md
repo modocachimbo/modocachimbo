@@ -136,8 +136,9 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 - `viroprion`: Viroide, Proteína normal, Prión, Contagia su forma, Fibras, Placas
 - `bacteria`: Cápsula, Pared celular, Membrana, Nucleoide, Plásmido, Ribosomas 70S, Pili, Flagelo, Inclusiones
 - `baltimore`: ADN bicatenario, ADN monocatenario, ARN bicatenario, ARN (+), ARN (–), Retrovirus, Hepadnavirus (grupos I a VII y su camino al ARNm)
-- `flagelos`: Filamento, Gancho, Cuerpo basal, Átrica, Monótrica, Lofótrica, Anfítrica, Anfilofótrica, Perítrica
-- `formasbact`: Cocos, Diplococos, Tétradas, Sarcinas, Estreptococos, Estafilococos, Bacilos, Vibrios, Espirilos, Espiroquetas
+- `flagelo`: Filamento, Gancho, Cuerpo basal
+- `flagelotipos` (en **rejilla**: cada parte es una caja con su dibujo y debajo su característica, sin tarjetas aparte; va con título propio): Átrica, Monótrica, Lofótrica, Anfítrica, Anfilofótrica, Perítrica. Para otra en rejilla: su función recibe `(N, _, k)`, devuelve `celda(dibujo)` y lleva `.rejilla = columnas`
+- `formasbact` (en rejilla, con título): Cocos, Diplococos, Tétradas, Sarcinas, Estreptococos, Estafilococos, Bacilos, Vibrios, Espirilos, Espiroquetas
 - `gram`: Peptidoglucano, Ácidos teicoicos, Membrana externa, LPS, Porina
 - `fision`: Duplica su ADN, Se alarga, Tabique, Dos células
 - `recombina` (zigzag, con título): Transformación, Transducción, Conjugación
