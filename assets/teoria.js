@@ -64,6 +64,7 @@
   var LAM_TEMA = {
     'bio-ciclo-celular': { v: 1, n: ['ciclocel', 'controlciclo', 'apopnec', 'mitosis', 'citocin', 'profaseuno', 'meiosis', 'gametogen', 'nodisyun'] },
     'bio-genetica': { v: 1, n: ['locusgen', 'guisantes', 'leyuno', 'leydos', 'nomendel', 'detsexo', 'ligadox', 'pedigri', 'mutacrom', 'recombinante', 'pcr'] },
+    'bio-taxonomia': { v: 1, n: ['categorias', 'cincoreinos', 'protozoos', 'hongoseta', 'plantasg', 'florpartes', 'monodi', 'simetrias', 'celomas', 'invertebr', 'artropodos', 'cordado', 'vertebrados'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
   function archivos(texto) {   // qué archivos de dibujos necesita este texto

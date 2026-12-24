@@ -1941,6 +1941,7 @@
   {
     "num": "08",
     "name": "Taxonomía",
+    "teoria": "bio-taxonomia",
     "questions": [
       {
         "text": "En una práctica de laboratorio, un estudiante observa cortes histológicos de cuatro animales distintos. Identifica que uno de ellos presenta solo dos capas germinativas verdaderas (ectodermo y endodermo), sin mesodermo, y su cavidad gastrovascular tiene una única abertura que funciona como boca y ano. ¿Cuál de los siguientes organismos corresponde a la descripción de un animal diploblástico?",
