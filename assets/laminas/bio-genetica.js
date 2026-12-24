@@ -47,18 +47,24 @@
   };
   LAM.guisantes.rejilla = 4;
 
-  LAM.leyuno = function (N) {
-    const H = 560; let s = euDefs() + R(0, 0, 440, H, 14, '#123018') + D(`M0 246H440V${H}H0Z`, NOCHE);
+  LAM.uniforme = function (N) {
+    const H = 246; let s = euDefs() + R(0, 0, 440, H, 14, '#123018');
     s += arv(150, 44, 28, 1, 1) + arv(300, 44, 28, 0, 1) + T(225, 52, '×', 30, '#fff') + T(104, 40, 'AA ', 20, '#FFE066', 'end') + T(346, 40, 'aa ', 20, '#B5F08A', 'start');
-    s += meF(150, 78, 150, 94, '#fff', 3.4) + meF(300, 78, 300, 94, '#fff', 3.4) + gam(150, 114, 'A', '#C28A00') + gam(300, 114, 'a', '#3E8A1A') + meF(166, 124, 204, 152, '#fff', 3.4) + meF(284, 124, 246, 152, '#fff', 3.4) + meFl('M150 114L222 176', C(0, 0, 9, AM), 2.8) + meFl('M300 114L228 176', C(0, 0, 9, VE), 2.8);
-    s += arv(225, 186, 30, 1, 1) + T(262, 184, 'Aa ', 20, '#FFE066', 'start') + T(262, 202, '100 % amarillas', 12.5, '#fff', 'start');
-    // F1 x F1
-    s += arv(150, 284, 22, 1, 1) + arv(290, 284, 22, 1, 1) + T(220, 292, '×', 26, '#fff') + T(150, 258, 'Aa ', 16, '#FFE066') + T(290, 258, 'Aa ', 16, '#FFE066');
+    s += meF(150, 78, 150, 94, '#fff', 3.4) + meF(300, 78, 300, 94, '#fff', 3.4) + gam(150, 114, 'A', '#C28A00') + gam(300, 114, 'a', '#3E8A1A') + meF(164, 126, 190, 152, '#fff', 3.4) + meF(286, 126, 260, 152, '#fff', 3.4) + meFl('M150 114L200 166', C(0, 0, 8, AM), 2.8) + meFl('M300 114L250 166', C(0, 0, 8, VE), 2.8);
+    s += [117, 171, 225, 279, 333].map(x => arv(x, 184, 21, 1, 1) + T(x, 226, 'Aa  ', 16, '#FFE066')).join('');
+    return recorta(svg(s + L(N, 0, 60, 76, 126, 56) + L(N, 1, 386, 116, 316, 114) + L(N, 2, 44, 156, 100, 176), H, 'Principio de la uniformidad: AA por aa da toda la F1 Aa, amarilla'));
+  };
+
+  LAM.leyuno = function (N) {
+    const H = 372; let s = euDefs() + R(0, 0, 440, H, 14, NOCHE);
+    s += arv(146, 48, 24, 1, 1) + arv(294, 48, 24, 1, 1) + T(220, 57, '×', 28, '#fff') + T(114, 42, 'Aa ', 18, '#FFE066', 'end') + T(326, 42, 'Aa ', 18, '#FFE066', 'start');
+    // los dos alelos se separan: uno a cada gameto
+    s += [146, 294].map(x => [[-1, 'A', '#C28A00', AM], [1, 'a', '#3E8A1A', VE]].map(q => meF(x + q[0] * 10, 76, x + q[0] * 26, 100, '#fff', 3.2) + gam(x + q[0] * 34, 118, q[1], q[2]) + meFl(`M${x} 52L${x + q[0] * 34} 112`, C(0, 0, 7, q[3]), 2.8)).join('')).join('');
     // cuadro de Punnett
-    const X = 132, Y = 362, c = 82; s += gam(X + c / 2, Y - 20, 'A', '#C28A00', 14) + gam(X + c * 1.5, Y - 20, 'a', '#3E8A1A', 14) + gam(X - 20, Y + c / 2, 'A', '#C28A00', 14) + gam(X - 20, Y + c * 1.5, 'a', '#3E8A1A', 14);
-    s += [[0, 0, 'AA', 1], [1, 0, 'Aa', 1], [0, 1, 'Aa', 1], [1, 1, 'aa', 0]].map((q, i) => R(X + q[0] * c, Y + q[1] * c, c, c, 0, q[3] ? '#4A3A08' : '#1C4A10', ' stroke="#fff" stroke-width="2"') + meLa(X + q[0] * c + c / 2, Y + q[1] * c + 32, arv(0, 0, 21, q[3], 1), 2 + i * .3) + T(X + q[0] * c + c / 2, Y + q[1] * c + 74, q[2] + '  ', 17, '#fff')).join('');
-    s += arv(334, 406, 11, 1, 1) + arv(358, 406, 11, 1, 1) + arv(382, 406, 11, 1, 1) + T(400, 412, ':', 20, '#fff') + arv(418, 406, 11, 0, 1) + T(372, 440, '3 : 1', 22, '#FFE066');
-    return recorta(svg(s + L(N, 0, 60, 74, 126, 56) + L(N, 1, 386, 116, 316, 114) + L(N, 2, 130, 206, 198, 192) + L(N, 3, 384, 296, 312, 288) + L(N, 4, 374, 488, 296, 480), H, 'Primera ley de Mendel: de líneas puras a la proporción 3 a 1'));
+    const X = 132, Y = 196, c = 80; s += gam(X + c / 2, Y - 20, 'A', '#C28A00', 14) + gam(X + c * 1.5, Y - 20, 'a', '#3E8A1A', 14) + gam(X - 20, Y + c / 2, 'A', '#C28A00', 14) + gam(X - 20, Y + c * 1.5, 'a', '#3E8A1A', 14);
+    s += [[0, 0, 'AA', 1], [1, 0, 'Aa', 1], [0, 1, 'Aa', 1], [1, 1, 'aa', 0]].map(q => R(X + q[0] * c, Y + q[1] * c, c, c, 0, q[3] ? '#4A3A08' : '#1C4A10', ' stroke="#fff" stroke-width="2"') + arv(X + q[0] * c + c / 2, Y + q[1] * c + 31, 21, q[3], 1) + T(X + q[0] * c + c / 2, Y + q[1] * c + 72, q[2] + '  ', 17, '#fff')).join('');
+    s += arv(334, 330, 11, 1, 1) + arv(358, 330, 11, 1, 1) + arv(382, 330, 11, 1, 1) + T(400, 336, ':', 20, '#fff') + arv(418, 330, 11, 0, 1) + T(372, 363, '3 : 1', 22, '#FFE066');
+    return recorta(svg(s + L(N, 0, 60, 76, 124, 58) + L(N, 1, 392, 154, 340, 126) + L(N, 2, 62, 184, 136, 202) + L(N, 3, 366, 268, 358, 318), H, 'Primera ley de Mendel: los alelos se separan y la F2 sale 3 a 1'));
   };
 
   LAM.leydos = function (N) {
