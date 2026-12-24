@@ -833,6 +833,7 @@
   {
     "num": "04",
     "name": "Tejido Sanguíneo",
+    "teoria": "ana-sangre",
     "questions": [
       {
         "text": "Un paciente de 45 años acude a consulta médica manifestando fatiga extrema, palidez y dificultad para respirar al realizar esfuerzos leves. El hemograma revela una concentración de hemoglobina notablemente inferior a los rangos normales. El médico le explica que sus células no están recibiendo el aporte de oxígeno necesario para realizar la respiración celular. ¿Qué componente celular de la sangre se encuentra directamente afectado en su función?",

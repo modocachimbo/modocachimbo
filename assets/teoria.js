@@ -70,6 +70,7 @@
     'ana-epitelial-conectivo': { v: 1, n: ['epicelula', 'epitelios', 'glandulas', 'secrecion', 'conectivo', 'tiposconec', 'cartilagos', 'adiposo', 'piel'] },
     'ana-muscular-nervioso': { v: 1, n: ['musculos', 'fibramus', 'sarcomero', 'acopla', 'neurona', 'tiponeu', 'reflejo', 'neuroglia', 'impulso', 'sinapsis'] },
     'ana-oseo': { v: 1, n: ['quimicahueso', 'celoseas', 'osteona', 'huesolargo', 'tiposhueso', 'osifica', 'calciohueso', 'craneo', 'columna', 'vertebras', 'esqueleto', 'mano', 'articul'] },
+    'ana-sangre': { v: 1, n: ['tubosangre', 'eritro', 'epoaltura', 'leucos', 'fagocita', 'hemostasia', 'gruposabo', 'aglutina', 'rhfetal', 'vasos', 'intercambio'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
