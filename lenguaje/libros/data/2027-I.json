@@ -1667,7 +1667,7 @@
     "teoria": "len-adjetivo",
     "questions": [
       {
-        "text": "Durante una sesión de edición del boletín de la Facultad de Ciencias Sociales de la UNJFSC, un estudiante redacta el siguiente párrafo: \"El entusiasta decano inauguró el moderno laboratorio ante la mirada atenta de los jóvenes estudiantes, quienes esperaban realizar sus complejas prácticas científicas\". Analizando los adjetivos calificativos subrayados en su uso sintáctico-semántico, determine cuáles operan como adjetivos epítetos:",
+        "text": "Durante una sesión de edición del boletín de la Facultad de Ciencias Sociales de la UNJFSC, un estudiante redacta el siguiente párrafo: \"El entusiasta decano inauguró el moderno laboratorio ante la mirada atenta de los jóvenes estudiantes, quienes esperaban realizar sus complejas prácticas científicas\". Analizando los adjetivos calificativos subrayados en su uso sintáctico-semántico, determine cuáles operan como adjetivos especificativos:",
         "topic": "Lenguaje · El Adjetivo Calificativo y el Determinativo",
         "options": [
           {
@@ -1676,7 +1676,7 @@
           },
           {
             "letter": "B",
-            "text": "Atenta y complejas."
+            "text": "Atenta y científicas."
           },
           {
             "letter": "C",
@@ -1941,6 +1941,7 @@
   {
     "num": "08",
     "name": "El Pronombre",
+    "teoria": "len-pronombre",
     "questions": [
       {
         "text": "Dos estudiantes conversan en el patio de la Facultad de Ingeniería Metalúrgica de la UNJFSC: \"Yo te entregué los planos técnicos ayer en la tarde; sin embargo, tú los olvidaste en el taller y ahora ella los necesita con urgencia\". Los pronombres personales que aparecen en este enunciado de comunicación directa son, respectivamente:",
@@ -1952,7 +1953,7 @@
           },
           {
             "letter": "B",
-            "text": "Tres tónicos y dos átonos."
+            "text": "Tres tónicos y tres átonos."
           },
           {
             "letter": "C",
@@ -2006,7 +2007,7 @@
           },
           {
             "letter": "B",
-            "text": "Devuélveme el libro de razonamiento verbal que te presté para el examen."
+            "text": "Devuélveme el libro de razonamiento verbal antes del examen."
           },
           {
             "letter": "C",
@@ -2102,7 +2103,7 @@
             "text": "La universidad donde estudiamos celebró su aniversario institucional con un gran desfile."
           }
         ],
-        "correct": 2
+        "correct": 1
       },
       {
         "text": "En una conversación de WhatsApp entre delegados de la UNJFSC, se lee: \"¿Qué te dijeron en la Oficina de Bienestar Universitario sobre las becas? ¡Cuánto desorden hay en esa ventanilla!\". Los vocablos \"Qué\" y \"Cuánto\" funcionan respectivamente como:",

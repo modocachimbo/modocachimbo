@@ -2707,6 +2707,61 @@
     function torta(x, y, k) { return G('translate(' + x + ' ' + y + ') scale(' + k + ')', E(0, 30, 48, 8, '#E9EDF8', ' stroke="#8B99BC" stroke-width="1.5"') + R(-36, -4, 72, 32, 6, '#8A5230', ' stroke="#3E2412" stroke-width="1.5"') + D('M-36 6V0C-36 -5 -32 -8 -28 -8H28C32 -8 36 -5 36 0V6q-6 10 -12 0t-12 0t-12 0t-12 0t-12 0t-12 0Z', '#FF8DBB', '#8E1C50', 1.5) + C(0, -14, 7, '#E3222E', ' stroke="#7A1420" stroke-width="1.2"') + D('M0 -20C1 -26 5 -28 8 -29', 0, '#4E9A22', 2)); }
     return svg(orgFondo(226, '#6B4212', '#1E1206', 'dp') + torta(72, 58, 1) + piezas(284, 48, [['esa', 'r'], ['torta', 'l']], 24) + T(284, 92, 'acompaña: determinativo', 17, '#5CCBFF') + D('M20 112H420', 0, '#8B99BC', 2, ' stroke-dasharray="6 6"') + torta(72, 170, 1) + piezas(284, 160, [['esa', 'f']], 24) + T(284, 204, 'reemplaza: pronombre', 17, '#FF8DBB'), 226, 'Esa torta: determinativo; esa: pronombre');
   };
+  // ---- Pronombre ----
+  function florT(x, y, k) { return G('translate(' + x + ' ' + y + ') scale(' + k + ')', D('M0 12V50', 0, '#4E9A22', 5) + D('M0 38C-14 36 -18 28 -18 22C-6 22 0 30 0 38ZM0 44C12 42 18 34 18 28C8 28 1 36 0 44Z', '#7BE03A', '#2C6A10', 1.2) + florM(0, 0, 18)); }
+  // 1 quien habla · 2 quien escucha · 3 de quien se habla
+  LAM.personasgram = function (N) {
+    var a = { p: 'a', h: 'a', r: 'b' }, b = { f: 1, p: 'b', h: 'b', r: 'a' };
+    var s = cmDefs() + paneles(3, 176, [OP[5], OP[1], OP[4]], function (k) {
+      if (k === 0) return persona(70, 82, .78, 1, { m: 1, p: 'a', h: 'a', r: 'b' }) + ondas(112, 84, 5, 17, LI, 1) + D('M176 48V72M176 48L192 44V66', 0, '#FFD21A', 4) + E(171, 73, 6.5, 5, '#FFD21A') + E(187, 67, 6.5, 5, '#FFD21A') + piezas(108, 147, [['yo', 'r'], ['canto', 'l']], 21);
+      if (k === 1) return persona(146, 82, .78, -1, b) + [0, 1, 2, 3].map(function (i) { return D('M' + (34 + i * 17) + ' ' + (72 - i * 0) + 'q' + (9 + i) + ' 12 0 24', 0, '#5CCBFF', 3.5, ' class="pulso" style="animation-delay:' + (i * .15) + 's"'); }).join('') + piezas(108, 147, [['tú', 'r'], ['escuchas', 'l']], 20);
+      return persona(30, 100, .5, 1, a) + persona(74, 100, .5, 1, b) + globo(18, 36, 62, 28, 40, 76, '#fff', []) + G('translate(49 50)', [-12, 0, 12].map(function (x) { return C(x, 0, 3, '#8B99BC'); }).join('')) + E(158, 124, 40, 5, '#000', ' fill-opacity=".35"') +
+        G('translate(158 74)', D('M-6 26L-14 48M6 26L20 40', 0, '#EDB48A', 6) + D('M-14 48H-22M20 40L27 36', 0, '#E33B3B', 6) + D('M-9 0L-32 30C-12 38 14 38 32 28L9 0Z', '#FF5FA2', '#8E1C50', 1.5) + D('M-9 -14H9L10 4H-10Z', '#FF8DBB', '#8E1C50', 1.5) + D('M-9 -12C-20 -16 -26 -26 -28 -36M9 -12C20 -14 28 -20 34 -30', 0, '#EDB48A', 5.5) + D('M-12 -26C-18 -10 -14 -6 -10 -4L-8 -20Z', '#33211C') + C(0, -25, 11, '#EDB48A', ' stroke="#A8653C" stroke-width="1"') + D('M-12 -23C-14 -42 14 -42 12 -24C6 -30 -4 -32 -8 -28Z', '#33211C') + C(-3, -24, 1.5, '#1B1426') + C(5, -24, 1.5, '#1B1426') + D('M-3 -19Q1 -15 5 -19', 0, '#8E2436', 1.6)) + piezas(108, 147, [['ella', 'r'], ['baila', 'l']], 21);
+    });
+    return svg(s + [0, 1, 2].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 20 + Math.floor(k / 2) * 182); }).join(''), 366, 'Yo canto, tú escuchas y ella baila');
+  };
+  // 1 reflexivo · 2 recíproco · 3 en lugar de le · 4 impersonal
+  LAM.usosse = function (N) {
+    var a = { p: 'a', h: 'a', r: 'b' }, b = { f: 1, p: 'b', h: 'b', r: 'a' };
+    var s = cmDefs() + '<clipPath id="usE"><ellipse cx="156" cy="80" rx="33" ry="42"/></clipPath><clipPath id="usP"><rect x="2" y="2" width="212" height="172" rx="16"/></clipPath>' + paneles(4, 176, [OP[4], OP[2], OP[5], OP[1]], function (k) {
+      if (k === 0) return E(156, 80, 39, 48, '#C98A4A', ' stroke="#5E3A18" stroke-width="2"') + E(156, 80, 33, 42, '#BDEBFF') + '<g clip-path="url(#usE)">' + persona(156, 92, .66, -1, a) + '</g>' + D('M134 64L148 46M136 76L158 48', 0, '#fff', 3, ' stroke-opacity=".6"') + persona(58, 86, .72, 1, a) + G('translate(72 46) rotate(18)', R(-20, -5, 40, 7, 2, '#FFD21A', ' stroke="#9A5E00" stroke-width="1.2"') + D('M-16 2V10M-10 2V10M-4 2V10M2 2V10M8 2V10M14 2V10', 0, '#FFD21A', 2.6)) + piezas(108, 147, [['él', 'l'], ['se', 'r'], ['peina', 'l']], 20);
+      if (k === 1) return persona(76, 88, .74, 1, a) + persona(140, 88, .74, -1, b) + D('M44 122C60 104 92 104 116 114', 0, '#5CCBFF', 11) + D('M172 122C156 108 128 108 102 118', 0, '#FF7DB5', 11) + C(118, 115, 6, '#EDB48A') + C(100, 118, 6, '#B97A4E') + G('translate(108 44)', D('M0 12C-22 -2 -12 -18 0 -7C12 -18 22 -2 0 12Z', '#FF3B6B', '#8E1236', 1.5, ' class="pulso"')) + piezas(108, 147, [['ellos', 'l'], ['se', 'r'], ['abrazan', 'l']], 17);
+      if (k === 2) return persona(44, 86, .68, 1, a) + persona(172, 86, .68, -1, b) + florT(100, 62, .78) + flecha('M88 112H128', '#FFD21A') + punta(134, 112, 0, '#FFD21A') + piezas(108, 147, [['se', 'r'], ['la', 'd'], ['doy', 'l']], 21);
+      return '<g clip-path="url(#usP)">' + R(2, 2, 212, 110, 0, '#8FDBFF') + C(172, 58, 15, '#FFD21A') + nubeA(56, 52, .7) + D('M2 104q13 -9 26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0V176H2Z', '#1CB0F6') + D('M2 122C60 112 150 114 214 124V176H2Z', '#FFE0A0') + D('M42 128C48 100 46 80 38 62', 0, '#8A5A2E', 6) + D('M38 62C24 50 10 56 6 68C20 62 30 62 38 62C32 44 44 38 56 40C50 48 42 54 38 62C52 52 68 58 70 72C58 64 48 62 38 62Z', '#4E9A22', '#2C6A10', 1.2) + D('M48 92C80 124 116 124 148 92', 0, '#FF5FA2', 9) + D('M48 92C80 112 116 112 148 92', 0, '#FFD21A', 3) + D('M150 126V84', 0, '#8A5A2E', 6) + '</g>' + piezas(108, 149, [['se', 'r'], ['vive', 'l'], ['bien', 'l']], 20);
+    });
+    return svg(s + [0, 1, 2, 3].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 20 + Math.floor(k / 2) * 182); }).join(''), 366, 'Él se peina, ellos se abrazan, se la doy y se vive bien');
+  };
+  // 1 demostrativo · 2 posesivo · 3 numeral · 4 indefinido
+  LAM.clasespron = function (N) {
+    function paleta(x, y, c, o) { return G('translate(' + x + ' ' + y + ')', R(-4, 22, 8, 26, 3, '#E8C890', ' stroke="#8A6A3A" stroke-width="1.2"') + (c ? D('M-18 26V-14C-18 -36 18 -36 18 -14V26C18 28 16 30 14 30H-14C-16 30 -18 28 -18 26Z', c, o, 1.8) + D('M-9 -14V16M4 -14V16', 0, '#fff', 3, ' stroke-opacity=".5"') : D('M-18 26V-14C-18 -36 18 -36 18 -14V26C18 28 16 30 14 30H-14C-16 30 -18 28 -18 26Z', 'none', '#8B99BC', 2, ' stroke-dasharray="5 5"'))); }
+    var s = cmDefs() + paneles(4, 176, [OP[1], OP[3], OP[2], OP[4]], function (k) {
+      if (k === 0) return persona(48, 84, .7, 1, { f: 1, p: 'a', h: 'a', r: 'c' }) + C(118, 92, 31, 'none', ' stroke="' + LI + '" stroke-width="3" stroke-dasharray="7 6" class="pulso"') + globoReg(118, 92, .8, '#FF5FA2', '#FFD21A') + globoReg(184, 92, .62, '#8B99BC', '#C9D3EE') + D('M118 40V52', 0, '#FFD21A', 5) + punta(118, 56, 90, '#FFD21A') + piezas(108, 147, [['quiero', 'l'], ['este', 'r']], 20);
+      if (k === 1) return persona(58, 84, .7, 1, { p: 'b', h: 'b', r: 'c' }) + gato(146, 84, .92, '#F2A24A', '#8A4A12') + G('translate(100 50)', D('M0 12C-22 -2 -12 -18 0 -7C12 -18 22 -2 0 12Z', '#FF3B6B', '#8E1236', 1.5, ' class="pulso"')) + piezas(108, 147, [['es', 'l'], ['mío', 'r']], 22);
+      if (k === 2) return paleta(48, 72, '#5CCBFF', '#0B4A72') + paleta(108, 72) + paleta(168, 72) + T(138, 82, '2', 30, '#FFD21A') + piezas(108, 147, [['comí', 'l'], ['dos', 'r']], 21);
+      return R(68, 36, 80, 90, 4, '#8A5A2E', ' stroke="#3E2412" stroke-width="3"') + R(76, 72, 64, 46, 3, '#A9713C', ' stroke="#5E3A18" stroke-width="1.5"') + R(82, 42, 52, 28, 4, '#FFF3A0', ' stroke="#5E3A18" stroke-width="2"') + D('M92 70C92 58 100 60 102 56C97 44 119 44 114 56C116 60 124 58 124 70Z', '#2B2440') + C(136, 94, 4, '#FFD21A') + [[52, 0], [164, 1]].map(function (p) { return D(p[1] ? 'M160 78q8 -8 0 -18M170 84q14 -14 0 -30' : 'M56 78q-8 -8 0 -18M46 84q-14 -14 0 -30', 0, LI, 3.5, ' class="pulso"'); }).join('') + T(28, 112, '?', 38, '#FFD21A') + T(188, 112, '?', 38, '#FFD21A') + piezas(108, 147, [['alguien', 'r'], ['toca', 'l']], 20);
+    });
+    return svg(s + [0, 1, 2, 3].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 20 + Math.floor(k / 2) * 182); }).join(''), 366, 'Quiero este, es mío, comí dos y alguien toca');
+  };
+  function globoReg(x, y, k, c, l) { return G('translate(' + x + ' ' + y + ') scale(' + k + ')', R(-26, -18, 52, 44, 4, c, ' stroke="#0E1024" stroke-width="1.8"') + R(-6, -18, 12, 44, 0, l) + R(-30, -26, 60, 13, 3, c, ' stroke="#0E1024" stroke-width="1.8"') + R(-6, -26, 12, 13, 0, l) + D('M0 -26C-22 -44 -26 -22 0 -26C22 -44 26 -22 0 -26Z', l, '#0E1024', 1.5)); }
+  // 1 relativo · 2 interrogativo · 3 exclamativo
+  LAM.relaint = function (N) {
+    var s = cmDefs() + paneles(3, 176, [OP[0], OP[4], OP[3]], function (k) {
+      if (k === 0) return perro(74, 84, 1.08) + ondas(118, 78, 4, 18, LI, 1) + piezas(108, 147, [['perro', 'l'], ['que', 'r'], ['ladra', 'l']], 18);
+      if (k === 1) return E(80, 120, 58, 6, '#000', ' fill-opacity=".35"') + D('M52 118C40 100 44 88 58 82L66 92L74 84L82 96L92 86C106 92 108 104 98 118Z', '#1CB0F6', '#0B4A72', 2) + D('M50 104L60 98L70 106L82 100L102 106', 0, '#FFD21A', 3) + D('M110 116L122 100L132 118ZM28 118L36 104L44 118Z', '#1CB0F6', '#0B4A72', 1.8) + G('translate(66 58) rotate(-24)', D('M-14 14L-12 -8H12L14 10L4 4L-4 14Z', '#5CCBFF', '#0B4A72', 1.8) + E(0, -9, 14, 4, '#0B4A72')) + florM(118, 62, 11) + D('M112 72L98 90', 0, '#4E9A22', 4) + T(174, 112, '?', 82, '#FFD21A') + piezas(108, 147, [['¿quién', 'r'], ['fue?', 'l']], 21);
+      return R(150, 34, 24, 92, 3, '#FFD21A', ' stroke="#9A5E00" stroke-width="1.8"') + [44, 54, 64, 74, 84, 94, 104, 114].map(function (y, i) { return D('M150 ' + y + 'H' + (i % 2 ? 158 : 164), 0, '#5E3A18', 2); }).join('') + D('M112 40H148', 0, '#E33B3B', 3.5) + persona(92, 80, .8, 1, { m: 1, p: 'a', h: 'a', r: 'c' }) + flecha('M34 118V56', LI) + punta(34, 48, -90, LI) + T(194, 108, '!', 68, '#FF8DBB') + piezas(108, 147, [['¡cuánto', 'r'], ['creció!', 'l']], 18);
+    });
+    return svg(s + [0, 1, 2].map(function (k) { return L(N, k, k % 2 ? 330 : 110, 20 + Math.floor(k / 2) * 182); }).join(''), 366, 'Perro que ladra, quién fue y cuánto creció');
+  };
+  LAM.reemplaza = function () {
+    var q = { f: 1, p: 'b', h: 'b', r: 'a' };
+    return svg(cmDefs() + orgFondo(234, '#14506B', '#081C2C', 're') + persona(84, 88, 1, 1, q) + persona(356, 88, 1, 1, q) + flecha('M168 84H262', '#FFB54A') + punta(270, 84, 0, '#FFB54A') + T(220, 66, 'reemplaza', 17, '#FFB54A') + piezas(84, 182, [['Rosa', 'l'], ['canta', 'o']], 19) + piezas(356, 182, [['ella', 'r'], ['canta', 'o']], 19) + T(84, 220, 'nombre', 17, '#5CCBFF') + T(356, 220, 'pronombre', 17, '#FF8DBB'), 234, 'Rosa canta; ella canta: el pronombre reemplaza al nombre');
+  };
+  LAM.cliticos = function () {
+    return svg(orgFondo(226, '#4A2C78', '#150C26', 'cl') + piezas(74, 58, [['lo', 'r']], 27) + piezas(206, 58, [['compro', 'l']], 27) + flecha('M106 58H132', '#FFB54A') + T(354, 54, 'proclítico', 18, '#FFB54A') + T(354, 76, 'separado', 16, '#5CCBFF') + D('M20 112H420', 0, '#8B99BC', 2, ' stroke-dasharray="6 6"') + piezas(160, 166, [['comprar', 'l'], ['lo', 'r']], 27) + T(354, 162, 'enclítico', 18, '#FF8DBB') + T(354, 184, 'pegado', 16, '#5CCBFF'), 226, 'Lo compro: proclítico, separado; comprarlo: enclítico, pegado');
+  };
+  LAM.lelola = function () {
+    return svg(cmDefs() + orgFondo(236, '#23551F', '#0A180A', 'll') + persona(66, 84, .95, 1, { p: 'a', h: 'a', r: 'b' }) + persona(374, 84, .95, -1, { f: 1, p: 'b', h: 'b', r: 'a' }) + florT(214, 48, 1) + flecha('M140 122H290', '#FFB54A') + punta(298, 122, 0, '#FFB54A') + piezas(66, 176, [['doy', 'l']], 20) + piezas(214, 176, [['una', 'l'], ['flor', 'l']], 20) + piezas(374, 176, [['a Rosa', 'l']], 20) + T(214, 216, 'directo: la', 18, '#5CCBFF') + T(374, 216, 'indirecto: le', 18, '#FF8DBB'), 236, 'Doy una flor a Rosa: una flor es objeto directo, la; a Rosa es objeto indirecto, le');
+  };
   LAM.redes.icono = function (n) { return '<svg viewBox="-30 -30 60 60" aria-hidden="true">' + iconoRed(n, 0, 0, 1) + '</svg>'; };
   window.MCLaminas = LAM;
 })();
