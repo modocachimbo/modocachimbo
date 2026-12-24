@@ -569,6 +569,7 @@
   {
     "num": "03",
     "name": "Cinemática II",
+    "teoria": "fis-cinematica-2",
     "questions": [
       {
         "text": "Considere un movimiento de caída libre para una esfera soltada desde una altura H, tal como se muestra en el gráfico. Determine $x$.",

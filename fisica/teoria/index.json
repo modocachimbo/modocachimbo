@@ -3,12 +3,18 @@
     "codigo": "fis-vectores",
     "titulo": "Vectores",
     "partes": 3,
-    "actualizado": "2026-12-24T15:17:00.515Z"
+    "actualizado": "2026-12-24T15:19:38.891Z"
   },
   {
     "codigo": "fis-cinematica-1",
     "titulo": "Cinemática I: MRU y MRUV",
     "partes": 4,
-    "actualizado": "2026-12-24T15:16:33.400Z"
+    "actualizado": "2026-12-24T15:19:39.970Z"
+  },
+  {
+    "codigo": "fis-cinematica-2",
+    "titulo": "Cinemática II: caída libre, parabólico y circular",
+    "partes": 3,
+    "actualizado": "2026-12-24T15:19:40.890Z"
   }
 ]

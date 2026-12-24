@@ -6,7 +6,7 @@
   const st = (c, w, x) => ` stroke="${c || OS}" stroke-width="${w || 2}"${x || ''}`;
   const f1 = n => +(+n).toFixed(1);
   // ---- letras de fórmula: M(x, y, 'v_0 = 20 m/s', tamaño, color, ancla); variables en cursiva, unidades y funciones derechas; _x _{xy} subíndice, ^x exponente
-  const REC = /^(sen|cos|tan|máx|mín|cm|km|kg|Pa|Hz|rad|cal|kcal|ohm|si|no|de|en|el|la|y|o|por|área|hacia|sin|con|un|una|uno|al|del|sale|entra|frío|calor|total|agua|aire|luz|gas|sólido|líquido|vapor)$/;
+  const REC = /^(más|sin|muy|al|se|va|su|dos|eje|ohm|sen|cos|tan|máx|mín|cm|km|kg|Pa|Hz|rad|cal|kcal|ohm|si|no|de|en|el|la|y|o|por|área|hacia|sin|con|un|una|uno|al|del|sale|entra|frío|calor|total|agua|aire|luz|gas|sólido|líquido|vapor)$/;
   function letras(t) {
     return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/[A-Za-zÁÉÍÓÚáéíóúñαβγδεθλμπρστφωΔΣΩ]+/g, (w, i, s) => {
       const uni = /\d[\s,]?$/.test(s.slice(0, i)) || /\d\s[A-Za-z°·/]+[/·]$/.test(s.slice(0, i));
