@@ -21,6 +21,12 @@
     "codigo": "ana-sangre",
     "titulo": "Tejido sanguíneo",
     "partes": 4,
-    "actualizado": "2026-12-24T05:05:07.060Z"
+    "actualizado": "2026-12-24T05:05:56.191Z"
+  },
+  {
+    "codigo": "ana-cardiovascular",
+    "titulo": "Sistema cardiovascular",
+    "partes": 3,
+    "actualizado": "2026-12-24T05:08:14.967Z"
   }
 ]

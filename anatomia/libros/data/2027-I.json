@@ -1110,6 +1110,7 @@
   {
     "num": "05",
     "name": "Sistema Cardiovascular",
+    "teoria": "ana-cardiovascular",
     "questions": [
       {
         "text": "Un estudiante de medicina de 19 años participa en una práctica de disección anatómica en la universidad. Durante la exposición del corazón, el docente pregunta qué gran vaso sanguíneo nace directamente del ventrículo izquierdo y distribuye sangre oxigenada hacia todo el organismo. El alumno recuerda que este vaso es el de mayor calibre del cuerpo humano y posee un cayado importante con varias ramas arteriales. Al revisar sus apuntes, el estudiante observa que varias estructuras llegan al corazón, pero solo una sale directamente desde el ventrículo izquierdo. Además, comprende que cualquier alteración en este vaso comprometería gravemente la circulación sistémica. ¿Cuál es la estructura que nace del ventrículo izquierdo?",
