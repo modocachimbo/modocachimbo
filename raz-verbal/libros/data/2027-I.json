@@ -1941,6 +1941,7 @@
   {
     "num": "08",
     "name": "Eliminación Oraciones",
+    "teoria": "rv-eliminacion-oraciones",
     "questions": [
       {
         "text": "**LA CIENCIA**\nI. El saber científico se ha convertido en el eje principal de la cultura contemporánea.\nII. La ciencia aplicada es tecnología, la cual influye en el incremento de la riqueza de los países desarrollados.\nIII. Las ciencias de la información han variado drásticamente los mecanismos de convivencia social en las urbes contemporáneas.\nIV. La ciencia y tecnología modernas surgieron en los albores del siglo XVI.\nV. Internet es la tecnología de la información más importante de la sociedad global actual.",
@@ -1994,7 +1995,7 @@
             "text": "III"
           }
         ],
-        "correct": 2
+        "correct": 1
       },
       {
         "text": "**LA INVERSIÓN**\nI. La primera inversión de Eugenio fue comprar un triciclo con el que recorría las calles ofreciendo sus productos y haciendo ofertas según las zonas.\nII. Generalmente, adquirir un triciclo costaba un ojo de la cara.\nIII. Eugenio era un trabajador ambulante que vendía fruta en carretilla y su preocupación era tener siempre fruta fresca y variada.\nIV. En ese lapso logró reunir un pequeño capital con el que alquiló una tiendecita muy cerca del lugar donde había tenido su triciclo ambulante para instalar la venta de jugos.",
@@ -2021,7 +2022,7 @@
             "text": "IV"
           }
         ],
-        "correct": 0
+        "correct": 3
       },
       {
         "text": "**EL ANÁLISIS**\nI. El análisis al interior de las organizaciones debe considerar, en principio, el profesionalismo, la mística y lealtad de los trabajadores.\nII. La eficiencia de los empleados, debe ser tomada en cuenta.\nIII. Otra variable que se debe considerar es el estilo de conducción, el liderazgo empresarial, la eficiencia y el control de productividad.\nIV. El análisis debe enmarcarse también en las habilidades del área administrativa financiera.\nV. Se considera, asimismo, los sistemas informáticos y de apoyo para la toma de decisiones.",
@@ -2129,7 +2130,7 @@
             "text": "III"
           }
         ],
-        "correct": 0
+        "correct": 3
       },
       {
         "text": "**EL PERIODISMO**\nI. El periodismo es el conjunto de actividades relacionadas en la solución, elaboración y transmisión de información por medios de comunicación.\nII. Estos medios pueden ser: radial, televisivo y escrito.\nIII. El periodismo escrito está basado en los periódicos y revistas.\nIV. Los géneros lingüísticos son: la noticia, el reportaje, la crónica, la entrevista, el artículo.\nV. Los códigos que se utilizan en el periodismo escrito son: código visual lingüístico, código visual para-lingüístico y no lingüístico.\nVI. Las partes del periodismo escrito son: volada o título, bajada o gorro, entrada o lead y cuerpo.",

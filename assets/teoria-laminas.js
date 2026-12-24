@@ -3801,6 +3801,45 @@
     return svg(cmDefs() + orgFondo(206, '#23551F', '#0A180A', 'tx') + R(26, 24, 388, 118, 10, '#fff', ' stroke="#8B99BC" stroke-width="2"') + [[42, 66, 92, 'desgaste', '#FFE27A'], [148, 66, 94, 'deterioro', '#BDEBFF'], [256, 66, 106, 'menoscabo', '#FFC6DC']].map(function (q) { return R(q[0], q[1], q[2], 30, 5, q[4]) + T(q[0] + q[2] / 2, q[1] + 21, q[3], 17, '#1B1426'); }).join('') + D('M42 48H392M42 118H300', 0, '#C9D3EE', 5) + R(314, 106, 78, 26, 5, 'none', ' stroke="#16A82B" stroke-width="3" stroke-dasharray="6 5"') + T(353, 126, '?', 20, '#0F7A1F') + D('M88 144C100 160 130 164 150 166M196 144V152M310 144C300 160 280 164 270 166', 0, LI, 3) + piezas(212, 174, [['daño que avanza', 'r']], 16), 206, 'Desgaste, deterioro y menoscabo son la serie: daño que avanza');
   };
   // ---- fin Series y excluido ----
+  // ---- Eliminación de oraciones ----
+  var ROM = ['I', 'II', 'III', 'IV', 'V'];
+  function orac(x, y, w, r, c, tch) { return R(x, y, w, 24, 6, c || '#E9F1FF', ' stroke="#0E1024" stroke-width="1.5"') + T(x + 17, y + 17, r, 14, '#C2266F') + D('M' + (x + 36) + ' ' + (y + 12) + 'H' + (x + w - 12), 0, '#8B99BC', 4) + (tch ? D('M' + (x + 4) + ' ' + (y + 12) + 'H' + (x + w - 4), 0, '#E3222E', 3) : ''); }
+  LAM.tijeraoracion = function () {
+    return svg(cmDefs() + orgFondo(206, '#14506B', '#081C2C', 'to') + ROM.map(function (r, k) { return k === 2 ? orac(150, 24 + k * 33, 190, r, '#FF8DBB') : orac(40, 24 + k * 33, 190, r); }).join('') + D('M40 102H148', 0, LI, 3, ' stroke-dasharray="7 6"') + G('translate(388 102) scale(1.15)', C(12, -14, 9, 'none', ' stroke="#FF5A4E" stroke-width="5"') + C(12, 14, 9, 'none', ' stroke="#FF5A4E" stroke-width="5"') + D('M4 -9L-34 10M4 9L-34 -10', 0, '#E9F1FF', 5) + C(-10, 0, 3, '#1B1426')) + T(300, 170, 'esta sobra', 17, '#FF8DBB') + D('M286 154C276 142 268 136 262 130', 0, '#FF8DBB', 3.5) + punta(258, 126, 225, '#FF8DBB'), 206, 'Cinco oraciones: se corta la tercera');
+  };
+  LAM.partesoracion = function () {
+    return svg(cmDefs() + orgFondo(214, '#4A2C78', '#150C26', 'po') + T(130, 32, 'EL PERÚ', 18, '#FFD21A') + ROM.map(function (r, k) { return orac(30, 46 + k * 31, 200, r, k === 0 ? '#FF8DBB' : '#E9F1FF') + (k ? D('M234 ' + (58 + k * 31) + 'L300 136', 0, '#7BE03A', 3) : D('M234 58H308', 0, '#FF8DBB', 3, ' stroke-dasharray="6 5"')); }).join('') + E(350, 136, 56, 28, '#7BE03A', ' stroke="#235A0C" stroke-width="2.5"') + T(350, 142, 'territorio', 17, '#13322C') + piezas(356, 58, [['historia', 'f']], 16) + T(350, 188, 'tema común', 15, LI), 214, 'Cuatro oraciones hablan del territorio y una de historia');
+  };
+  LAM.temaenfoque = function () {
+    return svg(cmDefs() + orgFondo(210, '#23551F', '#0A180A', 'te') + G('translate(220 100)', D('M0 -44C22 -40 36 -8 32 16C28 40 -28 40 -32 16C-36 -8 -22 -40 0 -44Z', '#4E9A22', '#235A0C', 3) + D('M0 -32C15 -28 25 -4 22 14C19 30 -19 30 -22 14C-25 -4 -15 -28 0 -32Z', '#E6F07A') + C(0, 10, 12, '#8A5A2E', ' stroke="#5E3A18" stroke-width="2"')) + [[92, 50, 'beneficios', 'r'], [348, 50, 'historia', 'o'], [92, 152, 'cultivo', 'o'], [348, 152, 'recetas', 'o']].map(function (q) { return D('M' + (q[0] < 220 ? 184 : 256) + ' ' + (q[1] < 100 ? 84 : 116) + 'L' + (q[0] < 220 ? 146 : 296) + ' ' + q[1], 0, '#C9D3EE', 3) + piezas(q[0], q[1], [[q[2], q[3]]], 17); }).join('') + sello(92, 82, 1, 11) + T(220, 192, 'un tema, varios enfoques', 16, LI), 210, 'La palta: beneficios, historia, cultivo y recetas');
+  };
+  LAM.criterioselim = function (N) {
+    return zz3(N, 'Disociación, redundancia y contradicción', [
+      function () { return [[58, 66], [92, 100], [46, 108], [88, 58]].map(function (p) { return C(p[0], p[1], 14, '#5CCBFF', ' stroke="#0B4A72" stroke-width="2"'); }).join('') + D('M58 66L88 58L92 100L46 108L58 66L92 100M88 58L46 108', 0, '#5CCBFF', 2.5) + C(170, 82, 15, '#FF8DBB', ' stroke="#8E1C50" stroke-width="2"') + D('M112 82H148', 0, '#FF5A4E', 3, ' stroke-dasharray="4 6"') + sello(130, 82, 0, 10) + piezas(68, 151, [['mismo tema', 'd']], 13) + piezas(168, 151, [['otro', 'f']], 13); },
+      function () { return orac(24, 48, 168, 'I', '#BDEBFF') + orac(24, 96, 120, 'V', '#BDEBFF', 1) + T(108, 92, '=', 20, LI) + piezas(108, 149, [['dicen lo mismo', 'd']], 14); },
+      function () { return [50, 90, 130].map(function (x) { return D('M' + (x - 16) + ' 76H' + (x + 8), 0, LI, 6) + punta(x + 14, 76, 0, LI); }).join('') + D('M190 112H92', 0, '#FF5A4E', 6) + punta(84, 112, 180, '#FF5A4E') + piezas(58, 151, [['daña', 'r']], 14) + piezas(150, 151, [['no daña', 'f']], 14); }]);
+  };
+  LAM.dosrepetidas = function () {
+    return svg(cmDefs() + orgFondo(186, '#6B4212', '#1E1206', 'dr') + R(26, 32, 316, 38, 8, '#C9F0A0', ' stroke="#235A0C" stroke-width="2"') + T(184, 57, 'Nació en Moche, en 1910.', 18, '#13322C') + sello(376, 51, 1, 15) + R(26, 100, 190, 38, 8, '#FFC6DC', ' stroke="#8E1C50" stroke-width="2"') + T(121, 125, 'Nació en Moche.', 18, '#1B1426') + sello(250, 119, 0, 15) + D('M121 72V96', 0, '#FFD21A', 4) + T(140, 91, '=', 20, '#FFD21A') + T(220, 168, 'se queda la que da más datos', 16, LI), 186, 'Se queda la oración con más datos');
+  };
+  LAM.cadenapistas = function () {
+    function esl(x, r, c) { return R(x, 70, 74, 40, 20, c, ' stroke="#0E1024" stroke-width="2"') + T(x + 37, 96, r, 18, '#1B1426'); }
+    return svg(cmDefs() + orgFondo(186, '#14506B', '#081C2C', 'cp') + D('M60 90H300', 0, '#FFD21A', 9) + esl(24, 'I', '#BDEBFF') + esl(124, 'II', '#BDEBFF') + esl(224, 'IV', '#BDEBFF') + G('rotate(14 380 100)', esl(344, 'III', '#FF8DBB')) + T(110, 52, 'estas', 16, LI) + T(210, 52, 'por eso', 16, LI) + D('M110 58V80M210 58V80', 0, LI, 3) + T(162, 148, 'unidas por pistas', 16, '#5CCBFF') + T(372, 156, 'suelta', 16, '#FF8DBB'), 186, 'Tres oraciones encadenadas y una suelta');
+  };
+  LAM.tapaoracion = function () {
+    return svg(cmDefs() + orgFondo(206, '#6B2348', '#1D0A16', 'tp') + R(40, 20, 236, 166, 10, '#fff', ' stroke="#8B99BC" stroke-width="2"') + ROM.map(function (r, k) { var y = 42 + k * 30; return T(62, y + 5, r, 14, '#C2266F') + D('M84 ' + y + 'H' + (k % 2 ? 236 : 256), 0, k === 3 ? '#FFC6DC' : '#8B99BC', 5); }).join('') + D('M430 160H330C300 160 280 152 246 144C228 140 230 122 250 122H330C350 112 380 104 430 104Z', '#E8B88A', '#8A5A2E', 2.5) + D('M236 126C230 130 232 138 240 140', 0, '#fff', 3) + T(354, 48, '¿se entiende', 16, LI) + T(354, 68, 'sin ella?', 16, LI) + sello(354, 88, 1, 12), 206, 'Una mano tapa la oración IV para probar el texto');
+  };
+  LAM.trampaselim = function (N) {
+    return zz3(N, 'Cuatro trampas: general, particular, repite palabras, opina', [
+      function () { return C(108, 86, 46, '#5CCBFF', ' fill-opacity=".25" stroke="#5CCBFF" stroke-width="3"') + C(108, 98, 17, '#FFD21A', ' stroke="#9A5E00" stroke-width="2"') + T(108, 62, 'las aves', 15, '#5CCBFF') + ave(106, 100, .62, '#1B1426', 1) + piezas(108, 153, [['el cóndor', 'i']], 14); },
+      function () { return hojaTx(34, 44, 84, 82, 6) + lupaM(140, 78, 24) + D('M128 78H152', 0, '#C2266F', 5) + piezas(108, 151, [['solo un detalle', 'f']], 14); },
+      function () { return piezas(66, 70, [['miseria', 'r']], 15) + piezas(152, 70, [['miseria', 'r']], 15) + D('M66 88V106M152 88V106', 0, '#C9D3EE', 3) + piezas(60, 122, [['políticos', 'd']], 13) + piezas(156, 122, [['países', 'f']], 13) + T(108, 126, '≠', 20, LI) + T(108, 160, 'misma palabra, otra idea', 13, LI); },
+      function () { return hojaTx(26, 48, 66, 76, 5) + persona(174, 100, .5, -1, { f: 1, p: 'b', h: 'c', r: 'a' }) + globo(98, 38, 78, 28, 158, 82, '#fff') + T(137, 57, 'deberían', 14, '#C2266F') + piezas(58, 152, [['hechos', 'd']], 13) + piezas(158, 152, [['opinión', 'f']], 13); }]);
+  };
+  LAM.cualquieraposicion = function () {
+    return svg(cmDefs() + orgFondo(204, '#4A5A18', '#141A0A', 'cu') + [0, 1, 2].map(function (g) { var x = 24 + g * 136, m = [0, 2, 4][g]; return ROM.map(function (r, k) { return orac(x, 24 + k * 29, 120, r, k === m ? '#FF8DBB' : '#E9F1FF', k === m); }).join('') + piezas(x + 60, 184, [[['la primera', 'la del medio', 'la última'][g], 'dir'[g]]], 13); }).join(''), 204, 'Puede eliminarse la primera, la del medio o la última');
+  };
+  // ---- fin Eliminación de oraciones ----
   LAM.redes.icono = function (n) { return '<svg viewBox="-30 -30 60 60" aria-hidden="true">' + iconoRed(n, 0, 0, 1) + '</svg>'; };
   window.MCLaminas = LAM;
 })();
