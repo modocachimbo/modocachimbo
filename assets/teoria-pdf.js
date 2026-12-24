@@ -36,6 +36,17 @@
       return Promise.all(l.map(function (f) { var u = (/url\(([^)]+)\)/.exec(f) || [])[1]; return u ? aDatos(u.replace(/["']/g, '')).then(function (d) { return f.replace(/url\([^)]+\)/, 'url(' + d + ')'); }) : ''; }));
     }).then(function (l) { return l.join('\n'); });
   }
+  // Letras y estilos de KaTeX, metidos en la página, para que las fórmulas salgan igual que en la web
+  var KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/', MATE = null;
+  function letraMate() {
+    return MATE = MATE || pedir(KATEX + 'katex.min.css', 'text').then(function (css) {
+      var usa = /KaTeX_(Main-(Regular|Bold|Italic)|Math-Italic|AMS-Regular|Size[1-4]-Regular)\.woff2/;
+      return Promise.all((css.match(/@font-face\{[^}]*\}/g) || []).map(function (f) {
+        var u = (/url\((fonts\/[^)]+\.woff2)\)/.exec(f) || [])[1]; if (!u || !usa.test(u)) return '';
+        return aDatos(KATEX + u).then(function (d) { return f.replace(/src:[^;}]*/, 'src:url(' + d + ') format("woff2")'); });
+      })).then(function (l) { return l.join('\n') + '\n' + css.replace(/@font-face\{[^}]*\}/g, ''); });
+    }).catch(function () { MATE = null; return ''; });   // sin internet para la letra: quedan las fórmulas en MathML
+  }
   // Se baja todo antes de contar la descarga: si algo falla, no se descuenta
   function preparar(raiz) {
     if (REC) return REC;
@@ -184,8 +195,8 @@
     document.body.appendChild(f);
     var d = f.contentDocument, estilos = Array.prototype.map.call(document.querySelectorAll('style'), function (s) { return s.textContent; }).filter(function (t) { return t.indexOf('.lam-g') >= 0 || t.indexOf('.mcq-graf') >= 0; }).join('\n');
     d.open(); d.write('<!doctype html><html lang="es" data-modo="claro"><head><meta charset="utf-8"><base href="' + esc(location.href) + '"></head><body></body></html>'); d.close();
-    var st = d.createElement('style'); st.textContent = R.letra + (window.MCAnuncios ? MCAnuncios.CSS : '') + '\n' + estilos + '\n' + css(M); d.head.appendChild(st);
-    return Promise.all(['700', '800', '900', '1000'].map(function (w) { return d.fonts.load(w + ' 16px Nunito', 'Añ1').catch(function () {}); })).then(function () { return { f: f, d: d, st: st }; });
+    var st = d.createElement('style'); st.textContent = R.letra + (R.mate || '') + (window.MCAnuncios ? MCAnuncios.CSS : '') + '\n' + estilos + '\n' + css(M); d.head.appendChild(st);
+    return Promise.all(['700', '800', '900', '1000'].map(function (w) { return d.fonts.load(w + ' 16px Nunito', 'Añ1').catch(function () {}); }).concat(R.mate ? ['KaTeX_Main', 'KaTeX_AMS', 'KaTeX_Size1', 'KaTeX_Size2', 'KaTeX_Size3', 'KaTeX_Size4', 'italic KaTeX_Math', 'bold KaTeX_Main', 'italic KaTeX_Main'].map(function (l) { return d.fonts.load(l.replace(/(italic |bold )?(.+)/, '$116px $2')).catch(function () {}); }) : [])).then(function () { return { f: f, d: d, st: st }; });
   }
   function armar(doc, op, info, R, M, A) {
     var Z = M.z, W = (AW - 2 * M.lado) / Z, HH = (AH - 134) / Z, G = 10, d = A.d;
@@ -210,7 +221,7 @@
       mate(e); almacen.appendChild(e); return e;
     }
     function mate(e) {
-      if (window.renderMathInElement && /\$/.test(e.textContent)) { try { renderMathInElement(e, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, output: 'mathml' }); } catch (x) {} }
+      if (window.renderMathInElement && /\$/.test(e.textContent)) { try { renderMathInElement(e, MCKatex(R.mate ? 'html' : 'mathml')); } catch (x) {} }
     }
     function alto(e) { return e.getBoundingClientRect().height / Z; }
     function aire(e) { if (window.MCAireMarcas) MCAireMarcas(e); }   // separa los subrayados que quedan uno sobre otro (teoria.html)
@@ -381,7 +392,8 @@
     op = Object.assign({}, op); var modelo = +op.modelo || 1; op.modelo = modelo;
     var ios = /iP(hone|ad|od)|Macintosh.*Version\/.*Safari/.test(navigator.userAgent || ''), A;
     var M = modelo === 3 ? MEDIDA.a4 : MEDIDA.media;
-    return preparar(raiz).then(function (R) {
+    return Promise.all([preparar(raiz), /\$/.test(JSON.stringify([doc.partes, doc.practica])) ? letraMate() : '']).then(function (rr) {
+      var R = rr[0]; R.mate = rr[1];
       return Promise.resolve(window.MCAnuncios ? null : js(raiz + 'assets/teoria-anuncios.js?v=3').then(function () { return js(raiz + 'assets/teoria-anuncios-curso.js?v=1'); })).then(function () {
         var l = op.anuncios || MCAnuncios.turno(3, !!doc.reto, !op.regalo, String(doc.ref || '').split('/')[0]); return MCAnuncios.fotos(l, raiz, aDatos).then(function () { return l; });
       }).then(function (an) { return lienzo(R, M).then(function (l) { l.anuncios = an; return l; }); }).then(function (l) { A = l; armar(doc, op, info, R, M, A); });

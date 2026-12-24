@@ -13,7 +13,9 @@
    POR QUÉ: explicación que se muestra al final de la parte
    [TEMA] Nombre              → las partes siguientes son de otro tema (barra de otro color)
    [CONCEPTO] Título          → párrafos; «- » viñeta, «-- » sub-viñeta; **negrita**, ==resaltado==, _cursiva_, $fórmula$
-   [FÓRMULA] $E = \rho g V$   → la línea de abajo es la nota
+   [FÓRMULA] $E = \rho g V$   → debajo, una por línea: $símbolo$ | qué es | unidad  (tabla «Donde»); una línea sin | es la nota.
+     Título propio: [FÓRMULA: Empuje] $…$ · Más fórmulas del mismo grupo: otra línea que empiece con $…$, con « > cuándo se usa» si hace falta
+     Color por letra (igual en la fórmula y en «Donde»): \va{F} \vb{m} \vc{a} … hasta \vf · Química: $\ce{2H2 + O2 -> 2H2O}$ (mhchem) · Valor absoluto: \lvert x \rvert (el | separa columnas)
    [TARJETAS] Título          → una por línea: Nombre | detalle
    [ÁRBOL] Raíz               → una rama por línea: Nombre | detalle
    [PASOS] Título             → un paso por línea
@@ -77,6 +79,7 @@
     'ana-excretor': { v: 1, n: ['viasuri', 'rinoncorte', 'vejigacorte', 'nefrona', 'pasosorina', 'yuxta', 'raas', 'adhagua'] },
     'ana-reproductor': { v: 1, n: ['mascul', 'testiculo', 'celtest', 'femen', 'ovarioc', 'ciclomen', 'viajecig', 'placenta'] },
     'ana-endocrino': { v: 1, n: ['glandendo', 'mecanismo', 'hipofisis', 'tiroides', 'retroneg', 'suprarren', 'islote', 'glucosahor'] },
+    'qui-materia-atomo': { v: 1, n: ['clasmateria', 'separa', 'estadosmat', 'cambiosest', 'curvacal', 'modelosat', 'laminaoro', 'nucleido', 'ionforma', 'isotopos', 'ondapartes', 'espectro', 'saltoelec'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); });
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
@@ -147,7 +150,15 @@
       var f = b.resto, resto = L.slice();
       if (!f) { while (resto.length && !resto[0].trim()) resto.shift(); f = (resto.shift() || '').trim(); }
       if (!f) errores.push('[FÓRMULA] vacía (línea ' + n + ')');
-      return { tipo: t, f: f, nota: parrafos(resto).join(' ') };
+      var FS = [], donde = [], notas = [], suma = function (l) { var c = l.split(/\s+>\s+/); FS.push({ f: c[0].trim(), d: c.slice(1).join(' > ').trim() }); };
+      if (f) suma(f);
+      resto.forEach(function (l) {
+        var s = l.trim();
+        if (s.charAt(0) === '$' && s.indexOf('|') > 0) { var c = s.split('|').map(function (x) { return x.trim(); }); donde.push({ s: c[0], q: c[1] || '', u: c[2] || '' }); }
+        else if (s.charAt(0) === '$') suma(s);
+        else notas.push(l);
+      });
+      return { tipo: t, titulo: (b.arg || '').trim(), f: f, formulas: FS, donde: donde, nota: parrafos(notas).join(' ') };
     }
     if (t === 'tarjetas' || t === 'arbol' || t === 'pasos') {
       var it = items(L);
