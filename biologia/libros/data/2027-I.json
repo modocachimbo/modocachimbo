@@ -1387,6 +1387,7 @@
   {
     "num": "06",
     "name": "Ciclo Celular",
+    "teoria": "bio-ciclo-celular",
     "questions": [
       {
         "text": "Antes de que una célula somática entre en mitosis, debe asegurar que su material genético esté completamente duplicado para evitar anomalías cromosómicas en las células hijas. Esta replicación ocurre en un periodo específico del ciclo.\n¿Durante qué fase del ciclo celular se lleva a cabo la replicación del ADN?",
