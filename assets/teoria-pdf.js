@@ -106,7 +106,7 @@
   var TINTA = { '#C6E000': '#5C6B00', '#FFD86B': '#8F6200', '#8FDBFF': '#0A5C96', '#FF9CA6': '#B3202F', '#D9BFFF': '#6B2FB3', '#FFC87A': '#A65400' };
   var PAPEL = {   // célula eucariota: fondos de citoplasma, agua y ampliaciones, en claro para no gastar tinta
     '#123A5C': '#E3F2FC', '#1E1838': '#F4F0FB', '#3A2608': '#FFF4DC', '#234F2E': '#E4F3DC', '#1B3B22': '#E4F3DC', '#33663A': '#E4F3DC', 'url(#euC)': '#E4F3DC', '#2A1208': '#FFF3EA', '#5A3A1C': '#FFE3CB', 'url(#euMi)': '#FBD9C4',
-    '#123018': '#F1FAEA', '#0F4020': '#CFEBBE', 'url(#euKi)': '#D6EDC4', '#1C1740': '#F1EEFB', '#3E2478': '#E6DAF9', '#4A2A5A': '#F3E6FA'
+    '#123018': '#F1FAEA', '#0F4020': '#CFEBBE', 'url(#euKi)': '#D6EDC4', '#1C1740': '#F1EEFB', '#3E2478': '#E6DAF9', '#4A2A5A': '#F3E6FA', '#0E3C5E': '#CDE9FA', '#123A1C': '#DFF3D2', '#4A2402': '#FFE3CB', '#0A0D21': '#C9D3EE'
   };
   function cada(el, q, f) { Array.prototype.forEach.call(el.querySelectorAll(q), f); }
   function aclarar(s) {
@@ -210,17 +210,18 @@
       if (window.renderMathInElement && /\$/.test(e.textContent)) { try { renderMathInElement(e, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, output: 'mathml' }); } catch (x) {} }
     }
     function alto(e) { return e.getBoundingClientRect().height / Z; }
+    function aire(e) { if (window.MCAireMarcas) MCAireMarcas(e); }   // separa los subrayados que quedan uno sobre otro (teoria.html)
     // Alto de una pieza a escala s; se mide una sola vez (medir es lo lento)
     function medir(p, s, todo, w) {
       var c = s.toFixed(2) + todo; if (p.alto[c]) return p.alto[c];
-      p.e.style.zoom = s; p.e.style.width = w / s + 'px'; return p.alto[c] = alto(p.e);
+      p.e.style.zoom = s; p.e.style.width = w / s + 'px'; aire(p.e); return p.alto[c] = alto(p.e);
     }
     // Acomoda las piezas de una página a escala s y devuelve hasta dónde llegan (con «pone» las deja en su sitio). Las chicas van de dos en dos.
     function acomodar(ps, s, g, pone) {
       var y = [0, 0];
       ps.forEach(function (p, i) {
         var sig = ps[i + 1], todo = p.todo || (y[0] === y[1] && !(sig && !sig.todo)), w = todo ? W : (W - G) / 2, k = todo || y[0] <= y[1] ? 0 : 1, yy = todo ? Math.max(y[0], y[1]) : y[k], e = p.e.style, b = yy + medir(p, s, todo, w) + (g || G);
-        if (pone) { e.zoom = s; e.width = w / s + 'px'; e.top = yy / s + 'px'; e.left = (k ? (W + G) / 2 / s : 0) + 'px'; }
+        if (pone) { e.zoom = s; e.width = w / s + 'px'; e.top = yy / s + 'px'; e.left = (k ? (W + G) / 2 / s : 0) + 'px'; aire(p.e); }
         if (todo) y = [b, b]; else y[k] = b;
       });
       return Math.max(y[0], y[1]) - (g || G);
