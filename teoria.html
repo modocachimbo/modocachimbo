@@ -537,6 +537,7 @@ html[data-modo="claro"] .abi{background:#FFF9EF;border-color:#F5DDB4;border-bott
 .ops i{flex:none;min-width:26px;height:26px;padding:0 6px;border-radius:8px;background:var(--azul);color:#fff;display:grid;place-items:center;font:1000 13px Nunito}
 .ops2{display:grid;gap:0 12px;grid-template-columns:repeat(2,minmax(0,1fr))}.ops2 .ops{align-content:start}.ejr-q2{margin-top:10px;font-size:16px;font-weight:900;line-height:1.45}
 @media(max-width:640px){.ops{grid-template-columns:repeat(var(--m,1),minmax(0,1fr))}.ops li{font-size:15px;padding:8px 9px;gap:8px}.ops2{grid-template-columns:1fr}}
+.ops.dat{gap:6px;margin:2px 0 12px}.ops.dat li,html[data-modo="claro"] .ops.dat li{background:none;border:0;padding:2px 0;font-size:16px;align-items:flex-start}.ops.dat i{background:none;border:2px solid var(--azul);color:var(--azul);height:24px;min-width:28px}html[data-modo="claro"] .ops.dat i{color:#0A6FB0}.check .ejr-q2{margin:0 0 12px}
 html[data-modo="claro"] .ops li{background:#fff;border-color:#CFE6F7;color:#13322C}
 .ejr-p{display:grid;gap:8px;margin-top:10px}.ejr-p>div{display:flex;gap:10px;align-items:flex-start;animation:sube .3s ease}
 .ejr-p i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font:1000 13px Nunito}
@@ -629,7 +630,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   window.MCAireMarcas = aireMarcas;
   function tx(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/(^|[\s(«>])_([A-Za-zÁ-ú][^_\n$]*?)_(?=[\s,.;:)»<|?]|$)/g, '$1<cite>$2</cite>').replace(/\n/g, '<br>'); }
   // Enunciado con claves en la misma línea (A) … B) …, I. … II. …, 1) … 2) …): cada clave va debajo, en su cuadro
-  var MARCAS = [['A)', 'B)', 'C)', 'D)', 'E)'], ['I.', 'II.', 'III.', 'IV.', 'V.'], ['1)', '2)', '3)', '4)', '5)'], ['A.', 'B.', 'C.', 'D.', 'E.']];
+  var MARCAS = [['A)', 'B)', 'C)', 'D)', 'E)'], ['I.', 'II.', 'III.', 'IV.', 'V.'], ['1)', '2)', '3)', '4)', '5)'], ['A.', 'B.', 'C.', 'D.', 'E.'], ['a.', 'b.', 'c.', 'd.', 'e.']];
   function partirClaves(s) {
     var mejor = null;
     MARCAS.forEach(function (ms) {
@@ -641,12 +642,12 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       }
       if (pos.length > 2 && (!mejor || pos[0] < mejor.pos[0])) mejor = { ms: ms, pos: pos };
     });
-    if (!mejor) return null;
+    if (!mejor || /\/$/.test(s.slice(0, mejor.pos[0]).trim())) return null;   // con « / » el autor ya puso los saltos
     var r = { antes: s.slice(0, mejor.pos[0]).trim(), claves: [], despues: '' };
     mejor.pos.forEach(function (i, k) {
       var x = s.slice(i + mejor.ms[k].length, k + 1 < mejor.pos.length ? mejor.pos[k + 1] : s.length).trim();
       if (k === mejor.pos.length - 1) {
-        var c = x.match(/^(.*?)(?: \/ (?=(?:A|I)\. )|[,;]? (?=¿))(.*)$/);
+        var c = x.match(/^(.*?)(?: \/ (?=(?:A|I|a)\. )| con (?=a\. )|[,;]? (?=¿)| (?=Son (?:correctas|ciertas|verdaderas)|Se elimina:?$|Di qué ))(.*)$/);
         if (c) { x = c[1]; r.despues = c[2]; }
       }
       r.claves.push([mejor.ms[k].replace(/[.)]$/, ''), x.replace(/[,;]$/, '')]);
@@ -654,17 +655,26 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (!r.claves.every(function (c) { return /\.$/.test(c[1]); })) r.claves.forEach(function (c) { c[1] = c[1].replace(/\.$/, ''); });
     return r;
   }
-  function enunciadoHtml(s) {
-    var p = partirClaves(s);
-    if (!p) return '<div class="ejr-q">' + tx(s) + '</div>';
+  function enunciadoHtml(s, pregunta) {   // pregunta: en las de práctica son datos para leer, no botones
+    var p = /<img|<svg/.test(s) ? null : partirClaves(s), Q = pregunta ? 'q' : 'ejr-q';
+    if (!p) return '<div class="' + Q + '">' + tx(s).replace(/ \/ /g, pregunta ? '<br>' : ' / ') + '</div>';
     var lista = function (l) {
       var m = Math.max.apply(null, l.map(function (x) { return x[1].replace(/[_*=]/g, '').length; }));
-      return '<ul class="ops" style="--n:' + (m > 34 ? 1 : m > 18 || l.length === 4 ? 2 : 3) + ';--m:' + (m > 11 ? 1 : 2) + '">' + l.map(function (x) { return '<li><i>' + x[0] + '</i><span>' + tx(x[1]) + '</span></li>'; }).join('') + '</ul>';
+      return '<ul class="ops' + (pregunta ? ' dat' : '') + '" style="--n:' + (m > 34 ? 1 : m > 18 || l.length === 4 ? 2 : 3) + ';--m:' + (m > 11 ? 1 : 2) + '">' + l.map(function (x) { return '<li><i>' + x[0] + '</i><span>' + tx(x[1]) + '</span></li>'; }).join('') + '</ul>';
     };
-    var q = p.antes ? '<div class="ejr-q">' + tx(p.antes.replace(/^([^ :]+):$/, '$1')) + '</div>' : '';
+    var q = p.antes ? '<div class="' + Q + '">' + tx(p.antes.replace(/^([^ :]+):$/, '$1')) + '</div>' : '';
     var p2 = p.despues && partirClaves(p.despues);
     if (p2 && !p2.antes) return q + '<div class="ops2">' + [p, p2].map(function (x) { return lista(x.claves).replace(/--n:\d/, '--n:1').replace(/--m:\d/, '--m:1'); }).join('') + '</div>';
     return q + lista(p.claves) + (p.despues ? '<p class="ejr-q2">' + tx(p.despues) + '</p>' : '');
+  }
+  // Lo mismo en el PDF: una línea por dato
+  function preguntaLineas(s) {
+    var p = partirClaves(s);
+    if (!p) return tx(s).replace(/ \/ /g, '<br>');
+    var l = p.antes ? [tx(p.antes)] : [];
+    p.claves.forEach(function (c) { l.push(c[0] + (/^\d/.test(c[0]) ? ') ' : '. ') + tx(c[1])); });
+    if (p.despues) l.push(preguntaLineas(p.despues));
+    return l.join('<br>');
   }
   // «regla > oración»: la oración de ejemplo va debajo, en su propia línea
   function conEj(s) { var q = s.split(' > '); return q[1] ? '<span class="cej">' + tx(q[0].trim()) + '<em class="ejm">' + tx(q[1].trim()) + '</em></span>' : tx(s); }
@@ -1045,7 +1055,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (b.tipo === 'ejemplo') return '<div class="blk ejr">' + et(n, 'Ejemplo resuelto') + enunciadoHtml(b.enunciado) + '<div class="ejr-p">' + b.pasos.map(function (x, k) { return '<div class="oculto"><i>' + (k + 1) + '</i><span>' + tx(x.t) + (x.d ? '<b>' + tx(x.d) + '</b>' : '') + '</span></div>'; }).join('') + '</div><div class="ejr-r oculto">Respuesta: <b>' + tx(b.respuesta) + '</b></div><button class="ejr-b" data-paso>Ver paso 1</button></div>';
     if (b.tipo === 'abierta') {
       var ck = 'mc-abierta:' + COD + ':' + b.pregunta.slice(0, 60), gu = ''; try { gu = localStorage.getItem(ck) || ''; } catch (e) {}
-      return '<div class="blk abi">' + et(n, 'Pregunta abierta') + '<div class="ejr-q">' + tx(b.pregunta) + '</div>' + (b.pista ? '<p class="abi-p"><b>Pista:</b> ' + tx(b.pista) + '</p>' : '') +
+      return '<div class="blk abi">' + et(n, 'Pregunta abierta') + enunciadoHtml(b.pregunta) + (b.pista ? '<p class="abi-p"><b>Pista:</b> ' + tx(b.pista) + '</p>' : '') +
         '<label class="abi-l">Tu respuesta<textarea data-abi="' + esc(ck) + '" maxlength="1500" placeholder="Escribe aquí con tus palabras…">' + esc(gu) + '</textarea></label><div class="abi-n" aria-live="polite">Se guarda solo en este equipo.</div>' +
         '<div class="ejr-r abi-r oculto"><b>Respuesta modelo</b><p>' + tx(b.respuesta) + '</p></div><div class="abi-c oculto"><b>Marca lo que tu respuesta sí tiene</b>' + b.debe.map(function (x) { return '<label><input type="checkbox"><span>' + tx(x) + '</span></label>'; }).join('') + '</div><button class="ejr-b" data-abierta>Comparar mi respuesta</button></div>';
     }
@@ -1105,7 +1115,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   function pregHTML(Q) {
     var x = Q[QK];
     return '<div class="q-cab"><b>Pregunta ' + (QK + 1) + ' de ' + Q.length + '</b>' + puntosQ(Q) + '</div><div class="blk ver q1' + (x.nv ? ' nv-' + x.nv : '') + '">' + et('?', x.et) +
-      '<div class="check"><img src="' + buho('pensativo') + '" alt=""><div><div class="q">' + tx(x.q).replace(/ \/ /g, '<br>') + '</div><div class="q-ops' + (x.vf ? ' vf2' : '') + '">' +
+      '<div class="check"><img src="' + buho('pensativo') + '" alt=""><div>' + enunciadoHtml(x.q, true) + '<div class="q-ops' + (x.vf ? ' vf2' : '') + '">' +
       x.op.map(function (o, k) { return '<button class="op" data-k="' + k + '"><span class="l">' + (x.vf ? 'VF'[k] : LET[k]) + '</span>' + tx(o) + '</button>'; }).join('') + '</div></div></div><div class="fb" aria-live="polite"></div></div>';
   }
   function resumenQ(Q) {
@@ -1143,7 +1153,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     var cortas = []; P.forEach(function (p) { p.bloques.forEach(function (b) { if (b.tipo === 'check' && b.pregunta.length < 130 && !/\$|<|_|\d\. /.test(b.pregunta + b.opciones.join(' ')) && b.opciones.join('').length < 110) cortas.push({ q: b.pregunta, op: b.opciones, fuente: b.fuente || '' }); }); });
     var deExamen = cortas.filter(function (x) { return x.fuente; }); if (deExamen.length) cortas = deExamen;
     // Preguntas de práctica: llenan el espacio que sobra en las páginas del PDF
-    var practica = []; P.forEach(function (p, i) { preguntas(p).forEach(function (x) { if (!x.vf && !/<img|<svg/.test(x.q)) practica.push({ p: i, t: x.q, q: tx(x.q).replace(/ \/ /g, '<br>'), op: x.op.map(tx), ok: x.ok, et: /examen/.test(x.et) ? x.et.replace('Pregunta de examen · ', '') : '' }); }); });
+    var practica = []; P.forEach(function (p, i) { preguntas(p).forEach(function (x) { if (!x.vf && !/<img|<svg/.test(x.q)) practica.push({ p: i, t: x.q, q: preguntaLineas(x.q), op: x.op.map(tx), ok: x.ok, et: /examen/.test(x.et) ? x.et.replace('Pregunta de examen · ', '') : '' }); }); });
     return { practica: practica, reto: cortas[Math.floor(Math.random() * cortas.length)] || null, titulo: D.titulo, ref: CURSO + '/teoria/' + COD, url: url,
       partes: P.map(function (p) { return { titulo: p.titulo, ti: p.ti || 0, tema: p.tema || '', bloques: unidades(Object.assign({}, p, { bloques: p.bloques.filter(function (b) { return ['caso', 'laboratorio'].indexOf(b.tipo) < 0; }) })).map(function (u) { return u.html; }) }; }) };
   }
