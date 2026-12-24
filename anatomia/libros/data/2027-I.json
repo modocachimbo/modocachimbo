@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Tejido epitelial y conectivo",
+    "teoria": "ana-epitelial-conectivo",
     "questions": [
       {
         "text": "En el laboratorio de histología, se analiza una glándula sudorípara cuyos conductos poseen varias capas de células cúbicas. Estas estructuras ayudan al transporte de secreciones hacia la superficie de la piel para regular la temperatura corporal humana. ¿Qué tipo de epitelio poseen estos conductos?",
@@ -278,6 +279,7 @@
   {
     "num": "02",
     "name": "Tejido muscular y nervioso",
+    "teoria": "ana-muscular-nervioso",
     "questions": [
       {
         "text": "Durante una clase de anatomía, se explica que el tejido muscular posee la capacidad de responder a estímulos nerviosos produciendo contracciones. Gracias a esta propiedad, el cuerpo puede generar movimiento y mantener funciones vitales importantes diariamente. ¿Qué propiedad presenta el tejido muscular?",
@@ -554,6 +556,7 @@
   {
     "num": "03",
     "name": "Tejido óseo",
+    "teoria": "ana-oseo",
     "questions": [
       {
         "text": "Durante un partido de fútbol, un joven de 18 años sufre una caída violenta que le provoca una fractura en la diáfisis del fémur. El médico traumatólogo le explica que, a pesar de la gravedad, el hueso logrará repararse gracias a una fina capa de tejido conectivo denso que recubre la superficie externa del hueso, la cual contiene células potencialmente osteogénicas. ¿A qué estructura anatómica se refiere el especialista?",
@@ -830,6 +833,7 @@
   {
     "num": "04",
     "name": "Tejido Sanguíneo",
+    "teoria": "ana-sangre",
     "questions": [
       {
         "text": "Un paciente de 45 años acude a consulta médica manifestando fatiga extrema, palidez y dificultad para respirar al realizar esfuerzos leves. El hemograma revela una concentración de hemoglobina notablemente inferior a los rangos normales. El médico le explica que sus células no están recibiendo el aporte de oxígeno necesario para realizar la respiración celular. ¿Qué componente celular de la sangre se encuentra directamente afectado en su función?",
@@ -1106,6 +1110,7 @@
   {
     "num": "05",
     "name": "Sistema Cardiovascular",
+    "teoria": "ana-cardiovascular",
     "questions": [
       {
         "text": "Un estudiante de medicina de 19 años participa en una práctica de disección anatómica en la universidad. Durante la exposición del corazón, el docente pregunta qué gran vaso sanguíneo nace directamente del ventrículo izquierdo y distribuye sangre oxigenada hacia todo el organismo. El alumno recuerda que este vaso es el de mayor calibre del cuerpo humano y posee un cayado importante con varias ramas arteriales. Al revisar sus apuntes, el estudiante observa que varias estructuras llegan al corazón, pero solo una sale directamente desde el ventrículo izquierdo. Además, comprende que cualquier alteración en este vaso comprometería gravemente la circulación sistémica. ¿Cuál es la estructura que nace del ventrículo izquierdo?",
@@ -1382,6 +1387,7 @@
   {
     "num": "06",
     "name": "Sistema Respiratorio",
+    "teoria": "ana-respiratorio",
     "questions": [
       {
         "text": "Durante una práctica de anatomía, un grupo de estudiantes revisa una maqueta de la laringe para su examen parcial. Cada alumno menciona una característica anatómica distinta mientras el docente escucha atentamente las intervenciones. Uno de ellos comete un error conceptual relacionado con la función de la laringe y las vías respiratorias. El profesor decide convertir el momento en una pregunta evaluativa tipo DECO para reforzar el aprendizaje. Los estudiantes deben identificar cuál afirmación es incorrecta para evitar confusiones en el examen final. ¿Cuál de las siguientes afirmaciones NO es correcta sobre la laringe?",
@@ -1658,6 +1664,7 @@
   {
     "num": "07",
     "name": "Sistema Digestivo",
+    "teoria": "ana-digestivo",
     "questions": [
       {
         "text": "El hígado consta de dos lóbulos principales, los cuales están formados por 8 segmentos. El conducto hepático común transporta la bilis producida por las células hepáticas hacia la vesícula biliar y el duodeno (la primera parte del intestino delgado). La bilis es un líquido de color amarillo claro o naranja. Indique Ud. la función de la bilis durante la digestión:",
@@ -1934,6 +1941,7 @@
   {
     "num": "08",
     "name": "Sistema Excretor",
+    "teoria": "ana-excretor",
     "questions": [
       {
         "text": "Cálculos renales, son formaciones de minerales y sales cristalizadas que se agrupan en el riñón. Pueden causar un dolor intenso al intentar ser expulsados por las vías urinarias. Mientras que las Células encargadas de la formación de la eritropoyetina y trombopoyetina en los riñones son:",
@@ -2210,6 +2218,7 @@
   {
     "num": "09",
     "name": "Sistema Reproductor",
+    "teoria": "ana-reproductor",
     "questions": [
       {
         "text": "Una mujer de 26 años acude a su consulta ginecológica tras enterarse de que está embarazada mediante una prueba de subunidad beta-HCG. El médico le explica pacientemente en un gráfico que el óvulo y el espermatozoide se unieron con éxito tras el coito en la porción más ancha y con pliegues de la trompa de Falopio. ¿En qué segmento específico de la trompa ocurrió este proceso biológico de fecundación?",
@@ -2486,6 +2495,7 @@
   {
     "num": "10",
     "name": "Sistema Endocrino",
+    "teoria": "ana-endocrino",
     "questions": [
       {
         "text": "Una mujer de 42 años acude a consulta por debilidad, estreñimiento crónico, aumento de peso y la aparición de un engrosamiento de la piel de la cara y extremidades conocido como mixedema. Los exámenes inmunológicos detectan anticuerpos contra la enzima peroxidasa tiroidea (anti-TPO), confirmando una destrucción autoinmune progresiva del tejido folicular tiroideo (enfermedad de Hashimoto). Como mecanismo de compensación ante la caída de $T_3$ y $T_4$, ¿qué hormona hipofisaria se encontrará patológicamente elevada en la analítica de esta paciente?",

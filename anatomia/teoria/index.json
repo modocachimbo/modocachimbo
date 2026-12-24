@@ -1,0 +1,62 @@
+[
+  {
+    "codigo": "ana-epitelial-conectivo",
+    "titulo": "Tejido epitelial y conectivo",
+    "partes": 4,
+    "actualizado": "2026-12-24T04:51:37.165Z"
+  },
+  {
+    "codigo": "ana-muscular-nervioso",
+    "titulo": "Tejido muscular y nervioso",
+    "partes": 4,
+    "actualizado": "2026-12-24T04:55:16.021Z"
+  },
+  {
+    "codigo": "ana-oseo",
+    "titulo": "Tejido óseo",
+    "partes": 4,
+    "actualizado": "2026-12-24T04:59:53.177Z"
+  },
+  {
+    "codigo": "ana-sangre",
+    "titulo": "Tejido sanguíneo",
+    "partes": 4,
+    "actualizado": "2026-12-24T05:05:56.191Z"
+  },
+  {
+    "codigo": "ana-cardiovascular",
+    "titulo": "Sistema cardiovascular",
+    "partes": 3,
+    "actualizado": "2026-12-24T05:08:14.967Z"
+  },
+  {
+    "codigo": "ana-respiratorio",
+    "titulo": "Sistema respiratorio",
+    "partes": 3,
+    "actualizado": "2026-12-24T05:10:45.545Z"
+  },
+  {
+    "codigo": "ana-digestivo",
+    "titulo": "Sistema digestivo",
+    "partes": 3,
+    "actualizado": "2026-12-24T05:11:15.092Z"
+  },
+  {
+    "codigo": "ana-excretor",
+    "titulo": "Sistema excretor",
+    "partes": 3,
+    "actualizado": "2026-12-24T05:16:26.223Z"
+  },
+  {
+    "codigo": "ana-reproductor",
+    "titulo": "Sistema reproductor",
+    "partes": 3,
+    "actualizado": "2026-12-24T05:17:00.837Z"
+  },
+  {
+    "codigo": "ana-endocrino",
+    "titulo": "Sistema endocrino",
+    "partes": 3,
+    "actualizado": "2026-12-24T05:19:48.251Z"
+  }
+]
