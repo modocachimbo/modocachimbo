@@ -2496,6 +2496,7 @@
   {
     "num": "10",
     "name": "Literatura Peruana III",
+    "teoria": "lit-peruana-3",
     "questions": [
       {
         "text": "¿Cuál de las siguientes afirmaciones es verdadera?",
