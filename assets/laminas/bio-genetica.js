@@ -145,7 +145,7 @@
     const g = ['AB', 'Ab', 'aB', 'ab'], cg = ['#E0A81A', '#E5832E', '#62B530', '#35A878'], X = 88, Y = 168, c = 72;
     const ga = (x, y, i) => R(x - 20, y - 14, 40, 28, 14, cg[i], ' stroke="#fff" stroke-width="2"') + T(x, y + 6, g[i] + '  ', 16, '#fff');
     s += g.map((t, i) => ga(X + c * (i + .5), Y - 22, i) + ga(X - 26, Y + c * (i + .5), i)).join('');
-    s += [0, 1, 2, 3].map(f => [0, 1, 2, 3].map(q => { const a = g[f][0] + g[q][0], b = g[f][1] + g[q][1], A = /A/.test(a), B = /B/.test(b), or = z => z.split('').sort().join('').replace(/^([a-z])([A-Z])$/, '$2$1'), x = X + q * c, y = Y + f * c; return R(x, y, c, c, 0, A && B ? '#4A3A08' : A ? '#4A2402' : B ? '#1C4A10' : '#0E3A2A', ' stroke="#8B84B3" stroke-width="1.4"') + arv(x + c / 2, y + 29, 17, A, B) + T(x + c / 2, y + 64, or(a) + or(b), 13, '#fff'); }).join('')).join('');
+    s += [0, 1, 2, 3].map(f => [0, 1, 2, 3].map(q => { const a = g[f][0] + g[q][0], b = g[f][1] + g[q][1], A = /A/.test(a), B = /B/.test(b), or = z => z.split('').sort().join('').replace(/^([a-z])([A-Z])$/, '$2$1'), x = X + q * c, y = Y + f * c; return R(x, y, c, c, 0, A && B ? '#4A3A08' : A ? '#4A2402' : B ? '#1C4A10' : '#0E3A2A', ' stroke="#8B84B3" stroke-width="1.4"') + arv(x + c / 2, y + 27, 17, A, B) + T(x + c / 2, y + 65, or(a) + or(b), 16, '#fff'); }).join('')).join('');
     s += g.map((t, i) => meFl(`M${X + c * (i + .5)} ${Y - 22}V${Y + c * (i + .5)}`, C(0, 0, 8, '#fff', ' fill-opacity=".6"'), 3.2, i * .6)).join('');
     s += [[1, 1, '9'], [1, 0, '3'], [0, 1, '3'], [0, 0, '1']].map((q, i) => arv(62 + i * 98, 550, 17, q[0], q[1]) + T(88 + i * 98, 559, q[2] + '    ', 24, ['#C6E000', '#FFB347', '#B98CFF', VE][i], 'start') + (i < 3 ? T(122 + i * 98, 556, ':', 22, '#fff') : '')).join('');
     return recorta(svg(s + '</g>' + L(N, 0, 124, 16, 84, 44) + L(N, 1, 404, 26, 354, 44) + L(N, 2, 54, 118 + U, 106, 138 + U) + L(N, 3, 74, 508 + U, 68, 534 + U) + L(N, 4, 150, 478 + U, 158, 534 + U) + L(N, 5, 312, 508 + U, 264, 536 + U) + L(N, 6, 366, 478 + U, 358, 534 + U), H, 'Segunda ley de Mendel: AABB por aabb da AaBb; cuadro de 16 casillas, 9 a 3 a 3 a 1'));
@@ -174,11 +174,11 @@
   // ejemplo resuelto: BbRr × bbrr
   LAM.figconejos = function () {
     const c = 96, X = 50, Y = 176, g = [['BR', '#4B4B66'], ['Br', '#2F6FA8'], ['bR', '#9A5E30'], ['br', '#B8860B']];
-    let s = R(0, 0, 440, 300, 14, NOCHE) + D('M14 0H426A14 14 0 0 1 440 14V136H0V14A14 14 0 0 1 14 0Z', '#123018') + conejo(136, 62, .98, 1, 1) + T(220, 72, '×', 28, '#fff') + conejo(304, 62, .98, 0, 0) + T(136, 124, 'BbRr', 16, '#FFE066') + T(304, 124, 'bbrr', 16, '#FFE066');
-    s += T(136 - 78, 58, 'negro', 14, '#fff') + T(136 - 78, 76, 'rizado', 14, '#fff') + T(304 + 74, 58, 'marrón', 14, '#fff') + T(304 + 74, 76, 'liso', 14, '#fff');
-    s += cuadro(X, Y, c, g, [['br', '#B8860B']], [[1, 1, 'BbRr'], [1, 0, 'Bbrr'], [0, 1, 'bbRr'], [0, 0, 'bbrr']].map(q => [conejo(0, 5, .72, q[0], q[1]), q[2], q[0] ? '#3A3A56' : '#4A2E14']));
-    s += ['negro rizado', 'negro liso', 'marrón rizado', 'marrón liso'].map((t, i) => T(X + c * (i + .5), 290, t, 13, '#fff')).join('');
-    return svg(s, 300, 'Cruce BbRr por bbrr en conejos: 1 de 4 crías es negra y lisa');
+    let s = R(0, 0, 440, 324, 14, NOCHE) + D('M14 0H426A14 14 0 0 1 440 14V136H0V14A14 14 0 0 1 14 0Z', '#123018') + conejo(136, 62, .98, 1, 1) + T(220, 72, '×', 28, '#fff') + conejo(304, 62, .98, 0, 0) + T(136, 124, 'BbRr', 16, '#FFE066') + T(304, 124, 'bbrr', 16, '#FFE066');
+    s += [[56, 'negro', 'rizado'], [382, 'marrón', 'liso']].map(q => T(q[0], 58, q[1], 18, '#fff') + T(q[0], 80, q[2], 18, '#fff')).join('');
+    s += cuadro(X, Y, c, g, [['br', '#B8860B']], [[1, 1, 'BbRr'], [1, 0, 'Bbrr'], [0, 1, 'bbRr'], [0, 0, 'bbrr']].map(q => [conejo(0, 5, .72, q[0], q[1]), q[2], q[0] ? '#3A3A56' : '#4A2E14']), 17);
+    s += [['negro', 'rizado'], ['negro', 'liso'], ['marrón', 'rizado'], ['marrón', 'liso']].map((t, i) => T(X + c * (i + .5), 292, t[0], 17, '#fff') + T(X + c * (i + .5), 312, t[1], 17, '#fff')).join('');
+    return svg(s, 324, 'Cruce BbRr por bbrr en conejos: 1 de 4 crías es negra y lisa');
   };
 
   LAM.domincompleta = N => puras(N, { f1: '#123018', f2: NOCHE, d: (k, z) => flor(0, 0, z, ['#E03048', '#FF9EC0', '#fff'][k], ['#6A0A17', '#8E1F52', '#7A7A92'][k]), g: ['Cᴿ', 'Cᴮ'], t: ['CᴿCᴿ', 'CᴿCᴮ', 'CᴮCᴮ'], c: ['#C22437', '#7A7A92'], b: ['#4A1020', '#5A2446', '#3A3A56'], a: 'Dominancia incompleta: roja por blanca da rosada; F2 1 a 2 a 1' });

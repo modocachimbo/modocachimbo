@@ -65,7 +65,7 @@
   // Láminas que viven en su propio archivo, assets/laminas/<código>.js: v = versión que se baja; n = nombres de [LÁMINA]; f = nombres de [FIGURA]
   var LAM_TEMA = {
     'bio-ciclo-celular': { v: 2, n: ['ciclocel', 'controlciclo', 'apopnec', 'mitosis', 'citocin', 'profaseuno', 'meiosis', 'gametogen', 'nodisyun'] },
-    'bio-genetica': { v: 5, n: ['locusgen', 'perrosmendel', 'guisantes', 'uniforme', 'leyuno', 'leydos', 'cruceprueba', 'domincompleta', 'codominancia', 'cruceabo', 'crucerh', 'donacion', 'epistasis', 'poligenia', 'pleiotropia', 'letales', 'ligados', 'detsexo', 'ligadox', 'daltonismo', 'pedigri', 'mutacrom', 'recombinante', 'pcr'], f: ['figconejos'] },
+    'bio-genetica': { v: 6, n: ['locusgen', 'perrosmendel', 'guisantes', 'uniforme', 'leyuno', 'leydos', 'cruceprueba', 'domincompleta', 'codominancia', 'cruceabo', 'crucerh', 'donacion', 'epistasis', 'poligenia', 'pleiotropia', 'letales', 'ligados', 'detsexo', 'ligadox', 'daltonismo', 'pedigri', 'mutacrom', 'recombinante', 'pcr'], f: ['figconejos'] },
     'bio-taxonomia': { v: 2, n: ['categorias', 'cincoreinos', 'protozoos', 'ciclomalaria', 'algas', 'hongoseta', 'hongosg', 'plantasg', 'ciclomusgo', 'ciclohelecho', 'ciclopino', 'florpartes', 'cicloflor', 'monodi', 'simetrias', 'celomas', 'artropodos', 'cordado'],
       f: ['figpori', 'figcnid', 'figplat', 'fignema', 'figanel', 'figmolu', 'figartro', 'figequi', 'figcartil', 'figoseo', 'figanfi', 'figrept', 'figave', 'figmami'] },
     'bio-ecologia': { v: 1, n: ['nivelesec', 'zonasmar', 'crecpob', 'relaciones', 'redmar', 'piramide', 'magnifica', 'nitrogeno', 'carbono', 'sucesion', 'biomas', 'elnino', 'eutrof'] },
