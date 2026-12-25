@@ -43,10 +43,11 @@ Definición → mapa (solo en la parte 1) → concepto con su lámina → caract
 - **Un ejemplo en cada punto que lo necesite:** cada regla, tipo o uso lleva su oración o caso corto: `- regla > ejemplo` (sale debajo, con su color), columna «Ejemplo» en las tablas y `Nombre | detalle > ejemplo` en las láminas en zigzag. Si se comparan usos (tú/tu), un ejemplo para cada uno. No lo pongas si la viñeta ya es un ejemplo.
 - **Casos y datos curiosos** de la vida real, mejor del Perú. Verifica lo médico en una fuente seria (NIDDK, Manual MSD) antes de escribirlo.
 - **Preguntas por parte:** 3 a 5 básicas (el `[ENGANCHE]` y cada línea de `[VF]` cuentan), 2 con `NIVEL: intermedio` y 2 con `NIVEL: avanzado`. Usa las de exámenes pasados con `FUENTE: CPU 2025-I`; **nunca inventes una fuente**. Si la pregunta es tuya, no pongas FUENTE. Reparte las claves entre A, B, C, D y E.
-- **Personajes con foto.** Si una ficha, línea de tiempo o concepto presenta a un autor, pon su foto (`FOTO:`), solo con licencia libre (Wikimedia Commons) y con su crédito. Si no hay, déjalo sin foto.
+- **Personajes con foto.** Si una ficha, línea de tiempo o concepto presenta a un autor, pon su foto (`FOTO:`), solo con licencia libre (Wikimedia Commons). El crédito va en la línea `FOTO:` pero **no se muestra** en la teoría; si la licencia es CC BY o CC BY-SA, agrega al autor en `creditos.html`. Si no hay, déjalo sin foto.
 - **Láminas de varias partes en zigzag** (`[LÁMINA: zigzag]`): una card por parte. Las que forman un solo dibujo quedan enteras.
 - **Tablas a todo el ancho.** Nunca pongas una `[FIGURA]` después de una tabla: la encoge y deja un hueco. Ponla junto a la definición o a unas viñetas.
 - **Dibujo proporcional al texto.** El zigzag elige solo su tamaño en PC según el texto (`claseZz` en teoria.html): 3 partes van en fila, texto corto dos por fila, texto largo una por fila con dibujo chico.
+- **Listas con dibujo sin espacio vacío.** Una `tira` de 2 a 6 viñetas cortas, sin « > ejemplo», sale sola en tarjetas de 2 o 3 columnas con número, título y color (`.vi.tira.corta` en teoria.html). El título es el primer `==resaltado==` de la viñeta: que sea corto (`- ==Nómadas==: se movían…`).
 - **Ningún dibujo tapa letras.** Compruébalo en la captura.
 - **Escribe con tus palabras.** No copies párrafos de libros.
 - Si su material tiene un error o algo dudoso, dilo y propone la corrección; no lo cambies callado.
