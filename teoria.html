@@ -663,7 +663,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=85"></script>
+<script src="assets/teoria.js?v=86"></script>
 <script src="assets/teoria-laminas.js?v=69"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1511,7 +1511,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   function arrancar(datos, cursos) {
     var faltan = MCTeoria.archivos(datos.texto).filter(function (u) { return !bajadas[u]; });
     if (faltan.length) {   // dibujos propios del tema: primero se bajan
-      Promise.all(faltan.map(function (u) { bajadas[u] = 1; return new Promise(function (ok) { var s = document.createElement('script'); s.src = u; s.onload = s.onerror = ok; document.head.appendChild(s); }); })).then(function () { arrancar(datos, cursos); });
+      Promise.all(faltan.map(function (u) { bajadas[u] = 1; return new Promise(function (ok) { var s = document.createElement('script'); s.src = u; s.async = false; s.onload = s.onerror = ok; document.head.appendChild(s); }); })).then(function () { arrancar(datos, cursos); });
       return;
     }
     D = datos;
