@@ -117,7 +117,7 @@
     'ana-excretor': { v: 1, n: ['viasuri', 'rinoncorte', 'vejigacorte', 'nefrona', 'pasosorina', 'yuxta', 'raas', 'adhagua'] },
     'ana-reproductor': { v: 1, n: ['mascul', 'testiculo', 'celtest', 'femen', 'ovarioc', 'ciclomen', 'viajecig', 'placenta'] },
     'ana-endocrino': { v: 1, n: ['glandendo', 'mecanismo', 'hipofisis', 'tiroides', 'retroneg', 'suprarren', 'islote', 'glucosahor'] },
-    'qui-materia-atomo': { v: 1, n: ['clasmateria', 'separa', 'estadosmat', 'cambiosest', 'curvacal', 'modelosat', 'laminaoro', 'nucleido', 'ionforma', 'isotopos', 'ondapartes', 'espectro', 'saltoelec'] },
+    'qui-materia-atomo': { v: 5, n: ['clasmateria', 'separa', 'estadosmat', 'cambiosest', 'curvacal', 'postdalton', 'tubocat', 'gotaaceite', 'laminaoro', 'chadneut', 'atomozonas', 'quarksn', 'nuclidolee', 'ionespar', 'tiposnuc', 'isotopos', 'ondapartes', 'espectro'], f: ['griegosat', 'thomsonat', 'rutherat', 'bohrat', 'actualat'] },
     'fis-vectores': { v: 1, n: ['elemvector', 'tiposvector', 'porescalar', 'poligono', 'paralelog', 'casosres', 'abanico', 'compovector', 'notables', 'unitarios', 'sumaejes'] },
     'fis-cinematica-1': { v: 1, n: ['elemmov', 'velocimetro', 'mrutira', 'encuentros', 'trenpuente', 'signoacel', 'galileo', 'grafmov', 'areavt'] },
     'fis-cinematica-2': { v: 1, n: ['plumapiedra', 'lanzavertical', 'parabola', 'angulostiro', 'tirohorizontal', 'circular', 'transmision'] },
@@ -139,7 +139,7 @@
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); FIGURAS = FIGURAS.concat(LAM_TEMA[k].f || []); });
-  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu|eco)-/, 'assets/laminas/hu-kit.js?v=1'], [/^eco-/, 'assets/laminas/eco-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=1']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden) y Geografía
+  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|qui-materia-atomo)/, 'assets/laminas/hu-kit.js?v=1'], [/^eco-/, 'assets/laminas/eco-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=1']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden) y Geografía
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
     var m, rx = /\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;

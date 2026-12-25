@@ -46,7 +46,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/anuncios.js — Anuncios flotantes (solo en el inicio) · modo claro
 - assets/app.js — App instalable
 - assets/img/nyxel-osc.png / nyxel-cla.png — Isotipo de Nyxel Studio para «Desarrollado por Nyxel» al pie de la bienvenida (oscuro = blanco, claro = azul)
-- assets/img/<curso>/autores/ (lenguaje, literatura, historia-peru, historia-universal, geografia, raz-verbal, biologia) — Fotos de autores para [FICHA], [CONCEPTO], [LÍNEA] y la lámina teoriacel de teoría (licencia libre; el crédito va en la línea FOTO: del texto)
+- assets/img/<curso>/autores/ (quimica, lenguaje, literatura, historia-peru, historia-universal, geografia, raz-verbal, biologia) — Fotos de autores para [FICHA], [CONCEPTO], [LÍNEA] y la lámina teoriacel de teoría (licencia libre; el crédito va en la línea FOTO: del texto)
 - assets/app/icono-32.png — Ícono de la pestaña (favicon): cara del búho del logo. Los otros íconos de assets/app/ son los de la app instalada
 - assets/arcade-beta.js — Arcade en beta (supabase/80-arcade-beta.sql)
 - assets/arcade/nova-adventure.html — Juego Nova Adventure (se abre en un iframe desde arcade.html); assets/arcade/portada-*.webp = portadas de juegos; assets/lobby-v13/nova.webp y astra.webp = búhos sueltos
@@ -140,7 +140,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/laminas/fis-kit.js — piezas comunes de los dibujos de Física (flechas de vector, letras con flechita, cotas, ejes y curvas, bloques, muelles, poleas, movimiento con la fórmula real); teoria.js lo baja solo antes de cualquier `fis-*.js` (`KITS`). Cada archivo empieza con `(window.MCFisCola = window.MCFisCola || []).push(function (K) {…})`
 - assets/laminas/geo-kit.js — piezas comunes de los dibujos de Geografía (árbol, cerro, casa, edificio, palmera, nubes, sol, barco, pez, volcán, aves, piedras, flores) y `detalla(nombres)`, que pone textura y volumen (pasto, tierra, arena, roca, nieve, agua) a las superficies grandes según su color; teoria.js lo baja solo antes de cualquier `geo-*.js` (`KITS`). Cada archivo empieza con `(window.MCGeoCola = window.MCGeoCola || []).push(function (K) {…})`
 - assets/laminas/eco-kit.js — piezas comunes de los dibujos de Economía (`window.MCEco`): personas de hoy (per, dam, sen, camp, trj, obr), billetes y monedas, mercado, bodega, fábrica, banco central, vehículos, gráficos. Usa hu-kit.js; `KITS` de assets/teoria.js baja los dos antes de los archivos eco-*
-- assets/laminas/hu-kit.js — piezas comunes de los dibujos de Historia Universal (`window.MCHistU`): personas, casas, castillos, animales y mapas con luz y sombra, más `FO` (fondos: ciudades, montañas, bosques, mares, salones) y `OB` (objetos: ventanas, libros, barriles, árboles…); teoria.js lo baja solo antes de cualquier `hu-*.js` (`KITS`).
+- assets/laminas/hu-kit.js — piezas comunes de los dibujos de Historia Universal (`window.MCHistU`; también lo usa `qui-materia-atomo.js`): personas, casas, castillos, animales y mapas con luz y sombra, más `FO` (fondos: ciudades, montañas, bosques, mares, salones) y `OB` (objetos: ventanas, libros, barriles, árboles…); teoria.js lo baja solo antes de cualquier `hu-*.js` (`KITS`).
 - assets/tienda-iconos.js — Dibujos de las tarjetas de la Tienda (generados; ver tienda.html) 
 - assets/tutorial.js — Tutorial de primera visita
 - assets/vip-grupo.js — «Únete al grupo VIP Leyenda» (WhatsApp)
