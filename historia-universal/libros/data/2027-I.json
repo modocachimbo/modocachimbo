@@ -2218,6 +2218,7 @@
   {
     "num": "09",
     "name": "Segunda Guerra Mundial",
+    "teoria": "hu-segunda-guerra",
     "questions": [
       {
         "text": "En los días previos al inicio de la Segunda Guerra Mundial, Alemania y la Unión Soviética firmaron un acuerdo que sorprendió a Europa. ¿Qué disposición secreta tuvo mayor impacto en el equilibrio político del continente?",
