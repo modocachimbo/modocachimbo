@@ -70,6 +70,7 @@
     'eco-necesidades-bienes': { v: 2, n: ['ekproceso', 'eksatis', 'ekrasgos', 'ekcambian', 'ekimporta', 'eknatura', 'ekmaslow', 'eklibre', 'ekmesa', 'ekdura', 'ekrelacion', 'ekingreso', 'ekley', 'ektocar', 'ekusuca', 'ekserv', 'ekquien'] },
     'eco-proceso-economico': { v: 1, n: ['ekcinco', 'eksector', 'ekcadena', 'ekfactor', 'ekmateria', 'ekdivtra', 'ekpea', 'ekcapital', 'ekproduc', 'ekrendim', 'ekcostos', 'ekcurva', 'ekunit', 'ekescala', 'ekahorro', 'ekcapac'] },
     'eco-empresa': { v: 1, n: ['ekempresa', 'ekfin', 'ekpropie', 'ekactiva', 'ektalla', 'ekunico', 'ekorgano', 'eksaca', 'eksocied', 'eknacer', 'ekmarca', 'ekcierre', 'ekalianza', 'ekgrupo'] },
+    'eco-mercados': { v: 1, n: ['ekinterc', 'ekpartes', 'ekflujo', 'ekclasmer', 'eklegal', 'ekespecial', 'ekaccion', 'ekperfecta', 'ekmonop', 'ekmonclase', 'ekconcentra', 'ekoligo', 'ekestruc', 'ekcompite'] },
     'geo-economica': { v: 1, n: ['ghsector', 'ghinten', 'ghexten', 'ghagro', 'ghirriga', 'ghcria', 'ghrazas', 'ghaflora', 'ghpesca', 'ghpeligro', 'ghminas', 'ghmina', 'ghenerg', 'ghindus', 'ghfactor', 'ghvias', 'ghtrans', 'ghturis'] },
     'geo-geodesia': { v: 1, n: ['gomide', 'gocenit', 'goparal', 'goecuad', 'gomerid', 'gogreen', 'golinea', 'gocoord', 'goextre', 'goantip', 'gohusos', 'goregla', 'gomagne', 'gorosa', 'goorien', 'godocs', 'goproy', 'gocurvas', 'goreglas'] },
     'geo-ocho-regiones': { v: 1, n: ['gwperfil', 'gwpistas', 'gwchala', 'gwyunga', 'gwyungas', 'gwquechua', 'gwsuni', 'gwpuna', 'gwjanca', 'gwrupa', 'gwomagua', 'gwpisos'] },
