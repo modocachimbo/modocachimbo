@@ -833,6 +833,7 @@
   {
     "num": "04",
     "name": "Proceso Económico",
+    "teoria": "eco-proceso-economico",
     "questions": [
       {
         "text": "Una fábrica de calzado en Trujillo produce 500 pares de zapatos diarios con 25 trabajadores. Después de implementar nuevas máquinas y capacitar a sus empleados, la producción aumenta a 800 pares diarios con el mismo número de trabajadores.\nSegún el caso presentado, ¿Qué concepto económico se evidencia?",
@@ -1109,6 +1110,7 @@
   {
     "num": "05",
     "name": "La Empresa",
+    "teoria": "eco-empresa",
     "questions": [
       {
         "text": "Una empresa peruana de productos lácteos utiliza un nombre, un logotipo y un eslogan que permiten a los consumidores diferenciar sus productos de los ofrecidos por otras compañías del mercado. Gracias a ello, los clientes reconocen fácilmente sus productos en supermercados y tiendas.\nSegún el caso presentado, ¿qué elemento empresarial se describe?",
@@ -1385,6 +1387,7 @@
   {
     "num": "06",
     "name": "La Circulación y Mercados",
+    "teoria": "eco-mercados",
     "questions": [
       {
         "text": "Un inversionista peruano compra acciones de diversas empresas a través de una institución financiera donde se negocian títulos valores, bonos y acciones según la oferta y demanda de los inversionistas.\n¿A qué tipo de mercado hace referencia el texto?",
@@ -1661,6 +1664,7 @@
   {
     "num": "07",
     "name": "Teoría De Los Precios",
+    "teoria": "eco-precios",
     "questions": [
       {
         "text": "En un mercado de frutas de Lima, el precio de las manzanas disminuye debido a una gran cosecha. Como consecuencia, muchas familias comienzan a comprar más manzanas que antes.\nSegún la teoría económica, ¿qué ley explica esta situación?",
@@ -1937,6 +1941,7 @@
   {
     "num": "08",
     "name": "Dinero e Inflación",
+    "teoria": "eco-dinero",
     "questions": [
       {
         "text": "En las antiguas civilizaciones, algunas comunidades utilizaban sal, cacao o ganado como medio de intercambio para adquirir otros bienes y servicios, antes de la aparición de monedas y billetes modernos.\nSegún la evolución histórica del dinero, ¿cómo se denomina este tipo de dinero?",
@@ -2213,6 +2218,7 @@
   {
     "num": "09",
     "name": "El Sistema Financiero",
+    "teoria": "eco-financiero",
     "questions": [
       {
         "text": "El Banco Central de Reserva del Perú dispone que las entidades financieras mantengan un porcentaje obligatorio de sus depósitos inmovilizados para garantizar liquidez y estabilidad monetaria en el sistema bancario.\n¿A qué instrumento del sistema financiero hace referencia el texto?",
@@ -2489,6 +2495,7 @@
   {
     "num": "10",
     "name": "Comercio Internacional y los Ciclos Económicos",
+    "teoria": "eco-comercio-ciclos",
     "questions": [
       {
         "text": "Durante una crisis financiera internacional, varios países utilizan un activo de reserva emitido por el Fondo Monetario Internacional para complementar sus reservas oficiales y fortalecer su liquidez internacional.\n¿A qué instrumento monetario internacional hace referencia el texto?",
