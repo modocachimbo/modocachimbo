@@ -475,11 +475,15 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 @media(min-width:900px){.lam-g{grid-template-columns:1.3fr 1fr;align-items:center}}
 .lam[data-l="virus"] .lam-g,.lam[data-l="cicloviral"] .lam-g,.lam[data-l="vih"] .lam-g,.lam[data-l="viroprion"] .lam-g,.lam[data-l="baltimore"] .lam-g,.lam[data-l="bacteria"] .lam-g{align-items:start}   /* dibujos altos: empiezan a la altura de la tarjeta 1 */
 @media(min-width:900px){.lam.par .lam-g{align-items:stretch}.lam.par .lps{align-content:space-between}.lam[data-l="virus"] .lam-g{align-items:stretch}.lam[data-l="virus"] .lps{align-content:space-between}}   /* las tarjetas se reparten hasta donde termina el dibujo */
-@media(max-width:600px){[data-l="perrosmendel"] .rj{grid-template-columns:1fr}}
+@media(max-width:600px){[data-l="perrosmendel"] .rj,[data-l="cruceprueba"] .rj{grid-template-columns:1fr}}
 .rj{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}.rj-i{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--s2);text-align:center;padding-bottom:9px}.lam .rj .fig{border-radius:0;padding:5px 4px}.rj-i svg{max-width:170px}.rj:not(.rj-g) h4{font-size:14px;margin:7px 1px 1px}.rj-g .rj-i svg{max-width:none;max-height:250px}.lam .rj-g .fig{padding:0;background:#14102A}@media(max-width:899px){.n3 .rj-i:last-child{grid-column:span 2}}
 .rj .ejm{border:0!important;padding-left:0!important;margin-left:0!important}.rj-i h4{margin:7px 6px 1px;font:1000 15.5px/1.2 Nunito;color:var(--t)}.rj-i p{margin:0 7px;color:var(--dim);font-weight:800;font-size:13px;line-height:1.4}
 @media(min-width:900px){.rj{grid-template-columns:repeat(var(--n),1fr)}}
 /* Historia en zigzag: una card ancha por autor, el dibujo cambia de lado (lámina .eje) y postulados con fotos (lámina .autores) */
+/* Tablet: el dibujo con sus tarjetas al lado y las cajas en sus columnas, como en PC */
+@media(min-width:700px) and (max-width:899px){.lam-g{grid-template-columns:1.2fr 1fr;align-items:center}.lam.par .lam-g{align-items:stretch}.lam.par .lps{align-content:space-between}.rj-g{grid-template-columns:repeat(var(--n),1fr)}.n3 .rj-i:last-child{grid-column:auto}}
+/* Celular: el dibujo ocupa todo el ancho de la tarjeta, para que sus letras se lean */
+@media(max-width:600px){.lam-g>.fig,.duo:not(.fus)>.blk+.blk>.fig{margin-left:-14px;margin-right:-14px;padding:6px 3px;border-radius:0}.duo.fus>.blk+.blk{padding:0 14px 14px}}
 .eje{display:grid;gap:12px;margin-top:8px}.eje-i{border:2px solid var(--c);border-radius:18px;background:var(--s2);overflow:hidden;display:grid}.lam .eje .fig{border-radius:0;padding:6px;display:grid;place-items:center}.lam .eje .fig svg{width:100%;max-width:260px}
 .eje-t{padding:12px 16px 14px;align-self:center;min-width:0}.eje-h{display:flex;align-items:center;gap:10px;margin-bottom:5px}.eje-h img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--c)}.eje-h b{flex:none;background:var(--c);color:#0E1024;font:1000 15px/1 Nunito;padding:6px 11px;border-radius:99px}.eje-h h4{margin:0;font:1000 18px/1.2 Nunito;color:var(--t)}
 .eje-t p{margin:0 0 7px;color:var(--t);font-weight:800;font-size:16px;line-height:1.45}.eje-t ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.eje-t li{border-left:4px solid var(--c);padding-left:10px;color:var(--dim);font-weight:800;font-size:14.5px;line-height:1.4}
@@ -623,7 +627,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=49"></script>
+<script src="assets/teoria.js?v=51"></script>
 <script src="assets/teoria-laminas.js?v=65"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
