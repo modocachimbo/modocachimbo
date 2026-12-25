@@ -117,7 +117,7 @@
     'ana-excretor': { v: 1, n: ['viasuri', 'rinoncorte', 'vejigacorte', 'nefrona', 'pasosorina', 'yuxta', 'raas', 'adhagua'] },
     'ana-reproductor': { v: 1, n: ['mascul', 'testiculo', 'celtest', 'femen', 'ovarioc', 'ciclomen', 'viajecig', 'placenta'] },
     'ana-endocrino': { v: 1, n: ['glandendo', 'mecanismo', 'hipofisis', 'tiroides', 'retroneg', 'suprarren', 'islote', 'glucosahor'] },
-    'qui-materia-atomo': { v: 5, n: ['clasmateria', 'separa', 'estadosmat', 'cambiosest', 'curvacal', 'postdalton', 'tubocat', 'gotaaceite', 'laminaoro', 'chadneut', 'atomozonas', 'quarksn', 'nuclidolee', 'ionespar', 'tiposnuc', 'isotopos', 'ondapartes', 'espectro'], f: ['griegosat', 'thomsonat', 'rutherat', 'bohrat', 'actualat'] },
+    'qui-materia-atomo': { v: 6, n: ['clasmateria', 'divide', 'separasol', 'separaliq', 'propgen', 'proppart', 'sistemasq', 'fisfus', 'serieshid', 'zeeman', 'estadosmat', 'cambiosest', 'curvacal', 'postdalton', 'tubocat', 'gotaaceite', 'laminaoro', 'chadneut', 'atomozonas', 'quarksn', 'nuclidolee', 'ionespar', 'tiposnuc', 'isotopos', 'ondapartes', 'espectro'], f: ['griegosat', 'thomsonat', 'rutherat', 'bohrat', 'actualat'] },
     'fis-vectores': { v: 1, n: ['elemvector', 'tiposvector', 'porescalar', 'poligono', 'paralelog', 'casosres', 'abanico', 'compovector', 'notables', 'unitarios', 'sumaejes'] },
     'fis-cinematica-1': { v: 1, n: ['elemmov', 'velocimetro', 'mrutira', 'encuentros', 'trenpuente', 'signoacel', 'galileo', 'grafmov', 'areavt'] },
     'fis-cinematica-2': { v: 1, n: ['plumapiedra', 'lanzavertical', 'parabola', 'angulostiro', 'tirohorizontal', 'circular', 'transmision'] },
