@@ -67,7 +67,8 @@
   var LAM_TEMA = {
     'eco-ciencia-economica': { v: 1, n: ['ekobjeto', 'ekescasez', 'ekcosto', 'ekfpp', 'ekpreg', 'eksist', 'ekfines', 'ekfenom', 'ekmetodo', 'ekotros', 'ekramas', 'ekmima', 'ekagente', 'ekpolit', 'ekhierro'] },
     'eco-doctrinas': { v: 1, n: ['ekantig', 'ekbalanza', 'ekmerc', 'ekfisio', 'ekclases', 'ekalfiler', 'ekmano', 'ekventaja', 'ekmalthus', 'ekplusvalia', 'ekmarx', 'ekutil', 'ekequil', 'ekkeynes', 'ekcuatro'] },
-    'eco-necesidades-bienes': { v: 1, n: ['ekproceso', 'eksatis', 'ekrasgos', 'ekcambian', 'ekimporta', 'eknatura', 'ekmaslow', 'eklibre', 'ekmesa', 'ekdura', 'ekrelacion', 'ekingreso', 'ekley', 'ektocar', 'ekusuca', 'ekserv', 'ekquien'] },
+    'eco-necesidades-bienes': { v: 2, n: ['ekproceso', 'eksatis', 'ekrasgos', 'ekcambian', 'ekimporta', 'eknatura', 'ekmaslow', 'eklibre', 'ekmesa', 'ekdura', 'ekrelacion', 'ekingreso', 'ekley', 'ektocar', 'ekusuca', 'ekserv', 'ekquien'] },
+    'eco-proceso-economico': { v: 1, n: ['ekcinco', 'eksector', 'ekcadena', 'ekfactor', 'ekmateria', 'ekdivtra', 'ekpea', 'ekcapital', 'ekproduc', 'ekrendim', 'ekcostos', 'ekcurva', 'ekunit', 'ekescala', 'ekahorro', 'ekcapac'] },
     'geo-economica': { v: 1, n: ['ghsector', 'ghinten', 'ghexten', 'ghagro', 'ghirriga', 'ghcria', 'ghrazas', 'ghaflora', 'ghpesca', 'ghpeligro', 'ghminas', 'ghmina', 'ghenerg', 'ghindus', 'ghfactor', 'ghvias', 'ghtrans', 'ghturis'] },
     'geo-geodesia': { v: 1, n: ['gomide', 'gocenit', 'goparal', 'goecuad', 'gomerid', 'gogreen', 'golinea', 'gocoord', 'goextre', 'goantip', 'gohusos', 'goregla', 'gomagne', 'gorosa', 'goorien', 'godocs', 'goproy', 'gocurvas', 'goreglas'] },
     'geo-ocho-regiones': { v: 1, n: ['gwperfil', 'gwpistas', 'gwchala', 'gwyunga', 'gwyungas', 'gwquechua', 'gwsuni', 'gwpuna', 'gwjanca', 'gwrupa', 'gwomagua', 'gwpisos'] },
@@ -141,7 +142,7 @@
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); FIGURAS = FIGURAS.concat(LAM_TEMA[k].f || []); });
-  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|qui-materia-atomo)/, 'assets/laminas/hu-kit.js?v=1'], [/^eco-/, 'assets/laminas/eco-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=1']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden) y Geografía
+  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|qui-materia-atomo)/, 'assets/laminas/hu-kit.js?v=1'], [/^eco-/, 'assets/laminas/eco-kit.js?v=2'], [/^geo-/, 'assets/laminas/geo-kit.js?v=1']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden) y Geografía
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
     var m, rx = /\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;

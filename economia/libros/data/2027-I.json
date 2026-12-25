@@ -833,6 +833,7 @@
   {
     "num": "04",
     "name": "Proceso Económico",
+    "teoria": "eco-proceso-economico",
     "questions": [
       {
         "text": "Una fábrica de calzado en Trujillo produce 500 pares de zapatos diarios con 25 trabajadores. Después de implementar nuevas máquinas y capacitar a sus empleados, la producción aumenta a 800 pares diarios con el mismo número de trabajadores.\nSegún el caso presentado, ¿Qué concepto económico se evidencia?",
