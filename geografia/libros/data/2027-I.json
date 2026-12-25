@@ -556,6 +556,7 @@
   {
     "num": "03",
     "name": "Geodesia",
+    "teoria": "geo-geodesia",
     "questions": [
       {
         "text": "A partir de la representación gráfica sobre las líneas imaginarias terrestres, evalúe las afirmaciones correspondientes a las posiciones de los puntos A y B:\n[IMG:assets/img/geografia/2027-I/t03-25lcvca97w.webp]\nI. Durante el mes de julio, el punto B experimenta la temporada de verano.\nII. Debido a su localización latitudinal, tanto A como B pertenecen a la zona tropical.\nIII. Los puntos A y B tienen idéntica longitud geográfica y comparten la misma hora internacional.\nIV. El punto B se ubica a menor latitud en comparación con el punto A.",
