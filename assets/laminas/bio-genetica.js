@@ -37,6 +37,19 @@
     const o = c === '#33333F' ? '#8B84B3' : OS;
     return G(`translate(${x} ${y}) scale(${k})`, E(2, 15, 34, 3.6, '#000', ' fill-opacity=".3"') + D('M-28 9C-42 14 -46 -2 -56 5', 0, OS, 4.6) + D('M-28 9C-42 14 -46 -2 -56 5', 0, '#FFB3BC', 2.6) + C(17, -15, 7, c, st(o, 1.6)) + D('M-30 10C-35 -13 -10 -23 9 -14C22 -13 35 -3 41 6C43 11 38 14 32 14H-21C-27 14 -30 13 -30 10Z', c, o, 1.8) + D('M-14 13C-6 5 16 5 31 9C36 11 35 13 31 13Z', b) + D('M-20 -2C-10 -8 -2 0 -8 9', 0, o, 1.3, ' stroke-opacity=".6"') + D('M-22 -9C-14 -16 -4 -16 4 -13', 0, '#fff', 2, ' stroke-opacity=".28"') + C(9, -14, 8, c, st(o, 1.6)) + C(9.500, -13.500, 4.8, '#FFB3BC') + E(-13, 14, 7, 2.6, '#FFB3BC', st(OS, 1)) + E(16, 14, 5, 2.2, '#FFB3BC', st(OS, 1)) + C(26, -2, 2.8, j || OS, st(OS, .8)) + C(26.900, -3, .9, '#fff') + C(41, 6, 2.6, '#FF7A8A', st(OS, 1)) + D('M35 6L46 0M35 8L48 8M35 9L45 14', 0, '#fff', .9, ' stroke-opacity=".7"'));
   }
+  // perro sentado: c pelo, z sombra, o borde; m = manchas (color) sobre pecho, cara y patas; h = lazo (hembra)
+  function perro(x, y, k, c, z, o, m, h) {
+    const id = 'pr' + c.slice(1) + (m ? m.slice(1) : ''), w = 1.9, cuerpo = 'M-15 -6C-23 6 -27 22 -25 38H25C27 22 23 6 15 -6Z', cara = 'M-17 -30C-17 -48 17 -48 17 -30C18 -20 13 -9 0 -7C-13 -9 -18 -20 -17 -30Z';
+    return G(`translate(${x} ${y}) scale(${k})`, `<defs><clipPath id="${id}a"><path d="${cuerpo}"/></clipPath><clipPath id="${id}b"><path d="${cara}"/></clipPath></defs>` + E(2, 40, 34, 4, '#000', ' fill-opacity=".3"')
+      + D('M20 32C36 34 42 20 37 8C35 4 30 6 31 11C33 20 28 24 19 23Z', c, o, w) + D(cuerpo, c, o, w)
+      + `<g clip-path="url(#${id}a)">` + (m ? E(-17, 20, 11, 9, m) + E(20, 6, 9, 8, m) : '') + D('M-9 -4C-5 6 5 6 9 -4L6 14C3 19 -3 19 -6 14Z', z) + '</g>' + D(cuerpo, 'none', o, w)
+      + E(-19, 34, 10, 7, m || c, st(o, w)) + E(19, 34, 10, 7, c, st(o, w)) + D('M-11 12C-12 22 -12 30 -13 37C-13 42 -2 42 -2 37V16M11 12C12 22 12 30 13 37C13 42 2 42 2 37V16', c, o, w) + D('M-9.500 36V39.500M-6 36V39.500M6 36V39.500M9.500 36V39.500', 0, o, 1.3)
+      + D(cara, c, o, w) + `<g clip-path="url(#${id}b)">` + (m ? E(9, -32, 10, 11, m) : '') + '</g>' + D(cara, 'none', o, w)
+      + D('M-13 -42C-25 -46 -31 -30 -26 -17C-24 -12 -18 -14 -17 -20C-16 -28 -11 -33 -8 -41Z', m || z, o, w) + D('M13 -42C25 -46 31 -30 26 -17C24 -12 18 -14 17 -20C16 -28 11 -33 8 -41Z', m || z, o, w)
+      + E(0, -17, 9.5, 7.500, z, st(o, 1.2)) + D('M-3 -11.500C-3 -4 3 -4 3 -11.500Z', '#FF7A94', '#7A1C34', 1) + D('M0 -18V-13M-6 -14C-4 -11 -1 -11 0 -13C1 -11 4 -11 6 -14', 0, o === OS ? OS : '#0A0D20', 1.4) + E(0, -20.500, 4, 2.900, '#15131F', st('#5A5470', .8)) + E(-1.2, -21.500, 1.2, .7, '#fff', ' fill-opacity=".7"')
+      + [-7, 7].map(q => C(q, -29, 3.500, '#2A1608', st(q > 0 && m ? '#fff' : o, .9)) + C(q + 1.1, -30.200, 1.2, '#fff')).join('') + D('M-6 -39Q0 -41.500 6 -39', 0, '#fff', 1.8, ' stroke-opacity=".35"')
+      + D('M-14 -8C-6 -2 6 -2 14 -8L14 -4C6 2 -6 2 -14 -4Z', h ? RO : AZ, OS, 1.3) + C(0, 1, 3.2, AM, st(OS, 1.2)));
+  }
   // mosca Drosophila: g gris (si no, negra), a alas largas (si no, vestigiales)
   function mosca(x, y, k, g, a) {
     const c = g ? '#B79A6A' : '#2A2A34', o = g ? OS : '#8B84B3';
@@ -80,6 +93,16 @@
     s += D('M156 236L18 226M156 262L18 292', 0, '#fff', 1.4, ' stroke-opacity=".5"') + R(14, 226, 96, 66, 10, AGUA, ' stroke="#9BDCFF" stroke-width="2"') + D('M22 259C34 236 46 236 58 259S82 282 100 259', 0, AZ, 4) + D('M22 259C34 282 46 282 58 259S82 236 100 259', 0, RO, 4) + D('M34 246V272M46 244V274M70 246V272M82 244V274', 0, '#FFE066', 2);
     return recorta(svg(s + L(N, 0, 220, 504, 178, 476) + L(N, 1, 62, 322, 62, 292) + L(N, 2, 62, 150, 136, 114) + L(N, 3, 62, 66, 156, 92) + L(N, 4, 62, 366, 136, 318) + L(N, 5, 372, 182, 304, 112) + '</g>', H, 'Par de cromosomas homólogos con tres genes'));
   };
+
+  // perro negro por perra blanca: según Mendel y en la realidad
+  LAM.perrosmendel = function (N, _h, k) {
+    const NE = ['#24242E', '#3C3C49', '#A9A2CC'], BL = ['#F6F3EC', '#DDD6C8', OS], MA = ['#8A5228', '#B98252', OS], CR = ['#E9C383', '#F7E3BC', OS];
+    let s = R(0, 0, 330, 148, 0, k ? '#123018' : NOCHE) + perro(33, 78, .96, ...NE) + T(83, 88, '×', 22, '#fff') + perro(124, 78, .98, ...BL, 0, 1);
+    s += meF(161, 78, 186, 78, '#fff', 3.4) + R(192, 6, 132, 136, 12, k ? '#1F4A28' : '#2C2560', papel(k ? '#1F4A28' : '#2C2560'));
+    s += (k ? [[...BL, '#2B2B36'], MA, CR, [...BL, '#8A5228']] : [NE, BL, BL, NE]).map((q, i) => perro(224 + i % 2 * 64, 41 + (i > 1 ? 66 : 0), .69, ...q)).join('');
+    return meCel(s, 330, 148, N[k]);
+  };
+  LAM.perrosmendel.rejilla = 2;
 
   LAM.guisantes = function (N, _h, k) {
     let s = R(0, 0, 160, 128, 0, k % 2 ? '#123018' : NOCHE);
