@@ -39,15 +39,6 @@
   };
   LAM.clasmateria.rejilla = 4;
 
-  LAM.estadosmat = (N, _, k) => {
-    const v = vaso(80, 100, 112, 84, 'none', 1), n = nub(30, 23); return cel(v + [
-      () => [0, 1, 2].map(j => [0, 1, 2, 3, 4].map(i => vib(at(36 + i * 22, 88 - j * 21, 10.6, 'X'), .9, i + j)).join('')).join(''),
-      () => [0, 1, 2].map(j => [0, 1, 2, 3, 4].map(i => mueve(at(37 + i * 21.5 + (j % 2) * 4, 88 - j * 17, 9.4, 'N'), `0 0;${5 - i * 2} ${j - 2};${-3 + j * 2} 2;0 0`, 2 + (i * j % 4) * .4)).join('')).join(''),
-      () => n.slice(0, 7).map((p, i) => { const x = 36 + p[0] * 88, y = 26 + p[1] * 62, x2 = 36 + p[1] * 88, y2 = 26 + p[0] * 62; return mueve(at(0, 0, 8.4, 'Y'), `${x.toFixed(0)} ${y.toFixed(0)};${x2.toFixed(0)} ${y2.toFixed(0)};${(160 - x).toFixed(0)} ${(118 - y).toFixed(0)};${x.toFixed(0)} ${y.toFixed(0)}`, 2.6 + i * .2); }).join(''),
-      () => R(28, 22, 104, 76, 6, '#7B2FD6', ' fill-opacity=".35"') + n.slice(8, 18).map((p, i) => { const x = 36 + p[0] * 88, y = 26 + p[1] * 64; return mueve(i % 2 ? ele(0, 0, 4.4) : at(0, 0, 8, 'P', '+', 14), `${x.toFixed(0)} ${y.toFixed(0)};${(160 - x).toFixed(0)} ${y.toFixed(0)};${x.toFixed(0)} ${(120 - y).toFixed(0)};${x.toFixed(0)} ${y.toFixed(0)}`, 1.4 + i * .12); }).join('') + sm(D('M40 30L62 52L54 58L78 84M120 28L104 50L112 56L94 82', 0, '#F0C6FF', 2), '1;.2;.9;.1;1', .9)][k](), N[k]);
-  };
-  LAM.estadosmat.rejilla = 4;
-
   LAM.curvacal = N => {
     const H = 330, d = 'M76 262L118 208H182L264 98H362L402 60';
     const s = ejes(72, 272, 336, 230, 'Calor que recibe (Q)', 'Temperatura (°C)', 13, 46) + D('M72 208H118M72 98H264', 0, '#8794AE', 1.6, ' stroke-dasharray="5 5"') + T(56, 213, '0°', 14, '#A6F1FF') + T(50, 103, '100°', 14, '#FF9F5A') + D(d, 0, OS, 9) + D(d, 0, '#FF9F5A', 5) + meFl(d, meBri('#FFE66B'), 6) + llama(80, 326, .5) + llama(380, 326, .5);
@@ -240,6 +231,23 @@
     () => G('translate(80 55)', C(0, 0, 44, 'none', st('#8FA3D9', 1.6)) + meFl('M-44 0A44 44 0 1 1 44 0A44 44 0 1 1 -44 0', ele(0, 0, 5), 3) + G('rotate(24)', E(22, 0, 44, 24, 'none', st('#FF8FBE', 1.8)) + meFl('M-22 0A44 24 0 1 1 66 0A44 24 0 1 1 -22 0', ele(0, 0, 5), 2.6))) + nucleo(80, 55, 7, 4, 6) + T(26, 20, 'circular', 11, '#C9D6FF') + T(136, 26, 'elíptica', 11, '#FFC6DE')][k](), N[k]);
   LAM.zeeman.rejilla = 3;
 
+  // Estados de agregación: el cuerpo, su lupa con partículas y las dos fuerzas (Fc junta, Fr separa)
+  LAM.estadosag = (N, _, k) => {
+    const cx = 104, cy = 54, r = 43, co = ['#A6F1FF', '#5CC8FF', '#FF8FBE'][k], q = [[30, 98], [30, 104], [30, 96]][k];
+    const fz = (x1, y1, x2, y2, c, w) => meF(x1, y1, x2, y2, c, w || 2.6), F = (x, y, t, c) => `<g fill="${c}">` + T(x, y, 'F', 13, c) + T(x + 6.5, y + 3, t, 9, c) + '</g>', VC = '#D8F24A', RO = '#FFB07A';
+    const cuerpo = [() => hielo(30, 98, .95), () => vaso(30, 121, 40, 42, 0, .72), () => G('', C(20, 102, 11, '#C9D8F2', ' fill-opacity=".5"') + C(33, 95, 14, '#C9D8F2', ' fill-opacity=".5"') + C(45, 104, 10, '#C9D8F2', ' fill-opacity=".5"') + C(31, 107, 11, '#C9D8F2', ' fill-opacity=".5"')) + vapor(20, 84)][k]();
+    const part = [
+      () => [[-20, -21], [0, -21], [20, -21], [-20, 0], [0, 0], [20, 0], [-20, 21], [0, 21], [20, 21]].map((p, i) => vib(at(cx + p[0], cy + p[1], 10, 'X'), .8, i)).join(''),
+      () => [[-24, -18], [-2, -25], [21, -16], [-29, 5], [-5, -2], [19, 7], [-17, 26], [7, 24], [30, 25]].slice(0, 8).map((p, i) => mueve(at(cx + p[0], cy + p[1], 8.6, 'N'), `0 0;${4 - i % 3 * 3} ${i % 2 * 5 - 2};${i % 3 * 2 - 3} 2;0 0`, 1.9 + (i % 4) * .3)).join(''),
+      () => [[-20, -18], [22, -4], [-14, 24]].map((p, i) => mueve(at(cx + p[0], cy + p[1], 7.6, 'Y'), `0 0;${[14, -8, 18][i]} ${[-10, 16, 6][i]};${[-8, 8, -8][i]} ${[14, -14, -6][i]};0 0`, 1.5 + i * .3)).join('')][k]();
+    const g = [2.8, 2.6, 1.6][k], h = [1.6, 2.6, 2.8][k], a = [24, 20, 12][k], b = [12, 20, 24][k];
+    const fu = fz(cx - 20 - a, cy - 14 - a, cx - 20, cy - 14, VC, g) + fz(cx + 20 + a, cy + 14 + a, cx + 20, cy + 14, VC, g) + fz(cx + 17, cy - 17, cx + 17 + b, cy - 17 - b, RO, h) + fz(cx - 17, cy + 17, cx - 17 - b, cy + 17 + b, RO, h);
+    return cel(eD + R(0, 0, 160, 128, 0, 'url(#ePa)', ' data-papel="#F3F6FC"') + D('M0 121H160V128H0Z', 'url(#eMa)', '#3A2008', 1.2) + cuerpo + D(`M${q[0]} ${q[1] - 4}L${cx - 24} ${cy - 36}M${q[0]} ${q[1] + 4}L${cx - 8} ${cy + r}`, 0, co, 1.2, ' stroke-opacity=".6"') + C(cx, cy, r, 'url(#ePa)', st(co, 2) + ' data-papel="#FFFFFF"') + C(q[0], q[1], 4, 'none', st(co, 1.6)) + part + sm(fu, '1;.55;1', 1.8) + F(cx - 54, cy - 32, 'c', VC) + F(cx + 44, cy + 57, 'c', VC) + F(149, cy - 17, 'r', RO), N[k], 160, 128);
+  };
+  LAM.estadosag.rejilla = 3;
+  // Plasma: gas ionizado y dónde se encuentra
+  LAM.plasmaq = (N, _, k) => cel(k ? nub(24, 19).map(p => C((p[0] * 220).toFixed(0), (p[1] * 70).toFixed(0), .8, '#fff', ' fill-opacity=".7"')).join('') + sm(C(48, 46, 36, '#FFB03A', ' fill-opacity=".25"'), '1;.4;1', 2) + C(48, 46, 25, 'url(#qFu)', st('#A82A08', 1.4)) + T(48, 98, 'el Sol', 12.5, '#FFE58A') + D('M120 40q-2 -14 14 -15q7 -12 21 -7q14 -8 22 4q15 0 13 14q-2 10 -14 10h-42q-13 0 -14 -6Z', '#5A6690', '#8794AE', 1.4) + sm(D('M152 48L142 74H154L144 104L170 66H157L166 48Z', '#FFE66B', '#C98A10', 1.2), '1;.15;.9;.1;1', 1.3) + T(188, 92, 'rayo', 12.5, '#FFE58A') + D('M0 112Q60 104 110 112T220 110V130H0Z', '#22315E', 0) : R(18, 20, 184, 90, 10, '#7B2FD6', ' fill-opacity=".35"') + [[44, 44], [92, 82], [130, 42], [172, 78]].map((p, i) => mueve(at(p[0], p[1], 11, 'P', '+', 16), `0 0;${[12, -14, 10, -12][i]} ${[14, -10, 12, -16][i]};0 0`, 1.6 + i * .2)).join('') + [[68, 60], [110, 56], [150, 92], [60, 92], [172, 46], [90, 34]].map((p, i) => mueve(ele(p[0], p[1], 5.4), `0 0;${i % 2 ? -18 : 20} ${i % 3 * 9 - 9};0 0`, 1 + i * .12)).join('') + T(110, 125, 'iones y electrones libres', 12, '#E3CCFF'), N[k], 220, 130);
+  LAM.plasmaq.rejilla = 2;
   // Materia y energía: dos formas de la materia, densidad, clases de fenómenos y conservación
   const rayo = (d, c, t, b) => meFl(d, D('M-13 0q3.2 -8 6.5 0t6.5 0t6.5 0t6.5 0', 0, c || AM, 2.6), t || 1.6, b || 0);
   LAM.formasmat = (N, _, k) => cel(k ? D('M0 0H220V130H0Z', '#1A1030') + nub(26, 19).map(p => C((p[0] * 220).toFixed(0), (p[1] * 130).toFixed(0), .8, '#fff', ' fill-opacity=".7"')).join('') + sm(C(48, 65, 46, '#FFB03A', ' fill-opacity=".22"'), '1;.4;1', 2) + C(48, 65, 28, 'url(#qFu)', st('#A82A08', 1.6)) + E(38, 53, 8, 5, '#fff', ' fill-opacity=".5"') + [-6, 10, 26].map((a, i) => G(`translate(48 65) rotate(${a})`, D('M44 0q4 -9 8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0', 0, AM, 2.4, ' stroke-opacity=".55"') + rayo('M36 0H150', '#FFE58A', 1.8, i * .3) + rayo('M36 0H150', '#FFE58A', 1.8, .9 + i * .3))).join('') + T(178, 24, 'luz y calor', 12.5, '#FFE58A') : lab2(hielo(48, 86, 1.25) + D('M84 116L92 84L108 72L128 76L140 94L142 116Z', '#8794AE', '#2A3450', 1.8) + D('M92 84L112 92L128 76M112 92L108 116', 0, '#C9D3E6', 1.4) + vaso(180, 116, 44, 56, 0, .7) + D('M24 28H72M24 24V32M72 24V32', 0, '#FF8FBE', 2) + T(48, 20, 'volumen', 12, '#FFC6DE') + T(116, 62, 'masa', 12, '#FFE58A') + T(180, 50, 'cuerpos', 12, '#9FDCFF')), N[k], 220, 130);

@@ -234,6 +234,8 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .vs .lado{background:var(--s2);border:2px solid var(--b);border-top:5px solid var(--c);border-radius:14px;padding:10px}
 .vs .lado b{color:var(--c);display:block;margin-bottom:6px;font-size:15px}.vs ul{list-style:none;font-size:13.5px;display:grid;gap:6px}.vs li{min-height:1.4em}
 .vs .x{align-self:center;font:1000 13px Nunito;color:var(--faint)}
+/* [TABLA: columnas]: las 3 columnas valen igual; en celular siguen lado a lado, sin usar la primera como título */
+.t3c{table-layout:fixed}@media(max-width:520px){.t3c td,.t3c th{padding:7px 6px;font-size:12.5px;line-height:1.45}.t3c td mark{padding:1px 4px}}
 .tbl{overflow-x:auto;margin-top:4px}
 table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border-radius:14px;overflow:hidden;border:2px solid var(--b)}
 .t th{background:var(--lima);color:#151A03;padding:9px;text-align:left;font-weight:1000;white-space:nowrap}
@@ -533,7 +535,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .qm .lam.ancha:not(.it *) .lp-r{transform:scale(.9)}
 .qm .lam.ancha.k8 .lps{gap:4px}.qm .lam.ancha.k8 .lp{padding:3px 8px}.qm .lam.ancha.k8 .lp small{font-size:12px}.qm .lam.ancha.k8 .lp .ejm{display:inline;border:0;padding:0;margin-left:4px}
 .qm .rj-g.n2 .rj-i{display:grid;grid-template-columns:57% minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:8px;padding:0;text-align:left}.qm .rj-g.n2 .rj-i>.fig{grid-row:1/-1;background:#161D42;display:grid;align-items:center}.qm .rj-g.n2 .rj-i>h4{grid-row:2;margin:6px 6px 2px 0}.qm .rj-g.n2 .rj-i>p{grid-row:3;margin:0 8px 6px 0}
-.qm .rj-g.n3 .rj-i>.fig{background:none;padding:7px 0 0}.qm .rj-g.n3 .rj-i>.fig>svg{display:block;width:76%;margin:0 auto;border-radius:10px}
+.qm .rj-g.n3 .rj-i>.fig{background:none;padding:7px 0 0}.qm .rj-g.n3 .rj-i>.fig>svg{display:block;width:76%;margin:0 auto;border-radius:10px}.qm [data-l=estadosag] .rj-g.n3 .rj-i>.fig{padding:0}.qm [data-l=estadosag] .rj-g.n3 .rj-i>.fig>svg{width:100%;max-height:none;border-radius:0}
 .qm .vi.tira.corta.t2 li{flex-direction:row;align-items:center;padding:0}.qm .vi.tira.corta.t2 .tira-d{width:47%;margin:8px 0 8px 8px;border-radius:12px}
 }
 /* Fórmulas de Química más juntas: menos aire entre la ecuación, su nombre y la nota */
@@ -1185,7 +1187,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     // «a // b» en una celda: dos datos en columnas, para que ocupe la mitad de filas
     function par(c) { var q = (c || '').split(' // '); return q.length > 1 ? '<div class="cmp-2">' + q.map(function (x) { return '<span>' + tx(x) + '</span>'; }).join('') + '</div>' : tx(q[0]); }
     if (b.tipo === 'compara') return '<div class="blk">' + et(n, b.titulo || 'Compara') + '<div class="cmp"><div class="cmp-h"><span style="--c:var(--azul)">' + tx(b.a) + '</span><i>vs</i><span style="--c:var(--rosa)">' + tx(b.b) + '</span></div>' + b.filas.map(function (f, k) { return '<div class="cmp-f" style="--i:' + k + '"><div>' + par(f[0]) + '</div><div>' + par(f[1]) + '</div></div>'; }).join('') + '</div></div>';
-    if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t' + (b.filas[0].length === 3 ? ' t3' : '') + '"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
+    if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t' + (b.filas[0].length === 3 ? (b.columnas ? ' t3c' : ' t3') : '') + '"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
     if (b.tipo === 'cifras') return '<div class="blk">' + et(n, b.titulo || 'Cifras clave') + '<div class="cifras">' + b.items.map(function (t, k) { return '<div class="cifra" style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
     if (b.tipo === 'glosario') return '<div class="blk">' + et(n, b.titulo || 'Glosario · toca para girar') + '<div class="flips n' + b.items.length + '">' + b.items.map(function (t, k) { return '<button class="flip" style="--c:' + COLORES[k % COLORES.length] + '"><div><div class="a">' + tx(t.t) + '<small>toca</small></div><div class="r">' + tx(t.d) + '</div></div></button>'; }).join('') + '</div></div>';
