@@ -176,15 +176,6 @@
   const acin = (x, y, r, n, f, q) => giros(n, g => G(`translate(${x} ${y}) rotate(${g})`, D(`M${f1(-r * .13)} ${f1(-r * .38)}L${f1(-r * 3.05 / n)} ${f1(-r * .97)}Q0 ${f1(-r * 1.08)} ${f1(r * 3.05 / n)} ${f1(-r * .97)}L${f1(r * .13)} ${f1(-r * .38)}Z`, u(f || 'ce'), ME, .9) + nuc(0, -r * .8, r * .12, r * .12) + (q ? C(-r * .05, f1(-r * .5), f1(r * .045), q) + C(r * .06, f1(-r * .57), f1(r * .045), q) + C(0, f1(-r * .66), f1(r * .045), q) : '')));
   const gota = (x, y, k, c) => P(x, y, k || 1, D('M0 -6C-5 1 -5 6 0 7C5 6 5 1 0 -6Z', c || '#4AB8F2', '#0E3A66', .9));
   const vasoT = (d, w) => D(d, 0, '#7A0C1C', w + 3) + D(d, 0, '#FFB4BC', w) + D(d, 0, '#fff', 1, ' stroke-opacity=".7"');
-  LAM.glanorig = function (N, _h, k) {
-    const piel = (a, b) => lis(8, i => i * 25 >= a && i * 25 < b ? '' : cep(i * 25, 14, 25, 22, { nr: 5, ny: .5 }));
-    return cel([
-      () => fon('#DDF3FF') + G('translate(0 34)', con(0, 116)) + piel(75, 125) + D('M75 14C82 30 78 60 84 78C88 92 112 92 116 78C122 60 118 30 125 14Z', '#F7AFC6', ME, 1) + lis(4, i => cep(76 + i * .8, 15 + i * 15, 21, 15, { nr: 4, ny: .5 }) + cep(103 - i * .8, 15 + i * 15, 21, 15, { nr: 4, ny: .5 })) + [[86, 82, -40], [100, 90, 0], [114, 82, 40]].map(p => G(`translate(${p[0]} ${p[1]}) rotate(${p[2]})`, R(-9, -7, 18, 15, 3, u('ce'), st(ME, .9)) + nuc(0, 1, 4, 4))).join('') + f2(100, 106, 100, 134, '#C2457A', 2.600) + fibr(40, 90, .9, 10) + fibr(164, 100, .9, -14),
-      () => fon('#DDF3FF') + G('translate(0 34)', con(0, 116)) + piel(75, 125) + R(88, 12, 24, 70, 0, '#A8E0FA') + lis(4, i => cep(75, 14 + i * 16, 14, 16, { nr: 3.600, ny: .5 }) + cep(111, 14 + i * 16, 14, 16, { nr: 3.600, ny: .5 })) + acin(100, 104, 37, 12, 'ce', '#2E9ACF') + C(100, 104, 14, '#A8E0FA') + R(89.500, 74, 21, 24, 0, '#A8E0FA') + [0, 1, 2].map(i => meFl('M100 104V4', gota(0, 0, .8), 2.6, i * .85)).join('') + gota(100, 6, 1) + gota(100, 52, .9) + D('M50 56H80M160 124L126 108', 0, OS, 3) + D('M50 56H80M160 124L126 108', 0, '#fff', 1.400) + pil(34, 56, 'conducto', 11) + pil(161, 134, 'adenómero', 11),
-      () => fon('#DDF3FF') + G('translate(0 34)', con(0, 116)) + piel(300, 0) + vasoT('M-6 134C40 118 80 146 120 132S180 120 206 134', 20) + rbc(24, 129, 1, 10) + rbc(150, 128, 1, -8) + rbc(186, 129, 1, 10) + acin(100, 80, 33, 12, 'ce2') + C(100, 80, 13, '#F0A23A', st(ME, .8)) + [[84, 104, 74, 126], [100, 110, 100, 130], [116, 104, 126, 124]].map(p => f2(p[0], p[1], p[2], p[3], '#fff', 1.200)).join('') + [0, 1, 2].map(i => meFl(`M${88 + i * 12} 100V134H200`, P(0, 0, .8, D('M0 -5L5 4H-5Z', AM, '#7A5208', 1)), 3, i)).join('') + [[62, 131], [112, 134], [88, 135]].map(p => P(p[0], p[1], .8, D('M0 -5L5 4H-5Z', AM, '#7A5208', 1))).join('') + D('M50 58L78 72M160 100L113 133', 0, OS, 3) + D('M50 58L78 72M160 100L113 133', 0, '#fff', 1.400) + pil(38, 56, 'adenómero', 11) + pil(166, 96, 'hormona', 11, '#FFE9A0')
-    ][k](), N[k]);
-  };
-  LAM.glanorig.rejilla = 3;
   LAM.secrecionhi = function (N, _h, k) {
     const gr = (x, y, r) => C(x, y, r || 4.500, u('gr'), st('#A8730E', .9)), ce = (x, t, f, q) => D(`M${x} 126V${t + 4}Q${x} ${t} ${x + 5} ${t}H${x + 51}Q${x + 56} ${t} ${x + 56} ${t + 4}V126Z`, u(f || 'ce'), ME, 1.200) + (q ? '' : nuc(x + 28, 106, 12, 10) + mit(x + 12, 92, 40, 1.100) + mit(x + 45, 90, -30, 1.100));
     return cel(fon(['#E4F3FF', '#EAF7E4', '#FFF6DC'][k]) + mbas(126) + con(130, 20) + [
@@ -194,15 +185,6 @@
     ][k](), N[k]);
   };
   LAM.secrecionhi.rejilla = 3;
-  LAM.adenomhi = function (N, _h, k) {
-    const sup = (a, b) => R(0, 12, a, 22, 0, u('ce'), st(ME, .8)) + R(b, 12, 200 - b, 22, 0, u('ce'), st(ME, .8)) + lis(8, i => { const x = 12 + i * 25; return x < a - 4 || x > b + 4 ? nuc(x, 23, 5, 5) + D(`M${x + 12.500} 12v22`, 0, ME, .8) : ''; });
-    return cel(fon('#DDF3FF') + G('translate(0 34)', con(0, 116)) + [
-      () => sup(82, 118) + R(82, 12, 36, 118, 16, u('ce'), st(ME, 1)) + R(93, 6, 14, 108, 7, '#A8E0FA', st(ME, .8)) + R(94, 4, 12, 10, 0, '#DDF3FF') + lis(8, i => nuc(87.500, 24 + i * 12.500, 3.600, 3.600) + nuc(112.500, 24 + i * 12.500, 3.600, 3.600) + D(`M82 ${30 + i * 12.500}h11M107 ${30 + i * 12.500}h11`, 0, ME, .7)) + nuc(94, 122, 3.600, 3.600) + nuc(106, 122, 3.600, 3.600),
-      () => sup(84, 116) + R(90, 6, 20, 70, 0, '#A8E0FA') + lis(4, i => cep(82, 12 + i * 15, 10, 15, { nr: 3, ny: .5 }) + cep(108, 12 + i * 15, 10, 15, { nr: 3, ny: .5 })) + acin(100, 100, 38, 11, 'ce', '#C2457A') + C(100, 100, 15, '#A8E0FA') + R(95, 68, 10, 30, 0, '#A8E0FA'),
-      () => sup(84, 116) + R(90, 6, 20, 60, 0, '#A8E0FA') + lis(3, i => cep(82, 12 + i * 15, 10, 15, { nr: 3, ny: .5 }) + cep(108, 12 + i * 15, 10, 15, { nr: 3, ny: .5 })) + C(100, 98, 43, u('ce'), st(ME, 1)) + C(100, 98, 32, '#A8E0FA', st(ME, .9)) + giros(20, g => G(`translate(100 98) rotate(${g + 9})`, D('M0 -32V-43', 0, ME, .7) + G('rotate(9)', nuc(0, -37.500, 4, 3)))) + R(91, 52, 18, 20, 0, '#A8E0FA')
-    ][k](), N[k]);
-  };
-  LAM.adenomhi.rejilla = 3;
   LAM.anficrinhi = function (N, _h, k) {
     const ex = (x, y, t) => pil(x, y, t, 12, '#BFE8FF'), en = (x, y, t) => pil(x, y, t, 12, '#FFD0D4');
     const sang = vasoT('M206 20C186 50 206 90 188 154', 17) + rbc(193, 52, .9, 60) + rbc(194, 92, .9, 70) + rbc(190, 126, .9, 60);
@@ -354,4 +336,53 @@
   };
   LAM.quemahi.rejilla = 3;
   ['epiregion', 'unioneshi', 'conechi', 'cartcelhi', 'pielhi', 'estratoshi'].forEach(n => LAM[n].par = true);
+  // ---- 4 Glándulas: epitelio que sigue una curva (la cara de la luz) con células en cuña
+  const recorre = segs => { const p = []; segs.forEach(s => { if (s.length === 4) { const n = Math.max(2, Math.ceil(Math.hypot(s[2] - s[0], s[3] - s[1]))); for (let i = 0; i <= n; i++) p.push([s[0] + (s[2] - s[0]) * i / n, s[1] + (s[3] - s[1]) * i / n]); } else { const [x, y, r, a, b] = s, n = Math.max(6, Math.ceil(Math.abs(b - a) / 4)); for (let i = 0; i <= n; i++) { const t = (a + (b - a) * i / n) * Math.PI / 180; p.push([x + r * Math.cos(t), y + r * Math.sin(t)]); } } }); return p.filter((q, i) => !i || Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) > .01); };
+  const tejido = (segs, w, h, o) => {
+    o = o || {}; const p = recorre(segs), n = p.map((q, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
+    if (o.c) { n[0] = n[n.length - 1] = [(n[0][0] + n[n.length - 1][0]) / 2, (n[0][1] + n[n.length - 1][1]) / 2]; }
+    const en = (i, k) => [p[i][0] + n[i][0] * h * k, p[i][1] + n[i][1] * h * k], m = p.map((q, i) => en(i, .55)), L = [0]; for (let i = 1; i < m.length; i++) L.push(L[i - 1] + Math.hypot(m[i][0] - m[i - 1][0], m[i][1] - m[i - 1][1]));
+    const T0 = L[L.length - 1], N = Math.round(T0 / w), cor = lis2(N + 1, k => { const t = T0 * k / N; let i = 0; while (i < L.length - 1 && L[i] < t - .001) i++; return i; }), f = q => f1(q[0]) + ' ' + f1(q[1]); let s = '';
+    const bas = p.map((q, i) => f(en(i, 1.06))).join('L'); s += D('M' + bas, 0, '#8A5A08', 4) + D('M' + bas, 0, '#FFD65A', 2.600);
+    for (let k = 0; k < N; k++) { const a = cor[k], b = cor[k + 1], A = [], B = []; for (let i = a; i <= b; i++) { A.push(f(p[i])); B.unshift(f(en(i, 1))); } const c = Math.round((a + b) / 2), q = en(c, o.ny || .62), g = Math.atan2(n[c][1], n[c][0]) * 180 / Math.PI - 90, mi = (o.mit || []).includes(k);
+      s += D('M' + A.join('L') + 'L' + B.join('L') + 'Z', mi ? '#FFE9A8' : u(o.f || 'ce'), ME, .9) + (o.gr && !mi ? [[.16, -.2], [.24, .18], [.34, -.05], [.12, .05]].map(z => { const e = en(c, z[0]); return C(f1(e[0] + Math.cos(g * Math.PI / 180) * w * z[1]), f1(e[1] + Math.sin(g * Math.PI / 180) * w * z[1]), 1.300, o.gr); }).join('') : '') + (mi ? P(f1(q[0]), f1(q[1]), 1, D('M-4 -3l3 1.500l3 -1.500l2 1M-4 3l3 -1.500l3 1.500l2 -1', 0, '#5A1FA0', 2), g) : nuc(q[0], q[1], o.r || Math.min(4.600, w * .32), (o.r || Math.min(4.600, w * .32)) * 1.1, g)); }
+    return s + D('M' + p.map(f).join('L'), 0, o.ap || '#A8305E', 1.200);
+  };
+  const lis2 = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
+  const AZG = '#B5E6FC', luzp = d => D(d, AZG);
+  // superficie que baja a un conducto: hombros redondos de radio 17, luz de ancho 2a, hasta y
+  const boca = (a, y, h, w, o) => { const r = h + 3, z = 34; return tejido([[-12, z, 100 - a - r, z], [100 - a - r, z + r, r, -90, 0], [100 - a, z + r, 100 - a, y]], w, h, o) + tejido([[100 + a, y, 100 + a, z + r], [100 + a + r, z + r, r, 180, 270], [100 + a + r, z, 212, z]], w, h, o); };
+  const luzb = (a, y, h) => { const r = h + 3; return luzp(`M${100 - a - r} 34A${r} ${r} 0 0 1 ${100 - a} ${34 + r}V${y}H${100 + a}V${34 + r}A${r} ${r} 0 0 1 ${100 + a + r} 34Z`); };
+  const anillo = (x, y, r, w, h, o) => C(x, y, r + .5, AZG) + tejido([[x, y, r, 270, -90]], w, h, Object.assign({ c: 1 }, o));
+  const ramal = (x, y, x2, y2) => { const d = `M${x} ${y}L${x2} ${y2}`, l = Math.hypot(x2 - x, y2 - y), g = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI, n = Math.round(l / 8); return D(d, 0, '#8A5A08', 27) + D(d, 0, '#FFD65A', 25.400) + D(d, 0, ME, 23) + D(d, 0, '#F9A8C2', 21.500) + G(`translate(${x} ${y}) rotate(${f1(g)})`, lis(n, i => D(`M${f1((i + 1) * l / n)} -10.700v21.400`, 0, ME, .8) + nuc((i + .5) * l / n, -7, 2.600, 2.600) + nuc((i + .5) * l / n, 7, 2.600, 2.600))); };
+  const luzr = (x, y, x2, y2, w) => D(`M${x} ${y}L${x2} ${y2}`, 0, '#A8305E', (w || 7) + 1.600) + D(`M${x} ${y}L${x2} ${y2}`, 0, AZG, w || 7);
+  const cielo = () => fon('#E4F5FF') + G('translate(0 36)', con(0, 114));
+  const ling = d => D(d, 0, OS, 3) + D(d, 0, '#fff', 1.400);
+
+  LAM.glanuni = function (N, _h, k) {
+    return cel([
+      () => cielo() + G('translate(0 6)', [-12, 24, 140, 176].map((x, i) => cep(x, 34, 36, 76, { ny: .7, nr: 9, nb: 11 }) + mvi(x, 34, 36, 8)).join('') + D('M60 34H140V110H60Z', '#FFD3E0', ME, 1) + D('M60 34C60 60 74 84 88 92V110H60ZM140 34C140 60 126 84 112 92V110H140Z', u('ce'), ME, 1.200) + mvi(60, 34, 9, 8) + mvi(131, 34, 9, 8) + D('M68 34C62 58 74 82 88 92V110H112V92C126 82 138 58 132 34C120 26 80 26 68 34Z', '#DDF5FF', '#1C6A8A', 1.800) + lis(30, i => { const q = 5 * Math.sqrt(i * 1.02) + 1, t = i * 2.4; return C(f1(100 + q * Math.cos(t) * .98), f1(54 + q * Math.sin(t) * .82), 4.800, i % 3 ? '#7FD0EE' : '#A8E4F8', st('#1C6A8A', .8)) + C(f1(99 + q * Math.cos(t) * .98), f1(52.500 + q * Math.sin(t) * .82), 1.200, '#fff'); }) + nuc(100, 100, 9, 6.500) + D('M80 82q4 5 9 7M120 82q-4 5 -9 7', 0, '#C2457A', 1.500) + mbas(110)) + [[88, 24], [104, 16], [116, 25]].map((p, i) => mueve(C(p[0], p[1], 5, '#A8E4F8', st('#1C6A8A', .9)) + C(p[0] - 1.500, p[1] - 1.500, 1.300, '#fff'), '0 6;0 -6;0 6', 3, i * .6)).join('') + fibr(44, 134, .9, 4) + cap(160, 133, 10),
+      () => cielo() + luzb(9, 82, 15) + boca(9, 84, 15, 12) + tejido([[100, 92, 13, 208, -28]], 11, 17, { gr: '#1C7AA8' }) + C(100, 92, 12.500, AZG) + R(91.600, 72, 16.800, 14, 0, AZG) + [0, 1, 2].map(i => meFl('M100 96V14', gota(0, 0, .8), 2.8, i * .9)).join('') + gota(100, 60, .9) + gota(100, 90, .9) + fibr(36, 96, 1, 14) + fibr(166, 126, .9, -10) + cap(164, 88, 11)
+    ][k](), N[k]);
+  };
+  LAM.glanuni.rejilla = 2;
+
+  LAM.glanorig = function (N, _h, k) {
+    const isl = [[68, 91], [86, 85], [104, 84], [122, 86], [139, 93], [58, 106], [76, 105], [94, 101], [112, 101], [130, 106], [146, 108], [70, 119], [88, 118], [106, 118], [124, 121]];
+    return cel([
+      () => cielo() + luzp('M72 34A18 18 0 0 1 90 52V84A10 10 0 0 0 110 84V52A18 18 0 0 1 128 34Z') + tejido([[-12, 34, 72, 34], [72, 52, 18, -90, 0], [90, 52, 90, 84], [100, 84, 10, 180, 0], [110, 84, 110, 52], [128, 52, 18, 180, 270], [128, 34, 212, 34]], 11.500, 15, { mit: [13, 15, 17] }) + mueve(f2(100, 116, 100, 142, '#C2185B', 2.800), '0 -2;0 3;0 -2', 2) + fibr(36, 84, 1, 12) + fibr(160, 120, .95, -12) + fibr(46, 130, .8, -6) + cap(164, 82, 11),
+      () => cielo() + ramal(100, 74, 60, 96) + ramal(100, 74, 140, 96) + ramal(100, 70, 100, 100) + [[46, 105], [100, 120], [154, 105]].map(p => anillo(p[0], p[1], 8, 11.500, 16, { gr: '#1C7AA8' })).join('') + luzb(7, 70, 12) + boca(7, 68, 12, 10.500, { r: 3.200 }) + luzr(100, 72, 48, 102) + luzr(100, 72, 152, 102) + luzr(100, 70, 100, 118) + [[46, 105], [100, 120], [154, 105]].map(p => C(p[0], p[1], 7.300, AZG)).join('') + R(93.600, 58, 12.800, 15, 0, AZG) + C(100, 72, 6, AZG) + ['M46 105L100 73V8', 'M100 120V8', 'M154 105L100 73V8'].map((d, i) => meFl(d, gota(0, 0, .75), 3, i)).join('') + gota(100, 56, .85) + gota(100, 104, .75) + gota(66, 93, .7) + gota(134, 93, .7) + gota(100, 12, 1.1) + ling('M60 62L86 58') + pil(33, 64, 'conducto', 11) + ling('M156 134L154 118') + pil(158, 139, 'adenómero', 11),
+      () => cielo() + tejido([[-12, 20, 212, 20]], 13, 15) + D('M91 42V68M109 42V68', 0, '#8E2F5A', 1.500, ' stroke-dasharray="3 4"') + D('M96 50l8 8M104 50l-8 8', 0, '#C2185B', 2.600) + vasoT('M-8 100C26 100 34 70 70 68S132 66 146 72S176 100 208 100', 11) + vasoT('M-8 104C26 104 30 132 70 135S132 138 148 131S176 104 208 104', 11) + D('M-4 101.500H16M184 101.500H204', 0, '#FFB4BC', 12) + isl.map((p, i) => P(p[0], p[1], 1, D('M-9 -5.500L0 -10L9 -5.500L9.500 5L0 10L-9 5.500Z', u('ce2'), '#8A3A1A', 1) + nuc(0, -1.500, 4.200, 4.200) + [[-5, 5], [0, 6.500], [5, 5], [6, -4]].map(q => C(q[0], q[1], 1.500, AM, st('#8A5A08', .5))).join(''), i * 23 % 30 - 15)).join('') + [[24, 92, -40], [58, 68, 0], [118, 66, 0], [172, 90, 40], [30, 118, 40], [96, 136, 0], [166, 120, -30]].map(p => rbc(p[0], p[1], .72, p[2])).join('') + [[78, 69], [100, 67], [138, 69], [60, 133], [80, 136], [116, 137], [140, 134], [186, 101]].map(p => C(p[0], p[1], 2.400, AM, st('#7A5208', .9))).join('') + ['M86 85V68C120 64 150 70 176 96L206 101', 'M106 118V136C140 138 160 122 178 104L206 102', 'M122 86L128 67C150 70 166 84 180 98L206 101'].map((d, i) => meFl(d, C(0, 0, 2.600, AM, st('#7A5208', .9)), 3.4, i * 1.1)).join('') + pil(156, 50, 'sin conducto', 11) + ling('M36 142L60 134') + pil(30, 139, 'hormona', 11, '#FFE9A0') + pil(170, 139, 'capilar', 11, '#FFD3D8') + ling('M160 133L150 131')
+    ][k](), N[k]);
+  };
+  LAM.glanorig.rejilla = 3;
+
+  LAM.adenomhi = function (N, _h, k) {
+    return cel(cielo() + [
+      () => luzb(7, 116, 13) + tejido([[-12, 34, 77, 34], [77, 50, 16, -90, 0], [93, 50, 93, 118], [100, 118, 7, 180, 0], [107, 118, 107, 50], [123, 50, 16, 180, 270], [123, 34, 212, 34]], 10.500, 13, { gr: '#1C7AA8', r: 3.300 }) + C(100, 117, 6.400, AZG) + gota(100, 70, .8) + gota(100, 98, .8) + fibr(40, 90, .95, 10) + cap(160, 100, 11),
+      () => anillo(100, 104, 9, 13, 23, { gr: '#C2457A', r: 4.600 }) + luzb(6, 74, 12) + boca(6, 70, 12, 10.500, { r: 3.200 }) + luzr(100, 70, 100, 104, 10) + C(100, 104, 8.300, AZG) + R(94.600, 54, 10.800, 18, 0, AZG) + gota(100, 62, .75) + gota(100, 100, .9) + fibr(34, 92, .95, 10) + cap(166, 96, 11),
+      () => anillo(100, 97, 30, 12, 11, { gr: '#C2457A', r: 3.200 }) + luzb(7, 62, 12) + boca(7, 58, 12, 10.500, { r: 3.200 }) + luzr(100, 58, 100, 74, 12.500) + C(100, 97, 29.300, AZG) + R(93.600, 50, 12.800, 10, 0, AZG) + [[88, 92], [108, 88], [98, 106], [116, 104], [84, 108], [100, 74]].map(p => gota(p[0], p[1], .9)).join('') + fibr(26, 100, .9, 60) + cap(172, 98, 11)
+    ][k](), N[k]);
+  };
+  LAM.adenomhi.rejilla = 3;
 })();
