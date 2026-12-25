@@ -1110,6 +1110,7 @@
   {
     "num": "05",
     "name": "Edad moderna",
+    "teoria": "hu-edad-moderna",
     "questions": [
       {
         "text": "Un historiador sostiene que el Renacimiento transformó la manera de comprender al ser humano y al mundo. ¿Qué conjunto de elementos representa mejor los principios fundamentales de este movimiento cultural?",
