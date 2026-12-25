@@ -157,8 +157,8 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .cmp-h i{font-style:normal;font-weight:1000;font-size:12px;color:var(--dim);text-align:center;text-transform:uppercase}
 @media(max-width:480px){.cmp-h{grid-template-columns:1fr 20px 1fr;gap:4px}.cmp-h span{font-size:13.5px;padding:9px 3px}}
 .cmp-f{display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative;padding:9px 12px;border-radius:12px;background:var(--s2);font-size:14.5px;font-weight:700;line-height:1.4}
-@media(max-width:480px){.cmp-f{hyphens:auto;hyphenate-limit-chars:14 5 5}}
-@media(max-width:400px){.cmp-f{gap:18px;padding:9px 8px;font-size:13px}.cmp-f mark,.t mark{padding-inline:4px}.cmp-f::after{width:1px}}
+@media(max-width:480px){.cmp-f,.rj-i p{hyphens:auto;hyphenate-limit-chars:14 5 5}}
+@media(max-width:400px){.cmp-f{gap:18px;padding:9px 8px;font-size:13px}.cmp-f mark,.t mark,.rj-i p mark{padding-inline:4px}.cmp-f::after{width:1px}}
 .cmp-f::after{content:'';position:absolute;left:50%;top:8px;bottom:8px;width:2px;background:#3A3360;transform:translateX(-1px)}
 .cmp-2{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}.cmp-2 b{color:#7FD0FF}.cmp-f>div:last-child .cmp-2 b{color:#FF9CC8}html[data-modo="claro"] .cmp-2 b{color:#0A6EB4}html[data-modo="claro"] .cmp-f>div:last-child .cmp-2 b{color:#B3246B}@media(max-width:700px){.cmp-2{grid-template-columns:1fr}}
 .ver .cmp-f{animation:sube .4s ease both;animation-delay:calc(var(--i) * .08s)}
@@ -667,6 +667,14 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     }).forEach(function (si, k) { if (si) ps[k].classList.add('mk2'); });
   }
   window.MCAireMarcas = aireMarcas;
+  // Título de tarjeta o de comparación con una palabra más ancha que su caja (celular): se achica hasta que entre, sin partirla
+  function cabeTitulos(z) {
+    z.querySelectorAll('.rj-i h4,.cmp-h span').forEach(function (h) {
+      h.style.fontSize = ''; h.style.overflowWrap = 'normal'; h.style.wordBreak = 'normal';
+      for (var f = parseFloat(getComputedStyle(h).fontSize); h.clientWidth && h.scrollWidth > h.clientWidth && f > 10.5; ) h.style.fontSize = (f -= .5) + 'px';
+      if (h.scrollWidth > h.clientWidth) h.style.overflowWrap = '';
+    });
+  }
   function tx(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/(^|[\s(«>])_([A-Za-zÁ-ú][^_\n$]*?)_(?=[\s,.;:)»<|?]|$)/g, '$1<cite>$2</cite>').replace(/\n/g, '<br>'); }
   // Enunciado con claves en la misma línea (A) … B) …, I. … II. …, 1) … 2) …): cada clave va debajo, en su cuadro
   var MARCAS = [['A)', 'B)', 'C)', 'D)', 'E)'], ['I.', 'II.', 'III.', 'IV.', 'V.'], ['1)', '2)', '3)', '4)', '5)'], ['A.', 'B.', 'C.', 'D.', 'E.'], ['a.', 'b.', 'c.', 'd.', 'e.']];
@@ -1281,7 +1289,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   // Los bloques escondidos miden 0: al aparecer, o al girar el celular, se vuelve a medir
   var ojoKatex = window.ResizeObserver && new ResizeObserver(function (es) { es.forEach(function (e) { if (e.contentRect.width) cabeKatex(e.target); }); });
   // La letra de las fórmulas llega después de dibujarlas y es más ancha
-  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { cabeKatex(document.body); });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { cabeKatex(document.body); cabeTitulos(document.body); });
   function vigilaKatex(el) {
     if (!ojoKatex) return;
     var v = [];
@@ -1333,7 +1341,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (vigia) vigia.disconnect();
     var bl = app.querySelectorAll('.blk');
     if (ancho) ancho.disconnect();
-    if ('ResizeObserver' in window) { ancho = new ResizeObserver(function (es) { es.forEach(function (e) { aireMarcas(e.target); }); }); bl.forEach(function (b) { ancho.observe(b); }); }
+    if ('ResizeObserver' in window) { ancho = new ResizeObserver(function (es) { es.forEach(function (e) { aireMarcas(e.target); cabeTitulos(e.target); }); }); bl.forEach(function (b) { ancho.observe(b); }); }
     if ('IntersectionObserver' in window) {
       vigia = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ver'); vigia.unobserve(e.target); } }); }, { threshold: .15 });
       bl.forEach(function (b) { vigia.observe(b); });
