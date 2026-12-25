@@ -1387,6 +1387,7 @@
   {
     "num": "06",
     "name": "Corrientes Libertadoras",
+    "teoria": "hp-corrientes-libertadoras",
     "questions": [
       {
         "text": "Durante las negociaciones de Punchauca, José de San Martín buscó una salida política al conflicto entre patriotas y realistas. ¿Qué propuesta presentó al virrey La Serna?",
