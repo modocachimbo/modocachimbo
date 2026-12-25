@@ -485,10 +485,13 @@
   LAM.evolmod.rejilla = 3;
 
   LAM.tiposnuc = (N, _, k) => {
-    const d = [[['C', '12', '6', '', '6'], ['C', '14', '6', '', '8']], [['Ar', '40', '18', '', '22'], ['Ca', '40', '20', '', '20']], [['Na', '23', '11', '', '12'], ['Mg', '24', '12', '', '12']], [['Ca', '40', '20', '2+', ''], ['P', '31', '15', '3−', '']]][k];
-    const t = ['6 protones cada uno', '40 nucleones cada uno', '12 neutrones cada uno', '18 electrones cada uno'][k], c = [cZ, cA, cN, cE][k];
-    const u = (q, x) => { const w = q[0] === 'Mg' ? 17 : q[0].length > 1 ? 14 : 9, m = [[x - w - 6, 57], [x - w - 6, 35], [x + w + 9, 57]][k]; return R(x - 31, 14, 62, 60, 10, '#1A2250', st('#3C4C8F', 1.4)) + (m ? E(m[0] - (k < 2 ? 1 : 0), m[1] - 3, 9, 8, c, ' fill-opacity=".22"' + st(c, 1.6)) : '') + T(x, 52, q[0], 22) + T(x - w - 1, 36, q[1], 12, cA, 'end') + T(x - w - 1, 58, q[2], 12, cZ, 'end') + (q[3] ? T(x + w + 1, 36, q[3], 12, cQ, 'start') : '') + (q[4] ? T(x + w + (k === 2 ? 3 : 1), 58, q[4], 12, cN, 'start') : ''); };
-    return cel(u(d[0], 43) + u(d[1], 117) + R(16, 82, 128, 19, 9, c) + T(80, 95.500, t, 11.5, '#10142A'), N[k]);
+    // Cada número en su columna fija: A arriba a la izquierda, Z debajo, símbolo al centro, carga arriba a la derecha y N (o electrones) debajo
+    const d = [[['C', '12', '6', '', '6'], ['C', '14', '6', '', '8']], [['Ar', '40', '18', '', '22'], ['Ca', '40', '20', '', '20']], [['Na', '23', '11', '', '12'], ['Mg', '24', '12', '', '12']], [['Ca', '40', '20', '2+', '18'], ['P', '31', '15', '3−', '18']]][k];
+    const t = ['igual Z: 6 protones', 'igual A: 40 nucleones', 'igual N: 12 neutrones', '18 electrones cada uno'][k], c = [cZ, cA, cN, cE][k], m = [[-37, 88], [-37, 42], [37, 88], [37, 88]][k];
+    const u = (q, x) => R(x - 55, 14, 110, 102, 12, '#1A2250', st('#3C4C8F', 1.4))
+      + C(x + m[0], m[1], 14, c, ' fill-opacity=".22"' + st(c, 1.6)) + `<circle cx="${x + m[0]}" cy="${m[1]}" r="14" fill="none" stroke="${c}" stroke-width="1.4" opacity="0"><animate attributeName="r" values="14;19" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2s" repeatCount="indefinite"/></circle>`
+      + T(x, 76, q[0], 32) + T(x - 37, 47.5, q[1], 16, cA) + T(x - 37, 93.5, q[2], 16, cZ) + (q[3] ? T(x + 37, 47.5, q[3], 16, cQ) : '') + T(x + 37, 93.5, q[4], 16, k === 3 ? cE : cN);
+    return cel(u(d[0], 62) + u(d[1], 178) + R(30, 126, 180, 26, 13, c) + T(120, 144, t, 15, '#10142A'), N[k], 240, 164);
   };
   LAM.tiposnuc.rejilla = 2;
 })();
