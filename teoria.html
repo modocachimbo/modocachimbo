@@ -655,7 +655,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=67"></script>
+<script src="assets/teoria.js?v=68"></script>
 <script src="assets/teoria-laminas.js?v=69"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1193,7 +1193,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     var x = Q[QK];
     return '<div class="q-cab"><b>Pregunta ' + (QK + 1) + ' de ' + Q.length + '</b>' + puntosQ(Q) + '</div><div class="blk ver q1' + (x.nv ? ' nv-' + x.nv : '') + '">' + et('?', x.et) +
       '<div class="check"><img src="' + buho('pensativo') + '" alt=""><div>' + enunciadoHtml(x.q, true) + '<div class="q-ops' + (x.vf ? ' vf2' : '') + '">' +
-      x.op.map(function (o, k) { return '<button class="op" data-k="' + k + '"><span class="l">' + (x.vf ? 'VF'[k] : LET[k]) + '</span>' + tx(o) + '</button>'; }).join('') + '</div></div></div><div class="fb" aria-live="polite"></div></div>';
+      x.op.map(function (o, k) { return '<button class="op" data-k="' + k + '"><span class="l">' + (x.vf ? 'VF'[k] : LET[k]) + '</span><span>' + tx(o) + '</span></button>'; }).join('') + '</div></div></div><div class="fb" aria-live="polite"></div></div>';
   }
   function resumenQ(Q) {
     var ok = Q.filter(function (x, k) { return resp(k) === x.ok; }).length, bien = ok >= Q.length * .7;
