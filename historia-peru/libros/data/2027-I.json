@@ -1941,6 +1941,7 @@
   {
     "num": "08",
     "name": "Guerra del Pacífico",
+    "teoria": "hp-guerra-pacifico",
     "questions": [
       {
         "text": "Durante la Guerra del Pacífico, la Campaña de la Breña se sostuvo gracias al apoyo de diversos sectores de la población andina. ¿Quiénes constituyeron la principal base social del ejército dirigido por Andrés Avelino Cáceres?",
