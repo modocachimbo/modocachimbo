@@ -348,7 +348,7 @@ html[data-modo="claro"] .tlv::before{background:#E2E4E8}html[data-modo="claro"] 
 @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 @keyframes sube{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes gota{0%{transform:translate(0,0);opacity:1}70%{transform:translate(0,34px);opacity:1}100%{transform:translate(0,40px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.blk,.tj,.raiz,.fig .ap{opacity:1!important;transform:none!important;animation:none!important}.fig .dib{stroke-dashoffset:0!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.blk,.tj,.raiz{opacity:1!important;transform:none!important;animation:none!important}.fig .ap{opacity:1!important;animation:none!important}.fig .dib{stroke-dashoffset:0!important;animation:none!important}}
 @media(min-width:900px){
  .grid{grid-template-columns:repeat(4,1fr)}
  .hero{padding:24px 28px}.hero h1{font-size:54px}.hero img{width:150px}.globo{display:block}
@@ -513,6 +513,13 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 @media(min-width:700px){.lam.ancha .lam-g{grid-template-columns:1fr}.lam.ancha .fig svg{max-width:none;width:100%}.lam.ancha .lps{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.lam.ancha .lps>*{grid-column:span 2;margin:0}.lam.ancha.k4 .lps>*,.lam.ancha.k5 .lps>:nth-child(n+4){grid-column:span 3}}
 /* Celular: el dibujo ocupa todo el ancho de la tarjeta, para que sus letras se lean */
 @media(max-width:600px){.lam-g>.fig,.duo:not(.fus)>.blk+.blk>.fig{margin-left:-14px;margin-right:-14px;padding:6px 3px;border-radius:0}.duo.fus>.blk+.blk{padding:0 14px 14px}}
+/* Ajuste a la pantalla (Ciencia y Tecnología): en celular el número va dentro de la tarjeta y el contenido usa todo el ancho; ajustaDibujos agranda los dibujos con letra chica */
+@media(max-width:520px){.fit .u{grid-template-columns:minmax(0,1fr)}.fit .u::before{display:none}.fit .u>.nodo{position:absolute;left:14px;top:13px;width:24px;height:24px;border-radius:8px;font-size:13px;border-bottom-width:2px;box-shadow:none}.fit .u.esp>.nodo{display:none}.fit .u:not(.esp)>.cu>.blk:first-child>.et,.fit .u:not(.esp)>.cu>.duo:first-child>.blk:first-child>.et{padding-left:32px;min-height:24px;display:flex;align-items:center}}
+.fit .lam-g.pila{grid-template-columns:minmax(0,1fr)}.fit .lam-g.pila>.fig{display:grid;place-items:center}.fit .lam-g.ajus .fig>svg,.fit .rj.ajus .fig>svg,.fit .duo.ajus .fig>svg{max-width:none;max-height:none;width:100%}.fit .rj.c1 .rj-i:last-child:nth-child(odd){grid-column:auto}.fit .rj.c2 .rj-i:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;padding:0;column-gap:9px}.fit .rj.c2 .rj-i:last-child:nth-child(odd)>.fig{grid-row:1/3}.fit .rj.c2 .rj-i:last-child:nth-child(odd)>h4{align-self:end}
+@media(min-width:600px){.fit .lam-g.pila .lps{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:start}.fit .lam-g.pila .lps>*{margin:0}}
+.fit .fo-d>div{flex-wrap:wrap;row-gap:4px}.fit .fo-d>div>span{flex:1 1 92px;min-width:min-content}.fit .fo-d u{margin-left:auto}
+.zoom-b{justify-self:end;margin:6px 6px 2px;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 13px 0 10px;border-radius:12px;background:var(--lima);color:#151A03;border:0;border-bottom:3px solid #8fa300;font:900 13px Nunito;cursor:pointer}.lam .fig .zoom-b svg,.fit .ajus .fig .zoom-b svg{width:18px!important;height:18px!important;flex:none}
+.zoom-v{position:fixed;inset:0;z-index:9999;background:#0B0817;display:grid;grid-template-rows:auto 1fr}.zoom-v header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;color:#e9e6ff;font:900 13.5px Nunito}.zoom-v header button{width:44px;height:44px;border-radius:13px;border:0;border-bottom:3px solid #8fa300;background:var(--lima);color:#151A03;font:1000 20px Nunito;cursor:pointer}.zoom-s{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 10px max(14px,env(safe-area-inset-bottom));display:grid;place-items:safe center}.zoom-s svg{display:block;max-width:none;height:auto}
 .eje{display:grid;gap:12px;margin-top:8px}.eje-i{border:2px solid var(--c);border-radius:18px;background:var(--s2);overflow:hidden;display:grid}.lam .eje .fig{border-radius:0;padding:6px;display:grid;place-items:center}.lam .eje .fig svg{width:100%;max-width:260px}
 .eje-t{padding:12px 16px 14px;align-self:center;min-width:0}.eje-h{display:flex;align-items:center;gap:10px;margin-bottom:5px}.eje-h img{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--c)}.eje-h b{flex:none;background:var(--c);color:#0E1024;font:1000 15px/1 Nunito;padding:6px 11px;border-radius:99px}.eje-h h4{margin:0;font:1000 18px/1.2 Nunito;color:var(--t)}
 .eje-t p{margin:0 0 7px;color:var(--t);font-weight:800;font-size:16px;line-height:1.45}.eje-t ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.eje-t li{border-left:4px solid var(--c);padding-left:10px;color:var(--dim);font-weight:800;font-size:14.5px;line-height:1.4}
@@ -656,7 +663,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=86"></script>
+<script src="assets/teoria.js?v=87"></script>
 <script src="assets/teoria-laminas.js?v=69"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1360,6 +1367,50 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (si !== antes) cabeKatex(c);
   }
   var ojoTablas = window.ResizeObserver && new ResizeObserver(function (es) { es.forEach(function (e) { apilaTabla(e.target); }); });
+  // Dibujos (Ciencia y Tecnología): si sus letras se ven muy chicas, el dibujo crece lo justo. Al lado de sus tarjetas si hay sitio; si no, a todo el ancho.
+  // Las letras sueltas (C, P, H⁺ dentro de una bolita) no cuentan. Si aun así no llega, sale el botón para ampliar.
+  var LETRA = 9, AJUSTA = /^(biologia|anatomia|fisica|quimica)$/;   // cursos de Ciencia y Tecnología
+  function letraMin(c) {
+    var m = 99;
+    c.querySelectorAll('.fig svg text').forEach(function (t) { if (t.closest('.zoom-b') || t.textContent.trim().length < 3) return; var k = t.getScreenCTM(); if (k) m = Math.min(m, parseFloat(getComputedStyle(t).fontSize) * Math.hypot(k.a, k.b)); });
+    return m;
+  }
+  function columnas(c) { return getComputedStyle(c).gridTemplateColumns.split(' ').length; }
+  function ajustaDibujos(z) {
+    if (z._aw === z.clientWidth || !z.clientWidth) return;
+    z._aw = z.clientWidth;
+    var L = [].slice.call(z.querySelectorAll('.lam-g,.rj')), d = z.closest('.duo'); if (d) L.push(d);
+    L.forEach(function (c) {
+      var svg = c.querySelector('.fig svg'); if (!svg) return;
+      c.classList.remove('ajus', 'pila', 'c1', 'c2'); c.style.gridTemplateColumns = ''; svg.style.maxWidth = '';
+      c.querySelectorAll('.zoom-b').forEach(function (b) { b.remove(); });
+      var l = letraMin(c); if (l >= LETRA) return;
+      if (c.classList.contains('rj')) {
+        for (var n = columnas(c), i = c.children.length; l < LETRA - .4 && n > 1;) { n = n > 4 ? 3 : n === 4 || n === 3 && i % 2 === 0 ? 2 : n - 1; c.classList.add('ajus'); c.style.gridTemplateColumns = 'repeat(' + n + ',minmax(0,1fr))'; l = letraMin(c); }
+        if (c.classList.contains('ajus') && n < 3) c.classList.add('c' + n);
+      } else {
+        var w = svg.getBoundingClientRect().width, pide = w * LETRA / l, W = c.clientWidth, dos = columnas(c) > 1, borde = c.querySelector('.fig').offsetWidth - w;
+        c.classList.add('ajus');
+        if (dos && pide + borde + 250 <= W) c.style.gridTemplateColumns = Math.ceil(pide + borde) + 'px minmax(0,1fr)';
+        else if (c.classList.contains('duo')) { if (dos) c.style.gridTemplateColumns = '1fr 1fr'; svg.style.maxWidth = pide + 'px'; }
+        else { if (dos) c.classList.add('pila'); svg.style.maxWidth = Math.max(pide, w) + 'px'; }
+        l = letraMin(c);
+      }
+      if (l < LETRA - 1) c.querySelectorAll('.fig').forEach(function (f) { if (letraMin(f.parentElement) < LETRA - 1) f.insertAdjacentHTML('beforeend', '<button class="zoom-b" data-zoom aria-label="Ampliar el dibujo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg>Ampliar</button>'); });
+    });
+  }
+  function amplia(b) {
+    var f = b.closest('.fig'), s = f.querySelector('svg'), l = letraMin(f.parentElement), v = document.createElement('div'), antes = document.activeElement;
+    v.className = 'zoom-v'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Dibujo ampliado');
+    v.innerHTML = '<header><span>Desliza para ver todo el dibujo</span><button aria-label="Cerrar">✕</button></header><div class="zoom-s"></div>';
+    var c = s.cloneNode(true), q = v.lastChild; c.removeAttribute('style'); c.style.width = Math.round(Math.max(Math.min(innerWidth - 20, 900), s.getBoundingClientRect().width * 13 / l)) + 'px';
+    q.appendChild(c); document.body.appendChild(v); document.documentElement.style.overflow = 'hidden';
+    q.scrollLeft = (q.scrollWidth - q.clientWidth) / 2;
+    function cierra() { v.remove(); document.documentElement.style.overflow = ''; document.removeEventListener('keydown', tecla); if (antes) antes.focus({ preventScroll: true }); }
+    function tecla(e) { if (e.key === 'Escape') cierra(); }
+    v.querySelector('button').onclick = cierra; document.addEventListener('keydown', tecla); v.querySelector('button').focus();
+  }
+  app.addEventListener('click', function (ev) { var b = ev.target.closest('[data-zoom]'); if (b) { ev.stopPropagation(); amplia(b); } }, true);
   function mostrar() {
     if (!D) return;
     clearTimeout(relojQ); relojQ = null;
@@ -1367,14 +1418,14 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (h[0] === 'p') H = parte(Math.max(0, Math.min(P.length - 1, +h[1] || 0)));
     else if (h[0] === 'fin') H = fin();
     else { var a0 = av(); H = parte(a0.fin ? 0 : Math.min(P.length - 1, a0.vista || 0)); }
-    app.innerHTML = '<div class="vista">' + H + '</div>';
+    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + '">' + H + '</div>';
     window.scrollTo(0, 0);
     katex(app); avisarVista();
     if (ojoTablas) { ojoTablas.disconnect(); app.querySelectorAll('.tbl').forEach(function (c) { ojoTablas.observe(c); }); }
     if (vigia) vigia.disconnect();
     var bl = app.querySelectorAll('.blk');
     if (ancho) ancho.disconnect();
-    if ('ResizeObserver' in window) { ancho = new ResizeObserver(function (es) { es.forEach(function (e) { aireMarcas(e.target); cabeTitulos(e.target); }); }); bl.forEach(function (b) { ancho.observe(b); }); }
+    if ('ResizeObserver' in window) { ancho = new ResizeObserver(function (es) { es.forEach(function (e) { if (AJUSTA.test(CURSO)) ajustaDibujos(e.target); aireMarcas(e.target); cabeTitulos(e.target); }); }); bl.forEach(function (b) { ancho.observe(b); }); }
     if ('IntersectionObserver' in window) {
       vigia = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ver'); vigia.unobserve(e.target); } }); }, { threshold: .15 });
       bl.forEach(function (b) { vigia.observe(b); });
@@ -1460,7 +1511,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   function arrancar(datos, cursos) {
     var faltan = MCTeoria.archivos(datos.texto).filter(function (u) { return !bajadas[u]; });
     if (faltan.length) {   // dibujos propios del tema: primero se bajan
-      Promise.all(faltan.map(function (u) { bajadas[u] = 1; return new Promise(function (ok) { var s = document.createElement('script'); s.src = u; s.onload = s.onerror = ok; document.head.appendChild(s); }); })).then(function () { arrancar(datos, cursos); });
+      Promise.all(faltan.map(function (u) { bajadas[u] = 1; return new Promise(function (ok) { var s = document.createElement('script'); s.src = u; s.async = false; s.onload = s.onerror = ok; document.head.appendChild(s); }); })).then(function () { arrancar(datos, cursos); });
       return;
     }
     D = datos;
