@@ -28,17 +28,6 @@
   const vaso = (x, y, w, h, c, n) => R(x - w / 2 + 2, y - h * (n || .65), w - 4, h * (n || .65) - 2, 4, c || 'url(#qAg)') + D(`M${x - w / 2 - 4} ${y - h}L${x - w / 2} ${y - h + 5}V${y - 6}Q${x - w / 2} ${y} ${x - w / 2 + 6} ${y}H${x + w / 2 - 6}Q${x + w / 2} ${y} ${x + w / 2} ${y - 6}V${y - h}`, 0, '#9FC0EA', 2.6);
   const nub = (n, s) => { let r = s || 7; const u = () => { r = (r + 0x6D2B79F5) | 0; let t = Math.imul(r ^ (r >>> 15), 1 | r); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; return Array.from({ length: n }, () => [u(), u()]); };   // puntos repartidos, siempre los mismos
   const agua = (x, y, k, g) => P(x, y, k || 1, at(-8, 7, 5.4, 'H') + at(8, 7, 5.4, 'H') + at(0, 0, 9, 'O'), g);
-  LAM.clasmateria = (N, _, k) => {
-    const cja = R(12, 10, 136, 90, 12, '#1A2250', st('#3C4C8F', 1.5)), n = nub(20, 11);
-    const s = [
-      () => [[36, 32], [62, 32], [88, 32], [114, 32], [36, 56], [62, 56], [88, 56], [114, 56], [36, 80], [62, 80], [88, 80], [114, 80]].map((p, i) => vib(at(p[0] + 5, p[1], 11.4, 'Cu', 'Cu', 9), .8, i)).join(''),
-      () => [[38, 32, 0], [80, 30, 30], [122, 34, -20], [34, 74, 40], [78, 74, -10], [122, 76, 20]].map((p, i) => vib(agua(p[0], p[1], 1.2, p[2]), 1.4, i)).join(''),
-      () => n.slice(0, 14).map((p, i) => vib(i % 3 ? agua(26 + (i % 5) * 27, 28 + Math.floor(i / 5) * 27, .82, p[0] * 90) : (i % 2 ? at(26 + (i % 5) * 27, 28 + Math.floor(i / 5) * 27, 8, 'Cl') : at(26 + (i % 5) * 27, 28 + Math.floor(i / 5) * 27, 6.4, 'Na')), 1.4, i)).join(''),
-      () => R(14, 56, 132, 42, 10, '#2B7FD6') + D('M14 60C40 52 60 66 90 58S130 54 146 60V46C130 40 100 50 70 44S30 40 14 46Z', '#F2C53A', '#8A6206', 1.4) + mueve(E(50, 50, 9, 4, '#FFE58A'), '0 0;6 1;0 0', 3) + mueve(E(104, 50, 11, 4, '#FFE58A'), '0 0;-5 1;0 0', 3.6) + T(80, 34, 'aceite', 12, '#FFE58A') + T(80, 86, 'agua', 12, '#EAF6FF')][k];
-    return cel(cja + s(), N[k]);
-  };
-  LAM.clasmateria.rejilla = 4;
-
   LAM.curvacal = N => {
     const H = 330, d = 'M76 262L118 208H182L264 98H362L402 60';
     const s = ejes(72, 272, 336, 230, 'Calor que recibe (Q)', 'Temperatura (°C)', 13, 46) + D('M72 208H118M72 98H264', 0, '#8794AE', 1.6, ' stroke-dasharray="5 5"') + T(56, 213, '0°', 14, '#A6F1FF') + T(50, 103, '100°', 14, '#FF9F5A') + D(d, 0, OS, 9) + D(d, 0, '#FF9F5A', 5) + meFl(d, meBri('#FFE66B'), 6) + llama(80, 326, .5) + llama(380, 326, .5);
@@ -231,6 +220,25 @@
     () => G('translate(80 55)', C(0, 0, 44, 'none', st('#8FA3D9', 1.6)) + meFl('M-44 0A44 44 0 1 1 44 0A44 44 0 1 1 -44 0', ele(0, 0, 5), 3) + G('rotate(24)', E(22, 0, 44, 24, 'none', st('#FF8FBE', 1.8)) + meFl('M-22 0A44 24 0 1 1 66 0A44 24 0 1 1 -22 0', ele(0, 0, 5), 2.6))) + nucleo(80, 55, 7, 4, 6) + T(26, 20, 'circular', 11, '#C9D6FF') + T(136, 26, 'elíptica', 11, '#FFC6DE')][k](), N[k]);
   LAM.zeeman.rejilla = 3;
 
+  // Clasificación de la materia: el material sobre la mesa y, en la lupa, sus partículas (visión nanoscópica)
+  LAM.clasnano = (N, _, k) => {
+    const cx = 156, cy = 57, r = 50, co = ['#FFD34A', '#5CC8FF', '#FF8FBE', '#FFB04A'][k], q = [[62, 92], [52, 96], [52, 96], [52, 79]][k], n = nub(20, 11);
+    const lingote = (x, y) => P(x, y, 1, D('M-24 12L-17 -8H17L24 12Z', '#F2B51E', '#8A5A08', 1.4) + D('M-17 -8L-11 -14H23L17 -8Z', '#FFE58A', '#8A5A08', 1.2) + D('M17 -8L23 -14L30 5L24 12Z', '#B87C0C', '#8A5A08', 1.2) + D('M-13 -4L-17 7', 0, '#FFF3C4', 1.8, ' stroke-opacity=".8"'));
+    const obj = [
+      () => lingote(28, 103) + lingote(76, 103) + lingote(50, 78) + T(54, 40, 'oro', 13, '#FFE58A'),
+      () => vaso(52, 116, 54, 62, 0, .74) + T(52, 40, 'agua', 13, '#BFE4FF'),
+      () => vaso(52, 116, 54, 62, '#3E9BD8', .74) + burb(34, 108, 36, 24, 4) + T(52, 40, 'agua con sal', 13, '#FFC6DE'),
+      () => vaso(52, 116, 54, 62, 0, .58) + R(27, 66, 50, 14, 0, '#F2C53A') + D('M27 66H77', 0, '#FFE58A', 1.4) + T(52, 40, 'agua y aceite', 13, '#FFD79A')][k]();
+    const na = (x, y) => at(x, y, 6.6, 'Na', '+', 10), cl = (x, y) => at(x, y, 9, 'Cl', '−', 12), W = (l, z) => l.map((p, i) => vib(agua(cx + p[0], cy + p[1], z, p[2]), 1.2, i)).join('');
+    const graso = (x, y, g) => G(`translate(${x} ${y}) rotate(${g})`, [-18, -9, 0, 9, 18].map((a, i) => C(a, i % 2 ? 3.4 : -3.4, 5.6, '#F2C53A', st('#8A6206', 1))).join(''));
+    const nano = [
+      () => [-32, -11, 11, 32].map((y, j) => [-44, -22, 0, 22, 44].map((x, i) => vib(at(cx + x + (j % 2 ? 11 : 0) - 5, cy + y, 10.6, 'Au', 'Au', 9), .7, i + j)).join('')).join(''),
+      () => W([[-28, -20, 0], [4, -32, 40], [30, -14, -25], [-4, 0, 15], [-32, 14, 60], [24, 16, 100], [-6, 32, -20]], 1.05),
+      () => W([[-28, -22, 0], [8, -36, 40], [36, -8, -25], [-36, 10, 60], [14, 12, 100], [-8, 36, -20]], .85) + vib(na(cx - 6, cy - 14), 1.4, 1) + vib(cl(cx + 24, cy - 24), 1.2, 2) + vib(cl(cx - 14, cy + 14), 1.2, 3) + vib(na(cx + 26, cy + 30), 1.4, 4),
+      () => R(cx - 52, cy - 52, 104, 52, 0, '#8A6A10', ' fill-opacity=".45"') + R(cx - 52, cy, 104, 52, 0, '#1C5C9C', ' fill-opacity=".55"') + D(`M${cx - 52} ${cy}H${cx + 52}`, 0, '#FFE58A', 1.4, ' stroke-dasharray="4 3"') + [[-22, -14, 8], [20, -17, -14], [0, -35, 4]].map((p, i) => mueve(graso(cx + p[0], cy + p[1], p[2]), `0 0;${i % 2 ? -4 : 4} -1;0 0`, 2.4 + i * .4)).join('') + W([[-30, 16, 0], [-2, 18, 40], [28, 15, -25], [-16, 36, 60], [14, 37, 100]], .85)][k]();
+    return cel(eD + R(0, 0, 220, 130, 0, 'url(#ePa)', ' data-papel="#F3F6FC"') + D('M0 116H220V130H0Z', 'url(#eMa)', '#3A2008', 1.4) + obj + `<clipPath id="nL${k}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>` + D(`M${q[0]} ${q[1] - 5}L${cx - 32} ${cy - 38}M${q[0]} ${q[1] + 5}L${cx - 20} ${cy + 46}`, 0, co, 1.3, ' stroke-opacity=".7"') + C(cx, cy, r, 'url(#ePa)', ' data-papel="#FFFFFF"') + `<g clip-path="url(#nL${k})">${nano}</g>` + C(cx, cy, r, 'none', st(co, 2.4)) + C(q[0], q[1], 5, 'none', st(co, 1.8)), N[k], 220, 130);
+  };
+  LAM.clasnano.zigzag = true;
   // Estados de agregación: el cuerpo, su lupa con partículas y las dos fuerzas (Fc junta, Fr separa)
   LAM.estadosag = (N, _, k) => {
     const cx = 104, cy = 54, r = 43, co = ['#A6F1FF', '#5CC8FF', '#FF8FBE'][k], q = [[30, 98], [30, 104], [30, 96]][k];
