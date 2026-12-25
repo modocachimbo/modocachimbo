@@ -2495,6 +2495,7 @@
   {
     "num": "10",
     "name": "Últimos Gobiernos",
+    "teoria": "hp-ultimos-gobiernos",
     "questions": [
       {
         "text": "Un analista político sostiene que la derrota de Mario Vargas Llosa en 1990 evidenció que una parte importante de la población rechazaba las medidas económicas propuestas por el FREDEMO. Si esta interpretación es correcta, ¿qué factor habría influido más en la decisión de los electores?",
