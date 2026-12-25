@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Proceso de hominización - Prehistoria",
+    "teoria": "hu-hominizacion",
     "questions": [
       {
         "text": "Un estudiante analiza la periodificación propuesta por Cristóbal Keller y observa que divide la Historia Universal a partir de acontecimientos ocurridos principalmente en Europa. ¿Cuál es una de las principales críticas a este modelo?",
@@ -278,6 +279,7 @@
   {
     "num": "02",
     "name": "Estados teocráticos",
+    "teoria": "hu-estados-teocraticos",
     "questions": [
       {
         "text": "Al analizar el surgimiento de las primeras civilizaciones urbanas, un estudiante sostiene que la administración de recursos y población exigió mecanismos de organización complejos. ¿Qué aporte de los sumerios respalda mejor esta afirmación?",
@@ -554,6 +556,7 @@
   {
     "num": "03",
     "name": "Grecia",
+    "teoria": "hu-grecia",
     "questions": [
       {
         "text": "Un historiador sostiene que la ampliación de la participación política fue un proceso gradual en Atenas. ¿Qué aspecto de las reformas de Solón respalda mejor esta afirmación?",
@@ -830,6 +833,7 @@
   {
     "num": "04",
     "name": "Edad Medio y Europa Feudal",
+    "teoria": "hu-edad-media",
     "questions": [
       {
         "text": "Un cronista medieval afirma que, ante los constantes ataques de normandos, magiares y musulmanes, muchos campesinos buscaron protección en señores locales antes que en los reyes. A partir de esta situación, ¿qué proceso histórico se fortaleció en Europa occidental?",
@@ -1106,6 +1110,7 @@
   {
     "num": "05",
     "name": "Edad moderna",
+    "teoria": "hu-edad-moderna",
     "questions": [
       {
         "text": "Un historiador sostiene que el Renacimiento transformó la manera de comprender al ser humano y al mundo. ¿Qué conjunto de elementos representa mejor los principios fundamentales de este movimiento cultural?",
@@ -1382,6 +1387,7 @@
   {
     "num": "06",
     "name": "La Ilustración y la Independencia de las Trece Colonias",
+    "teoria": "hu-ilustracion",
     "questions": [
       {
         "text": "Un pensador ilustrado sostiene que el progreso de una sociedad depende de reconocer los mismos derechos para todos sus integrantes. ¿Qué principio refleja mejor esta idea?",
@@ -1658,6 +1664,7 @@
   {
     "num": "07",
     "name": "REVOLUCIÓN FRANCESA",
+    "teoria": "hu-revolucion-francesa",
     "questions": [
       {
         "text": "Un historiador sostiene que la Asamblea Constituyente transformó profundamente el orden político francés al reemplazar los privilegios tradicionales por principios universales. ¿Qué medida refleja mejor este cambio institucional?",
@@ -1934,6 +1941,7 @@
   {
     "num": "08",
     "name": "Primera Guerra Mundial",
+    "teoria": "hu-primera-guerra",
     "questions": [
       {
         "text": "Tras el asesinato del archiduque Francisco Fernando en Sarajevo, Austria-Hungría presentó un ultimátum a Serbia. ¿Qué exigencia fue considerada la **más lesiva** para la soberanía serbia?",
@@ -2210,6 +2218,7 @@
   {
     "num": "09",
     "name": "Segunda Guerra Mundial",
+    "teoria": "hu-segunda-guerra",
     "questions": [
       {
         "text": "En los días previos al inicio de la Segunda Guerra Mundial, Alemania y la Unión Soviética firmaron un acuerdo que sorprendió a Europa. ¿Qué disposición secreta tuvo mayor impacto en el equilibrio político del continente?",
@@ -2486,6 +2495,7 @@
   {
     "num": "10",
     "name": "Guerra Fría",
+    "teoria": "hu-guerra-fria",
     "questions": [
       {
         "text": "Un historiador afirma que la Guerra Fría dividió al mundo en dos bloques enfrentados. ¿Qué idea expresa mejor el significado de la expresión \"Telón de Acero\"?",
