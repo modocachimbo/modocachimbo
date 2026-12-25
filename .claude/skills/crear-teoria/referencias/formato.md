@@ -52,7 +52,7 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
 [EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
                              Las claves van seguidas en la misma línea (A) … B) …, I. … II. … o 1) … 2) …): la web las pone debajo del enunciado, cada una en su cuadro. En [ENTENDISTE] y [ABIERTA] hace lo mismo con los datos (Relaciona: I. …, II. … / A. …, B. … sale en dos columnas)
 [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato. Foto opcional: FOTO: assets/img/<curso>/autores/nombre.webp | crédito (solo licencia libre)
-[CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: …
+[CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: … (nunca justo antes del [OJO] final: en el PDF se encoge y corta palabras)
 [TEXTO] Título · autor     → fragmento para leer, con ==resaltado==; si es un poema, termina cada verso con « /» y sale uno por línea
 [CASO] Título              → caso clínico o de la vida real: la historia; PREGUNTA: … (se piensa) y luego RESPUESTA: … con viñetas «- » (se destapa)
 [ABIERTA] Pregunta         → pregunta para escribir la respuesta (se guarda en el equipo del alumno): PISTA: … (opcional), RESPUESTA: … (modelo, se destapa) y «- » lo que debe tener la respuesta
