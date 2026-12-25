@@ -2218,6 +2218,7 @@
   {
     "num": "09",
     "name": "El Sistema Financiero",
+    "teoria": "eco-financiero",
     "questions": [
       {
         "text": "El Banco Central de Reserva del Perú dispone que las entidades financieras mantengan un porcentaje obligatorio de sus depósitos inmovilizados para garantizar liquidez y estabilidad monetaria en el sistema bancario.\n¿A qué instrumento del sistema financiero hace referencia el texto?",

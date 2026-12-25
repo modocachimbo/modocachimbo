@@ -73,6 +73,7 @@
     'eco-mercados': { v: 1, n: ['ekinterc', 'ekpartes', 'ekflujo', 'ekclasmer', 'eklegal', 'ekespecial', 'ekaccion', 'ekperfecta', 'ekmonop', 'ekmonclase', 'ekconcentra', 'ekoligo', 'ekestruc', 'ekcompite'] },
     'eco-precios': { v: 1, n: ['ekprecio', 'ekdemanda', 'ekefecto', 'ekmovim', 'ekfacdem', 'eksustcomp', 'ekoferta', 'ekfacof', 'ekpunto', 'ekcambeq', 'ekelast', 'ekingtot', 'ekotrelas'] },
     'eco-dinero': { v: 1, n: ['ekdinero', 'ekhistdin', 'ekcaracd', 'ekvalord', 'ekliquidez', 'ekmotivo', 'ekcuanti', 'ekcanasta', 'ekclainf', 'ekcausinf', 'ekbcrpinf', 'ekganapier'] },
+    'eco-financiero': { v: 1, n: ['ekagentes', 'ekinterm', 'ektasas', 'ekbanco', 'ekpasivas', 'ekactivas', 'ekbcrbn', 'ekfunbcr', 'ekcajas', 'ekotrasent', 'ekprimsec', 'ekbolsa', 'ekgarantia', 'ektitulos', 'ekfmibm'] },
     'geo-economica': { v: 1, n: ['ghsector', 'ghinten', 'ghexten', 'ghagro', 'ghirriga', 'ghcria', 'ghrazas', 'ghaflora', 'ghpesca', 'ghpeligro', 'ghminas', 'ghmina', 'ghenerg', 'ghindus', 'ghfactor', 'ghvias', 'ghtrans', 'ghturis'] },
     'geo-geodesia': { v: 1, n: ['gomide', 'gocenit', 'goparal', 'goecuad', 'gomerid', 'gogreen', 'golinea', 'gocoord', 'goextre', 'goantip', 'gohusos', 'goregla', 'gomagne', 'gorosa', 'goorien', 'godocs', 'goproy', 'gocurvas', 'goreglas'] },
     'geo-ocho-regiones': { v: 1, n: ['gwperfil', 'gwpistas', 'gwchala', 'gwyunga', 'gwyungas', 'gwquechua', 'gwsuni', 'gwpuna', 'gwjanca', 'gwrupa', 'gwomagua', 'gwpisos'] },
