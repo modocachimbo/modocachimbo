@@ -51,6 +51,7 @@ Definición → mapa (solo en la parte 1) → concepto con su lámina → caract
 - **Mezcla formas: el ojo se cansa de un solo patrón.** En una misma parte no repitas la misma forma dos veces seguidas. Alterna tarjetas de color, `[FIGURA: fila]`, `[FIGURA: ruta]`, `[FIGURA: cuadro]`, tabla con mapa al lado, `[LÍNEA: fila]` y láminas a lo ancho o a un costado (`[LÁMINA: izquierda]` / `derecha`). Máximo dos láminas a todo lo ancho por parte; las de 4 o 5 partes van a un costado.
 - **Optimiza el espacio en todo el tema, no solo donde ella lo señale.** Antes de mandar la muestra, mira las partes completas en PC y busca huecos: listas de palabras sueltas (pasan a línea de tiempo), un párrafo corto junto a un mapa (pasa a tabla), columnas disparejas y tarjetas más altas que su dibujo.
 - **Sin créditos dentro de la teoría.** El crédito va en `FOTO: ruta | crédito` y no se muestra; si la licencia es CC BY o CC BY-SA, agrega a la persona en `creditos.html`.
+- **Rótulos y líneas finos.** Las letras de un dibujo se ven del tamaño del texto, nunca más grandes, y las líneas que señalan, delgadas. La web ya lo hace en PC y tablet con `L()` (`referencias/dibujos.md`, Rótulos); mide otros textos del dibujo en la captura.
 - **Ningún dibujo tapa letras.** Compruébalo en la captura.
 - **Escribe con tus palabras.** No copies párrafos de libros.
 - Si su material tiene un error o algo dudoso, dilo y propone la corrección; no lo cambies callado.
