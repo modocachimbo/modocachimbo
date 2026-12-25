@@ -556,6 +556,7 @@
   {
     "num": "03",
     "name": "El Tahuantinsuyo",
+    "teoria": "hp-tahuantinsuyo",
     "questions": [
       {
         "text": "La presencia de los apocunas en cada suyo permitió integrar amplios territorios bajo una misma autoridad. ¿Qué conclusión se puede establecer sobre la organización política inca?",

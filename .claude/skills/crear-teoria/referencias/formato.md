@@ -6,7 +6,7 @@ Una marca al inicio de la línea; lo que sigue hasta la próxima marca es su con
 Cómo se escribe (una marca al inicio de la línea; lo que sigue
 hasta la próxima marca es su contenido):
 
-[PARTE] Título de la parte
+[PARTE] Título de la parte   → corto y directo; el de la parte 1 es igual al nombre del tema («El Tahuantinsuyo»)
 [ENGANCHE] Pregunta curiosa para antes de leer
 A) opción  B) opción  C) opción   (una por línea)
 CLAVE: B
@@ -278,3 +278,5 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`
+
+**Que no se corte en celular:** en viñetas con dibujo escribe los ordinales con letras («segundo», no «2.°»: el signo salta de línea) y no pongas una coma pegada a una palabra resaltada larga.
