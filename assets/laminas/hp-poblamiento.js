@@ -7,7 +7,9 @@
   // El viajero se coloca al inicio de la ruta (así también se ve bien quieto, en el PDF) y la ruta se escribe relativa a ese punto
   const viaja = (h, d, t, x) => { const i = d.match(/-?[\d.]+/g).slice(0, 2).map(Number); const rel = d.replace(/([A-Z])([^A-Z]*)/g, (_, c, n) => { let k = c === 'V' ? 1 : 0; return c + (n.match(/-?[\d.]+/g) || []).map(v => (v - i[k++ % 2]).toFixed(1)).join(' '); });
     return `<g transform="translate(${i[0]} ${i[1]})"><g>${h}<animateMotion path="${rel}" dur="${t}s" repeatCount="indefinite"${x || ''}/></g></g>`; };
-  const etiq = (x, y, t, c, z) => { const w = t.length * (z || 14) * .57 + 14; return R(x - w / 2, y - 11, w, 22, 11, '#1D1834', st(c, 2)) + T(x, y + 5, t, z || 14, '#fff'); };
+  const etiq = (x, y, t, c, z) => { const w = t.length * (z || 14) * .57 + 14; return `<g class="lp-r">${R(x - w / 2, y - 11, w, 22, 11, '#1D1834', st(c, 2)) + T(x, y + 5, t, z || 14, '#fff')}</g>`; };
+  // Nombre de lugar en un mapa: se achica junto con los rótulos cuando la lámina va a todo lo ancho (.lp-r)
+  const lugar = h => `<g class="lp-r">${h}</g>`;
   const vb = (alto, a, b, id, h, desc) => recorta(svg(grad(id, a, b) + R(0, 0, 440, alto, 0, `url(#${id})`) + h, alto, desc));
   // ---- piezas de la época ----
   // Marcha: w = { d: duración del ciclo, a: parte del ciclo en que camina, p: segundos por paso doble, b: desfase }. Las piernas se detienen cuando el personaje se detiene
@@ -81,8 +83,8 @@
   LAM.hpantart = N => vb(290, '#1B5E96', '#2F8AC8', 'hpa1',
     G('translate(0 14)', D('M20 40h26M190 26h30M250 40h22M150 118h20M330 130h24M140 190h26', 0, '#6FB8E4', 2) +
       D(POLO, '#8FBF6A', '#2F5A24', 1.8) + '<clipPath id="hpa2"><rect x="140" y="58" width="178" height="150"/></clipPath>' + G('', D(POLO, '#F2FBFF', '#8FC0DE', 2), ' clip-path="url(#hpa2)"') +
-      D('M196 100Q214 92 236 100M186 128Q204 120 222 130M222 160Q240 152 256 160', 0, '#BFE0F2', 2.4) + G('translate(222 120)', D('M0 14V-10', 0, '#5E3A18', 2) + D('M0 -10H14L10 -6L14 -2H0Z', '#E3222E', '#5E0A10', 1)) + T(222, 150, 'Polo Sur', 13, '#2A5A7E') +
-      T(40, 112, 'AUSTRALIA', 13, '#1D3A14') + T(376, 112, 'AMÉRICA', 13, '#1D3A14') + T(376, 127, 'DEL SUR', 13, '#1D3A14') +
+      D('M196 100Q214 92 236 100M186 128Q204 120 222 130M222 160Q240 152 256 160', 0, '#BFE0F2', 2.4) + G('translate(222 120)', D('M0 14V-10', 0, '#5E3A18', 2) + D('M0 -10H14L10 -6L14 -2H0Z', '#E3222E', '#5E0A10', 1)) + lugar(T(222, 150, 'Polo Sur', 13, '#2A5A7E')) +
+      lugar(T(40, 112, 'AUSTRALIA', 13, '#1D3A14')) + lugar(T(376, 112, 'AMÉRICA', 13, '#1D3A14') + T(376, 127, 'DEL SUR', 13, '#1D3A14')) +
       via('M92 82Q110 66 129 56Q156 60 176 86Q200 92 228 76Q246 72 260 84Q276 96 291 104Q306 98 318 88L342 80', '#FF9600', 13, balsaM(1)) + [[92, 82], [129, 56], [176, 86], [318, 88]].map(q => C(q[0], q[1], 5, '#FFD21A', st(OS, 2))).join('')) +
     L(N, 0, 100, 274, 84, 100) + L(N, 1, 126, 18, 129, 66) + L(N, 2, 292, 20, 232, 88) + L(N, 3, 350, 252, 319, 106), 'Mapa visto desde el Polo Sur: ruta de Australia a la Antártida y a Tierra del Fuego');
   const moai = (x, y, k) => P(x, y, k, D('M-9 0L-10 -20C-12 -36 -6 -42 0 -42C7 -42 12 -36 10 -20L9 0Z', '#8E8694', '#3E384A', 1.6) + D('M-9 -29H9L8 -25H-8ZM-1 -27V-16H4L2 -27', '#5E566A', '#3E384A', 1) + D('M-4 -10H5', 0, '#3E384A', 1.8));
@@ -97,7 +99,7 @@
     [['Europa', 'f'], ['borde del hielo', 'd'], ['América', 'r']], 'Cazadores solutrenses en un bote de cuero junto al hielo del Atlántico Norte, y sus puntas comparadas con las Clovis', 14);
   LAM.hprutas = N => vb(312, '#12406E', '#2272AC', 'hpr1',
     G('translate(0 22)', D('M150 110h20M210 120h16M60 200h24M300 190h26M200 190h20', 0, '#4A94C8', 1.8) + D(MUNDO, '#8FBF6A', '#2F5A24', 1.2) + '<clipPath id="hpr2"><rect x="0" y="205" width="440" height="60"/></clipPath>' + G('', D(MUNDO, '#F2FBFF', '#8FC0DE', 1.2), ' clip-path="url(#hpr2)"') +
-      T(84, 74, 'ASIA', 13, '#1D3A14') + T(382, 110, 'ÁFRICA', 12, '#1D3A14') + T(111, 172, 'AUSTRALIA', 10, '#1D3A14') + T(307, 143, 'AMÉRICA', 9.500, '#1D3A14') + T(305, 154, 'DEL SUR', 9.500, '#1D3A14') + T(398, 62, 'EUROPA', 12, '#fff') +
+      lugar(T(84, 74, 'ASIA', 13, '#1D3A14')) + lugar(T(382, 110, 'ÁFRICA', 12, '#1D3A14')) + T(111, 172, 'AUSTRALIA', 10, '#1D3A14') + T(307, 143, 'AMÉRICA', 9.500, '#1D3A14') + T(305, 154, 'DEL SUR', 9.500, '#1D3A14') + lugar(T(398, 62, 'EUROPA', 12, '#fff')) +
       [['M92 48Q135 26 175 39Q194 42 208 56L245 80Q262 100 271 114Q280 126 279 146Q276 170 276 190', 0, 9], ['M143 56Q160 65 175 58L188 50', 1, 4], ['M126 186Q138 200 148 197Q150 214 156 221Q180 232 209 225Q245 222 272 212L275 202', 2, 9], ['M136 140Q200 124 266 110', 3, 6], ['M140 148Q166 160 194 151Q215 166 240 165Q262 162 278 152', 4, 8], ['M346 66Q325 42 305 48Q294 53 287 64Q275 76 262 80', 5, 7]].map(q => via(q[0], CO[q[1]], q[2])).join('')) +
     L(N, 0, 62, 18, 110, 63) + L(N, 1, 164, 104, 163, 84) + L(N, 2, 214, 294, 209, 248) + L(N, 3, 56, 172, 134, 162) + L(N, 4, 212, 214, 216, 184) + L(N, 5, 372, 18, 315, 69), 'Mapa del mundo con seis rutas propuestas para el poblamiento de América');
 
