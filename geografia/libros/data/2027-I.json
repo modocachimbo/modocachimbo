@@ -1387,6 +1387,7 @@
   {
     "num": "06",
     "name": "Perú Político",
+    "teoria": "geo-peru-politico",
     "questions": [
       {
         "text": "Respecto a la organización territorial y política del Perú, el Estado se organiza a través de niveles de gobierno. En el ámbito regional, el territorio nacional se divide en circunscripciones político-administrativas que buscan descentralizar el poder. Según el marco legal vigente, ¿Cuántos Gobiernos Regionales existen en la actualidad?",
