@@ -1110,6 +1110,7 @@
   {
     "num": "05",
     "name": "La Empresa",
+    "teoria": "eco-empresa",
     "questions": [
       {
         "text": "Una empresa peruana de productos lácteos utiliza un nombre, un logotipo y un eslogan que permiten a los consumidores diferenciar sus productos de los ofrecidos por otras compañías del mercado. Gracias a ello, los clientes reconocen fácilmente sus productos en supermercados y tiendas.\nSegún el caso presentado, ¿qué elemento empresarial se describe?",
