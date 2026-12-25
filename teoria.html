@@ -540,6 +540,8 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 }
 /* Fórmulas de Química más juntas: menos aire entre la ecuación, su nombre y la nota */
 .qm .fq .formula{margin-top:0;padding:0;line-height:1}.qm .fq .fo.va .katex{font-size:1.12em}.qm .fq .formula .katex-display{margin:0}.qm .fq .fo.va>div{padding:3px 8px}.qm .fq .formula small{margin-top:3px;font-size:13.5px}
+/* Una sola fórmula: a la izquierda la ecuación y a la derecha qué es cada letra (hasta 4; con más, siguen debajo) */
+@media(min-width:600px){.qm .fq:has(>.fo-d):has(.fo:not(.va)):not(:has(>.fo-d>:nth-child(5))){display:grid;grid-template-columns:minmax(0,1fr) fit-content(56%);column-gap:20px;align-items:center}.qm .fq:has(>.fo-d):has(.fo:not(.va)):not(:has(>.fo-d>:nth-child(5)))>.et{grid-column:1/-1}.qm .fq:has(>.fo-d):has(.fo:not(.va)):not(:has(>.fo-d>:nth-child(5)))>.fo-d{display:grid;gap:4px;align-content:center;padding:2px 0 2px 20px;border-top:0;border-left:1.5px solid var(--b)}.qm .fq:has(>.fo-d):has(.fo:not(.va)):not(:has(>.fo-d>:nth-child(5)))>.fo-d::before{display:none}.qm .fq:has(>.fo-d):has(.fo:not(.va)):not(:has(>.fo-d>:nth-child(5)))>.fo-d>div{display:block;padding-left:30px;text-indent:-30px}.qm .fq:has(>.fo-d):has(.fo:not(.va)):not(:has(>.fo-d>:nth-child(5)))>.fo-d>div>*{text-indent:0}.qm .fq:has(>.fo-d):has(.fo:not(.va)):not(:has(>.fo-d>:nth-child(5)))>.fo-d i{display:inline-block;min-width:24px;margin-right:6px}.qm .fq:has(>.fo-d):has(.fo:not(.va)):not(:has(>.fo-d>:nth-child(5)))>.fo-d u{margin-left:6px}}
 /* Mapa de Química con 2 ramas de 2 hijos: los hijos van lado a lado, unidos a su rama. Zigzag con dibujo chico */
 @media(min-width:700px){.qm .c3:not(:has(.map-h>:nth-child(3))) .map-h:has(>.map-e:nth-child(2):last-child){grid-template-columns:1fr 1fr;gap:10px;position:relative;padding-top:20px}.qm .c3:not(:has(.map-h>:nth-child(3))) .map-h:has(>.map-e:nth-child(2):last-child)::before{content:'';position:absolute;top:-7px;left:calc(25% - 2.5px);right:calc(25% - 2.5px);height:27px;border:solid var(--ml);border-width:0 3px;background:linear-gradient(var(--ml),var(--ml)) 50% 0/3px 14px no-repeat,linear-gradient(var(--ml),var(--ml)) 0 11px/100% 3px no-repeat;clip-path:polygon(calc(50% - 2px) 0,calc(50% + 2px) 0,calc(50% + 2px) 11px,100% 11px,100% 100%,0 100%,0 11px,calc(50% - 2px) 11px)}.qm .c3:not(:has(.map-h>:nth-child(3))) .map-h>.map-e{border-left-width:2px;border-top:4px solid var(--c);text-align:center}.qm .c3:not(:has(.map-h>:nth-child(3))) .map-h>.map-e li{padding-left:0}.qm .c3:not(:has(.map-h>:nth-child(3))) .map-h>.map-e li::before{display:none}}
 @media(min-width:900px){.qm .zg{gap:12px}.qm .zg-r+.zg-r{padding-top:12px}.qm .zg-r{grid-template-columns:270px minmax(0,1fr);gap:18px}.qm .zg-r:nth-child(even){grid-template-columns:minmax(0,1fr) 270px}.qm .zg .fig{padding:0;border-radius:14px;overflow:hidden}.qm .zg .fig svg{display:block;max-width:none;width:100%}.qm .zg-t h4{font-size:17.5px}.qm .zg-t p{margin:4px 0 6px;font-size:14px}.qm .zg-t li{font-size:14px}}
@@ -688,7 +690,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=102"></script>
+<script src="assets/teoria.js?v=103"></script>
 <script src="assets/teoria-laminas.js?v=69"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
