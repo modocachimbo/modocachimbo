@@ -676,13 +676,6 @@
     ][k](), 160, 110, N[k]);
   };
   LAM.fungienf.rejilla = 4;
-  LAM.plantasg = function (N, _h, k) { return meCel(fondo(['#1E3A4A', '#143A2E', '#2A4A6E', '#3A2A5C'][k], 160, 120) + D('M0 104Q40 96 80 104T160 102V120H0Z', '#5A3A20') + [
-    () => P(80, 60, 1.25, musgo()) + [0, 1].map(i => meFl(`M${40 + i * 60} 4V40`, D('M0 -4C-4 2 -4 5 0 6C4 5 4 2 0 -4Z', '#9BDCFF'), 2.2, i)).join(''),
-    () => P(62, 62, 1.12, helecho(0, 1)) + D('M90 62L110 52', 0, '#fff', 1.4) + C(130, 52, 23, '#0E2A1C', st('#fff', 2)) + [[122, 46], [138, 46], [130, 60]].map(p => C(p[0], p[1], 7, '#B5702E', st('#4A2A10', 1.4)) + [0, 120, 240].map(g => C(p[0] + 3 * Math.cos(g), p[1] + 3 * Math.sin(g), 1.6, '#FFD9A0')).join('')).join(''),
-    () => P(56, 62, 1.12, pino()) + G('translate(122 62)', E(0, 0, 18, 27, '#B5702E', st('#4A2A10')) + [-16, -6, 4, 14].map(y => D(`M-15 ${y + 6}Q-8 ${y - 4} 0 ${y + 6}Q8 ${y - 4} 15 ${y + 6}`, '#D9944A', '#4A2A10', 1.6)).join('')) + meFl('M70 30C90 20 100 26 122 38', C(0, 0, 2.6, AM), 3) + meFl('M70 40C90 30 104 40 120 48', C(0, 0, 2.6, AM), 3, 1),
-    () => P(50, 62, 1.15, planta()) + P(118, 62, 1.1, manzP()) + meF(78, 42, 92, 46, '#fff', 3)][k](), 160, 120, N[k]); };
-  LAM.plantasg.rejilla = 4;
-
   LAM.florpartes = function (N) {
     const H = 664; let s = euDefs() + R(0, 0, 440, H, 14, '#143A3A') + '<g transform="translate(0 26)">';
     s += D('M212 470C210 520 216 560 214 650H232C234 560 230 520 230 470Z', '#5DB02A', '#1C4A10', 3) + D('M230 548C270 512 330 520 350 540C318 572 262 574 230 548Z', '#5DB02A', '#1C4A10', 2.5) + D('M232 548C270 540 310 538 346 540', 0, '#B5F08A', 2);
@@ -702,24 +695,6 @@
     return recorta(svg(s + L(N, 0, 90, 40, 200, 110) + L(N, 1, 82, 100, 216, 146) + L(N, 2, 392, 132, 304, 172) + L(N, 3, 60, 300, 162, 296) + L(N, 4, 390, 184, 364, 250) + L(N, 5, 380, 470, 256, 410) + L(N, 6, 60, 470, 198, 394) + L(N, 7, 90, 530, 176, 448) + '</g>', H, 'Flor cortada por la mitad con sus partes'));
   };
 
-  LAM.monodi = function (N, _h, k) {
-    let s = fondo(k ? '#2A2350' : '#14384A', 360, 250); const nm = (x, y, t) => T(x, y, t, 12.5, '#fff');
-    if (!k) {
-      s += G('translate(26 0)', D('M44 12C66 14 72 46 60 72Q44 82 28 72C16 46 22 14 44 12Z', '#FFD85A', '#8A5A08', 2.4) + D('M44 26C56 30 58 54 50 68H38C30 54 32 30 44 26Z', '#FFF6DC', '#8A5A08', 1.6) + D('M44 38C48 46 48 60 44 66C40 60 40 46 44 38Z', '#7BD13A', '#1C4A10', 1.4) + nm(44, 94, '1 cotiledón'));
-      s += G('translate(75 0)', D('M110 82C92 60 98 24 112 8C126 24 130 60 110 82Z', '#5DB02A', '#1C4A10', 2.4) + D('M110 78V14M104 74C98 54 102 32 109 18M116 74C122 54 119 32 114 18', 0, '#D6F5A0', 1.8) + nm(110, 94, 'nervios paralelos'));
-      s += G('translate(120 0)', D('M180 14V40', 0, '#5DB02A', 6) + [-30, -20, -10, 0, 10, 20, 30].map((d, i) => D(`M180 38C${180 + d * .5} 50 ${180 + d} 56 ${180 + d * (1 + i % 2 * .2)} ${74 + i % 3 * 3}`, 0, '#E9C99A', 2.6)).join('') + nm(184, 94, 'fibrosa'));
-      s += G('translate(48 0)', P(62, 164, 1.15, florG(3, 32, '#FFF3DC', '#C98A4A') + G('rotate(60) scale(.8)', florG(3, 32, '#FFE9A8', '#C98A4A'))) + nm(62, 224, '3 pétalos o múltiplos'));
-      s += G('translate(100 0)', C(160, 160, 40, '#B5E86A', st('#2C6A10', 3)) + giros(9, g => { const r = 30, a = g * Math.PI / 180; return G(`translate(${160 + r * Math.cos(a)} ${160 + r * Math.sin(a)}) rotate(${g + 90})`, E(0, -3, 4.6, 4, '#FF7A4A', st(OS, 1)) + E(0, 4, 4.6, 4, '#1CB0F6', st(OS, 1))); }) + [[150, 150], [172, 152], [160, 172], [144, 168]].map(p => E(p[0], p[1] - 3, 4.6, 4, '#FF7A4A', st(OS, 1)) + E(p[0], p[1] + 4, 4.6, 4, '#1CB0F6', st(OS, 1))).join('') + nm(160, 224, 'haces dispersos'));
-    } else {
-      s += G('translate(26 0)', D('M42 14C62 10 74 30 66 50C60 70 44 78 34 66C44 56 42 48 32 40C24 30 28 16 42 14Z', '#C2456A', '#5A1428', 2.4) + D('M44 20C58 18 68 32 60 48C55 62 46 68 40 64C49 54 47 45 38 37C32 30 34 21 44 20Z', '#FFE9CF', '#5A1428', 1.4) + D('M52 20C60 34 52 52 44 64', 0, '#5A1428', 1.8) + D('M40 46l-10 4', 0, '#7BD13A', 4) + nm(46, 94, '2 cotiledones'));
-      s += G('translate(75 0)', D('M112 82C80 66 86 26 112 8C138 26 144 66 112 82Z', '#5DB02A', '#1C4A10', 2.4) + D('M112 80V14M112 66L94 52M112 66L130 52M112 50L92 36M112 50L132 36M112 34L100 24M112 34L124 24M102 58l-2 -8M122 58l2 -8M102 43l-1 -8M122 43l1 -8', 0, '#D6F5A0', 1.7) + nm(112, 94, 'nervios en red'));
-      s += G('translate(120 0)', D('M180 12V26', 0, '#5DB02A', 6) + D('M174 24C174 44 178 62 181 80C184 62 188 44 188 24Z', '#E9C99A', '#8A5A2E', 1.6) + D('M176 38L160 46M186 40L204 50M177 52L164 62M185 54L200 64M179 64L170 74', 0, '#E9C99A', 2.2) + nm(186, 94, 'pivotante'));
-      s += G('translate(48 0)', P(62, 164, 1.15, florG(5, 33, '#C98BFF', '#4A1F86')) + nm(62, 224, '4 o 5 pétalos'));
-      s += G('translate(100 0)', C(160, 160, 40, '#B5E86A', st('#2C6A10', 3)) + C(160, 160, 25, 'none', ' stroke="#2C6A10" stroke-width="1.6" stroke-dasharray="4 3"') + giros(8, g => { const r = 25, a = g * Math.PI / 180; return G(`translate(${160 + r * Math.cos(a)} ${160 + r * Math.sin(a)}) rotate(${g + 90})`, E(0, -5, 6, 5, '#FF7A4A', st(OS, 1)) + E(0, 5, 6, 5, '#1CB0F6', st(OS, 1))); }) + nm(160, 224, 'haces en anillo'));
-    }
-    return meCel(s + C(236, 240, 4, '#1CB0F6') + T(264, 244, 'xilema', 12, '#9BDCFF') + C(296, 240, 4, '#FF7A4A') + T(324, 244, 'floema', 12, '#FFC0A0'), 360, 250, N[k]);
-  };
-  LAM.monodi.rejilla = 2;
 
   LAM.simetrias = function (N, _h, k) { const ej = (d, c) => D(d, 0, c || '#fff', 2.2, ' stroke-dasharray="6 5"'); return meCel(fondo(AGUA) + burb(160, 110, 5) + [() => P(80, 58, 1.15, esponja()), () => P(80, 50, 1.1, estrellaM()) + G('translate(80 54)', [0, 45, 90, 135].map(g => G(`rotate(${g})`, ej('M0 -50V50', '#FFE066'))).join('')), () => P(80, 48, 1.05, cangrejo()) + ej('M80 4V106', '#FFE066') + T(38, 105, 'izquierda', 11.5, '#fff') + T(120, 105, 'derecha', 11.5, '#fff')][k](), 160, 110, N[k]); };
   LAM.simetrias.rejilla = 3;
