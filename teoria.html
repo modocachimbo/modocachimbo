@@ -258,11 +258,19 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
 @media(min-width:900px){.vi.tira{--dw:226px}}
 @media(min-width:700px){.vi.tira.corta{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;columns:auto}.vi.tira.corta li,.vi.tira.corta li+li{grid-column:span 2;display:flex;flex-direction:column;min-height:0;margin:0;padding:0 0 10px;border:2px solid var(--b);border-radius:16px;background:var(--s2);overflow:hidden}.vi.tira.corta li::before{display:none}.vi.tira.corta .tira-d,.vi.tira.corta li+li .tira-d{position:static;width:100%;border:0;border-radius:0;flex:none}.vi.tira.corta .tira-t{padding:9px 12px 0;line-height:1.6}
 /* número, título y borde de color, igual que las tarjetas de [LÁMINA: zigzag] */
-.vi.tira.corta li:nth-child(1){--c:#C6E000}.vi.tira.corta li:nth-child(2){--c:#1CB0F6}.vi.tira.corta li:nth-child(3){--c:#FF5FA2}.vi.tira.corta li:nth-child(4){--c:#FF9600}.vi.tira.corta li:nth-child(5){--c:#B98CFF}.vi.tira.corta li:nth-child(6){--c:#7BE03A}
-.vi.tira.corta li,.vi.tira.corta li+li{border-color:color-mix(in srgb,var(--c) 45%,transparent);border-bottom:5px solid var(--c);border-radius:18px}.vi.tira.corta .tira-h{display:flex;align-items:center;gap:8px;background:none;color:var(--c);padding:0;margin-bottom:3px;font:900 17px/1.2 Nunito,sans-serif}.vi.tira.corta .tira-h::before{content:attr(data-n);flex:none;width:25px;height:25px;border-radius:50%;background:var(--c);color:#10131f;display:grid;place-items:center;font-size:13.5px}.vi.tira.corta .tira-p{display:none}.vi.tira.corta .tira-r{display:block}.vi.tira.corta .tira-r::first-letter{text-transform:uppercase}
-html[data-modo="claro"] .vi.tira.corta li{background:#fff}html[data-modo="claro"] .vi.tira.corta .tira-h{color:color-mix(in srgb,var(--c) 72%,#13322C)}
+.vi.tira:is(.corta,.arma) li:nth-child(1){--c:#C6E000}.vi.tira:is(.corta,.arma) li:nth-child(2){--c:#1CB0F6}.vi.tira:is(.corta,.arma) li:nth-child(3){--c:#FF5FA2}.vi.tira:is(.corta,.arma) li:nth-child(4){--c:#FF9600}.vi.tira:is(.corta,.arma) li:nth-child(5){--c:#B98CFF}.vi.tira:is(.corta,.arma) li:nth-child(6){--c:#7BE03A}
+.vi.tira.corta li,.vi.tira.corta li+li{border-color:color-mix(in srgb,var(--c) 45%,transparent);border-bottom:5px solid var(--c);border-radius:18px}.vi.tira:is(.corta,.arma) .tira-h{display:flex;align-items:center;gap:8px;background:none;color:var(--c);padding:0;margin-bottom:3px;font:900 17px/1.2 Nunito,sans-serif}.vi.tira:is(.corta,.arma) .tira-h::before{content:attr(data-n);flex:none;width:25px;height:25px;border-radius:50%;background:var(--c);color:#10131f;display:grid;place-items:center;font-size:13.5px}.vi.tira:is(.corta,.arma) .tira-p{display:none}.vi.tira:is(.corta,.arma) .tira-r{display:block}.vi.tira:is(.corta,.arma) .tira-r::first-letter{text-transform:uppercase}
+html[data-modo="claro"] .vi.tira.corta li{background:#fff}html[data-modo="claro"] .vi.tira:is(.corta,.arma) .tira-h{color:color-mix(in srgb,var(--c) 72%,#13322C)}
 .vi.tira.corta:is(.t2,.t4) li,.vi.tira.corta.t5 li:nth-child(n+4){grid-column:span 3}
 .vi.tira.corta.t4 li,.vi.tira.corta.t5 li:nth-child(n+4){flex-direction:row;align-items:center;padding:0}.vi.tira.corta.t4 .tira-d,.vi.tira.corta.t5 li:nth-child(n+4) .tira-d{width:47%;margin:8px 0 8px 8px;border-radius:12px}.vi.tira.corta.t4 .tira-t,.vi.tira.corta.t5 li:nth-child(n+4) .tira-t{padding:9px 10px;flex:1;min-width:0}}
+/* Otras formas de la misma lista, para no repetir siempre tarjetas: [FIGURA: fila | ruta | cuadro] nombre */
+.tira-m::before{content:"("}.tira-m::after{content:"):"}
+@media(min-width:700px){.vi.tira:is(.corta,.arma) .tira-m{display:block;font-size:12.5px;font-weight:800;color:var(--dim);line-height:1.35;margin-bottom:3px}.vi.tira:is(.corta,.arma) .tira-m::before,.vi.tira:is(.corta,.arma) .tira-m::after{content:none}
+.vi.tira.arma{display:grid;columns:auto;gap:0}.vi.tira.arma li,.vi.tira.arma li+li{display:grid;min-height:0;margin:0;padding:0;border:0;align-items:center}.vi.tira.arma li::before,.vi.tira.arma li::after{display:none}.vi.tira.arma .tira-d,.vi.tira.arma li+li .tira-d{position:static;width:100%;max-width:none;margin:0;border:0;border-radius:12px}.vi.tira.arma .tira-t{min-width:0;line-height:1.6}
+.vi.tira.f-fila{grid-template-columns:repeat(var(--n),1fr);gap:14px}.vi.tira.f-fila li,.vi.tira.f-fila li+li{align-content:start;gap:9px}.vi.tira.f-fila .tira-d,.vi.tira.f-fila li+li .tira-d{border-bottom:4px solid var(--c)}.vi.tira.f-fila .tira-h{font-size:15.5px}
+.vi.tira.f-ruta{gap:0}.vi.tira.f-ruta li,.vi.tira.f-ruta li+li{grid-template-columns:34% minmax(0,1fr);gap:18px;padding:9px 3px;position:relative}.vi.tira.f-ruta li:nth-child(even){grid-template-columns:minmax(0,1fr) 34%}.vi.tira.f-ruta li:nth-child(even) .tira-d{order:2}.vi.tira.f-ruta li:nth-child(even) .tira-t{text-align:right}.vi.tira.f-ruta li:nth-child(even) .tira-h{flex-direction:row-reverse}.vi.tira.f-ruta li+li{border-top:3px dashed var(--b)}.vi.tira.f-ruta .tira-d,.vi.tira.f-ruta li+li .tira-d{box-shadow:0 0 0 3px var(--c)}.vi.tira.f-ruta .tira-h{font-size:19px}
+.vi.tira.f-cuadro{border:2px solid var(--b);border-radius:16px;overflow:hidden}.vi.tira.f-cuadro li,.vi.tira.f-cuadro li+li{grid-template-columns:128px minmax(0,1fr);gap:14px;padding:7px 12px 7px 7px}.vi.tira.f-cuadro li:nth-child(odd){background:var(--s2)}.vi.tira.f-cuadro .tira-t{display:grid;grid-template-columns:172px minmax(0,1fr);column-gap:14px;align-items:center}.vi.tira.f-cuadro .tira-h{grid-area:1/1;align-self:end;font-size:16px}.vi.tira.f-cuadro .tira-m{grid-area:2/1;align-self:start;margin:0}.vi.tira.f-cuadro .tira-r{grid-area:1/2/span 2}}
+.linea.f-fila{padding:0}@media(max-width:699px){.linea.f-fila{padding-left:26px}}@media(min-width:700px){.linea.f-fila{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;padding-top:26px}.linea.f-fila::before{left:0;right:0;width:auto;height:4px;top:7px;bottom:auto}.linea.f-fila div{margin:0}.linea.f-fila div::before{left:0;top:-26px}}
 html[data-modo="claro"] .tira-d{border-color:#E2E4E8}
 /* Lámina en zigzag: una card por parte, el dibujo cambia de lado */
 .zz{display:grid;gap:14px;margin-top:4px}.zz-i{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:center;background:var(--s2);border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-bottom:5px solid var(--c);border-radius:20px;padding:12px}
@@ -495,6 +503,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 /* Tablet: el dibujo con sus tarjetas al lado y las cajas en sus columnas, como en PC */
 @media(min-width:700px) and (max-width:899px){.lam-g{grid-template-columns:1.2fr 1fr;align-items:center}.lam.par .lam-g{align-items:stretch}.lam.par .lps{align-content:space-between}.rj-g{grid-template-columns:repeat(var(--n),1fr)}.n3 .rj-i:last-child:nth-child(odd){grid-column:auto}}
 /* Dibujo apaisado a todo el ancho y sus tarjetas debajo, en 2 o 3 columnas (LAM.x.ancha) */
+@media(min-width:700px){.lam.lado .lam-g{grid-template-columns:1.25fr 1fr;align-items:center}.lam.lado.derecha .lam-g{grid-template-columns:1fr 1.25fr}.lam.lado.derecha .fig{order:2}.lam.lado .fig svg{max-width:none;width:100%}}
 @media(min-width:700px){.lam.ancha .lam-g{grid-template-columns:1fr}.lam.ancha .fig svg{max-width:none;width:100%}.lam.ancha .lps{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.lam.ancha .lps>*{grid-column:span 2;margin:0}.lam.ancha.k4 .lps>*,.lam.ancha.k5 .lps>:nth-child(n+4){grid-column:span 3}}
 /* Celular: el dibujo ocupa todo el ancho de la tarjeta, para que sus letras se lean */
 @media(max-width:600px){.lam-g>.fig,.duo:not(.fus)>.blk+.blk>.fig{margin-left:-14px;margin-right:-14px;padding:6px 3px;border-radius:0}.duo.fus>.blk+.blk{padding:0 14px 14px}}
@@ -1076,7 +1085,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     // Rejilla: cada parte es una caja con su dibujo y debajo su nombre y su característica
     if (LAMS[b.lamina] && LAMS[b.lamina].rejilla) return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="rj' + (LAMS[b.lamina].rejilla < 5 ? ' rj-g n' + LAMS[b.lamina].rejilla : '') + '" style="--n:' + LAMS[b.lamina].rejilla + '">' + b.items.map(function (t, k) {
       return '<div class="rj-i" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><h4>' + tx(t.t) + '</h4><p>' + conEj(t.d) + '</p></div>'; }).join('') + '</div></div>';
-    return '<div class="blk lam' + (LAMS[b.lamina] && LAMS[b.lamina].par ? ' par' : '') + (LAMS[b.lamina] && LAMS[b.lamina].ancha ? ' ancha k' + b.items.length : '') + '" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
+    return '<div class="blk lam' + (LAMS[b.lamina] && LAMS[b.lamina].par ? ' par' : '') + (LAMS[b.lamina] && LAMS[b.lamina].ancha ? (b.lado ? ' lado ' + b.lado : ' ancha k' + b.items.length) : '') + '" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
       b.items.map(function (t, k) { return '<button class="lp" data-pt="' + k + '" style="--c:' + LC[k % LC.length] + '"><i>' + (k + 1) + '</i><span><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + conEj(t.d) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div></div>';
   }
   // Mapa conceptual: raíz → ramas con su dibujito → hijos
@@ -1151,7 +1160,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       var igual = k && b.items[k - 1].t === t.t, ic = /^assets\//.test(t.ico) ? '<span class="tlv-f">' + t.ico.split('+').map(function (s) { return '<img src="' + esc(s.trim()) + '" alt="">'; }).join('') + '</span>' : t.ico && LAMS.redes && LAMS.redes.icono ? LAMS.redes.icono(t.ico) : '';
       return '<div class="tlv-i' + (igual ? ' igual' : '') + '" style="--c:' + COLORES[k % COLORES.length] + '"><b class="tlv-a">' + tx(t.t) + '</b><div class="tlv-c"><div class="tlv-t"><strong>' + tx(t.d) + '</strong>' + pars(t.parrafos) + '</div>' + (ic || t.ej ? '<div class="tlv-e">' + ic + (t.ej ? '<small>' + tx(t.ej) + '</small>' : '') + '</div>' : '') + '</div></div>';
     }).join('') + '</div>' + '</div>';
-    if (b.tipo === 'linea') return '<div class="blk">' + et(n, b.titulo || 'Línea de tiempo') + '<div class="linea">' + b.items.map(function (t, k) { return '<div style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
+    if (b.tipo === 'linea') return '<div class="blk">' + et(n, b.titulo || 'Línea de tiempo') + '<div class="linea' + (b.fila ? ' f-fila" style="--n:' + b.items.length : '') + '">' + b.items.map(function (t, k) { return '<div style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'laboratorio') return '<div class="blk lab">' + et(n, 'Pruébalo tú') + (b.texto ? '<p>' + tx(b.texto) + '</p>' : '<p>Juega con el simulador y mira cómo cambia.</p>') + '<a href="lab-' + esc(b.sim) + '.html">' + MATRAZ + 'Abrir en el Laboratorio</a></div>';
     return '';
   }
@@ -1193,19 +1202,19 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   }
 
   // Lámina «tira»: un dibujo por viñeta, al costado de la suya (PC y tablet: en columna a la derecha; celular: chico, con el texto alrededor)
-  function enTira(html, dib) {
+  function enTira(html, dib, forma) {
     var k = 0, nt = 0, n = (html.match(/<li style/g) || []).length;
     if (n !== dib.length) return '';
     // Viñetas cortas y sin ejemplo: en PC y tablet van en tarjetas de 2 o 3 columnas (.corta), para no dejar la fila vacía
     var lis = html.match(/<li style[\s\S]*?<\/li>/g) || [], corta = n > 1 && n < 7 && (html.match(/<ul/g) || []).length === 1 && lis.every(function (l) { return l.indexOf('class="ejm"') < 0 && l.replace(/<[^>]*>/g, '').length < 170; });
-    return html.replace(/<ul class="vi">/g, '<ul class="vi tira' + (corta ? ' corta t' + n : '') + '">').replace(/<li style="[^"]*">/g, function (li, i, todo) {
+    return html.replace(/<ul class="vi">/g, '<ul class="vi tira' + (corta ? (forma ? ' arma f-' + forma + '" style="--n:' + n : ' corta t' + n) : '') + '">').replace(/<li style="[^"]*">/g, function (li, i, todo) {
       var pal = todo.slice(i + li.length, i + 300).replace(/<[^>]*>/g, ' ').trim().split(/[\s:]/)[0];   // palabra muy larga: dibujo más angosto en celular
       return li + '<div class="tira-d' + (pal.length > 13 ? ' fina' : '') + '">' + dib[k++] + '</div>'; })
       // el texto sin ejemplo va en una sola caja: suelto, la rejilla de PC manda cada resaltado a su propia fila
       .replace(/(<div class="tira-d[^>]*>[\s\S]*?<\/svg><\/div>)([\s\S]*?)<\/li>/g, function (t, d, c) { if (/class="cej"|<[lu][il]/.test(c)) return t;
         // tarjeta: el primer resaltado pasa a título con número y color; lo demás queda debajo
-        var m = corta && c.match(/^\s*<mark[^>]*>([\s\S]*?)<\/mark>(:?)([\s\S]*)$/), q = nt++;
-        return m ? d + '<span class="tira-t"><mark class="tira-h" data-n="' + (q + 1) + '">' + m[1] + '</mark><span class="tira-p">' + m[2] + '</span><span class="tira-r">' + m[3] + '</span></span></li>' : d + '<span class="tira-t">' + c + '</span></li>'; });
+        var m = corta && c.match(/^\s*<mark[^>]*>([\s\S]*?)<\/mark>(:?)([\s\S]*)$/), q = nt++, lug = m && m[3].match(/^\s*\(([^)]*)\):\s*([\s\S]*)$/);   // (lugar, fecha): va en su propia línea
+        return m ? d + '<span class="tira-t"><mark class="tira-h" data-n="' + (q + 1) + '">' + m[1] + '</mark><span class="tira-p">' + m[2] + '</span>' + (lug ? ' <span class="tira-m">' + lug[1] + '</span>' : '') + '<span class="tira-r">' + (lug ? ' ' + lug[2] : m[3]) + '</span></span></li>' : d + '<span class="tira-t">' + c + '</span></li>'; });
   }
   // ---------- Bloques de una parte, ya agrupados (cada uno es un paso de la ruta) ----------
   function unidades(p) {
@@ -1216,7 +1225,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       var ult0 = uni[uni.length - 1];
       // Una [FIGURA] justo después de un bloque va dentro de su tarjeta (al lado en PC, debajo en celular)
       if (b.tipo === 'figura' && ult0 && !ult0.fig) {
-        var ti = LAMS[b.figura] && LAMS[b.figura].tira && enTira(ult0.html, LAMS[b.figura].tira());
+        var ti = LAMS[b.figura] && LAMS[b.figura].tira && enTira(ult0.html, LAMS[b.figura].tira(), b.forma);
         if (ti) { ult0.html = ti; ult0.fig = true; return; }
         ult0.html = '<div class="duo">' + ult0.html + bloque(b, k, '') + '</div>'; ult0.fig = true; return; }
       // Una [LÁMINA] sin título se une al bloque de arriba: el texto en 2 columnas (PC) y el dibujo debajo

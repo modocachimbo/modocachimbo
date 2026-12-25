@@ -23,6 +23,7 @@
    [DATO] ¿Sabías que…?
    [GRÁFICO: tipo] … [/GRÁFICO]  (mismos gráficos que en las preguntas)
    [IMAGEN] https://…         → la línea de abajo es el pie
+   [FIGURA: fila] nombre     → lista con dibujos en otra forma: fila, ruta (zigzag) o cuadro; [LÁMINA: izquierda|derecha] pone la lámina a un costado; [LÍNEA: fila] = línea horizontal
    [FIGURA] glucosa           → figuras animadas: glucosa, enlace, trigliceridos, fotosintesis, fischer, haworth, anomeros, reserva, estructural (si va justo después de un bloque, se pone al lado)
    [LABORATORIO] lab-celula   → botón al simulador; abajo, el texto
    [ENTENDISTE] pregunta + A) B) C) + CLAVE + POR QUÉ (y si quieres NIVEL: intermedio o avanzado)
@@ -204,7 +205,10 @@
     if (t === 'figura') {
       var nom = (b.resto || '').trim().toLowerCase().replace(/[^a-z]/g, '');
       if (FIGURAS.indexOf(nom) < 0 && LAMINAS.indexOf(nom) < 0) errores.push('[FIGURA] «' + b.resto + '» no existe. Hay: ' + FIGURAS.join(', ') + ' (línea ' + n + ')');
-      return { tipo: t, figura: nom, pie: parrafos(L).join(' ') };
+      var fo = (b.arg || '').trim().toLowerCase(), rf = { tipo: t, figura: nom, pie: parrafos(L).join(' ') };
+      if (fo && ['fila', 'ruta', 'cuadro'].indexOf(fo) < 0) errores.push('[FIGURA] no existe la forma «' + fo + '»: usa fila, ruta o cuadro (línea ' + n + ')');
+      if (fo) rf.forma = fo;
+      return rf;
     }
     if (t === 'definicion') {
       var org = '', ps2 = parrafos(L.filter(function (x) { var m2 = x.trim().match(/^ORIGEN\s*:\s*(.*)$/i); if (m2) { org = m2[1]; return false; } return true; }));
@@ -241,7 +245,9 @@
     if (t === 'cifras' || t === 'glosario' || t === 'linea') {
       var it2 = items(L);
       if (!it2.length) errores.push('[' + mayus(t) + '] sin elementos (línea ' + n + ')');
-      return { tipo: t, titulo: b.resto || '', items: it2 };
+      var rl = { tipo: t, titulo: b.resto || '', items: it2 };
+      if (t === 'linea' && /^fila$/i.test((b.arg || '').trim())) rl.fila = true;
+      return rl;
     }
     if (t === 'truco') {
       if (!b.resto) errores.push('[TRUCO] escribe la palabra clave al lado, por ejemplo [TRUCO] CHONPS (línea ' + n + ')');
@@ -316,7 +322,7 @@
       L = L.filter(function (l) { var m = l.trim().match(/^FOTOS\s*:\s*(.+)$/i); if (m) crl = m[1]; return !m; }); il = items(L);
       if (LAMINAS.indexOf(nl) < 0) errores.push('[LÁMINA] «' + nl + '» no existe. Hay: ' + LAMINAS.join(', ') + ' (línea ' + n + ')');
       if (!il.length) errores.push('[LÁMINA] escribe sus partes, una por línea: Nombre | explicación (línea ' + n + ')');
-      return { tipo: t, lamina: nl, zigzag: /^zig/i.test(b.arg || ''), titulo: kl < 0 ? '' : b.resto.slice(kl + 1).trim(), items: il, credito: crl };
+      return { tipo: t, lamina: nl, zigzag: /^zig/i.test(b.arg || ''), titulo: kl < 0 ? '' : b.resto.slice(kl + 1).trim(), items: il, credito: crl, lado: /^(izquierda|derecha)$/i.test((b.arg || '').trim()) ? b.arg.trim().toLowerCase() : undefined };
     }
     if (t === 'mapa') {
       var rm = L.filter(function (l) { return l.trim(); }).map(function (l) {
