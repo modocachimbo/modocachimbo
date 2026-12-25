@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Ciencia geográfica",
+    "teoria": "geo-ciencia-geografica",
     "questions": [
       {
         "text": "La Geografía, considerada una ciencia de síntesis, estudia las relaciones existentes entre la sociedad y el medio natural, analizando la organización del espacio geográfico. En este sentido, su objeto de estudio fundamental es:",
@@ -278,6 +279,7 @@
   {
     "num": "02",
     "name": "La Tierra",
+    "teoria": "geo-la-tierra",
     "questions": [
       {
         "text": "La traslación terrestre, movimiento que realiza la Tierra alrededor del Sol en una órbita elíptica, tiene importantes repercusiones sobre la distribución de la energía solar en el planeta. En este contexto, una de sus consecuencias más importantes es la:",
@@ -554,6 +556,7 @@
   {
     "num": "03",
     "name": "Geodesia",
+    "teoria": "geo-geodesia",
     "questions": [
       {
         "text": "A partir de la representación gráfica sobre las líneas imaginarias terrestres, evalúe las afirmaciones correspondientes a las posiciones de los puntos A y B:\n[IMG:assets/img/geografia/2027-I/t03-25lcvca97w.webp]\nI. Durante el mes de julio, el punto B experimenta la temporada de verano.\nII. Debido a su localización latitudinal, tanto A como B pertenecen a la zona tropical.\nIII. Los puntos A y B tienen idéntica longitud geográfica y comparten la misma hora internacional.\nIV. El punto B se ubica a menor latitud en comparación con el punto A.",
@@ -830,6 +833,7 @@
   {
     "num": "04",
     "name": "Geósfera",
+    "teoria": "geo-geosfera",
     "questions": [
       {
         "text": "La estructura interna de la Tierra presenta superficies de separación entre sus diferentes capas, conocidas como discontinuidades sísmicas. Una de ellas es considerada una importante zona de acumulación y reserva de gas natural. Se trata de la:",
@@ -1106,6 +1110,7 @@
   {
     "num": "05",
     "name": "Geodinámica",
+    "teoria": "geo-geodinamica",
     "questions": [
       {
         "text": "Los movimientos orogénicos y epirogénicos constituyen procesos de deformación de la corteza terrestre originados por fuerzas internas, dando lugar a plegamientos, fallas y fracturas. El conjunto de estos movimientos recibe el nombre de:",
@@ -1382,6 +1387,7 @@
   {
     "num": "06",
     "name": "Perú Político",
+    "teoria": "geo-peru-politico",
     "questions": [
       {
         "text": "Respecto a la organización territorial y política del Perú, el Estado se organiza a través de niveles de gobierno. En el ámbito regional, el territorio nacional se divide en circunscripciones político-administrativas que buscan descentralizar el poder. Según el marco legal vigente, ¿Cuántos Gobiernos Regionales existen en la actualidad?",
@@ -1658,6 +1664,7 @@
   {
     "num": "07",
     "name": "Geomorfología Peruana",
+    "teoria": "geo-geomorfologia-peru",
     "questions": [
       {
         "text": "Una comunidad nativa en la región amazónica ha decidido reubicar sus cultivos tradicionales. Ellos buscan un relieve que se encuentre en el flanco oriental de los Andes, caracterizado por valles estrechos (pongos) pero con terrazas fluviales aptas para la agricultura de café y cacao, evitando las zonas de inundación constante de la llanura amazónica.\n¿Cuál de los siguientes relieves es el más adecuado para los objetivos de esta comunidad?",
@@ -1934,6 +1941,7 @@
   {
     "num": "08",
     "name": "Hidrografía Peruana",
+    "teoria": "geo-hidrografia-peru",
     "questions": [
       {
         "text": "Las cuencas hidrográficas se delimitan por relieves geomorfológicos y climáticos. Relacione las siguientes vertientes del Perú con sus respectivos impactos o desafíos ambientales actuales.\n1. Vertiente del Pacífico\n2. Vertiente del Amazonas\n3. Vertiente del Titicaca\n( ) Contaminación urbana e industrial crítica, por efluentes mineros y aguas residuales en una metrópoli que alberga a un tercio de la población nacional.\n( ) Eutrofización de sus aguas, debido al vertido de aguas negras residenciales de ciudades como Puno e Juliaca.\n( ) Degradación de flora y fauna endémicas, afectación a ecosistemas de ribera y alteración de ecosistemas acuáticos, debido a la deforestación en la selva alta y baja, y a la minería ilegal de oro (uso de mercurio).",
@@ -2210,6 +2218,7 @@
   {
     "num": "09",
     "name": "Las Ocho Regiones Naturales del Perú",
+    "teoria": "geo-ocho-regiones",
     "questions": [
       {
         "text": "Durante una expedición geográfica, un grupo de estudiantes observa valles estrechos y quebradas profundas. El guía les explica que esta zona es muy propicia para la fruticultura, pero presenta el riesgo de \"huaicos\" en temporada de verano. ¿Qué región natural corresponde esta descripción?",
@@ -2486,6 +2495,7 @@
   {
     "num": "10",
     "name": "Geografía Económica",
+    "teoria": "geo-economica",
     "questions": [
       {
         "text": "El litoral peruano es reconocido por su alta productividad biológica gracias al fenómeno del afloramiento. Esta condición oceanográfica favorece el desarrollo de la pesca industrial, cuya principal finalidad económica y su posterior comercialización en el mercado internacional se enmarcan dentro de una actividad de carácter:",
