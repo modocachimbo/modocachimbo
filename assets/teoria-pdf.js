@@ -189,7 +189,7 @@
   }
 
   /* ---------- Armar las páginas ---------- */
-  var ANCHO = /class="duo|nemo|map-r|<table|class="lam|cmp|flips|tj|arbol|linea|tlv|class="zz|cifras/;
+  var ANCHO = /class="duo|nemo|map-r|<table|class="lam|cmp|flips|tj|arbol|linea|tlv|class="zz|cifras|class="cau/;
   // Hoja de trabajo aparte (iframe) con los estilos de la teoría en modo claro; se mide recién con la letra lista
   function lienzo(R, M) {
     var f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
