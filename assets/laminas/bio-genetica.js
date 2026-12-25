@@ -2,6 +2,7 @@
 (function () {
   const { LAM, T, C, E, R, D, G, L, esfera, punta, svg, recorta, euDefs, euR, meCel, meF, meQ, meP, meFl, meLa, meGi, meBri, meEnz, vpAnillo, euMito } = window.MCLamKit;
   const OS = '#0A0D20', AGUA = '#123A5C', NOCHE = '#1C1740', AZ = '#1CB0F6', RO = '#FF5FA2', AM = '#FFD21A', VE = '#7BE03A';
+  const mece = (h, a) => `<g>${h}<animateTransform attributeName="transform" type="translate" values="0 0;0 ${a};0 0" dur="4s" repeatCount="indefinite"/></g>`;
   const mueve = (h, v, t, b) => `<g>${h}<animateTransform attributeName="transform" type="translate" values="${v}" dur="${t || 3}s" begin="${b || 0}s" repeatCount="indefinite"/></g>`;
   // arveja: a = amarilla, l = lisa
   function arv(x, y, r, a, l) {
@@ -205,6 +206,115 @@
   const ALTO = [380, 352, 425];
   // z = ancho en unidades del dibujo; los pies quedan en y
   const vacuno = (x, y, z, q) => E(x, y, z * .46, z * .035, '#000', ' fill-opacity=".28"') + G(`translate(${x - z / 2} ${y - ALTO[q] * z / 600}) scale(${z / 600})`, `<use href="#gan${q}"/>`);
+  // conejo de perfil (445 × 775): 0 marrón, 1 chinchilla, 2 himalaya, 3 albino
+  const COL = [
+    { b: '#A06C36', s: '#7C4E22', l: '#C8955A', v: '#EFD9B2', e: '#C08C7C', o: '#3A2410', p: 0, ojo: '#3B1D0C' },
+    { b: '#8D97A7', s: '#697384', l: '#B9C2CE', v: '#DDE2E9', e: '#A58D95', o: '#2C333F', p: 0, ojo: '#2A1C16' },
+    { b: '#FBF8F3', s: '#DCD6CC', l: '#FFFFFF', v: '#FFFFFF', e: '#8A5E5C', o: '#4A423E', p: '#33282A', ojo: '#C2405A' },
+    { b: '#FDFBF8', s: '#E2DCD6', l: '#FFFFFF', v: '#FFFFFF', e: '#F6B9BC', o: '#8A7F7C', p: 0, ojo: '#E2647C' }];
+  function conejoP(x, y, z, q) {
+    const c = COL[q], w = 5, id = 'cj' + q, pt = c.p || c.b, ps = c.p ? '#1D1618' : c.s;
+    const cue = 'M240 285C232 312 200 336 170 370C110 420 55 500 50 590C48 660 80 730 130 755C180 775 270 765 300 735C330 700 350 640 348 590C355 555 385 520 400 480C425 440 425 390 408 350C405 330 405 315 400 300Z';
+    const cab = 'M230 195C240 170 290 155 345 162C390 170 420 200 450 235C465 250 462 268 452 278C440 298 400 308 370 312C320 325 260 315 242 290C228 265 225 225 230 195Z', mus = 'M135 645C158 588 225 562 268 590C318 625 318 690 280 730C255 758 200 768 160 760C130 735 122 690 135 645Z';
+    // pelo: trazos cortos que siguen el lomo
+    const pel = (n, x0, y0, an, al, col, g, op, gi) => { let d = ''; for (let i = 0; i < n; i++) { const a = x0 + an * (i * .7548777 % 1), b = y0 + al * (i * .5698403 % 1), t = 9 + i % 4 * 3, r = gi + (a - x0) / an * -.7 + (i % 5 - 2) * .06; d += `M${a.toFixed(0)} ${b.toFixed(0)}l${(-t * Math.sin(r)).toFixed(0)} ${(t * Math.cos(r)).toFixed(0)}`; } return D(d, 0, col, g, ` stroke-opacity="${op}"`); };
+    const pelo = q === 0 ? pel(230, 45, 330, 370, 420, '#4A2B10', 3, .6, .9) + pel(120, 45, 330, 370, 420, '#D9A868', 3, .55, .9) : q === 1 ? pel(330, 45, 330, 370, 420, '#3B4452', 4, .7, .9) + pel(200, 45, 330, 370, 420, '#EEF2F6', 3.500, .75, .9) : pel(70, 45, 340, 370, 420, c.s, 3, .7, .9);
+    const peloC = q === 0 ? pel(70, 240, 170, 190, 130, '#4A2B10', 2.600, .5, 1.500) : q === 1 ? pel(90, 240, 170, 190, 130, '#3B4452', 3, .6, 1.500) + pel(50, 240, 170, 190, 130, '#EEF2F6', 3, .7, 1.500) : '';
+    return G(`translate(${x} ${y}) scale(${z}) translate(-240 -782)`, `<defs><clipPath id="${id}a"><path d="${cue}"/></clipPath><clipPath id="${id}b"><path d="${cab}"/></clipPath><clipPath id="${id}c"><path d="${mus}"/></clipPath></defs>` + E(235, 780, 205, 15, '#000', ' fill-opacity=".25"')
+      + D('M205 45C208 5 245 5 262 40C285 75 305 120 308 170L262 180C240 140 210 85 205 45Z', ps, c.o, w) + D('M62 700C45 680 20 674 22 692C25 722 45 755 80 765C110 768 125 760 134 750C100 745 75 725 62 700Z', pt, c.o, w) + D('M34 700C42 726 60 748 92 756', 0, c.p ? '#5A4A4A' : c.v, 9)
+      + D('M285 740C300 713 350 708 385 720C407 730 412 746 395 754C360 756 310 756 285 752Z', ps, c.o, w) + D('M384 508C408 530 432 560 438 590C441 614 430 620 420 610C412 580 395 545 370 522Z', ps, c.o, w)
+      + D(cue, c.b, 0, 0) + `<g clip-path="url(#${id}a)">` + D('M40 600C45 700 90 760 160 780H20V600Z', c.s, 0, 0, ' fill-opacity=".55"') + D('M150 400C100 460 78 530 80 590C110 500 170 420 250 350Z', c.l, 0, 0, ' fill-opacity=".55"') + D('M405 340C385 400 385 450 360 490L420 480V340Z', c.v, 0, 0, ' fill-opacity=".7"') + D('M262 540C310 525 350 545 350 590C350 650 330 705 296 745C318 680 312 600 262 540Z', c.v) + pelo + D('M242 300C280 330 340 332 402 316L405 340C350 356 280 350 236 322Z', c.s, 0, 0, ' fill-opacity=".6"') + '</g>' + D(cue, 'none', c.o, w)
+      + D(mus, c.b) + `<g clip-path="url(#${id}c)">` + D('M150 650C175 600 230 585 262 606C225 600 180 625 165 690Z', c.l, 0, 0, ' fill-opacity=".7"') + D('M268 590C318 625 318 690 280 730C262 752 235 762 205 764C290 730 300 660 268 590Z', q > 1 ? c.s : c.v, 0, 0, ' fill-opacity=".8"') + pelo + '</g>' + D('M135 645C158 588 225 562 268 590C318 625 318 690 280 730C262 752 235 762 205 764', 0, c.o, w - 1)
+      + D('M170 762C166 750 200 745 260 745C320 742 375 750 386 765C389 779 375 783 350 782H195C175 782 168 774 170 762Z', pt, c.o, w) + D('M340 755Q352 762 352 776M362 756Q374 764 372 778', 0, c.p ? '#6A5858' : c.o, 3.500)
+      + D('M268 488C285 530 335 548 362 582C374 606 394 627 415 629C431 626 433 608 426 590C415 550 396 524 376 504C350 478 300 466 268 488Z', c.b) + (c.p ? D('M330 545C345 556 356 570 362 582C374 606 394 627 415 629C431 626 433 608 426 590C418 562 407 542 393 523L380 532L372 524L360 540L350 534L342 549Z', c.p) : D('M290 488C330 485 365 505 392 545C360 520 325 505 285 505Z', c.l, 0, 0, ' fill-opacity=".6"')) + D('M268 488C285 530 335 548 362 582C374 606 394 627 415 629C431 626 433 608 426 590C415 550 396 524 376 504', 0, c.o, w) + D('M396 604Q404 612 404 624M411 600Q418 608 420 622', 0, c.p ? '#6A5858' : c.o, 3)
+      + D('M145 70C140 25 175 18 205 50C245 90 264 140 274 182C270 204 245 216 232 206C205 175 155 120 145 70Z', pt, c.o, w) + D('M162 74C160 42 182 40 202 66C232 104 246 150 250 192C232 176 172 124 162 74Z', c.e) + D('M172 76C190 120 220 155 246 184', 0, c.p ? '#5A3A3A' : c.s, 5, ' stroke-opacity=".5"')
+      + D(cab, c.b) + `<g clip-path="url(#${id}b)">` + D('M240 285C275 312 340 312 380 296C410 290 440 285 455 270V330H230Z', c.v, 0, 0, ' fill-opacity=".85"') + D('M250 195C275 172 330 168 372 182C330 180 285 190 262 215Z', c.l, 0, 0, ' fill-opacity=".7"') + peloC + (c.p ? D('M396 196C385 220 384 250 392 275C398 298 412 305 430 305L470 280V230L420 190Z', c.p) + D('M225 190C245 178 262 172 280 176C268 190 250 208 230 216Z', c.p) : '') + '</g>' + D(cab, 'none', c.o, w)
+      + E(346, 217, 27, 20, q < 2 ? c.v : c.s, ' fill-opacity=".85"') + E(346, 217, 19, 14.500, c.ojo, st(c.o, 3.500)) + C(347, 217, 8.500, q > 1 ? '#7A1230' : '#0A0608') + C(353, 211, 4.200, '#fff')
+      + D('M444 246C456 246 464 256 460 266C452 268 444 260 444 246Z', q === 3 ? '#F08A94' : '#5A2E2E', c.o, 2.500) + D('M455 268C448 282 434 282 422 276', 0, c.p ? '#8A7474' : c.o, 3.200) + D('M428 262L396 256M428 268L394 272M430 274L400 288', 0, c.p ? '#C9BDBD' : c.o, 1.800, ' stroke-opacity=".6"'));
+  }
+  LAM.conejosalelos = function (N, _h, k) {
+    const f = ['#3F87BA', '#6A5DA6', '#3F87BA', '#6A5DA6'][k];
+    return meCel(R(0, 0, 160, 176, 0, f, papel(f)) + conejoP(80, 166, .2, k), 160, 176, N[k]);
+  };
+  LAM.conejosalelos.rejilla = 4;
+
+  // ---- Sistema ABO en una sola tarjeta: trazos finos ----
+  const LF = '#4A1018', TI = '#1B2A4A';
+  // antígeno: cabeza triangular (A) o redonda (B) sobre su tallo; la base queda en 0 0 y crece hacia arriba
+  const agF = q => D('M0 0V-5', 0, LF, 1.1) + (q === 'D' ? R(-3.600, -12, 7.200, 7.200, 1.200, '#7BD04A', st('#2C6A10', .8)) : q === 'A' ? D('M-4 -5H4L0 -12.500Z', '#FFC91A', '#7A5200', .8) : C(0, -8.800, 4, '#4FB7F5', st('#0B4A78', .8)));
+  // anticuerpo: Y con la punta en muesca (anti-A) o en copa (anti-B); la bisagra queda en 0 0
+  const acF = q => { const c = q === 'D' ? ['#A56BE0', '#4A1F86', '#D9BCF7'] : q === 'A' ? ['#FF9A3C', '#8E3F00', '#FFC98F'] : ['#4C86E8', '#12316E', '#A9C8FF'], p = 'M-1.700 17V1L-10 -9M1.700 17V1L10 -9', t = q === 'D' ? 'M-6 0V-9H-3.900V-2.500H3.900V-9H6V0Z' : q === 'A' ? 'M-6 0V-9.500H-4.400L0 -2L4.400 -9.500H6V0Z' : 'M-6 0V-8.500H-4.300A4.300 4.300 0 0 0 4.300 -8.500H6V0Z';
+    return D(p, 0, c[1], 4.600) + D(p, 0, c[0], 3) + D('M-1.700 16V1.500L-9 -7.500', 0, c[2], .9) + [-10, 10].map(x => G(`translate(${x} -8)`, D(t, c[0], c[1], .9) + D('M-4.600 -1.500H4.600', 0, c[2], .9))).join(''); };
+  // eritrocito bicóncavo en perspectiva con antígenos en el borde y en la cara
+  function eriF(x, y, r, t) {
+    const b = r * .6, bor = [], n = 14, cara = [[-.74, .3], [-.42, .68], [0, .8], [.42, .68], [.74, .3], [-.68, -.38], [.68, -.38]];
+    for (let i = 0; i < n; i++) { const a = (i + .5) * 2 * Math.PI / n; bor.push(G(`translate(${(r * Math.cos(a)).toFixed(1)} ${(b * Math.sin(a)).toFixed(1)}) rotate(${(Math.atan2(Math.sin(a) / .6, Math.cos(a)) * 180 / Math.PI + 90).toFixed(0)})`, t === 'O' ? '' : agF(t[i % t.length]))); }
+    return G(`translate(${x} ${y})`, `<defs><radialGradient id="erF" cx=".38" cy=".25" r=".85"><stop offset="0" stop-color="#FF8E8E"/><stop offset=".5" stop-color="#E03A48"/><stop offset="1" stop-color="#A5142A"/></radialGradient><radialGradient id="erG" cx=".5" cy=".85" r=".9"><stop offset="0" stop-color="#F2707A"/><stop offset="1" stop-color="#A81A2C"/></radialGradient></defs>`
+      + E(0, b * 1.22, r * .8, 4, '#000', ' fill-opacity=".12"') + (t === 'O' ? '' : bor.join('')) + E(0, 0, r, b, 'url(#erF)', st('#7A0C1C', 1.2)) + E(0, -b * .1, r * .5, b * .42, 'url(#erG)', st('#8E1426', .8)) + D(`M${-r * .82} ${-b * .3}Q${-r * .6} ${-b * .82} ${-r * .1} ${-b * .88}`, 0, '#fff', 2, ' stroke-opacity=".6"')
+      + (t === 'O' ? '' : cara.map((p, i) => G(`translate(${(p[0] * r).toFixed(1)} ${(p[1] * b + 7).toFixed(1)}) scale(.9)`, agF(t[i % t.length]))).join('')));
+  }
+  LAM.sistemaabo = function (N, _h, k) {
+    const w = 210, h = 150; let s = R(0, 0, w, h, 0, '#FFF6DC');
+    if (k < 4) {
+      const t = ['A', 'B', 'AB', 'O'][k], v = ['B', 'A', '', 'AB'][k];
+      s += eriF(105, 54, 50, t);
+      if (v) s += [[30, 122, -12], [180, 122, 12]].map((p, i) => mueve(G(`translate(${p[0]} ${p[1]}) rotate(${p[2]}) scale(1.05)`, acF(v[i % v.length])), '0 0;0 -4;0 0', 3, i * .4)).join('');
+      s += T(105, 130, v ? v.split('').map(x => 'anti-' + x).join(' y ') : 'sin anticuerpos', 15, TI);
+    } else {
+      const q = k === 4 ? 'A' : 'B', z = 2.1, yM = 122;
+      s += [[-68, 5, -12], [68, 5, 12]].map(p => G(`translate(${105 + p[0]} ${yM + p[1]}) rotate(${p[2]}) scale(${z})`, agF('A'))).join('') + [-10, 10].map(x => G(`translate(${105 + x * z} ${yM + 1}) scale(${z})`, agF('A'))).join('');
+      s += mueve(G(`translate(105 ${yM - 22.500 * z + (k === 4 ? 0 : -14)}) rotate(180) scale(${z})`, acF(q)), k === 4 ? '0 -10;0 0;0 0;0 0' : '0 0;0 5;0 0', k === 4 ? 4 : 2);
+      s += E(105, 186, 170, 65, '#E03A48', st('#7A0C1C', 1.4)) + D('M6 134C44 126 74 124 104 124', 0, '#FFB3B3', 1.800) + T(105, 142, 'antígeno A', 14, '#fff') + T(38, 24, 'anti-' + q, 15, TI);
+      s += C(184, 22, 12, k === 4 ? '#16A82B' : '#E33B3B') + D(k === 4 ? 'M178 22L182.500 27L190 17' : 'M179 17L189 27M189 17L179 27', 0, '#fff', 2.600);
+    }
+    return meCel(s, w, h, N[k]);
+  };
+  LAM.sistemaabo.rejilla = 3;
+  LAM.factorrh = function (N, _h, k) {
+    const w = 260, h = 132;
+    let s = R(0, 0, w, h, 0, '#FFF6DC') + eriF(130, 54, 50, k ? 'O' : 'D');
+    if (k) s += [[34, 100, -12], [226, 100, 12]].map((p, i) => mueve(G(`translate(${p[0]} ${p[1]}) rotate(${p[2]}) scale(1.05)`, acF('D')), '0 0;0 -4;0 0', 3, i * .4)).join('');
+    return meCel(s + T(130, 118, k ? 'anti-D, si se sensibiliza' : 'con antígeno D, sin anti-D', 13.500, TI), w, h, N[k]);
+  };
+  LAM.factorrh.rejilla = 2;
+
+  // ---- Eritroblastosis fetal: útero con placenta, cordón y feto ----
+  // eritrocito pequeño: d = 1 con antígeno D (Rh+)
+  const ecR = (x, y, z, d, roto) => G(`translate(${x} ${y}) scale(${z || 1})`, (d ? [0, 60, 120, 180, 240, 300].map(a => { const t = a * Math.PI / 180; return G(`translate(${(8.5 * Math.cos(t)).toFixed(1)} ${(6 * Math.sin(t)).toFixed(1)}) rotate(${a + 45})`, R(-1, -3.6, 3.600, 3.600, .6, '#7BD04A', st('#2C6A10', .6))); }).join('') : '')
+    + (roto ? D('M-9 0C-8 -5 -3 -7 0 -5L2 -7L4 -5C8 -5 10 -2 8 1L9 4L5 4C2 7 -2 4 -4 6C-8 5 -10 3 -9 0Z', '#F08A92', '#7A0C1C', 1) + D('M-3 -2L0 1L-2 3M4 -2L3 1', 0, '#7A0C1C', .9) : E(0, 0, 9, 6.4, '#DE3644', st('#7A0C1C', .9)) + E(0, -.4, 4.600, 2.700, '#A81A2C') + D('M-6.500 -2.400Q-4 -5 0 -5.200', 0, '#fff', 1.100, ' stroke-opacity=".6"')));
+  function utero(amar) {
+    const p = amar ? ['#FBE08C', '#E3B84C', '#8A5E14'] : ['#FBCDB0', '#EDA988', '#9A5030'], w = 1.300;
+    let s = R(0, 0, 210, 170, 0, '#FBD3D8') + D('M58 0C40 20 32 50 34 84C36 122 50 150 74 170H210V0Z', '#E98A9C', '#9C2F4C', 1.4) + D('M70 0C52 22 44 52 46 84C48 120 60 146 84 166C120 178 170 176 210 150V0Z', '#F6B4BF', '#B8506A', 1);
+    s += E(128, 84, 77, 76, '#CFEAF8', st('#B8506A', 1.4)) + D('M72 40Q90 16 120 14', 0, '#fff', 3, ' stroke-opacity=".7"');
+    // placenta con vellosidades y vasos
+    s += D('M66 26C46 46 38 66 40 88C42 112 52 130 66 142C74 134 70 126 76 120C68 112 76 106 70 98C78 92 68 84 74 76C66 70 76 62 70 54C78 48 72 36 66 26Z', '#B8324C', '#6A0F24', 1.300) + D('M50 88H72M56 88C58 74 62 66 60 48M56 88C58 102 62 110 60 126M58 70L68 64M58 106L68 112', 0, '#F2909C', 1.500) + D('M52 91H72', 0, '#5C8FD6', 1.300);
+    // cordón umbilical
+    s += D('M72 90C84 98 80 112 94 112C108 112 104 98 122 104', 0, '#8E4A5C', 8) + D('M72 90C84 98 80 112 94 112C108 112 104 98 122 104', 0, '#FBC9CF', 5.800) + D('M72 90C84 98 80 112 94 112C108 112 104 98 122 104', 0, '#D8485C', 1.500, ' stroke-dasharray="5 4"') + D('M74 93C84 100 82 114 95 114', 0, '#5C8FD6', 1.100, ' stroke-dasharray="4 4"');
+    // feto encogido, de perfil
+    s += mece(G('translate(128 82) scale(1.02)', D('M34 -12C56 6 56 40 30 53C12 61 -6 56 -12 46C-2 40 2 30 2 16C2 4 6 -4 12 -8Z', p[0], p[2], w) + D('M40 0C52 14 50 36 32 48C40 34 44 18 40 0Z', p[1], 0, 0, ' fill-opacity=".7"')
+      + D('M24 30C10 22 -6 11 -18 12C-29 14 -29 25 -23 31C-20 37 -22 45 -29 49C-33 55 -22 59 -13 54C-7 48 -7 40 -9 33C0 39 10 48 20 51Z', p[0], p[2], w) + D('M-28 51Q-26 54 -27 56M-25 50Q-23 53 -24 56', 0, p[2], .8) + D('M-14 18C-2 20 10 28 18 38', 0, p[1], 2.400, ' stroke-opacity=".8"')
+      + D('M24 0C12 9 2 7 -6 -1C-10 -7 -17 -5 -16 1C-14 13 6 21 22 17Z', p[0], p[2], w) + D('M-15 -1L-11 1M-14 2L-10 3', 0, p[2], .8)
+      + D('M16 -55C35 -55 45 -41 43 -26C41 -12 29 -4 15 -5C5 -6 0 -9 -3 -13C-7 -14 -7 -17 -5 -19C-10 -20 -11 -24 -7 -28C-10 -42 1 -55 16 -55Z', p[0], p[2], w) + D('M30 -50C42 -42 44 -20 30 -9C36 -22 36 -38 30 -50Z', p[1], 0, 0, ' fill-opacity=".7"')
+      + D('M-2 -27Q3 -23 8 -27M-2 -31Q3 -34 8 -32M-4 -17Q0 -15 2 -17', 0, p[2], 1.200) + D('M21 -31C28 -34 32 -26 28 -22C26 -19 23 -18 22 -21M23 -28Q27 -28 25 -23', p[0], p[2], 1) + E(6, -19, 4.200, 2.600, '#F28C8C', ' fill-opacity=".45"') + D('M6 -49Q14 -53 22 -50', 0, '#fff', 2, ' stroke-opacity=".5"')), 1.2);
+    return s;
+  }
+  LAM.eritroblasto = function (N, _h, k) {
+    const w = 210, h = 170, rot = (x, t) => R(x - t.length * 3.600 - 6, 149, t.length * 7.200 + 12, 17, 8.500, '#fff', st('#7A0C1C', .8)) + T(x, 161.500, t, 12, TI);
+    let s;
+    if (k === 1) {
+      s = R(0, 0, w, h, 0, '#FBD3D8') + D('M0 0H210V12Q105 20 0 12ZM0 170H210V140Q105 132 0 140Z', '#D9596E', '#8E1F38', 1.300) + D('M0 7Q105 15 210 7', 0, '#F29AA6', 1.500);
+      s += ecR(28, 36, 1.150) + ecR(182, 122, 1.150) + ecR(26, 116, 1.150) + ecR(88, 34, 1.250, 1) + ecR(66, 48, 1.250, 1);
+      s += G('translate(62 88)', D('M-24 0C-26 -16 -10 -26 4 -24C20 -23 28 -10 25 4C23 20 8 26 -6 23C-18 21 -24 12 -24 0Z', '#CDE7FA', '#2B6CA3', 1.300) + C(-4, 0, 14.500, '#7A4CC0', st('#3E1F78', 1.200)) + C(-8, -5, 4, '#A98AE0') + C(1, 4, 3, '#4E2A92') + C(-5, 8, 2, '#4E2A92') + D('M14 -10Q20 -2 16 8M18 -6Q22 0 19 6', 0, '#7FB2DC', 1.200)) + meF(94, 88, 114, 88, TI, 2.200);
+      s += [[132, 58, -20], [160, 76, 25], [134, 104, 15], [186, 54, 40], [166, 116, -30], [190, 92, -10]].map((p, i) => mueve(G(`translate(${p[0]} ${p[1]}) rotate(${p[2]}) scale(.82)`, acF('D')), '0 0;3 -3;0 0', 2.4, i * .3)).join('');
+      return meCel(s + rot(48, 'linfocito B') + rot(160, 'anti-D'), w, h, N[k]);
+    }
+    s = utero(k === 2) + [[16, 24], [20, 58], [14, 128]].map(p => ecR(p[0], p[1], .95)).join('');
+    if (!k) s += [[106, 111], [148, 112], [158, 98]].map(p => ecR(p[0], p[1], .8, 1)).join('') + ecR(24, 92, .95, 1) + meFl('M96 112C82 112 84 98 72 90C56 88 44 90 24 92', ecR(0, 0, .9, 1), 3) + D('M58 78C48 74 42 76 36 80', 0, TI, 2) + punta(34, 81.500, 150, TI);
+    else s += [[150, 112], [164, 100], [142, 124]].map(p => ecR(p[0], p[1], .9, 0, 1)).join('') + [[18, 90, 80], [30, 112, 60], [28, 36, 110]].map(p => G(`translate(${p[0]} ${p[1]}) rotate(${p[2]}) scale(.62)`, acF('D'))).join('') + G('translate(92 108) rotate(80) scale(.6)', acF('D')) + [0, 1].map(i => meFl('M18 90C44 88 56 88 72 90C84 98 80 112 94 112C108 112 112 104 140 110', G('rotate(80) scale(.62)', acF('D')), 3.6, i * 1.8)).join('');
+    return meCel(s + rot(40, 'madre Rh−') + rot(160, 'feto Rh+'), w, h, N[k]);
+  };
+  LAM.eritroblasto.rejilla = 3;
+
   LAM.codominancia = N => puras(N, { f1: '#3F87BA', f2: '#6A5DA6', claro: 1, defs: '<defs>' + GANADO.map((q, i) => `<g id="gan${i}">${q}</g>`).join('') + '</defs>', d: (k, z) => vacuno(0, z > 1 ? 36 : 36 * z, z > 1 ? 96 : z * 98, k), g: ['Cᴺ', 'Cᴮ'], t: ['CᴺCᴺ', 'CᴺCᴮ', 'CᴮCᴮ'], c: ['#33333F', '#7A7A92'], b: ['#7388B4', '#8E74BC', '#3A6F96'], lado: 104, py: 66, a: 'Codominancia: toro negro por vaca blanca da crías de pelaje mosaico' });
 
   LAM.cruceabo = N => pareja(N, { f1: NOCHE, f2: AGUA, m: [G('translate(-6 4)', per(0, 0, .95, 1)) + glob(-54, 6, 15, 'A'), 'Iᴬi'], p: [G('translate(6 4)', per(0, 0, .95)) + glob(54, 6, 15, 'B'), 'Iᴮi'], cols: [['Iᴬ', '#C22E72'], ['i', '#6A6488']], fils: [['Iᴮ', '#0E78B0'], ['i', '#6A6488']],
