@@ -169,7 +169,7 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .mapa::-webkit-scrollbar{display:none}
 .mapa small{display:none}
 .mp{flex:none;display:flex;align-items:center;gap:8px;border-radius:12px;padding:0;color:var(--dim);font:900 13px Nunito;text-align:left}
-.mp b{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#211B3A;border:2px solid #3A3360;color:#7d76a3;font-size:13px;transition:.3s}
+.mp b{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#211B3A;border:2px solid #3A3360;color:#7d76a3;font-size:13px;transition:.3s}
 .mp span{display:none}
 .mp.hecho b{background:var(--lima);border-color:var(--lima);color:#151A03}
 .mp.actual b{background:var(--lima);border-color:#efff8a;color:#151A03;box-shadow:0 0 0 4px rgba(199,226,0,.25)}
@@ -517,7 +517,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 /* Líneas de los rótulos más finas, en todas las láminas */
 .lam:not(.it *) .lp-l path{stroke-width:1.9px}.lam:not(.it *) .lp-l path:first-child{stroke-width:3.8px}.lam:not(.it *) .lp-l circle{r:4.2px}
 .lam.ancha:not(.it *) .lp-l path:first-child{stroke-width:2.6px}.lam.ancha:not(.it *) .lp-l path{stroke-width:1.3px}.lam.ancha:not(.it *) .lp-l circle{r:3.4px;stroke-width:1px}}
-@media(min-width:700px){.lam.ancha .lam-g{grid-template-columns:1fr}.lam.ancha .fig svg{max-width:none;width:100%}.lam.ancha .lps{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.lam.ancha .lps>*{grid-column:span 2;margin:0}.lam.ancha.k4 .lps>*,.lam.ancha.k5 .lps>:nth-child(n+4){grid-column:span 3}}
+@media(min-width:700px){.lam.ancha .lam-g{grid-template-columns:1fr}.lam.ancha .fig svg{max-width:none;width:100%}.lam.ancha .lps{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.lam.ancha .lps>*{grid-column:span 2;margin:0}.lam.ancha.k4 .lps>*,.lam.ancha.k5 .lps>:nth-child(n+4){grid-column:span 3}.lam.ancha[data-l="cambiosest"] .lps{grid-template-columns:repeat(4,1fr)}.lam.ancha[data-l="cambiosest"] .lps>*{grid-column:auto}}
 /* Celular: el dibujo ocupa todo el ancho de la tarjeta, para que sus letras se lean */
 @media(max-width:600px){.lam-g>.fig,.duo:not(.fus)>.blk+.blk>.fig{margin-left:-14px;margin-right:-14px;padding:6px 3px;border-radius:0}.duo.fus>.blk+.blk{padding:0 14px 14px}}
 /* Ajuste a la pantalla (Ciencia y Tecnología): en celular el número va dentro de la tarjeta y el contenido usa todo el ancho; ajustaDibujos agranda los dibujos con letra chica */
@@ -670,7 +670,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=92"></script>
+<script src="assets/teoria.js?v=93"></script>
 <script src="assets/teoria-laminas.js?v=69"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
