@@ -1941,6 +1941,7 @@
   {
     "num": "08",
     "name": "Primera Guerra Mundial",
+    "teoria": "hu-primera-guerra",
     "questions": [
       {
         "text": "Tras el asesinato del archiduque Francisco Fernando en Sarajevo, Austria-Hungría presentó un ultimátum a Serbia. ¿Qué exigencia fue considerada la **más lesiva** para la soberanía serbia?",
