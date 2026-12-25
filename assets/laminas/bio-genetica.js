@@ -71,7 +71,7 @@
   // cruce completo: líneas puras → F₁ → cuadro F₁ × F₁. d(k) dibuja RR, Rr y rr
   function puras(N, o) {
     const c = o.lado || 90, H = 212 + 2 * c, d = o.d, g = o.g, X = 222 - c, Y = 200;
-    let s = euDefs() + (o.defs || '') + R(0, 0, 440, H, 14, o.f1) + D(`M0 150H440V${H}H0Z`, o.f2);
+    let s = euDefs() + (o.defs || '') + R(0, 0, 440, H, 14, o.f1) + D(`M0 150H440V${H}H0Z`, o.f2, 0, 0, o.claro ? papel(o.f2) : '');
     s += G('translate(74 80)', d(0, 1.15)) + T(146, 90, '×', 28, '#fff') + G('translate(216 80)', d(2, 1.15)) + meF(262, 82, 302, 82, '#fff', 3.6) + G('translate(362 80)', d(1, 1.25)) + [[74, 0], [216, 2], [362, 1]].map(q => T(q[0], 140, o.t[q[1]] + '  ', 17, '#FFE066')).join('');
     s += cuadro(X, Y, c, [[g[0], o.c[0]], [g[1], o.c[1]]], [[g[0], o.c[0]], [g[1], o.c[1]]], [0, 1, 1, 2].map(k => [d(k, c / 110), o.t[k], o.b[k]]));
     s += [[0, 0, 1], [1, 1, 2], [2, 2, 1]].map(q => [Y + c * (.4 + q[0] * .6), q[1], q[2]]).map(q => G(`translate(372 ${q[0]})`, d(q[1], c / 145)) + T(420, q[0] + 9, q[2] + '  ', 24, '#FFE066')).join('');
@@ -205,7 +205,7 @@
   const ALTO = [380, 352, 425];
   // z = ancho en unidades del dibujo; los pies quedan en y
   const vacuno = (x, y, z, q) => E(x, y, z * .46, z * .035, '#000', ' fill-opacity=".28"') + G(`translate(${x - z / 2} ${y - ALTO[q] * z / 600}) scale(${z / 600})`, `<use href="#gan${q}"/>`);
-  LAM.codominancia = N => puras(N, { f1: '#2E6F9F', f2: '#123018', defs: '<defs>' + GANADO.map((q, i) => `<g id="gan${i}">${q}</g>`).join('') + '</defs>', d: (k, z) => vacuno(0, z > 1 ? 36 : 36 * z, z > 1 ? 96 : z * 98, k), g: ['Cᴺ', 'Cᴮ'], t: ['CᴺCᴺ', 'CᴺCᴮ', 'CᴮCᴮ'], c: ['#33333F', '#7A7A92'], b: ['#5F7086', '#3E6A4A', '#2E5A7A'], lado: 104, py: 66, a: 'Codominancia: toro negro por vaca blanca da crías de pelaje mosaico' });
+  LAM.codominancia = N => puras(N, { f1: '#3F87BA', f2: '#6A5DA6', claro: 1, defs: '<defs>' + GANADO.map((q, i) => `<g id="gan${i}">${q}</g>`).join('') + '</defs>', d: (k, z) => vacuno(0, z > 1 ? 36 : 36 * z, z > 1 ? 96 : z * 98, k), g: ['Cᴺ', 'Cᴮ'], t: ['CᴺCᴺ', 'CᴺCᴮ', 'CᴮCᴮ'], c: ['#33333F', '#7A7A92'], b: ['#7388B4', '#8E74BC', '#3A6F96'], lado: 104, py: 66, a: 'Codominancia: toro negro por vaca blanca da crías de pelaje mosaico' });
 
   LAM.cruceabo = N => pareja(N, { f1: NOCHE, f2: AGUA, m: [G('translate(-6 4)', per(0, 0, .95, 1)) + glob(-54, 6, 15, 'A'), 'Iᴬi'], p: [G('translate(6 4)', per(0, 0, .95)) + glob(54, 6, 15, 'B'), 'Iᴮi'], cols: [['Iᴬ', '#C22E72'], ['i', '#6A6488']], fils: [['Iᴮ', '#0E78B0'], ['i', '#6A6488']],
     cel: [[glob(0, -2, 19, 'AB') + fija(T(0, 4, 'AB  ', 14, '#fff')), 'IᴬIᴮ', '#4A2A6E'], [glob(0, -2, 19, 'B') + fija(T(0, 4, 'B  ', 15, '#fff')), 'Iᴮi', '#1A4A7A'], [glob(0, -2, 19, 'A') + fija(T(0, 4, 'A  ', 15, '#fff')), 'Iᴬi', '#6A2450'], [glob(0, -2, 19, 'O') + fija(T(0, 4, 'O  ', 15, '#fff')), 'ii', '#3A3A56']],
