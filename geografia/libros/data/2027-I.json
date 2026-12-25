@@ -1110,6 +1110,7 @@
   {
     "num": "05",
     "name": "Geodinámica",
+    "teoria": "geo-geodinamica",
     "questions": [
       {
         "text": "Los movimientos orogénicos y epirogénicos constituyen procesos de deformación de la corteza terrestre originados por fuerzas internas, dando lugar a plegamientos, fallas y fracturas. El conjunto de estos movimientos recibe el nombre de:",

@@ -57,5 +57,6 @@ Ayudas que ya hay: `T` texto, `C` círculo, `E` elipse, `R` rectángulo, `D` tra
 - Piezas de «La Tierra» en `assets/laminas/geo-la-tierra.js`: `espW` (cielo del espacio), `plaW` (planeta), `solW` (Sol), `nocW` (mitad de noche), `lunW` (Luna), `galW` (galaxia), `fleW` (flecha); globos reales `ORTN ORTE`.
 - Piezas de «Geodesia» en `assets/laminas/geo-geodesia.js`: `ptG linG parG merG` (puntos y líneas sobre un globo visto desde cualquier lado), `relW` (reloj), `satW` (satélite), `teoW` (teodolito), `bruW` (brújula); mapas reales `PACM WORH GREM EXTM EXTP`.
 - Piezas de «Geósfera» en `assets/laminas/geo-geosfera.js`: corW (Tierra cortada), crisW (cristal), llamaW, vapW (vapor), rocW (roca)
+- Piezas de «Geodinámica» en `assets/laminas/geo-geodinamica.js`: panW (globo con Pangea, Laurasia/Gondwana u hoy: PANG LAUG HOYG), PLAX/PLAM (mapa de placas), nubW, lluW (lluvia), estr (foco sísmico), bloq (bloques de falla)
 - Letrero de letra blanca o amarilla sobre fondo oscuro: usa `claro(...)` (mismos datos que `T`) y dibuja el fondo con `D`, no con `hu`: el PDF oscurece el texto claro y blanquea los `rect` oscuros. Un `<svg>` dentro de otro lleva `style="overflow:hidden"`, porque en la web se sale de su marco.
 - Si dos barcos o viajeros salen del mismo punto, empieza la animación de uno más adelante en su ruta para que no se tapen al inicio ni en el PDF.
