@@ -35,3 +35,5 @@ Ayudas que ya hay: `T` texto, `C` círculo, `E` elipse, `R` rectángulo, `D` tra
 
 ## Rótulos
 - En las láminas anchas (`LAM.x.ancha = true`) los rótulos de `L()` y sus líneas se achican solos; un nombre de lugar en un mapa también, si va dentro de `<g class="lp-r">`. Pasa en PC y tablet, para que no se vean gigantes. Liseth los quiere de un tamaño parecido al del texto: compruébalo en la captura de PC.
+- Piezas de época colonial en `assets/laminas/hp-invasion-europea.js`: `esp` (español con peto y morrión; `g` sombrero y gorguera, `n` sin casco, `e` espada), `jinete`, `cab` (caballo), `nave` (carabela), `fraile`, `canon`, `arcab`, `iglesia`, `casaE`, `cofre`. Mapas reales ya recortados: `ATLA` (Atlántico), `COSTA` (Panamá a Perú), `PERUM`, `GOBER` (Sudamérica) y `CARIBE`.
+- Si dos barcos o viajeros salen del mismo punto, empieza la animación de uno más adelante en su ruta para que no se tapen al inicio ni en el PDF.
