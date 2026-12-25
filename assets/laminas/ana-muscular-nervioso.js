@@ -86,7 +86,7 @@
     const act = (a, d) => f.map(q => D(`M${a} ${q}h${f1(d * ac)}`, 0, '#0E3A66', 6.400) + D(`M${a} ${q}h${f1(d * ac)}`, 0, '#4AB8F2', 4.600) + lis(n, i => C(f1(a + d * (i + .6) * ac / n), q + (i % 2 ? 1 : -1), 2.300, '#9BE0FF', st('#0E3A66', .6)))).join('');
     const mio = g.map(q => D(`M${f1(m - mi)} ${q}H${f1(m + mi)}`, 0, '#6E0F20', 8.600) + D(`M${f1(m - mi)} ${q}H${f1(m + mi)}`, 0, '#F2606A', 6.200) + D(`M${f1(m - mi)} ${q - 1.500}H${f1(m + mi)}`, 0, '#FFC3BC', 1.400) + lis(6, i => [-1, 1].map(d => [-1, 1].map(e => { const z = m + d * (mi - 3 - i * mi / 8.5); return D(`M${f1(z)} ${q}l${d * 5} ${f1(e * h * .075)}`, 0, '#6E0F20', 2.200) + E(f1(z + d * 6), f1(q + e * h * .085), 3.200, 2.200, '#FF8A8A', st('#6E0F20', .8)); }).join('')).join(''))).join('');
     const z = q => { const d = `M${q} ${y - 3}` + lis(8, i => `L${f1(q + (i % 2 ? 4 : -4))} ${f1(y - 3 + (i + .5) * (h + 6) / 8)}`) + `L${q} ${y + h + 3}`; return D(d, 0, OS, 6.500) + D(d, 0, AM, 4); };
-    return act(x0, 1) + act(x1, -1) + D(`M${m} ${y}V${y + h}`, 0, '#C98BFF', 2.400) + mio + z(f1(x0)) + z(f1(x1));
+    return o.p === 'i' ? act(x0, 1) + z(f1(x0)) : o.p === 'd' ? act(x1, -1) + z(f1(x1)) : (o.p ? '' : act(x0, 1) + act(x1, -1)) + D(`M${m} ${y}V${y + h}`, 0, '#C98BFF', 2.400) + mio + (o.p ? '' : z(f1(x0)) + z(f1(x1)));
   };
   LAM.orgmus = function (N) {
     const alt = 640, w = 440; let s = DF + R(0, 0, w, alt, 14, '#1B1840'); const guia = d => D(d, 0, '#fff', 1.200, ' stroke-dasharray="4 4" stroke-opacity=".75"');
@@ -130,8 +130,15 @@
 
   // ---- 4 Contracción
   LAM.sarcocon = function (N, _h, k) {
-    const w = 360, h = 190, x = 34, W1 = 292, za = k * W1 * .115, m = x + W1 / 2, mi = W1 * .25, ac = W1 * .385;
-    return cel(fon('#1B1840', w, h) + sarco(x, 46, W1, 92, k) + (k ? cota(x + za, m - mi, 162, 'I', '#9BE0FF') + cota(m - mi, m + mi, 162, 'banda A', '#FF9A9A') + cota(m + mi, x + W1 - za, 162, 'I', '#9BE0FF') + pil(m, 22, 'desaparece la banda H', 12, '#E3CBFF') + f2(2, 92, 38, 92, '#7BE03A', 4) + f2(358, 92, 322, 92, '#7BE03A', 4) : cota(x, m - mi, 162, 'banda I', '#9BE0FF') + cota(m - mi, m + mi, 162, 'banda A', '#FF9A9A') + cota(m + mi, x + W1, 162, 'banda I', '#9BE0FF') + cota(x + ac, x + W1 - ac, 24, 'banda H', '#E3CBFF')), N[k], w, h);
+    const w = 360, h = 190, x = 34, W1 = 292, d = W1 * .115, m = x + W1 / 2, mi = W1 * .25, ac = W1 * .385, y = 46, al = 92;
+    if (!k) return cel(fon('#1B1840', w, h) + sarco(x, y, W1, al, 0) + cota(x, m - mi, 162, 'banda I', '#9BE0FF') + cota(m - mi, m + mi, 162, 'banda A', '#FF9A9A') + cota(m + mi, x + W1, 162, 'banda I', '#9BE0FF') + cota(x + ac, x + W1 - ac, 24, 'banda H', '#E3CBFF'), N[k], w, h);
+    // empieza contraída (así sale también en el PDF), se relaja y se vuelve a contraer; la miosina no se mueve
+    const t = ' dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.48;.74;.94;1" keySplines="0 0 1 1;.4 0 .3 1;0 0 1 1;.4 0 .3 1;0 0 1 1"', va = (a, b) => ` values="${f1(a)};${f1(a)};${f1(b)};${f1(b)};${f1(a)};${f1(a)}"${t}/>`, an = (q, a, b) => `<animate attributeName="${q}"` + va(a, b);
+    const mv = (g, q) => `<g transform="translate(${f1(q)} 0)">${g}<animateTransform attributeName="transform" type="translate" values="${f1(q)} 0;${f1(q)} 0;0 0;0 0;${f1(q)} 0;${f1(q)} 0"${t}/></g>`, ve = (g, vs, ks) => `<g opacity="${vs[0]}">${g}<animate attributeName="opacity" values="${vs}" keyTimes="${ks}" dur="7s" repeatCount="indefinite"/></g>`;
+    const bI = (a, b, q, r) => `<line x1="${f1(a + q)}" x2="${f1(b + r)}" y1="162" y2="162" stroke="#9BE0FF" stroke-width="2">${an('x1', a + q, a)}${an('x2', b + r, b)}</line>` + mv(D(`M${f1(q ? a : b)} 158V166`, 0, '#9BE0FF', 2), q || r) + mv(pil((a + b) / 2, 162, 'I', 11.500, '#9BE0FF'), (q + r) / 2);
+    return cel(fon('#1B1840', w, h) + mv(sarco(x, y, W1, al, 0, { p: 'i' }), d) + mv(sarco(x, y, W1, al, 0, { p: 'd' }), -d) + sarco(x, y, W1, al, 0, { p: 'c' })
+      + bI(x, m - mi, d, 0) + bI(m + mi, x + W1, 0, -d) + cota(m - mi, m + mi, 162, 'banda A', '#FF9A9A')
+      + ve(pil(m, 24, 'desaparece la banda H', 12, '#E3CBFF') + f2(2, 92, 38, 92, '#7BE03A', 4) + f2(358, 92, 322, 92, '#7BE03A', 4), '1;1;0;0;1;1', '0;.3;.35;.9;.94;1') + ve(cota(x + ac, x + W1 - ac, 24, 'banda H', '#E3CBFF'), '0;0;1;1;0;0', '0;.38;.44;.76;.82;1'), N[k], w, h);
   };
   LAM.sarcocon.rejilla = 2;
   LAM.acopmus = function (N, _h, k) {
