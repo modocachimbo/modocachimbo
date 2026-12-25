@@ -525,6 +525,19 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .fit .lam-g.pila{grid-template-columns:minmax(0,1fr)}.fit .lam-g.pila>.fig{display:grid;place-items:center}.fit .lam-g.ajus .fig>svg,.fit .rj.ajus .fig>svg,.fit .duo.ajus .fig>svg{max-width:none;max-height:none;width:100%}.fit .rj.c1 .rj-i:last-child:nth-child(odd){grid-column:auto}.fit .rj.c2 .rj-i:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;padding:0;column-gap:9px}.fit .rj.c2 .rj-i:last-child:nth-child(odd)>.fig{grid-row:1/3}.fit .rj.c2 .rj-i:last-child:nth-child(odd)>h4{align-self:end}
 @media(min-width:600px){.fit .lam-g.pila .lps{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:start}.fit .lam-g.pila .lps>*{margin:0}}
 .fit .fo-d>div{flex-wrap:wrap;row-gap:4px}.fit .fo-d>div>span{flex:1 1 92px;min-width:min-content}.fit .fo-d u{margin-left:auto}
+/* Química en PC: cada ilustración con sus tarjetas entra en una sola pantalla. La grande va al lado de sus tarjetas; las de dos por fila, con el texto al costado */
+@media(min-width:900px){
+.qm .lam.ancha .lam-g{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:center}.qm .lam.ancha .lam-g>.fig{padding:4px}.qm .lam.ancha .fig svg{max-height:470px}
+.qm .lam.ancha[data-l] .lps{grid-template-columns:minmax(0,1fr);gap:5px}.qm .lam.ancha[data-l] .lps>*{grid-column:auto}
+.qm .lam.ancha .lp{padding:5px 9px;gap:8px;border-radius:11px}.qm .lam.ancha .lp i{width:20px;height:20px;font-size:11.5px}.qm .lam.ancha .lp b{font-size:14px;line-height:1.25}.qm .lam.ancha .lp small{font-size:12.5px;line-height:1.3}.qm .lam.ancha .lp .ejm{padding-top:0;padding-bottom:0}
+.qm .lam.ancha:not(.it *) .lp-r{transform:scale(.9)}
+.qm .lam.ancha.k8 .lps{gap:4px}.qm .lam.ancha.k8 .lp{padding:3px 8px}.qm .lam.ancha.k8 .lp small{font-size:12px}.qm .lam.ancha.k8 .lp .ejm{display:inline;border:0;padding:0;margin-left:4px}
+.qm .rj-g.n2 .rj-i{display:grid;grid-template-columns:57% minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:8px;padding:0;text-align:left}.qm .rj-g.n2 .rj-i>.fig{grid-row:1/-1;background:#161D42;display:grid;align-items:center}.qm .rj-g.n2 .rj-i>h4{grid-row:2;margin:6px 6px 2px 0}.qm .rj-g.n2 .rj-i>p{grid-row:3;margin:0 8px 6px 0}
+.qm .rj-g.n3 .rj-i>.fig{background:none;padding:7px 0 0}.qm .rj-g.n3 .rj-i>.fig>svg{display:block;width:76%;margin:0 auto;border-radius:10px}
+.qm .vi.tira.corta.t2 li{flex-direction:row;align-items:center;padding:0}.qm .vi.tira.corta.t2 .tira-d{width:47%;margin:8px 0 8px 8px;border-radius:12px}
+}
+/* Fórmulas de Química más juntas: menos aire entre la ecuación, su nombre y la nota */
+.qm .fq .formula{margin-top:0;padding:0;line-height:1}.qm .fq .fo.va .katex{font-size:1.12em}.qm .fq .formula .katex-display{margin:0}.qm .fq .fo.va>div{padding:3px 8px}.qm .fq .formula small{margin-top:3px;font-size:13.5px}
 .zoom-b{justify-self:end;margin:6px 6px 2px;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 13px 0 10px;border-radius:12px;background:var(--lima);color:#151A03;border:0;border-bottom:3px solid #8fa300;font:900 13px Nunito;cursor:pointer}.lam .fig .zoom-b svg,.fit .ajus .fig .zoom-b svg{width:18px!important;height:18px!important;flex:none}
 .zoom-v{position:fixed;inset:0;z-index:9999;background:#0B0817;display:grid;grid-template-rows:auto 1fr}.zoom-v header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;color:#e9e6ff;font:900 13.5px Nunito}.zoom-v header button{width:44px;height:44px;border-radius:13px;border:0;border-bottom:3px solid #8fa300;background:var(--lima);color:#151A03;font:1000 20px Nunito;cursor:pointer}.zoom-s{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 10px max(14px,env(safe-area-inset-bottom));display:grid;place-items:safe center}.zoom-s svg{display:block;max-width:none;height:auto}
 .eje{display:grid;gap:12px;margin-top:8px}.eje-i{border:2px solid var(--c);border-radius:18px;background:var(--s2);overflow:hidden;display:grid}.lam .eje .fig{border-radius:0;padding:6px;display:grid;place-items:center}.lam .eje .fig svg{width:100%;max-width:260px}
@@ -1391,7 +1404,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       var svg = c.querySelector('.fig svg'); if (!svg) return;
       c.classList.remove('ajus', 'pila', 'c1', 'c2'); c.style.gridTemplateColumns = ''; svg.style.maxWidth = '';
       c.querySelectorAll('.zoom-b').forEach(function (b) { b.remove(); });
-      var l = letraMin(c); if (l >= LETRA) return;
+      var l = letraMin(c); if (l >= LETRA || l >= 7.5 && innerWidth > 899 && c.matches('.qm .n2')) return;
       if (c.classList.contains('rj')) {
         for (var n = columnas(c), i = c.children.length; l < LETRA - .4 && n > 1;) { n = n > 4 ? 3 : n === 4 || n === 3 && i % 2 === 0 ? 2 : n - 1; c.classList.add('ajus'); c.style.gridTemplateColumns = 'repeat(' + n + ',minmax(0,1fr))'; l = letraMin(c); }
         if (c.classList.contains('ajus') && n < 3) c.classList.add('c' + n);
@@ -1425,7 +1438,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (h[0] === 'p') H = parte(Math.max(0, Math.min(P.length - 1, +h[1] || 0)));
     else if (h[0] === 'fin') H = fin();
     else { var a0 = av(); H = parte(a0.fin ? 0 : Math.min(P.length - 1, a0.vista || 0)); }
-    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + '">' + H + '</div>';
+    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + (CURSO === 'quimica' ? ' qm' : '') + '">' + H + '</div>';
     window.scrollTo(0, 0);
     katex(app); avisarVista();
     if (ojoTablas) { ojoTablas.disconnect(); app.querySelectorAll('.tbl').forEach(function (c) { ojoTablas.observe(c); }); }
