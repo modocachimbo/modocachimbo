@@ -1664,6 +1664,7 @@
   {
     "num": "07",
     "name": "Teoría De Los Precios",
+    "teoria": "eco-precios",
     "questions": [
       {
         "text": "En un mercado de frutas de Lima, el precio de las manzanas disminuye debido a una gran cosecha. Como consecuencia, muchas familias comienzan a comprar más manzanas que antes.\nSegún la teoría económica, ¿qué ley explica esta situación?",
