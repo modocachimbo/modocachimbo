@@ -96,7 +96,7 @@
     'bio-ecologia': { v: 2, n: ['zonasmar', 'crecpob', 'redmar', 'piramide', 'magnifica', 'nitrogeno', 'carbono', 'sucesion', 'elnino', 'eutrof'] },
     'bio-evolucion': { v: 2, n: ['etapasevo', 'corrabio', 'creenabio', 'defabio', 'rediexp', 'spalltyn', 'cisnefino', 'panspermi', 'meteoritos', 'apoyoquim', 'otrasteo', 'lamdarwin', 'postdarwin', 'pinzonfino', 'fuerzafin', 'selecfin', 'derivafin', 'linajes', 'converge', 'paralelo', 'coevoluc', 'adaptipo', 'defensab', 'especfin', 'analogos', 'vestigios', 'embrio', 'fosilfin', 'adncomp', 'evohumana'] },
     'bio-origen-evolucion': { v: 2, n: ['quimicaevo', 'miller', 'tiempovida', 'homologos'] },
-    'ana-epitelial-conectivo': { v: 1, n: ['epicelula', 'epitelios', 'glandulas', 'secrecion', 'conectivo', 'tiposconec', 'cartilagos', 'adiposo', 'piel'] },
+    'ana-epitelial-conectivo': { v: 2, n: ['histocomp', 'gastrulahi', 'cuatrotej', 'epiregion', 'unioneshi', 'funepihi', 'simpleshi', 'seudohi', 'estrathi', 'glanorig', 'secrecionhi', 'adenomhi', 'anficrinhi', 'conechi', 'embrionhi', 'laxodenso', 'elasreti', 'linfohi', 'adiposohi', 'cartcelhi', 'cartiposhi', 'oseocelhi', 'oseotiphi', 'pielhi', 'estratoshi', 'quemahi'] },
     'ana-muscular-nervioso': { v: 1, n: ['musculos', 'fibramus', 'sarcomero', 'acopla', 'neurona', 'tiponeu', 'reflejo', 'neuroglia', 'impulso', 'sinapsis'] },
     'ana-oseo': { v: 1, n: ['quimicahueso', 'celoseas', 'osteona', 'huesolargo', 'tiposhueso', 'osifica', 'calciohueso', 'craneo', 'columna', 'vertebras', 'esqueleto', 'mano', 'articul'] },
     'ana-sangre': { v: 2, n: ['tubosangre', 'eritro', 'epoaltura', 'leucos', 'fagocita', 'hemostasia', 'gruposabo', 'llaveabo', 'aglutina', 'rhfetal', 'vasos', 'intercambio'] },
