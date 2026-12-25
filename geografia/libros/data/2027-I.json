@@ -833,6 +833,7 @@
   {
     "num": "04",
     "name": "Geósfera",
+    "teoria": "geo-geosfera",
     "questions": [
       {
         "text": "La estructura interna de la Tierra presenta superficies de separación entre sus diferentes capas, conocidas como discontinuidades sísmicas. Una de ellas es considerada una importante zona de acumulación y reserva de gas natural. Se trata de la:",
