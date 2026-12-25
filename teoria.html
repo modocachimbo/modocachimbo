@@ -632,8 +632,8 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=54"></script>
-<script src="assets/teoria-laminas.js?v=65"></script>
+<script src="assets/teoria.js?v=55"></script>
+<script src="assets/teoria-laminas.js?v=66"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -1189,7 +1189,9 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (n !== dib.length) return '';
     return html.replace(/<ul class="vi">/g, '<ul class="vi tira">').replace(/<li style="[^"]*">/g, function (li, i, todo) {
       var pal = todo.slice(i + li.length, i + 300).replace(/<[^>]*>/g, ' ').trim().split(/[\s:]/)[0];   // palabra muy larga: dibujo más angosto en celular
-      return li + '<div class="tira-d' + (pal.length > 13 ? ' fina' : '') + '">' + dib[k++] + '</div>'; });
+      return li + '<div class="tira-d' + (pal.length > 13 ? ' fina' : '') + '">' + dib[k++] + '</div>'; })
+      // el texto sin ejemplo va en una sola caja: suelto, la rejilla de PC manda cada resaltado a su propia fila
+      .replace(/(<div class="tira-d[^>]*>[\s\S]*?<\/svg><\/div>)([\s\S]*?)<\/li>/g, function (t, d, c) { return /class="cej"|<[lu][il]/.test(c) ? t : d + '<span class="tira-t">' + c + '</span></li>'; });
   }
   // ---------- Bloques de una parte, ya agrupados (cada uno es un paso de la ruta) ----------
   function unidades(p) {
