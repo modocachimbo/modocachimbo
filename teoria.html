@@ -256,6 +256,13 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
 .vi.tira{gap:12px}.vi.tira li{display:flow-root}.tira-d{float:right;width:44%;max-width:200px;margin:0 0 8px 10px;border-radius:14px;overflow:hidden;border:2px solid var(--b)}@media(max-width:559px){.tira-d{width:40%}.tira-d.fina{width:30%}.vi.tira li,.vi.tira .ejm{line-height:1.6!important}.vi.tira li+li{border-top:1px solid var(--b);padding-top:12px}.vi.tira li+li::before{top:14px}.vi.tira .fina~* mark,.vi.tira .fina~mark{font-size:14px;padding-inline:5px}.tira .ejm{clear:both}}.tira-d svg{display:block;width:100%;height:auto}
 @media(min-width:560px){.vi.tira{--dw:190px}.vi.tira li{padding-right:calc(var(--dw) + 18px);min-height:calc(var(--dw)*.5625 + 3px);position:relative;display:grid;align-content:center}.vi.tira li::before{top:calc(50% - 10px)}.tira-d{position:absolute;right:0;top:0;width:var(--dw);max-width:none;margin:0}.vi.tira li+li{border-top:1px solid var(--b);padding-top:12px;min-height:calc(var(--dw)*.5625 + 15px)}.vi.tira li+li .tira-d{top:12px}}
 @media(min-width:900px){.vi.tira{--dw:226px}}
+@media(min-width:700px){.vi.tira.corta{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;columns:auto}.vi.tira.corta li,.vi.tira.corta li+li{grid-column:span 2;display:flex;flex-direction:column;min-height:0;margin:0;padding:0 0 10px;border:2px solid var(--b);border-radius:16px;background:var(--s2);overflow:hidden}.vi.tira.corta li::before{display:none}.vi.tira.corta .tira-d,.vi.tira.corta li+li .tira-d{position:static;width:100%;border:0;border-radius:0;flex:none}.vi.tira.corta .tira-t{padding:9px 12px 0;line-height:1.6}
+/* número, título y borde de color, igual que las tarjetas de [LÁMINA: zigzag] */
+.vi.tira.corta li:nth-child(1){--c:#C6E000}.vi.tira.corta li:nth-child(2){--c:#1CB0F6}.vi.tira.corta li:nth-child(3){--c:#FF5FA2}.vi.tira.corta li:nth-child(4){--c:#FF9600}.vi.tira.corta li:nth-child(5){--c:#B98CFF}.vi.tira.corta li:nth-child(6){--c:#7BE03A}
+.vi.tira.corta li,.vi.tira.corta li+li{border-color:color-mix(in srgb,var(--c) 45%,transparent);border-bottom:5px solid var(--c);border-radius:18px}.vi.tira.corta .tira-h{display:flex;align-items:center;gap:8px;background:none;color:var(--c);padding:0;margin-bottom:3px;font:900 17px/1.2 Nunito,sans-serif}.vi.tira.corta .tira-h::before{content:attr(data-n);flex:none;width:25px;height:25px;border-radius:50%;background:var(--c);color:#10131f;display:grid;place-items:center;font-size:13.5px}.vi.tira.corta .tira-p{display:none}.vi.tira.corta .tira-r{display:block}.vi.tira.corta .tira-r::first-letter{text-transform:uppercase}
+html[data-modo="claro"] .vi.tira.corta li{background:#fff}html[data-modo="claro"] .vi.tira.corta .tira-h{color:color-mix(in srgb,var(--c) 72%,#13322C)}
+.vi.tira.corta:is(.t2,.t4) li,.vi.tira.corta.t5 li:nth-child(n+4){grid-column:span 3}
+.vi.tira.corta.t4 li,.vi.tira.corta.t5 li:nth-child(n+4){flex-direction:row;align-items:center;padding:0}.vi.tira.corta.t4 .tira-d,.vi.tira.corta.t5 li:nth-child(n+4) .tira-d{width:47%;margin:8px 0 8px 8px;border-radius:12px}.vi.tira.corta.t4 .tira-t,.vi.tira.corta.t5 li:nth-child(n+4) .tira-t{padding:9px 10px;flex:1;min-width:0}}
 html[data-modo="claro"] .tira-d{border-color:#E2E4E8}
 /* Lámina en zigzag: una card por parte, el dibujo cambia de lado */
 .zz{display:grid;gap:14px;margin-top:4px}.zz-i{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:center;background:var(--s2);border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-bottom:5px solid var(--c);border-radius:20px;padding:12px}
@@ -1187,13 +1194,18 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 
   // Lámina «tira»: un dibujo por viñeta, al costado de la suya (PC y tablet: en columna a la derecha; celular: chico, con el texto alrededor)
   function enTira(html, dib) {
-    var k = 0, n = (html.match(/<li style/g) || []).length;
+    var k = 0, nt = 0, n = (html.match(/<li style/g) || []).length;
     if (n !== dib.length) return '';
-    return html.replace(/<ul class="vi">/g, '<ul class="vi tira">').replace(/<li style="[^"]*">/g, function (li, i, todo) {
+    // Viñetas cortas y sin ejemplo: en PC y tablet van en tarjetas de 2 o 3 columnas (.corta), para no dejar la fila vacía
+    var lis = html.match(/<li style[\s\S]*?<\/li>/g) || [], corta = n > 1 && n < 7 && (html.match(/<ul/g) || []).length === 1 && lis.every(function (l) { return l.indexOf('class="ejm"') < 0 && l.replace(/<[^>]*>/g, '').length < 170; });
+    return html.replace(/<ul class="vi">/g, '<ul class="vi tira' + (corta ? ' corta t' + n : '') + '">').replace(/<li style="[^"]*">/g, function (li, i, todo) {
       var pal = todo.slice(i + li.length, i + 300).replace(/<[^>]*>/g, ' ').trim().split(/[\s:]/)[0];   // palabra muy larga: dibujo más angosto en celular
       return li + '<div class="tira-d' + (pal.length > 13 ? ' fina' : '') + '">' + dib[k++] + '</div>'; })
       // el texto sin ejemplo va en una sola caja: suelto, la rejilla de PC manda cada resaltado a su propia fila
-      .replace(/(<div class="tira-d[^>]*>[\s\S]*?<\/svg><\/div>)([\s\S]*?)<\/li>/g, function (t, d, c) { return /class="cej"|<[lu][il]/.test(c) ? t : d + '<span class="tira-t">' + c + '</span></li>'; });
+      .replace(/(<div class="tira-d[^>]*>[\s\S]*?<\/svg><\/div>)([\s\S]*?)<\/li>/g, function (t, d, c) { if (/class="cej"|<[lu][il]/.test(c)) return t;
+        // tarjeta: el primer resaltado pasa a título con número y color; lo demás queda debajo
+        var m = corta && c.match(/^\s*<mark[^>]*>([\s\S]*?)<\/mark>(:?)([\s\S]*)$/), q = nt++;
+        return m ? d + '<span class="tira-t"><mark class="tira-h" data-n="' + (q + 1) + '">' + m[1] + '</mark><span class="tira-p">' + m[2] + '</span><span class="tira-r">' + m[3] + '</span></span></li>' : d + '<span class="tira-t">' + c + '</span></li>'; });
   }
   // ---------- Bloques de una parte, ya agrupados (cada uno es un paso de la ruta) ----------
   function unidades(p) {
