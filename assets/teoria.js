@@ -108,9 +108,9 @@
     'bio-ecologia': { v: 2, n: ['zonasmar', 'crecpob', 'redmar', 'piramide', 'magnifica', 'nitrogeno', 'carbono', 'sucesion', 'elnino', 'eutrof'] },
     'bio-evolucion': { v: 2, n: ['etapasevo', 'corrabio', 'creenabio', 'defabio', 'rediexp', 'spalltyn', 'cisnefino', 'panspermi', 'meteoritos', 'apoyoquim', 'otrasteo', 'lamdarwin', 'postdarwin', 'pinzonfino', 'fuerzafin', 'selecfin', 'derivafin', 'linajes', 'converge', 'paralelo', 'coevoluc', 'adaptipo', 'defensab', 'especfin', 'analogos', 'vestigios', 'embrio', 'fosilfin', 'adncomp', 'evohumana'] },
     'bio-origen-evolucion': { v: 2, n: ['quimicaevo', 'miller', 'tiempovida', 'homologos'] },
-    'ana-epitelial-conectivo': { v: 1, n: ['epicelula', 'epitelios', 'glandulas', 'secrecion', 'conectivo', 'tiposconec', 'cartilagos', 'adiposo', 'piel'] },
-    'ana-muscular-nervioso': { v: 1, n: ['musculos', 'fibramus', 'sarcomero', 'acopla', 'neurona', 'tiponeu', 'reflejo', 'neuroglia', 'impulso', 'sinapsis'] },
-    'ana-oseo': { v: 1, n: ['quimicahueso', 'celoseas', 'osteona', 'huesolargo', 'tiposhueso', 'osifica', 'calciohueso', 'craneo', 'columna', 'vertebras', 'esqueleto', 'mano', 'articul'] },
+    'ana-epitelial-conectivo': { v: 4, n: ['histocomp', 'gastrulahi', 'cuatrotej', 'regenhi', 'epiregion', 'unioneshi', 'funepihi', 'simpleshi', 'seudohi', 'estrathi', 'glanuni', 'glanorig', 'secrecionhi', 'adenomhi', 'anficrinhi', 'conechi', 'embrionhi', 'laxodenso', 'elasreti', 'linfohi', 'adiposohi', 'cartcelhi', 'cartiposhi', 'oseocelhi', 'oseotiphi', 'pielhi', 'estratoshi', 'quemahi'] },
+    'ana-muscular-nervioso': { v: 6, n: ['funmus', 'promus', 'tipmus', 'orgmus', 'fibmus', 'sarcodet', 'sarcocon', 'acopmus', 'proneu', 'neuest', 'neutip', 'neufun', 'grisbl', 'gliatip', 'impfas', 'impcur', 'sinqui'] },
+    'ana-oseo': { v: 2, n: ['funose', 'matrizos', 'quimicahueso', 'celoseas', 'resorcio', 'esponjos', 'osteona', 'madurez', 'huesolargo', 'capashue', 'tiposhueso', 'osifmem', 'osifica', 'fractura', 'calciohueso', 'craneo', 'columna', 'vertebras', 'esqueleto', 'mano', 'articul'] },
     'ana-sangre': { v: 2, n: ['tubosangre', 'eritro', 'epoaltura', 'leucos', 'fagocita', 'hemostasia', 'gruposabo', 'llaveabo', 'aglutina', 'rhfetal', 'vasos', 'intercambio'] },
     'ana-cardiovascular': { v: 1, n: ['corazon', 'paredcor', 'coronarias', 'conduccion', 'ciclocar', 'ecg', 'circula', 'cayado', 'placa'] },
     'ana-respiratorio': { v: 1, n: ['viasresp', 'laringe', 'alveolo', 'ventila', 'espiro', 'gasestrans', 'controlresp'] },
@@ -118,7 +118,7 @@
     'ana-excretor': { v: 1, n: ['viasuri', 'rinoncorte', 'vejigacorte', 'nefrona', 'pasosorina', 'yuxta', 'raas', 'adhagua'] },
     'ana-reproductor': { v: 1, n: ['mascul', 'testiculo', 'celtest', 'femen', 'ovarioc', 'ciclomen', 'viajecig', 'placenta'] },
     'ana-endocrino': { v: 1, n: ['glandendo', 'mecanismo', 'hipofisis', 'tiroides', 'retroneg', 'suprarren', 'islote', 'glucosahor'] },
-    'qui-materia-atomo': { v: 5, n: ['clasmateria', 'separa', 'estadosmat', 'cambiosest', 'curvacal', 'postdalton', 'tubocat', 'gotaaceite', 'laminaoro', 'chadneut', 'atomozonas', 'quarksn', 'nuclidolee', 'ionespar', 'tiposnuc', 'isotopos', 'ondapartes', 'espectro'], f: ['griegosat', 'thomsonat', 'rutherat', 'bohrat', 'actualat'] },
+    'qui-materia-atomo': { v: 13, n: ['clasnano', 'divide', 'formasmat', 'densi', 'fenomat', 'conserva', 'matener', 'separasol', 'separaliq', 'propgen', 'proppart', 'sistemasq', 'fisfus', 'serieshid', 'zeeman', 'otrosmod', 'evolmod', 'estadosag', 'plasmaq', 'cambiosest', 'curvacal', 'fasesagua', 'postdalton', 'tubocat', 'thomcampos', 'gotaaceite', 'laminaoro', 'chadneut', 'atomozonas', 'quarksn', 'nuclidolee', 'ionespar', 'tiposnuc', 'isotopos', 'ondapartes', 'espectro'], f: ['democ', 'aristo', 'thomsonat', 'rutherat', 'bohrat', 'cuantat', 'ondat', 'modact'] },
     'fis-vectores': { v: 1, n: ['elemvector', 'tiposvector', 'porescalar', 'poligono', 'paralelog', 'casosres', 'abanico', 'compovector', 'notables', 'unitarios', 'sumaejes'] },
     'fis-cinematica-1': { v: 1, n: ['elemmov', 'velocimetro', 'mrutira', 'encuentros', 'trenpuente', 'signoacel', 'galileo', 'grafmov', 'areavt'] },
     'fis-cinematica-2': { v: 1, n: ['plumapiedra', 'lanzavertical', 'parabola', 'angulostiro', 'tirohorizontal', 'circular', 'transmision'] },
@@ -261,7 +261,7 @@
     if (t === 'tabla') {
       var fs = L.filter(function (l) { return l.trim() && !/^\s*\|?\s*:?-{2,}/.test(l); }).map(function (l) { return l.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|').map(function (c) { return c.trim(); }); });
       if (fs.length < 2) errores.push('[TABLA] necesita encabezado y al menos 1 fila (línea ' + n + ')');
-      return { tipo: t, titulo: b.resto || '', filas: fs };
+      return { tipo: t, titulo: b.resto || '', filas: fs, columnas: /^columnas$/i.test(b.arg) };
     }
     // Línea de tiempo con detalle: 2004 | Facebook | facebook | ejemplo, y debajo sus viñetas
     if (t === 'linea' && L.some(function (l) { return /^\s*-/.test(l); })) {

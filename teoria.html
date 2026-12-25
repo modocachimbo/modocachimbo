@@ -169,7 +169,7 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .mapa::-webkit-scrollbar{display:none}
 .mapa small{display:none}
 .mp{flex:none;display:flex;align-items:center;gap:8px;border-radius:12px;padding:0;color:var(--dim);font:900 13px Nunito;text-align:left}
-.mp b{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#211B3A;border:2px solid #3A3360;color:#7d76a3;font-size:13px;transition:.3s}
+.mp b{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#211B3A;border:2px solid #3A3360;color:#7d76a3;font-size:13px;transition:.3s}
 .mp span{display:none}
 .mp.hecho b{background:var(--lima);border-color:var(--lima);color:#151A03}
 .mp.actual b{background:var(--lima);border-color:#efff8a;color:#151A03;box-shadow:0 0 0 4px rgba(199,226,0,.25)}
@@ -234,6 +234,8 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .vs .lado{background:var(--s2);border:2px solid var(--b);border-top:5px solid var(--c);border-radius:14px;padding:10px}
 .vs .lado b{color:var(--c);display:block;margin-bottom:6px;font-size:15px}.vs ul{list-style:none;font-size:13.5px;display:grid;gap:6px}.vs li{min-height:1.4em}
 .vs .x{align-self:center;font:1000 13px Nunito;color:var(--faint)}
+/* [TABLA: columnas]: las 3 columnas valen igual; en celular siguen lado a lado, sin usar la primera como título */
+.t3c{table-layout:fixed}@media(max-width:520px){.t3c td,.t3c th{padding:7px 6px;font-size:12.5px;line-height:1.45}.t3c td mark{padding:1px 4px}}
 .tbl{overflow-x:auto;margin-top:4px}
 table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border-radius:14px;overflow:hidden;border:2px solid var(--b)}
 .t th{background:var(--lima);color:#151A03;padding:9px;text-align:left;font-weight:1000;white-space:nowrap}
@@ -384,7 +386,7 @@ html[data-modo="claro"] .tlv::before{background:#E2E4E8}html[data-modo="claro"] 
 .pista .l{color:var(--rosa)}
 /* Fórmula: la ecuación grande, cada letra con su color (\va…\vf) y la tabla «Donde» */
 .formula{margin-top:10px;background:radial-gradient(120% 140% at 50% 0,#2A2160,#100C22 70%);border:2px solid rgba(198,224,0,.35);border-radius:16px;padding:16px 12px;text-align:center;font:1000 22px Nunito;color:var(--lima)}
-.fo{display:grid;gap:10px;justify-content:center;grid-template-columns:minmax(0,auto)}.fo>div{overflow-x:auto;overflow-y:hidden;padding:4px 2px}.fo .katex{font-size:1.4em}.fo .katex-display{margin:0}
+.fo{display:grid;gap:10px;justify-content:center;grid-template-columns:minmax(0,auto)}.fo>div{padding:4px 2px}.fo .katex{font-size:1.4em}.fo .katex-display{margin:0;overflow:visible!important}
 .fo.va{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}.fo.va>div{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 8px}.fo.va .katex{font-size:1.2em}
 .formula small{display:block;font:800 13px/1.4 Nunito;color:var(--dim);margin-top:6px}
 .fo-d{display:grid;gap:6px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
@@ -503,7 +505,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .lam[data-l="virus"] .lam-g,.lam[data-l="cicloviral"] .lam-g,.lam[data-l="vih"] .lam-g,.lam[data-l="viroprion"] .lam-g,.lam[data-l="baltimore"] .lam-g,.lam[data-l="bacteria"] .lam-g{align-items:start}   /* dibujos altos: empiezan a la altura de la tarjeta 1 */
 @media(min-width:900px){.lam.par .lam-g{align-items:stretch}.lam.par .lps{align-content:space-between}.lam[data-l="virus"] .lam-g{align-items:stretch}.lam[data-l="virus"] .lps{align-content:space-between}}   /* las tarjetas se reparten hasta donde termina el dibujo */
 @media(min-width:601px){[data-l="cincoreinos"] .n3 .rj-i:last-child:nth-child(3n+1){grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr;padding:0}[data-l="cincoreinos"] .n3 .rj-i:last-child:nth-child(3n+1)>.fig{grid-row:1/3}[data-l="cincoreinos"] .n3 .rj-i:last-child:nth-child(3n+1)>h4{align-self:end}}@media(max-width:600px){[data-l="perrosmendel"] .rj,[data-l="cruceprueba"] .rj,[data-l="factorrh"] .rj,[data-l="eritroblasto"] .rj,[data-l="coagula"] .rj,[data-l="arqueadif"] .rj,[data-l="arqueagrupos"] .rj,[data-l="arqueausos"] .rj{grid-template-columns:1fr}}
-.rj{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}.rj-i{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--s2);text-align:center;padding-bottom:9px}.lam .rj .fig{border-radius:0;padding:5px 4px}.rj-i svg{max-width:170px}.rj:not(.rj-g) h4{font-size:14px;margin:7px 1px 1px}.rj-g .rj-i svg{max-width:none;max-height:250px}.lam .rj-g .fig{padding:0;background:#14102A}@media(max-width:899px){.n3 .rj-i:last-child:nth-child(odd){grid-column:span 2}}@media(max-width:600px){[data-l="eritroblasto"] .rj .rj-i:last-child:nth-child(odd),[data-l="arqueadif"] .rj .rj-i:last-child:nth-child(odd),[data-l="arqueagrupos"] .rj .rj-i:last-child:nth-child(odd),[data-l="arqueausos"] .rj .rj-i:last-child:nth-child(odd){grid-column:auto}}
+.rj{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}.rj-i{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--s2);text-align:center;padding-bottom:9px}.lam .rj .fig{border-radius:0;padding:5px 4px}.rj-i svg{max-width:170px}.rj:not(.rj-g) h4{font-size:14px;margin:7px 1px 1px}.rj-g .rj-i svg{max-width:none;max-height:250px}.lam:is([data-l=celoseas],[data-l=madurez],[data-l=capashue],[data-l=calciohueso],[data-l=impfas],[data-l=sarcocon],[data-l=grisbl],[data-l=histocomp],[data-l=glanuni],[data-l=embrionhi],[data-l=elasreti],[data-l=adiposohi],[data-l=oseotiphi]) .rj-i svg{max-height:none}.lam .rj-g .fig{padding:0;background:#14102A}@media(max-width:899px){.n3 .rj-i:last-child:nth-child(odd){grid-column:span 2}}@media(max-width:600px){[data-l="eritroblasto"] .rj .rj-i:last-child:nth-child(odd),[data-l="arqueadif"] .rj .rj-i:last-child:nth-child(odd),[data-l="arqueagrupos"] .rj .rj-i:last-child:nth-child(odd),[data-l="arqueausos"] .rj .rj-i:last-child:nth-child(odd){grid-column:auto}}
 .rj .ejm{border:0!important;padding-left:0!important;margin-left:0!important}.rj-i h4{margin:7px 6px 1px;font:1000 15.5px/1.2 Nunito;color:var(--t)}.rj-i p{margin:0 7px;color:var(--dim);font-weight:800;font-size:13px;line-height:1.4}
 @media(min-width:900px){.rj{grid-template-columns:repeat(var(--n),1fr)}}
 @media(max-width:600px){[data-l="xilfloe"] .rj,[data-l="monodi"] .rj,[data-l="protodeut"] .rj,[data-l="metamorf"] .rj,[data-l="elnino"] .rj{grid-template-columns:1fr}}
@@ -517,7 +519,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 /* Líneas de los rótulos más finas, en todas las láminas */
 .lam:not(.it *) .lp-l path{stroke-width:1.9px}.lam:not(.it *) .lp-l path:first-child{stroke-width:3.8px}.lam:not(.it *) .lp-l circle{r:4.2px}
 .lam.ancha:not(.it *) .lp-l path:first-child{stroke-width:2.6px}.lam.ancha:not(.it *) .lp-l path{stroke-width:1.3px}.lam.ancha:not(.it *) .lp-l circle{r:3.4px;stroke-width:1px}}
-@media(min-width:700px){.lam.ancha .lam-g{grid-template-columns:1fr}.lam.ancha .fig svg{max-width:none;width:100%}.lam.ancha .lps{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.lam.ancha .lps>*{grid-column:span 2;margin:0}.lam.ancha.k4 .lps>*,.lam.ancha.k5 .lps>:nth-child(n+4){grid-column:span 3}}
+@media(min-width:700px){.lam.ancha .lam-g{grid-template-columns:1fr}.lam.ancha .fig svg{max-width:none;width:100%}.lam.ancha .lps{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.lam.ancha .lps>*{grid-column:span 2;margin:0}.lam.ancha.k4 .lps>*,.lam.ancha.k5 .lps>:nth-child(n+4){grid-column:span 3}.lam.ancha[data-l="cambiosest"] .lps{grid-template-columns:repeat(4,1fr)}.lam.ancha[data-l="cambiosest"] .lps>*{grid-column:auto}}
 /* Celular: el dibujo ocupa todo el ancho de la tarjeta, para que sus letras se lean */
 @media(max-width:600px){.lam-g>.fig,.duo:not(.fus)>.blk+.blk>.fig{margin-left:-14px;margin-right:-14px;padding:6px 3px;border-radius:0}.duo.fus>.blk+.blk{padding:0 14px 14px}}
 /* Ajuste a la pantalla (Ciencia y Tecnología): en celular el número va dentro de la tarjeta y el contenido usa todo el ancho; ajustaDibujos agranda los dibujos con letra chica */
@@ -525,6 +527,24 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .fit .lam-g.pila{grid-template-columns:minmax(0,1fr)}.fit .lam-g.pila>.fig{display:grid;place-items:center}.fit .lam-g.ajus .fig>svg,.fit .rj.ajus .fig>svg,.fit .duo.ajus .fig>svg{max-width:none;max-height:none;width:100%}.fit .rj.c1 .rj-i:last-child:nth-child(odd){grid-column:auto}.fit .rj.c2 .rj-i:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;padding:0;column-gap:9px}.fit .rj.c2 .rj-i:last-child:nth-child(odd)>.fig{grid-row:1/3}.fit .rj.c2 .rj-i:last-child:nth-child(odd)>h4{align-self:end}
 @media(min-width:600px){.fit .lam-g.pila .lps{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:start}.fit .lam-g.pila .lps>*{margin:0}}
 .fit .fo-d>div{flex-wrap:wrap;row-gap:4px}.fit .fo-d>div>span{flex:1 1 92px;min-width:min-content}.fit .fo-d u{margin-left:auto}
+/* Química en PC: cada ilustración con sus tarjetas entra en una sola pantalla. La grande va al lado de sus tarjetas; las de dos por fila, con el texto al costado */
+@media(min-width:900px){
+.qm .lam.ancha .lam-g{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:center}.qm .lam.ancha .lam-g>.fig{padding:4px}.qm .lam.ancha .fig svg{max-height:470px}
+.qm .lam.ancha[data-l] .lps{grid-template-columns:minmax(0,1fr);gap:5px}.qm .lam.ancha[data-l] .lps>*{grid-column:auto}
+.qm .lam.ancha .lp{padding:5px 9px;gap:8px;border-radius:11px}.qm .lam.ancha .lp i{width:20px;height:20px;font-size:11.5px}.qm .lam.ancha .lp b{font-size:14px;line-height:1.25}.qm .lam.ancha .lp small{font-size:12.5px;line-height:1.3}.qm .lam.ancha .lp .ejm{padding-top:0;padding-bottom:0}
+.qm .lam.ancha:not(.it *) .lp-r{transform:scale(.9)}
+.qm .lam.ancha.k8 .lps{gap:4px}.qm .lam.ancha.k8 .lp{padding:3px 8px}.qm .lam.ancha.k8 .lp small{font-size:12px}.qm .lam.ancha.k8 .lp .ejm{display:inline;border:0;padding:0;margin-left:4px}
+.qm .rj-g.n2 .rj-i{display:grid;grid-template-columns:57% minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:8px;padding:0;text-align:left}.qm .rj-g.n2 .rj-i>.fig{grid-row:1/-1;background:#161D42;display:grid;align-items:center}.qm .rj-g.n2 .rj-i>h4{grid-row:2;margin:6px 6px 2px 0}.qm .rj-g.n2 .rj-i>p{grid-row:3;margin:0 8px 6px 0}
+.qm .rj-g.n3 .rj-i>.fig{background:none;padding:7px 0 0}.qm .rj-g.n3 .rj-i>.fig>svg{display:block;width:76%;margin:0 auto;border-radius:10px}.qm [data-l=estadosag] .rj-g.n3 .rj-i>.fig{padding:0}.qm [data-l=estadosag] .rj-g.n3 .rj-i>.fig>svg{width:100%;max-height:none;border-radius:0}
+.qm .vi.tira.corta.t2 li{flex-direction:row;align-items:center;padding:0}.qm .vi.tira.corta.t2 .tira-d{width:47%;margin:8px 0 8px 8px;border-radius:12px}
+}
+/* Fórmulas de Química más juntas: menos aire entre la ecuación, su nombre y la nota */
+.qm .fq .formula{margin-top:0;padding:0;line-height:1}.qm .fq .fo:not(.va) .katex{font-size:1.3em}.qm .fq.reac .fo .katex{font-size:1.08em}.qm .fq .fo.va .katex{font-size:1.12em}.qm .fq .formula .katex-display{margin:0}.qm .fq .fo.va>div{padding:3px 8px}.qm .fq .formula small{margin-top:3px;font-size:13.5px}
+/* Fórmula a la izquierda y a la derecha qué es cada letra ; en el PDF sigue debajo, porque ahí va a media hoja; con varias, van de dos en dos */
+@media(min-width:600px){.qm .fq:has(>.fo-d){display:grid;grid-template-columns:minmax(0,1fr) fit-content(56%);column-gap:20px;align-items:center}.qm .fq:has(>.fo-d):has(.fo.va){grid-template-columns:minmax(0,1fr) fit-content(38%)}.qm .fq:has(>.fo-d)>.et{grid-column:1/-1}.qm .fq:has(>.fo-d)>.fo-d{display:grid;grid-template-columns:1fr!important;gap:4px;align-content:center;padding:2px 0 2px 20px;border-top:0;border-left:1.5px solid var(--b)}.qm .fq:has(>.fo-d)>.fo-d::before{display:none}.qm .fq:has(>.fo-d)>.fo-d>div{display:block;padding-left:30px;text-indent:-30px}.qm .fq:has(>.fo-d)>.fo-d>div>*{text-indent:0}.qm .fq:has(>.fo-d)>.fo-d i{display:inline-block;min-width:24px;margin-right:6px}.qm .fq:has(>.fo-d)>.fo-d u{margin-left:6px}.qm .fq:has(>.fo-d)>.formula>.fo.va{grid-template-columns:1fr 1fr}.qm .fq:has(>.fo-d)>.formula>.fo.va>div:nth-child(odd){border-left:0}.qm .fq:has(>.fo-d)>.formula>.fo.va>div:nth-child(n+3){border-top:1.5px solid var(--b)}.qm .fq:has(>.fo-d)>.formula>.fo.va>div:nth-child(odd):last-child{grid-column:1/-1}.qm .fq:not(:has(>.fo-d))>.formula:has(>small){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,36%);column-gap:20px;align-items:center}.qm .fq:not(:has(>.fo-d))>.formula:has(>small)>small{margin:0;padding:2px 0 2px 20px;text-align:left;line-height:1.35;border-left:1.5px solid var(--b)}}
+/* Mapa de Química con 2 ramas de 2 hijos: los hijos van lado a lado, unidos a su rama. Zigzag con dibujo chico */
+@media(min-width:700px){.qm .c3:not(:has(.map-h>:nth-child(3))) .map-h:has(>.map-e:nth-child(2):last-child){grid-template-columns:1fr 1fr;gap:10px;position:relative;padding-top:20px}.qm .c3:not(:has(.map-h>:nth-child(3))) .map-h:has(>.map-e:nth-child(2):last-child)::before{content:'';position:absolute;top:-7px;left:calc(25% - 2.5px);right:calc(25% - 2.5px);height:27px;border:solid var(--ml);border-width:0 3px;background:linear-gradient(var(--ml),var(--ml)) 50% 0/3px 14px no-repeat,linear-gradient(var(--ml),var(--ml)) 0 11px/100% 3px no-repeat;clip-path:polygon(calc(50% - 2px) 0,calc(50% + 2px) 0,calc(50% + 2px) 11px,100% 11px,100% 100%,0 100%,0 11px,calc(50% - 2px) 11px)}.qm .c3:not(:has(.map-h>:nth-child(3))) .map-h>.map-e{border-left-width:2px;border-top:4px solid var(--c);text-align:center}.qm .c3:not(:has(.map-h>:nth-child(3))) .map-h>.map-e li{padding-left:0}.qm .c3:not(:has(.map-h>:nth-child(3))) .map-h>.map-e li::before{display:none}}
+@media(min-width:900px){.qm .zg{gap:12px}.qm .zg-r+.zg-r{padding-top:12px}.qm .zg-r{grid-template-columns:270px minmax(0,1fr);gap:18px}.qm .zg-r:nth-child(even){grid-template-columns:minmax(0,1fr) 270px}.qm .zg .fig{padding:0;border-radius:14px;overflow:hidden}.qm .zg .fig svg{display:block;max-width:none;width:100%}.qm .zg-t h4{font-size:17.5px}.qm .zg-t p{margin:4px 0 6px;font-size:14px}.qm .zg-t li{font-size:14px}}
 .zoom-b{justify-self:end;margin:6px 6px 2px;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 13px 0 10px;border-radius:12px;background:var(--lima);color:#151A03;border:0;border-bottom:3px solid #8fa300;font:900 13px Nunito;cursor:pointer}.lam .fig .zoom-b svg,.fit .ajus .fig .zoom-b svg{width:18px!important;height:18px!important;flex:none}
 .zoom-v{position:fixed;inset:0;z-index:9999;background:#0B0817;display:grid;grid-template-rows:auto 1fr}.zoom-v header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;color:#e9e6ff;font:900 13.5px Nunito}.zoom-v header button{width:44px;height:44px;border-radius:13px;border:0;border-bottom:3px solid #8fa300;background:var(--lima);color:#151A03;font:1000 20px Nunito;cursor:pointer}.zoom-s{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 10px max(14px,env(safe-area-inset-bottom));display:grid;place-items:safe center}.zoom-s svg{display:block;max-width:none;height:auto}
 .eje{display:grid;gap:12px;margin-top:8px}.eje-i{border:2px solid var(--c);border-radius:18px;background:var(--s2);overflow:hidden;display:grid}.lam .eje .fig{border-radius:0;padding:6px;display:grid;place-items:center}.lam .eje .fig svg{width:100%;max-width:260px}
@@ -538,7 +558,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 cite{font-style:italic}.zg{display:grid;gap:18px;margin-top:6px}.zg-r{display:grid;gap:10px;align-items:center}.zg-r+.zg-r{border-top:1.5px dashed var(--b);padding-top:18px}
 .zg-t h4{display:flex;align-items:center;gap:9px;margin:0;font:1000 19px/1.2 Nunito;color:var(--t)}.zg-t h4 i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--c);color:#0E1024;display:grid;place-items:center;font:1000 15px Nunito}
 .zg-t p{margin:4px 0 8px;color:var(--dim);font-weight:800;font-size:14.5px}.zg-t ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-.zg-t li{border-left:4px solid var(--c);padding:1px 0 1px 10px;font-size:15px;line-height:1.35}.zg-t li b{color:var(--t);font-weight:1000}.zg-t li span{color:var(--dim);font-weight:800}.zg-t li span::before{content:": "}.zg-t li.zg-h{border:0;padding:4px 0 0;color:var(--t);font:1000 12px/1.3 Nunito;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.zg-t li{border-left:4px solid var(--c);padding:1px 0 1px 10px;font-size:15px;line-height:1.35}.zg-t li b{color:var(--t);font-weight:1000}.zg-t li>span{color:var(--dim);font-weight:800}.zg-t li>span::before{content:": "}.zg-t li.zg-h{border:0;padding:4px 0 0;color:var(--t);font:1000 12px/1.3 Nunito;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 @media(min-width:900px){.zg-r{grid-template-columns:1.12fr 1fr;gap:20px}.zg-r:nth-child(even){grid-template-columns:1fr 1.12fr}.zg-r:nth-child(even) .fig{order:2}}
 .duo.fus{display:block}.duo.fus>.blk+.blk{padding:0 18px 18px}
 @media(min-width:900px){.fus>.blk:first-child .vi{display:block;columns:2;column-gap:30px}.fus>.blk:first-child .vi:has(>li:only-child){columns:1}.fus .vi li{break-inside:avoid;margin-bottom:8px}.fus .vi li:has(+.sub){break-after:avoid}}
@@ -670,7 +690,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=89"></script>
+<script src="assets/teoria.js?v=107"></script>
 <script src="assets/teoria-laminas.js?v=69"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1156,7 +1176,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (b.tipo === 'concepto') return '<div class="blk">' + (b.foto ? '<div class="cfo"><img src="' + esc(b.foto) + '" alt="" onerror="this.remove()">' + et(n, b.titulo) + '</div>' : et(n, b.titulo)) + pars(b.parrafos) + '</div>';
     if (b.tipo === 'formula') {
       var fos = b.formulas.map(function (x) { return '<div>' + tx(x.f.replace(/^\$([^$]+)\$$/, '$$$$$1$$$$')) + (x.d ? '<small>' + tx(x.d) + '</small>' : '') + '</div>'; }).join('');
-      return '<div class="blk' + (CURSO === 'quimica' ? ' fq' : '') + '">' + et(n, b.titulo || (b.formulas.length > 1 ? 'Fórmulas' : 'Fórmula')) + '<div class="formula"><div class="fo' + (b.formulas.length > 1 ? ' va' : '') + '">' + fos + '</div>' + (b.nota ? '<small>' + tx(b.nota) + '</small>' : '') + '</div>' +
+      return '<div class="blk' + (CURSO === 'quimica' ? ' fq' + (b.formulas.some(function (x) { return /->|rightarrow/.test(x.f); }) ? ' reac' : '') : '') + '">' + et(n, b.titulo || (b.formulas.length > 1 ? 'Fórmulas' : 'Fórmula')) + '<div class="formula"><div class="fo' + (b.formulas.length > 1 ? ' va' : '') + '">' + fos + '</div>' + (b.nota ? '<small>' + tx(b.nota) + '</small>' : '') + '</div>' +
         (b.donde.length ? '<div class="fo-d">' + b.donde.map(function (x) { return '<div><i>' + tx(x.s) + '</i><span>' + tx(x.q) + '</span>' + (x.u ? '<u>' + tx(x.u) + '</u>' : '') + '</div>'; }).join('') + '</div>' : '') + '</div>';
     }
     if (b.tipo === 'tarjetas') return '<div class="blk">' + et(n, b.titulo || 'Recuerda') + '<div class="tjs n' + b.items.length + '">' + b.items.map(function (t, k) { return '<div class="tj" style="--c:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.12 * k) + 's"><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + conEj(t.d) + '</small>' : '') + '</div>'; }).join('') + '</div></div>';
@@ -1172,7 +1192,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     // «a // b» en una celda: dos datos en columnas, para que ocupe la mitad de filas
     function par(c) { var q = (c || '').split(' // '); return q.length > 1 ? '<div class="cmp-2">' + q.map(function (x) { return '<span>' + tx(x) + '</span>'; }).join('') + '</div>' : tx(q[0]); }
     if (b.tipo === 'compara') return '<div class="blk">' + et(n, b.titulo || 'Compara') + '<div class="cmp"><div class="cmp-h"><span style="--c:var(--azul)">' + tx(b.a) + '</span><i>vs</i><span style="--c:var(--rosa)">' + tx(b.b) + '</span></div>' + b.filas.map(function (f, k) { return '<div class="cmp-f" style="--i:' + k + '"><div>' + par(f[0]) + '</div><div>' + par(f[1]) + '</div></div>'; }).join('') + '</div></div>';
-    if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t' + (b.filas[0].length === 3 ? ' t3' : '') + '"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
+    if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t' + (b.filas[0].length === 3 ? (b.columnas ? ' t3c' : ' t3') : '') + '"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
     if (b.tipo === 'cifras') return '<div class="blk">' + et(n, b.titulo || 'Cifras clave') + '<div class="cifras">' + b.items.map(function (t, k) { return '<div class="cifra" style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
     if (b.tipo === 'glosario') return '<div class="blk">' + et(n, b.titulo || 'Glosario · toca para girar') + '<div class="flips n' + b.items.length + '">' + b.items.map(function (t, k) { return '<button class="flip" style="--c:' + COLORES[k % COLORES.length] + '"><div><div class="a">' + tx(t.t) + '<small>toca</small></div><div class="r">' + tx(t.d) + '</div></div></button>'; }).join('') + '</div></div>';
@@ -1391,7 +1411,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       var svg = c.querySelector('.fig svg'); if (!svg) return;
       c.classList.remove('ajus', 'pila', 'c1', 'c2'); c.style.gridTemplateColumns = ''; svg.style.maxWidth = '';
       c.querySelectorAll('.zoom-b').forEach(function (b) { b.remove(); });
-      var l = letraMin(c); if (l >= LETRA) return;
+      var l = letraMin(c); if (l >= LETRA || l >= 7.5 && innerWidth > 899 && c.matches('.qm .n2')) return;
       if (c.classList.contains('rj')) {
         for (var n = columnas(c), i = c.children.length; l < LETRA - .4 && n > 1;) { n = n > 4 ? 3 : n === 4 || n === 3 && i % 2 === 0 ? 2 : n - 1; c.classList.add('ajus'); c.style.gridTemplateColumns = 'repeat(' + n + ',minmax(0,1fr))'; l = letraMin(c); }
         if (c.classList.contains('ajus') && n < 3) c.classList.add('c' + n);
@@ -1425,7 +1445,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (h[0] === 'p') H = parte(Math.max(0, Math.min(P.length - 1, +h[1] || 0)));
     else if (h[0] === 'fin') H = fin();
     else { var a0 = av(); H = parte(a0.fin ? 0 : Math.min(P.length - 1, a0.vista || 0)); }
-    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + '">' + H + '</div>';
+    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + (CURSO === 'quimica' ? ' qm' : '') + '">' + H + '</div>';
     window.scrollTo(0, 0);
     katex(app); avisarVista();
     if (ojoTablas) { ojoTablas.disconnect(); app.querySelectorAll('.tbl').forEach(function (c) { ojoTablas.observe(c); }); }
