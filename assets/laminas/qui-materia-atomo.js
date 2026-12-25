@@ -50,32 +50,39 @@
   const fase = (h, m) => { const v = [], k = []; for (let i = 0; i < 4; i++) { const a = m.includes(i) ? 1 : 0; v.push(a, a); k.push(+(i / 4 + (i ? .012 : 0)).toFixed(3), i < 3 ? +((i + 1) / 4 - .012).toFixed(3) : 1); } return `<g opacity="${v[0]}">${h}<animate attributeName="opacity" values="${v.join(';')}" keyTimes="${k.join(';')}" dur="12s" repeatCount="indefinite"/></g>`; };
   LAM.tubocat = N => {
     const H = 392, V = 'M54 116Q34 116 34 146Q34 176 54 176H262C296 176 318 214 362 214Q412 210 412 146Q412 82 362 78C318 78 296 116 262 116Z';
-    const sube = 'M50 146H196Q268 144 372 108', baja = 'M50 146H196Q268 148 372 184', recto = 'M50 146H382', RJ = '#D9343F', AZ = '#3F7FE0';
+    const sube = 'M50 146H196Q268 144 372 108', recto = 'M50 146H382', RJ = '#D9343F', AZ = '#3F7FE0';
     const pie = (x, y) => D(`M${x - 6} ${y}h12l5 ${282 - y}h-22Z`, 'url(#eMa)', '#3A2008', 1.4) + D(`M${x - 15} ${y - 4}q15 16 30 0v9q-15 12 -30 0Z`, 'url(#eLa)', '#5E3E0A', 1.3) + R(x - 20, 281, 40, 9, 3, 'url(#eMa)', st('#3A2008', 1.3));
     // cables, escritos en el sentido en que van los electrones (del polo − al polo +)
-    const c1 = 'M44 341H28Q20 341 20 333V160Q20 146 34 146H46', c2 = 'M118 163V274Q118 286 130 286H138Q148 286 148 296V333Q148 341 140 341H120', p1 = 'M190 122V106Q190 98 182 98H170Q162 98 162 106V333Q162 341 170 341H182', p2 = 'M200 172V280Q200 292 212 292H276Q286 292 286 300V333Q286 341 278 341H258';
-    const b1 = 'M394 341H412Q420 341 420 333V268Q420 256 408 256H256Q244 256 244 244V185', b2 = 'M228 191V264Q228 276 240 276H284Q296 276 296 288V333Q296 341 304 341H318', aro = 'M244 185A46 46 0 1 0 228 191';
+    const c1 = 'M44 341H28Q20 341 20 333V160Q20 146 34 146H46', c2 = 'M118 163V274Q118 286 130 286H138Q148 286 148 296V333Q148 341 140 341H120', p1 = 'M190 122V106Q190 98 182 98H176Q168 98 168 106V278Q168 288 178 288H202Q212 288 212 298V333Q212 341 220 341H244', p2 = 'M240 172V268Q240 280 252 280H344Q356 280 356 292V333Q356 341 348 341H324';
     const corre = (d, t, n) => Array.from({ length: n }, (_, i) => meFl(d, ele(0, 0, 3.6), t, +(i * t / n).toFixed(2))).join('');
     let s = eD + banco(290, H) + E(220, 292, 150, 6, '#000', ' fill-opacity=".3"') + pie(88, 178) + pie(350, 212);
-    // bobina de cobre detrás del tubo
-    s += [50, 46, 42].map(r => C(219, 146, r, 'none', st('#5A2A0C', 5)) + C(219, 146, r, 'none', st('#E08A4A', 3))).join('') + fase(C(219, 146, 46, 'none', ' stroke="#FFD0A0" stroke-width="16" stroke-opacity=".28"'), [1, 2]);
-    s += fuente(30, 306, 104, 'alto voltaje', 1) + fuente(168, 306, 104, '') + fuente(304, 306, 104, '');
-    s += fase(T(206, 326.5, 'encendido', 11.5, '#8BFFB0'), [0, 2]) + fase(T(206, 326.5, 'apagado', 11.5, '#FF9A90'), [1, 3]) + fase(T(342, 326.5, 'encendido', 11.5, '#8BFFB0'), [1, 2]) + fase(T(342, 326.5, 'apagado', 11.5, '#FF9A90'), [0, 3]);
-    s += [[82, 'tubo'], [220, 'placas'], [356, 'bobina']].map(a => T(a[0], 345, a[1], 10.5, '#D6E0F5')).join('');
-    s += cable(c1, AZ) + cable(c2, RJ) + cable(p1, RJ) + cable(p2, AZ) + cable(b1, AZ) + cable(b2, RJ);
-    s += fase(D(p1, 0, '#FFB0A8', 1.8) + D(p2, 0, '#B0DCFF', 1.8), [0, 2]) + corre(c1, 3, 5) + corre(c2, 3, 4) + fase(corre(b1, 3, 6) + corre(b2, 2.4, 4) + corre(aro, 2.4, 5), [1, 2]);
+    s += fuente(30, 306, 104, 'alto voltaje', 1) + fuente(230, 306, 108, '');
+    s += fase(T(270, 326.5, 'encendido', 11.5, '#8BFFB0'), [0, 1]) + fase(T(270, 326.5, 'apagado', 11.5, '#FF9A90'), [2, 3]) + T(82, 345, 'tubo', 10.5, '#D6E0F5') + T(284, 345, 'placas', 10.5, '#D6E0F5');
+    s += cable(c1, AZ) + cable(c2, RJ) + cable(p1, RJ) + cable(p2, AZ);
+    s += fase(D(p1, 0, '#FFB0A8', 1.8) + D(p2, 0, '#B0DCFF', 1.8), [0, 1]) + corre(c1, 3, 5) + corre(c2, 3, 4);
     // tubo y pantalla
     s += D(V, 'url(#eVi)', '#D6E8FF', 2.2) + D('M362 84Q404 88 405 146Q404 204 362 208Q384 180 384 146Q384 112 362 84Z', '#4FE08A', 0, 0, ' fill-opacity=".34"') + Array.from({ length: 9 }, (_, i) => D(`M${392 + (i % 2 ? 0 : -3)} ${106 + i * 10}h${i % 2 ? 6 : 9}`, 0, '#0F5C2A', 1.4)).join('');
     s += R(46, 126, 9, 40, 2, 'url(#eMe)', st('#2A3450', 1.4)) + sm(R(53, 130, 4, 32, 2, '#9FDCFF'), '.9;.3;.9', 1) + D('M34 146H46', 0, '#A9B6CA', 4) + T(68, 133, '−', 17, '#9FDCFF') + R(112, 120, 12, 22, 2, 'url(#eMe)', st('#2A3450', 1.3)) + R(112, 150, 12, 22, 2, 'url(#eMe)', st('#2A3450', 1.3)) + T(136, 134, '+', 17, '#FF9A90') + placaM(178, 118, 82, 9, '', '#FF6A5E') + placaM(178, 165, 82, 9, '', '#5CC8FF');
-    // campo eléctrico (de + a −) y campo magnético (entra en la hoja: ⊗)
-    s += fase([188, 204, 219, 234, 250].map(x => T(x, 126.5, '+', 11, '#7A0A14') + T(x, 173.500, '−', 11, '#06304E')).join('') + [188, 219, 250].map(x => D(`M${x} 130V160M${x - 3} 156L${x} 161L${x + 3} 156`, 0, '#FFC94A', 1.7)).join(''), [0, 2]);
-    s += fase([203, 235].map(x => [136, 156].map(y => C(x, y, 4.6, '#2A1450', st('#D9B8FF', 1.5)) + D(`M${x - 2.6} ${y - 2.6}l5.2 5.200m0 -5.200l-5.200 5.200`, 0, '#D9B8FF', 1.5)).join('')).join(''), [1, 2]);
+    // campo eléctrico (de + a −)
+    s += fase([188, 204, 219, 234, 250].map(x => T(x, 126.5, '+', 11, '#7A0A14') + T(x, 173.500, '−', 11, '#06304E')).join('') + [188, 219, 250].map(x => D(`M${x} 130V160M${x - 3} 156L${x} 161L${x + 3} 156`, 0, '#FFC94A', 1.7)).join(''), [0, 1]);
     // el rayo en cada momento
     const rayo = (d, x, y) => D(d, 0, '#8BE04E', 9, ' stroke-opacity=".2"') + D(d, 0, '#B8FF7A', 3) + corre(d, 1.8, 5) + E(x, y, 7, 10, '#D8FFC0') + C(x, y, 3, '#fff');
-    s += D('M124 146H372', 0, '#fff', 1.6, ' stroke-dasharray="4 5" stroke-opacity=".45"') + fase(rayo(sube, 376, 107), [0]) + fase(rayo(baja, 376, 185), [1]) + fase(rayo(recto, 384, 146), [2, 3]) + D('M52 122H250Q292 118 320 98', 0, '#fff', 2.4, ' stroke-opacity=".55"') + E(352, 94, 14, 5, '#fff', ' fill-opacity=".35" transform="rotate(-18 352 94)"');
-    s += ['Campo eléctrico: el rayo sube hacia la placa +', 'Campo magnético: el rayo baja', 'Los dos campos: se equilibran y va recto', 'Sin campos: el rayo va recto'].map((t, i) => fase(T(220, 378, t, 15, ['#FFC94A', '#D9B8FF', '#B8FF7A', '#fff'][i]), [i])).join('');
-    return lam(s + L(N, 0, 66, 50, 50, 126) + L(N, 1, 120, 84, 118, 121) + L(N, 2, 250, 24, 242, 120) + L(N, 3, 330, 232, 272, 141) + L(N, 4, 384, 62, 380, 98) + L(N, 5, 80, 232, 100, 175) + L(N, 6, 206, 232, 210, 191), H, 'Tubo de rayos catódicos de Thomson');
+    s += D('M124 146H372', 0, '#fff', 1.6, ' stroke-dasharray="4 5" stroke-opacity=".45"') + fase(rayo(sube, 376, 107), [0, 1]) + fase(rayo(recto, 384, 146), [2, 3]) + D('M52 122H250Q292 118 320 98', 0, '#fff', 2.4, ' stroke-opacity=".55"') + E(352, 94, 14, 5, '#fff', ' fill-opacity=".35" transform="rotate(-18 352 94)"');
+    s += fase(T(220, 378, 'Placas encendidas: el rayo sube hacia el +', 15, '#FFC94A'), [0, 1]) + fase(T(220, 378, 'Placas apagadas: el rayo va recto', 15, '#fff'), [2, 3]);
+    return lam(s + L(N, 0, 66, 50, 50, 126) + L(N, 1, 120, 84, 118, 121) + L(N, 2, 250, 24, 242, 120) + L(N, 3, 330, 232, 272, 141) + L(N, 4, 384, 62, 380, 98) + L(N, 5, 80, 232, 100, 175), H, 'Tubo de rayos catódicos de Thomson');
   };
+  // Un paso por dibujo: 0 sin campo, 1 con placas, 2 con placas y bobina (el campo magnético entra en la hoja: ⊗)
+  LAM.thomcampos = (N, _, k) => {
+    const d = k === 1 ? 'M6 55H46Q86 54 138 27' : 'M6 55H138', y = k === 1 ? 27 : 55;
+    let s = k === 2 ? [45, 41.5, 38].map(r => C(71, 55, r, 'none', st('#5A2A0C', 4)) + C(71, 55, r, 'none', st('#E08A4A', 2.4))).join('') : '';
+    s += R(138, 14, 8, 82, 3, '#2F9A5C', st('#D6FFE4', 1.2)) + D('M10 55H136', 0, '#fff', 1.2, ' stroke-dasharray="3 4" stroke-opacity=".45"');
+    s += [24, 78].map((q, i) => R(42, q, 58, 9, 2, 'url(#eMe)', st('#2A3450', 1.2)) + (k ? R(42, q, 58, 9, 2, i ? '#5CC8FF' : '#FF6A5E', ' fill-opacity=".6"') + [51, 71, 91].map(x => T(x, q + 8, i ? '−' : '+', 11, i ? '#06304E' : '#7A0A14')).join('') : '')).join('');
+    if (k) s += (k === 1 ? [51, 71, 91] : [51, 91]).map(x => D(`M${x} 36V72M${x - 3} 68L${x} 73L${x + 3} 68`, 0, '#FFC94A', 1.6)).join('');
+    if (k === 2) s += [[62, 42], [80, 42], [62, 68], [80, 68]].map(q => C(q[0], q[1], 4.4, '#2A1450', st('#D9B8FF', 1.4)) + D(`M${q[0] - 2.4} ${q[1] - 2.4}l4.8 4.800m0 -4.800l-4.800 4.800`, 0, '#D9B8FF', 1.4)).join('');
+    s += D(d, 0, '#8BE04E', 7, ' stroke-opacity=".22"') + D(d, 0, '#B8FF7A', 2.4) + [0, .5, 1, 1.5].map(b => meFl(d, ele(0, 0, 4), 2, b)).join('') + E(138, y, 5, 8, '#D8FFC0');
+    return cel(eD + s);
+  };
+  LAM.thomcampos.rejilla = 3;
 
   const GOTA = [0, 3, -3, 2, 0, 14, 28, 40, 40, 0];   // la gota: flota con el campo y cae sin él
   LAM.gotaaceite = N => {
