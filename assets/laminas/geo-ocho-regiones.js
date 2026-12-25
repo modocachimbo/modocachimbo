@@ -1,35 +1,25 @@
-/* Láminas de Geografía · Por qué hay ocho regiones (ver MCLamKit en assets/teoria-laminas.js) */
-(function () {
-  const { LAM, T, C, E, R, D, G, L, CO, svg, recorta, grad, cmDefs, munE, escena, tira, cuadroG, zz3, cieloC, chozaV, palmaV, solV, nubeE, fuegoS, estrE } = window.MCLamKit;
-  const OS = '#1B1426', st = (c, w) => ` stroke="${c || OS}" stroke-width="${w || 1.8}"`;
-  const P = (x, y, k, h, g) => G(`translate(${x} ${y}) scale(${Array.isArray(k) ? k.join(' ') : k})${g ? ` rotate(${g})` : ''}`, h);
+/* Láminas de Geografía · Por qué hay ocho regiones (ver MCLamKit en assets/teoria-laminas.js y assets/laminas/geo-kit.js) */
+(window.MCGeoCola = window.MCGeoCola || []).push(function (K) {
+  const { LAM, T, C, E, R, D, G, L, CO, svg, recorta, grad, cmDefs, munE, escena, tira, cuadroG, zz3, cieloC, chozaV, palmaV, fuegoS, estrE } = window.MCLamKit;
+  const { OS, st, P, hu, arbol, cerW, casW, edif, palma, nubW, nubeE, solV, mata, barcW, pezW, ichu, avesG, pieG, floG } = K;
   const vb = (alto, a, b, id, h, desc) => recorta(svg(grad(id, a, b) + R(0, 0, 440, alto, 0, `url(#${id})`) + h, alto, desc));
   const fila = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
   const PM = '#F2C39A', HI = '#C9D2E0', OR = '#F2B82A';
-  const hu = (x, y, w, h, c, s) => D(`M${x} ${y}h${w}v${h}h${-w}Z`, c, 0, 0, s || '');
-  const edif = (x, y, w, h, c, n) => hu(x, y - h, w, h, c, st('#5E4A34', 1.8)) + D(`M${x - 3} ${y - h}H${x + w + 3}`, 0, '#5E4A34', 4) + fila(Math.max(1, Math.floor((h - 18) / 15)), r => fila(Math.floor((w - 4) / 13), i => hu(x + 6 + i * 13, y - h + 7 + r * 15, 7, 9, n || '#8EC8F0', st('#5E4A34', 1)))) + hu(x + w / 2 - 5, y - 13, 10, 13, '#5E3214', st(OS, 1.2));
-  const ichu = (x, y, k) => P(x, y, k || 1, D('M0 0Q-3 -8 -9 -12M0 0Q-1 -10 -3 -15M0 0Q1 -10 4 -15M0 0Q4 -8 10 -11', 0, '#D9B44A', 1.8));
   const paso = (h, x, y, g, w) => { const n = Math.max(1, Math.round(w.d * w.a / w.p)), v = ['0'], t = ['0']; for (let i = 0; i < n * 2; i++) { v.push(i % 2 ? -g : g); t.push(((i + .5) / (n * 2) * w.a).toFixed(4)); } v.push(0, 0); t.push(w.a, 1);
     return `<g>${h}<animateTransform attributeName="transform" type="rotate" values="${v.map(a => a + ' ' + x + ' ' + y).join(';')}" keyTimes="${t.join(';')}" dur="${w.d}s" begin="${w.b || 0}s" repeatCount="indefinite"/></g>`; };
   const vic = (x, y, k, c, w) => P(x, y, k, [[-20, 6, -22, 1], [-13, 8, -12, -1], [12, 8, 11, 1], [18, 6, 20, -1]].map(q => { const h = D(`M${q[0]} ${q[1]}L${q[2]} 32`, 0, '#5E3214', 5.4) + D(`M${q[0]} ${q[1]}L${q[2]} 31`, 0, c || '#D98E46', 3.4); return w ? paso(h, q[0], q[1], q[3] * 26, w) : h; }).join('') + D('M-26 -2C-27 -13 -12 -13 4 -11C14 -12 16 -26 17 -38C17 -47 29 -48 33 -42L40 -38C40 -33 34 -32 28 -33C28 -20 27 -2 22 8C10 13 -14 13 -21 9C-25 7 -26 2 -26 -2Z', c || '#D98E46', '#5E3214', 1.8) + D('M-14 11C-4 14 10 13 20 9C22 3 22 -3 20 -8C16 2 -2 6 -14 11Z', '#FFF1DC') + D('M20 -45L18 -56L25 -47M27 -46L29 -57L33 -45', c || '#D98E46', '#5E3214', 1.5) + C(29, -41, 1.7, OS) + D('M-26 -3Q-33 0 -31 8', 0, '#5E3214', 5) + D('M-26 -3Q-33 0 -31 8', 0, c || '#D98E46', 3));
-  const arbol = (x, y, k) => P(x, y, k, D('M0 0V-10', 0, '#5E3A18', 4) + C(-5, -14, 8, '#3E8A44') + C(5, -14, 8, '#3E8A44') + C(0, -20, 8, '#4A9A50'));
-  const cerW = (x, b, w, h, c, n) => D(`M${x - w} ${b}L${x - w * .42} ${b - h * .56}L${x - w * .26} ${b - h * .52}L${x} ${b - h}L${x + w * .3} ${b - h * .5}L${x + w * .46} ${b - h * .56}L${x + w} ${b}Z`, c || '#A8725A', '#5E3A2A', 1.8) + D(`M${x} ${b - h}L${x + w * .3} ${b - h * .5}L${x + w * .46} ${b - h * .56}L${x + w} ${b}H${x + w * .16}L${x + w * .08} ${b - h * .5}Z`, '#1B1426', 0, 0, ' fill-opacity=".16"') + (n === 0 ? '' : D(`M${x} ${b - h}L${x + w * .2} ${b - h * .67}L${x + w * .08} ${b - h * .72}L${x} ${b - h * .6}L${x - w * .09} ${b - h * .72}L${x - w * .17} ${b - h * .68}Z`, '#fff', '#A8C4DC', 1.2));
-  const casW = (x, y, k, c, t) => P(x, y, k, hu(-14, -20, 28, 20, c || '#F2E0B8', st(OS, 1.6)) + D('M-18 -20L0 -35L18 -20Z', t || '#C9502C', OS, 1.6) + hu(-4, -12, 8, 12, '#6E3E1E', st(OS, 1.1)) + hu(-12, -15, 6, 6, '#8EC8F0', st(OS, 1)) + hu(6, -15, 6, 6, '#8EC8F0', st(OS, 1)));
-  const palma = (x, y, k) => P(x, y, k, D('M0 0Q6 -24 0 -44', 0, '#5E3214', 7) + D('M0 0Q6 -24 0 -44', 0, '#A8743A', 4) + ['M0 -44Q-18 -56 -30 -38Q-14 -46 0 -44Z', 'M0 -44Q18 -56 30 -38Q14 -46 0 -44Z', 'M0 -44Q-22 -46 -24 -26Q-14 -40 0 -44Z', 'M0 -44Q22 -46 24 -26Q14 -40 0 -44Z', 'M0 -44Q-6 -62 6 -66Q8 -54 0 -44Z'].map(d => D(d, '#3FA048', '#1A5A24', 1.2)).join(''));
+  const cactW = (x, y, k) => P(x, y, k, D('M0 0V-30M0 -12H-10V-22M0 -8H10V-18', 0, '#1A5A24', 9, ' stroke-linejoin="round"') + D('M0 0V-30M0 -12H-10V-22M0 -8H10V-18', 0, '#4AA050', 5.6, ' stroke-linejoin="round"'));
   const olaW = (y, c, n) => D(fila(n || 9, i => `M${8 + i * 50} ${y + (i % 2) * 8}q9 -7 18 0t18 0`), 0, c || '#C8ECF8', 2.4);
   const lluW = (x, y, n, c) => D(fila(n, i => `M${x + i * 11} ${y + (i % 2) * 6}l-5 12`), 0, c || '#2F86C8', 2.6);
-  const nubW = (x, y, k) => P(x, y, k, D('M-34 10Q-46 8 -42 -4Q-38 -14 -26 -10Q-20 -26 -4 -22Q8 -30 20 -16Q38 -18 38 -2Q44 10 30 12Z', '#A8B4C8', '#5E6A80', 2));
   const llama = (x, y, k, c, w) => vic(x, y, k, c || '#F4E6CC', w) + (w ? '' : P(x, y, k, hu(-14, -16, 22, 12, '#C9202C', st(OS, 1.2)) + D('M-14 -10H8', 0, '#FFD21A', 2)));
-  const barcW = (x, y, k, c) => P(x, y, k, D('M-34 -10H34L24 8H-24Z', c || '#C9202C', OS, 2) + D('M-34 -10H34L31 -4H-31Z', '#fff', OS, 1.4) + hu(-16, -26, 24, 16, '#F2E0B8', st(OS, 1.8)) + hu(-10, -22, 7, 6, '#8EC8F0', st(OS, 1)) + D('M16 -10V-44M16 -42L32 -12', 0, OS, 2.4));
   const rioW = (d, w, c) => D(d, 0, '#1F6FA8', (w || 5) + 3, ' stroke-linecap="round" stroke-linejoin="round"') + D(d, 0, c || '#4AB0E4', w || 5, ' stroke-linecap="round" stroke-linejoin="round"');
   const surW = (x, y, w, h, c, n) => D(`M${x} ${y}h${w}l${w * .14} ${h}h${-w * 1.28}Z`, '#8A5E34', '#4A2E14', 1.6) + fila(n || 5, i => { const a = (i + .5) / (n || 5), x1 = x + w * a, x2 = x - w * .14 + w * 1.28 * a; return D(`M${x1} ${y + 2}L${x2} ${y + h - 2}`, 0, c || '#6CBF3A', 4.4, ' stroke-dasharray="3 4"'); });
-  const cactW = (x, y, k) => P(x, y, k, D('M0 0V-30M0 -12H-10V-22M0 -8H10V-18', 0, '#1A5A24', 9, ' stroke-linejoin="round"') + D('M0 0V-30M0 -12H-10V-22M0 -8H10V-18', 0, '#4AA050', 5.6, ' stroke-linejoin="round"'));
-  const mata = (x, y, k, h) => P(x, y, k, D('M0 0C-2 -12 0 -22 0 -30M0 -8Q-12 -10 -15 -20Q-3 -20 0 -8M0 -14Q12 -16 15 -26Q3 -26 0 -14M0 -22Q-9 -24 -11 -32Q-1 -32 0 -22', '#5CB84A', '#1D5A2A', 1.6) + (h || ''));
   const papaP = (x, y, k) => P(x, y, k || 1, D('M0 0C-1 -8 0 -14 0 -18M0 -8Q-10 -8 -12 -15Q-3 -16 0 -8M0 -10Q10 -10 12 -17Q3 -18 0 -10M0 -16Q-7 -20 -5 -27Q3 -24 0 -16', '#4AA84A', '#1D5A2A', 1.6) + C(1, -24, 3, '#C9A8F0', st('#5E3A8E', 1)));
   const quinua = (x, y, k) => P(x, y, k || 1, D('M0 0V-24', 0, '#5E8A2A', 2.4) + D('M0 -6L-8 -12M0 -8L8 -14', 0, '#5E8A2A', 2) + E(0, -28, 5, 10, '#E0563A', st('#7A1E14', 1.4)) + E(-6, -20, 3, 6, '#F2844A', st('#7A1E14', 1)) + E(6, -21, 3, 6, '#F2844A', st('#7A1E14', 1)));
   const cond = (x, y, k) => P(x, y, k, D('M-4 4C-22 -14 -40 -12 -54 0L-46 2L-50 8L-40 6L-42 12L-32 9C-22 12 -10 12 -4 12ZM4 4C22 -14 40 -12 54 0L46 2L50 8L40 6L42 12L32 9C22 12 10 12 4 12Z', '#2A2434', OS, 1.6) + D('M-34 3Q-20 2 -8 8M34 3Q20 2 8 8', 0, '#fff', 3.4) + E(0, 9, 7, 11, '#2A2434', st(OS, 1.4)) + D('M-5 18L-7 28H7L5 18Z', '#2A2434', OS, 1.2) + E(0, -1, 5, 3, '#fff', st(OS, 1)) + C(0, -6, 4.500, '#E08A7A', st(OS, 1.3)) + D('M2 -5L9 -4L3 -1Z', '#FFF3C8', OS, 1));
   const algodon = (x, y, k) => mata(x, y, k, [[-13, -20], [13, -26], [0, -33]].map(q => C(q[0] - 3, q[1], 4, '#fff', st('#A9B4CE', .8)) + C(q[0] + 3, q[1], 4, '#fff', st('#A9B4CE', .8)) + C(q[0], q[1] - 3, 4, '#fff', st('#A9B4CE', .8))).join(''));
   const pelic = (x, y, k) => P(x, y, k, D('M-4 14V26M4 14V26M-8 26H-1M0 26H8', 0, '#E8902A', 2.4) + D('M-22 6C-16 -10 2 -12 8 -4C10 -14 4 -20 8 -28C12 -36 24 -34 24 -26C18 -26 16 -22 18 -12C20 6 10 16 -4 15C-14 14 -22 12 -22 6Z', '#8A7A6E', '#3A2A20', 1.7) + D('M22 -29L52 -16L28 -18C22 -16 18 -22 22 -29Z', '#F2B45A', '#8A5A1A', 1.5) + C(17, -28, 1.7, OS) + D('M-16 4Q-6 -4 4 2M-12 10Q-4 4 4 8', 0, '#C9B8A6', 1.8));
+  const cuy = (x, y, k, c) => P(x, y, k, D('M-15 8C-18 -6 -4 -11 6 -8C14 -8 20 -1 18 6C16 9 -12 10 -15 8Z', c || '#E8A85A', '#5E3214', 1.6) + D('M-4 -10C-6 0 -4 6 0 9C6 9 8 2 5 -8Z', '#FFF6E8') + E(6, -8, 3.4, 4.4, '#C97A5A', st('#5E3214', 1.2)) + C(12, -2, 1.6, OS) + C(18, 2, 1.5, '#8E3A3A') + D('M-10 9v3M-4 9v3M8 9v3', 0, '#5E3214', 2));
   // Piezas de las ocho regiones
   const huacW = (x, y, k) => P(x, y, k, D('M-30 -46Q-10 -20 -34 20H40Q18 -14 12 -46Z', '#8A5E34', '#4A2E14', 2) + [[-10, -26, 6], [4, -8, 8], [-14, 4, 7], [16, 10, 8], [-2, 14, 6]].map(q => C(q[0], q[1], q[2], '#A8A8B0', st(OS, 1.6))).join(''));
   const molW = (x, y, k) => P(x, y, k, D('M0 0Q-3 -18 0 -30', 0, '#5E3A18', 6) + E(0, -40, 26, 16, '#6CB05A', st('#2C6A1E', 1.6)) + [-20, -12, -4, 4, 12, 20].map((a, i) => D(`M${a} -34q${i % 2 ? 3 : -3} 12 0 ${16 + i % 3 * 4}`, 0, '#3E8A3A', 3) + C(a, -16 + i % 3 * 4, 2.2, '#E3222E')).join(''));
@@ -74,6 +64,21 @@
     escena('Una persona con llamas en la puna', '#7CB8E4', '#E8F4FA', cerW(180, 80, 64, 56, '#8A96AC') + D('M0 78H240V135H0Z', '#D8C46A', '#8A7A2A', 1.6) + llama(120, 96, .9) + llama(180, 104, .8, '#C98A5A') + munE(56, 92, .95, { r: '#C9202C', c: '#1B1426', p: '#1B1426', s: '#C98A5A' }) + ichu(24, 124, 1.6) + ichu(214, 126, 1.6)),
     escena('Una persona cosecha maíz en andenes', '#8ED0F4', '#E8F6FF', D('M0 60Q120 40 240 70V135H0Z', '#8FBF5A', '#4A7A2A', 1.6) + D('M0 90H240V100H0ZM0 126H240V135H0Z', '#A89A84', '#5E5244', 1.6) + [20, 52, 150, 184, 216].map(a => maizW(a, 90, .95)).join('') + munE(100, 100, .9, { r: '#F2A03A', c: '#1B1426', p: '#3A241A', s: '#C98A5A' }) + [150, 184, 216, 30].map(a => maizW(a, 126, .6)).join('')),
     escena('Una persona recoge fruta en un valle cálido', '#8ED0F4', '#FFF2D0', solV(204, 26, 12) + D('M0 40L70 90H0Z', '#C98A5A', '#5E3A1E', 1.8) + D('M0 88H240V135H0Z', '#8FBF5A', '#4A7A2A', 1.6) + [[60, 112], [186, 114]].map(q => arbol(q[0], q[1], 3) + [[-16, -40], [10, -54], [14, -36], [-4, -62]].map(a => C(q[0] + a[0], q[1] + a[1], 5, '#F2A03A', st('#7A3A0A', 1.2))).join('')).join('') + munE(122, 100, .95, { r: '#2F6FD4', c: '#1B1426', p: '#1B1426', s: PM }))]);
+  const MAS = {
+    gwperfil: [avesG(300, 60, 4, .9) + nubeE(110, 40, .8), barcW(18, 302, .3) + cactW(100, 290, .5) + maizW(144, 260, .6) + pieG(256, 300, .8) + arbol(330, 240, 1) + pezW(16, 334, .5)],
+    gwchala: ['', pezW(40, 322, .7) + pezW(230, 314, .7) + avesG(300, 40, 4, .9) + munE(76, 230, .45, { r: '#2F6FD4', c: '#1B1426', p: '#1B1426', s: PM })],
+    gwyunga: [avesG(120, 40, 3, .8), casW(258, 270, .7) + munE(286, 256, .5, { r: '#FFD23A', c: '#2F6FD4', p: '#C98A3A', s: PM }) + floG(34, 316, .9) + pieG(300, 316, .8)],
+    gwquechua: [avesG(250, 50, 3, .8), munE(196, 236, .55, { r: '#E3222E', f: 1, p: '#C98A3A', s: '#C98A5A' }) + arbol(300, 300, 1.2) + floG(262, 310, .9) + cuy(238, 260, .6)],
+    gwsuni: [avesG(150, 40, 3, .8) + nubeE(60, 30, .8), munE(200, 266, .55, { r: '#2F6FD4', c: '#1B1426', p: '#E3222E', s: '#C98A5A' }) + pieG(340, 300, .9)],
+    gwpuna: [nubeE(100, 30, .8) + avesG(360, 30, 3, .8), munE(176, 192, .55, { r: '#E3222E', f: 1, p: '#8A5A2E', s: '#C98A5A' })],
+    gwjanca: ['', pieG(30, 300, .9) + pieG(210, 290, 1) + pieG(180, 226, .7)],
+    gwrupa: [avesG(200, 60, 3, .8), mata(30, 236, .9) + mata(240, 316, .9) + pieG(150, 262, .8)],
+    gwomagua: [avesG(300, 90, 3, .8), P(60, 232, .9, D('M-26 0H26L18 9H-18Z', '#8A5A2E', OS, 2)) + munE(60, 212, .5, { r: '#F2A03A', c: '#1B1426', p: '#1B1426', s: '#C98A5A' })],
+    gwpistas: { 0: [avesG(50, 24, 3, .7) + nubeE(214, 26, .7), llama(200, 104, .4) + arbol(60, 122, 1)], 1: ['', arbol(60, 124, 1.2) + casW(180, 126, .7) + floG(110, 126, .8)], 2: [avesG(110, 26, 3, .7), floG(24, 124, .9)], 3: [cerW(120, 112, 90, 46, '#C98A5A', 0), ''] },
+    gwyungas: { 0: [avesG(70, 30, 3, .7), ''], 1: [avesG(100, 44, 3, .7), casW(98, 126, .6)] },
+    gwpisos: { 0: [avesG(20, 26, 3, .7), ''], 1: [solV(24, 24, 10) + avesG(100, 24, 3, .7), ''], 2: [avesG(100, 24, 3, .7), floG(24, 126, .8)] }
+  };
 
   for (const n of 'gwperfil gwchala gwyunga gwquechua gwsuni gwpuna gwjanca gwrupa gwomagua'.split(' ')) LAM[n].ancha = true;
-})();
+  K.detalla('gwperfil gwpistas gwchala gwyunga gwyungas gwquechua gwsuni gwpuna gwjanca gwrupa gwomagua gwpisos'.split(' '), MAS);
+});
