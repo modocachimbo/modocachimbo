@@ -24,8 +24,6 @@
   const linf = (x, y, z) => P(x, y, z || 1, C(0, 0, 17, '#BFE3F7', st('#1C6FA6', 2)) + C(-.5, 0, 13, '#6A32B8', st('#2E0F5C', 1.8)) + C(-5, -4, 2.6, '#9A6AE0') + C(4, 3, 3, '#4A1F8A'));
   const mon = (x, y, z) => P(x, y, z || 1, D('M-22 2C-26 -14 -10 -26 4 -24C20 -24 28 -8 24 6C22 20 6 26 -6 23C-16 22 -22 14 -22 2Z', '#D5DDF5', '#4A5A9A', 2) + nu('M-14 -4C-14 -18 6 -20 14 -12C20 -4 18 10 10 14C4 16 0 10 4 4C4 -2 -2 -2 -4 3C-8 8 -14 4 -14 -4Z') + gra('#A0AEDC', [[-14, 12], [-6, 16], [18, 12], [-18, 4]]));
   const anti = (x, y, g, c) => P(x, y, 1, G(`rotate(${g || 0})`, D('M0 8V0L-6 -7M0 0L6 -7', 0, OS, 5) + D('M0 8V0L-6 -7M0 0L6 -7', 0, c, 2.8)));
-  const agA = (x, y, g) => P(x, y, 1, G(`rotate(${g})`, D('M0 0V-7', 0, OS, 3) + D('M-5 -7L0 -15L5 -7Z', '#FFD21A', OS, 1.4))), agB = (x, y, g) => P(x, y, 1, G(`rotate(${g})`, D('M0 0V-7', 0, OS, 3) + C(0, -11, 4.6, '#5AC8FF', st(OS, 1.4))));
-  const erG = (x, y, r, t) => { const l = t === 'O' ? [] : [0, 45, 90, 135, 180, 225, 270, 315]; return l.map((g, i) => { const a = (g - 90) * Math.PI / 180, X = x + r * Math.cos(a), Y = y + r * Math.sin(a), f = t === 'AB' ? (i % 2 ? agB : agA) : t === 'A' ? agA : agB; return f(X, Y, g); }).join('') + C(x, y, r, RJ, st(RO, 2.4)) + C(x, y, r * .55, '#B51F33') + D(`M${x - r * .7} ${y - r * .3}Q${x - r * .4} ${y - r * .8} ${x + r * .1} ${y - r * .8}`, 0, '#FF9CA8', 2.6); };
   const endo = (y, a, b, up) => { let q = ''; for (let x = a; x < b; x += 44) q += D(`M${x + 1} ${y}Q${x + 22} ${y + (up ? -9 : 9)} ${x + 43} ${y}Q${x + 22} ${y + (up ? 7 : -7)} ${x + 1} ${y}Z`, '#FFB38A', '#8A3A1C', 1.8) + E(x + 22, y, 7, 2.6, '#7A3FC0'); return q; };
 
   LAM.tubosangre = function (N) {
@@ -97,18 +95,34 @@
   };
   LAM.hemostasia.rejilla = 3;
 
+  // antígeno y anticuerpo con formas que encajan: A = triángulo y muesca en V; B = bolita y copa. En las dos piezas +y va del eritrocito hacia afuera
+  const acC = { A: '#FF8A1C', B: '#2E6BD0' };
+  const agE = t => D('M0 -17V-8', 0, OS, 2.6) + (t === 'A' ? D('M-6.2 -8.6H6.2L0 .2Z', AM, OS, 1.6) : C(0, -6.6, 5, '#5AC8FF', st(OS, 1.6)));
+  const punA = t => t === 'A' ? 'M-8.500 7V-9L0 2.400L8.500 -9V7Q0 11 -8.500 7Z' : 'M-8.500 7V-7.500H-6.300A6.300 6.300 0 0 0 6.300 -7.500H8.500V7Q0 11 -8.500 7Z';
+  const acE = (t, ab) => { const c = acC[t], bz = ab ? 'M0 24V2M0 2H-15M0 2H15' : 'M0 34V14L-13 0M0 14L13 0', q = ab ? [[-18, 0, 90], [18, 0, -90]] : [[-13, -8, 0], [13, -8, 0]]; return D(bz, 0, OS, 10) + D(bz, 0, c, 6.400) + D(ab ? 'M0 22V6' : 'M0 32V17', 0, '#fff', 1.500, ' stroke-opacity=".7"') + q.map(p => G(`translate(${p[0]} ${p[1]}) rotate(${p[2]})`, D(punA(t), c, OS, 1.800))).join(''); };
+  const erE = (x, y, r, t, n, k) => (t === 'O' ? '' : giros(n || 8, (g, i) => G(`translate(${x} ${y}) rotate(${g - 90}) translate(0 ${r + 14 * (k || 1)}) scale(${k || 1})`, agE(t === 'AB' ? 'AB'[i % 2] : t)))) + C(x, y, r, RJ, st(RO, 2.4)) + C(x, y, r * .55, '#B51F33') + D(`M${x - r * .7} ${y - r * .3}Q${x - r * .4} ${y - r * .8} ${x + r * .1} ${y - r * .8}`, 0, '#FF9CA8', 2.6);
   LAM.gruposabo = function (N, _h, k) {
-    const w = 160, h = 140, t = ['A', 'B', 'AB', 'O'][k]; let s = fondo('#FFF0D0', w, h) + erG(80, 70, 32, t) + T(80, 78, t + (t.length < 2 ? '  ' : ' '), 23, '#fff');
-    const cA = '#FF5FA2', cB = '#7A3FC0', pos = [[20, 24], [140, 24], [20, 112], [140, 112]];
-    s += pos.map((p, i) => { const c = k === 0 ? cB : k === 1 ? cA : k === 2 ? '' : i % 2 ? cA : cB; return c ? mueve(anti(p[0], p[1], [120, -120, 40, -40][i], c), '0 0;2 -4;0 0', 2, i * .3) : ''; }).join('');
-    return meCel(s, w, h, N[k]);
+    const w = 170, h = 166, t = ['A', 'B', 'AB', 'O'][k], v = ['B', 'A', '', 'AB'][k]; let s = fondo('#FFF0D0', w, h) + erE(85, 76, 31, t, 8, .95) + T(85, 84, t + (t.length < 2 ? '  ' : ' '), 23, '#fff');
+    if (v) s += [[22, 26, 140], [148, 26, -140], [22, 124, 40], [148, 124, -40]].map((p, i) => mueve(G(`translate(${p[0]} ${p[1]}) rotate(${p[2]}) scale(.72) translate(0 -10)`, acE(v[i % v.length])), '0 0;2 -4;0 0', 2, i * .3)).join('');
+    return meCel(s + T(85, 158, v ? v.split('').map(x => 'anti-' + x).join(' y ') : 'sin anticuerpos', 13, '#1B2A4A'), w, h, N[k]);
   };
   LAM.gruposabo.rejilla = 4;
 
+  LAM.llaveabo = function (N, _h, k) {
+    const w = 200, h = 140, ag = k === 1 ? 'B' : 'A', ac = k ? 'B' : 'A', z = 1.75; let s = fondo('#FFF0D0', w, h);
+    s += [[24, 121, -14], [176, 121, 14]].map(p => G(`translate(${p[0]} ${p[1]}) rotate(${180 + p[2]}) scale(${z}) translate(0 17)`, agE(ag))).join('');
+    s += G(`translate(100 ${112 - 25 * z}) rotate(180) scale(${z})`, [-13, 13].map(x => G(`translate(${x} -8)`, agE(ag))).join('') + (k === 2 ? mueve(G('translate(0 11)', acE(ac)), '0 0;0 4;0 0', 1.8) : mueve(acE(ac), '0 0;0 0;0 0;0 9;0 0', 4)));
+    s += E(100, 176, 150, 64, RJ, st(RO, 3)) + D('M6 128C40 118 70 115 100 115', 0, '#FF9CA8', 3);
+    s += k === 2 ? C(170, 26, 15, '#E33B3B', st(OS, 2)) + D('M164 20L176 32M176 20L164 32', 0, '#FFF6E4', 3.400) : C(170, 26, 15, '#16A82B', st(OS, 2)) + D('M163 26L168 32L178 20', 0, '#FFF6E4', 3.400);
+    return meCel(s + T(38, 24, 'anti-' + ac, 14, '#1B2A4A') + T(100, 133, 'antígeno ' + ag, 13, '#fff'), w, h, N[k]);
+  };
+  LAM.llaveabo.rejilla = 3;
+
   LAM.aglutina = function (N, _h, k) {
-    const w = 340, h = 130; let s = fondo('#FFF0D0', w, h);
-    if (!k) s += mueve([[30, 40], [96, 84], [160, 42], [230, 88], [298, 44], [-30, 86]].map((p, i) => erG(p[0], p[1], 17, 'A')).join('') + [[64, 26], [196, 100], [130, 108], [270, 24]].map((p, i) => anti(p[0], p[1], i * 70, '#7A3FC0')).join(''), '0 0;10 3;0 0', 3);
-    else s += [[80, 44], [122, 40], [100, 80], [142, 78], [62, 84]].map(p => erG(p[0], p[1], 15, 'B')).join('') + [[101, 26, 180], [122, 62, 0], [84, 64, 90], [121, 96, 0], [60, 62, 40], [150, 56, -30]].map(p => anti(p[0], p[1], p[2], '#7A3FC0')).join('') + meF(172, 66, 206, 66, OS, 4) + D('M226 60C222 38 250 30 262 42L268 36L272 50C286 52 288 74 276 80L270 92L260 86C240 94 224 82 226 60Z', '#E2707C', RO, 2.6, ' stroke-dasharray="14 5"') + [[284, 40], [300, 58], [296, 88], [270, 108], [232, 106], [314, 78]].map((p, i) => meLa(p[0], p[1], C(0, 0, 5, '#C22437', st(RO, 1.4)), 1.2 + i * .15)).join('');
+    const w = 340, h = 130; let s = fondo('#FFF0D0', w, h); const sue = (x, y, g) => G(`translate(${x} ${y}) rotate(${g}) scale(.62)`, acE('B'));
+    if (!k) s += mueve([[36, 40], [104, 88], [176, 40], [244, 88], [308, 40], [-34, 88]].map(p => erE(p[0], p[1], 15, 'A', 6, .62)).join('') + [[74, 22, 80], [214, 22, 80], [138, 108, -80], [280, 108, -80]].map(p => sue(p[0], p[1], p[2])).join(''), '0 0;8 3;0 0', 3);
+    else { const c = [[34, 34], [99, 34], [66.500, 90], [131.500, 90]];
+      s += c.map(p => erE(p[0], p[1], 14, 'B', 6, .62)).join('') + [[0, 1, 180], [0, 2, 60], [1, 2, -60], [1, 3, 60], [2, 3, 0]].map(q => { const A = c[q[0]], B = c[q[1]]; return G(`translate(${(A[0] + B[0]) / 2} ${(A[1] + B[1]) / 2}) rotate(${q[2]}) scale(.62)`, acE('B', 1)); }).join('') + meF(172, 62, 206, 62, OS, 4) + D('M226 60C222 38 250 30 262 42L268 36L272 50C286 52 288 74 276 80L270 92L260 86C240 94 224 82 226 60Z', '#E2707C', RO, 2.6, ' stroke-dasharray="14 5"') + [[284, 40], [300, 58], [296, 88], [270, 108], [232, 106], [314, 78]].map((p, i) => meLa(p[0], p[1], C(0, 0, 5, '#C22437', st(RO, 1.4)), 1.2 + i * .15)).join(''); }
     return meCel(s, w, h, N[k]);
   };
   LAM.aglutina.rejilla = 2;
