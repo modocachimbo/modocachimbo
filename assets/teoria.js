@@ -67,6 +67,7 @@
   var LAM_TEMA = {
     'eco-ciencia-economica': { v: 1, n: ['ekobjeto', 'ekescasez', 'ekcosto', 'ekfpp', 'ekpreg', 'eksist', 'ekfines', 'ekfenom', 'ekmetodo', 'ekotros', 'ekramas', 'ekmima', 'ekagente', 'ekpolit', 'ekhierro'] },
     'eco-doctrinas': { v: 1, n: ['ekantig', 'ekbalanza', 'ekmerc', 'ekfisio', 'ekclases', 'ekalfiler', 'ekmano', 'ekventaja', 'ekmalthus', 'ekplusvalia', 'ekmarx', 'ekutil', 'ekequil', 'ekkeynes', 'ekcuatro'] },
+    'eco-necesidades-bienes': { v: 1, n: ['ekproceso', 'eksatis', 'ekrasgos', 'ekcambian', 'ekimporta', 'eknatura', 'ekmaslow', 'eklibre', 'ekmesa', 'ekdura', 'ekrelacion', 'ekingreso', 'ekley', 'ektocar', 'ekusuca', 'ekserv', 'ekquien'] },
     'geo-economica': { v: 1, n: ['ghsector', 'ghinten', 'ghexten', 'ghagro', 'ghirriga', 'ghcria', 'ghrazas', 'ghaflora', 'ghpesca', 'ghpeligro', 'ghminas', 'ghmina', 'ghenerg', 'ghindus', 'ghfactor', 'ghvias', 'ghtrans', 'ghturis'] },
     'geo-geodesia': { v: 1, n: ['gomide', 'gocenit', 'goparal', 'goecuad', 'gomerid', 'gogreen', 'golinea', 'gocoord', 'goextre', 'goantip', 'gohusos', 'goregla', 'gomagne', 'gorosa', 'goorien', 'godocs', 'goproy', 'gocurvas', 'goreglas'] },
     'geo-ocho-regiones': { v: 1, n: ['gwperfil', 'gwpistas', 'gwchala', 'gwyunga', 'gwyungas', 'gwquechua', 'gwsuni', 'gwpuna', 'gwjanca', 'gwrupa', 'gwomagua', 'gwpisos'] },
