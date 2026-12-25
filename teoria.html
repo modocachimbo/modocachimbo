@@ -217,9 +217,12 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .cont:active{transform:translateY(3px);border-bottom-width:2px}
 .cuenta{font-size:12.5px;color:var(--dim)}.cuenta b{color:var(--lima)}
 .vt{color:var(--dim);text-decoration:underline;font-size:12.5px}
-@media(max-width:520px){.wrap{padding-left:12px;padding-right:12px}.blk{padding:14px;border-radius:18px;margin-bottom:12px}.lec{font-size:26px;margin:8px 0 12px}.vs{gap:5px}.vs .lado{padding:8px}.vs ul{font-size:12.5px}.t th,.t td{padding:7px 6px;font-size:12.5px}.t th,.t td{overflow-wrap:normal;word-break:normal}}
+@media(max-width:520px){.wrap{padding-left:12px;padding-right:12px}.blk{padding:14px;border-radius:18px;margin-bottom:12px}.lec{font-size:26px;margin:8px 0 12px}.vs{gap:5px}.vs .lado{padding:8px}.vs ul{font-size:12.5px}.t th,.t td{padding:7px 6px;font-size:12.5px}.t th,.t td{overflow-wrap:normal;word-break:normal}}@media(max-width:1100px){table.t th{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}}
 /* tablas de 3 columnas en celular: la primera celda va arriba como título y las otras dos debajo */
 @media(min-width:521px){.t td{overflow-wrap:break-word;word-break:normal;hyphens:none}}@media(max-width:520px){.t3,.t3 tbody{display:block}.t3 tr{display:grid;grid-template-columns:1fr 1.25fr}.t3 td:first-child{grid-column:1/-1;font-weight:1000;font-size:14px;padding-bottom:0}.t3 td:not(:first-child){border-top:0;padding-top:3px}.t3 th:first-child{display:none}}
+/* tabla que no entra en la pantalla (apilaTablas): cada fila es una ficha, con el nombre de la columna al lado de su dato */
+@media screen{.tbl.apila{overflow:visible}.apila .t,.apila .t tbody,.apila .t tr{display:block}.apila .t tr:first-child{display:none}.apila .t td{display:table;width:100%;overflow-wrap:anywhere;padding:5px 12px;border-top:0;font-size:13.5px;line-height:1.4}.apila:not(.una) .t td:first-child{display:block;padding:10px 12px 3px;font-size:15.5px;font-weight:1000;color:var(--lima)}.apila .t td:last-child{padding-bottom:11px}.apila .t tr:nth-child(n+3) td:first-child{border-top:2px solid var(--b)}html[data-modo="claro"] .apila:not(.una) .t td:first-child{color:#0F7A1F}}
+.tc{display:none}@media screen{.apila .tc{display:table-cell;width:var(--tc,37%);overflow-wrap:normal;padding-right:10px;font-size:12.5px;font-weight:900;color:var(--dim)}.alto.apila .tc{display:block;width:auto;padding:0}}
 /* preguntas al final de la parte */
 .reto{margin-top:8px}.reto h3{font-size:26px;margin:6px 0 12px}
 .reto-g{display:grid;gap:14px;align-items:start}
@@ -1298,6 +1301,19 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     L.forEach(function (x) { if (x.W > 40 && x.w > x.W) x.k.style.fontSize = Math.max(.48, x.W / x.w * .97) * parseFloat(getComputedStyle(x.k).fontSize) + 'px'; });
   }
   window.MCKatex.cabe = cabeKatex;
+  // Tablas que no entran en la pantalla: con 4 o más columnas en celular, o si se desbordan, pasan a fichas
+  function apilaTabla(c) {
+    var t = c.querySelector('.t'), W = c.clientWidth; if (!t || !W || c._w === W) return;
+    var antes = c.classList.contains('apila'), th = t.rows[0].cells, n = th.length;
+    c._w = W; c.classList.remove('apila', 'alto');
+    var si = n > 3 && W < 480 || c.scrollWidth > W + 1 || t.scrollWidth > t.clientWidth + 1;
+    if (si && !t.querySelector('.tc')) [].forEach.call(t.rows, function (f, i) { if (i) [].forEach.call(f.cells, function (d, k) { if ((k || t.rows.length === 2) && th[k]) d.insertAdjacentHTML('afterbegin', '<span class="tc">' + th[k].innerHTML + '</span>'); }); });
+    c.classList.toggle('apila', si);
+    c.classList.toggle('una', si && t.rows.length === 2);
+    if (si) { c.style.removeProperty('--tc'); var m = 0; t.querySelectorAll('.tc').forEach(function (x) { m = Math.max(m, x.offsetWidth); }); c.style.setProperty('--tc', m + 'px'); c.classList.toggle('alto', m > W * .45); }   // todos los datos empiezan en la misma línea
+    if (si !== antes) cabeKatex(c);
+  }
+  var ojoTablas = window.ResizeObserver && new ResizeObserver(function (es) { es.forEach(function (e) { apilaTabla(e.target); }); });
   function mostrar() {
     if (!D) return;
     clearTimeout(relojQ); relojQ = null;
@@ -1308,6 +1324,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     app.innerHTML = '<div class="vista">' + H + '</div>';
     window.scrollTo(0, 0);
     katex(app); avisarVista();
+    if (ojoTablas) { ojoTablas.disconnect(); app.querySelectorAll('.tbl').forEach(function (c) { ojoTablas.observe(c); }); }
     if (vigia) vigia.disconnect();
     var bl = app.querySelectorAll('.blk');
     if (ancho) ancho.disconnect();
