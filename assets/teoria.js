@@ -109,7 +109,7 @@
     'bio-origen-evolucion': { v: 2, n: ['quimicaevo', 'miller', 'tiempovida', 'homologos'] },
     'ana-epitelial-conectivo': { v: 4, n: ['histocomp', 'gastrulahi', 'cuatrotej', 'regenhi', 'epiregion', 'unioneshi', 'funepihi', 'simpleshi', 'seudohi', 'estrathi', 'glanuni', 'glanorig', 'secrecionhi', 'adenomhi', 'anficrinhi', 'conechi', 'embrionhi', 'laxodenso', 'elasreti', 'linfohi', 'adiposohi', 'cartcelhi', 'cartiposhi', 'oseocelhi', 'oseotiphi', 'pielhi', 'estratoshi', 'quemahi'] },
     'ana-muscular-nervioso': { v: 6, n: ['funmus', 'promus', 'tipmus', 'orgmus', 'fibmus', 'sarcodet', 'sarcocon', 'acopmus', 'proneu', 'neuest', 'neutip', 'neufun', 'grisbl', 'gliatip', 'impfas', 'impcur', 'sinqui'] },
-    'ana-oseo': { v: 1, n: ['quimicahueso', 'celoseas', 'osteona', 'huesolargo', 'tiposhueso', 'osifica', 'calciohueso', 'craneo', 'columna', 'vertebras', 'esqueleto', 'mano', 'articul'] },
+    'ana-oseo': { v: 2, n: ['funose', 'matrizos', 'quimicahueso', 'celoseas', 'resorcio', 'esponjos', 'osteona', 'madurez', 'huesolargo', 'capashue', 'tiposhueso', 'osifmem', 'osifica', 'fractura', 'calciohueso', 'craneo', 'columna', 'vertebras', 'esqueleto', 'mano', 'articul'] },
     'ana-sangre': { v: 2, n: ['tubosangre', 'eritro', 'epoaltura', 'leucos', 'fagocita', 'hemostasia', 'gruposabo', 'llaveabo', 'aglutina', 'rhfetal', 'vasos', 'intercambio'] },
     'ana-cardiovascular': { v: 1, n: ['corazon', 'paredcor', 'coronarias', 'conduccion', 'ciclocar', 'ecg', 'circula', 'cayado', 'placa'] },
     'ana-respiratorio': { v: 1, n: ['viasresp', 'laringe', 'alveolo', 'ventila', 'espiro', 'gasestrans', 'controlresp'] },
