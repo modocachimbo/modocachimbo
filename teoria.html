@@ -1318,7 +1318,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   var vigia = null, mueve = null;
   // Opciones de KaTeX (también las usa el PDF): \va…\vf pintan una letra; solo se confía en esas clases
   function opcKatex(salida) {
-    var m = {}; 'abcdef'.split('').forEach(function (l) { m['\\v' + l] = '\\htmlClass{va-' + l + '}{#1}'; });
+    var m = {}; 'abcdef'.split('').forEach(function (l) { m['\\v' + l] = CURSO === 'quimica' ? '#1' : '\\htmlClass{va-' + l + '}{#1}'; });   // Química: fórmulas de un solo color, el del modo
     return { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, strict: false, macros: m, output: salida || 'htmlAndMathml',
       trust: function (c) { return c.command === '\\htmlClass' && /^va-[a-f]$/.test(c['class']); } };
   }

@@ -14,8 +14,11 @@
   const mueve = (h, v, t, b) => `<g${/^0 0/.test(v) ? '' : ` transform="translate(${v.split(';')[0]})"`}>${h}<animateTransform attributeName="transform" type="translate" values="${v}" dur="${t || 3}s" begin="${b || 0}s" repeatCount="indefinite"/></g>`;
   const vib = (h, a, i) => mueve(h, `0 0;${a} ${-a};${-a} ${a * .6};${a * .6} ${a};0 0`, .5 + (i % 5) * .13);
   const sm = (h, v, t, a, b) => `<g>${h}<animate attributeName="${a || 'opacity'}" values="${v}" dur="${t || 2}s" begin="${b || 0}s" repeatCount="indefinite"/></g>`;
-  const cel = (s, n, w, h) => meCel(qD + R(0, 0, w || 160, h || 110, 0, NOCHE) + s, w || 160, h || 110, n);
-  const lam = (s, H, n) => recorta(svg(qD + R(0, 0, 440, H, 14, NOCHE) + s, H, n));
+  // Trazo fino: líneas y letras más delgadas; las letras propias del dibujo, un poco más chicas (los rótulos L no cambian de tamaño)
+  const fino = h => h.replace(/stroke-width="([\d.]+)"/g, (_, n) => `stroke-width="${+(n * .62).toFixed(2)}"`).replace(/font-weight="1000"/g, 'font-weight="700"');
+  const chico = h => h.replace(/font-size="([\d.]+)"/g, (_, n) => `font-size="${+(n > 60 ? n * .72 : n > 11 ? n * .86 : +n).toFixed(1)}"`);
+  const cel = (s, n, w, h) => meCel(qD + R(0, 0, w || 160, h || 110, 0, NOCHE) + fino(chico(s)), w || 160, h || 110, n);
+  const lam = (s, H, n) => recorta(svg(qD + R(0, 0, 440, H, 14, NOCHE) + fino(s), H, n));
   const izq = (x, y, t, z, c) => T(x, y, t, z || 13, c || '#fff', 'start');
   const pil = (x, y, t, c, z) => { z = z || 12; const w = t.length * z * .6 + 16; return R(x - w / 2, y - z * .85, w, z * 1.7, z * .85, c || AM, st(OS, 1.5)) + T(x, y + z * .36, t, z, '#120E22'); };
   // Ejes de una gráfica: origen (x, y), ancho w y alto h, con sus nombres
@@ -85,6 +88,40 @@
     s += R(16, 268, 408, 70, 12, '#1A2250', st('#3C4C8F', 1.6)) + [84, 220, 356].map(x => C(x, 303, 31, '#5CC8FF', ' fill-opacity=".14"') + C(x, 303, 5, 'url(#qO)')).join('') + [282, 324].map((y, i) => D(`M20 ${y}H420`, 0, a, 1.6, ' stroke-opacity=".5"') + meFl(`M20 ${y}H420`, C(0, 0, 3.4, a), 2.6, i * .7)).join('') + D('M20 304H210L150 336', 0, '#FF5F6E', 2) + meFl('M20 304H210L150 336', C(0, 0, 3.8, '#FF5F6E'), 2.6);
     return lam(s + L(N, 0, 66, 86, 48, 138) + L(N, 1, 246, 238, 252, 196) + L(N, 2, 372, 30, 352, 100) + L(N, 3, 374, 184, 330, 150) + L(N, 4, 96, 30, 184, 82), H, 'Experimento de la lámina de oro');
   };
+
+  // Estructura del átomo: los colores van con las letras de la fórmula (A naranja, Z azul, N rosa, electrones verde, carga morada)
+  const cA = '#FFC93C', cZ = '#5CC8FF', cN = '#FF8FBE', cE = '#8BE04E', cQ = '#C9A6FF';
+  const nota = (x, y, z, e, A, Z, q, N) => { const w = z * (e.length > 1 ? .7 : .4), u = z * .42; return T(x, y, e, z) + T(x - w, y - z * .5, A, u, cA, 'end') + T(x - w, y + z * .1, Z, u, cZ, 'end') + (q ? T(x + w, y - z * .5, q, u, cQ, 'start') : '') + (N ? T(x + w, y + z * .1, N, u, cN, 'start') : ''); };
+  const nucleo = (x, y, n, r, k) => Array.from({ length: n }, (_, i) => { const d = k * Math.sqrt((n - i - .5) / n), a = i * 2.4; return at(+(x + d * Math.cos(a)).toFixed(1), +(y + d * Math.sin(a)).toFixed(1), r, i % 2 ? 'O' : 'M'); }).join('');
+  LAM.atomozonas = N => {
+    const H = 320, X = 140, Y = 158; let s = `<defs><radialGradient id="qNu"><stop offset="0" stop-color="#5CC8FF" stop-opacity=".55"/><stop offset=".6" stop-color="#3F6BE8" stop-opacity=".28"/><stop offset="1" stop-color="#3F6BE8" stop-opacity=".04"/></radialGradient></defs>`;
+    s += C(X, Y, 112, 'url(#qNu)', st('#5E78D0', 1.6) + ' stroke-dasharray="4 6"') + nub(150, 77).map(p => { const r = 26 + 82 * p[0], a = p[1] * 6.283; return C((X + r * Math.cos(a)).toFixed(1), (Y + r * Math.sin(a)).toFixed(1), 1.5, '#9FDCFF', ` fill-opacity="${(.95 - p[0] * .6).toFixed(2)}"`); }).join('');
+    s += [[92, 34, 20], [84, 30, 80], [94, 34, 140]].map((o, i) => G(`translate(${X} ${Y}) rotate(${o[2]})`, meFl(`M-${o[0]} 0A${o[0]} ${o[1]} 0 1 1 ${o[0]} 0A${o[0]} ${o[1]} 0 1 1 -${o[0]} 0`, ele(0, 0, 6), 3 + i * .7))).join('') + ele(X - 74, Y + 48, 7);
+    s += D(`M${X + 3} ${Y - 9}L322 78M${X + 3} ${Y + 9}L322 238`, 0, '#FFD21A', 1.6, ' stroke-dasharray="5 5"') + nucleo(X, Y, 7, 3.2, 6) + C(X, Y, 11, 'none', st('#FFD21A', 1.8));
+    s += C(338, Y, 82, '#0E1433', st('#FFD21A', 3)) + sm(C(338, Y, 58, '#FF9F5A', ' fill-opacity=".2"'), '1;.4;1', 2.4) + [[338, 118, 'O'], [306, 134, 'M'], [370, 134, 'M'], [300, 170, 'O'], [376, 172, 'O'], [324, 198, 'M'], [356, 198, 'O'], [338, 158, 'M']].map((p, i) => vib(at(p[0], p[1], 20, p[2], p[2] === 'O' ? '+' : 'n', p[2] === 'O' ? 20 : 15), .7, i)).join('');
+    return lam(s + L(N, 0, 92, 24, 104, 62) + L(N, 1, 56, 296, X - 74, Y + 55) + L(N, 2, 196, 296, X + 3, Y + 12) + L(N, 3, 384, 296, 358, 212) + L(N, 4, 338, 24, 308, 116), H, 'El átomo: zona extranuclear y núcleo');
+  };
+
+  LAM.quarksn = (N, _, k) => {
+    const Q = [['d', 'u', 'u'], ['u', 'd', 'd']][k], p = [[80, 30], [55, 73], [105, 73]], c = k ? '#9FB0C6' : '#FF7A6E';
+    const res = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), g = Math.atan2(b[1] - a[1], b[0] - a[0]); let d = ''; for (let i = 0; i <= 40; i++) { const t = 15 + (l - 30) * i / 40, o = 3.4 * Math.sin(i / 40 * Math.PI * 8); d += (i ? 'L' : 'M') + (a[0] + t * Math.cos(g) - o * Math.sin(g)).toFixed(1) + ' ' + (a[1] + t * Math.sin(g) + o * Math.cos(g)).toFixed(1); } return sm(D(d, 0, '#FFD21A', 2), '1;.45;1', 1.1); };
+    return cel(C(80, 57, 50, c, ' fill-opacity=".16"' + st(c, 2.4)) + res(p[0], p[1]) + res(p[1], p[2]) + res(p[2], p[0]) + p.map((q, i) => { const u = Q[i] === 'u'; return at(q[0], q[1], 15, u ? 'P' : 'N') + T(q[0], q[1] + 1, Q[i], 15) + T(q[0], q[1] + 10.5, u ? '+2/3' : '−1/3', 8); }).join('') + T(143, 24, k ? '0' : '+1', 17, c), N[k]);
+  };
+  LAM.quarksn.rejilla = 2;
+
+  LAM.nuclidolee = N => {
+    const H = 300; let s = R(20, 52, 232, 166, 18, '#1A2250', st('#C6E000', 3)) + T(136, 170, 'E', 96) + T(84, 112, 'A', 28, cA) + T(84, 184, 'Z', 28, cZ) + T(190, 112, 'q', 28, cQ) + T(190, 184, 'N', 28, cN);
+    s += R(276, 52, 148, 166, 18, '#0E1433', st('#3C4C8F', 2)) + T(350, 76, 'sodio', 14, GR) + nota(348, 124, 38, 'Na', '23', '11', '1+', '12') + D('M290 146H410', 0, '#3C4C8F', 2) + [['p⁺', '11', cZ], ['n⁰', '23 − 11 = 12', cN], ['e⁻', '11 − 1 = 10', cE]].map((r, i) => izq(292, 167 + i * 20, r[0], 14, r[2]) + izq(322, 167 + i * 20, r[1], 14)).join('');
+    return lam(s + L(N, 0, 136, 278, 136, 174) + L(N, 1, 78, 244, 84, 190) + L(N, 2, 222, 244, 190, 190) + L(N, 3, 78, 24, 84, 88) + L(N, 4, 214, 24, 190, 88), H, 'Cómo se lee un núclido');
+  };
+
+  LAM.ionespar = (N, _, k) => {
+    const d = [['Ar', '40', '18', '', 22, 'X'], ['Ca', '40', '20', '2+', 20, 'P'], ['Cl', '35', '17', '1−', 18, 'Cl']][k], O = [49, 55];
+    const s = [2, 8, 8].map((n, i) => C(O[0], O[1], 18 + i * 13, 'none', st('#5E6E9E', 1.4)) + G(`translate(${O[0]} ${O[1]})`, gira(Array.from({ length: n }, (_, j) => G(`rotate(${j * 360 / n + i * 20})`, ele(18 + i * 13, 0, 3.2))).join(''), 6 + i * 3))).join('') + at(O[0], O[1], 12, d[5], d[2] + 'p', 10);
+    const m = k === 1 ? mueve(ele(0, 0, 4), '79 28;98 8', 1.6) + mueve(ele(0, 0, 4), '83 78;100 100', 1.6, .5) : k === 2 ? mueve(ele(0, 0, 4), '100 8;79 26', 1.6) : '';
+    return cel(s + m + nota(126, 42, 21, d[0], d[1], d[2], d[3]) + [['p⁺', d[2], cZ], ['n⁰', d[4], cN]].map((r, i) => izq(116, 60 + i * 14, r[0], 11, r[2]) + izq(136, 60 + i * 14, r[1], 11)).join('') + R(111, 79, 46, 18, 6, cE) + izq(116, 92, 'e⁻', 11, '#10142A') + izq(136, 92, '18', 11, '#10142A'), N[k]);
+  };
+  LAM.ionespar.rejilla = 3;
 
   LAM.nucleido = N => {
     const H = 300; let s = R(30, 60, 170, 170, 18, '#1A2250', st('#C6E000', 3)) + T(120, 172, 'Na', 74) + T(62, 108, '23', 28, '#FFC93C') + T(62, 206, '11', 28, '#5CC8FF') + T(180, 106, '1+', 24, '#FF8FBE');

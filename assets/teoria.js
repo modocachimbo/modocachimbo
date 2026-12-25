@@ -116,7 +116,7 @@
     'ana-excretor': { v: 1, n: ['viasuri', 'rinoncorte', 'vejigacorte', 'nefrona', 'pasosorina', 'yuxta', 'raas', 'adhagua'] },
     'ana-reproductor': { v: 1, n: ['mascul', 'testiculo', 'celtest', 'femen', 'ovarioc', 'ciclomen', 'viajecig', 'placenta'] },
     'ana-endocrino': { v: 1, n: ['glandendo', 'mecanismo', 'hipofisis', 'tiroides', 'retroneg', 'suprarren', 'islote', 'glucosahor'] },
-    'qui-materia-atomo': { v: 1, n: ['clasmateria', 'separa', 'estadosmat', 'cambiosest', 'curvacal', 'modelosat', 'laminaoro', 'nucleido', 'ionforma', 'isotopos', 'ondapartes', 'espectro', 'saltoelec'] },
+    'qui-materia-atomo': { v: 3, n: ['clasmateria', 'separa', 'estadosmat', 'cambiosest', 'curvacal', 'modelosat', 'laminaoro', 'atomozonas', 'quarksn', 'nuclidolee', 'ionespar', 'nucleido', 'ionforma', 'isotopos', 'ondapartes', 'espectro', 'saltoelec'] },
     'fis-vectores': { v: 1, n: ['elemvector', 'tiposvector', 'porescalar', 'poligono', 'paralelog', 'casosres', 'abanico', 'compovector', 'notables', 'unitarios', 'sumaejes'] },
     'fis-cinematica-1': { v: 1, n: ['elemmov', 'velocimetro', 'mrutira', 'encuentros', 'trenpuente', 'signoacel', 'galileo', 'grafmov', 'areavt'] },
     'fis-cinematica-2': { v: 1, n: ['plumapiedra', 'lanzavertical', 'parabola', 'angulostiro', 'tirohorizontal', 'circular', 'transmision'] },
