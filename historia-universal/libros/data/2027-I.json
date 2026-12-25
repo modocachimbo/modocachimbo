@@ -556,6 +556,7 @@
   {
     "num": "03",
     "name": "Grecia",
+    "teoria": "hu-grecia",
     "questions": [
       {
         "text": "Un historiador sostiene que la ampliación de la participación política fue un proceso gradual en Atenas. ¿Qué aspecto de las reformas de Solón respalda mejor esta afirmación?",
