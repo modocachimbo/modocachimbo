@@ -2495,6 +2495,7 @@
   {
     "num": "10",
     "name": "Geografía Económica",
+    "teoria": "geo-economica",
     "questions": [
       {
         "text": "El litoral peruano es reconocido por su alta productividad biológica gracias al fenómeno del afloramiento. Esta condición oceanográfica favorece el desarrollo de la pesca industrial, cuya principal finalidad económica y su posterior comercialización en el mercado internacional se enmarcan dentro de una actividad de carácter:",
