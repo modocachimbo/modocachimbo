@@ -1,0 +1,62 @@
+[
+  {
+    "codigo": "geo-ciencia-geografica",
+    "titulo": "Ciencia geográfica",
+    "partes": 8,
+    "actualizado": "2026-12-25T13:35:50.773Z"
+  },
+  {
+    "codigo": "geo-la-tierra",
+    "titulo": "La Tierra",
+    "partes": 8,
+    "actualizado": "2026-12-25T13:34:14.819Z"
+  },
+  {
+    "codigo": "geo-geodesia",
+    "titulo": "Geodesia",
+    "partes": 8,
+    "actualizado": "2026-12-25T14:53:57.254Z"
+  },
+  {
+    "codigo": "geo-geosfera",
+    "titulo": "Geósfera",
+    "partes": 8,
+    "actualizado": "2026-12-25T13:48:08.495Z"
+  },
+  {
+    "codigo": "geo-geodinamica",
+    "titulo": "Geodinámica",
+    "partes": 8,
+    "actualizado": "2026-12-25T13:56:32.093Z"
+  },
+  {
+    "codigo": "geo-peru-politico",
+    "titulo": "Perú Político",
+    "partes": 8,
+    "actualizado": "2026-12-25T14:03:36.562Z"
+  },
+  {
+    "codigo": "geo-geomorfologia-peru",
+    "titulo": "Geomorfología Peruana",
+    "partes": 8,
+    "actualizado": "2026-12-25T14:53:57.314Z"
+  },
+  {
+    "codigo": "geo-hidrografia-peru",
+    "titulo": "Hidrografía Peruana",
+    "partes": 8,
+    "actualizado": "2026-12-25T14:54:35.137Z"
+  },
+  {
+    "codigo": "geo-ocho-regiones",
+    "titulo": "Las Ocho Regiones Naturales del Perú",
+    "partes": 8,
+    "actualizado": "2026-12-25T14:53:57.415Z"
+  },
+  {
+    "codigo": "geo-economica",
+    "titulo": "Geografía Económica",
+    "partes": 8,
+    "actualizado": "2026-12-25T14:57:09.300Z"
+  }
+]

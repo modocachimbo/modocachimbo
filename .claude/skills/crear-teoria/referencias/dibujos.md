@@ -1,6 +1,6 @@
 # Dibujos nuevos
 
-Todos están en `assets/teoria-laminas.js` (SVG hecho con código, sin imágenes). Busca una lámina parecida y copia su estructura; no leas el archivo entero, es largo.
+Son SVG hechos con código, sin imágenes. Los primeros están en `assets/teoria-laminas.js` y los de cada tema nuevo, en `assets/laminas/`. Busca una lámina parecida y copia su estructura; no leas los archivos enteros, son largos.
 
 **Un archivo por tema.** Los dibujos de un tema nuevo van en `assets/laminas/<código>.js` (copia el inicio de `assets/laminas/ana-oseo.js`: saca sus ayudas de `window.MCLamKit`) y sus nombres en `LAM_TEMA` de `assets/teoria.js`. El nombre no debe existir en otro archivo. Al cambiar el dibujo, sube su `v`.
 
@@ -13,15 +13,25 @@ Todos están en `assets/teoria-laminas.js` (SVG hecho con código, sin imágenes
 **Sin relleno** se escribe `'none'`: con `0`, círculos y elipses salen negros.
 
 **Lámina con partes** (`[LÁMINA] nombre`)
-1. En `teoria-laminas.js`, agrega una función a `LAM` que recibe los nombres `N` y devuelve `svg(dibujo, alto, 'descripción')`. El ancho siempre es 440.
+1. En el archivo del tema, agrega una función a `LAM` que recibe los nombres `N` y devuelve `svg(dibujo, alto, 'descripción')`. El ancho siempre es 440.
 2. Señala cada parte con `L(N, k, x, y, px, py)`: k = número de parte desde 0, (x, y) = centro del rótulo, (px, py) = punto señalado.
-3. Agrega el nombre a `LAMINAS` en `assets/teoria.js`.
+3. Agrega el nombre a la lista `n` del tema en `LAM_TEMA`, de `assets/teoria.js` (`LAMINAS` solo si el dibujo va en `teoria-laminas.js`).
 
-**Dibujo de acompañamiento** (`[FIGURA] nombre`): igual, sin partes, y el nombre va en `FIGURAS`.
+**Dibujo de acompañamiento** (`[FIGURA] nombre`): igual, sin partes, y el nombre va en la lista `f` del tema (`FIGURAS` si va en `teoria-laminas.js`).
 
 **Portada del PDF:** si la lámina es bonita, agrégala a `FOCO` en `assets/teoria-pdf.js` para que salga en el mural.
 
 Ayudas que ya hay: `T` texto, `C` círculo, `E` elipse, `R` rectángulo, `D` trazo, `G` grupo, `esfera`, `bola`, `tubo`, `hoja`, `HX3`, `mol`, `agua`, `flecha`, `punta`.
+
+## Detalle desde el primer intento
+Liseth hizo rehacer cursos enteros porque los dibujos «estaban flojos». Hazlo así desde el inicio:
+- **Una escena por viñeta**, con `tira(nombre, …)` (240×135, en el mismo orden que las viñetas): fondo propio, suelo, y dos o tres objetos del tema. Nada de un ícono suelto sobre color plano.
+- **Personas de cuerpo entero**, con cuello, ropa de su época y los pies en el suelo. Suelo de `escena` en y≈114; `munE(x, y, k)` tiene los pies en y+36k.
+- **Textura y volumen** en cerros, agua, paredes y telas: luz arriba a la izquierda y sombra abajo.
+- **Usa el kit del curso** antes de dibujar de cero: `hu-kit.js` (Historia Universal), `geo-kit.js` (Geografía), `fis-kit.js` (Física). Si el curso no tiene y son varios temas, crea uno con sus fondos y objetos.
+- **Toda flecha se ve entera y con punta.** Animación solo en rutas, procesos y donde ayude a entender.
+- Medidas: tarjeta de zigzag 216×176, dibujo desde y=36 y fichas en y≈149. Rótulos de 11 o más.
+- Mira una hoja con todos los dibujos del tema antes de armar las capturas finales. Un nombre de pieza repetido en dos temas puede cambiarte un dibujo por otro.
 
 ## Estilo aprobado
 - **Muy elaborado**, aunque tome más tiempo: la teoría se arma una sola vez. Modelos: `planta`, `celula`, `digestion`, `membrana`, `reacciones`.
@@ -43,6 +53,7 @@ Ayudas que ya hay: `T` texto, `C` círculo, `E` elipse, `R` rectángulo, `D` tra
 - Piezas de la Guerra del Pacífico en `assets/laminas/hp-guerra-pacifico.js`: soldados con quepis `pru` (peruano, blanco y rojo), `chi` (chileno, azul y rojo) y `bol` (boliviano); con `...GRAU`, `...BOLO`, `...CACE`, `...PIER`, `...PRAD` o `...IGLE` en `solq` salen los personajes; `huascar` (monitor), `camp` (montonero con chullo; `lanz` u `honda` en `z`), `rabo` (rabona), `galga` (piedra que rueda), `tiro` y `humo` (cañonazos), `mece` (barco que sube y baja), banderas chicas `peB` y `chB`, y `tierra(g, colores)` (mapa del sur con costa fina: úsalo en acercamientos, porque `SUDA` se ve tosca). Si las figuras salen cortadas arriba, sube `alto` y mete todo en `G('translate(0 44)', …)`. Lo que se mueve con `animateMotion` (balas, piedras) lleva `transform="translate(x y)"` en su punto de partida y una ruta relativa: sin eso, en el PDF sale suelto en la esquina.
 - Piezas del siglo XX en `assets/laminas/hp-segundo-militarismo.js`: `mil` (militar con gorra; `u` color del uniforme, `o` galones), `obr` (obrero con gorra y overol), `muj` (mujer con vestido), sombreros `sarita` y `fedora(color)`, `lentes`, `auto`, `avion`, `vapor`, `ovej`, `edif` (edificio con ventanas), `urna`, `cart` (cartel de protesta), `goma` (bola de caucho) y `paraC` (paracaidista que baja). Un cartel se dibuja después de las personas y sin nadie delante; el rótulo repetido sobre el mapa sobra si ya hay ficha con ese nombre.
 - Piezas de 1956 a 2026 en `assets/laminas/hp-ultimos-gobiernos.js`: `civ` (civil con terno; `v: 1` pone la banda presidencial), `seno` (señora con vestido), presidentes `bela`, `vela`, `alan`, `fuji`, `pani`, `tole`, `huma`, `ppk`, `vizc`, `cast`, `jov` (joven), `coma` (comando), `masc` (mascarilla), `casco`, `heli`, `tanq`, `camio`, `tv(x, y, k, dibujo)`, `vela1` (vela encendida), `papel` y `palacio`.
+- **Historia Universal:** los `hu-*.js` usan `assets/laminas/hu-kit.js` (`window.MCHistU`; se carga solo). Pinta luz y sombra en cada pieza y recorta cada viñeta. `FO` pone el fondo, justo antes de las personas: `mont(y,c,h)`, `col`, `bos(y,c,'p')` (pinos), `ciu(y,c,estilo)` (eur, mod, ori, rom, med, fab, rui, ado, rus), `mar`, `dun`, `cam`, `hum`, `sal(estilo,c,y)` (salones: pal, est, igl, tal, egi, gre, mes, cav, lis); `y` es la línea del suelo y el último valor el ancho (440 en láminas anchas). `OB` agrega objetos (`vent, cuad, lib, cort, arana, antor, reloj, herr` en la pared, detrás de la gente; `barr, caj, sac, ces, vas, arb, roc, hier, flo, far, pap, libs, mac, esco` en el suelo). Toda viñeta lleva fondo propio y dos o tres objetos, sin tapar caras ni letras.
 - Piezas de la Prehistoria en `assets/laminas/hu-hominizacion.js`: `perf(x, y, k, {…})` (homínido de perfil; `t` inclina, `a`/`a2` brazos, `z` lo que lleva en la mano), `chimp`, `acacia`, `pasto`, `bisonP`, `manoP`, `cabraP`, `perroP`, `buey`, `trigoP`, `vasijaP`, `casaN` (casa de adobe), `pdr` (piedra), `sap` (persona de pie de frente) y los mapas reales `AFRI` (África) y `CREC` (Media Luna Fértil).
 - Piezas de Oriente en `assets/laminas/hu-estados-teocraticos.js`: `fara` (faraón), `egi` (egipcio), `mes` (mesopotámico), `heb` (hebreo), `pers` (persa), `ind` (indio), `chn` (chino), `terra` (soldado de terracota), `piraP`, `ziguP`, `plE` (columna egipcia), `esfin`, `carroE`, `barF` (barco fenicio), `ovejP`, `estelM` y los mapas reales `MRIO` (Asia y sus ríos), `MESO`, `NILM`, `MEDI` (Mediterráneo) y `PERS`.
 - Piezas de «Grecia» en `assets/laminas/hu-grecia.js`: `colG` (columna dórica, jónica o corintia), `temG` (templo), `gri` (griego), `hop` (hoplita), `escG`, `lanG`, `triG` (trirreme), `mac` (macedonio), `rom` (romano con toga), `legi` (legionario), `emp` (emperador), `elefP`, `lobaP`, `muro`, `fasc`, `cruP` y los mapas reales `GREC`, `ITAL`, `WMED` (Mediterráneo occidental), `IMPR` (Imperio romano) y `HELE` (de Grecia a la India).
@@ -53,5 +64,16 @@ Ayudas que ya hay: `T` texto, `C` círculo, `E` elipse, `R` rectángulo, `D` tra
 - Piezas de «Primera Guerra Mundial» en `assets/laminas/hu-primera-guerra.js`: `solG` (soldado por país), `banG` y `ukG` (banderas), `barG` (acorazado), `tanG` (tanque), `expG`, `humG`, `leyG` (leyenda de mapa), `vagG`, `obrG` (obrero), `camG` (campesino mexicano), `torP` (torre de petróleo)
 - Piezas de «Segunda Guerra Mundial» en `assets/laminas/hu-segunda-guerra.js`: `solU` (soldado aliado o japonés), `avG` (avión alemán, japonés o de Estados Unidos), `bomG` (bomba), `panG` (tanque), `casB` (casa bombardeada), `mussG` (Mussolini), `camN` (camisa negra), `fasG` (fasces), `honG` (hongo atómico), `maoG` (Mao), `chiG` (campesino chino)
 - Piezas de «Guerra Fría» en `assets/laminas/hu-guerra-fria.js`: `letC` (letra clara que el PDF respeta), `trajG` (persona con terno), `damM` (mujer moderna), `usaG` (bandera de Estados Unidos), `misG` (misil o cohete), `heliG` (helicóptero), `vieG` (Vietcong), `palG` (palmera), `cheG` (guerrillero), `jetG` (avión a reacción), `torB` (torre de vigilancia), `gandG` (Gandhi), `indG` (indio con turbante), `contG` (contenedor)
+- Piezas comunes de Geografía en `assets/laminas/geo-kit.js` (se baja solo antes de `geo-*.js`): árbol, cerro, casa, edificio, palmera, nubes, sol, barco, pez, volcán, aves, piedras, flores. `detalla(nombres, MAS)` pone textura y volumen a las superficies grandes según su color y agrega escenas al fondo o al frente; `data-liso="1"` deja un trazo plano y `data-tx="agua"` fuerza la textura.
+- Piezas de «Ciencia geográfica» en `assets/laminas/geo-ciencia-geografica.js`: `gloW` (globo terrestre), `cerW` (cerro con nieve), `volW` (volcán), `pinW` (marcador), `olaW` (olas), `casW` (casa), `surW` (campo de cultivo), `geoW` (geógrafo con sombrero), `humbW` (Humboldt); mapas reales `ORTA SURM PERS1 HUMM`.
+- Piezas de «La Tierra» en `assets/laminas/geo-la-tierra.js`: `espW` (cielo del espacio), `plaW` (planeta), `solW` (Sol), `nocW` (mitad de noche), `lunW` (Luna), `galW` (galaxia), `fleW` (flecha); globos reales `ORTN ORTE`.
+- Piezas de «Geodesia» en `assets/laminas/geo-geodesia.js`: `ptG linG parG merG` (puntos y líneas sobre un globo visto desde cualquier lado), `relW` (reloj), `satW` (satélite), `teoW` (teodolito), `bruW` (brújula); mapas reales `PACM WORH GREM EXTM EXTP`.
+- Piezas de «Geósfera» en `assets/laminas/geo-geosfera.js`: corW (Tierra cortada), crisW (cristal), llamaW, vapW (vapor), rocW (roca)
+- Piezas de «Geodinámica» en `assets/laminas/geo-geodinamica.js`: panW (globo con Pangea, Laurasia/Gondwana u hoy: PANG LAUG HOYG), PLAX/PLAM (mapa de placas), nubW, lluW (lluvia), estr (foco sísmico), bloq (bloques de falla)
+- Piezas de «Perú Político» en `assets/laminas/geo-peru-politico.js`: depG (departamentos en 25 trozos: DEPX DEPL), vecG (países vecinos), LIMP y HUAD (provincias de Lima y distritos de Huaura), MARZ (200 millas), SAMA/SAMP (Sudamérica y Antártida), banW (bandera), hitoW, barP (buque), pinW, maleW
+- Piezas de «Geomorfología Peruana» en `assets/laminas/geo-geomorfologia-peru.js`: pezW cactW torW barcW lobW aguaj; mapas DEPS y cadenas ANA…ASB
+- Piezas de «Hidrografía Peruana» en `assets/laminas/geo-hidrografia-peru.js`: rioW punR presW; mapas VTP/VTA/VTT, RIA RIO RIC, DEPO, DEPA, DEPC, PUN/LAGT, MARA/MARU
+- Piezas de «Las Ocho Regiones Naturales del Perú» en `assets/laminas/geo-ocho-regiones.js`: huacW molW algW maizW pajW guacW galW9 paiW caiW lupW parW yarW alpW
+- Piezas de «Geografía Económica» en `assets/laminas/geo-economica.js`: `tracW` tractor, `camW` camión, `volqW` volquete, `excW` excavadora, `vacaW` (h/p/z/c: Holstein, Brown Swiss, cebú, criollo), `ovejaW`, `minW` minero, `portW` barco con contenedores, `gruW` grúa, `avioW` avión, `trenW` tren, `fabW` fábrica, `chalaW` chalana, `redW` red, `mapaW` mapa del Perú por departamentos.
 - Letrero de letra blanca o amarilla sobre fondo oscuro: usa `claro(...)` (mismos datos que `T`) y dibuja el fondo con `D`, no con `hu`: el PDF oscurece el texto claro y blanquea los `rect` oscuros. Un `<svg>` dentro de otro lleva `style="overflow:hidden"`, porque en la web se sale de su marco.
 - Si dos barcos o viajeros salen del mismo punto, empieza la animación de uno más adelante en su ruta para que no se tapen al inicio ni en el PDF.

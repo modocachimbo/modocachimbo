@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Ciencia económica",
+    "teoria": "eco-ciencia-economica",
     "questions": [
       {
         "text": "Durante una clase en la universidad, el profesor explica que la economía analiza cómo las personas, las empresas y el Estado toman decisiones frente a recursos limitados. Como ejemplo, menciona que una familia debe decidir entre gastar su dinero en alimentación, educación o salud debido a que sus ingresos no alcanzan para satisfacer todas sus necesidades al mismo tiempo.\nEn relación con el texto, ¿Cuál es el objeto de estudio de la ciencia económica?",
