@@ -43,8 +43,8 @@
     var t = esc(nombres[k]), w = t.length * 8 + (/ARN[mt]/.test(t) ? 52 : 40 + 5 * (t.match(/[MWmw]/g) || []).length), c = CO[k % 6];
     x = Math.max(w / 2 + 3, Math.min(437 - w / 2, x));
     return '<g class="lp-s" data-pt="' + k + '"><g' + ap((.7 + .18 * k).toFixed(2)) + '>' +
-      (px == null ? '' : D('M' + x + ' ' + y + 'L' + px + ' ' + py, 0, '#100C22', 5) + D('M' + x + ' ' + y + 'L' + px + ' ' + py, 0, c, 2.5) + C(px, py, 5, c, ' stroke="#100C22" stroke-width="1.5"')) +
-      R(x - w / 2, y - 14, w, 28, 14, '#1D1834', ' stroke="' + c + '" stroke-width="2.5"') + num(k, x - w / 2 + 14, y) + T(x + 12, y + 5, t, 14.5) + '</g></g>';
+      (px == null ? '' : '<g class="lp-l">' + D('M' + x + ' ' + y + 'L' + px + ' ' + py, 0, '#100C22', 5) + D('M' + x + ' ' + y + 'L' + px + ' ' + py, 0, c, 2.5) + C(px, py, 5, c, ' stroke="#100C22" stroke-width="1.5"') + '</g>') +
+      '<g class="lp-r">' + R(x - w / 2, y - 14, w, 28, 14, '#1D1834', ' stroke="' + c + '" stroke-width="2.5"') + num(k, x - w / 2 + 14, y) + T(x + 12, y + 5, t, 14.5) + '</g></g></g>';
   }
   // Fischer: lado = letras D/I (–OH a la derecha o izquierda) de C2 a C5; marca = carbono resaltado
   function FIS(x, y, dy, lado, col, marca, num2) {

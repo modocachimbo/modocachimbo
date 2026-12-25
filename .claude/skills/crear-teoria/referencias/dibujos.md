@@ -32,3 +32,6 @@ Ayudas que ya hay: `T` texto, `C` círculo, `E` elipse, `R` rectángulo, `D` tra
 - Los rótulos no tapan el dibujo ni otras letras, y cada línea llega a la parte exacta que nombra.
 - La letra es siempre Nunito.
 - Las láminas llevan fondo oscuro en ambos modos; lo demás del modo claro va solo con `html[data-modo="claro"]`, sin tocar el oscuro.
+
+## Rótulos
+- En las láminas anchas (`LAM.x.ancha = true`) los rótulos de `L()` y sus líneas se achican solos; un nombre de lugar en un mapa también, si va dentro de `<g class="lp-r">`. Pasa en PC y tablet, para que no se vean gigantes. Liseth los quiere de un tamaño parecido al del texto: compruébalo en la captura de PC.

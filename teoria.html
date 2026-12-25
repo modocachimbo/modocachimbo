@@ -504,6 +504,11 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 @media(min-width:700px) and (max-width:899px){.lam-g{grid-template-columns:1.2fr 1fr;align-items:center}.lam.par .lam-g{align-items:stretch}.lam.par .lps{align-content:space-between}.rj-g{grid-template-columns:repeat(var(--n),1fr)}.n3 .rj-i:last-child:nth-child(odd){grid-column:auto}}
 /* Dibujo apaisado a todo el ancho y sus tarjetas debajo, en 2 o 3 columnas (LAM.x.ancha) */
 @media(min-width:700px){.lam.lado .lam-g{grid-template-columns:1.25fr 1fr;align-items:center}.lam.lado.derecha .lam-g{grid-template-columns:1fr 1.25fr}.lam.lado.derecha .fig{order:2}.lam.lado .fig svg{max-width:none;width:100%}}
+/* En el dibujo ancho los rótulos no crecen con él (en el PDF va chico y los conserva enteros) */
+@media(min-width:700px){.lam.ancha:not(.it *) .lp-r{transform-box:fill-box;transform-origin:center;transform:scale(.68)}
+/* Líneas de los rótulos más finas, en todas las láminas */
+.lam:not(.it *) .lp-l path{stroke-width:1.9px}.lam:not(.it *) .lp-l path:first-child{stroke-width:3.8px}.lam:not(.it *) .lp-l circle{r:4.2px}
+.lam.ancha:not(.it *) .lp-l path:first-child{stroke-width:2.6px}.lam.ancha:not(.it *) .lp-l path{stroke-width:1.3px}.lam.ancha:not(.it *) .lp-l circle{r:3.4px;stroke-width:1px}}
 @media(min-width:700px){.lam.ancha .lam-g{grid-template-columns:1fr}.lam.ancha .fig svg{max-width:none;width:100%}.lam.ancha .lps{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.lam.ancha .lps>*{grid-column:span 2;margin:0}.lam.ancha.k4 .lps>*,.lam.ancha.k5 .lps>:nth-child(n+4){grid-column:span 3}}
 /* Celular: el dibujo ocupa todo el ancho de la tarjeta, para que sus letras se lean */
 @media(max-width:600px){.lam-g>.fig,.duo:not(.fus)>.blk+.blk>.fig{margin-left:-14px;margin-right:-14px;padding:6px 3px;border-radius:0}.duo.fus>.blk+.blk{padding:0 14px 14px}}
@@ -650,8 +655,8 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=58"></script>
-<script src="assets/teoria-laminas.js?v=68"></script>
+<script src="assets/teoria.js?v=59"></script>
+<script src="assets/teoria-laminas.js?v=69"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
