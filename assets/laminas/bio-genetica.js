@@ -70,12 +70,12 @@
   }
   // cruce completo: líneas puras → F₁ → cuadro F₁ × F₁. d(k) dibuja RR, Rr y rr
   function puras(N, o) {
-    const H = 392, d = o.d, g = o.g, X = 132, Y = 200, c = 90;
+    const c = o.lado || 90, H = 212 + 2 * c, d = o.d, g = o.g, X = 222 - c, Y = 200;
     let s = euDefs() + R(0, 0, 440, H, 14, o.f1) + D(`M0 150H440V${H}H0Z`, o.f2);
     s += G('translate(74 80)', d(0, 1.15)) + T(146, 90, '×', 28, '#fff') + G('translate(216 80)', d(2, 1.15)) + meF(262, 82, 302, 82, '#fff', 3.6) + G('translate(362 80)', d(1, 1.25)) + [[74, 0], [216, 2], [362, 1]].map(q => T(q[0], 140, o.t[q[1]] + '  ', 17, '#FFE066')).join('');
-    s += cuadro(X, Y, c, [[g[0], o.c[0]], [g[1], o.c[1]]], [[g[0], o.c[0]], [g[1], o.c[1]]], [0, 1, 1, 2].map(k => [d(k, .82), o.t[k], o.b[k]]));
-    s += [[236, 0, 1], [290, 1, 2], [344, 2, 1]].map(q => G(`translate(372 ${q[0]})`, d(q[1], .62)) + T(420, q[0] + 9, q[2] + '  ', 24, '#FFE066')).join('');
-    return recorta(svg(s + L(N, 0, 146, 20, 96, 54) + L(N, 1, 290, 20, 334, 56) + L(N, 2, 56, 168, X + 30, Y - 20) + L(N, 3, 386, 178, X + 2 * c - 2, Y + 8), H, o.a));
+    s += cuadro(X, Y, c, [[g[0], o.c[0]], [g[1], o.c[1]]], [[g[0], o.c[0]], [g[1], o.c[1]]], [0, 1, 1, 2].map(k => [d(k, c / 110), o.t[k], o.b[k]]));
+    s += [[0, 0, 1], [1, 1, 2], [2, 2, 1]].map(q => [Y + c * (.4 + q[0] * .6), q[1], q[2]]).map(q => G(`translate(372 ${q[0]})`, d(q[1], c / 145)) + T(420, q[0] + 9, q[2] + '  ', 24, '#FFE066')).join('');
+    return recorta(svg(s + L(N, 0, 146, 20, 96, 54) + L(N, 1, 290, 20, 334, o.py || 56) + L(N, 2, 56, 168, X + 30, Y - 20) + L(N, 3, 386, 178, X + 2 * c - 2, Y + 8), H, o.a));
   }
   // cruce de dos padres: o.m y o.p = [dibujo, texto]; cuadro 2 × 2; o.l = rótulos
   function pareja(N, o) {
@@ -181,9 +181,39 @@
     return svg(s, 324, 'Cruce BbRr por bbrr en conejos: 1 de 4 crías es negra y lisa');
   };
 
-  LAM.domincompleta = N => puras(N, { f1: '#123018', f2: NOCHE, d: (k, z) => flor(0, 0, z, ['#E03048', '#FF9EC0', '#fff'][k], ['#6A0A17', '#8E1F52', '#7A7A92'][k]), g: ['Cᴿ', 'Cᴮ'], t: ['CᴿCᴿ', 'CᴿCᴮ', 'CᴮCᴮ'], c: ['#C22437', '#7A7A92'], b: ['#4A1020', '#5A2446', '#3A3A56'], a: 'Dominancia incompleta: roja por blanca da rosada; F2 1 a 2 a 1' });
+  // dondiego de noche (Mirabilis jalapa): flor en trompeta. q: 0 roja, 1 rosada, 2 blanca
+  function dondiego(x, y, k, q) {
+    const [c, m, t, o] = [['#EE2C48', '#CE1230', '#7E0419', '#5E0312'], ['#FFB4CF', '#F58DB4', '#C9457A', '#8E1F52'], ['#FFFFFF', '#F0F0EA', '#B9BCA6', '#6F7268']][q], id = 'dg' + q;
+    // pétalo unido a sus vecinos: a ángulo, l largo, w medio ancho; borde redondo con una muesca suave
+    const pet = (a, l, w) => G(`rotate(${a})`, D(`M0 0C${-w * .3} ${-l * .3} ${-w * .95} ${-l * .55} ${-w * 1.05} ${-l * .8}C${-w * 1.05} ${-l * .98} ${-w * .5} ${-l * 1.05} 0 ${-l}C${w * .5} ${-l * 1.05} ${w * 1.05} ${-l * .98} ${w * 1.05} ${-l * .8}C${w * .95} ${-l * .55} ${w * .3} ${-l * .3} 0 0Z`, `url(#${id})`, o, 1.2)
+      + D(`M0 ${-l * .25}L0 ${-l * .8}M${-w * .15} ${-l * .3}Q${-w * .45} ${-l * .55} ${-w * .55} ${-l * .74}M${w * .15} ${-l * .3}Q${w * .45} ${-l * .55} ${w * .55} ${-l * .74}`, 0, t, .8, ' stroke-opacity=".45"') + D(`M${-w * .8} ${-l * .85}Q${-w * .5} ${-l * .97} ${-w * .1} ${-l * .93}`, 0, '#fff', 1.6, ' stroke-opacity=".5"'));
+    return G(`translate(${x} ${y}) scale(${k}) rotate(24)`, `<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="40"><stop offset="0" stop-color="${t}"/><stop offset=".28" stop-color="${m}"/><stop offset="1" stop-color="${c}"/></radialGradient></defs>`
+      // tallo, tubo largo y cáliz con sus puntas
+      + D('M0 66C0 73 -2 78 -6 83', 0, '#2C5A12', 6.5) + D('M0 66C0 73 -2 78 -6 83', 0, '#7DB443', 3.8) + D('M-11 8C-7 20 -5.500 36 -5 54H5C5.500 36 7 20 11 8Z', m, o, 1.3) + D('M-5 14C-3 28 -2 40 -2 52M1 14V52M6 14C4 28 3 40 2.500 52', 0, t, 1.1, ' stroke-opacity=".6"') + D('M-6.500 20C-5 30 -4 38 -4 48', 0, '#fff', 1.4, ' stroke-opacity=".45"')
+      + D('M-6.500 66C-10 59 -8 53 -10 44C-6 47 -5 50 -3.500 54C-3 49 -1 46 0 42C1 46 3 49 3.500 54C5 50 6 47 10 44C8 53 10 59 6.500 66Q0 72 -6.500 66Z', '#86BC4A', '#2C5A12', 1.4) + D('M-3.500 56Q-4 61 -2 66M3.500 56Q4 61 2 66', 0, '#4F8424', 1)
+      // corola vista en ángulo: atrás los pétalos largos, adelante los cortos
+      + G('translate(0 4)', pet(-34, 42, 14) + pet(34, 42, 14) + pet(0, 43, 14.5) + pet(-68, 42, 14) + pet(68, 42, 14) + pet(-103, 36, 11) + pet(103, 36, 11) + pet(-146, 18, 10.5) + pet(146, 18, 10.5) + pet(180, 14, 10)
+      + E(0, -2, 5, 4, t) + [[-5, -13], [0, -16], [5, -12]].map(e => D(`M0 -2L${e[0]} ${e[1]}`, 0, q === 2 ? '#C9A227' : '#FFE9A8', .9) + C(e[0], e[1], 1.500, AM, st('#8A6400', .6))).join('')));
+  }
+  LAM.domincompleta = N => puras(N, { f1: '#123018', f2: NOCHE, d: (k, z) => dondiego(5 * z, -14 * z, z * .66, k), g: ['Cᴿ', 'Cᴮ'], t: ['CᴿCᴿ', 'CᴿCᴮ', 'CᴮCᴮ'], c: ['#C22437', '#7A7A92'], b: ['#4A1020', '#5A2446', '#3A3A56'], lado: 104, a: 'Dominancia incompleta: roja por blanca da rosada; F2 1 a 2 a 1' });
 
-  LAM.codominancia = N => puras(N, { f1: AGUA, f2: '#123018', d: (k, z) => gallina(0, 0, z * .9, [1, 3, 2][k]), g: ['Cᴺ', 'Cᴮ'], t: ['CᴺCᴺ', 'CᴺCᴮ', 'CᴮCᴮ'], c: ['#33333F', '#7A7A92'], b: ['#4A5A6E', '#3E6A4A', '#2E5A7A'], a: 'Codominancia: gallina negra por blanca da plumaje mosaico' });
+  // vacuno de lado: q 0 negro, 1 roano (pelos negros y blancos mezclados), 2 blanco; p: 1 = padre (toro con cuernos y argolla, vaca con ubre)
+  function vacuno(x, y, k, q, p) {
+    const c = q === 0 ? '#25252F' : '#F6F2E8', h = q === 0 ? '#3D3D4B' : '#DCD5C4', o = q === 0 ? '#A9A2CC' : OS, w = 1.8, id = 'vc' + q, toro = p && q === 0, vaca = p && q === 2;
+    const cuerpo = 'M-36 -14C-34 -21 -24 -21 -14 -19C-4 -17 6 -19 14 -22C22 -26 30 -26 34 -20C37 -12 33 -2 28 5C24 11 14 12 6 13C-6 14 -18 14 -27 11C-36 8 -39 -4 -36 -14Z', cara = 'M28 -30C32 -35 42 -35 46 -30C49 -25 51 -17 54 -11C56 -5 51 -1 46 -2C40 -3 36 -8 33 -13C29 -18 26 -24 28 -30Z';
+    // pelaje roano: mechones negros repartidos, sin tapar el blanco
+    let pelo = ''; if (q === 1) { for (let i = 0; i < 260; i++) { const a = -40 + 98 * (i * .7548777 % 1), b = -36 + 54 * (i * .5698403 % 1), l = 1.8 + i % 3 * .7; pelo += `M${a.toFixed(1)} ${b.toFixed(1)}l${(-l).toFixed(1)} ${(l * .8).toFixed(1)}`; } pelo = D(pelo, 0, '#2B2B36', 1.5) + [[-24, -8, 8, 6], [2, 4, 9, 5], [18, -13, 7, 6], [-8, -14, 6, 3.500], [41, -27, 5, 4]].map(e => E(e[0], e[1], e[2], e[3], '#2B2B36', ' fill-opacity=".72"')).join(''); }
+    const pata = (a, b, f) => D(`M${a - 4.500} ${b}C${a - 4} ${b + 9} ${a - 3.500} ${b + 14} ${a - 3.500} 29H${a + 3.500}C${a + 3.500} ${b + 14} ${a + 5} ${b + 9} ${a + 5.500} ${b}Z`, f, o, w) + (q === 1 ? D(`M${a - 1} ${b + 7}l-1.500 2M${a + 2} ${b + 11}l-1.500 2M${a - 1} ${b + 15}l-1.500 2M${a + 2} ${b + 4}l-1.500 2`, 0, '#2B2B36', 1.5) : '') + D(`M${a - 4} 29H${a + 4}L${a + 4.500} 34H${a - 4.500}Z`, '#5A4632', OS, 1.2);
+    return G(`translate(${x} ${y}) scale(${k})`, `<defs><clipPath id="${id}a"><path d="${cuerpo}"/></clipPath><clipPath id="${id}b"><path d="${cara}"/></clipPath></defs>` + E(0, 35, 40, 3.600, '#000', ' fill-opacity=".3"')
+      + D('M-35 -14C-44 -10 -42 4 -43 12', 0, o, 4.4) + D('M-35 -14C-44 -10 -42 4 -43 12', 0, c, 2) + D('M-43 10C-47 16 -46 21 -43 25C-40 21 -39 16 -43 10Z', q === 2 ? h : '#2B2B36', o, 1.2)
+      + pata(-20, 8, h) + pata(19, 6, h) + (vaca ? D('M-18 11C-18 20 -5 20 -4 12Z', '#FFB3BC', '#8E3A50', 1.4) + D('M-14 17V21M-8 17V21', 0, '#E58A9A', 2.6) : '') + D(cuerpo, c, o, w) + `<g clip-path="url(#${id}a)">` + E(-6, 14, 30, 6, h, ' fill-opacity=".8"') + pelo + '</g>' + D(cuerpo, 'none', o, w)
+      + pata(-29, 6, c) + pata(27, 1, c) + D('M-31 -14Q-24 -18 -14 -16', 0, '#fff', 1.8, ' stroke-opacity=".4"')
+      + (toro ? D('M32 -31C26 -36 25 -42 29 -46C30 -40 34 -37 38 -34ZM42 -33C46 -36 50 -40 50 -46C55 -40 52 -33 46 -30Z', '#F3E6C4', '#6B5222', 1.4) : '')
+      + D('M30 -28C23 -32 17 -29 16 -24C21 -21 27 -21 31 -23Z', q === 1 ? '#5B5B68' : c, o, w) + D('M27 -27C23 -29 20 -27 19 -25C23 -23 26 -24 29 -25Z', '#FFB3BC') + D(cara, c, o, w) + `<g clip-path="url(#${id}b)">` + pelo + '</g>' + D(cara, 'none', o, w)
+      + D('M45 -11C49 -14 54 -12 55 -7C56 -2 51 0 46 -1C42 -2 42 -8 45 -11Z', '#F3A9B0', '#7A3040', 1.3) + E(51.5, -8, 1.300, 1.700, '#5A1C2C') + D('M46 -3.500Q50 -2 53 -4', 0, '#7A3040', 1.1) + (toro ? D('M51 -5C49 0 54 2 55 -3', 0, AM, 1.8) : '')
+      + C(40, -23, 2.900, '#15131F', st('#fff', 1)) + C(41, -24, .9, '#fff'));
+  }
+  LAM.codominancia = N => puras(N, { f1: AGUA, f2: '#123018', d: (k, z) => vacuno((z > 1 ? -8 : -4) * z, (z > 1 ? 7 : 2) * z, z * (z > 1 ? .72 : .86), k, z > 1), g: ['Cᴺ', 'Cᴮ'], t: ['CᴺCᴺ', 'CᴺCᴮ', 'CᴮCᴮ'], c: ['#33333F', '#7A7A92'], b: ['#4A5A6E', '#3E6A4A', '#2E5A7A'], lado: 104, py: 70, a: 'Codominancia: toro negro por vaca blanca da crías roanas' });
 
   LAM.cruceabo = N => pareja(N, { f1: NOCHE, f2: AGUA, m: [G('translate(-6 4)', per(0, 0, .95, 1)) + glob(-54, 6, 15, 'A'), 'Iᴬi'], p: [G('translate(6 4)', per(0, 0, .95)) + glob(54, 6, 15, 'B'), 'Iᴮi'], cols: [['Iᴬ', '#C22E72'], ['i', '#6A6488']], fils: [['Iᴮ', '#0E78B0'], ['i', '#6A6488']],
     cel: [[glob(0, -2, 19, 'AB') + fija(T(0, 4, 'AB  ', 14, '#fff')), 'IᴬIᴮ', '#4A2A6E'], [glob(0, -2, 19, 'B') + fija(T(0, 4, 'B  ', 15, '#fff')), 'Iᴮi', '#1A4A7A'], [glob(0, -2, 19, 'A') + fija(T(0, 4, 'A  ', 15, '#fff')), 'Iᴬi', '#6A2450'], [glob(0, -2, 19, 'O') + fija(T(0, 4, 'O  ', 15, '#fff')), 'ii', '#3A3A56']],
