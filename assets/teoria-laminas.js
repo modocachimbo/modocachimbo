@@ -4174,7 +4174,7 @@
   // Personita de cuerpo entero: q = { r: ropa, p: pelo, s: piel, f: falda larga, b: [[mano izq], [mano der]], m: 't' triste · 'o' canta · 'n' neutra, z: algo encima }
   function munE(x, y, k, q) {
     var pi = q.s || '#F2C39A', b = q.b || [[-14, 8], [14, 8]];
-    return G('translate(' + x + ' ' + y + ') scale(' + k + ')', (q.f ? '' : D('M-5 10V32M5 10V32', 0, q.c || '#2B3454', 7) + D('M-8 34H-3M3 34H8', 0, '#1B1426', 4)) +
+    return G('translate(' + x + ' ' + y + ') scale(' + k + ')', (q.an != null ? q.an : q.f ? '' : D('M-5 10V32M5 10V32', 0, q.c || '#2B3454', 7) + D('M-8 34H-3M3 34H8', 0, '#1B1426', 4)) +
       D(q.f ? 'M-9 -13H9C12 6 17 22 19 34H-19C-17 22 -12 6 -9 -13Z' : 'M-10 -13H10C13 -4 12 8 11 15H-11C-12 8 -13 -4 -10 -13Z', q.r, '#1B1426', 1.6) +
       D('M-9 -9L' + b[0][0] + ' ' + b[0][1] + 'M9 -9L' + b[1][0] + ' ' + b[1][1], 0, '#1B1426', 7.6) + D('M-9 -9L' + b[0][0] + ' ' + b[0][1] + 'M9 -9L' + b[1][0] + ' ' + b[1][1], 0, q.r, 5.2) + C(b[0][0], b[0][1], 3, pi, ' stroke="#6E3F22" stroke-width=".8"') + C(b[1][0], b[1][1], 3, pi, ' stroke="#6E3F22" stroke-width=".8"') +
       (q.l ? D('M-11 -26C-14 -8 -12 -4 -8 -4H8C12 -4 14 -8 11 -26Z', q.p, '#1B1426', 1) : '') + R(-3, -18, 6, 7, 2, pi) + E(0, -26, 10, 11, pi, ' stroke="#6E3F22" stroke-width="1"') +

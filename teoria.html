@@ -487,6 +487,8 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 /* Historia en zigzag: una card ancha por autor, el dibujo cambia de lado (lámina .eje) y postulados con fotos (lámina .autores) */
 /* Tablet: el dibujo con sus tarjetas al lado y las cajas en sus columnas, como en PC */
 @media(min-width:700px) and (max-width:899px){.lam-g{grid-template-columns:1.2fr 1fr;align-items:center}.lam.par .lam-g{align-items:stretch}.lam.par .lps{align-content:space-between}.rj-g{grid-template-columns:repeat(var(--n),1fr)}.n3 .rj-i:last-child:nth-child(odd){grid-column:auto}}
+/* Dibujo apaisado a todo el ancho y sus tarjetas debajo, en 2 o 3 columnas (LAM.x.ancha) */
+@media(min-width:700px){.lam.ancha .lam-g{grid-template-columns:1fr}.lam.ancha .fig svg{max-width:none;width:100%}.lam.ancha .lps{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.lam.ancha .lps>*{grid-column:span 2;margin:0}.lam.ancha.k4 .lps>*,.lam.ancha.k5 .lps>:nth-child(n+4){grid-column:span 3}}
 /* Celular: el dibujo ocupa todo el ancho de la tarjeta, para que sus letras se lean */
 @media(max-width:600px){.lam-g>.fig,.duo:not(.fus)>.blk+.blk>.fig{margin-left:-14px;margin-right:-14px;padding:6px 3px;border-radius:0}.duo.fus>.blk+.blk{padding:0 14px 14px}}
 .eje{display:grid;gap:12px;margin-top:8px}.eje-i{border:2px solid var(--c);border-radius:18px;background:var(--s2);overflow:hidden;display:grid}.lam .eje .fig{border-radius:0;padding:6px;display:grid;place-items:center}.lam .eje .fig svg{width:100%;max-width:260px}
@@ -632,8 +634,8 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=56"></script>
-<script src="assets/teoria-laminas.js?v=67"></script>
+<script src="assets/teoria.js?v=57"></script>
+<script src="assets/teoria-laminas.js?v=68"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -1063,11 +1065,11 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     // Postulados con la foto de sus autores (Idea | explicación | Autor, año = assets/…; Autor, año = assets/…)
     if (LAMS[b.lamina] && LAMS[b.lamina].autores) return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="aus">' + b.items.map(function (t, k) {
       var p = t.d.split('|'), au = (p[1] || '').split(';').filter(function (x) { return x.trim(); }).map(function (x) { var q = x.split('='), z = q[0].split(','); return { n: z[0].trim(), a: (z[1] || '').trim(), f: (q[1] || '').trim() }; });
-      return '<div class="aus-i" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><div class="aus-f">' + au.map(function (a) { return '<figure><span class="aus-o">' + esc(a.n.slice(0, 1)) + (a.f ? '<img src="' + esc(a.f) + '" alt="' + esc(a.n) + '" onerror="this.remove()">' : '') + '</span><figcaption><b>' + tx(a.n) + '</b>' + esc(a.a) + '</figcaption></figure>'; }).join('') + '</div><h4>' + tx(t.t) + '</h4><p>' + tx(p[0].trim()) + '</p></div>'; }).join('') + '</div>' + (b.credito ? '<div class="fic-c">Fotos: ' + tx(b.credito) + '</div>' : '') + '</div>';
+      return '<div class="aus-i" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><div class="aus-f">' + au.map(function (a) { return '<figure><span class="aus-o">' + esc(a.n.slice(0, 1)) + (a.f ? '<img src="' + esc(a.f) + '" alt="' + esc(a.n) + '" onerror="this.remove()">' : '') + '</span><figcaption><b>' + tx(a.n) + '</b>' + esc(a.a) + '</figcaption></figure>'; }).join('') + '</div><h4>' + tx(t.t) + '</h4><p>' + tx(p[0].trim()) + '</p></div>'; }).join('') + '</div>' + '</div>';
     // Rejilla: cada parte es una caja con su dibujo y debajo su nombre y su característica
     if (LAMS[b.lamina] && LAMS[b.lamina].rejilla) return '<div class="blk lam" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="rj' + (LAMS[b.lamina].rejilla < 5 ? ' rj-g n' + LAMS[b.lamina].rejilla : '') + '" style="--n:' + LAMS[b.lamina].rejilla + '">' + b.items.map(function (t, k) {
       return '<div class="rj-i" style="--c:' + LC[k % LC.length] + '"><div class="fig">' + LAMS[b.lamina](b.items.map(function (x) { return x.t; }), HAW, k) + '</div><h4>' + tx(t.t) + '</h4><p>' + conEj(t.d) + '</p></div>'; }).join('') + '</div></div>';
-    return '<div class="blk lam' + (LAMS[b.lamina] && LAMS[b.lamina].par ? ' par' : '') + '" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
+    return '<div class="blk lam' + (LAMS[b.lamina] && LAMS[b.lamina].par ? ' par' : '') + (LAMS[b.lamina] && LAMS[b.lamina].ancha ? ' ancha k' + b.items.length : '') + '" data-l="' + esc(b.lamina) + '">' + et(n, b.titulo || 'Lámina') + '<div class="lam-g"><div class="fig">' + (LAMS[b.lamina] ? LAMS[b.lamina](b.items.map(function (t) { return t.t; }), HAW) : '') + '</div><div class="lps">' +
       b.items.map(function (t, k) { return '<button class="lp" data-pt="' + k + '" style="--c:' + LC[k % LC.length] + '"><i>' + (k + 1) + '</i><span><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + conEj(t.d) + '</small>' : '') + '</span></button>'; }).join('') + '</div></div></div>';
   }
   // Mapa conceptual: raíz → ramas con su dibujito → hijos
@@ -1110,12 +1112,12 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
         '<div class="ejr-r abi-r oculto"><b>Respuesta modelo</b><p>' + tx(b.respuesta) + '</p></div><div class="abi-c oculto"><b>Marca lo que tu respuesta sí tiene</b>' + b.debe.map(function (x) { return '<label><input type="checkbox"><span>' + tx(x) + '</span></label>'; }).join('') + '</div><button class="ejr-b" data-abierta>Comparar mi respuesta</button></div>';
     }
     if (b.tipo === 'caso') return '<div class="blk caso">' + et(n, /^(biologia|anatomia)$/.test(CURSO) ? 'Caso clínico' : 'Caso de la vida real') + '<div class="caso-c"><img src="' + buho('pensativo') + '" alt=""><div><strong>' + tx(b.titulo) + '</strong>' + pars(b.historia) + '</div></div><div class="caso-q">' + tx(b.pregunta) + '</div><div class="caso-r oculto">' + pars(b.respuesta) + '</div><button class="ejr-b" data-caso>Ver respuesta</button></div>';
-    if (b.tipo === 'ficha') return '<div class="blk">' + et(n, 'Ficha') + '<div class="fic"><div class="fic-a' + (b.foto ? ' con' : '') + '"' + (b.foto ? '' : ' aria-hidden="true"') + '><span>' + esc(b.nombre.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').slice(0, 2)) + '</span>' + (b.foto ? '<img src="' + esc(b.foto) + '" alt="' + esc(b.nombre) + '" onerror="this.parentNode.classList.remove(\'con\');this.remove()">' : '') + '</div><div><strong>' + tx(b.nombre) + '</strong>' + (b.sub ? '<small>' + tx(b.sub) + '</small>' : '') + '</div></div><div class="fic-d">' + b.items.map(function (x) { return '<div><b>' + tx(x.t) + '</b><span>' + tx(x.d) + '</span></div>'; }).join('') + '</div>' + (b.credito ? '<div class="fic-c">Foto: ' + tx(b.credito) + '</div>' : '') + '</div>';
+    if (b.tipo === 'ficha') return '<div class="blk">' + et(n, 'Ficha') + '<div class="fic"><div class="fic-a' + (b.foto ? ' con' : '') + '"' + (b.foto ? '' : ' aria-hidden="true"') + '><span>' + esc(b.nombre.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').slice(0, 2)) + '</span>' + (b.foto ? '<img src="' + esc(b.foto) + '" alt="' + esc(b.nombre) + '" onerror="this.parentNode.classList.remove(\'con\');this.remove()">' : '') + '</div><div><strong>' + tx(b.nombre) + '</strong>' + (b.sub ? '<small>' + tx(b.sub) + '</small>' : '') + '</div></div><div class="fic-d">' + b.items.map(function (x) { return '<div><b>' + tx(x.t) + '</b><span>' + tx(x.d) + '</span></div>'; }).join('') + '</div>' + '</div>';
     if (b.tipo === 'texto') return '<div class="blk txo">' + et(n, 'Lee con atención') + pars(b.parrafos) + (b.nombre ? '<small class="txo-a"><b>' + tx(b.nombre) + '</b>' + (b.sub ? ' · ' + tx(b.sub) : '') + '</small>' : '') + '</div>';
     if (b.tipo === 'causas') { var li = function (l) { return l.map(function (x) { return '<span>' + tx(x) + '</span>'; }).join(''); }; return '<div class="blk">' + et(n, 'Causas y consecuencias') + '<div class="cau"><div class="cau-l" style="--c:#FF9600"><small>Causas</small>' + li(b.causas) + '</div><div class="cau-h">' + tx(b.hecho) + '</div><div class="cau-l" style="--c:#1CB0F6"><small>Consecuencias</small>' + li(b.efectos) + '</div></div></div>'; }
     if (b.tipo === 'ojo') return '<div class="blk ojo">' + et('!', 'Ojo, cae en el examen') + pars(b.parrafos) + '</div>';
     if (b.tipo === 'dato') return '<div class="blk dato">' + et('i', '¿Sabías que…?') + pars(b.parrafos) + '</div>';
-    if (b.tipo === 'concepto') return '<div class="blk">' + (b.foto ? '<div class="cfo"><img src="' + esc(b.foto) + '" alt="" onerror="this.remove()">' + et(n, b.titulo) + '</div>' : et(n, b.titulo)) + pars(b.parrafos) + (b.credito ? '<div class="fic-c">Foto: ' + tx(b.credito) + '</div>' : '') + '</div>';
+    if (b.tipo === 'concepto') return '<div class="blk">' + (b.foto ? '<div class="cfo"><img src="' + esc(b.foto) + '" alt="" onerror="this.remove()">' + et(n, b.titulo) + '</div>' : et(n, b.titulo)) + pars(b.parrafos) + '</div>';
     if (b.tipo === 'formula') {
       var fos = b.formulas.map(function (x) { return '<div>' + tx(x.f.replace(/^\$([^$]+)\$$/, '$$$$$1$$$$')) + (x.d ? '<small>' + tx(x.d) + '</small>' : '') + '</div>'; }).join('');
       return '<div class="blk">' + et(n, b.titulo || (b.formulas.length > 1 ? 'Fórmulas' : 'Fórmula')) + '<div class="formula"><div class="fo' + (b.formulas.length > 1 ? ' va' : '') + '">' + fos + '</div>' + (b.nota ? '<small>' + tx(b.nota) + '</small>' : '') + '</div>' +
@@ -1141,7 +1143,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (b.tipo === 'linea' && b.detalle) return '<div class="blk">' + et(n, b.titulo || 'Línea de tiempo') + '<div class="tlv">' + b.items.map(function (t, k) {
       var igual = k && b.items[k - 1].t === t.t, ic = /^assets\//.test(t.ico) ? '<span class="tlv-f">' + t.ico.split('+').map(function (s) { return '<img src="' + esc(s.trim()) + '" alt="">'; }).join('') + '</span>' : t.ico && LAMS.redes && LAMS.redes.icono ? LAMS.redes.icono(t.ico) : '';
       return '<div class="tlv-i' + (igual ? ' igual' : '') + '" style="--c:' + COLORES[k % COLORES.length] + '"><b class="tlv-a">' + tx(t.t) + '</b><div class="tlv-c"><div class="tlv-t"><strong>' + tx(t.d) + '</strong>' + pars(t.parrafos) + '</div>' + (ic || t.ej ? '<div class="tlv-e">' + ic + (t.ej ? '<small>' + tx(t.ej) + '</small>' : '') + '</div>' : '') + '</div></div>';
-    }).join('') + '</div>' + (b.credito ? '<div class="fic-c">Fotos: ' + tx(b.credito) + '</div>' : '') + '</div>';
+    }).join('') + '</div>' + '</div>';
     if (b.tipo === 'linea') return '<div class="blk">' + et(n, b.titulo || 'Línea de tiempo') + '<div class="linea">' + b.items.map(function (t, k) { return '<div style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'laboratorio') return '<div class="blk lab">' + et(n, 'Pruébalo tú') + (b.texto ? '<p>' + tx(b.texto) + '</p>' : '<p>Juega con el simulador y mira cómo cambia.</p>') + '<a href="lab-' + esc(b.sim) + '.html">' + MATRAZ + 'Abrir en el Laboratorio</a></div>';
     return '';
@@ -1221,7 +1223,9 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     var deExamen = cortas.filter(function (x) { return x.fuente; }); if (deExamen.length) cortas = deExamen;
     // Preguntas de práctica: llenan el espacio que sobra en las páginas del PDF
     var practica = []; P.forEach(function (p, i) { preguntas(p).forEach(function (x) { if (!x.vf && !/<img|<svg/.test(x.q)) practica.push({ p: i, t: x.q, q: preguntaLineas(x.q), op: x.op.map(tx), ok: x.ok, et: /examen/.test(x.et) ? x.et.replace('Pregunta de examen · ', '') : '' }); }); });
-    return { practica: practica, reto: cortas[Math.floor(Math.random() * cortas.length)] || null, titulo: D.titulo, ref: CURSO + '/teoria/' + COD, url: url,
+    // Los créditos de las fotos no salen en la teoría: están en creditos.html; el pie del PDF lleva ahí si una foto lo exige (CC BY)
+    var cc = P.some(function (p) { return p.bloques.some(function (b) { return /CC BY/.test(b.credito || ''); }); });
+    return { fotosCC: cc, practica: practica, reto: cortas[Math.floor(Math.random() * cortas.length)] || null, titulo: D.titulo, ref: CURSO + '/teoria/' + COD, url: url,
       partes: P.map(function (p) { return { titulo: p.titulo, ti: p.ti || 0, tema: p.tema || '', bloques: unidades(Object.assign({}, p, { bloques: p.bloques.filter(function (b) { return ['caso', 'laboratorio'].indexOf(b.tipo) < 0; }) })).map(function (u) { return u.html; }) }; }) };
   }
 
@@ -1463,6 +1467,6 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=28" defer></script>
+<script src="assets/descarga-pdf.js?v=29" defer></script>
 </body>
 </html>
