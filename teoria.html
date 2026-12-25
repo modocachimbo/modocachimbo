@@ -158,6 +158,7 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 @media(max-width:480px){.cmp-h{grid-template-columns:1fr 20px 1fr;gap:4px}.cmp-h span{font-size:13.5px;padding:9px 3px}}
 .cmp-f{display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative;padding:9px 12px;border-radius:12px;background:var(--s2);font-size:14.5px;font-weight:700;line-height:1.4}
 @media(max-width:480px){.cmp-f{hyphens:auto;hyphenate-limit-chars:14 5 5}}
+@media(max-width:400px){.cmp-f{gap:18px;padding:9px 8px;font-size:13px}.cmp-f mark,.t mark{padding-inline:4px}.cmp-f::after{width:1px}}
 .cmp-f::after{content:'';position:absolute;left:50%;top:8px;bottom:8px;width:2px;background:#3A3360;transform:translateX(-1px)}
 .cmp-2{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}.cmp-2 b{color:#7FD0FF}.cmp-f>div:last-child .cmp-2 b{color:#FF9CC8}html[data-modo="claro"] .cmp-2 b{color:#0A6EB4}html[data-modo="claro"] .cmp-f>div:last-child .cmp-2 b{color:#B3246B}@media(max-width:700px){.cmp-2{grid-template-columns:1fr}}
 .ver .cmp-f{animation:sube .4s ease both;animation-delay:calc(var(--i) * .08s)}
@@ -216,9 +217,12 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 .cont:active{transform:translateY(3px);border-bottom-width:2px}
 .cuenta{font-size:12.5px;color:var(--dim)}.cuenta b{color:var(--lima)}
 .vt{color:var(--dim);text-decoration:underline;font-size:12.5px}
-@media(max-width:520px){.wrap{padding-left:12px;padding-right:12px}.blk{padding:14px;border-radius:18px;margin-bottom:12px}.lec{font-size:26px;margin:8px 0 12px}.vs{gap:5px}.vs .lado{padding:8px}.vs ul{font-size:12.5px}.t th,.t td{padding:7px 6px;font-size:12.5px}.t th,.t td{overflow-wrap:normal;word-break:normal}}
+@media(max-width:520px){.wrap{padding-left:12px;padding-right:12px}.blk{padding:14px;border-radius:18px;margin-bottom:12px}.lec{font-size:26px;margin:8px 0 12px}.vs{gap:5px}.vs .lado{padding:8px}.vs ul{font-size:12.5px}.t th,.t td{padding:7px 6px;font-size:12.5px}.t th,.t td{overflow-wrap:normal;word-break:normal}}@media(max-width:1100px){table.t th{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}}
 /* tablas de 3 columnas en celular: la primera celda va arriba como título y las otras dos debajo */
-@media(min-width:521px){.t td:first-child{overflow-wrap:break-word;word-break:normal;hyphens:none}}@media(max-width:520px){.t3,.t3 tbody{display:block}.t3 tr{display:grid;grid-template-columns:1fr 1.25fr}.t3 td:first-child{grid-column:1/-1;font-weight:1000;font-size:14px;padding-bottom:0}.t3 td:not(:first-child){border-top:0;padding-top:3px}.t3 th:first-child{display:none}}
+@media(min-width:521px){.t td{overflow-wrap:break-word;word-break:normal;hyphens:none}}@media(max-width:520px){.t3,.t3 tbody{display:block}.t3 tr{display:grid;grid-template-columns:1fr 1.25fr}.t3 td:first-child{grid-column:1/-1;font-weight:1000;font-size:14px;padding-bottom:0}.t3 td:not(:first-child){border-top:0;padding-top:3px}.t3 th:first-child{display:none}}
+/* tabla que no entra en la pantalla (apilaTablas): cada fila es una ficha, con el nombre de la columna al lado de su dato */
+@media screen{.tbl.apila{overflow:visible}.apila .t,.apila .t tbody,.apila .t tr{display:block}.apila .t tr:first-child{display:none}.apila .t td{display:table;width:100%;overflow-wrap:anywhere;padding:5px 12px;border-top:0;font-size:13.5px;line-height:1.4}.apila:not(.una) .t td:first-child{display:block;padding:10px 12px 3px;font-size:15.5px;font-weight:1000;color:var(--lima)}.apila .t td:last-child{padding-bottom:11px}.apila .t tr:nth-child(n+3) td:first-child{border-top:2px solid var(--b)}html[data-modo="claro"] .apila:not(.una) .t td:first-child{color:#0F7A1F}}
+.tc{display:none}@media screen{.apila .tc{display:table-cell;width:var(--tc,37%);overflow-wrap:normal;padding-right:10px;font-size:12.5px;font-weight:900;color:var(--dim)}.alto.apila .tc{display:block;width:auto;padding:0}}
 /* preguntas al final de la parte */
 .reto{margin-top:8px}.reto h3{font-size:26px;margin:6px 0 12px}
 .reto-g{display:grid;gap:14px;align-items:start}
@@ -264,6 +268,7 @@ html[data-modo="claro"] .tira-d{border-color:#E2E4E8}
   .zz-l .zz-i{grid-template-columns:250px minmax(0,1fr);gap:20px}.zz-l .zz-i:nth-child(even){grid-template-columns:minmax(0,1fr) 250px}
   .zz-3{grid-template-columns:repeat(3,minmax(0,1fr))}.zz-3 .zz-i,.zz-3 .zz-i:nth-child(even){grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;padding:10px}.zz-3 .zz-i:nth-child(even) .zz-d{order:0}.zz-3 .zz-t strong{font-size:17px;gap:8px}}
 @media(min-width:900px) and (max-width:1150px){.zz-c .zz-t strong,.zz-3 .zz-t strong{font-size:15px;gap:6px}.zz-c .zz-t strong i,.zz-3 .zz-t strong i{width:24px;height:24px;font-size:13px}}
+@media(min-width:521px) and (max-width:700px){.zz-i{grid-template-columns:200px minmax(0,1fr);gap:12px}.zz-i:nth-child(even){grid-template-columns:minmax(0,1fr) 200px}.zz-t strong{font-size:18px;gap:8px}}
 @media(max-width:520px){.zz-i,.zz-i:nth-child(even){grid-template-columns:minmax(0,1fr);gap:10px}.zz-i:nth-child(even) .zz-d{order:0}}
 html[data-modo="claro"] .zz-i{background:#fff}html[data-modo="claro"] .ejm{border-left-color:color-mix(in srgb,var(--c,#1CB0F6) 60%,#13322C)}html[data-modo="claro"] .ejm::before{color:#13322C}html[data-modo="claro"] .ejm mark{background:none;color:color-mix(in srgb,var(--c,#1CB0F6) 60%,#13322C)}html[data-modo="claro"] .zz-t strong{color:color-mix(in srgb,var(--c) 72%,#13322C)}
 /* Línea de tiempo vertical con detalle: año sobre la línea y, al lado, la card */
@@ -571,7 +576,7 @@ html[data-modo="claro"] .abi{background:#FFF9EF;border-color:#F5DDB4;border-bott
 .ops li{display:flex;gap:10px;align-items:center;min-width:0;background:var(--s2);border:2px solid var(--b);border-radius:12px;padding:8px 11px;font-size:16px;font-weight:700;line-height:1.35;overflow-wrap:break-word}.ops li span{min-width:0}
 .ops i{flex:none;min-width:26px;height:26px;padding:0 6px;border-radius:8px;background:var(--azul);color:#fff;display:grid;place-items:center;font:1000 13px Nunito}
 .ops2{display:grid;gap:0 12px;grid-template-columns:repeat(2,minmax(0,1fr))}.ops2 .ops{align-content:start}.ejr-q2{margin-top:10px;font-size:16px;font-weight:900;line-height:1.45}
-@media(max-width:640px){.ops{grid-template-columns:repeat(var(--m,1),minmax(0,1fr))}.ops li{font-size:15px;padding:8px 9px;gap:8px}.ops2{grid-template-columns:1fr}}
+@media(max-width:640px){.ops{grid-template-columns:repeat(var(--m,1),minmax(0,1fr))}.ops li{font-size:15px;padding:8px 9px;gap:8px}.ops2{grid-template-columns:1fr}}@media(max-width:400px){.ops{grid-template-columns:repeat(var(--q,1),minmax(0,1fr))}}
 .ops.dat{gap:6px;margin:2px 0 12px}.ops.dat li,html[data-modo="claro"] .ops.dat li{background:none;border:0;padding:2px 0;font-size:16px;align-items:flex-start}.ops.dat i{background:none;border:2px solid var(--azul);color:var(--azul);height:24px;min-width:28px}html[data-modo="claro"] .ops.dat i{color:#0A6FB0}.check .ejr-q2{margin:0 0 12px}
 html[data-modo="claro"] .ops li{background:#fff;border-color:#CFE6F7;color:#13322C}
 .ejr-p{display:grid;gap:8px;margin-top:10px}.ejr-p>div{display:flex;gap:10px;align-items:flex-start;animation:sube .3s ease}
@@ -581,7 +586,7 @@ html[data-modo="claro"] .ops li{background:#fff;border-color:#CFE6F7;color:#1332
 .ejr-b{display:block;width:100%;margin-top:12px;padding:12px;border-radius:14px;background:var(--azul);color:#fff;font:1000 14px Nunito;text-transform:uppercase;border-bottom:4px solid #0A6FB0}
 .fic{display:flex;gap:14px;align-items:center}.fic-a{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:1000 24px Nunito;color:#fff;background:linear-gradient(160deg,var(--mor),#5B32B8);border:3px solid #C6A6FF;overflow:hidden}.fic-a.con{width:92px;height:92px}.fic-a>*{grid-area:1/1}.fic-a img{width:100%;height:100%;object-fit:cover;display:block}.fic-c{color:var(--dim);font-size:11.5px;margin-top:8px}html[data-modo="claro"] .fic-c{color:#5B6B67}
 .fic strong{display:block;font-size:20px;line-height:1.2}.fic small{color:var(--dim);font-size:14px}
-.fic-d{display:grid;gap:6px;margin-top:12px}.fic-d>div{display:grid;grid-template-columns:120px 1fr;gap:10px;background:var(--s2);border-radius:12px;padding:8px 11px;font-size:14.5px}.fic-d b{color:var(--lima)}
+.fic-d{display:grid;gap:6px;margin-top:12px}.fic-d>div{display:grid;grid-template-columns:120px 1fr;gap:10px;background:var(--s2);border-radius:12px;padding:8px 11px;font-size:14.5px}.fic-d b{color:var(--lima)}@media(max-width:520px){.fic-d>div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .blk.txo p{font-size:17px;line-height:1.7;border-left:4px solid var(--mor);padding-left:14px}.txo-a{display:block;text-align:right;color:var(--dim);font-size:13.5px;margin-top:10px}
 .cau{display:grid;gap:10px;align-items:center}.cau-l{display:grid;gap:6px}.cau-l small{color:var(--c);font:1000 12px Nunito;text-transform:uppercase;letter-spacing:.06em}
 .cau-l span{background:var(--s2);border-radius:11px;border-left:4px solid var(--c);padding:8px 11px;font-size:14.5px}
@@ -694,11 +699,11 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (!p) return '<div class="' + Q + '">' + tx(s).replace(/ \/ /g, pregunta ? '<br>' : ' / ') + '</div>';
     var lista = function (l) {
       var m = Math.max.apply(null, l.map(function (x) { return x[1].replace(/[_*=]/g, '').length; }));
-      return '<ul class="ops' + (pregunta ? ' dat' : '') + '" style="--n:' + (m > 34 ? 1 : m > 18 || l.length === 4 ? 2 : 3) + ';--m:' + (m > 11 ? 1 : 2) + '">' + l.map(function (x) { return '<li><i>' + x[0] + '</i><span>' + tx(x[1]) + '</span></li>'; }).join('') + '</ul>';
+      return '<ul class="ops' + (pregunta ? ' dat' : '') + '" style="--n:' + (m > 34 ? 1 : m > 18 || l.length === 4 ? 2 : 3) + ';--m:' + (m > 11 ? 1 : 2) + ';--q:' + (m > 8 ? 1 : 2) + '">' + l.map(function (x) { return '<li><i>' + x[0] + '</i><span>' + tx(x[1]) + '</span></li>'; }).join('') + '</ul>';
     };
     var q = p.antes ? '<div class="' + Q + '">' + tx(p.antes.replace(/^([^ :]+):$/, '$1')) + '</div>' : '';
     var p2 = p.despues && partirClaves(p.despues);
-    if (p2 && !p2.antes) return q + '<div class="ops2">' + [p, p2].map(function (x) { return lista(x.claves).replace(/--n:\d/, '--n:1').replace(/--m:\d/, '--m:1'); }).join('') + '</div>';
+    if (p2 && !p2.antes) return q + '<div class="ops2">' + [p, p2].map(function (x) { return lista(x.claves).replace(/--n:\d/, '--n:1').replace(/--m:\d/, '--m:1').replace(/--q:\d/, '--q:1'); }).join('') + '</div>';
     return q + lista(p.claves) + (p.despues ? '<p class="ejr-q2">' + tx(p.despues) + '</p>' : '');
   }
   // Lo mismo en el PDF: una línea por dato
@@ -1301,6 +1306,19 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     L.forEach(function (x) { if (x.W > 40 && x.w > x.W) x.k.style.fontSize = Math.max(.48, x.W / x.w * .97) * parseFloat(getComputedStyle(x.k).fontSize) + 'px'; });
   }
   window.MCKatex.cabe = cabeKatex;
+  // Tablas que no entran en la pantalla: con 4 o más columnas en celular, o si se desbordan, pasan a fichas
+  function apilaTabla(c) {
+    var t = c.querySelector('.t'), W = c.clientWidth; if (!t || !W || c._w === W) return;
+    var antes = c.classList.contains('apila'), th = t.rows[0].cells, n = th.length;
+    c._w = W; c.classList.remove('apila', 'alto');
+    var si = n > 3 && W < 480 || c.scrollWidth > W + 1 || t.scrollWidth > t.clientWidth + 1;
+    if (si && !t.querySelector('.tc')) [].forEach.call(t.rows, function (f, i) { if (i) [].forEach.call(f.cells, function (d, k) { if ((k || t.rows.length === 2) && th[k]) d.insertAdjacentHTML('afterbegin', '<span class="tc">' + th[k].innerHTML + '</span>'); }); });
+    c.classList.toggle('apila', si);
+    c.classList.toggle('una', si && t.rows.length === 2);
+    if (si) { c.style.removeProperty('--tc'); var m = 0; t.querySelectorAll('.tc').forEach(function (x) { m = Math.max(m, x.offsetWidth); }); c.style.setProperty('--tc', m + 'px'); c.classList.toggle('alto', m > W * .45); }   // todos los datos empiezan en la misma línea
+    if (si !== antes) cabeKatex(c);
+  }
+  var ojoTablas = window.ResizeObserver && new ResizeObserver(function (es) { es.forEach(function (e) { apilaTabla(e.target); }); });
   function mostrar() {
     if (!D) return;
     clearTimeout(relojQ); relojQ = null;
@@ -1311,6 +1329,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     app.innerHTML = '<div class="vista">' + H + '</div>';
     window.scrollTo(0, 0);
     katex(app); avisarVista();
+    if (ojoTablas) { ojoTablas.disconnect(); app.querySelectorAll('.tbl').forEach(function (c) { ojoTablas.observe(c); }); }
     if (vigia) vigia.disconnect();
     var bl = app.querySelectorAll('.blk');
     if (ancho) ancho.disconnect();
