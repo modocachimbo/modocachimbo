@@ -72,14 +72,6 @@
     return lam(s + L(N, 0, 160, 248, 96, 236) + L(N, 1, 150, 176, 150, 208) + L(N, 2, 282, 176, 216, 157) + L(N, 3, 300, 70, 312, 98) + L(N, 4, 366, 30, 390, 70), H, 'Curva de calentamiento del agua');
   };
 
-  LAM.modelosat = (N, _, k) => cel([
-    () => C(80, 55, 36, 'url(#qM)', st('#47546A', 2)) + E(68, 40, 10, 6, '#fff', ' fill-opacity=".7"'),
-    () => C(80, 55, 40, 'url(#qP)', st('#7A3A08', 2)) + [[62, 40], [90, 34], [104, 58], [82, 58], [58, 66], [88, 80]].map((p, i) => vib(ele(p[0], p[1], 6), 1, i)).join('') + T(74, 52, '+', 15, '#7A1A08') + T(98, 46, '+', 15, '#7A1A08') + T(70, 86, '+', 15, '#7A1A08') + T(98, 78, '+', 15, '#7A1A08'),
-    () => [0, 60, 120].map((g, i) => G(`translate(80 55) rotate(${g})`, E(0, 0, 58, 18, 'none', st('#6F7FBE', 1.8)) + meFl('M-58 0A58 18 0 1 1 58 0A58 18 0 1 1 -58 0', ele(0, 0, 4.6), 2.2 + i * .4) + ele(i % 2 ? 58 : -58, 0, 4.6))).join('') + C(80, 55, 9, 'url(#qO)', st('#7A0E0A', 1.4)) + T(80, 60, '+', 14),
-    () => [16, 30, 44].map((r, i) => C(80, 55, r, 'none', st(['#FFD21A', '#8BE04E', '#5CC8FF'][i], 1.8)) + G('translate(80 55)', gira(Array.from({ length: [2, 5, 1][i] }, (_, j) => G(`rotate(${j * 360 / [2, 5, 1][i] + i * 40})`, ele(r, 0, 4))).join(''), 3 + i * 2))).join('') + C(80, 55, 7, 'url(#qO)') + T(80, 59, '+', 11),
-    () => nub(170, 77).map(p => { const r = 46 * Math.pow(p[0], 1.1), a = p[1] * 6.283; return C((80 + r * Math.cos(a)).toFixed(1), (55 + r * Math.sin(a)).toFixed(1), 1.7, '#5CC8FF', ` fill-opacity="${(1 - p[0] * .7).toFixed(2)}"`); }).join('') + sm(C(80, 55, 44, '#5CC8FF', ' fill-opacity=".14"'), '1;.3;1', 3) + C(80, 55, 6, 'url(#qO)')][k](), N[k]);
-  LAM.modelosat.rejilla = 5;
-
   LAM.laminaoro = N => {
     const H = 350, a = '#FFD21A';
     let s = D('M150 128A112 100 0 1 1 150 172', 0, '#5E6E9E', 14) + D('M150 128A112 100 0 1 1 150 172', 0, '#9FEFB0', 4) + R(18, 124, 78, 52, 8, '#5A6A8A', st('#2A3450', 2.6)) + R(92, 144, 14, 12, 0, NOCHE) + C(48, 150, 13, 'url(#qO)') + T(48, 155, 'Ra', 11);
@@ -123,19 +115,6 @@
   };
   LAM.ionespar.rejilla = 3;
 
-  LAM.nucleido = N => {
-    const H = 300; let s = R(30, 60, 170, 170, 18, '#1A2250', st('#C6E000', 3)) + T(120, 172, 'Na', 74) + T(62, 108, '23', 28, '#FFC93C') + T(62, 206, '11', 28, '#5CC8FF') + T(180, 106, '1+', 24, '#FF8FBE');
-    const X = 326, Y = 148; s += [42, 68, 94].map((r, i) => C(X, Y, r, 'none', st('#5E6E9E', i === 2 ? 1.4 : 2, 0) + (i === 2 ? ' stroke-dasharray="4 6"' : ''))).join('') + G(`translate(${X} ${Y})`, gira([0, 180].map(a => G(`rotate(${a})`, ele(42, 0, 5))).join(''), 5) + gira(Array.from({ length: 8 }, (_, i) => G(`rotate(${i * 45})`, ele(68, 0, 5))).join(''), 9));
-    s += nub(23, 41).map((p, i) => { const r = 21 * Math.sqrt((i + .5) / 23), a = i * 2.4; return at(+(X + r * Math.cos(a)).toFixed(1), +(Y + r * Math.sin(a)).toFixed(1), 6, i % 2 ? 'O' : 'M'); }).join('') + mueve(ele(0, 0, 5), `${X + 66} ${Y - 66};${X + 100} ${Y - 120}`, 2.4);
-    return lam(s + L(N, 0, 96, 28, 62, 86) + L(N, 1, 96, 262, 62, 210) + L(N, 2, 250, 28, 184, 90) + L(N, 3, 250, 276, 318, 158) + L(N, 4, 372, 262, 370, 200), H, 'Notación de un ion: sodio');
-  };
-
-  LAM.ionforma = (N, _, k) => {
-    const cap = [[2, 8, 1], [2, 8], [2, 8, 8]][k], c = [0, '#FFD21A', '#8BE04E'][k];
-    return cel(G('translate(80 57)', cap.map((n, i) => C(0, 0, 18 + i * 14, 'none', st('#5E6E9E', 1.5)) + gira(Array.from({ length: n }, (_, j) => G(`rotate(${j * 360 / n + i * 20})`, ele(18 + i * 14, 0, 3.4))).join(''), 5 + i * 3)).join('') + at(0, 0, 12, k === 2 ? 'Cl' : 'Na', k === 2 ? '17p' : '11p', 10)) + (k === 1 ? mueve(ele(0, 0, 4.4), '104 34;34 12', 1.8) + T(24, 26, '−1 e⁻', 12, '#FF8FBE') : k === 2 ? mueve(ele(0, 0, 4.4), '12 10;44 30', 1.8) + T(22, 34, '+1 e⁻', 12, '#8BE04E') : '') + T(132, 102, ['Na', 'Na¹⁺', 'Cl¹⁻'][k], 15, c || '#fff'), N[k]);
-  };
-  LAM.ionforma.rejilla = 3;
-
   LAM.isotopos = (N, _, k) => cel(G('translate(80 52)', C(0, 0, 40, 'none', st('#5E6E9E', 1.8)) + gira(ele(40, 0, 5), 3) + [[at(0, 0, 11, 'O', '+', 16)], [at(-8, 0, 11, 'O', '+', 16), at(9, 2, 11, 'M', 'n', 12)], [at(-9, 5, 11, 'O', '+', 16), at(10, 5, 11, 'M', 'n', 12), at(0, -10, 11, 'M', 'n', 12)]][k].join('')) + T(128, 100, ['¹H', '²H', '³H'][k], 18, AM), N[k]);
   LAM.isotopos.rejilla = 3;
 
@@ -154,6 +133,58 @@
     function num1(N, i, y, c) { return C(26, y, 11, c, st(OS, 1.5)) + T(26, y + 5, i + 1, 13, '#10142A') + izq(43, y + 5, N[i], 14); }
   };
 
-  LAM.saltoelec = (N, _, k) => cel(G('translate(62 55)', [16, 30, 46].map((r, i) => C(0, 0, r, 'none', st(['#FFD21A', '#8BE04E', '#5CC8FF'][i], 1.8)) + R(-10, r - 6, 20, 11, 5, NOCHE) + T(0, r + 3, 'n=' + (i + 1), 8, '#fff')).join('') + at(0, 0, 8, 'O', '+', 12) + (k ? mueve(ele(0, 0, 5), '46 0;46 0;16 0;16 0', 2.6) : mueve(ele(0, 0, 5), '16 0;16 0;46 0;46 0', 2.6))) + D(k ? 'M106 55q5 -9 10 0t10 0t10 0t10 0' : 'M152 55q-5 -9 -10 0t-10 0t-10 0t-8 0', 0, '#FFC93C', 2.8) + punta(k ? 152 : 112, 55, k ? 0 : 180, '#FFC93C') + T(132, 40, 'h·f', 14, '#FFC93C'), N[k]);
-  LAM.saltoelec.rejilla = 2;
+  // ===== De los griegos a Dalton, modelos y tipos de núclidos (personas y fondos de hu-kit.js) =====
+  const { munE, escena, tira, FO, OB, temG } = window.MCHistU, OSC = '#1B1426';
+  const tiraF = (n, f) => tira(n, () => f().map(h => fino(chico(h))));
+  const gri = (x, y, k, q) => munE(x, y, k, { f: 1, r: '#fff', p: '#8A8690', s: '#E8B48A', m: 's', ...(q || {}), z: D('M-12 -12L11 12V31Q-4 20 -14 4Z', (q || {}).hi || '#2F7AC8', OSC, 1.3) + D('M-10 -23Q-9 -4 0 -4Q9 -4 10 -23Q6 -16 0 -17Q-6 -16 -10 -23Z', (q || {}).bb || '#B9B4BE', OSC, .8) + D('M-3 -18Q0 -16 3 -18', 0, '#B9483E', 1.5) + ((q || {}).z2 || '') });
+  const sabio = (x, y, k, q) => munE(x, y, k, { r: '#2B3454', c: '#1E2438', p: '#4A3626', m: 's', ...(q || {}), z: D('M-3 -12L0 -8L3 -12V6H-3Z', '#fff', OSC, .8) + D('M-1.6 -9H1.6L2 3L0 6L-2 3Z', (q || {}).co || '#A8322E', OSC, .6) + ((q || {}).z2 || '') });
+  const nubP = (x, y, w, h, s) => D(`M${x + 14} ${y + h}Q${x} ${y + h} ${x} ${y + h * .6}Q${x} ${y + h * .3} ${x + 14} ${y + h * .3}Q${x + 18} ${y} ${x + w * .45} ${y + 3}Q${x + w * .7} ${y - 6} ${x + w * .8} ${y + h * .25}Q${x + w} ${y + h * .25} ${x + w} ${y + h * .6}Q${x + w} ${y + h} ${x + w - 14} ${y + h}Z`, '#fff', '#4A5672', 1.6) + s;
+  const mesa = (x, y, w) => D(`M${x} ${y}h${w}v7h${-w}Z`, '#A8743A', '#3A2010', 1.4) + D(`M${x + 6} ${y + 7}v${128 - y - 7}h6V${y + 7}M${x + w - 12} ${y + 7}v${128 - y - 7}h6V${y + 7}`, '#7A4E22', '#3A2010', 1.2);
+
+  tiraF('griegosat', () => [
+    escena('Leucipo y Demócrito parten la materia hasta llegar al átomo', '#6EC4F0', '#FFF0C8', FO.mont(92, '#8AA8C8', 26) + temG(186, 76, .5) + D('M0 100H240V135H0Z', '#E4D2A4', '#8A6A34', 1.6) + gri(38, 92, 1.02, { b: [[-14, 8], [19, -12]] }) + gri(92, 96, .96, { hi: '#C9483A', bb: '#5E3214', p: '#5E3214', b: [[-17, -10], [14, 6]] }) + nubP(118, 8, 114, 50, C(140, 36, 13, 'url(#qCu)', st('#6E2E0E', 1)) + C(168, 36, 8, 'url(#qCu)', st('#6E2E0E', 1)) + C(188, 36, 4.6, 'url(#qCu)', st('#6E2E0E', 1)) + sm(C(207, 36, 6, '#FFD21A', ' fill-opacity=".5"'), '1;.3;1', 1.6) + C(207, 36, 2.2, '#B4530A') + D('M155 36h3M178 36h3M195 36h3', 0, '#4A5672', 1.6)) + OB.vas(126, 126, .8) + OB.roc(222, 128, .7, '#C9B48A')),
+    escena('Empédocles y sus cuatro elementos', '#7ED0F4', '#FFE9C0', FO.mar(82, 92, 0, 240, 1) + D('M0 102H240V135H0Z', '#C9B07A', '#6E5A2A', 1.6) + gri(120, 92, 1.14, { hi: '#2F7D4A', b: [[-22, -10], [22, -10]] }) + [[34, 42, '#2B8FE0'], [70, 22, '#DDF3FF'], [170, 22, '#FF7A2A'], [206, 42, '#8A5A2E']].map((c, i) => C(c[0], c[1], 17, c[2], st('#fff', 2)) + [D(`M${c[0]} ${c[1] - 10}Q${c[0] + 9} ${c[1] + 2} ${c[0]} ${c[1] + 9}Q${c[0] - 9} ${c[1] + 2} ${c[0]} ${c[1] - 10}Z`, '#BFE6FF'), D(`M${c[0] - 10} ${c[1] - 4}h13q5 -5 0 -7M${c[0] - 10} ${c[1] + 2}h18M${c[0] - 8} ${c[1] + 8}h12`, 0, '#3F8AB8', 2.4), P(c[0], c[1] + 10, .36, llama(0, 0, 1)), D(`M${c[0] - 12} ${c[1] + 8}L${c[0] - 3} ${c[1] - 8}L${c[0] + 3} ${c[1]}L${c[0] + 6} ${c[1] - 4}L${c[0] + 12} ${c[1] + 8}Z`, '#D9A86A', '#4A2C10', 1)][i]).join('') + OB.vas(28, 126, .8) + OB.vas(212, 126, .8)),
+    escena('Aristóteles enseña en el Liceo', '#7EC8F0', '#FFF0C8', FO.sal('gre', '#EBD9B0', 98) + D('M0 98H240V135H0Z', '#C9A874', '#6E5A2A', 1.6) + OB.lib(8, 34, 44, 3, 18) + gri(96, 88, 1.16, { hi: '#7B3FBF', b: [[-14, 8], [20, -14]] }) + gri(164, 98, .82, { hi: '#C9483A', bb: '#5E3214', p: '#5E3214', m: 'n' }) + gri(196, 100, .82, { hi: '#2F7D4A', bb: '#2A1810', p: '#2A1810' }) + nubP(124, 8, 74, 40, C(150, 31, 6, '#fff', st('#B4530A', 1.6)) + C(166, 31, 6, '#fff', st('#B4530A', 1.6)) + D('M142 42L176 20', 0, '#E2384A', 3.4)) + OB.vas(226, 126, .8))]);
+
+  LAM.postdalton = (N, _, k) => {
+    const f = (x, y, x2) => meF(x, y, x2, y, '#fff', 3);
+    return cel([
+      () => sm(C(66, 58, 34, '#FF9F5A', ' fill-opacity=".18"'), '1;.4;1', 2) + at(66, 58, 24, 'Cu') + mueve(G('rotate(-38)', D('M-4 0H-34M4 0H34', 0, 'none') + R(-6, -5, 34, 10, 2, '#9A6434', st('#3A2010', 1.4)) + R(-20, -14, 18, 28, 3, '#B9C2D6', st('#3A4458', 1.6))), '118 32;104 44;104 44;118 32', 1.3) + D('M92 40L100 34M94 52L104 52M86 30L90 20', 0, '#FFD21A', 2.4),
+      () => [[34, 34], [62, 34], [34, 60], [62, 60]].map(p => at(p[0], p[1], 11.5, 'O')).join('') + [[106, 36], [130, 36], [106, 58], [130, 58]].map(p => at(p[0], p[1], 7, 'X')).join('') + D('M84 18V80', 0, '#5E6E9E', 1.8, ' stroke-dasharray="4 4"') + T(48, 92, 'elemento 1', 10, '#FF9A90') + T(118, 92, 'elemento 2', 10, '#A6F1FF'),
+      () => [[24, 34], [24, 72]].map(p => at(p[0] - 6, p[1], 7.5, 'H') + at(p[0] + 6, p[1], 7.5, 'H')).join('') + T(48, 58, '+', 17) + at(64, 46, 10, 'O') + at(64, 62, 10, 'O') + f(82, 54, 98) + agua(128, 32, 1.05) + agua(128, 70, 1.05) + T(24, 98, '2', 13, AM) + T(64, 98, '1', 13, AM) + T(128, 98, '2', 13, AM),
+      () => at(22, 52, 14, 'Na', 'A', 16) + T(45, 58, '+', 17) + at(65, 52, 12, 'Cl', 'B', 15) + f(83, 52, 98) + vib(at(119, 52, 14, 'Na', 'A', 16) + at(138, 52, 12, 'Cl', 'B', 15), .8, 1) + T(44, 90, 'átomos', 10, GR) + T(126, 90, 'compuesto', 10, GR)][k](), N[k]);
+  };
+  LAM.postdalton.rejilla = 2;
+
+  const lab = (c, s) => FO.sal('tal', c, 98) + D('M0 98H240V135H0Z', '#8A6A4A', '#3A2818', 1.6) + s;
+  tiraF('thomsonat', () => [
+    escena('Rayos catódicos que se desvían hacia la placa positiva', '#1B2450', '#33407E', lab('#8E94B0', sabio(28, 88, 1.06, { m: 't', b: [[-14, 8], [20, -2]] }) + mesa(56, 92, 176) + D('M74 60Q74 48 86 50H132Q150 38 186 28Q206 22 210 62Q206 100 186 94Q150 86 132 74H86Q74 76 74 60Z', 'rgba(190,225,255,.35)', '#DDEBFF', 2) + R(112, 42, 34, 5, 2, '#FF7A6E', st('#7A0E0A', 1)) + R(112, 76, 34, 5, 2, '#5CC8FF', st('#0B3A5E', 1)) + T(129, 39, '+', 14, '#7A0E0A') + T(129, 91, '−', 14, '#0B3A5E') + D('M84 62H112Q150 60 204 44', 0, '#8BE04E', 2.6) + [0, .6, 1.2].map(b => meFl('M84 62H112Q150 60 204 44', ele(0, 0, 4), 1.8, b)).join('') + sm(C(204, 44, 6, '#C8FFB0'), '1;.3;1', .6))),
+    escena('Esfera positiva con electrones incrustados', '#1B2450', '#33407E', C(120, 67, 56, 'url(#qP)', st('#7A3A08', 1.8)) + E(100, 38, 20, 10, '#fff', ' fill-opacity=".28"') + [[92, 58], [120, 36], [148, 56], [104, 92], [134, 84], [156, 82], [118, 64], [82, 78]].map((p, i) => vib(ele(p[0], p[1], 7), 1, i)).join('') + [[104, 46], [136, 50], [90, 92], [120, 106], [146, 100], [104, 74], [134, 66]].map(p => T(p[0], p[1] + 5, '+', 16, '#7A1A08')).join('') + G('translate(32 92)', D('M-20 0Q-20 -30 0 -30Q20 -30 20 0Z', '#C98A4A', '#5E3212', 1.6) + [[-9, -10], [3, -20], [9, -8], [-4, -4]].map(p => C(p[0], p[1], 3, '#4A1E2E')).join('') + E(0, 2, 25, 5, '#fff', st('#8A94AA', 1.2))) + T(32, 116, 'budín', 11.5, '#fff')),
+    escena('Gota de aceite suspendida entre dos placas', '#1B2450', '#33407E', lab('#948AA8', sabio(206, 88, 1.06, { p: '#C9C4CE', r: '#4A3A2E', b: [[-20, -4], [14, 8]] }) + mesa(14, 100, 168) + R(40, 38, 100, 7, 2, '#FF7A6E', st('#7A0E0A', 1.2)) + R(40, 88, 100, 7, 2, '#5CC8FF', st('#0B3A5E', 1.2)) + T(90, 35, '+ + + +', 13, '#7A0E0A') + D('M90 20l-6 -14h12Z', '#C9D3E6', '#3A4458', 1.2) + mueve(C(0, 0, 7, '#FFD21A', st('#8A5A00', 1.4)) + E(-2, -2, 2, 1.4, '#fff') + D('M-2 2h4', 0, '#0B3A5E', 1.6), '90 66;90 70;90 63;90 66', 3) + [[62, 58], [116, 76], [70, 78]].map(p => C(p[0], p[1], 3, '#FFE58A', st('#8A5A00', .8))).join('') + D('M150 66h20v-8h12v22h-12v-8h-20Z', '#5A6A8A', '#1B2438', 1.4)))]);
+
+  tiraF('rutherat', () => [
+    escena('Partícula alfa: dos protones y dos neutrones', '#141B3E', '#2A3474', [0, .7, 1.4].map(b => meFl('M-10 108H250', C(0, 0, 3.4, AM), 1.6, b)).join('') + D('M20 50H70M12 66H66M20 82H70', 0, AM, 2.4, ' stroke-opacity=".6"') + at(104, 54, 21, 'O', '+', 24) + at(138, 54, 21, 'M', 'n', 18) + at(104, 86, 21, 'M', 'n', 18) + at(138, 86, 21, 'O', '+', 24) + T(196, 62, 'α', 34, AM) + T(196, 86, 'carga 2+', 12.5, '#FF9A90')),
+    escena('Modelo planetario: electrones en órbitas alrededor del núcleo', '#0E1433', '#26306E', nub(30, 19).map(p => C((p[0] * 240).toFixed(0), (p[1] * 135).toFixed(0), .9, '#fff')).join('') + [[96, 26, 0], [88, 28, 38], [88, 28, -38]].map((o, i) => G(`translate(120 68) rotate(${o[2]})`, E(0, 0, o[0], o[1], 'none', st('#7F8FCE', 1.6)) + meFl(`M-${o[0]} 0A${o[0]} ${o[1]} 0 1 1 ${o[0]} 0A${o[0]} ${o[1]} 0 1 1 -${o[0]} 0`, ele(0, 0, 6), 3 + i * .6) + ele(i % 2 ? -o[0] : o[0], 0, 6))).join('') + sm(C(120, 68, 22, '#FF9F5A', ' fill-opacity=".3"'), '1;.4;1', 2) + nucleo(120, 68, 9, 5.4, 10)),
+    escena('El electrón pierde energía y cae en espiral al núcleo', '#1A1030', '#4A1E4E', (() => { let d = ''; for (let i = 0; i <= 120; i++) { const r = 56 - i * .4, a = i * .157; d += (i ? 'L' : 'M') + (112 + r * 1.25 * Math.cos(a)).toFixed(1) + ' ' + (68 + r * Math.sin(a)).toFixed(1); } return D(d, 0, '#8FA3D9', 1.8, ' stroke-dasharray="5 4"') + meFl(d, ele(0, 0, 6), 4.5) + ele(182, 68, 6); })() + nucleo(112, 68, 7, 4.6, 7) + [[186, 30, -30], [196, 104, 30], [40, 24, 210]].map(q => G(`translate(${q[0]} ${q[1]}) rotate(${q[2]})`, D('M0 0q4 -7 8 0t8 0t8 0t8 0', 0, AM, 2.4) + D('M30 -4L37 0L30 4', 0, AM, 2.4))).join('') + T(212, 74, 'energía', 11.5, AM))]);
+
+  const niv = (n, h) => [22, 38, 54].map((r, i) => C(108, 68, r, 'none', st(['#FFD21A', '#8BE04E', '#5CC8FF'][i], n === i ? 3.4 : 1.8)) + R(97, 68 - r - 7, 22, 13, 6, '#141B3E') + T(108, 68 - r + 4, 'n=' + (i + 1), 10.5)).join('') + at(108, 68, 9, 'O', '+', 13) + h;
+  const giraE = (r, t) => G('translate(108 68)', gira(ele(r, 0, 6), t));
+  const foton = (x, y, s) => D(`M${x} ${y}q4.500 -9 9 0t9 0t9 0t9 0`, 0, '#FFD21A', 2.6) + (s > 0 ? punta(x + 42, y, 0, '#FFD21A') : punta(x - 5, y, 180, '#FFD21A'));
+  tiraF('bohrat', () => [
+    escena('Tres órbitas circulares con electrones', '#141B3E', '#2A3474', niv(9, giraE(22, 3) + G('translate(108 68)', gira([0, 120, 240].map(a => G(`rotate(${a})`, ele(38, 0, 6))).join(''), 5)) + giraE(54, 7)) + T(202, 50, 'niveles', 12.5) + T(202, 66, 'de energía', 12.5)),
+    escena('El electrón gira en su nivel sin perder energía', '#141B3E', '#2A3474', niv(1, giraE(38, 3)) + R(178, 26, 44, 84, 8, '#0E1433', st('#8BE04E', 2)) + R(184, 58, 32, 46, 4, '#8BE04E') + D('M184 58h32', 0, '#fff', 2) + T(200, 18, 'energía', 11.5) + T(200, 87, 'igual', 11.5, '#10142A')),
+    escena('Al subir absorbe un fotón y al bajar lo emite', '#141B3E', '#2A3474', niv(9, mueve(ele(0, 0, 6), '130 68;130 68;162 68;162 68;130 68', 3.4)) + foton(178, 40, -1) + T(202, 24, 'absorbe', 11.5) + foton(178, 96, 1) + T(202, 118, 'emite', 11.5) + D('M134 60H154M149 56L155 60L149 64M158 76H138M143 72L137 76L143 80', 0, '#fff', 2))]);
+
+  tiraF('actualat', () => [
+    escena('Nube electrónica alrededor del núcleo', '#0E1433', '#26306E', nub(260, 91).map(p => { const r = 62 * Math.pow(p[0], 1.05), a = p[1] * 6.283; return C((120 + r * 1.2 * Math.cos(a)).toFixed(1), (67 + r * .95 * Math.sin(a)).toFixed(1), 1.6, '#7FD6FF', ` fill-opacity="${(1 - p[0] * .72).toFixed(2)}"`); }).join('') + sm(E(120, 67, 72, 56, '#5CC8FF', ' fill-opacity=".14"'), '1;.3;1', 3) + nucleo(120, 67, 7, 4.2, 6.5)),
+    escena('El electrón como partícula y como onda', '#141B3E', '#2A3474', D('M120 14V121', 0, '#5E6E9E', 1.6, ' stroke-dasharray="5 5"') + ele(60, 58, 18) + D('M12 50H34M8 60H32M12 70H34', 0, '#9FDCFF', 2.2) + G('translate(136 58)', D('M0 0q11 -40 22 0t22 0t22 0t22 0', 0, '#5CC8FF', 3) + meFl('M0 0q11 -40 22 0t22 0t22 0t22 0', meBri('#fff'), 2.4)) + T(60, 108, 'partícula', 13) + T(180, 108, 'onda', 13)),
+    escena('No se conocen a la vez la posición y la velocidad exactas', '#141B3E', '#2A3474', D('M120 14V121', 0, '#5E6E9E', 1.6, ' stroke-dasharray="5 5"') + [0, 1].map(i => { const x = 60 + i * 120; return sm(E(x, 56, i ? 34 : 9, i ? 20 : 9, '#5CC8FF', ' fill-opacity=".35"'), '1;.5;1', 2) + (i ? meF(150, 56, 208, 56, AM, 3.4) + T(x, 104, 'velocidad: sí', 11.5) + T(x, 119, '¿dónde está?', 11.5, AM) : ele(x, 56, 6) + C(x, 56, 20, 'none', st('#fff', 1.8)) + D(`M${x - 28} 56h14M${x + 14} 56h14M${x} 28v14M${x} 70v14`, 0, '#fff', 1.8) + T(x, 104, 'posición: sí', 11.5) + T(x, 119, '¿velocidad?', 11.5, AM)); }).join(''))]);
+
+  LAM.tiposnuc = (N, _, k) => {
+    const d = [[['C', '12', '6', '', '6'], ['C', '14', '6', '', '8']], [['Ar', '40', '18', '', '22'], ['Ca', '40', '20', '', '20']], [['Na', '23', '11', '', '12'], ['Mg', '24', '12', '', '12']], [['Ca', '40', '20', '2+', ''], ['P', '31', '15', '3−', '']]][k];
+    const t = ['6 protones cada uno', '40 nucleones cada uno', '12 neutrones cada uno', '18 electrones cada uno'][k], c = [cZ, cA, cN, cE][k];
+    const u = (q, x) => { const w = q[0] === 'Mg' ? 17 : q[0].length > 1 ? 14 : 9, m = [[x - w - 6, 57], [x - w - 6, 35], [x + w + 9, 57]][k]; return R(x - 31, 14, 62, 60, 10, '#1A2250', st('#3C4C8F', 1.4)) + (m ? E(m[0] - (k < 2 ? 1 : 0), m[1] - 3, 9, 8, c, ' fill-opacity=".22"' + st(c, 1.6)) : '') + T(x, 52, q[0], 22) + T(x - w - 1, 36, q[1], 12, cA, 'end') + T(x - w - 1, 58, q[2], 12, cZ, 'end') + (q[3] ? T(x + w + 1, 36, q[3], 12, cQ, 'start') : '') + (q[4] ? T(x + w + (k === 2 ? 3 : 1), 58, q[4], 12, cN, 'start') : ''); };
+    return cel(u(d[0], 43) + u(d[1], 117) + R(16, 82, 128, 19, 9, c) + T(80, 95.500, t, 11.5, '#10142A'), N[k]);
+  };
+  LAM.tiposnuc.rejilla = 2;
 })();

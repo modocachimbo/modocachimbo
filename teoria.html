@@ -390,6 +390,13 @@ html[data-modo="claro"] .tlv::before{background:#E2E4E8}html[data-modo="claro"] 
 .fo-d{display:grid;gap:6px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
 .fo-d>div{display:flex;align-items:center;gap:10px;background:var(--s2);border-radius:12px;padding:7px 11px;font-size:15px;font-weight:800;line-height:1.3}
 .fo-d i{flex:none;min-width:34px;text-align:center;font-style:normal;font-size:19px;color:var(--lima)}.fo-d .katex{white-space:nowrap}.fo-d>div>span{flex:1;min-width:0;overflow-wrap:normal}.fo-d u{flex:none;max-width:45%;text-decoration:none;font-size:13px;color:var(--dim);background:rgba(255,255,255,.08);border-radius:8px;padding:2px 8px}
+/* Química: fórmulas negras (claro) o blancas (oscuro), en fila, con «Donde» en una línea */
+.fq .formula{background:none!important;border:0;border-radius:0;padding:2px 0 8px;color:#fff}html[data-modo="claro"] .fq .formula{color:#111}
+.fq .fo .katex{font-size:1.45em}.fq .fo.va{gap:0}.fq .fo.va>div{background:none!important;border-radius:0;padding:10px 8px}.fq .fo.va .katex{font-size:1.25em}.fq .formula small{font-size:14px;margin-top:8px}
+@media(min-width:600px){.fq .fo.va>div+div{border-left:1.5px solid var(--b)}}@media(max-width:599px){.fq .fo.va{grid-template-columns:1fr}.fq .fo.va>div+div{border-top:1.5px solid var(--b)}}
+.fq .fo-d,.fit .fq .fo-d{display:flex;flex-wrap:wrap;gap:3px 18px;margin:0;padding-top:10px;border-top:1.5px solid var(--b)}.fq .fo-d::before{content:'Donde:';font-weight:900;font-size:15px}
+.fq .fo-d>div,.fit .fq .fo-d>div{background:none!important;padding:0;gap:6px;flex-wrap:nowrap;font-weight:700}.fq .fo-d>div>span,.fit .fq .fo-d>div>span{flex:0 1 auto;min-width:0;color:var(--dim)}
+.fq .fo-d i{min-width:0;font-size:16px;color:#fff!important}html[data-modo="claro"] .fq .fo-d i{color:#111!important}.fq .fo-d u,.fit .fq .fo-d u{background:none!important;padding:0;margin:0;max-width:none;font-size:15px;color:var(--dim)}.fq .fo-d u::before{content:'('}.fq .fo-d u::after{content:')'}
 .va-a{color:#FFC93C}.va-b{color:#5CC8FF}.va-c{color:#FF8FBE}.va-d{color:#8BE04E}.va-e{color:#C9A6FF}.va-f{color:#FF9F5A}
 .blk p+p{margin-top:10px}
 .pasos-l{display:grid;gap:8px;margin-top:6px;counter-reset:p}
@@ -663,7 +670,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=87"></script>
+<script src="assets/teoria.js?v=88"></script>
 <script src="assets/teoria-laminas.js?v=69"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1149,7 +1156,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (b.tipo === 'concepto') return '<div class="blk">' + (b.foto ? '<div class="cfo"><img src="' + esc(b.foto) + '" alt="" onerror="this.remove()">' + et(n, b.titulo) + '</div>' : et(n, b.titulo)) + pars(b.parrafos) + '</div>';
     if (b.tipo === 'formula') {
       var fos = b.formulas.map(function (x) { return '<div>' + tx(x.f.replace(/^\$([^$]+)\$$/, '$$$$$1$$$$')) + (x.d ? '<small>' + tx(x.d) + '</small>' : '') + '</div>'; }).join('');
-      return '<div class="blk">' + et(n, b.titulo || (b.formulas.length > 1 ? 'Fórmulas' : 'Fórmula')) + '<div class="formula"><div class="fo' + (b.formulas.length > 1 ? ' va' : '') + '">' + fos + '</div>' + (b.nota ? '<small>' + tx(b.nota) + '</small>' : '') + '</div>' +
+      return '<div class="blk' + (CURSO === 'quimica' ? ' fq' : '') + '">' + et(n, b.titulo || (b.formulas.length > 1 ? 'Fórmulas' : 'Fórmula')) + '<div class="formula"><div class="fo' + (b.formulas.length > 1 ? ' va' : '') + '">' + fos + '</div>' + (b.nota ? '<small>' + tx(b.nota) + '</small>' : '') + '</div>' +
         (b.donde.length ? '<div class="fo-d">' + b.donde.map(function (x) { return '<div><i>' + tx(x.s) + '</i><span>' + tx(x.q) + '</span>' + (x.u ? '<u>' + tx(x.u) + '</u>' : '') + '</div>'; }).join('') + '</div>' : '') + '</div>';
     }
     if (b.tipo === 'tarjetas') return '<div class="blk">' + et(n, b.titulo || 'Recuerda') + '<div class="tjs n' + b.items.length + '">' + b.items.map(function (t, k) { return '<div class="tj" style="--c:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.12 * k) + 's"><b>' + tx(t.t) + '</b>' + (t.d ? '<small>' + conEj(t.d) + '</small>' : '') + '</div>'; }).join('') + '</div></div>';

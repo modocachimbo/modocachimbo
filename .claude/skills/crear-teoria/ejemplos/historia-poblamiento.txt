@@ -1,298 +1,792 @@
-[PARTE] Poblamiento de América: las teorías
+[PARTE] Poblamiento americano
+[ENGANCHE] ¿Cómo pudo alguien pasar caminando de Asia a América?
+A) Sobre un puente de tierra que hoy está bajo el mar
+B) Sobre el hielo del Polo Sur
+C) Los continentes estaban pegados
+CLAVE: A
+POR QUÉ: en la última glaciación el mar bajó y quedó al descubierto Beringia, entre Siberia y Alaska.
+
 [DEFINICIÓN] Poblamiento americano
-Proceso por el cual **grupos humanos llegaron a América** desde otros continentes, en el ==Pleistoceno tardío== (última glaciación).
+Es el proceso por el cual los ==primeros grupos humanos llegaron y se extendieron por América==. Ocurrió en el ==Pleistoceno tardío==, durante la última glaciación. Llegaron _Homo sapiens_ ya formados: ==bandas de cazadores y recolectores== con cultura del ==Paleolítico superior==.
 
-[CONCEPTO] Dos grandes posturas
-- **Autoctonista:** el hombre ==nació en América==.
-- **Inmigracionista:** el hombre ==llegó de afuera==.
--- Asiática, australiana y oceánica.
-- Hoy se acepta la **inmigracionista**.
--- Con **varias migraciones**, no una sola.
+[MAPA] ¿De dónde vino el hombre americano?
+Autoctonismo | nació en América | Ameghino: pampas argentinas
+Asiática | por Bering | Hrdlička: la más aceptada; Acosta: el precursor
+Por el sur y el Pacífico | por mar | Méndez Correa: Australia; Rivet: Oceanía
+Europea | por el Atlántico | Stanford y Bradley: solutrenses
 
-[CONCEPTO] I. Autoctonismo · Florentino Ameghino
-- Argentino, **siglo XIX**.
-- El hombre evolucionó en las ==pampas argentinas==.
-- Llamó a esa especie ==Homo pampeanus==.
-- Antes ya se hablaba del «Edén» en la Amazonía.
--- **León Pinelo:** «El paraíso en el Nuevo Mundo».
-- **Crítica:** confundió **fósiles de animales** con antecesores humanos.
--- En América no hay homínidos anteriores al *Homo sapiens*.
+[CONCEPTO] Autoctonismo · Florentino Ameghino
+FOTO: assets/img/historia-peru/autores/florentino-ameghino.webp | Wikimedia Commons, dominio público
+- Naturalista ==argentino==, siglo XIX. Libro: _La antigüedad del hombre en el Plata_ (1880).
+- El hombre se originó en las ==pampas argentinas== y de ahí pobló el mundo.
+- Llamó a ese antepasado ==_Homo pampeanus_==.
+- Lo ubicó en la era ==Cenozoica== (período Terciario).
+- Antecedente: ==Antonio de León Pinelo==, en _El paraíso en el Nuevo Mundo_, puso el Edén en la Amazonía.
 
-[CONCEPTO] II. Inmigracionismo asiático · Alex Hrdlička
-- Norteamericano (checo), **siglo XX**. La teoría ==más aceptada==.
-- Precursor: el jesuita **José de Acosta** (s. XVI).
-- Cazadores *Homo sapiens* cruzaron por el ==estrecho de Bering==.
--- Desde **Siberia** y **Mongolia**.
-- Pasaron a pie por un puente de tierra: **Beringia**.
--- El mar bajó por la **glaciación de Wisconsin** (Würm).
-- Llegada: unos ==12 000 años a. C.== (según el autor).
+[OJO] **Por qué se descartó:** Ameghino ==confundió fósiles de animales== y terrenos recientes con restos muy antiguos. En América ==no hay homínidos anteriores al _Homo sapiens_==.
 
-[TARJETAS] Pruebas de Hrdlička (rasgos asiáticos)
-Pómulos salientes | rostro ancho
-Ojos rasgados | pliegue epicántico
-Mancha mongólica | mancha azul al nacer
-Diente en pala | incisivos con forma de pala
-Cabello | lacio y oscuro, poco vello
+[CONCEPTO] Teoría asiática · Alex Hrdlička
+FOTO: assets/img/historia-peru/autores/ales-hrdlicka.webp | Wikimedia Commons, dominio público
+- Antropólogo ==norteamericano== de origen checo, siglo XX. Es la teoría ==más aceptada==.
+- Precursor: el jesuita ==José de Acosta==, en _Historia natural y moral de las Indias_ (1590).
+- Los grupos salieron de ==Siberia y Mongolia== siguiendo a los animales que cazaban.
+- Cruzaron por ==Bering== hacia los ==12 000 años a. C.==
+- El paso lo permitió la glaciación de ==Wisconsin== (en Europa, ==Würm==).
 
-[OJO] **Crítica actual:** no fue una sola migración. La **genética** y la **lingüística** muestran ==varias oleadas==. José Imbelloni propuso una ruta secundaria por las **islas Aleutianas**.
+[LÁMINA] hpbering
+Siberia | punto de partida, en el ==noreste de Asia==
+Beringia | ==puente de tierra== que quedó al aire cuando bajó el mar; hoy es el estrecho de Bering
+Mar más bajo | el agua se volvió hielo en los continentes y el mar bajó unos ==120 m== (==eustasia glacial==)
+Banda | grupo pequeño de ==cazadores y recolectores== que avanzaba tras la caza
+Mamut | animal de la ==megafauna== que también cruzó
+Alaska | puerta de entrada a ==América==
 
-[CONCEPTO] III. Inmigracionismo australiano · Antonio Méndez Correa
-- Portugués. Australianos y tasmanos llegaron por la ==Antártida==.
-- Navegaron en balsas en un clima más cálido.
--- El «==optimum climaticum==» (calentamiento antártico).
-- Llegaron a **Tierra del Fuego** y la **Patagonia**.
-- Pruebas: semejanzas con **onas**, **tehuelches**, **patagones** y **alacalufes**.
-- **Crítica:** el frío antártico y las corrientes hacían imposible el viaje.
+[CONCEPTO] Pruebas de Hrdlička: semejanzas físicas
+- ==Ojos y pómulos==: pliegue en el párpado (epicántico) y pómulos salientes.
+- ==Diente en pala==: incisivos con el borde levantado por detrás.
+- ==Mancha mongólica==: mancha azulada en la espalda baja del recién nacido.
+- ==Cabello==: lacio, grueso y oscuro, con poco vello en el cuerpo.
 
-[CONCEPTO] IV. Inmigracionismo oceánico · Paul Rivet
-- Francés. Teoría ==multirracial== o polirracial.
-- Además de Asia, llegaron por el **Pacífico**:
--- **Polinesios:** por la isla de Pascua.
--- **Melanesios:** de raza negra, a Centroamérica.
-- Prueba: el **hombre de Lagoa Santa** (Brasil), parecido a los melanesios.
-- **Crítica:** faltan pruebas arqueológicas de esas travesías.
--- Hoy se ve como **complementaria** a la asiática.
+[FIGURA] hprasgos
+Rasgos que comparó entre asiáticos y americanos.
 
-[COMPARA] Resumen: Autor vs Teoría
-Florentino Ameghino | Autoctonista (Homo pampeanus)
-Alex Hrdlička | Asiática (Bering)
-Méndez Correa | Australiana (Antártida)
-Paul Rivet | Oceánica (multirracial)
+[CONCEPTO] Críticas y aportes a la teoría asiática
+- Hrdlička defendió ==una sola migración==. La ==genética y la lingüística== indican ==varias==.
+- ==José Imbelloni== propuso una ruta secundaria por las ==islas Aleutianas==.
+- Los hallazgos de ==Taber== (Canadá) y ==Lewisville== (EE. UU.) se usaron para apoyar la ruta asiática.
 
-[FIGURA] rutas
-Las tres rutas inmigracionistas.
+[EJEMPLO] Un investigador sostiene: «el poblamiento ocurrió solo en el Holoceno temprano». ¿Es correcto?
+Ubico el Holoceno | empieza hace unos ==11 700 años==, al acabar la glaciación
+Busco sitios más antiguos | Clovis tiene unos ==13 000 años==
+Comparo | hay gente en América ==antes== del Holoceno
+RESPUESTA: es ==incorrecto==: hay evidencias del ==Pleistoceno tardío==
 
-[CONCEPTO] Lo que se sabe hoy
-- Hubo **varias migraciones** desde Asia.
-- **Ruta de las algas:** bajaron por la ==costa del Pacífico==.
--- En botes, con comida marina todo el camino.
-- **Monte Verde** (Chile): ~14 500 años, ==más antiguo que Clovis==.
--- Lo estudió **Tom Dillehay**.
-- **Clovis** (EE. UU.): puntas de lanza de ~13 000 años.
-- **Piedra Furada** (Brasil): fechas muy antiguas, aún en debate.
+[VF]
+V: José de Acosta es precursor de la teoría asiática | lo planteó en 1590
+F: Ameghino propuso la llegada por el estrecho de Bering | fue autoctonista; Bering es de Hrdlička
+V: La glaciación de Wisconsin hizo bajar el nivel del mar | por eso apareció Beringia
 
-[ENTENDISTE] Florentino Ameghino sostuvo que la evolución del hombre se produjo en América. Para este científico la especie llamada ______ pobló el continente americano.
-A) Homo sapiens sapiens
-B) Homo pampeanus
-C) Homo sapiens neanderthalensis
-D) Homo erectus
-E) Homo faber
-CLAVE: B
-POR QUÉ: Ameghino (autoctonista) llamó Homo pampeanus al supuesto primer hombre de las pampas argentinas.
+[ENTENDISTE] El autoctonismo de Ameghino ubicó los orígenes de la especie humana en la era
+FUENTE: Seminario 2027-I
+NIVEL: intermedio
+A) Paleozoica
+B) Mesozoica
+C) Azoica
+D) Cenozoica
+E) Criptozoica
+CLAVE: D
+POR QUÉ: habló del Terciario, un período de la era Cenozoica.
 
-[ENTENDISTE] La teoría de Paul Rivet, que propone migraciones por el Pacífico de pueblos de Melanesia y Polinesia, se conoce como:
-A) Polirracial
-B) Asiática
-C) Monogenista
-D) Australiana
-E) Monorracial
+[ENTENDISTE] José Imbelloni planteó como ruta secundaria del poblamiento
+NIVEL: intermedio
+A) las islas Aleutianas
+B) la isla de Pascua
+C) la Antártida
+D) Groenlandia
+E) el cabo de Hornos
 CLAVE: A
-POR QUÉ: Rivet planteó que llegaron varios grupos humanos distintos: teoría multirracial o polirracial.
+POR QUÉ: son la cadena de islas entre Asia y Alaska, al sur de Bering.
 
-[VF]
-V: Hrdlička sostuvo que el hombre llegó por el estrecho de Bering. | Desde Siberia, en la glaciación de Wisconsin.
-F: Méndez Correa propuso la llegada por la isla de Pascua. | Él propuso la ruta de la Antártida; Pascua es de Rivet.
-V: Monte Verde es más antiguo que Clovis. | Unos 14 500 años frente a 13 000.
-
-[PARTE] Primeros pobladores del Perú: período Lítico
-[CONCEPTO] Período Lítico
-- Hombres ==nómadas== que vivían de la **caza, pesca y recolección**.
-- Vivían en **bandas** y en cuevas o abrigos rocosos.
-- Fabricaban **instrumentos de piedra** (líticos), anzuelos y molían granos.
-- Desde unos ==13 000 a 8 000 años a. C.==
-
-[FIGURA] rupestre
-Arte rupestre: así cazaban camélidos.
-
-[LÍNEA] Sitios del Lítico (del más antiguo al más reciente)
-13 000 a. C. | Guitarrero I (Áncash)
-12 000 a. C. | Piquimachay I (Ayacucho)
-11 000 a. C. | Tacahuay (Moquegua)
-10 500 a. C. | Chivateros (Lima)
-8 000 a. C. | Tres Ventanas I y Paiján
-7 600 a. C. | Toquepala
-7 500 a. C. | Siches y Lauricocha
-
-[TABLA] Los sitios que más caen
-| Sitio | Lugar | Descubridor | Lo importante |
-|---|---|---|---|
-| Guitarrero I | Áncash | Thomas Lynch | primeros restos humanos (premolar y falange) |
-| Piquimachay I | Ayacucho | Richard MacNeish | primeros restos líticos del Perú |
-| Tacahuay | Moquegua | David Keefer | pescadores más antiguos (anchovetas) |
-| Chivateros | Lima, río Chillón | Edward Lanning | mayor taller lítico del Perú |
-| Tres Ventanas I | Huarochirí, Lima | Frédéric Engel | osamentas momificadas |
-| Paiján | La Libertad | Rafael Larco Hoyle | puntas paijanenses; restos de mujer y niño |
-| Toquepala | Tacna | Bojovich y González | pinturas rupestres (escena de caza) |
-| Siches | Piura | James Richardson | recolectores de moluscos |
-| Lauricocha | Huánuco | Augusto Cardich | primera deformación craneana |
-
-[CONCEPTO] Para recordar
-- **Guitarrero:** ==restos humanos más antiguos== del Perú.
-- **Piquimachay:** ==restos líticos más antiguos==.
-- **Chivateros:** fases Zona Roja, Oquendo, Chivateros I y II.
--- Última fase: **puntas de proyectil**.
-- **Paiján:** comían el **cañán** (lagarto de la costa).
-- **Toquepala:** las ==pinturas rupestres== más famosas.
-- **Lauricocha:** 11 cadáveres, primeros **entierros**.
--- Primera **deformación craneana**.
-
-[FIGURA] mapalitico
-Dónde están los sitios del Lítico.
-
-[DATO] **Wilamaya Patjxa** (Puno, ~9 000 años): una mujer enterrada con su kit de caza. Muestra que ==las mujeres también cazaban==.
-
-[ENTENDISTE] Relacione: I. Piquimachay II. Lauricocha III. Toquepala con a. evidencias tempranas de caza en Ayacucho, b. pinturas rupestres, c. primera deformación craneana.
-A) I-a, II-c, III-b
-B) I-b, II-a, III-c
-C) I-c, II-b, III-a
-D) I-a, II-b, III-c
-CLAVE: A
-POR QUÉ: Piquimachay está en Ayacucho; Lauricocha tiene la primera deformación craneana; Toquepala, pinturas rupestres.
-
-[VF]
-V: En el Lítico predominaban grupos nómadas. | Cazadores, pescadores y recolectores.
-F: Chivateros está en Ayacucho. | Está en Lima, en el río Chillón.
-V: Lauricocha fue estudiado por Augusto Cardich. | En Huánuco.
-
-[PARTE] Período Arcaico: horticultores
-[CONCEPTO] Período Arcaico
-- Hombres ==seminómadas== que empiezan a **domesticar** plantas y animales.
-- Pasan de la horticultura a las **aldeas** y luego a los **templos**.
-- Se divide en tres etapas:
--- **Temprano:** domesticación.
--- **Medio:** huertos y aldeas.
--- **Tardío (superior):** culto, templos y ciudades.
-
-[FIGURA] maparcaico
-Dónde están los sitios del Arcaico.
-
-[TABLA] Arcaico temprano y medio
-| Sitio | Lugar | Descubridor | Lo importante |
-|---|---|---|---|
-| Ñanchoc | Cajamarca / La Libertad | Tom Dillehay | primer horticultor (calabaza) |
-| Guitarrero II | Áncash | Thomas Lynch | segundo horticultor: frijol, pallar, ají, olluco |
-| Paracas (Santo Domingo) | Ica | Frédéric Engel | primer pescador a red; flauta más antigua |
-| Telarmachay | Junín | Danièle Lavallée | primer domesticador de auquénidos |
-| Jayhuamachay | Ayacucho | Richard MacNeish | segundo domesticador de auquénidos |
-| Tres Ventanas II | Huarochirí, Lima | Frédéric Engel | cultivo de camote, olluco y calabaza |
-| Chilca | Lima | Frédéric Engel | primer aldeano; domesticó el perro |
-| Piquimachay | Ayacucho | Richard MacNeish | primer domesticador de cuy |
-
-[ENTENDISTE] ¿Dónde se encuentra la evidencia del primer domesticador de auquénidos?
-A) Chilca
-B) Telarmachay
-C) Paiján
-D) Toquepala
-CLAVE: B
-POR QUÉ: Telarmachay (Junín), estudiado por Danièle Lavallée. El segundo fue Jayhuamachay.
-
-[VF]
-V: El primer horticultor del Perú se halló en Ñanchoc. | Cultivó calabaza.
-F: El cuy se domesticó primero en Telarmachay. | Fue en Piquimachay; Telarmachay es de auquénidos.
-V: En Paracas hay evidencia del primer pescador a red. | Sitio Santo Domingo, Ica.
-
-[PARTE] Arcaico tardío: templos y Caral
-[CONCEPTO] Arcaico tardío
-- Aparecen el **culto a los muertos** y los ==templos==.
-- Se construyen **centros ceremoniales** y las primeras ciudades.
-- Aparecen el **tejido** y luego la **cerámica**.
-
-[CONCEPTO] Bandurria (Huaura, Lima)
-- En **Playa Chica**, Huacho: muy cerca de la UNJFSC.
-- Unos ==4 500 años== de antigüedad: Precerámico o Arcaico tardío.
-- **Zona doméstica:** descubierta por ==Domingo Torero== (1973).
--- Tras la inundación de la Irrigación Santa Rosa.
--- La estudiaron **Rosa Fung** y **Carlos Williams**.
-- **Zona monumental:** descubierta por ==Alejandro Chu Barrera== (2005).
--- Pirámide Mayor, plaza circular hundida y 6 pirámides.
--- Sus estudios la fecharon en el **Arcaico tardío**.
-
-[CONCEPTO] Caral (Supe, Barranca)
-- La ==civilización más antigua de América==: unos 3 000 a. C.
-- Contemporánea de **Mesopotamia, Egipto, China e India**.
-- La investigó ==Ruth Shady== (UNMSM).
--- **Max Uhle** la ubicó antes, pero no la estudió.
-- Llamada «**cultura matriz**» de los Andes.
-- Pirámides, plazas circulares y conocimientos de **matemática**.
-
-[FIGURA] caral
-Arquitectura de Caral.
-
-[TABLA] Otros sitios del Arcaico tardío
-| Sitio | Lugar | Descubridor | Lo importante |
-|---|---|---|---|
-| La Tablada de Lurín | Lima | Josefina Ramos Cox | «primer poblador estable» (hoy rebatido) |
-| Cerro Paloma | Lima sur | Frédéric Engel | primera arquitectura: cerco de piedra |
-| Huaca Prieta | Chicama, La Libertad | Junius Bird | mate pirograbado; primer tejido |
-| La Galgada | Pallasca, Áncash | Alberto Bueno y Terence Grieder | centro ceremonial |
-| Kotosh | Huánuco | Seiichi Izumi | Templo de las Manos Cruzadas |
-| Las Haldas | Casma, Áncash | Rosa Fung | cerámica más antigua de la costa |
-| El Paraíso (Chuquitanta) | Lima | Frédéric Engel | gran complejo en forma de U |
-
-[OJO] **Kotosh** = ==primer templo de América== («Manos Cruzadas») y primer escultor. **Huaca Prieta** = primer poblador fechado con **carbono 14**.
-
-[ENTENDISTE] Sus investigaciones permitieron fechar a Bandurria como un sitio correspondiente al periodo arcaico tardío.
-FUENTE: CPU 2025-I
-A) Alfredo Torero
-B) Ruth Shady
-C) Rosa Fung
-D) Domingo Torero
-E) Alejandro Chu Barrera
-CLAVE: E
-POR QUÉ: Domingo Torero descubrió la zona doméstica (1973); Alejandro Chu Barrera estudió la zona monumental y la fechó en el Arcaico tardío.
-
-[ENTENDISTE] ¿Quién investigó la ciudad sagrada de Caral?
-A) Max Uhle
-B) Julio C. Tello
-C) Ruth Shady
-D) Seiichi Izumi
+[ENTENDISTE] ¿Cuál es hoy la crítica más sólida a Hrdlička?
+NIVEL: avanzado
+A) Nunca existió un paso entre Asia y América
+B) Todas las lenguas americanas tienen un mismo origen
+C) La genética y la lingüística sugieren varias migraciones
+D) Los primeros americanos eran _Homo erectus_
+E) La agricultura es anterior al poblamiento
 CLAVE: C
-POR QUÉ: Ruth Shady (UNMSM) la investigó desde 1994. Max Uhle la ubicó pero no la estudió.
+POR QUÉ: acertó en el origen asiático, pero no fue una migración única.
 
-[VF]
-V: Bandurria está en la provincia de Huaura. | En Playa Chica, Huacho.
-F: Kotosh está en Áncash. | Está en Huánuco.
-V: Caral es contemporánea de Mesopotamia y Egipto. | Por eso es la civilización más antigua de América.
+[ENTENDISTE] Sobre la teoría asiática es correcto: I. usa semejanzas físicas, II. los migrantes aprovecharon una corriente ecuatorial, III. considera la cercanía entre continentes.
+NIVEL: avanzado
+A) Solo I
+B) I y II
+C) II y III
+D) Solo III
+E) I y III
+CLAVE: E
+POR QUÉ: las corrientes marinas del Pacífico corresponden a la teoría de Rivet, no a la de Hrdlička.
 
-[PARTE] Periodización de la historia del Perú
-[CONCEPTO] ¿Para qué periodizar?
-- Dividir la historia en **etapas** para estudiarla.
-- Cada autor usa un **criterio** distinto.
-
-[ÁRBOL] Periodización tradicional
-Época Preínca | Incaica · Descubrimiento y Conquista
-Virreinato | Emancipación · República
-
-[COMPARA] Periodización científica: Autonomía vs Dependencia
-Desde ~20 000 a. C. hasta el **siglo XVI** | Desde el **siglo XVI** hasta el **siglo XX**
-Los andinos se gobiernan solos | Dominio colonial y luego económico
-Del Lítico al Tahuantinsuyo | Del Virreinato a la República
-
-[TABLA] Periodos arqueológicos del Perú antiguo
-| Luis G. Lumbreras | John Rowe | Culturas |
-|---|---|---|
-| Lítico | Precerámico | Guitarrero, Lauricocha |
-| Arcaico | Precerámico | Caral, Kotosh |
-| Formativo | Inicial y Horizonte Temprano | Chavín |
-| Desarrollos Regionales | Intermedio Temprano | Moche, Nasca |
-| Imperio Wari | Horizonte Medio | Wari, Tiahuanaco |
-| Estados Regionales | Intermedio Tardío | Chimú, Chincha |
-| Imperio del Tahuantinsuyo | Horizonte Tardío | Incas |
-
-[OJO] **Rowe** usa «horizontes» (épocas de unidad) e «intermedios» (épocas de culturas regionales).
-
-[FIGURA] periodos
-Horizontes e intermedios de John Rowe.
-
-[ENTENDISTE] En la periodización científica, la etapa de Autonomía va:
-A) Del siglo XVI al XX
-B) Desde ~20 000 a. C. hasta el siglo XVI
-C) Desde Chavín hasta los incas
-D) Desde la Independencia hasta hoy
+[PARTE] Otras teorías del poblamiento
+[ENGANCHE] En quechua, camote se dice «kumar». ¿Cómo se dice en varias islas de Polinesia?
+A) «taro»
+B) «kumara»
+C) «moai»
 CLAVE: B
-POR QUÉ: Autonomía = los pueblos andinos se desarrollan solos hasta la conquista (s. XVI). Luego viene la Dependencia.
+POR QUÉ: esa semejanza es una de las pistas de que hubo contacto entre Polinesia y América.
+
+[CONCEPTO] Teoría australiana · Antonio Méndez Correa
+- Antropólogo ==portugués==, siglo XX.
+- Grupos de ==Australia y Tasmania== llegaron por el ==sur==, hacia los ==6 000 años a. C.==
+- Las corrientes los arrastraron y cruzaron la ==Antártida== de costa a costa.
+- Lo permitió el ==_optimum climaticum_==: un tiempo más cálido en la Antártida.
+- Pruebas: parecido con pueblos del extremo sur, como ==onas, alacalufes, tehuelches y patagones==.
+
+[LÁMINA] hpantart
+Australia y Tasmania | de aquí partieron los grupos de pescadores
+Islas Auckland | primera escala, arrastrados por las ==corrientes==
+Antártida | la recorrieron por la costa durante el ==_optimum climaticum_==
+Tierra del Fuego | llegada a ==América del Sur==; de ahí a la Patagonia
+
+[OJO] **Crítica:** las ==corrientes y el clima antártico== hacían casi imposible el viaje, y no hay restos humanos antiguos en la Antártida.
+
+[CONCEPTO] Teoría oceánica · Paul Rivet
+- Etnólogo ==francés==. Libro: _Los orígenes del hombre americano_ (1943).
+- Su teoría es ==multirracial o polirracial==: América se pobló desde ==varios lugares==.
+- Acepta la ruta asiática y le ==suma== las del Pacífico y de Australia.
+- Pruebas: ==lengua== («kumar» y «kumara»), ==costumbres== y ==esqueletos==.
+
+[CONCEPTO] Las dos rutas del Pacífico
+- ==Polinesios==: navegaron de isla en isla hasta ==Pascua== y luego a la costa de Sudamérica.
+- ==Melanesios==: llegaron a ==América Central==. Rivet los relacionó con el hombre de ==Lagoa Santa== (Brasil).
+
+[FIGURA] hprivet
+Balsas y canoas por el océano Pacífico.
+
+[CONCEPTO] ¿Qué se piensa hoy de Rivet?
+- Es ==complementaria== a la asiática: no la reemplaza.
+- Lo de ==Lagoa Santa== fue ==descartado==: sus restos no vienen de Melanesia.
+- La genética sí muestra un ==contacto con polinesios==, pero tardío: hacia ==1200 d. C.==
+- ==George Montandon== retomó la ruta melanésica: decía que llegaron como ==esclavos de los polinesios==.
+
+[CONCEPTO] Teoría europea o solutrense
+- Autores: ==Dennis Stanford y Bruce Bradley== (EE. UU. y Reino Unido, 2004).
+- Cazadores de la cultura ==solutrense== (Francia y España) cruzaron el ==Atlántico Norte==.
+- Avanzaron en botes por el ==borde del hielo==, cazando focas, hasta ==América del Norte==.
+- Prueba: sus puntas de piedra se parecen a las puntas ==Clovis==.
+
+[FIGURA] hpsolut
+Por el borde del hielo, de Europa a América del Norte.
+
+[OJO] **Crítica a la solutrense:** hay ==miles de años de diferencia== entre las puntas solutrenses y las Clovis. Además, el ADN del niño ==Anzick== (cultura Clovis) es de ==origen siberiano==.
+
+[LÁMINA] hprutas · Todas las rutas en un solo mapa
+Asiática | ==Hrdlička==: por Bering
+Aleutianas | ==Imbelloni==: ruta secundaria
+Australiana | ==Méndez Correa==: por la Antártida
+Melanésica | ==Rivet==: hasta América Central
+Polinésica | ==Rivet==: por la isla de Pascua
+Solutrense | ==Stanford y Bradley==: por el Atlántico
 
 [VF]
-V: Lumbreras llama Formativo a la época de Chavín. | Rowe lo llama Horizonte Temprano.
-F: Wari pertenece al Intermedio Tardío. | Es del Horizonte Medio.
-V: La Dependencia empieza en el siglo XVI. | Con la conquista española.
+F: Méndez Correa propuso la llegada por la isla de Pascua | propuso la Antártida; Pascua es de Rivet
+V: Rivet no niega la ruta asiática | le agrega otras; por eso es polirracial
+V: La teoría solutrense propone una ruta por el Atlántico | de Europa a América del Norte
+
+[ENTENDISTE] Según Méndez Correa, el poblamiento de América se produjo a través de
+FUENTE: Seminario 2027-I
+NIVEL: intermedio
+A) el océano Pacífico
+B) el estrecho de Bering
+C) la Antártida
+D) Groenlandia
+E) las islas Aleutianas
+CLAVE: C
+POR QUÉ: de Australia y Tasmania a la Antártida y luego a Tierra del Fuego.
+
+[ENTENDISTE] La ruta del Atlántico se inicia en ____ y finaliza en ____.
+FUENTE: Seminario 2027-I
+NIVEL: intermedio
+A) Asia – América del Norte
+B) Europa – América del Norte
+C) África – América del Sur
+D) Oceanía – América del Norte
+E) Oceanía – América del Sur
+CLAVE: B
+POR QUÉ: es la hipótesis solutrense, por el borde del hielo del Atlántico Norte.
+
+[ENTENDISTE] ¿Cuál es hoy la valoración más equilibrada de la teoría de Rivet?
+NIVEL: avanzado
+A) Es definitiva: todo quedó demostrado
+B) No aportó nada al tema
+C) Es inválida, porque América estuvo siempre aislada
+D) Reemplazó por completo a la asiática
+E) Es complementaria: suma sin reemplazar la ruta asiática
+CLAVE: E
+POR QUÉ: hubo contacto con Polinesia, pero el poblamiento principal vino de Asia.
+
+[ENTENDISTE] Relaciona: I. Hrdlička, II. Méndez Correa, III. Rivet, IV. Stanford / A. Atlántico Norte, B. Bering, C. Isla de Pascua, D. Antártida
+NIVEL: avanzado
+A) I-B, II-D, III-C, IV-A
+B) I-B, II-C, III-D, IV-A
+C) I-A, II-D, III-C, IV-B
+D) I-D, II-B, III-A, IV-C
+E) I-C, II-A, III-B, IV-D
+CLAVE: A
+POR QUÉ: Asia por Bering; Australia por la Antártida; Oceanía por Pascua; Europa por el Atlántico.
+
+[PARTE] Evidencias del poblamiento
+[ENGANCHE] ¿Qué guardó el barro de White Sands (EE. UU.) por más de 20 000 años?
+A) Una canoa
+B) Un mapa
+C) Huellas de pies humanos
+CLAVE: C
+POR QUÉ: son pisadas de unos 21 000 a 23 000 años, muy anteriores a Clovis.
+
+[CONCEPTO] El consenso Clovis
+- Durante casi todo el siglo XX se creyó que los ==primeros americanos== fueron los de la cultura ==Clovis== (Nuevo México, EE. UU.), de unos ==13 000 años==.
+- Fue el ==sustento arqueológico de los seguidores de Hrdlička==: cazadores que entraron por Bering.
+- Se reconocen por su ==punta acanalada==, hecha para cazar mamuts.
+- Hoy está ==superado==: hay sitios más antiguos que Clovis.
+
+[CONCEPTO] Sitios que cambiaron la historia
+- ==Clovis== (EE. UU.): puntas de lanza acanaladas de unos ==13 000 años==.
+- ==White Sands== (EE. UU.): ==huellas humanas== de ==21 000 a 23 000 años==.
+- ==Monte Verde== (Chile): campamento con madera, cuerdas y plantas; ==14 500 años==, según ==Tom Dillehay==.
+- ==Piedra Furada== (Brasil): fogones y pinturas; fechas muy antiguas, ==aún en debate==.
+
+[FIGURA: fila] hpclovis
+Cuatro sitios para recordar.
+
+[OJO] **Monte Verde en debate (2026):** un equipo dirigido por ==Todd Surovell== publicó que el sitio tendría ==menos de 8 200 años==. Dillehay y otros especialistas lo refutaron y mantienen los ==14 500 años==. En los exámenes sigue valiendo la fecha clásica: ==Monte Verde es anterior a Clovis==.
+
+[CONCEPTO] La ruta de las algas
+Hipótesis que explica cómo avanzaron ==por la costa del Pacífico==. El interior de Norteamérica seguía ==cubierto de hielo==, pero el mar ofrecía ==comida todo el camino==.
+
+[LÁMINA] hpalgas
+Glaciar | cerraba el paso por el ==interior== de Norteamérica
+Canoa | avanzaban ==cerca de la orilla==, de bahía en bahía
+Bosque de algas | algas gigantes (_kelp_) que ==calman las olas== y juntan peces
+Peces y mariscos | alimento ==disponible todo el año==
+Lobos marinos | carne, grasa y piel
+
+[CONCEPTO] Conclusión actual
+- Los primeros americanos vinieron de ==Asia==, en ==varias migraciones==.
+- Usaron ==dos caminos==: por tierra (Beringia) y por la ==costa==.
+- Llegaron ==antes de Clovis==, en el ==Pleistoceno tardío==.
+
+[VF]
+F: Todos aceptan que Clovis fue la primera ocupación de América | hay sitios más antiguos, como White Sands
+V: La ruta de las algas sigue la costa del Pacífico | el mar daba alimento constante
+V: Monte Verde está en Chile | lo estudió Tom Dillehay
+
+[ENTENDISTE] ¿Qué argumento respalda mejor la «ruta de las algas»?
+NIVEL: intermedio
+A) Había embarcaciones capaces de cruzar el Atlántico
+B) Los recursos marinos eran constantes a lo largo de la costa
+C) El interior de Norteamérica estaba libre de hielo
+D) Existía un puente de tierra entre Oceanía y Sudamérica
+E) Los mamuts guiaban a la gente por la playa
+CLAVE: B
+POR QUÉ: peces, mariscos, algas y lobos marinos permitían avanzar sin pasar hambre.
+
+[ENTENDISTE] El «consenso Clovis» fue
+NIVEL: intermedio
+A) un acuerdo a favor de la ruta europea
+B) un conjunto de restos hallados en Canadá
+C) una teoría sobre el origen de la agricultura
+D) un sustento arqueológico de los seguidores de Hrdlička
+E) el nombre de la última glaciación
+CLAVE: D
+POR QUÉ: las puntas Clovis parecían probar que los primeros llegaron por Bering hace unos 13 000 años.
+
+[ENTENDISTE] Si las huellas de White Sands tienen más de 21 000 años, entonces
+NIVEL: avanzado
+A) el poblamiento es anterior a Clovis
+B) el hombre se originó en América
+C) Beringia nunca existió
+D) los primeros americanos fueron agricultores
+E) Clovis es una cultura falsa
+CLAVE: A
+POR QUÉ: Clovis existió, pero no fue la primera: hay unos 8 000 años de diferencia.
+
+[ENTENDISTE] Un alumno afirma: «Todos los primeros americanos entraron por el interior de Canadá». ¿Qué dato lo cuestiona mejor?
+NIVEL: avanzado
+A) Los mamuts vivían en Siberia
+B) Hrdlička era de origen checo
+C) Los glaciares cerraban el interior y la costa sí daba paso y comida
+D) En el Perú hay pinturas rupestres
+E) Los polinesios llegaron a Pascua
+CLAVE: C
+POR QUÉ: por eso se propone que muchos bajaron por la costa.
+
+[PARTE] Período Lítico
+[ENGANCHE] Sin arcos ni redes grandes, ¿cómo atrapaban a muchos camélidos a la vez?
+A) Los rodeaban entre todos
+B) Los esperaban dormidos
+C) Los criaban en corrales
+CLAVE: A
+POR QUÉ: es el chaku, una cacería en grupo que aparece en las pinturas de Toquepala.
+
+[DEFINICIÓN] Período Lítico
+ORIGEN: del griego _lithos_, «piedra»
+Es la ==etapa más antigua del Perú==: desde la llegada de los primeros pobladores hasta hacia los ==7 000 años a. C.== Su economía era ==depredadora==: tomaban lo que daba la naturaleza ==sin producir alimentos==.
+
+[CONCEPTO] Modo de vida
+- ==Nómadas==: se movían según la estación, los animales y las plantas.
+- ==Bandas==: grupos pequeños de familias, sin clases sociales ni Estado.
+- ==Cuevas y abrigos==: dormían en cuevas o en paravientos de ramas y cueros.
+- ==Economía==: caza, pesca y recolección; molían semillas en batanes.
+
+[FIGURA: fila] hpvida
+Un día en el período Lítico.
+
+[CONCEPTO] El chaku
+Cacería ==colectiva==: toda la banda rodeaba a vicuñas y guanacos y los llevaba hacia una trampa. Se practicó desde el ==Lítico== y aún se hace en los Andes, hoy ==sin matar== a las vicuñas: solo se las ==esquila==.
+
+[LÁMINA: derecha] hpchaku
+Cordón humano | hombres y mujeres avanzan ==en semicírculo== y con ruido
+Camélidos | ==vicuñas y guanacos== que huyen del ruido
+Quebrada | la ==trampa natural== sin salida
+Cazador | espera con ==lanza y estólica== (propulsor de dardos)
+
+[CONCEPTO] Chivateros: cómo cambió la piedra
+En ==Chivateros== (río Chillón, Lima) estuvo el ==taller lítico más grande del Perú==. Lo estudió ==Edward Lanning==. Sus capas muestran cuatro fases, de la más antigua a la más reciente.
+
+[LÁMINA: zigzag] hptalla · Las fases de Chivateros
+Zona Roja | 1.ª fase: piedras ==lenticulares==, apenas talladas. > cortar carne y cuero
+Oquendo | 2.ª fase: aparece el ==cincel== o buril. > hacer cortes finos en hueso y madera
+Chivateros I | 3.ª fase: ==bifacial==, tallada por las dos caras. > hacer hachas y lanzas toscas
+Chivateros II | 4.ª fase: ==punta de proyectil==. > cazar desde lejos
+
+[OJO] Algunos arqueólogos creen que varias piedras de Chivateros son ==desechos de cantera==, es decir, restos que quedaban al tallar. Aun así, en el examen es el ==mayor taller lítico==.
+
+[CASO] La cazadora de Wilamaya Patjxa
+En 2018, en ==Puno==, a más de 3 900 m, se excavó la tumba de una persona de ==17 a 19 años== enterrada hace unos ==9 000 años==. Junto a su pierna había puntas de proyectil, raspadores y ocre rojo: un equipo completo de caza mayor. Los dientes mostraron que era ==mujer==.
+PREGUNTA: ¿qué idea antigua pone en duda este hallazgo?
+RESPUESTA: que ==solo los hombres cazaban==.
+- La ==caza mayor== también era tarea de mujeres.
+- Es una evidencia temprana de vida en ==zonas altoandinas==.
+- El estudio lo dirigió ==Randall Haas== (2020).
+
+[VF]
+V: En el Lítico predominaban las bandas nómadas | vivían de caza, pesca y recolección
+F: La agricultura estaba desarrollada en el Lítico | empieza en el Arcaico
+V: Chivateros está en el valle del Chillón | en Lima
+
+[ENTENDISTE] Los cazadores del antiguo Perú practicaban el chaku desde el período
+FUENTE: Seminario 2027-I
+NIVEL: intermedio
+A) Formativo
+B) Intermedio
+C) Arcaico inferior
+D) Lítico
+E) Neolítico
+CLAVE: D
+POR QUÉ: era la forma de cazar camélidos en grupo antes de domesticarlos.
+
+[ENTENDISTE] Edward Lanning estudió el taller de herramientas de piedra más grande de la costa, llamado
+NIVEL: intermedio
+A) Paiján
+B) Chivateros
+C) Toquepala
+D) Lauricocha
+E) Pacaicasa
+CLAVE: B
+POR QUÉ: está en el valle del Chillón, en Lima.
+
+[ENTENDISTE] Ordena de la más antigua a la más reciente las fases de Chivateros: 1) punta de proyectil, 2) cincel, 3) piedra lenticular, 4) bifacial.
+NIVEL: avanzado
+A) 2 – 3 – 1 – 4
+B) 1 – 4 – 2 – 3
+C) 3 – 4 – 2 – 1
+D) 4 – 3 – 2 – 1
+E) 3 – 2 – 4 – 1
+CLAVE: E
+POR QUÉ: Zona Roja, Oquendo, Chivateros I y Chivateros II.
+
+[ENTENDISTE] La economía del Lítico se llama «depredadora» porque
+NIVEL: avanzado
+A) consumían sin producir sus alimentos
+B) destruían las aldeas vecinas
+C) vendían lo que cazaban
+D) guardaban grandes excedentes
+E) dependían del riego
+CLAVE: A
+POR QUÉ: cazaban, pescaban y recolectaban. Producir alimentos llega con el Arcaico.
+
+[PARTE] Sitios del período Lítico
+[ENGANCHE] Los restos humanos más antiguos del Perú, según los exámenes, son
+A) una momia completa
+B) un diente y un hueso de dedo
+C) un cráneo de oro
+CLAVE: B
+POR QUÉ: en Guitarrero (Áncash) se hallaron un premolar y una falange.
+
+[TABLA] ¿Dónde vivieron?
+Región | Vivienda | Alimento
+==Sierra== | cuevas y abrigos rocosos | camélidos y venados
+==Costa== | campamentos junto al mar y las lomas | peces, mariscos y plantas de lomas
+
+[FIGURA] hpmaplit
+Costa y sierra: los sitios del Lítico.
+
+[CONCEPTO] Sitios de la sierra
+- ==Guitarrero I== (Áncash, 13 000 a. C.): ==Thomas Lynch==. ==Primeros restos humanos==: un premolar y una falange.
+- ==Piquimachay== (Ayacucho, 12 000 a. C.): ==Richard MacNeish==. ==Primeros restos líticos==, junto a huesos de megafauna.
+- ==Tres Ventanas I== (Huarochirí, Lima, 8 000 a. C.): ==Bernardino Ojeda y Frédéric Engel==. Entierros con ==cuerpos momificados==.
+- ==Toquepala== (Tacna, 7 600 a. C.): ==Miomir Bojovich y Emilio González==. ==Pinturas rupestres== de una cacería.
+- ==Lauricocha== (Huánuco, 7 500 a. C.): ==Augusto Cardich==. ==11 entierros== y la ==primera deformación craneana==.
+
+[FIGURA] hpsierra
+Cazadores de altura.
+
+[CONCEPTO] Sitios de la costa
+- ==Tacahuay== (Moquegua, 11 000 a. C.): ==David Keefer==. ==Pescadores más antiguos==: anchovetas y aves marinas.
+- ==Chivateros== (Lima, 10 500 a. C.): ==Edward Lanning==. ==Mayor taller lítico== del Perú.
+- ==Paiján== (La Libertad, 8 000 a. C.): ==Rafael Larco Hoyle==. ==Restos humanos completos más antiguos==; comían ==cañán==, un lagarto.
+- ==Siches== (Piura, 7 500 a. C.): ==James Richardson==. ==Recolectores de moluscos== con hachas pulidas.
+
+[FIGURA: cuadro] hpcosta
+Gente del mar y de las lomas.
+
+[OJO] **Sobre las fechas:** son las que usan academias y exámenes. Estudios nuevos ponen a Guitarrero cerca de ==10 000 a. C.== Y en Piquimachay, la fase ==Pacaicasa== se dató en unos 20 000 a. C., pero está ==muy discutida==: si una pregunta pide la «evidencia más antigua de presencia humana» y no está Guitarrero, marca ==Piquimachay==.
+
+[TABLA] Los «primeros» del Lítico
+Título en el examen | Sitio
+Primeros restos ==humanos== | Guitarrero I
+Primeros restos ==líticos== | Piquimachay
+Primeros ==pescadores== | Tacahuay
+Mayor ==taller== lítico | Chivateros
+Restos humanos ==completos== más antiguos | Paiján
+Primera ==deformación craneana== | Lauricocha
+==Pinturas rupestres== más famosas | Toquepala
+
+[EJEMPLO] ¿Para qué pintaron la cacería de Toquepala dentro de una cueva?
+Miro la escena | hombres armados ==rodean guanacos==
+Miro el lugar | una cueva: no servía para avisar ni para comerciar
+Relaciono | pintar la caza era ==pedir que saliera bien==
+RESPUESTA: tuvo un ==sentido mágico-religioso==
+
+[VF]
+F: Toquepala está en Moquegua | está en Tacna, aunque algunos textos lo ponen en Moquegua
+V: Lauricocha fue estudiado por Augusto Cardich | está en Huánuco
+V: Los hombres de Paiján comían cañán | es un lagarto de la costa norte
+
+[ENTENDISTE] Relaciona: I. Piquimachay, II. Lauricocha, III. Toquepala / A. pinturas de cacería, B. restos líticos en Ayacucho, C. entierros en Huánuco
+NIVEL: intermedio
+A) I-B, II-A, III-C
+B) I-A, II-C, III-B
+C) I-B, II-C, III-A
+D) I-C, II-B, III-A
+E) I-C, II-A, III-B
+CLAVE: C
+POR QUÉ: Piquimachay es Ayacucho; Lauricocha, Huánuco; Toquepala, pinturas.
+
+[ENTENDISTE] ¿Qué sitio muestra a los pescadores más antiguos del Perú?
+NIVEL: intermedio
+A) Lauricocha
+B) Guitarrero
+C) Toquepala
+D) Piquimachay
+E) Tacahuay
+CLAVE: E
+POR QUÉ: en Tacahuay (Moquegua) se hallaron restos de anchovetas y aves marinas.
+
+[ENTENDISTE] En Tacahuay abundan huesos de anchoveta, un pez muy pequeño. ¿Qué se deduce?
+NIVEL: avanzado
+A) Criaban peces en pozas
+B) Pescaban con redes y no con anzuelos
+C) Navegaban hasta Polinesia
+D) Eran agricultores
+E) Cambiaban pescado por cerámica
+CLAVE: B
+POR QUÉ: un pez tan chico no se saca con anzuelo, uno por uno.
+
+[ENTENDISTE] Son correctas sobre el Lítico: I. predominaron los nómadas, II. Toquepala tiene pinturas de caza, III. la agricultura ya estaba desarrollada.
+NIVEL: avanzado
+A) Solo I
+B) Solo III
+C) II y III
+D) I y II
+E) I, II y III
+CLAVE: D
+POR QUÉ: la agricultura empieza después, en el Arcaico.
+
+[PARTE] Período Arcaico
+[ENGANCHE] ¿Cuál fue uno de los primeros cultivos del Perú?
+A) La calabaza
+B) El arroz
+C) El trigo
+CLAVE: A
+POR QUÉ: se halló en Ñanchoc. El arroz y el trigo llegaron con los españoles.
+
+[DEFINICIÓN] Período Arcaico
+Etapa en la que el hombre andino pasa de ==tomar a producir== sus alimentos: ==domestica plantas y animales==. Se vuelve ==seminómada== y luego ==sedentario==.
+
+[TABLA] Las tres etapas del Arcaico
+Etapa | Qué aparece
+==Temprano== | primeras plantas domesticadas: ==horticultura==
+==Medio== | ==ganadería== de camélidos, huertos y primeras ==aldeas==
+==Tardío== | ==templos==, centros ceremoniales y primeras ==ciudades==
+
+[FIGURA] hpmaparc
+Sitios del Arcaico.
+
+[CONCEPTO] Primeros cultivos
+- ==Ñanchoc== (valle de Zaña, Cajamarca, 8 200 a. C.): ==Tom Dillehay==. ==Primer horticultor==: cultivó ==calabaza==.
+- ==Guitarrero II== (Áncash, 7 000 a. C.): ==Thomas Lynch==. ==Segundo horticultor==: frijol, pallar, ají, olluco y lúcuma.
+- ==Tres Ventanas II== (Huarochirí, Lima, 4 000 a. C.): ==Engel y Ojeda==. Camote, olluco y calabaza.
+
+[FIGURA] hpcultivo
+De recolectar a sembrar.
+
+[CONCEPTO] Primeros animales domesticados
+- ==Telarmachay== (Junín, 5 000 a. C.): ==Danièle Lavallée==. ==Primer domesticador de camélidos==, con los primeros ==corrales==.
+- ==Jayhuamachay== (Ayacucho, 4 600 a. C.): ==MacNeish==. ==Segundo== domesticador de camélidos.
+- ==Piquimachay== (Ayacucho, 3 300 a. C.): ==MacNeish==. ==Primer domesticador del cuy==.
+
+[FIGURA: ruta] hpgana
+De la caza a la crianza.
+
+[CONCEPTO] Primeras aldeas de la costa
+- ==Santo Domingo de Paracas== (Ica, 6 800 a. C.): ==Frédéric Engel==. ==Primer pescador con red==; tocaba ==flauta== de hueso.
+- ==Chilca== (Lima, 3 600 a. C.): ==Frédéric Engel==. ==Primer aldeano==: chozas de caña y paja; amarraba a sus muertos.
+
+[FIGURA] hpaldea
+Chozas junto al mar.
+
+[OJO] No los confundas: ==Piquimachay== sale dos veces. En el ==Lítico==, por los primeros restos de piedra; en el ==Arcaico==, por el ==cuy==. Igual pasa con ==Guitarrero==: restos humanos en el Lítico y ==horticultura== en el Arcaico.
+
+[VF]
+V: El primer horticultor del Perú se halló en Ñanchoc | cultivó calabaza
+F: El cuy se domesticó primero en Telarmachay | fue en Piquimachay; Telarmachay es de camélidos
+V: Chilca es considerado el primer aldeano | lo estudió Frédéric Engel
+
+[ENTENDISTE] ¿Qué sitios se relacionan con el inicio de la domesticación de animales?
+FUENTE: Seminario 2027-I
+NIVEL: intermedio
+A) Piquimachay y Chivateros
+B) Ñanchoc y Guitarrero
+C) Piquimachay y Toquepala
+D) Caral y Telarmachay
+E) Telarmachay y Piquimachay
+CLAVE: E
+POR QUÉ: camélidos en Telarmachay y cuy en Piquimachay.
+
+[ENTENDISTE] Durante el Arcaico inferior, en la costa se practicaba la recolección de mariscos y también
+FUENTE: Seminario 2027-I
+NIVEL: intermedio
+A) la alfarería
+B) la agricultura de regadío
+C) la ganadería
+D) la horticultura y la caza de lobo marino
+E) la metalurgia
+CLAVE: D
+POR QUÉ: combinaban el mar con pequeños huertos. Cerámica y riego llegan después.
+
+[ENTENDISTE] Ordena del más antiguo al más reciente: I. Guitarrero II, II. Telarmachay, III. Ñanchoc, IV. Santo Domingo.
+FUENTE: Seminario 2027-I
+NIVEL: avanzado
+A) III, I, II, IV
+B) IV, I, II, III
+C) III, I, IV, II
+D) I, II, III, IV
+E) IV, III, II, I
+CLAVE: C
+POR QUÉ: 8 200, 7 000, 6 800 y 5 000 a. C.
+
+[ENTENDISTE] ¿Qué cambio fue la causa de que aparecieran las aldeas?
+NIVEL: avanzado
+A) La llegada de los polinesios
+B) Producir alimentos permitió quedarse en un lugar
+C) El invento de la escritura
+D) La formación de un ejército
+E) El fin de la pesca
+CLAVE: B
+POR QUÉ: con huertos y recursos del mar ya no era necesario mudarse todo el año.
+
+[PARTE] Arcaico tardío
+[ENGANCHE] Caral creció casi al mismo tiempo que
+A) el Imperio romano
+B) el Tahuantinsuyo
+C) las pirámides de Egipto
+CLAVE: C
+POR QUÉ: hacia 3 000 a 2 500 a. C. también crecían Egipto y Mesopotamia.
+
+[DEFINICIÓN] Arcaico tardío o superior
+Etapa de los ==primeros templos, centros ceremoniales y ciudades== (aprox. 3 000 a 1 800 a. C.). Hay ==excedentes== y ==autoridades religiosas== que dirigen las obras. Todavía ==no hay cerámica==: por eso también se llama ==Precerámico tardío==.
+
+[CONCEPTO] Bandurria (Huacho, Huaura)
+Está en ==Playa Chica==, a la altura del km 141 de la Panamericana Norte, ==muy cerca de la UNJFSC==. Lleva el nombre de un ave de la zona. Tiene dos sectores y varias campañas de estudio.
+
+[LÁMINA] hpband
+Zona doméstica | aldea de pescadores y cementerio. La halló ==Domingo Torero== en ==1973==, cuando el agua de la Irrigación Santa Rosa la inundó; la estudió ==Rosa Fung==
+Zona monumental | la descubrió ==Alejandro Chu Barrera== en ==2005==; sus fechados la ubican en el ==Arcaico tardío==
+Pirámide Mayor | de cantos rodados, unos ==10 m de alto==, con escalera; la usaba la ==élite==
+Plaza circular | plaza ==hundida== para ceremonias, unida a la pirámide
+
+[CONCEPTO] Caral, la Ciudad Sagrada (Supe, Barranca)
+FOTO: assets/img/historia-peru/autores/ruth-shady.webp | Ruth Madelen Luna Cruz, CC BY-SA 4.0, Wikimedia Commons
+- La ==civilización más antigua de América==: ==3 000 a 1 800 a. C.==
+- La estudió ==Ruth Shady== (UNMSM) desde ==1994==. ==Max Uhle== solo ubicó la zona.
+- Contemporánea de ==Mesopotamia, Egipto, India y China==. ==Patrimonio Mundial== desde 2009.
+- Sociedad ==teocrática y con jerarquías==: hay casas de élite y casas sencillas.
+- No se han hallado ==murallas ni armas==: habría sido una sociedad ==pacífica==.
+- Es ==precerámica==: guardaban en mates y cestos, no en vasijas.
+
+[LÁMINA] hpcaral
+Pirámide Mayor | el edificio más grande: unos ==18 m de alto==
+Plaza circular | plaza ==hundida== para ceremonias públicas
+Escalinata | une la plaza con la cima
+Fuego sagrado | altar donde ==quemaban ofrendas==
+Flautas | se hallaron ==32 flautas== de hueso de ==pelícano y cóndor==
+Quipu | cuerdas con nudos: uno de los ==más antiguos==
+
+[CONCEPTO] ¿De qué vivía Caral? El intercambio
+El valle sembraba ==algodón==; la costa tenía ==anchoveta==. Se necesitaban: sin algodón no había redes y sin pescado faltaba alimento. El excedente quedó en manos de los ==sacerdotes==.
+
+[LÁMINA: izquierda] hptrueque
+Caral | en el ==valle==: algodón, calabaza, frijol y camote
+Algodón | baja a la costa para hacer ==redes y ropa==
+Áspero | puerto de ==pescadores==, en la playa de Supe
+Anchoveta | sube al valle ==seca==, para comer
+
+[CONCEPTO] Kotosh (Huánuco)
+Lo excavó el japonés ==Seiichi Izumi== desde ==1960==. Aquí está el ==Templo de las Manos Cruzadas==. En los exámenes figura como el ==primer templo de América== y el ==primer escultor==.
+
+[LÁMINA: derecha] hpkotosh
+Manos cruzadas | relieve de ==barro== debajo de un nicho
+Nichos | huecos en la pared, quizá para ==ofrendas==
+Fogón central | ahí ardía el ==fuego sagrado==
+Ducto | túnel bajo el piso que daba ==aire al fuego==
+
+[CONCEPTO] Otros sitios del Arcaico tardío
+- ==Cerro Paloma== (sur de Lima): ==Frédéric Engel==. ==Primera obra arquitectónica==: cerco de piedra con dos escalinatas.
+- ==Huaca Prieta== (Chicama, La Libertad): ==Junius Bird==. ==Primer mate pirograbado== y ==primer tejido== (cóndor).
+- ==La Galgada== (Pallasca, Áncash): ==Alberto Bueno y Terence Grieder==. Centro ceremonial con ==fogones==.
+- ==El Paraíso o Chuquitanta== (Lima): ==Frédéric Engel==. Gran edificio en forma de ==U==.
+- ==Las Haldas== (Casma, Áncash): ==Rosa Fung==. ==Cerámica más antigua de la costa==.
+
+[FIGURA: cuadro] hptardio
+Cinco sitios más.
+
+[OJO] **Huaca Prieta** fue el primer sitio peruano fechado con ==carbono 14==. **La Tablada de Lurín** (Josefina Ramos de Cox) se llamó «primer poblador sedentario», pero hoy está ==rebatido==.
+
+[VF]
+F: Kotosh está en Áncash | está en Huánuco
+V: Bandurria se ubica en la provincia de Huaura | en Playa Chica, Huacho
+V: En Caral no se conocía la cerámica | es un sitio precerámico
+
+[ENTENDISTE] Sus investigaciones permitieron fechar a Bandurria como un sitio del Arcaico tardío:
+FUENTE: CPU 2025-I
+NIVEL: intermedio
+A) Alejandro Chu Barrera
+B) Ruth Shady
+C) Alfredo Torero
+D) Domingo Torero
+E) Rosa Fung
+CLAVE: A
+POR QUÉ: Domingo Torero la halló en 1973; Chu Barrera estudió la zona monumental y la fechó.
+
+[ENTENDISTE] Centro ceremonial de la ==sierra== que pertenece al Arcaico superior:
+NIVEL: intermedio
+A) Caral
+B) Huaca Prieta
+C) Chuquitanta
+D) Kotosh
+E) Áspero
+CLAVE: D
+POR QUÉ: está en Huánuco. Los otros están en la costa o en valles costeños.
+
+[ENTENDISTE] Pirámides, plazas y casas de distinto tamaño permiten inferir que en Caral hubo
+NIVEL: avanzado
+A) igualdad total entre sus habitantes
+B) un ejército conquistador
+C) una teocracia con diferencias sociales
+D) gran producción de cerámica
+E) uso del hierro
+CLAVE: C
+POR QUÉ: alguien dirigía las obras y vivía mejor. Era la élite de sacerdotes.
+
+[ENTENDISTE] ¿Por qué se necesitaban Caral y Áspero?
+NIVEL: avanzado
+A) Porque hablaban lenguas distintas
+B) Porque una daba oro y la otra plata
+C) Porque se defendían de Chavín
+D) Porque ambas criaban llamas
+E) Porque una daba algodón y la otra pescado
+CLAVE: E
+POR QUÉ: con algodón se hacían redes, y la anchoveta alimentaba al valle.
+
+[PARTE] Periodización del Perú
+[ENGANCHE] ¿En qué se fijó John Rowe para ordenar el Perú antiguo?
+A) En los nombres de los reyes
+B) En los cambios de la cerámica
+C) En las guerras
+CLAVE: B
+POR QUÉ: comparó estilos de cerámica, sobre todo los de Ica.
+
+[DEFINICIÓN] Periodizar
+Es ==dividir la historia en etapas== para comprenderla. Cada autor elige un ==criterio==; por eso una misma cultura puede tener ==dos nombres de período==.
+
+[COMPARA] Dos grandes etapas: Autonomía vs Dependencia
+Desde unos ==20 000 a. C.== hasta el ==siglo XVI== | Desde el ==siglo XVI== hasta el ==XX==
+Los andinos se gobiernan ==solos== | Mandan ==otros==: primero España, luego poderes económicos
+Del Lítico al Tahuantinsuyo | Virreinato y República
+
+[LÍNEA: fila] Periodización tradicional
+Preínca e Inca | hasta 1532
+Conquista | desde 1532
+Virreinato | siglos XVI al XIX
+Emancipación | 1780 a 1824
+República | 1821 a hoy
+
+[COMPARA] Dos autores: Rowe vs Lumbreras
+Norteamericano: ==John Rowe== | Peruano: ==Luis G. Lumbreras==
+Criterio: ==evolución de la cerámica== | Criterio: ==desarrollo económico y social==
+Usa ==horizontes e intermedios== | Usa ==Formativo, Desarrollos, Imperio, Estados==
+
+[LÁMINA: izquierda] hprowe
+Horizonte Temprano | ==900 a 200 a. C.==: Chavín une a muchos pueblos con su ==religión==
+Intermedio Temprano | ==200 a. C. a 600 d. C.==: Moche, Nasca y Lima, cada una en su región
+Horizonte Medio | ==600 a 1000 d. C.==: Wari y Tiahuanaco
+Intermedio Tardío | ==1000 a 1450 d. C.==: Chimú, Chincha y chancas
+Horizonte Tardío | ==1450 a 1532 d. C.==: los ==incas==
+
+[OJO] ==Horizonte== = época de ==unidad==: una cultura influye en casi todo el territorio. ==Intermedio== = época de ==culturas regionales==, cada una por su lado.
+
+[TABLA] Un mismo tiempo, dos nombres
+Rowe | Lumbreras | Culturas
+Precerámico | Lítico y Arcaico | Lauricocha, Caral
+Inicial y Horizonte Temprano | Formativo | Chavín, Paracas
+Intermedio Temprano | Desarrollos Regionales | Moche, Nasca
+Horizonte Medio | Imperio Wari | Wari
+Intermedio Tardío | Estados Regionales | Chimú, Chincha
+Horizonte Tardío | Tahuantinsuyo | Incas
+
+[VF]
+V: Lumbreras llama Formativo a la época de Chavín | Rowe la llama Horizonte Temprano
+F: Wari pertenece al Intermedio Tardío | es del Horizonte Medio
+V: La Dependencia empieza en el siglo XVI | con la conquista española
+
+[ENTENDISTE] ¿Qué culturas pertenecen al Intermedio Temprano?
+FUENTE: CPU 2026-III
+NIVEL: intermedio
+A) Chavín y Paracas
+B) Moche y Nasca
+C) Tiahuanaco y Wari
+D) Inca y Chimú
+E) Recuay y Chachapoyas
+CLAVE: B
+POR QUÉ: son culturas regionales que se desarrollaron entre Chavín y Wari.
+
+[ENTENDISTE] El esquema de horizontes e intermedios de John Rowe se basa en
+NIVEL: intermedio
+A) la formación de los Estados
+B) las creencias religiosas
+C) el desarrollo económico
+D) las formas de los templos
+E) la evolución de la cerámica
+CLAVE: E
+POR QUÉ: usó los cambios de estilo de la cerámica como un reloj.
+
+[ENTENDISTE] Una cultura se expande y su estilo aparece en costa y sierra al mismo tiempo. Rowe hablaría de
+NIVEL: avanzado
+A) un horizonte
+B) un intermedio
+C) el Precerámico
+D) la Dependencia
+E) un Estado regional
+CLAVE: A
+POR QUÉ: los horizontes son épocas de unidad y gran difusión, como Chavín, Wari e Inca.
+
+[ENTENDISTE] Relaciona: I. Chavín, II. Wari, III. Chimú, IV. Incas / A. Horizonte Medio, B. Horizonte Tardío, C. Horizonte Temprano, D. Intermedio Tardío
+NIVEL: avanzado
+A) I-A, II-C, III-B, IV-D
+B) I-C, II-D, III-A, IV-B
+C) I-B, II-A, III-D, IV-C
+D) I-C, II-A, III-D, IV-B
+E) I-D, II-A, III-C, IV-B
+CLAVE: D
+POR QUÉ: los tres horizontes son Chavín, Wari e Inca; Chimú es de un intermedio.

@@ -1,6 +1,6 @@
 # Formato del texto
 
-Una marca al inicio de la línea; lo que sigue hasta la próxima marca es su contenido. Copiado de `assets/teoria.js` (2026-12-23): si tienes el repositorio, manda lo que diga ese archivo.
+Una marca al inicio de la línea; lo que sigue hasta la próxima marca es su contenido. Copiado de `assets/teoria.js` (revisado el 2026-12-25): si tienes el repositorio, manda lo que diga ese archivo.
 
 ```
 Cómo se escribe (una marca al inicio de la línea; lo que sigue
