@@ -1941,6 +1941,7 @@
   {
     "num": "08",
     "name": "Hidrografía Peruana",
+    "teoria": "geo-hidrografia-peru",
     "questions": [
       {
         "text": "Las cuencas hidrográficas se delimitan por relieves geomorfológicos y climáticos. Relacione las siguientes vertientes del Perú con sus respectivos impactos o desafíos ambientales actuales.\n1. Vertiente del Pacífico\n2. Vertiente del Amazonas\n3. Vertiente del Titicaca\n( ) Contaminación urbana e industrial crítica, por efluentes mineros y aguas residuales en una metrópoli que alberga a un tercio de la población nacional.\n( ) Eutrofización de sus aguas, debido al vertido de aguas negras residenciales de ciudades como Puno e Juliaca.\n( ) Degradación de flora y fauna endémicas, afectación a ecosistemas de ribera y alteración de ecosistemas acuáticos, debido a la deforestación en la selva alta y baja, y a la minería ilegal de oro (uso de mercurio).",

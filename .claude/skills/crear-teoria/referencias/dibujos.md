@@ -60,5 +60,6 @@ Ayudas que ya hay: `T` texto, `C` círculo, `E` elipse, `R` rectángulo, `D` tra
 - Piezas de «Geodinámica» en `assets/laminas/geo-geodinamica.js`: panW (globo con Pangea, Laurasia/Gondwana u hoy: PANG LAUG HOYG), PLAX/PLAM (mapa de placas), nubW, lluW (lluvia), estr (foco sísmico), bloq (bloques de falla)
 - Piezas de «Perú Político» en `assets/laminas/geo-peru-politico.js`: depG (departamentos en 25 trozos: DEPX DEPL), vecG (países vecinos), LIMP y HUAD (provincias de Lima y distritos de Huaura), MARZ (200 millas), SAMA/SAMP (Sudamérica y Antártida), banW (bandera), hitoW, barP (buque), pinW, maleW
 - Piezas de «Geomorfología Peruana» en `assets/laminas/geo-geomorfologia-peru.js`: pezW cactW torW barcW lobW aguaj; mapas DEPS y cadenas ANA…ASB
+- Piezas de «Hidrografía Peruana» en `assets/laminas/geo-hidrografia-peru.js`: rioW punR presW; mapas VTP/VTA/VTT, RIA RIO RIC, DEPO, DEPA, DEPC, PUN/LAGT, MARA/MARU
 - Letrero de letra blanca o amarilla sobre fondo oscuro: usa `claro(...)` (mismos datos que `T`) y dibuja el fondo con `D`, no con `hu`: el PDF oscurece el texto claro y blanquea los `rect` oscuros. Un `<svg>` dentro de otro lleva `style="overflow:hidden"`, porque en la web se sale de su marco.
 - Si dos barcos o viajeros salen del mismo punto, empieza la animación de uno más adelante en su ruta para que no se tapen al inicio ni en el PDF.
