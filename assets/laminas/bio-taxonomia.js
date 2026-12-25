@@ -696,8 +696,6 @@
   };
 
 
-  LAM.simetrias = function (N, _h, k) { const ej = (d, c) => D(d, 0, c || '#fff', 2.2, ' stroke-dasharray="6 5"'); return meCel(fondo(AGUA) + burb(160, 110, 5) + [() => P(80, 58, 1.15, esponja()), () => P(80, 50, 1.1, estrellaM()) + G('translate(80 54)', [0, 45, 90, 135].map(g => G(`rotate(${g})`, ej('M0 -50V50', '#FFE066'))).join('')), () => P(80, 48, 1.05, cangrejo()) + ej('M80 4V106', '#FFE066') + T(38, 105, 'izquierda', 11.5, '#fff') + T(120, 105, 'derecha', 11.5, '#fff')][k](), 160, 110, N[k]); };
-  LAM.simetrias.rejilla = 3;
   function estrellaM() { return G('translate(0 4)', C(0, 0, 40, '#C98BFF', st('#5A2A9A', 2.4)) + C(0, 0, 32, '#E3CBFF', ' fill-opacity=".6"') + giros(4, g => G(`rotate(${g + 45})`, D('M0 -4C-13 -10 -13 -27 0 -27C13 -27 13 -10 0 -4Z', '#FF7DB5', '#8E1F58', 2) + E(0, -19, 5, 4, '#FFC3DC'))) + giros(24, g => G(`rotate(${g})`, D('M0 -40V-46', 0, '#FFB3D2', 2)))); }
 
   LAM.celomas = function (N, _h, k) {
@@ -710,8 +708,6 @@
   LAM.celomas.rejilla = 3;
 
 
-  LAM.artropodos = function (N, _h, k) { return meCel(fondo([CAMPO, '#3A2A1C', AGUA, '#4A2A14'][k]) + (k === 2 ? burb(160, 110, 4) : '') + [() => suelo('#2E7A3A', 96) + P(76, 60, 1.25, saltam()), () => D('M0 0L160 110M160 0L0 110M80 0V110M0 55H160', 0, '#C9D3EE', 1, ' stroke-opacity=".45"') + [22, 40, 60].map(r => D(`M${80 - r} 55L${80 - r * .7} ${55 - r * .7}L80 ${55 - r}L${80 + r * .7} ${55 - r * .7}L${80 + r} 55L${80 + r * .7} ${55 + r * .7}L80 ${55 + r}L${80 - r * .7} ${55 + r * .7}Z`, 0, '#C9D3EE', 1, ' stroke-opacity=".45"')).join('') + P(80, 50, 1.2, aranaT()), () => P(80, 56, 1.2, camaron()), () => P(72, 54, 1.15, ciemp())][k](), 160, 110, N[k]); };
-  LAM.artropodos.rejilla = 4;
   function camaron() { const c = '#FF9A6B', o = '#8A2E10'; return mueve(D('M-20 -10C-34 -26 -50 -22 -60 -30M-20 -8C-40 -14 -50 -8 -62 -12M-20 -6C-34 -4 -44 4 -56 4M-20 -5C-30 2 -38 8 -46 16', 0, o, 1.8) + [-10, -3, 4, 11, 18].map(x => D(`M${x} 6L${x - 6} 22L${x - 11} 26`, 0, o, 2.6)).join('') + D('M-24 -10C-10 -26 18 -24 32 -12C44 0 42 18 30 28L20 20C28 12 26 6 18 6C2 10 -14 6 -24 -10Z', c, o, 2) + D('M2 -21C6 -12 6 -2 2 8M12 -20C18 -10 18 -2 14 6M22 -17C30 -8 28 0 20 6M34 -8C36 0 32 8 26 10M38 4C36 12 32 14 26 14', 0, o, 1.5) + D('M30 28L22 40L14 34L20 20Z', '#FF6B5E', o, 1.8) + D('M-24 -10L-36 -14L-20 -16Z', c, o, 1.5) + C(-15, -10, 3, OS), '0 0;-4 -3;0 0', 2.4); }
 
   LAM.cordado = function (N) {
