@@ -1,6 +1,6 @@
 # Dibujos nuevos
 
-Todos están en `assets/teoria-laminas.js` (SVG hecho con código, sin imágenes). Busca una lámina parecida y copia su estructura; no leas el archivo entero, es largo.
+Son SVG hechos con código, sin imágenes. Los primeros están en `assets/teoria-laminas.js` y los de cada tema nuevo, en `assets/laminas/`. Busca una lámina parecida y copia su estructura; no leas los archivos enteros, son largos.
 
 **Un archivo por tema.** Los dibujos de un tema nuevo van en `assets/laminas/<código>.js` (copia el inicio de `assets/laminas/ana-oseo.js`: saca sus ayudas de `window.MCLamKit`) y sus nombres en `LAM_TEMA` de `assets/teoria.js`. El nombre no debe existir en otro archivo. Al cambiar el dibujo, sube su `v`.
 
@@ -13,15 +13,25 @@ Todos están en `assets/teoria-laminas.js` (SVG hecho con código, sin imágenes
 **Sin relleno** se escribe `'none'`: con `0`, círculos y elipses salen negros.
 
 **Lámina con partes** (`[LÁMINA] nombre`)
-1. En `teoria-laminas.js`, agrega una función a `LAM` que recibe los nombres `N` y devuelve `svg(dibujo, alto, 'descripción')`. El ancho siempre es 440.
+1. En el archivo del tema, agrega una función a `LAM` que recibe los nombres `N` y devuelve `svg(dibujo, alto, 'descripción')`. El ancho siempre es 440.
 2. Señala cada parte con `L(N, k, x, y, px, py)`: k = número de parte desde 0, (x, y) = centro del rótulo, (px, py) = punto señalado.
-3. Agrega el nombre a `LAMINAS` en `assets/teoria.js`.
+3. Agrega el nombre a la lista `n` del tema en `LAM_TEMA`, de `assets/teoria.js` (`LAMINAS` solo si el dibujo va en `teoria-laminas.js`).
 
-**Dibujo de acompañamiento** (`[FIGURA] nombre`): igual, sin partes, y el nombre va en `FIGURAS`.
+**Dibujo de acompañamiento** (`[FIGURA] nombre`): igual, sin partes, y el nombre va en la lista `f` del tema (`FIGURAS` si va en `teoria-laminas.js`).
 
 **Portada del PDF:** si la lámina es bonita, agrégala a `FOCO` en `assets/teoria-pdf.js` para que salga en el mural.
 
 Ayudas que ya hay: `T` texto, `C` círculo, `E` elipse, `R` rectángulo, `D` trazo, `G` grupo, `esfera`, `bola`, `tubo`, `hoja`, `HX3`, `mol`, `agua`, `flecha`, `punta`.
+
+## Detalle desde el primer intento
+Liseth hizo rehacer cursos enteros porque los dibujos «estaban flojos». Hazlo así desde el inicio:
+- **Una escena por viñeta**, con `tira(nombre, …)` (240×135, en el mismo orden que las viñetas): fondo propio, suelo, y dos o tres objetos del tema. Nada de un ícono suelto sobre color plano.
+- **Personas de cuerpo entero**, con cuello, ropa de su época y los pies en el suelo. Suelo de `escena` en y≈114; `munE(x, y, k)` tiene los pies en y+36k.
+- **Textura y volumen** en cerros, agua, paredes y telas: luz arriba a la izquierda y sombra abajo.
+- **Usa el kit del curso** antes de dibujar de cero: `hu-kit.js` (Historia Universal), `geo-kit.js` (Geografía), `fis-kit.js` (Física). Si el curso no tiene y son varios temas, crea uno con sus fondos y objetos.
+- **Toda flecha se ve entera y con punta.** Animación solo en rutas, procesos y donde ayude a entender.
+- Medidas: tarjeta de zigzag 216×176, dibujo desde y=36 y fichas en y≈149. Rótulos de 11 o más.
+- Mira una hoja con todos los dibujos del tema antes de armar las capturas finales. Un nombre de pieza repetido en dos temas puede cambiarte un dibujo por otro.
 
 ## Estilo aprobado
 - **Muy elaborado**, aunque tome más tiempo: la teoría se arma una sola vez. Modelos: `planta`, `celula`, `digestion`, `membrana`, `reacciones`.
