@@ -33,6 +33,7 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
 [COMPARA] Título: A vs B   → (título opcional) una fila por línea: izquierda | derecha
   Para ahorrar filas: «dato // dato» pone dos en la misma celda. Última fila «Nemo: ==frase==» si la lista tiene nemotecnia
 [TABLA] Título             → filas con | ; la 1.ª es el encabezado
+[TABLA: columnas] Título   → 3 columnas que valen igual (sólido | líquido | gas): en celular no usa la 1.ª como título
 [CIFRAS]                   → una por línea: 4 | kcal por gramo
 [TRUCO] CHONPS             → abajo, qué significa
 [GLOSARIO] Título          → tarjetas que giran: Término | definición

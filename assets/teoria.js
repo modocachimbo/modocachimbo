@@ -117,7 +117,7 @@
     'ana-excretor': { v: 1, n: ['viasuri', 'rinoncorte', 'vejigacorte', 'nefrona', 'pasosorina', 'yuxta', 'raas', 'adhagua'] },
     'ana-reproductor': { v: 1, n: ['mascul', 'testiculo', 'celtest', 'femen', 'ovarioc', 'ciclomen', 'viajecig', 'placenta'] },
     'ana-endocrino': { v: 1, n: ['glandendo', 'mecanismo', 'hipofisis', 'tiroides', 'retroneg', 'suprarren', 'islote', 'glucosahor'] },
-    'qui-materia-atomo': { v: 8, n: ['clasmateria', 'divide', 'formasmat', 'densi', 'fenomat', 'conserva', 'matener', 'separasol', 'separaliq', 'propgen', 'proppart', 'sistemasq', 'fisfus', 'serieshid', 'zeeman', 'otrosmod', 'evolmod', 'estadosmat', 'cambiosest', 'curvacal', 'fasesagua', 'postdalton', 'tubocat', 'gotaaceite', 'laminaoro', 'chadneut', 'atomozonas', 'quarksn', 'nuclidolee', 'ionespar', 'tiposnuc', 'isotopos', 'ondapartes', 'espectro'], f: ['democ', 'aristo', 'thomsonat', 'rutherat', 'bohrat', 'cuantat', 'ondat', 'modact'] },
+    'qui-materia-atomo': { v: 9, n: ['clasmateria', 'divide', 'formasmat', 'densi', 'fenomat', 'conserva', 'matener', 'separasol', 'separaliq', 'propgen', 'proppart', 'sistemasq', 'fisfus', 'serieshid', 'zeeman', 'otrosmod', 'evolmod', 'estadosag', 'plasmaq', 'cambiosest', 'curvacal', 'fasesagua', 'postdalton', 'tubocat', 'gotaaceite', 'laminaoro', 'chadneut', 'atomozonas', 'quarksn', 'nuclidolee', 'ionespar', 'tiposnuc', 'isotopos', 'ondapartes', 'espectro'], f: ['democ', 'aristo', 'thomsonat', 'rutherat', 'bohrat', 'cuantat', 'ondat', 'modact'] },
     'fis-vectores': { v: 1, n: ['elemvector', 'tiposvector', 'porescalar', 'poligono', 'paralelog', 'casosres', 'abanico', 'compovector', 'notables', 'unitarios', 'sumaejes'] },
     'fis-cinematica-1': { v: 1, n: ['elemmov', 'velocimetro', 'mrutira', 'encuentros', 'trenpuente', 'signoacel', 'galileo', 'grafmov', 'areavt'] },
     'fis-cinematica-2': { v: 1, n: ['plumapiedra', 'lanzavertical', 'parabola', 'angulostiro', 'tirohorizontal', 'circular', 'transmision'] },
@@ -260,7 +260,7 @@
     if (t === 'tabla') {
       var fs = L.filter(function (l) { return l.trim() && !/^\s*\|?\s*:?-{2,}/.test(l); }).map(function (l) { return l.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|').map(function (c) { return c.trim(); }); });
       if (fs.length < 2) errores.push('[TABLA] necesita encabezado y al menos 1 fila (línea ' + n + ')');
-      return { tipo: t, titulo: b.resto || '', filas: fs };
+      return { tipo: t, titulo: b.resto || '', filas: fs, columnas: /^columnas$/i.test(b.arg) };
     }
     // Línea de tiempo con detalle: 2004 | Facebook | facebook | ejemplo, y debajo sus viñetas
     if (t === 'linea' && L.some(function (l) { return /^\s*-/.test(l); })) {
