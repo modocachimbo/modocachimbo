@@ -1110,6 +1110,7 @@
   {
     "num": "05",
     "name": "El Virreinato - Época Colonial",
+    "teoria": "hp-virreinato",
     "questions": [
       {
         "text": "Un investigador analiza la estructura judicial del Virreinato y observa que determinadas instituciones resolvían conflictos en amplios territorios. ¿Qué función desempeñó principalmente la Real Audiencia?",
