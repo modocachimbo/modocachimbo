@@ -137,14 +137,48 @@
   };
 
   LAM.leydos = function (N) {
-    const H = 590; let s = euDefs() + R(0, 0, 440, H, 14, NOCHE) + arv(150, 42, 27, 1, 1) + arv(300, 42, 27, 1, 1) + T(225, 50, '×', 30, '#fff') + T(150, 88, 'AaBb ', 16, '#FFE066') + T(300, 88, 'AaBb ', 16, '#FFE066');
+    const H = 710, U = 120;
+    // líneas puras → F₁ dihíbrida
+    let s = euDefs() + R(0, 0, 440, H, 14, NOCHE) + D('M14 0H426A14 14 0 0 1 440 14V112H0V14A14 14 0 0 1 14 0Z', '#123018') + arv(66, 60, 24, 1, 1) + T(124, 67, '×', 28, '#fff') + arv(182, 60, 24, 0, 0) + meF(226, 58, 286, 58, '#fff', 3.6) + arv(334, 59, 25, 1, 1);
+    s += [[66, 'AABB'], [182, 'aabb'], [334, 'AaBb']].map(q => T(q[0], 105, q[1] + ' ', 16, '#FFE066')).join('');
+    s += `<g transform="translate(0 ${U})">` + T(62, 48, 'F₁ × F₁', 17, '#fff') + arv(150, 42, 27, 1, 1) + arv(300, 42, 27, 1, 1) + T(225, 50, '×', 30, '#fff') + T(150, 88, 'AaBb ', 16, '#FFE066') + T(300, 88, 'AaBb ', 16, '#FFE066');
     const g = ['AB', 'Ab', 'aB', 'ab'], cg = ['#E0A81A', '#E5832E', '#62B530', '#35A878'], X = 88, Y = 168, c = 72;
     const ga = (x, y, i) => R(x - 20, y - 14, 40, 28, 14, cg[i], ' stroke="#fff" stroke-width="2"') + T(x, y + 6, g[i] + '  ', 16, '#fff');
     s += g.map((t, i) => ga(X + c * (i + .5), Y - 22, i) + ga(X - 26, Y + c * (i + .5), i)).join('');
     s += [0, 1, 2, 3].map(f => [0, 1, 2, 3].map(q => { const a = g[f][0] + g[q][0], b = g[f][1] + g[q][1], A = /A/.test(a), B = /B/.test(b), or = z => z.split('').sort().join('').replace(/^([a-z])([A-Z])$/, '$2$1'), x = X + q * c, y = Y + f * c; return R(x, y, c, c, 0, A && B ? '#4A3A08' : A ? '#4A2402' : B ? '#1C4A10' : '#0E3A2A', ' stroke="#8B84B3" stroke-width="1.4"') + arv(x + c / 2, y + 29, 17, A, B) + T(x + c / 2, y + 64, or(a) + or(b), 13, '#fff'); }).join('')).join('');
     s += g.map((t, i) => meFl(`M${X + c * (i + .5)} ${Y - 22}V${Y + c * (i + .5)}`, C(0, 0, 8, '#fff', ' fill-opacity=".6"'), 3.2, i * .6)).join('');
     s += [[1, 1, '9'], [1, 0, '3'], [0, 1, '3'], [0, 0, '1']].map((q, i) => arv(62 + i * 98, 550, 17, q[0], q[1]) + T(88 + i * 98, 559, q[2] + '    ', 24, ['#C6E000', '#FFB347', '#B98CFF', VE][i], 'start') + (i < 3 ? T(122 + i * 98, 556, ':', 22, '#fff') : '')).join('');
-    return recorta(svg(s + L(N, 0, 382, 34, 324, 38) + L(N, 1, 54, 118, 106, 138) + L(N, 2, 74, 508, 68, 534) + L(N, 3, 150, 478, 158, 534) + L(N, 4, 312, 508, 264, 536) + L(N, 5, 366, 478, 358, 534), H, 'Segunda ley de Mendel: cuadro de 16 casillas, 9 a 3 a 3 a 1'));
+    return recorta(svg(s + '</g>' + L(N, 0, 124, 16, 84, 44) + L(N, 1, 404, 26, 354, 44) + L(N, 2, 54, 118 + U, 106, 138 + U) + L(N, 3, 74, 508 + U, 68, 534 + U) + L(N, 4, 150, 478 + U, 158, 534 + U) + L(N, 5, 312, 508 + U, 264, 536 + U) + L(N, 6, 366, 478 + U, 358, 534 + U), H, 'Segunda ley de Mendel: AABB por aabb da AaBb; cuadro de 16 casillas, 9 a 3 a 3 a 1'));
+  };
+
+  // cruce de prueba: flor púrpura (AA o Aa) por flor blanca (aa)
+  LAM.cruceprueba = function (N, _h, k) {
+    const f = (a, z) => flor(0, 0, z, a ? '#A560FF' : '#fff', a ? '#4A1F86' : '#7A7A92'), P = ['A', '#7A35D0'], b = ['a', '#7A7A92'], c = 72;
+    let s = R(0, 0, 330, 198, 0, k ? '#123018' : NOCHE) + G('translate(56 42)', f(1, 1.1)) + T(56, 92, k ? 'Aa' : 'AA', 16, '#FFE066') + T(56, 116, '×', 22, '#fff') + G('translate(56 148)', f(0, .98)) + T(56, 192, 'aa', 16, '#FFE066') + meF(94, 104, 124, 104, '#fff', 3.4);
+    s += cuadro(176, 44, c, [P, k ? b : P], [b, b], [1, !k, 1, !k].map(q => [f(q, .72), q ? 'Aa' : 'aa', q ? '#3A2470' : '#3A3A56']));
+    return meCel(s, 330, 198, N[k]);
+  };
+  LAM.cruceprueba.rejilla = 2;
+
+  // conejo sentado: n negro (si no, marrón), z rizado (si no, liso)
+  function conejo(x, y, k, n, z) {
+    const c = n ? '#262631' : '#9A5E30', d = n ? '#45455A' : '#CF9A68', o = n ? '#A9A2CC' : OS, w = 1.8;
+    // contorno: óvalo liso o con rizos
+    const ov = (a, b, p, q, m) => { if (!z) return E(a, b, p, q, c, st(o, w)); let r = '', i; for (i = 0; i <= m; i++) { const t = i * 2 * Math.PI / m, u = t - Math.PI / m; r += (i ? 'Q' + (a + p * 1.24 * Math.cos(u)).toFixed(1) + ' ' + (b + q * 1.24 * Math.sin(u)).toFixed(1) + ' ' : 'M') + (a + p * Math.cos(t)).toFixed(1) + ' ' + (b + q * Math.sin(t)).toFixed(1); } return D(r + 'Z', c, o, w); };
+    const oreja = g => G(`translate(0 -20) rotate(${g})`, D('M-6 0C-11 -14 -9 -34 0 -36C9 -34 11 -14 6 0Z', c, o, w) + D('M-3 -4C-6 -14 -5 -27 0 -29C5 -27 6 -14 3 -4Z', '#FFB3BC'));
+    const rizo = (a, b) => D(`M${a - 4} ${b}c0 -5 7 -5 7 0c0 3.500 -4.500 3.500 -4.500 .5`, 0, o, 1.5);
+    return G(`translate(${x} ${y}) scale(${k})`, E(0, 39, 30, 4, '#000', ' fill-opacity=".3"') + C(24, 26, 8, '#F7F3EA', st(OS, 1.5)) + oreja(-14) + oreja(14) + ov(0, 18, 22, 21, 13) + E(0, 20, 11, 13, d)
+      + E(-13, 36, 11, 5.500, c, st(o, w)) + E(13, 36, 11, 5.500, c, st(o, w)) + ov(0, -11, 17.5, 15, 11) + (z ? rizo(-14, 14) + rizo(17, 14) + rizo(-16, 24) + rizo(18, 24) + rizo(0, -22) + rizo(-7, -20) + rizo(8, -20) : D('M-9 -21Q-3 -25 4 -23', 0, '#fff', 1.8, ' stroke-opacity=".45"'))
+      + E(-5, -4, 6, 5, d) + E(5, -4, 6, 5, d) + D('M-3 -8H3L0 -4.500Z', '#FF7A94', '#7A1C34', .9) + D('M0 -4.500V-1M-4 .5Q-1 2 0 -1Q1 2 4 .5', 0, OS, 1.3) + D('M-8 -5L-20 -7M-8 -3L-20 -1M8 -5L20 -7M8 -3L20 -1', 0, n ? '#D9D5EC' : OS, .9) + [-7.5, 7.5].map(q => C(q, -13, 3.300, '#15131F', st('#fff', .9)) + C(q + 1, -14.200, 1.1, '#fff')).join(''));
+  }
+  // ejemplo resuelto: BbRr × bbrr
+  LAM.figconejos = function () {
+    const c = 96, X = 50, Y = 176, g = [['BR', '#4B4B66'], ['Br', '#2F6FA8'], ['bR', '#9A5E30'], ['br', '#B8860B']];
+    let s = R(0, 0, 440, 300, 14, NOCHE) + D('M14 0H426A14 14 0 0 1 440 14V136H0V14A14 14 0 0 1 14 0Z', '#123018') + conejo(136, 62, .98, 1, 1) + T(220, 72, '×', 28, '#fff') + conejo(304, 62, .98, 0, 0) + T(136, 124, 'BbRr', 16, '#FFE066') + T(304, 124, 'bbrr', 16, '#FFE066');
+    s += T(136 - 78, 58, 'negro', 14, '#fff') + T(136 - 78, 76, 'rizado', 14, '#fff') + T(304 + 74, 58, 'marrón', 14, '#fff') + T(304 + 74, 76, 'liso', 14, '#fff');
+    s += cuadro(X, Y, c, g, [['br', '#B8860B']], [[1, 1, 'BbRr'], [1, 0, 'Bbrr'], [0, 1, 'bbRr'], [0, 0, 'bbrr']].map(q => [conejo(0, 5, .72, q[0], q[1]), q[2], q[0] ? '#3A3A56' : '#4A2E14']));
+    s += ['negro rizado', 'negro liso', 'marrón rizado', 'marrón liso'].map((t, i) => T(X + c * (i + .5), 290, t, 13, '#fff')).join('');
+    return svg(s, 300, 'Cruce BbRr por bbrr en conejos: 1 de 4 crías es negra y lisa');
   };
 
   LAM.domincompleta = N => puras(N, { f1: '#123018', f2: NOCHE, d: (k, z) => flor(0, 0, z, ['#E03048', '#FF9EC0', '#fff'][k], ['#6A0A17', '#8E1F52', '#7A7A92'][k]), g: ['Cᴿ', 'Cᴮ'], t: ['CᴿCᴿ', 'CᴿCᴮ', 'CᴮCᴮ'], c: ['#C22437', '#7A7A92'], b: ['#4A1020', '#5A2446', '#3A3A56'], a: 'Dominancia incompleta: roja por blanca da rosada; F2 1 a 2 a 1' });
