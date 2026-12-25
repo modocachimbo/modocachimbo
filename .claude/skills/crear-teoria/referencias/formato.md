@@ -278,3 +278,5 @@ Escribe las partes en este orden: cada nombre va a un punto fijo del dibujo.
 
 ## Simuladores para `[LABORATORIO]`
 `lab-atlas`, `lab-atomo`, `lab-balanceo`, `lab-celula`, `lab-circuito`, `lab-funciones`, `lab-mitosis`, `lab-mru`, `lab-optica`, `lab-parabolico`, `lab-plano-inclinado`, `lab-punnett`, `lab-tabla`, `lab-triangulos`, `lab-trigo`
+
+**Que no se corte en celular:** en viñetas con dibujo escribe los ordinales con letras («segundo», no «2.°»: el signo salta de línea) y no pongas una coma pegada a una palabra resaltada larga.
