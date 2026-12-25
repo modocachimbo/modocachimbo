@@ -69,6 +69,72 @@
   function gato2() { return G('scale(.95)', puma().replace(/#D9A15E/g, '#9AA6BE').replace(/#6E4218/g, '#2A3350').replace(/#5E3A18/g, '#2A3350') + D('M-24 -4v10M-14 -8v11M-4 -9v11M6 -9v9M24 -26v6M32 -26v6', 0, '#2A3350', 2.4)); }
   function yagu() { return puma().replace(/#D9A15E/g, '#B5835A') + D('M-20 -2h8M-6 4h8M8 -2h8', 0, '#6E4218', 2, ' stroke-opacity=".5"'); }
 
+  // ---- Parte 1: criterios de clasificación e historia de los reinos (celdas de 210 × 150) ----
+  const TIN = '#1B2A4A', pie = (x, t, y) => T(x, y || 143, t, 12.500, '#fff');
+  // hueso con cabezas redondeadas
+  const hueso = (x1, y1, x2, y2, g, c) => { const d = `M${x1} ${y1}L${x2} ${y2}`; return D(d, 0, TIN, g + 1.800) + [[x1, y1], [x2, y2]].map(p => C(p[0], p[1], g * .72 + .9, TIN)).join('') + D(d, 0, c, g) + [[x1, y1], [x2, y2]].map(p => C(p[0], p[1], g * .72, c)).join('') + D(`M${x1 - g * .2} ${y1}L${x2 - g * .2} ${y2}`, 0, '#fff', g * .22, ' stroke-opacity=".6"'); };
+  const dedo = (ps, g, c) => ps.slice(1).map((p, i) => hueso(ps[i][0], ps[i][1], p[0], p[1], g * (1 - i * .12), c)).join('');
+  LAM.criteriostax = function (N, _h, k) {
+    const w = 210, h = 150, f = ['#3F87BA', '#6A5DA6', '#8A6A4A', '#6A5DA6', '#2B4C7E', '#3F87BA'][k];
+    const HU = '#FF8A5C', RA = '#5AB4F5', UL = '#8FD0FF', CA = '#FFD84A', DE = '#8ED65A';
+    let s = R(0, 0, w, h, 0, f, ` data-papel="${mez(f, 255, .84)}"`);
+    if (k === 0) {
+      const carp = (x, y, n, z) => Array.from({ length: n }, (_, i) => C(x + (i - (n - 1) / 2) * z, y + (i % 2) * 2.500, 2.700, CA, st(TIN, .9))).join('');
+      s += D('M26 8C24 30 26 50 25 72C24 84 21 92 21 100C18 104 14 110 13 117L19 119L26 110L25 131H31L33 113L35 134H41L41 113L47 131H52L49 108C50 94 52 82 51 68C51 48 52 30 50 8Z', '#F3C9A5', '#8A5A3A', 1.300) + hueso(38, 13, 38, 48, 5.500, HU) + hueso(33, 56, 31, 88, 3.600, RA) + hueso(43, 55, 42, 88, 3.600, UL) + carp(36, 95, 4, 5) + dedo([[27, 102], [21, 109], [17, 115]], 2.600, DE) + dedo([[31, 103], [29, 115], [28, 127]], 2.600, DE) + dedo([[36, 104], [37, 117], [38, 130]], 2.600, DE) + dedo([[41, 103], [44, 115], [48, 127]], 2.600, DE);
+      s += D('M90 10C82 28 78 52 82 78C85 102 96 122 114 134C124 118 128 92 126 66C125 42 122 24 118 10Z', '#7E93B0', '#25324A', 1.400) + hueso(104, 14, 104, 28, 8, HU) + hueso(98, 37, 95, 57, 5.500, RA) + hueso(110, 37, 113, 57, 5.500, UL) + carp(104, 65, 5, 5.500) + dedo([[92, 74], [91, 84], [94, 94]], 3, DE) + dedo([[98, 75], [98, 88], [101, 101], [106, 114]], 3, DE) + dedo([[105, 75], [107, 90], [110, 105], [114, 121]], 3, DE) + dedo([[111, 74], [115, 88], [117, 102]], 3, DE) + dedo([[117, 72], [120, 83], [120, 92]], 3, DE);
+      s += D('M144 12C152 22 166 26 178 20L202 58C194 66 196 78 204 92C192 96 190 108 192 122C180 116 170 120 164 134C158 118 150 108 140 104C146 80 146 40 144 12Z', '#A5705C', '#4A2418', 1.300) + hueso(150, 17, 166, 34, 4, HU) + hueso(168, 38, 178, 26, 3, RA) + C(180, 23, 2.700, CA, st(TIN, .9)) + dedo([[181, 21], [185, 14]], 2, DE) + dedo([[182, 24], [192, 42], [201, 57]], 2, DE) + dedo([[181, 26], [190, 58], [202, 90]], 2, DE) + dedo([[179, 27], [184, 74], [190, 119]], 2, DE) + dedo([[177, 27], [170, 80], [164, 130]], 2, DE);
+      s += pie(36, 'humano', 145.500) + pie(104, 'ballena', 145.500) + pie(172, 'murciélago', 145.500);
+    }
+    if (k === 1) {
+      const emb = (x, c, o, t, cola, yema) => G(`translate(${x} 0)`, (yema ? C(17, 72, yema, '#FFC94A', st('#A8740A', 1.300)) : '') + D(`M-6 22C-24 20 -30 38 -20 50C-14 56 -14 62 -18 72C-24 90 -14 112 4 ${cola}C10 ${cola + 4} 16 ${cola - 4} 11 ${cola - 9}C0 104 -3 92 3 78C8 66 10 58 9 50C18 42 14 24 -6 22Z`, c, o, 1.500) + C(-5, 37, 5.500, '#1E1A2A', st('#fff', 1.200)) + C(-3.500, 35, 1.600, '#fff') + [0, 1, 2].map(i => D(`M${-13 + i * 1.500} ${53 + i * 5}q8 4 14 -1`, 0, o, 2)).join('') + Array.from({ length: 9 }, (_, i) => { const a = i / 8, xx = -17 - 3 * Math.sin(a * 3) + a * a * 13, yy = 72 + a * 38; return D(`M${xx.toFixed(1)} ${yy.toFixed(1)}l5 1.500`, 0, o, 1.500); }).join('') + D('M-3 82q9 -1 9 7q-6 3 -10 -1Z', c, o, 1.200));
+      s += emb(42, '#A9D8E8', '#1F5A72', 0, 126, 15) + emb(110, '#FFE3A8', '#8A5A14', 0, 120, 21) + emb(176, '#F6C3B0', '#8E3F38', 0, 114, 0) + pie(42, 'pez') + pie(110, 'ave') + pie(176, 'humano');
+    }
+    if (k === 2) {
+      s += D('M0 34Q50 24 105 36T210 30V72Q150 82 100 70T0 78Z', '#A5835C') + D('M0 78Q50 66 100 70T210 72V112Q150 104 100 114T0 108Z', '#7A5A3C') + D('M0 108Q50 118 100 114T210 112V150H0Z', '#5E4430') + [[20, 50], [90, 48], [130, 60], [196, 48], [104, 90], [16, 94], [190, 100]].map(p => E(p[0], p[1], 4, 2, '#5E4430', ' fill-opacity=".6"')).join('');
+      let am = ''; for (let i = 0; i < 60; i++) { const a = i * .3, r = 4 + a * 2.050, r2 = 4 + Math.max(0, a - 6.280) * 2.050; if (i > 20) am += D(`M${(r2 * Math.cos(a)).toFixed(1)} ${(r2 * Math.sin(a)).toFixed(1)}L${(r * Math.cos(a + .12)).toFixed(1)} ${(r * Math.sin(a + .12)).toFixed(1)}`, 0, '#7A5426', 1.300); }
+      const esp = 'M' + Array.from({ length: 61 }, (_, i) => { const a = i * .3, r = 4 + a * 2.050; return `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`; }).join('L');
+      s += G('translate(56 72)', C(0, 0, 38, '#E6C68E', st('#5E3E16', 1.500)) + am + D(esp, 0, '#5E3E16', 2));
+      s += G('translate(152 72)', D('M0 -44C20 -44 31 -30 31 -14C31 0 28 18 20 30C13 40 6 45 0 46C-6 45 -13 40 -20 30C-28 18 -31 0 -31 -14C-31 -30 -20 -44 0 -44Z', '#C9B79A', '#3E2E1C', 1.600) + Array.from({ length: 9 }, (_, i) => D(`M${-30 + i * i * .22} ${-10 + i * 5.200}Q${-14} ${-15 + i * 5.200} -8 ${-9 + i * 5.200}Q0 ${-13 + i * 5.200} 8 ${-9 + i * 5.200}Q14 ${-15 + i * 5.200} ${30 - i * i * .22} ${-10 + i * 5.200}`, 0, '#5A4630', 1.400)).join('') + D('M-31 -14C-20 -20 20 -20 31 -14M-9 -16C-12 -30 -7 -38 0 -38S12 -30 9 -16', 0, '#3E2E1C', 1.500) + D('M-9 -16V38M9 -16V38', 0, '#3E2E1C', 1, ' stroke-opacity=".6"') + [-18, 18].map(v => E(v, -26, 5, 3.500, '#5A4630', st('#2A1E10', 1))).join('') + D('M-20 -34Q-10 -41 0 -41', 0, '#fff', 2, ' stroke-opacity=".5"'));
+      s += pie(56, 'amonite') + pie(152, 'trilobite');
+    }
+    if (k === 3) {
+      s += G('translate(54 66) rotate(-18)', D('M34 0Q44 -10 54 0T74 0', 0, '#9BE8D0', 2) + R(-34, -17, 68, 34, 17, '#3FB58A', st('#0A3A2A', 1.800)) + R(-30, -13, 60, 26, 13, '#8FE3C2', st('#1F7A58', 1)) + D('M-16 -2C-10 -10 -4 6 2 -3S14 -7 16 2S4 8 -2 4S-14 8 -16 -2Z', 0, '#C0341E', 2) + [[-22, 5], [-20, -6], [22, 6], [23, -5], [6, 9], [-6, -9]].map(p => C(p[0], p[1], 1.500, '#1F5A44')).join('') + [-22, -10, 2, 14].map(v => D(`M${v} -17v-6M${v + 5} 17v6`, 0, '#9BE8D0', 1.500)).join(''));
+      s += G('translate(152 66)', D('M-46 -4C-46 -34 -18 -46 8 -44C36 -42 50 -20 47 6C44 34 20 46 -8 44C-34 42 -46 22 -46 -4Z', '#FFD9C2', '#8E3F38', 1.800) + C(4, -4, 19, '#8A5ACB', st('#3E1F78', 1.600)) + C(8, -2, 6.500, '#4E2A92') + D('M-8 -10C-4 -16 2 -18 8 -17', 0, '#D9BCF7', 1.800) + [[-28, 18, 24], [28, 24, -30], [-26, -20, -34]].map(p => G(`translate(${p[0]} ${p[1]}) rotate(${p[2]})`, E(0, 0, 11, 6, '#F28A3C', st('#7A3408', 1.200)) + D('M-7 0L-4 -3L-1 3L2 -3L5 3L7 0', 0, '#7A3408', 1.200))).join('') + D('M-6 26Q4 32 14 28M-8 31Q4 38 16 33M-6 36Q2 41 12 38', 0, '#3FA2D8', 2.200) + [[34, -14], [-36, 2], [-12, -32], [22, -30], [0, 20]].map(p => C(p[0], p[1], 1.600, '#8E3F38')).join(''));
+      s += pie(54, 'procariota') + pie(152, 'eucariota');
+    }
+    if (k === 4) {
+      const col = { A: '#7BD04A', T: '#FF6B5C', G: '#FFD84A', C: '#5AB4F5' };
+      let a1 = '', a2 = '', tr = ''; for (let x = 0; x <= 194; x += 4) { const a = x / 194 * Math.PI * 4, y1 = (26 + 15 * Math.sin(a)).toFixed(1), y2 = (26 - 15 * Math.sin(a)).toFixed(1); a1 += (x ? 'L' : 'M') + (8 + x) + ' ' + y1; a2 += (x ? 'L' : 'M') + (8 + x) + ' ' + y2; if (x % 8 === 4 && Math.abs(Math.sin(a)) > .25) { const c = 'ATGC'[(x * 7 >> 2) % 4], d = { A: 'T', T: 'A', G: 'C', C: 'G' }[c]; tr += D(`M${8 + x} ${y1}V26`, 0, col[c], 3) + D(`M${8 + x} 26V${y2}`, 0, col[d], 3); } }
+      s += tr + D(a1, 0, TIN, 5.500) + D(a1, 0, '#FF8FB8', 3.600) + D(a2, 0, TIN, 5.500) + D(a2, 0, '#8FD0FF', 3.600);
+      [['humano', 'GATTCAG', ''], ['chimpancé', 'GATTCAG', ''], ['ratón', 'GACTCAA', '26'], ['levadura', 'CACTGAA', '0246']].forEach((q, r) => { const y = 53 + r * 24; s += T(70, y + 14, q[0], 12, '#fff', 'end') + q[1].split('').map((b, i) => { const v = q[2].includes(i); return R(77 + i * 18, y, 16.500, 19, 3, col[b], v ? ' stroke="#fff" stroke-width="2.200"' : st(TIN, .9)) + T(85.200 + i * 18, y + 14, b, 12, '#0A0D20'); }).join(''); });
+    }
+    if (k === 5) s += C(28, 26, 12, AM, st('#C98A00', 1.400)) + giros(8, g => G(`translate(28 26) rotate(${g})`, D('M0 -16V-21', 0, AM, 2.400))) + D('M0 122Q50 114 105 120T210 118V150H0Z', '#3E7A2E') + D('M40 38L52 50', 0, AM, 2, ' stroke-dasharray="4 3"') + P(66, 82, 1.150, planta()) + P(158, 88, 1.150, saltam()) + D('M118 100C116 84 122 74 132 68C136 80 132 94 118 100Z', '#5DB02A', '#1C4A10', 1.400) + pie(62, 'autótrofo') + pie(156, 'heterótrofo');
+    return meCel(s, w, h, N[k]);
+  };
+  LAM.criteriostax.rejilla = 3;
+
+  // cada autor con los reinos que propuso; el que agrega va con aro amarillo
+  LAM.reinoshist = function (N, _h, k) {
+    const w = 210, h = 150, f = k % 2 ? '#6A5DA6' : '#3F87BA';
+    const bact = g => G(`rotate(${g})`, D('M17 0Q23 -6 29 0T41 0', 0, '#0E6A4E', 2) + R(-18, -8, 36, 16, 8, '#3FB58A', st('#0A3A2A', 1.500)) + D('M-9 0C-5 -5 0 5 5 0S11 -3 11 2', 0, '#FFE066', 2));
+    const q = { Animalia: ['#FFE9C9', z => P(3, 2, .5 * z, puma())], Plantae: ['#D8F2C4', z => P(0, 0, .6 * z, planta())], Protista: ['#CDEBFA', z => P(0, 0, .56 * z, paramec())], Monera: ['#DDF7EC', z => P(-3, -5, .75 * z, bact(-15)) + P(2, 9, .6 * z, bact(12))], Fungi: ['#F1E0FA', z => P(0, -1, .56 * z, seta())] };
+    const chip = (n, x, y, r, nu) => { const id = 'rh' + k + n; return (nu ? C(x, y, r + 4, '#FFE066') : '') + `<defs><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath></defs>` + C(x, y, r, q[n][0]) + `<g clip-path="url(#${id})">` + G(`translate(${x} ${y})`, q[n][1](r / 27)) + '</g>' + C(x, y, r, 'none', st(TIN, 1.600)) + T(x, y + r + 15, n, 12, '#fff'); };
+    let s = R(0, 0, w, h, 0, f, ` data-papel="${mez(f, 255, .84)}"`);
+    if (k === 0) s += chip('Animalia', 58, 64, 36) + chip('Plantae', 152, 64, 36);
+    if (k === 1) s += chip('Animalia', 58, 42, 28) + chip('Plantae', 152, 42, 28) + R(29, 100, 152, 38, 6, '#FFF6DC', st('#FFE066', 3)) + T(105, 116, 'Puma concolor', 14, '#7A2E10') + T(74, 131, 'género', 10.500, TIN) + T(134, 131, 'epíteto', 10.500, TIN);
+    if (k === 2) s += chip('Animalia', 38, 66, 27) + chip('Plantae', 105, 66, 27) + chip('Protista', 172, 66, 27, 1);
+    if (k === 3) s += chip('Animalia', 60, 30, 23) + chip('Plantae', 150, 30, 23) + chip('Protista', 60, 103, 23) + chip('Monera', 150, 103, 23, 1);
+    if (k === 4) s += chip('Animalia', 38, 30, 23) + chip('Plantae', 105, 30, 23) + chip('Protista', 172, 30, 23) + chip('Monera', 70, 103, 23) + chip('Fungi', 140, 103, 23, 1);
+    if (k === 5) {
+      const rm = (d, c, g) => D(d, 0, TIN, g + 2.400) + D(d, 0, c, g);
+      s += rm('M96 142C94 118 60 104 42 72', '#3FB58A', 7) + rm('M96 142C100 124 120 112 126 100C122 88 110 82 106 72', '#FF9A4A', 7) + rm('M96 142C100 124 116 116 126 100C138 88 160 84 168 72', '#FF7FB0', 7) + D('M96 142V148', 0, TIN, 9);
+      const nodo = (n, x, y, d, c) => C(x, y, 25, c, st(TIN, 1.600)) + d;
+      s += nodo('B', 38, 48, P(36, 43, .72, bact(-15)) + P(40, 57, .62, bact(12)), '#DDF7EC') + nodo('A', 105, 48, [[98, 42], [111, 46], [102, 57]].map((p, i) => giros(5, g => G(`translate(${p[0]} ${p[1]}) rotate(${g + i * 20})`, D('M0 -5V-9.500', 0, '#8E3F00', 1.200))) + C(p[0], p[1], 5.500, '#FF9A4A', st('#7A3408', 1.200))).join(''), '#FFE6CF') + nodo('E', 172, 48, P(165, 42, .27, puma()) + P(181, 45, .32, planta()) + P(171, 60, .3, seta()), '#FFE0EC') + T(38, 16, 'Bacteria', 12.500, '#fff') + T(105, 16, 'Archaea', 12.500, '#fff') + T(172, 16, 'Eukarya', 12.500, '#fff');
+    }
+    return meCel(s, w, h, N[k]);
+  };
+  LAM.reinoshist.rejilla = 3;
+
   LAM.cincoreinos = function (N, _h, k) {
     const bac = (x, y, g, c) => G(`translate(${x} ${y}) rotate(${g})`, mece(D('M22 0Q30 -8 38 0T54 0', 0, '#9BE8D0', 2.4), 8, 22, 0, .7) + R(-22, -10, 44, 20, 10, c, st('#0A3A2A')) + D('M-12 0C-6 -6 0 6 6 0S14 -4 14 2', 0, '#FFE066', 2.6) + D('M-14 -10v-6M-4 -10v-6M6 -10v-6M-10 10v6M2 10v6M12 10v6', 0, '#9BE8D0', 1.8));
     const s = [
