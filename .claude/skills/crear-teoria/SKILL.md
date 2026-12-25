@@ -48,6 +48,9 @@ Definición → mapa (solo en la parte 1) → concepto con su lámina → caract
 - **Tablas a todo el ancho.** Nunca pongas una `[FIGURA]` después de una tabla: la encoge y deja un hueco. Ponla junto a la definición o a unas viñetas.
 - **Dibujo proporcional al texto.** El zigzag elige solo su tamaño en PC según el texto (`claseZz` en teoria.html): 3 partes van en fila, texto corto dos por fila, texto largo una por fila con dibujo chico.
 - **Listas con dibujo sin espacio vacío.** Una `tira` de 2 a 6 viñetas cortas, sin « > ejemplo», sale sola en tarjetas de 2 o 3 columnas con número, título y color (`.vi.tira.corta` en teoria.html). El título es el primer `==resaltado==` de la viñeta: que sea corto (`- ==Nómadas==: se movían…`).
+- **Mezcla formas: el ojo se cansa de un solo patrón.** En una misma parte no repitas la misma forma dos veces seguidas. Alterna tarjetas de color, `[FIGURA: fila]`, `[FIGURA: ruta]`, `[FIGURA: cuadro]`, tabla con mapa al lado, `[LÍNEA: fila]` y láminas a lo ancho o a un costado (`[LÁMINA: izquierda]` / `derecha`). Máximo dos láminas a todo lo ancho por parte; las de 4 o 5 partes van a un costado.
+- **Optimiza el espacio en todo el tema, no solo donde ella lo señale.** Antes de mandar la muestra, mira las partes completas en PC y busca huecos: listas de palabras sueltas (pasan a línea de tiempo), un párrafo corto junto a un mapa (pasa a tabla), columnas disparejas y tarjetas más altas que su dibujo.
+- **Sin créditos dentro de la teoría.** El crédito va en `FOTO: ruta | crédito` y no se muestra; si la licencia es CC BY o CC BY-SA, agrega a la persona en `creditos.html`.
 - **Ningún dibujo tapa letras.** Compruébalo en la captura.
 - **Escribe con tus palabras.** No copies párrafos de libros.
 - Si su material tiene un error o algo dudoso, dilo y propone la corrección; no lo cambies callado.

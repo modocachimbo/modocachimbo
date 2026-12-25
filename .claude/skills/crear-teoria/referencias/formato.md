@@ -46,6 +46,9 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
                              [MAPA] Raíz · Título; un hijo con ejemplos se escribe  Hijo: ejemplo / ejemplo
 [NEMOTECNIA] (ya NO se usa en temas nuevos; la web aún la lee) → FRASE: … (opcional) y una por línea: MA | Maltosa | detalle (la sílaba se resalta en la palabra)
 [FIGURA] tira              → «un dibujo por viñeta»: si la lámina se crea con tira('nombre', …) y da tantos dibujos (escena 240×135) como viñetas tiene el bloque de arriba, la web pone cada uno al lado de la suya (PC: columna a la derecha; celular: chico, junto al nombre). Preferirla en listas de 2 o más viñetas
+[FIGURA: fila] tira        → la misma lista en otra forma (PC y tablet; el celular no cambia). fila: 3 o 4 dibujos en columnas · ruta: zigzag, el dibujo cambia de lado (3 viñetas) · cuadro: filas con dibujo chico, nombre, lugar y dato (4 a 6 sitios o autores) · sin forma: tarjetas de color. Viñeta: - ==Nombre== (lugar, fecha): dato
+[LÁMINA: izquierda] nombre → lámina ancha a media columna con sus tarjetas al costado (izquierda o derecha = lado del dibujo); con 4 o 5 partes ahorra la mitad del alto
+[LÍNEA: fila] Título       → línea de tiempo horizontal en PC, para 3 a 6 etapas cortas: Nombre | fecha
 [EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
                              Las claves van seguidas en la misma línea (A) … B) …, I. … II. … o 1) … 2) …): la web las pone debajo del enunciado, cada una en su cuadro. En [ENTENDISTE] y [ABIERTA] hace lo mismo con los datos (Relaciona: I. …, II. … / A. …, B. … sale en dos columnas)
 [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato. Foto opcional: FOTO: assets/img/<curso>/autores/nombre.webp | crédito (solo licencia libre)
