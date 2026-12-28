@@ -75,6 +75,7 @@
     'eco-dinero': { v: 1, n: ['ekdinero', 'ekhistdin', 'ekcaracd', 'ekvalord', 'ekliquidez', 'ekmotivo', 'ekcuanti', 'ekcanasta', 'ekclainf', 'ekcausinf', 'ekbcrpinf', 'ekganapier'] },
     'eco-financiero': { v: 1, n: ['ekagentes', 'ekinterm', 'ektasas', 'ekbanco', 'ekpasivas', 'ekactivas', 'ekbcrbn', 'ekfunbcr', 'ekcajas', 'ekotrasent', 'ekprimsec', 'ekbolsa', 'ekgarantia', 'ektitulos', 'ekfmibm'] },
     'eco-comercio-ciclos': { v: 1, n: ['ekcausacom', 'ekventajas', 'ekexportar', 'ekimportar', 'ekincoterm', 'ekregimen', 'ekdolar', 'ekarancel', 'ekefecaran', 'ekbalpagos', 'ekintegra', 'ekbloques', 'ekchancay', 'ekpbi', 'ekcrece', 'ekciclo', 'ekcausaciclo', 'ekpolciclo'] },
+    'ciu-derechos-humanos': { v: 1, n: ['cdrasgo', 'cdorigen', 'cddeclara', 'cdgenera', 'cdcuarta', 'cdfunda', 'cdpondera', 'cdcamino', 'cdcapaci', 'cddeber', 'cdlimite', 'cdgrupos', 'cdinterno', 'cdinter'] },
     'geo-economica': { v: 1, n: ['ghsector', 'ghinten', 'ghexten', 'ghagro', 'ghirriga', 'ghcria', 'ghrazas', 'ghaflora', 'ghpesca', 'ghpeligro', 'ghminas', 'ghmina', 'ghenerg', 'ghindus', 'ghfactor', 'ghvias', 'ghtrans', 'ghturis'] },
     'geo-geodesia': { v: 1, n: ['gomide', 'gocenit', 'goparal', 'goecuad', 'gomerid', 'gogreen', 'golinea', 'gocoord', 'goextre', 'goantip', 'gohusos', 'goregla', 'gomagne', 'gorosa', 'goorien', 'godocs', 'goproy', 'gocurvas', 'goreglas'] },
     'geo-ocho-regiones': { v: 1, n: ['gwperfil', 'gwpistas', 'gwchala', 'gwyunga', 'gwyungas', 'gwquechua', 'gwsuni', 'gwpuna', 'gwjanca', 'gwrupa', 'gwomagua', 'gwpisos'] },
@@ -148,7 +149,7 @@
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); FIGURAS = FIGURAS.concat(LAM_TEMA[k].f || []); });
-  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|qui-materia-atomo)/, 'assets/laminas/hu-kit.js?v=1'], [/^eco-/, 'assets/laminas/eco-kit.js?v=2'], [/^geo-/, 'assets/laminas/geo-kit.js?v=1']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden) y Geografía
+  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|qui-materia-atomo)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-)/, 'assets/laminas/eco-kit.js?v=2'], [/^ciu-/, 'assets/laminas/ciu-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=1']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres) y Geografía
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
     var m, rx = /\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;

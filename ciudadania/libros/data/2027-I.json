@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Derechos humanos",
+    "teoria": "ciu-derechos-humanos",
     "questions": [
       {
         "text": "En un caserío andino cierran la única escuela primaria porque hay pocos alumnos. Los niños deben caminar 4 horas a otra escuela donde no hablan quechua.\n¿Qué derecho se vulnera principalmente?",
