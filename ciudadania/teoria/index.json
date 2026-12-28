@@ -3,18 +3,24 @@
     "codigo": "ciu-derechos-humanos",
     "titulo": "Derechos humanos",
     "partes": 8,
-    "actualizado": "2026-12-28T15:51:20.576Z"
+    "actualizado": "2026-12-28T16:03:57.127Z"
   },
   {
     "codigo": "ciu-garantias",
     "titulo": "Garantías constitucionales",
     "partes": 8,
-    "actualizado": "2026-12-28T15:57:05.062Z"
+    "actualizado": "2026-12-28T16:03:57.233Z"
   },
   {
     "codigo": "ciu-familia",
     "titulo": "La Familia",
     "partes": 8,
-    "actualizado": "2026-12-28T16:00:48.023Z"
+    "actualizado": "2026-12-28T16:03:57.340Z"
+  },
+  {
+    "codigo": "ciu-constitucion",
+    "titulo": "Constitución Política del Perú",
+    "partes": 8,
+    "actualizado": "2026-12-28T16:03:57.448Z"
   }
 ]

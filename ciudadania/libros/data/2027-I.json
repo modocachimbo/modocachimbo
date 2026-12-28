@@ -833,6 +833,7 @@
   {
     "num": "04",
     "name": "Constitución Política del Perú",
+    "teoria": "ciu-constitucion",
     "questions": [
       {
         "text": "La parte de la Constitución que contiene los derechos fundamentales se llama:",
