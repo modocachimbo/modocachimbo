@@ -556,6 +556,7 @@
   {
     "num": "03",
     "name": "La Familia",
+    "teoria": "ciu-familia",
     "questions": [
       {
         "text": "Juan y Ana viven juntos 6 años, tienen 2 hijos, pero no se casaron.\n¿Qué figura jurídica tienen?",
