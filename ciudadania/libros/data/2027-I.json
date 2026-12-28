@@ -1664,6 +1664,7 @@
   {
     "num": "07",
     "name": "El Poder Ejecutivo y Poder Legislativoivo",
+    "teoria": "ciu-ejecutivo-legislativo",
     "questions": [
       {
         "text": "El Congreso delega al Ejecutivo facultades para legislar en materia económica por 90 días. Al día 80, el Ejecutivo dicta un decreto legislativo que crea un impuesto nuevo. La Comisión de Constitución del Congreso no lo revisa hasta después de 6 meses.\n¿Qué principio constitucional se vulnera y qué proceso garantiza el control?",
