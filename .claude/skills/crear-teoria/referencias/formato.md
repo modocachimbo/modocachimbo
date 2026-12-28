@@ -51,7 +51,7 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
 [LÁMINA: izquierda] nombre → lámina ancha a media columna con sus tarjetas al costado (izquierda o derecha = lado del dibujo); con 4 o 5 partes ahorra la mitad del alto
 [LÍNEA: fila] Título       → línea de tiempo horizontal en PC, para 3 a 6 etapas cortas: Nombre | fecha
 [EJEMPLO] Enunciado        → problema resuelto; un paso por línea: Qué hago | operación; al final RESPUESTA: … (se destapan de uno en uno)
-                             Con dibujo que avanza con los pasos: una línea «DIBUJO: ubicaejem Fe» (Química, ubicar un elemento: Fe, Se o S)
+                             Con dibujo que avanza con los pasos: una línea «DIBUJO: ubicaejem Fe» (Química, ubicar un elemento: Fe, Se o S); solo donde haya algo que ver (dibujos.md, «Ejemplos con dibujo por pasos»)
                              Las claves van seguidas en la misma línea (A) … B) …, I. … II. … o 1) … 2) …): la web las pone debajo del enunciado, cada una en su cuadro. En [ENTENDISTE] y [ABIERTA] hace lo mismo con los datos (Relaciona: I. …, II. … / A. …, B. … sale en dos columnas)
 [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato. Foto opcional: FOTO: assets/img/<curso>/autores/nombre.webp | crédito (solo licencia libre)
 [CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: … (nunca justo antes del [OJO] final: en el PDF se encoge y corta palabras)
