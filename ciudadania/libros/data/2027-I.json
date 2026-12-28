@@ -2495,6 +2495,7 @@
   {
     "num": "10",
     "name": "Conflictos Sociales En El Perú",
+    "teoria": "ciu-conflictos-sociales",
     "questions": [
       {
         "text": "Negar un trabajo por ser mujer es discriminación por:",

@@ -3,7 +3,7 @@
     "codigo": "ciu-derechos-humanos",
     "titulo": "Derechos humanos",
     "partes": 8,
-    "actualizado": "2026-12-28T16:03:57.127Z"
+    "actualizado": "2026-12-28T16:24:29.602Z"
   },
   {
     "codigo": "ciu-garantias",
@@ -52,5 +52,11 @@
     "titulo": "Identidad Cultural",
     "partes": 8,
     "actualizado": "2026-12-28T16:20:47.477Z"
+  },
+  {
+    "codigo": "ciu-conflictos-sociales",
+    "titulo": "Conflictos Sociales En El Perú",
+    "partes": 8,
+    "actualizado": "2026-12-28T16:24:31.282Z"
   }
 ]
