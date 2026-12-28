@@ -279,6 +279,7 @@
   {
     "num": "02",
     "name": "Garantías constitucionales",
+    "teoria": "ciu-garantias",
     "questions": [
       {
         "text": "El alcalde no entrega información sobre el gasto de obras públicas.\n¿Qué proceso usa el ciudadano?",
