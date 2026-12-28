@@ -66,12 +66,15 @@
   const cris = (x, y, k, c, o) => P(x, y, k, D('M-26 28L-34 -6L-12 -32L16 -36L36 -8L28 28Z', c, o, 2) + D('M-12 -32L-2 -4L-34 -6M-2 -4L36 -8M-2 -4L4 28', 0, o, 1.6) + sm(D('M18 -26l3 7l7 3l-7 3l-3 7l-3 -7l-7 -3l7 -3Z', '#fff'), '1;.2;1', 1.8));
 
   // ===== Nomenclatura =====
-  LAM.mapafunc = N => {
-    const H = 400, cj = (x, y, a, b, c, w) => { w = w || 132; return R(x - w / 2, y - 26, w, 52, 11, '#1A2250', st(c, 3)) + T(x, y - 5, a, 13, c) + fo(x, y + 16, b, 16); };
-    return lam(cj(86, 40, 'METAL', 'Ca', VI) + cj(354, 40, 'NO METAL', 'S', SI) + cj(86, 142, 'ÓXIDO BÁSICO', 'CaO', AM) + cj(354, 142, 'ÓXIDO ÁCIDO', 'SO_3', NJ) + cj(86, 244, 'HIDRÓXIDO', 'Ca(OH)_2', CE) + cj(354, 244, 'ÁCIDO OXÁCIDO', 'H_2SO_4', RS) + cj(220, 358, 'SAL + AGUA', 'CaSO_4 + 2H_2O', '#fff', 170) +
-      [[86, 68, 86, 112], [354, 68, 354, 112], [86, 170, 86, 214], [354, 170, 354, 214], [106, 272, 174, 328], [334, 272, 266, 328]].map((p, i) => meF(...p, '#8FA3D9', 4) + meFl(`M${p[0]} ${p[1]}L${p[2]} ${p[3]}`, i < 2 ? at(0, 0, 8, 'O') : i < 4 ? agua(0, 0, .8) : C(0, 0, 4, '#fff'), 2.4)).join('') +
-      D('M220 90H362M220 192H362', 0, '#5E6E9E', 2, ' stroke-dasharray="4 5"') + L(N, 0, 220, 90, 94, 90) + L(N, 1, 220, 192, 94, 192) + L(N, 2, 220, 288, 142, 302), H, 'Cómo se forma cada función química');
+  // Mapa de funciones: c = [fórmulas y nombres de las 7 cajas], bola = lo que se agrega en el primer paso
+  const mapaF = (N, c, bola, d) => {
+    const H = 400, cj = (x, y, q, w) => R(x - w / 2, y - 26, w, 52, 11, '#1A2250', st(q[2], 3)) + T(x, y - 5, q[0], q[0].length > 18 && w < 170 ? 11.8 : 13, q[2]) + fo(x, y + 16, q[1], 16);
+    return lam(c.map((q, i) => cj(i === 6 ? 220 : i % 2 ? 354 : 86, [40, 142, 244, 358][i >> 1], q, i === 6 ? 170 : q[0].length > 15 ? 158 : 132)).join('') +
+      [[86, 68, 86, 112], [354, 68, 354, 112], [86, 170, 86, 214], [354, 170, 354, 214], [106, 272, 174, 328], [334, 272, 266, 328]].map((p, i) => meF(...p, '#8FA3D9', 4) + meFl(`M${p[0]} ${p[1]}L${p[2]} ${p[3]}`, i < 2 ? bola : i < 4 ? agua(0, 0, .8) : C(0, 0, 4, '#fff'), 2.4)).join('') +
+      D('M220 90H362M220 192H362', 0, '#5E6E9E', 2, ' stroke-dasharray="4 5"') + L(N, 0, 220, 90, 94, 90) + L(N, 1, 220, 192, 94, 192) + L(N, 2, 220, 288, 142, 302), H, d);
   };
+  LAM.mapafunc = N => mapaF(N, [['METAL', 'Ca', VI], ['NO METAL', 'S', SI], ['ÓXIDO BÁSICO', 'CaO', AM], ['ÓXIDO ÁCIDO', 'SO_3', NJ], ['HIDRÓXIDO', 'Ca(OH)_2', CE], ['ÁCIDO OXÁCIDO', 'H_2SO_4', RS], ['SAL OXISAL + AGUA', 'CaSO_4 + 2H_2O', '#fff']], at(0, 0, 8, 'O'), 'Funciones que se forman con oxígeno');
+  LAM.mapahid = N => mapaF(N, [['METAL', 'Na', VI], ['NO METAL', 'Cl', SI], ['HIDRURO METÁLICO', 'NaH', AM], ['HIDRURO NO METÁLICO', 'HCl (g)', NJ], ['HIDRÓXIDO', 'NaOH', CE], ['ÁCIDO HIDRÁCIDO', 'HCl (ac)', RS], ['SAL HALOIDEA + AGUA', 'NaCl + H_2O', '#fff']], at(0, 0, 8, 'H'), 'Funciones que se forman con hidrógeno');
 
   LAM.cuantosel = (N, _, k) => cel([
     () => at(58, 46, 22, 'M', 'Ca', 17) + at(102, 46, 22, 'O', 'O', 18) + pie5('CaO'),
