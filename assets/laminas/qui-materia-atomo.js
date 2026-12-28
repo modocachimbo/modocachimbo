@@ -494,4 +494,31 @@
     return cel(u(d[0], 62) + u(d[1], 178) + R(30, 126, 180, 26, 13, c) + T(120, 144, t, 15, '#10142A'), N[k], 240, 164);
   };
   LAM.tiposnuc.rejilla = 2;
+
+  // ===== Ejemplos resueltos: cada capa sale con su paso (la última, con la respuesta) =====
+  const capa = (n, h) => `<g class="oculto" data-ver="${n}">${h}</g>`, SI = '#8BE04E';
+  LAM.ejprobeta = () => {
+    const Y = v => 180 - v * 2, X = [70, 176], W = 58;
+    const pr = (x, v) => R(x - W / 2 + 2, Y(v), W - 4, v * 2 - 1, 3, '#3F8FE0', ' fill-opacity=".75"') + D(`M${x - W / 2 + 2} ${Y(v)}H${x + W / 2 - 2}`, 0, '#CDEBFF', 3) + D(`M${x - W / 2} 32V180H${x + W / 2}V32M${x - W / 2 - 8} 183H${x + W / 2 + 8}`, 0, '#9FC0EA', 3.4) + [20, 40, 60].map(q => D(`M${x - W / 2} ${Y(q)}h11`, 0, '#fff', 2.4) + T(x - W / 2 - 14, Y(q) + 5, q, 14, '#fff')).join('');
+    return cel(pr(X[0], 40) + pr(X[1], 60) + D('M154 178Q150 158 160 146Q174 134 190 142Q202 154 198 178Z', '#9A8F86', '#4A413A', 2.4) + D('M164 154Q174 144 186 149', 0, '#D6CCC2', 3) + T(177, 169, '60 g', 14, '#10142A') + T(X[0], 204, 'agua', 15, GR) + T(X[1], 204, 'con la piedra', 15, GR) + T(70, 20, 'mL', 14, GR) +
+      capa(1, sm(R(X[1] - 27, Y(60), 54, 40, 2, AM, ' fill-opacity=".75"'), '1;.45;1', 1.8) + D(`M102 ${Y(40)}H126`, 0, AM, 2.4, ' stroke-dasharray="5 4"') + D('M214 60h7V100h-7', 0, AM, 3) + T(260, 78, 'sube', 15, AM) + T(260, 96, '20 mL', 18, AM)) +
+      capa(2, T(264, 128, '60 g', 17, SI) + D('M236 135H292', 0, SI, 3) + T(264, 153, '20 cm³', 17, SI)) +
+      capa(3, R(218, 164, 94, 28, 9, SI) + T(265, 184, '3 g/cm³', 17, '#10142A')), 'Densidad de una piedra con la probeta', 320, 214);
+  };
+  LAM.ejfases = () => {
+    const nom = (y, i, t, px, py) => D(`M${34 + t.length * 7.4} ${y - 5}L${px} ${py}`, 0, AM, 2.4) + C(px, py, 3.4, AM) + C(14, y - 5, 10, AM) + T(14, y, i, 14, '#10142A') + izq(28, y, t, 15);
+    const com = (y, h, t) => h + izq(262, y + 5, t, 15);
+    return cel(R(112, 48, 96, 36, 0, '#F2C230', ' fill-opacity=".85"') + R(112, 84, 96, 84, 6, '#3F8FE0', ' fill-opacity=".8"') + D('M112 84H208', 0, '#FFF0B0', 2) + nub(16, 9).map(q => C(120 + q[0] * 80, 118 + q[1] * 42, 2, '#fff', ' fill-opacity=".85"')).join('') + mueve(D('M140 74L170 70L176 98L146 102Z', '#DDF4FF', '#fff', 2.4, ' fill-opacity=".92"') + D('M148 80L162 78', 0, '#fff', 3), '0 0;0 -2;0 0', 2.4) + D('M106 22L110 28V162Q110 170 118 170H202Q210 170 210 162V28L214 22', 0, '#9FC0EA', 3.6) +
+      capa(1, T(52, 24, '3 fases', 15.5, AM) + nom(62, 1, 'aceite', 122, 60) + nom(100, 2, 'hielo', 152, 90) + nom(146, 3, 'agua salada', 124, 140)) +
+      capa(2, T(265, 24, '3 componentes', 15.5, SI) + D('M226 60L172 86M226 60L198 112', 0, SI, 2.4) + C(172, 86, 3.4, SI) + C(198, 112, 3.4, SI) + com(58, agua(242, 56, .9), 'agua') + com(104, at(236, 104, 8, 'Na', '+', 11) + at(250, 104, 10, 'Cl', '−', 12), 'sal') + com(148, D('M242 134C250 146 253 150 253 156A11 11 0 0 1 231 156C231 150 234 146 242 134Z', '#F2C230', '#7A5A08', 2), 'aceite')) +
+      capa(3, R(60, 182, 200, 28, 9, SI) + T(160, 202, 'mezcla heterogénea', 17, '#10142A')), 'Fases y componentes de agua salada, hielo y aceite', 320, 220);
+  };
+  LAM.ejbohr = () => {
+    const X = 92, Y = 100, r = [26, 52, 82], RJ = '#FF4A4A', e = (q, a) => [+(X + q * Math.cos(a)).toFixed(1), +(Y + q * Math.sin(a)).toFixed(1)], a = -.62, A = e(82, a), B = e(52, a);
+    let on = 'M0 0'; for (let i = 1; i <= 60; i++) on += `L${i} ${(6 * Math.sin(i / 60 * 25.13)).toFixed(1)}`;
+    return cel(r.map((q, i) => C(X, Y, q, 'none', st(['#8FA3D9', SI, CE][i], 2.6)) + T(X, Y + q - 5, 'n=' + (i + 1), 13, ['#fff', SI, CE][i])).join('') + at(X, Y, 9, 'O', '+', 13) + ele(A[0], A[1], 7) +
+      capa(1, meF(A[0], A[1], B[0] + 6, B[1] - 4, AM, 4.4) + ele(B[0], B[1], 7) + C(A[0], A[1], 9, NOCHE, st(CE, 2.4) + ' stroke-dasharray="3 3"') + T(150, 20, '3 → 2', 17, AM)) +
+      capa(2, D('M206 96H300', 0, CE, 4) + D('M206 158H300', 0, SI, 4) + T(253, 88, 'n = 3: −1,51 eV', 14, CE) + T(253, 177, 'n = 2: −3,40 eV', 14, SI) + meF(226, 98, 226, 154, AM, 4) + T(268, 132, '1,89 eV', 17, AM)) +
+      capa(3, mueve(D(on, 0, RJ, 4) + punta(68, 0, 0, RJ), '196 40;214 40;196 40', 1.8) + T(238, 24, 'fotón: luz roja', 16, '#FF9A90')), 'Electrón que baja del nivel 3 al 2 y emite luz roja', 320, 200);
+  };
 })();

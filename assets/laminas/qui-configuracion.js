@@ -177,4 +177,61 @@
     () => mueve(at(108, 39, 17, 'C', 'Al', 13), '10 0;-8 0;10 0', 4) + meF(128, 11, 92, 11, SI, 3) + cj(36, 82, '2', 20, CS[0]) + cj(66, 82, '100', 20, CS[1]),
     () => mueve(R(84, 20, 58, 38, 4, '#8794AE', st('#2A3450', 2)) + [0, 1, 2].map(i => [0, 1].map(j => { const x = 91 + i * 17, y = 31 + j * 16; return D(`M${x + 12} ${y}H${x}M${x + 4} ${y - 4}L${x} ${y}L${x + 4} ${y + 4}`, 0, '#2A1C6E', 3.4); }).join('')).join('') + T(113, 73, 'Fe', 14, '#fff'), '16 0;-32 0;-32 0;16 0', 2.6) + meF(134, 11, 72, 11, SI, 5) + T(80, 100, 'espines alineados', 14, '#FFE58A')][k](), N[k]);
   LAM.magnetismo.rejilla = 3;
+
+  // ===== Ejemplos resueltos: cada capa sale con su paso (la última, con la respuesta) =====
+  const capa = (n, h) => `<g class="oculto" data-ver="${n}">${h}</g>`;
+  const idx = (x, y, a, b, z, c) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="${z}" fill="${c}">${a}<tspan dy="${z * .24}" font-size="${(z * .72).toFixed(1)}">${b}</tspan></text>`;
+  const cuatro = (y, v) => v.map((t, i) => { const x = 49 + i * 74; return R(x - 30, y, 60, 30, 8, '#fff', st(SI, 3)) + T(x, y + 21, t, 18, '#10142A') + (i < 2 ? T(x, y - 7, 'nℓ'[i], 17, SI) : idx(x, y - 8, 'm', ' ℓs'[i - 1], 17, SI)); }).join('');
+  const dos = (x, y, w, a) => fle(x + w * (a > 1 ? .32 : .5), y + w / 2, w * .66, 1) + (a > 1 ? fle(x + w * .68, y + w / 2, w * .66, -1) : '');   // 1 o 2 electrones en la caja de lado w
+  LAM.ejcuatro = () => {
+    const X = [116, 168, 220], Y = 34;
+    return cel(T(62, 68, '3p', 34, CS[1]) + X.map(x => caja(x, Y, 48, '#8FA3D9')).join('') + mueve(fle(244, 58, 32, -1), '0 0;0 3;0 0', 1.6) +
+      capa(1, T(62, 98, 'n = 3', 17, CE) + T(62, 120, 'ℓ = 1', 17, CE)) +
+      capa(2, X.map((x, i) => T(x + 24, 104, ['−1', '0', '+1'][i], 18, i === 2 ? AM : '#fff')).join('') + sm(R(217, 31, 54, 54, 7, 'none', st(AM, 4)), '1;.35;1', 1.6)) +
+      capa(3, meF(293, 42, 293, 74, SI, 4) + T(293, 98, '−½', 18, SI)) +
+      capa(4, cuatro(162, ['3', '1', '+1', '−½'])), 'Números cuánticos de un electrón en 3p', 320, 206);
+  };
+  LAM.ejcasillas = () => {
+    const x = m => 182 + m * 33, y = l => 34 + l * 34;
+    return cel(idx(48, 22, 'm', 'ℓ', 16, GR) + [-3, -2, -1, 0, 1, 2, 3].map(m => T(x(m), 23, m < 0 ? '−' + -m : m ? '+' + m : 0, 15, GR)).join('') + [0, 1, 2, 3].map(l => T(20, y(l) + 20, '4' + 'spdf'[l], 18, CS[l]) + Array.from({ length: 2 * l + 1 }, (_, i) => caja(x(i - l) - 14, y(l), 28, CS[l])).join('')).join('') +
+      capa(1, [0, 1, 2, 3].map(l => T(52, y(l) + 20, 'ℓ=' + l, 15, CE)).join('')) +
+      capa(2, R(x(1) - 18, y(1) - 5, 36, 106, 8, 'none', st(AM, 4)) + [1, 2, 3].map(l => R(x(1) - 14, y(l), 28, 28, 4, '#4A4012', st(AM, 2.4) + ' data-papel="#FFF3C4"')).join('') + T(x(1), 23, '+1', 15, AM)) +
+      capa(3, [1, 2, 3].map(l => dos(x(1) - 14, y(l), 28, 2)).join('') + T(96, 202, '3 × 2 = 6', 19, SI)) +
+      capa(4, R(160, 183, 138, 28, 9, SI) + T(229, 203, '6 electrones', 18, '#10142A')), 'Orbitales del nivel 4 con número magnético +1', 320, 222);
+  };
+  LAM.ejenergia = () => {
+    const niv = (x, y, n, t, c) => Array.from({ length: n }, (_, i) => caja(x + (i - n / 2) * 18, y - 18, 17, c)).join('') + T(x, y - 24, t, 18, c);
+    return cel(D('M30 172V30', 0, '#8FA3D9', 2.6) + punta(30, 24, -90, '#8FA3D9') + T(34, 16, 'energía', 14, GR) + [[4, 160], [5, 98]].map(q => T(17, q[1] + 5, q[0], 17, '#fff') + D(`M26 ${q[1]}H308`, 0, '#5E6E9E', 1.6, ' stroke-dasharray="5 5"')).join('') +
+      capa(1, niv(92, 97, 5, '3d', CS[2]) + T(92, 116, '3 + 2 = 5', 15, '#fff')) +
+      capa(2, niv(176, 159, 1, '4s', CS[0]) + T(176, 178, '4 + 0 = 4', 15, '#fff')) +
+      capa(3, D('M233 98H287', 0, CS[1], 4) + T(260, 116, '4 + 1 = 5', 15, '#fff')) +
+      capa(4, meF(222, 97, 222, 54, AM, 4) + niv(260, 56, 3, '4p', CS[1]) + T(92, 134, 'n = 3', 15, AM) + T(260, 134, 'n = 4: sube', 15, AM)) +
+      capa(5, R(86, 190, 148, 30, 9, SI) + T(160, 211, '4s < 3d < 4p', 19, '#10142A')), 'Energía de 4s, 3d y 4p', 320, 230);
+  };
+  LAM.ejfosforo = () => {
+    const A = [[52, '1s'], [104, '2s'], [156, ''], [190, '2p'], [224, '']], B = [146, 190, 234];
+    return cel(A.map(q => caja(q[0], 14, 32, CS[q[1] === '1s' || q[1] === '2s' ? 0 : 1]) + (q[1] ? T(q[0] + 16, 66, q[1], 17, CS[q[1] === '2p' ? 1 : 0]) : '')).join('') + caja(70, 92, 42, CS[0]) + T(91, 157, '3s', 19, CS[0]) + B.map(x => caja(x, 92, 42, CS[1])).join('') + T(211, 157, '3p', 19, CS[1]) +
+      capa(1, A.map(q => dos(q[0], 14, 32, 2)).join('') + dos(70, 92, 42, 2) + T(299, 119, '3 e⁻', 16, AM)) +
+      capa(2, B.map((x, i) => mueve(fle(x + 21, 113, 28, 1), '0 0;0 -3;0 0', 1.6, i * .25)).join('')) +
+      capa(3, sm(R(B[0] - 4, 88, 138, 50, 7, 'none', st(SI, 4)), '1;.35;1', 1.6) + R(86, 172, 148, 30, 9, SI) + T(160, 193, '3 desapareados', 18, '#10142A')), 'Electrones desapareados del fósforo', 320, 214);
+  };
+  LAM.ejcloro = () => {
+    const B = [142, 192, 242], n = (x, y, t, c) => T(x, y, t, 12, c), dn = (x, h) => fle(x + 32, 75, 30, -1);
+    return cel(T(40, 82, 'Cl', 28, '#fff') + T(40, 102, 'Z = 17', 14, GR) + caja(80, 52, 46, CS[0]) + B.map(x => caja(x, 52, 46, CS[1])).join('') +
+      capa(1, sub(103, 40, 3, 's', 2, 19) + sub(215, 40, 3, 'p', 5, 19) + T(40, 40, '[Ne]', 17, '#fff') + dos(80, 52, 46, 2)) +
+      capa(2, T(103, 122, 'n = 3', 17, CE) + T(103, 143, 'ℓ = 1', 17, CE)) +
+      capa(3, B.map((x, i) => fle(x + 15, 75, 30, 1) + T(x + 23, 118, ['−1', '0', '+1'][i], 18, '#fff') + (i < 2 ? dn(x) : '')).join('')) +
+      capa(4, sm(R(189, 49, 52, 52, 7, 'none', st(AM, 4)), '1;.35;1', 1.6) + T(215, 118, '0', 18, AM) + T(215, 142, '5.º electrón: ↓', 16, AM)) +
+      capa(5, cuatro(184, ['3', '1', '0', '−½'])), 'Último electrón del cloro', 320, 226);
+  };
+  LAM.ejhierro = () => {
+    const f = [['', 2, 6], ['2+', 0, 6], ['3+', 0, 5]], y = i => 34 + i * 54, x = j => 116 + j * 30;
+    const pone = (i, a, b) => (a ? dos(66, y(i), 28, 2) : '') + [0, 1, 2, 3, 4].map(j => dos(x(j), y(i), 28, j < b - 5 ? 2 : 1)).join('');
+    const vacio = (X, i, t, tx) => R(X, y(i), 28, 28, 4, 'none', st(NO, 3) + ' stroke-dasharray="5 4"') + T(tx, y(i) - 6, t, 15, '#FF9A90');
+    return cel(T(80, 20, '4s', 17, CS[0]) + T(190, 20, '3d', 17, CS[2]) + f.map((q, i) => `<text x="30" y="${y(i) + 21}" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="20" fill="#fff">Fe<tspan dy="-8" font-size="14">${q[0]}</tspan></text>` + caja(66, y(i), 28, CS[0]) + [0, 1, 2, 3, 4].map(j => caja(x(j), y(i), 28, CS[2])).join('')).join('') +
+      capa(1, pone(0, 1, 6)) +
+      capa(2, pone(1, 0, 6) + vacio(66, 1, 'salen 2 e⁻', 80)) +
+      capa(3, pone(2, 0, 5) + vacio(x(0), 2, 'sale 1 e⁻', x(0) + 14)) +
+      capa(4, [1, 2].map(i => R(272, y(i), 42, 28, 8, SI) + sub(293, y(i) + 21, 3, 'd', 7 - i, 18, '#10142A')).join('')), 'Electrones que pierde el hierro al formar sus iones', 320, 184);
+  };
 })();
