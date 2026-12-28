@@ -148,7 +148,7 @@
     'fis-electrostatica': { v: 1, n: ['signocarga', 'electriza', 'grafcoulomb', 'lineascampo', 'campopunto', 'campounif', 'equipot', 'condensador', 'asociacond'] },
     'fis-electrodinamica': { v: 1, n: ['circuitosimple', 'factoresres', 'graficaohm', 'serieparal', 'mixto', 'kirchhoff', 'medidores', 'efectojoule'] },
     'qui-configuracion': { v: 3, n: ['orgzona', 'capasq', 'orbitales', 'orbestado', 'numcuant', 'gatosch', 'mlcajas', 'girosp', 'arbolnq', 'notacq', 'energiarel', 'reglasconf', 'serrucho', 'piramq', 'valbromo', 'anomalas', 'bypass', 'ionesconf', 'isoelec', 'magnetismo'], f: ['reempe', 'tamn', 'formal', 'orienta', 'revisanq', 'comparaiso'] },
-    'qui-tabla-periodica': { v: 4, n: ['porclasif', 'triadas', 'telurico', 'octavas', 'volmeyer', 'tablacorta', 'moseleyrx', 'rectamos', 'tpaq', 'natart', 'estadosel', 'periodosq', 'gruposa', 'familiasb', 'tablabloques', 'ubica', 'tablametal', 'metalprop', 'nometalq', 'zefec', 'radiocat', 'radioion', 'ionizali', 'afinli', 'sucesivas', 'graficaei', 'enhcl', 'resumtend'], f: ['berzprout', 'periodoc', 'semimet', 'tiporadio', 'varradio', 'carmetal', 'variaei', 'variaae', 'variaen', 'moseleypasos'] },
+    'qui-tabla-periodica': { v: 5, n: ['porclasif', 'triadas', 'telurico', 'octavas', 'volmeyer', 'tablacorta', 'moseleyrx', 'rectamos', 'tpaq', 'natart', 'estadosel', 'periodosq', 'gruposa', 'familiasb', 'tablabloques', 'ubica', 'tablametal', 'metalprop', 'nometalq', 'zefec', 'radiocat', 'radioion', 'ionizali', 'afinli', 'sucesivas', 'graficaei', 'enhcl', 'resumtend'], f: ['berzprout', 'periodoc', 'semimet', 'tiporadio', 'varradio', 'carmetal', 'variaei', 'variaae', 'variaen', 'moseleypasos', 'ubicaejem'] },
     'qui-enlace': { v: 1, n: ['tiposenlace', 'lewisgrupos', 'escalaen', 'covalentes', 'sigmapi', 'hibridos', 'geometrias', 'polaridad', 'intermol', 'ebullhid'] },
     'qui-nomenclatura': { v: 1, n: ['mapafunc', 'cruceval', 'especiales', 'polihidrata', 'sales4', 'productosq'] },
     'qui-gases': { v: 1, n: ['variablesgas', 'barometrot', 'leyesgas', 'grafgas', 'volmolar', 'presparcial', 'difusion'] },
@@ -160,7 +160,7 @@
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); FIGURAS = FIGURAS.concat(LAM_TEMA[k].f || []); });
   var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|qui-materia-atomo|qui-configuracion|qui-tabla-periodica)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-)/, 'assets/laminas/eco-kit.js?v=2'], [/^ciu-/, 'assets/laminas/ciu-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=2']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres) y Geografía
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
-    var m, rx = /\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]\s*([a-z0-9]+)/gi, usa = {};
+    var m, rx = /(?:\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]|DIBUJO\s*:)\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;
     var ks = Object.keys(LAM_TEMA).filter(function (k) { return LAM_TEMA[k].n.concat(LAM_TEMA[k].f || []).some(function (x) { return usa[x]; }); });
     return KITS.filter(function (q) { return ks.some(function (k) { return q[0].test(k); }); }).map(function (q) { return q[1]; }).concat(ks.map(function (k) { return 'assets/laminas/' + k + '.js?v=' + LAM_TEMA[k].v; }));
@@ -327,10 +327,11 @@
       return { tipo: t, titulo: b.resto || '', frase: fr, items: nm };
     }
     if (t === 'ejemplo') {
-      var rp = '', ps3 = L.filter(function (l) { var m5 = l.trim().match(/^(?:RESPUESTA|RPTA\.?)\s*:\s*(.+)$/i); if (m5) rp = m5[1]; return l.trim() && !m5; });
+      var rp = '', dj = null, ps3 = L.filter(function (l) { var md = l.trim().match(/^DIBUJO\s*:\s*([a-z0-9]+)\s*(.*)$/i); if (md) { dj = { n: md[1].toLowerCase(), a: md[2].trim() }; return false; } var m5 = l.trim().match(/^(?:RESPUESTA|RPTA\.?)\s*:\s*(.+)$/i); if (m5) rp = m5[1]; return l.trim() && !m5; });
       if (!b.resto) errores.push('[EJEMPLO] escribe el enunciado al lado (línea ' + n + ')');
       if (!ps3.length || !rp) errores.push('[EJEMPLO] necesita pasos y RESPUESTA: (línea ' + n + ')');
-      return { tipo: t, enunciado: b.resto, pasos: ps3.map(function (l) { var k5 = l.indexOf('|'); return k5 < 0 ? { t: l.trim(), d: '' } : { t: l.slice(0, k5).trim(), d: l.slice(k5 + 1).trim() }; }), respuesta: rp };
+      if (dj && FIGURAS.indexOf(dj.n) < 0) errores.push('[EJEMPLO] DIBUJO: «' + dj.n + '» no existe (línea ' + n + ')');
+      return { tipo: t, dibujo: dj || undefined, enunciado: b.resto, pasos: ps3.map(function (l) { var k5 = l.indexOf('|'); return k5 < 0 ? { t: l.trim(), d: '' } : { t: l.slice(0, k5).trim(), d: l.slice(k5 + 1).trim() }; }), respuesta: rp };
     }
     if (t === 'ficha' || t === 'texto') {
       var kf = (b.resto || '').indexOf('·'), fi = { tipo: t, nombre: (kf < 0 ? b.resto : b.resto.slice(0, kf)).trim(), sub: kf < 0 ? '' : b.resto.slice(kf + 1).trim() };

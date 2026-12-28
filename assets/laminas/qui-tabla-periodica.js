@@ -177,6 +177,23 @@
   };
   LAM.ubica.rejilla = 3;
 
+  // Ejemplo resuelto con dibujo: las capas data-ver aparecen con cada paso (1 configuración, 2 periodo, 3 grupo, 4 respuesta; un ion empieza hallando Z)
+  const UB = {
+    Fe: { g: '[Ar]', c: [[4, 's', 2, 1], [3, 'd', 6, 1]], f: 4, k: 8, n: 'VIIIB' },
+    Se: { g: '[Ar]', c: [[4, 's', 2, 1], [3, 'd', 10, 0], [4, 'p', 4, 1]], f: 4, k: 16, n: 'VIA' },
+    S: { g: '[Ne]', c: [[3, 's', 2, 1], [3, 'p', 4, 1]], f: 3, k: 16, n: 'VIA', ion: ['X²⁻: 18 e⁻', 'Z = 16'] }
+  };
+  LAM.ubicaejem = a => {
+    const u = UB[a], d = u.ion ? 1 : 0, A = 15.6, X = 26, Y = 98, W = 320, H = 236, x0 = u.c.length > 2 ? 86 : 112, xi = i => x0 + i * 78, ver = (n, h) => `<g class="oculto" data-ver="${n}">${h}</g>`, an = (x, y, r, c) => sm(C(x, y, r, 'none', st(c, 3)), '1;.4;1', 1.8);
+    const cy = TB.findIndex(r => r[u.k - 1] !== '.'), px = X + (u.k - 1) * A, py = Y + (u.f - 1) * A, suma = u.c.filter(q => q[3]).map(q => q[2]);
+    const conf = T(x0 - 50, 42, u.g, 23, GR) + u.c.map((q, i) => { const c = CS['spdf'.indexOf(q[1])]; return T(xi(i), 43, q[0], 32, c) + T(xi(i) + 22, 43, q[1], 32, c) + T(xi(i) + 44, 26, q[2], 22, c); }).join('');
+    return cel((d ? ver(1, T(62, 26, u.ion[0], 16, '#fff') + T(252, 26, u.ion[1], 18, AM) + meF(116, 21, 208, 21, '#fff', 2.6) + T(160, 12, '18 − 2', 13, GR)) : '') + G(`translate(0 ${d * 32})`, tabla(X, Y, A, () => '#4A5794', false).replace(/<text[\s\S]*?<\/text>/g, '') +
+      ver(1 + d, conf) +
+      ver(2 + d, u.c.map((q, i) => q[0] === u.f ? an(xi(i), 32, 13, '#FFC93C') : '').join('') + TB[u.f - 1].map((t, i) => t === '.' ? '' : R((X + i * A).toFixed(1), py, 14, 14, 3, '#FFC93C')).join('') + T(14, py + 13, u.f, 17, '#FFC93C') + T(84, 228, 'periodo ' + u.f, 18, '#FFC93C')) +
+      ver(3 + d, u.c.map((q, i) => q[3] ? an(xi(i) + 44, 18, 13, SI) : '').join('') + D(`M${xi(0) + 44} 33V60H${xi(u.c.length - 1) + 44}V33`, 0, SI, 2.6) + T((xi(0) + xi(u.c.length - 1)) / 2 + 44, 76, suma.join(' + ') + ' = ' + suma.reduce((m, n) => m + n), 17, SI) + R(px - .5, Y + cy * A - .5, A, (7 - cy) * A, 3, SI, ' fill-opacity=".75"') + T(px + A / 2, Y + cy * A - (cy === u.f - 1 ? 13 : 5), u.n, 14, SI) + T(228, 228, 'grupo ' + u.n, 18, SI)) +
+      ver(4 + d, sm(R(px - 7, py - 7, A + 13, A + 13, 5, '#fff', st('#FF5F6E', 3)), '1;.7;1', 1.4) + T(px + A / 2 - .8, py + A / 2 + 5, a, 18, '#10142A'))), 'Ubicación de ' + a + ' en la tabla periódica', W, H + d * 32);
+  };
+
   // ===== Clases de elementos =====
   const MT = 'B Si Ge As Sb Te Po At'.split(' ');
   LAM.tablametal = N => {
