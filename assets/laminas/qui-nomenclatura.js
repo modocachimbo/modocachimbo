@@ -1,4 +1,4 @@
-/* Láminas de Química · Nomenclatura inorgánica (ver MCLamKit en assets/teoria-laminas.js) */
+/* Láminas de Química · Nomenclatura inorgánica (ver MCLamKit en assets/teoria-laminas.js; usa escena y tira de hu-kit.js) */
 (function () {
   const { LAM, T, C, E, R, D, G, L, svg, recorta, meCel, meF, meFl, meBri, punta } = window.MCLamKit;
   const OS = '#0A0D20', NOCHE = '#141B3E', AM = '#FFD21A', VE = '#8BE04E', CE = '#5CC8FF', RS = '#FF8FBE', NJ = '#FF9F5A', VI = '#C9A6FF', GR = '#AEB9D6';
@@ -12,48 +12,273 @@
   const P = (x, y, k, h, g) => G(`translate(${x} ${y}) scale(${k})${g ? ` rotate(${g})` : ''}`, h);
   const gira = (h, t, i) => `<g>${h}<animateTransform attributeName="transform" type="rotate" from="${i ? 360 : 0}" to="${i ? 0 : 360}" dur="${t || 6}s" repeatCount="indefinite"/></g>`;
   const mueve = (h, v, t, b) => `<g${/^0 0/.test(v) ? '' : ` transform="translate(${v.split(';')[0]})"`}>${h}<animateTransform attributeName="transform" type="translate" values="${v}" dur="${t || 3}s" begin="${b || 0}s" repeatCount="indefinite"/></g>`;
-  const vib = (h, a, i) => mueve(h, `0 0;${a} ${-a};${-a} ${a * .6};${a * .6} ${a};0 0`, .5 + (i % 5) * .13);
   const sm = (h, v, t, a, b) => `<g>${h}<animate attributeName="${a || 'opacity'}" values="${v}" dur="${t || 2}s" begin="${b || 0}s" repeatCount="indefinite"/></g>`;
-  const cel = (s, n, w, h) => meCel(qD + R(0, 0, w || 160, h || 110, 0, NOCHE) + s, w || 160, h || 110, n);
-  const lam = (s, H, n) => recorta(svg(qD + R(0, 0, 440, H, 14, NOCHE) + s, H, n));
+  // Trazo fino: líneas y letras más delgadas; las letras propias del dibujo, un poco más chicas (los rótulos L no cambian de tamaño)
+  const fino = h => h.replace(/stroke-width="([\d.]+)"/g, (_, n) => `stroke-width="${+(n * .62).toFixed(2)}"`).replace(/font-weight="1000"/g, 'font-weight="700"');
+  const chico = h => h.replace(/font-size="([\d.]+)"/g, (_, n) => `font-size="${+(n > 60 ? n * .72 : n > 11 ? n * .86 : +n).toFixed(1)}"`);
+  const cel = (s, n, w, h) => meCel(qD + R(0, 0, w || 160, h || 110, 0, NOCHE) + fino(chico(s)), w || 160, h || 110, n);
+  const lam = (s, H, n) => recorta(svg(qD + R(0, 0, 440, H, 14, NOCHE) + fino(s), H, n));
   const izq = (x, y, t, z, c) => T(x, y, t, z || 13, c || '#fff', 'start');
-  const pil = (x, y, t, c, z) => { z = z || 12; const w = t.length * z * .6 + 16; return R(x - w / 2, y - z * .85, w, z * 1.7, z * .85, c || AM, st(OS, 1.5)) + T(x, y + z * .36, t, z, '#120E22'); };
-  // Ejes de una gráfica: origen (x, y), ancho w y alto h, con sus nombres
   const ejes = (x, y, w, h, nx, ny, z, m) => Array.from({ length: 4 }, (_, i) => D(`M${x} ${y - h * (i + 1) / 5}H${x + w}`, 0, 'rgba(255,255,255,.1)', 1.2) + D(`M${x + w * (i + 1) / 5} ${y}V${y - h}`, 0, 'rgba(255,255,255,.1)', 1.2)).join('') + D(`M${x} ${y - h - 8}V${y}H${x + w + 8}M${x - 5} ${y - h - 1}L${x} ${y - h - 9}L${x + 5} ${y - h - 1}M${x + w + 1} ${y - 5}L${x + w + 9} ${y}L${x + w + 1} ${y + 5}`, 0, '#8FA3D9', 2.6) + T(x + w / 2, y + (z || 13) + 8, nx, z || 13, GR) + `<text transform="translate(${x - (m || 12)} ${y - h / 2}) rotate(-90)" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="${z || 13}" fill="${GR}">${ny}</text>`;
   const llama = (x, y, k) => P(x, y, k, sm(D('M0 0C-16 -2 -16 -20 -8 -30C-7 -22 -2 -22 -2 -28C-3 -38 4 -44 8 -50C8 -36 18 -28 16 -14C15 -4 8 0 0 0Z', 'url(#qFu)', '#A82A08', 1.6) + D('M1 -2C-6 -4 -6 -12 0 -20C2 -14 9 -12 7 -6C6 -3 4 -2 1 -2Z', '#FFF4B0'), '1;.82;1;.9;1', .7));
-  const matraz = (x, y, k, c, h) => P(x, y, k, D('M-9 -46V-20L-30 18C-34 26 -30 32 -22 32H22C30 32 34 26 30 18L9 -20V-46', 'rgba(200,225,255,.14)', '#9FC0EA', 2.6) + D('M-20 3L-28 18C-31 25 -28 29 -22 29H22C28 29 31 25 28 18L20 3Z', c || 'url(#qAg)') + (h || '') + D('M-13 -46H13', 0, '#9FC0EA', 4));
   const vaso = (x, y, w, h, c, n) => R(x - w / 2 + 2, y - h * (n || .65), w - 4, h * (n || .65) - 2, 4, c || 'url(#qAg)') + D(`M${x - w / 2 - 4} ${y - h}L${x - w / 2} ${y - h + 5}V${y - 6}Q${x - w / 2} ${y} ${x - w / 2 + 6} ${y}H${x + w / 2 - 6}Q${x + w / 2} ${y} ${x + w / 2} ${y - 6}V${y - h}`, 0, '#9FC0EA', 2.6);
   const nub = (n, s) => { let r = s || 7; const u = () => { r = (r + 0x6D2B79F5) | 0; let t = Math.imul(r ^ (r >>> 15), 1 | r); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; return Array.from({ length: n }, () => [u(), u()]); };   // puntos repartidos, siempre los mismos
   const agua = (x, y, k, g) => P(x, y, k || 1, at(-8, 7, 5.4, 'H') + at(8, 7, 5.4, 'H') + at(0, 0, 9, 'O'), g);
-  const fx = (x, y, t, z, c) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="${z || 15}" fill="${c || '#fff'}">${t.replace(/_(\d+)/g, `<tspan dy="${(z || 15) * .28}" font-size="${(z || 15) * .68}">$1</tspan><tspan dy="-${(z || 15) * .28}">&#8203;</tspan>`)}</text>`;
+  const lew = (x, y, t, p, c) => T(x, y + 7, t, 20, '#fff') + p.split('').map((n, i) => { const [a, b, h] = [[0, -18, 1], [18, 0, 0], [0, 18, 1], [-18, 0, 0]][i], q = d => C(x + a + (h ? d : 0), y + b + (h ? 0 : d), 3, c || '#5CC8FF'); return n === '2' ? q(-4.5) + q(4.5) : n === '1' ? q(0) : ''; }).join('');
+  const lb = (x, y, g, c, l, a) => G(`translate(${x} ${y}) rotate(${g})`, D(`M0 0C-${a} -${l * .5} -${a * .9} -${l} 0 -${l}C${a * .9} -${l} ${a} -${l * .5} 0 0Z`, c, 'rgba(255,255,255,.5)', 1));
+  const par = (x, y, g) => G(`translate(${x} ${y}) rotate(${g})`, E(0, -20, 9, 15, '#FFD21A', ' fill-opacity=".45"' + st('#FFD21A', 1.4)) + C(-3.5, -22, 2.6, '#5CC8FF') + C(3.5, -22, 2.6, '#5CC8FF'));
+  const { escena, tira } = window.MCHistU;
+  const conD = h => h.replace('<defs>', qD.replace('</defs>', ''));   // las bolas usan los degradados de qD
+  const tiraF = (n, f) => tira(n, () => f().map(h => conD(fino(chico(h)))));
+  const N1 = '#141B3E', N2 = '#26306A', CS = ['#FFC93C', '#5CC8FF', '#8BE04E', '#FF8FBE'], NO = '#FF5F6E', SI = '#8BE04E';   // color fijo de s, p, d y f
+  const esc3 = (d, h) => escena(d, N1, N2, h);
+  const bien = (x, y, k) => C(x, y, 9 * (k || 1), SI) + D(`M${x - 4} ${y}l3 3.500l5.500 -7`, 0, '#10142A', 3), mal = (x, y, k) => C(x, y, 9 * (k || 1), NO) + D(`M${x - 3.5} ${y - 3.5}l7 7M${x + 3.5} ${y - 3.5}l-7 7`, 0, '#fff', 3);
+  const capas = (x, y, z, n, r, col, e) => r.map((q, i) => C(x, y, q, 'none', st('#8FA3D9', 1.8)) + G(`translate(${x} ${y})`, gira(Array.from({ length: n[i] }, (_, j) => { const a = j / n[i] * 6.2832; return C(+(q * Math.cos(a)).toFixed(1), +(q * Math.sin(a)).toFixed(1), e || 4, (col || [])[i] || '#5CC8FF', st('#0B3A5E', 1)); }).join(''), 14 + i * 5, i % 2))).join('') + at(x, y, Math.min(14, r[0] * .6), 'O', z, Math.min(12, r[0] * .5));
+  const TB = ['H . . . . . . . . . . . . . . . . He', 'Li Be . . . . . . . . . . B C N O F Ne', 'Na Mg . . . . . . . . . . Al Si P S Cl Ar', 'K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr', 'Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe', 'Cs Ba La Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn', 'Fr Ra Ac Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'].map(f => f.split(' '));
+  const LN = 'Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu'.split(' '), AC = 'Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr'.split(' ');
+  const tabla = (x, y, a, col, f) => { const g = (t, i, j, c) => R((x + i * a).toFixed(1), (y + j * a).toFixed(1), a - 1.6, a - 1.6, 3, c, st(OS, .8)) + (a > 15 ? T((x + i * a + a / 2 - .8).toFixed(1), (y + j * a + a / 2 + 2.6).toFixed(1), t, 8.6, '#10142A') : ''); let s = ''; TB.forEach((r, j) => r.forEach((t, i) => { if (t !== '.') s += g(t, i, j, col(t, i, j)); })); if (f) [LN, AC].forEach((r, j) => r.forEach((t, i) => { s += g(t, i + 3, j + 7.5, col(t, i, 7 + j)); })); return s; };
+  const NM = 'H He C N O F Ne P S Cl Ar Se Br Kr I Xe At Rn Ts Og'.split(' ');
+  const ion = (x, y, t, q, z, c) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="${z}" fill="${c || '#fff'}">${t}<tspan dy="${-z * .4}" font-size="${(z * .68).toFixed(1)}">${q}</tspan></text>`;
+  const onda = (x, y, n, c, g) => G(`translate(${x} ${y})${g ? ` rotate(${g})` : ''}`, D('M0 0' + 'q4 -8 8 0t8 0'.repeat(n), 0, c, 3) + punta(16 * n + 7, 0, 0, c));
+  const pt = (d, c) => sm(D(d, 0, c || AM, 3.8, ' stroke-dasharray="1 7" stroke-linecap="round"'), '1;.35;1', 1.4);   // atracción entre moléculas
+  const pep = (x, y, c) => C(x, y, 4, c || CE, st('#0B3A5E', 1));   // electrón de la notación Lewis
+  const aspa = (x, y, c) => D(`M${x - 4} ${y - 4}l8 8M${x + 4} ${y - 4}l-8 8`, 0, c || AM, 3.4);
+  const past = (x, y, t, w, z) => R(x - w / 2, y - 15, w, 30, 9, SI) + T(x, y + 6, t, z || 18, '#10142A');
+  const foco = (x, y, on) => (on ? sm(C(x, y, 20, '#FFE66B', ' fill-opacity=".35"'), '1;.4;1', 1.6) : '') + C(x, y, 12, on ? '#FFE66B' : '#4A5794', st('#fff', 1.8)) + D(`M${x - 4} ${y + 4}L${x - 2} ${y - 3}L${x} ${y + 2}L${x + 2} ${y - 3}L${x + 4} ${y + 4}`, 0, on ? '#8A5A00' : '#AEB9D6', 1.6) + R(x - 5, y + 11, 10, 8, 2, '#9FB0C6', st(OS, 1));
+  const term = (x, y, h, n, c) => R(x - 5, y, 10, h, 5, '#fff', st('#8794AE', 1.6)) + R(x - 2.5, y + h * (1 - n), 5, h * n, 2, c || NO) + C(x, y + h + 5, 9, c || NO, st('#8794AE', 1.6));
+  const gota = (x, y, k, c) => P(x, y, k, D('M0 -16C8 -4 11 0 11 6A11 11 0 0 1 -11 6C-11 0 -8 -4 0 -16Z', c || 'url(#qAg)', '#CDEBFF', 1.6));
+  // Circuito: vaso con dos barras y un foco
+  const circ = (x, dentro, on) => vaso(x, 118, 92, 58) + R(x - 26, 50, 7, 56, 2, '#9FB0C6', st(OS, 1)) + R(x + 19, 50, 7, 56, 2, '#9FB0C6', st(OS, 1)) + D(`M${x - 22} 50V26H${x - 14}M${x + 22} 50V26H${x + 14}`, 0, '#FFC93C', 3) + foco(x, 26, on) + dentro;
+  const agH = (x, y, k) => enl(x, y, x - 24 * k, y + 20 * k, 1) + enl(x, y, x + 24 * k, y + 20 * k, 1) + at(x, y, 15 * k, 'O', 'O') + at(x - 25 * k, y + 21 * k, 10 * k, 'H', 'H') + at(x + 25 * k, y + 21 * k, 10 * k, 'H', 'H');
+  const capa = (n, h) => `<g class="oculto" data-ver="${n}">${h}</g>`;
+
+  // Fórmula con subíndices (_4, _{12}) y cargas (^{2+}); {c:#color|texto} pinta un trozo
+  const fo = (x, y, t, z, c, a) => { let h = '', d = 0; z = z || 16; const mv = n => { const r = +(n - d).toFixed(2); d = n; return r ? ` dy="${r}"` : ''; };
+    const run = (s, col) => { const re = /_\{([^}]*)\}|_(\d)|\^\{([^}]*)\}|([^_^]+)/g; let m; while ((m = re.exec(s))) { const sub = m[1] || m[2], sup = m[3], f = col ? ` fill="${col}"` : ''; h += sub ? `<tspan${mv(z * .24)} font-size="${(z * .66).toFixed(1)}"${f}>${sub}</tspan>` : sup ? `<tspan${mv(-z * .4)} font-size="${(z * .62).toFixed(1)}"${f}>${sup}</tspan>` : `<tspan${mv(0)}${f}>${m[4]}</tspan>`; } };
+    t.split(/(\[#[0-9A-Fa-f]{6}\|[^\]]*\])/).forEach(p => { const q = p.match(/^\[(#[0-9A-Fa-f]{6})\|([^\]]*)\]$/); if (q) run(q[2], q[1]); else if (p) run(p); });
+    return `<text x="${x}" y="${y}" text-anchor="${a || 'middle'}" font-family="Nunito" font-weight="1000" font-size="${z}" fill="${c || '#fff'}">${h}</text>`; };
+  const pie5 = (t, c) => fo(80, 103, t, 17, c || '#FFC93C');
+  const vib = (h, a, i) => mueve(h, `0 0;${a} ${-a};${-a} ${a * .6};${a * .6} ${a};0 0`, 1.4 + (i % 5) * .23);
+  const iob = (x, y, r, e, t, z) => at(x, y, r, e) + fo(x, y + (z || r * .7) * .36, t, z || r * .7, /^(H|S|Cl|M|Au|P|X)$/.test(e) ? '#10142A' : '#fff');
+  const btl = (x, y, k, c, t, z) => P(x, y, k, D('M-14 -40H14V-27L27 -14V36Q27 42 21 42H-21Q-27 42 -27 36V-14L-14 -27Z', c, '#3A4A6E', 2) + R(-16, -47, 32, 10, 3, '#E2384A', st('#5E0A16', 1.4)) + R(-22, -4, 44, 26, 4, '#fff', st('#3A4A6E', 1.2)) + fo(0, 13, t, z || 13, '#1B2A4A'));
+  const bol = (x, y, k, c, t, z) => P(x, y, k, D('M-34 -34C-18 -42 18 -42 34 -34L39 34C18 41 -18 41 -39 34Z', c, '#3A4A6E', 2) + D('M-32 -28C-14 -34 14 -34 32 -28', 0, '#3A4A6E', 1.5, ' stroke-dasharray="4 4"') + R(-26, -12, 52, 26, 4, '#fff', st('#3A4A6E', 1.2)) + fo(0, 6, t, z || 13, '#1B2A4A'));
+  const roc = (x, y, k, c, o) => P(x, y, k, D('M-46 30L-32 -10L-2 -30L32 -18L48 30Z', c, o, 2) + D('M-32 -10L-10 4L-2 -30M-10 4L-18 30M-10 4L24 6L32 -18M24 6L28 30', 0, o, 1.6));
+  const cris = (x, y, k, c, o) => P(x, y, k, D('M-26 28L-34 -6L-12 -32L16 -36L36 -8L28 28Z', c, o, 2) + D('M-12 -32L-2 -4L-34 -6M-2 -4L36 -8M-2 -4L4 28', 0, o, 1.6) + sm(D('M18 -26l3 7l7 3l-7 3l-3 7l-3 -7l-7 -3l7 -3Z', '#fff'), '1;.2;1', 1.8));
+
+  // ===== Nomenclatura =====
   LAM.mapafunc = N => {
-    const H = 410, cj = (x, y, a, b, c, w) => { w = w || 128; return R(x - w / 2, y - 26, w, 52, 12, '#1A2250', st(c, 3)) + T(x, y - 4, a, 13.5, c) + fx(x, y + 16, b, 14); };
-    const s = cj(100, 36, 'METAL', 'Ca', '#C9A6FF') + cj(340, 36, 'NO METAL', 'S', '#8BE04E') + cj(100, 142, 'ÓXIDO BÁSICO', 'CaO', '#FFC93C') + cj(340, 142, 'ANHÍDRIDO', 'SO_3', '#FF9F5A') + cj(100, 248, 'HIDRÓXIDO', 'Ca(OH)_2', '#5CC8FF') + cj(340, 248, 'ÁCIDO OXÁCIDO', 'H_2SO_4', '#FF8FBE') + cj(220, 366, 'SAL OXISAL + AGUA', 'CaSO_4 + H_2O', '#fff', 176)
-      + [[100, 64, 100, 112], [340, 64, 340, 112], [100, 170, 100, 218], [340, 170, 340, 218], [112, 276, 176, 336], [328, 276, 264, 336]].map((p, i) => meF(...p, '#8FA3D9', 4) + meFl(`M${p[0]} ${p[1]}L${p[2]} ${p[3]}`, i < 2 ? at(0, 0, 7, 'O') : i < 4 ? agua(0, 0, .7) : meBri('#fff'), 2)).join('') + ['+ O₂', '+ H₂O'].map((t, i) => pil(220, 90 + i * 106, t, i ? '#5CC8FF' : '#FF9A90', 14) + D(`M${i ? 186 : 190} ${90 + i * 106}H112M${i ? 254 : 250} ${90 + i * 106}H328`, 0, '#5E6E9E', 2, ' stroke-dasharray="4 5"')).join('') + pil(220, 302, 'neutralización', '#8BE04E', 13);
-    return lam(s, H, 'Cómo se forma cada función química');
+    const H = 400, cj = (x, y, a, b, c, w) => { w = w || 132; return R(x - w / 2, y - 26, w, 52, 11, '#1A2250', st(c, 3)) + T(x, y - 5, a, 13, c) + fo(x, y + 16, b, 16); };
+    return lam(cj(86, 40, 'METAL', 'Ca', VI) + cj(354, 40, 'NO METAL', 'S', SI) + cj(86, 142, 'ÓXIDO BÁSICO', 'CaO', AM) + cj(354, 142, 'ÓXIDO ÁCIDO', 'SO_3', NJ) + cj(86, 244, 'HIDRÓXIDO', 'Ca(OH)_2', CE) + cj(354, 244, 'ÁCIDO OXÁCIDO', 'H_2SO_4', RS) + cj(220, 358, 'SAL + AGUA', 'CaSO_4 + 2H_2O', '#fff', 170) +
+      [[86, 68, 86, 112], [354, 68, 354, 112], [86, 170, 86, 214], [354, 170, 354, 214], [106, 272, 174, 328], [334, 272, 266, 328]].map((p, i) => meF(...p, '#8FA3D9', 4) + meFl(`M${p[0]} ${p[1]}L${p[2]} ${p[3]}`, i < 2 ? at(0, 0, 8, 'O') : i < 4 ? agua(0, 0, .8) : C(0, 0, 4, '#fff'), 2.4)).join('') +
+      D('M220 90H362M220 192H362', 0, '#5E6E9E', 2, ' stroke-dasharray="4 5"') + L(N, 0, 220, 90, 94, 90) + L(N, 1, 220, 192, 94, 192) + L(N, 2, 220, 288, 142, 302), H, 'Cómo se forma cada función química');
   };
 
+  LAM.cuantosel = (N, _, k) => cel([
+    () => at(58, 46, 22, 'M', 'Ca', 17) + at(102, 46, 22, 'O', 'O', 18) + pie5('CaO'),
+    () => at(38, 46, 17, 'H', 'H', 15) + at(80, 46, 20, 'N', 'N', 17) + at(122, 46, 20, 'O', 'O', 17) + pie5('HNO_3'),
+    () => at(28, 46, 17, 'Na', 'Na', 13) + at(64, 46, 13, 'H', 'H', 13) + at(97, 46, 17, 'C', 'C', 14) + at(134, 46, 17, 'O', 'O', 14) + pie5('NaHCO_3')][k](), N[k]);
+  LAM.cuantosel.rejilla = 3;
+
+  LAM.cargaeo = (N, _, k) => cel(k ? E(84, 46, 54, 32, CE, ' fill-opacity=".16"' + st(CE, 2)) + at(50, 46, 17, 'H', 'H', 15) + at(112, 46, 25, 'Cl', 'Cl', 18) + mueve(ele(0, 0, 4), '76 40;80 40;76 40', 2) + mueve(ele(0, 0, 4), '76 53;80 53;76 53', 2) + fo(48, 100, '+1', 18, NJ) + fo(112, 100, '−1', 18, CE)
+    : iob(40, 46, 20, 'Na', 'Na', 15) + iob(116, 46, 27, 'Cl', 'Cl', 18) + D('M44 22C60 6 86 6 96 20', 0, AM, 2.4, ' stroke-dasharray="5 4"') + punta(97, 22, 50, AM) + meFl('M44 22C60 6 86 6 96 20', ele(0, 0, 4.5), 2.4) + fo(40, 100, '+1', 18, NJ) + fo(116, 100, '−1', 18, CE), N[k]);
+  LAM.cargaeo.rejilla = 2;
+
+  LAM.tablaeo = N => {
+    const H = 262, x = 26, y = 66, a = 21.6, u = 'Li Na K Rb Cs Fr Ag'.split(' '), d = 'Be Mg Ca Sr Ba Ra Zn Cd'.split(' '), t = 'Al Ga In Tl Sc'.split(' ');
+    return lam(tabla(x, y, a, s => u.includes(s) ? CE : d.includes(s) ? AM : t.includes(s) ? RS : '#4A5794') + L(N, 0, 62, 24, x + 10, y + a * 1.5) + L(N, 1, 62, 242, x + a * 1.5, y + a * 5.5) + L(N, 2, 300, 40, x + a * 12.5, y + a * 2.4), H, 'Elementos con un solo estado de oxidación');
+  };
+
+  LAM.anfotero = (N, _, k) => cel(iob(36, 44, 20, 'Y', 'Mn', 15) + fo(36, 84, k ? '+7' : '+2', 20, AM) + meF(62, 44, 84, 44, '#fff', 3) + (k ? vaso(122, 74, 44, 56, '#8A2BC8', .7) + pie5('HMnO_4', RS) : P(122, 72, 1, D('M-30 0Q0 -44 30 0Z', '#8C9A78', '#3E4A30', 1.6) + nub(12, 3).map(q => C((-16 + q[0] * 32).toFixed(1), (-6 - q[1] * 9).toFixed(1), 1.8, '#C3CEB0')).join('')) + pie5('MnO', SI)), N[k]);
+  LAM.anfotero.rejilla = 2;
+
+  LAM.tresnomb = (N, _, k) => cel([
+    () => fo(80, 52, `[${NJ}|Fe]_2O_3`, 36) + T(56, 20, '+3', 17, NJ) + T(80, 90, 'férr', 18, '#fff', 'end') + T(82, 90, '-ico', 18, NJ, 'start'),
+    () => fo(80, 52, `[${CE}|Fe]_2O_3`, 36) + T(56, 20, '+3', 17, CE) + T(74, 90, 'hierro', 18, '#fff', 'end') + T(80, 90, '(III)', 18, CE, 'start'),
+    () => fo(80, 42, `Fe[${SI}|_2]O[${AM}|_3]`, 36) + T(52, 90, 'di', 20, SI) + T(116, 90, 'tri', 20, AM) + meF(76, 58, 58, 74, SI, 2.4) + meF(110, 58, 115, 74, AM, 2.4)][k](), N[k]);
+  LAM.tresnomb.rejilla = 3;
+
+  // ===== Hidruros =====
   LAM.cruceval = N => {
-    const H = 240, s = T(120, 92, 'Al', 54, '#C9A6FF') + T(320, 92, 'O', 54, '#FF9A90') + T(172, 58, '3+', 24, '#FFC93C') + T(360, 58, '2−', 24, '#5CC8FF') + D('M174 66C190 110 270 80 346 112M352 66C330 110 240 84 160 112', 0, '#5E6E9E', 2.6, ' stroke-dasharray="5 6"') + meFl('M174 60C190 110 270 80 350 116', T(0, 6, '3', 24, '#FFC93C'), 3) + meFl('M356 60C330 110 240 84 160 116', T(0, 6, '2', 24, '#5CC8FF'), 3) + meF(220, 128, 220, 156, '#8FA3D9', 4) + fx(220, 204, 'Al<tspan fill="#5CC8FF">_2</tspan>O<tspan fill="#FFC93C">_3</tspan>', 46);
-    return lam(s + L(N, 0, 92, 144, 158, 120) + L(N, 1, 372, 190, 294, 200), H, 'Cruce de los números de oxidación');
+    const H = 244;
+    return lam(T(130, 92, 'Al', 50, VI) + T(300, 92, 'O', 50, '#FF9A90') + T(176, 50, '3+', 22, AM) + T(338, 50, '2−', 22, CE) + D('M188 58C206 104 270 84 322 108M342 58C352 118 240 84 172 108', 0, '#5E6E9E', 2.6, ' stroke-dasharray="5 6"') + meFl('M188 58C206 104 270 84 322 108', T(0, 6, '3', 22, AM), 3) + meFl('M342 58C352 118 240 84 172 108', T(0, 6, '2', 22, CE), 3) + T(330, 116, '3', 22, AM) + T(162, 116, '2', 22, CE) + meF(216, 130, 216, 158, '#8FA3D9', 4) + fo(216, 206, `Al[${CE}|_2]O[${AM}|_3]`, 44) +
+      L(N, 0, 66, 150, 150, 122) + L(N, 1, 376, 196, 286, 196), H, 'Cruce de los estados de oxidación');
   };
 
-  LAM.especiales = (N, _, k) => cel([
-    () => enl(62, 50, 98, 50, 1, '#FFD21A') + enl(62, 50, 36, 72, 1) + enl(98, 50, 124, 28, 1) + at(62, 50, 17, 'O', 'O') + at(98, 50, 17, 'O', 'O') + at(34, 74, 10, 'H', 'H') + at(126, 26, 10, 'H', 'H') + fx(80, 102, 'H_2O_2', 15, '#FFC93C'),
-    () => [0, 1, 2].map(j => [0, 1, 2, 3].map(i => at(36 + i * 30, 22 + j * 27, (i + j) % 2 ? 8 : 12, (i + j) % 2 ? 'H' : 'Na')).join('')).join('') + T(80, 104, 'NaH', 15, '#FFC93C'),
-    () => vaso(80, 88, 78, 68, 0, .72) + [[60, 50], [96, 58], [76, 74]].map((p, i) => vib(at(p[0], p[1], 8, 'Cl', 'Cl', 7), 2, i) + vib(at(p[0] + 14, p[1] + 6, 5, 'H'), 2.6, i + 1)).join('') + T(80, 105, 'HCl(ac)', 14, '#FFC93C')][k](), N[k]);
-  LAM.especiales.rejilla = 3;
+  LAM.hidespec = (N, _, k) => cel([
+    () => [[60, 22], [60, 70], [22, 22], [22, 70]].length && (enl(56, 46, 80, 24, 1) + enl(56, 46, 80, 68, 1) + enl(104, 46, 80, 24, 1) + enl(104, 46, 80, 68, 1) + enl(56, 46, 28, 26, 1) + enl(56, 46, 28, 66, 1) + enl(104, 46, 132, 26, 1) + enl(104, 46, 132, 66, 1) + at(56, 46, 14, 'Y', 'B', 14) + at(104, 46, 14, 'Y', 'B', 14) + [[80, 23], [80, 69], [28, 26], [28, 66], [132, 26], [132, 66]].map(q => at(q[0], q[1], 9, 'H', 'H', 10)).join('')) + pie5('B_2H_6'),
+    () => [[80, 14], [42, 62], [118, 58], [90, 78]].map(q => enl(80, 46, q[0], q[1], 1) + at(q[0], q[1], 9.5, 'H', 'H', 10)).join('') + at(80, 46, 17, 'C', 'C', 16) + pie5('CH_4'),
+    () => par(80, 42, 0) + [[44, 70], [116, 70], [80, 80]].map(q => enl(80, 50, q[0], q[1], 1) + at(q[0], q[1], 9.5, 'H', 'H', 10)).join('') + at(80, 50, 17, 'N', 'N', 16) + pie5('NH_3'),
+    () => par(80, 42, 0) + [[42, 70], [118, 70], [80, 80]].map(q => enl(80, 50, q[0], q[1], 1) + at(q[0], q[1], 9.5, 'H', 'H', 10)).join('') + at(80, 50, 18, 'P', 'P', 18) + pie5('PH_3')][k](), N[k]);
+  LAM.hidespec.rejilla = 4;
 
-  LAM.polihidrata = (N, _, k) => cel(G('translate(38 48)', enl(0, 0, -20, -20, 1) + enl(0, 0, 20, -20, 1) + at(0, 0, 14, 'P', 'P') + at(-20, -20, 9, 'O') + at(20, -20, 9, 'O')) + T(72, 53, '+', 20) + Array.from({ length: k + 1 }, (_, i) => mueve(agua(0, 0, .92), `${98 + (i % 2) * 34} ${(k > 1 ? 32 : 46) + (i > 1 ? 36 : 0)};${90 + (i % 2) * 34} ${(k > 1 ? 32 : 46) + (i > 1 ? 36 : 0)};${98 + (i % 2) * 34} ${(k > 1 ? 32 : 46) + (i > 1 ? 36 : 0)}`, 2 + i * .3)).join('') + fx(80, 102, ['HPO_3', 'H_4P_2O_7', 'H_3PO_4'][k], 16, '#FFC93C'), N[k]);
+  LAM.hidacid = (N, _, k) => cel((k ? [[44, 30], [104, 26], [70, 66], [128, 66]] : [[40, 30], [100, 24], [66, 62], [126, 62]]).map((p, i) => vib(k ? at(p[0] - 12, p[1], 8, 'H', 'H', 9) + at(p[0] + 5, p[1], 13, 'Cl', 'Cl', 11) : at(p[0] - 11, p[1] + 9, 7, 'H', 'H', 8) + at(p[0] + 11, p[1] + 9, 7, 'H', 'H', 8) + at(p[0], p[1], 12, 'S', 'S', 12), 2.4, i)).join('') + pie5(k ? 'HCl (g)' : 'H_2S (g)'), N[k]);
+  LAM.hidacid.rejilla = 2;
+
+  // ===== Óxidos =====
+  LAM.oxusos = (N, _, k) => cel([
+    () => bol(62, 50, .95, '#E9EEF8', 'CaO', 15) + [0, 1, 2].map(i => R(110 + (i === 2 ? 11 : i * 22), i === 2 ? 58 : 71, 20, 12, 1.5, '#C8553D', st('#5E1A0E', 1.2))).join('') + pie5('CaO'),
+    () => roc(80, 52, .95, '#A33A2A', '#4E120A') + pie5('Fe_2O_3'),
+    () => P(48, 78, 1, D('M-30 0Q0 -48 30 0Z', '#F4F7FB', '#AEB9D6', 1.6)) + meF(82, 58, 98, 58, '#fff', 3) + R(108, 28, 34, 50, 5, '#C9D3E2', st('#47546A', 1.6)) + E(125, 28, 17, 5, '#F2F6FB', st('#47546A', 1.4)) + T(125, 60, 'Al', 16, '#10142A') + pie5('Al_2O_3'),
+    () => R(38, 24, 84, 58, 5, '#7A3A2A', st('#3A140C', 1.8)) + [0, 1, 2].map(j => D(`M38 ${38 + j * 15}H122M${58 + (j % 2) * 14} ${24 + j * 15}v14M${88 + (j % 2) * 14} ${24 + j * 15}v14`, 0, '#3A140C', 1.4)).join('') + D('M58 82V58Q80 38 102 58V82Z', '#1A0A06', '#3A140C', 1.6) + llama(80, 82, .62) + pie5('MgO')][k](), N[k]);
+  LAM.oxusos.rejilla = 4;
+
+  LAM.oxdoble = (N, _, k) => cel([
+    () => roc(58, 54, .82, '#3A4258', '#0E1220') + [[112, 30, 20], [118, 50, -8], [110, 70, 30]].map((q, i) => mueve(G(`translate(${q[0]} ${q[1]}) rotate(${q[2]})`, D('M-10 -3H9A4 4 0 0 1 9 5H-7A2.600 2.600 0 0 1 -7 0H6', 0, '#DCE5F2', 2)), '0 0;-7 0;0 0', 1.8 + i * .3)).join('') + pie5('Fe_3O_4'),
+    () => R(24, 24, 112, 16, 2, '#D9472B', st('#5E1408', 1.6)) + R(66, 40, 28, 26, 0, '#8FA0B8', st('#47546A', 1.6)) + R(66, 40, 28, 12, 0, '#D9472B', st('#5E1408', 1.6)) + R(24, 66, 112, 14, 2, '#8FA0B8', st('#47546A', 1.6)) + mueve(R(0, 0, 26, 10, 3, '#F2D9A8', st('#7A5A08', 1.4)) + R(10, -14, 6, 14, 2, '#8A5A2A', st('#3A1E08', 1.2)), '40 14;96 14;40 14', 3) + pie5('Pb_3O_4'),
+    () => cris(80, 50, .95, '#5A4A48', '#1E1412') + pie5('Mn_3O_4')][k](), N[k]);
+  LAM.oxdoble.rejilla = 3;
+
+  LAM.lluviaac = N => {
+    const H = 280, nube = (x, y, k) => P(x, y, k, D('M-50 14C-66 14 -66 -8 -48 -8C-44 -28 -14 -30 -6 -16C6 -30 34 -24 34 -6C54 -8 56 14 38 14Z', '#7A86A8', '#4A5574', 2));
+    const est = P(382, 232, 1, R(-26, 6, 52, 10, 1, '#DDE3EE', st('#7A86A8', 1.4)) + R(-20, -2, 40, 9, 1, '#EEF2F8', st('#7A86A8', 1.4)) + D('M-14 -2C-18 -26 -14 -44 -8 -50H8C14 -44 18 -26 14 -2Z', '#EEF2F8', '#7A86A8', 1.6) + C(0, -62, 11, '#EEF2F8', st('#7A86A8', 1.6)) + D('M-8 -44l5 7l-6 6M6 -20l-5 6l6 5', 0, '#7A86A8', 1.4));
+    const arb = P(316, 246, 1, D('M-3 0V-44M-3 -20L-16 -36M-3 -28L10 -46M-3 -40L-10 -58', 0, '#8A6A48', 4) + [[-18, -38], [12, -48], [-10, -60]].map(q => E(q[0], q[1], 5, 3, '#B9A23A', st('#5E4A08', 1))).join(''));
+    const fab = P(24, 250, 1, R(0, -54, 92, 54, 0, '#4A5794', st(OS, 1.6)) + D('M0 -54L30 -76V-54L60 -76V-54L92 -76V-54', '#5E6EB0', OS, 1.6) + [10, 38, 66].map(q => R(q, -36, 16, 14, 1, '#FFE08A', st(OS, 1.2))).join('') + R(70, -116, 14, 62, 0, '#8A94B8', st(OS, 1.4)));
+    const hum = [0, 1, 2].map(i => mueve(C(0, 0, 11 + i * 3, '#9AA5C4', ' fill-opacity=".7"'), `${104 + i * 16} ${122 - i * 20};${116 + i * 16} ${112 - i * 20};${104 + i * 16} ${122 - i * 20}`, 3 + i * .4)).join('');
+    const gotas = nub(16, 9).map((q, i) => mueve(D('M0 0l-3 11', 0, '#A6E35A', 2.6), `${(270 + q[0] * 140).toFixed(0)} ${(112 + q[1] * 56).toFixed(0)};${(262 + q[0] * 140).toFixed(0)} ${(142 + q[1] * 56).toFixed(0)}`, .9 + (i % 4) * .15)).join('');
+    return lam(R(0, 250, 440, 30, 0, '#33507A') + gotas + hum + nube(332, 86, 1.35) + fab + arb + est + fo(332, 88, 'H_2SO_4  HNO_3', 15, '#10142A') + fo(168, 104, 'SO_2', 17, AM) + meF(190, 92, 244, 86, '#fff', 3) + L(N, 0, 66, 40, 104, 118) + L(N, 1, 330, 28, 330, 58) + L(N, 2, 230, 214, 306, 206), H, 'Cómo se forma la lluvia ácida');
+  };
+
+  LAM.puenteo = (N, _, k) => cel(k ? iob(28, 48, 17, 'Na', 'Na^{+}', 13) + iob(132, 48, 17, 'Na', 'Na^{+}', 13) + D('M52 20H46V76H52M108 20H114V76H108', 0, '#fff', 2.4) + enl(66, 48, 94, 48, 1, AM) + at(66, 48, 13, 'O', 'O', 13) + at(94, 48, 13, 'O', 'O', 13) + T(122, 24, '2−', 13, CE) + pie5('Na_2O_2')
+    : enl(62, 50, 98, 50, 1, AM) + enl(62, 50, 34, 74, 1) + enl(98, 50, 126, 26, 1) + sm(D('M80 38V62', 0, 'none') + E(80, 50, 9, 14, AM, ' fill-opacity=".35"'), '1;.3;1', 1.6) + at(60, 50, 17, 'O', 'O') + at(100, 50, 17, 'O', 'O') + at(33, 75, 10, 'H', 'H') + at(127, 25, 10, 'H', 'H') + pie5('H_2O_2'), N[k]);
+  LAM.puenteo.rejilla = 2;
+
+  // ===== Hidróxidos =====
+  LAM.formahid = N => {
+    const H = 232, y = 116, oh = (x, yy, m) => at(x, yy, 18, 'O', 'O', 16) + at(x + 22 * (m || 1), yy - 9, 10, 'H', 'H', 11);
+    return lam(iob(50, y, 23, 'M', 'Ca^{2+}', 16) + iob(94, y, 21, 'O', 'O^{2−}', 16) + T(134, y + 9, '+', 26) + mueve(agH(186, y - 12, 1.05), '0 0;0 -4;0 0', 2.4) + meF(232, y, 266, y, '#fff', 4) + iob(338, y, 23, 'M', 'Ca^{2+}', 16) + mueve(oh(296, y + 6, -1), '0 0;0 -4;0 0', 2.2) + mueve(oh(382, y + 6), '0 0;0 -4;0 0', 2.6) + fo(72, 172, 'CaO', 20, AM) + fo(186, 172, 'H_2O', 20, CE) + fo(338, 172, 'Ca(OH)_2', 20, SI) +
+      L(N, 0, 72, 40, 72, y - 22) + L(N, 1, 186, 212, 186, 180) + L(N, 2, 338, 40, 338, y - 24), H, 'Formación del hidróxido de calcio');
+  };
+
+  const cinta = (x, y, c) => R(x - 9, y - 46, 18, 52, 2, '#F2E6D0', st('#8A7A58', 1.4)) + R(x - 9, y + 6, 18, 26, 2, c, st(OS, 1.2));
+  const mtz = (x, y, k, c) => P(x, y, k, D('M-9 -46V-20L-30 18C-34 26 -30 32 -22 32H22C30 32 34 26 30 18L9 -20V-46', 'rgba(200,225,255,.14)', '#9FC0EA', 2.6) + D('M-20 3L-28 18C-31 25 -28 29 -22 29H22C28 29 31 25 28 18L20 3Z', c) + D('M-13 -46H13', 0, '#9FC0EA', 4));
+  tiraF('propbase', () => [
+    esc3('Tacto jabonoso', R(66, 62, 96, 38, 13, '#FFC6DE', st('#7A1646', 2)) + R(80, 72, 68, 18, 8, 'none', st('#C9608E', 1.6)) + [[58, 48, 9], [84, 36, 13], [120, 44, 9], [150, 32, 14], [176, 54, 10]].map((q, i) => mueve(C(q[0], q[1], q[2], '#BFE8FF', ' fill-opacity=".35"' + st('#CDEBFF', 1.4)), '0 0;0 -7;0 0', 2 + i * .3)).join('')),
+    esc3('Papel tornasol en una base', vaso(120, 118, 90, 62, '#7FB8E8', .6) + mueve(cinta(120, 66, '#2F62E8'), '0 0;0 5;0 0', 2.4) + T(196, 74, 'azul', 18, CE)),
+    esc3('Fenolftaleína en una base', mtz(110, 76, 1.05, '#E0218A') + mueve(C(0, 0, 4, '#F5D6E6'), '110 8;110 60', 1.4) + T(188, 82, 'rojo', 17, RS) + T(188, 100, 'grosella', 17, RS)),
+    esc3('Neutraliza un ácido', iob(44, 62, 20, 'H', 'H^{+}', 17) + T(78, 70, '+', 24) + iob(112, 62, 24, 'O', 'OH^{−}', 16) + meF(142, 62, 166, 62, '#fff', 3.4) + mueve(agH(194, 54, 1), '0 0;0 -4;0 0', 2.2) + T(194, 114, 'agua', 17, CE))]);
+
+  LAM.basescasa = (N, _, k) => cel([
+    () => btl(56, 50, .86, '#C9E4FF', 'NaOH', 13) + D('M96 24H120Q134 24 134 38V56Q134 66 124 66Q114 66 114 74V84', 0, '#8FA0B8', 11) + D('M96 24H120Q134 24 134 38V56Q134 66 124 66Q114 66 114 74V84', 0, '#C9D3E2', 6) + pie5('NaOH'),
+    () => btl(56, 50, .86, '#FFE0B8', 'KOH', 14) + P(116, 58, .9, R(-16, -14, 32, 40, 6, '#8BE0C8', st('#1E6A56', 1.6)) + D('M0 -14V-26M-10 -26H8', 0, '#1E6A56', 4)) + [[108, 22, 6], [126, 14, 8]].map((q, i) => mueve(C(q[0], q[1], q[2], '#BFE8FF', ' fill-opacity=".35"' + st('#CDEBFF', 1.2)), '0 0;0 -5;0 0', 2 + i * .4)).join('') + pie5('KOH'),
+    () => R(16, 18, 128, 66, 0, '#B98A62', st('#5E3A1E', 1.6)) + R(16, 18, 76, 66, 0, '#F7F9FC') + D('M92 18V84', 0, '#fff', 2) + G('translate(92 46) rotate(12)', R(-13, -6, 26, 16, 2, '#F2D9A8', st('#7A5A08', 1.3)) + R(-4, -30, 8, 24, 3, '#8A5A2A', st('#3A1E08', 1.3))) + pie5('Ca(OH)_2'),
+    () => btl(62, 50, .86, '#3E7BE0', 'Mg(OH)_2', 10.500) + P(118, 62, 1, D('M-16 -18H16L12 18H-12Z', 'rgba(255,255,255,.2)', '#9FC0EA', 1.8) + D('M-14 -6H14L11.500 16H-11.500Z', '#fff')) + pie5('Mg(OH)_2')][k](), N[k]);
+  LAM.basescasa.rejilla = 4;
+
+  // ===== Ácidos =====
+  tiraF('propacid', () => [
+    esc3('Sabor agrio', E(84, 70, 40, 30, '#FFE14A', st('#8A6A00', 2)) + D('M122 62Q136 62 132 72Q128 80 120 78', '#FFE14A', '#8A6A00', 2) + C(168, 74, 28, '#FFF3A6', st('#C9A21A', 5)) + [0, 1, 2, 3, 4, 5].map(i => G(`translate(168 74) rotate(${i * 60})`, D('M0 -3L-7 -20Q0 -26 7 -20Z', '#FFE14A', '#C9A21A', 1))).join('') + D('M62 58Q72 46 88 46', 0, '#FFF7C8', 3)),
+    esc3('Papel tornasol en un ácido', vaso(120, 118, 90, 62, '#9FD0E8', .6) + mueve(cinta(120, 66, '#E8392E'), '0 0;0 5;0 0', 2.4) + T(196, 74, 'rojo', 18, '#FF9A90')),
+    esc3('Corroe un metal', vaso(112, 120, 116, 78, 'url(#qAg)', .72) + D('M78 114V96L92 90L100 98L112 88L124 97L138 91L146 100V114Z', '#9FB0C6', '#47546A', 1.6) + [[88, 84], [104, 72], [122, 80], [138, 74], [112, 56]].map((q, i) => mueve(C(q[0], q[1], 5, '#DFF3FF', ' fill-opacity=".5"' + st('#fff', 1.2)), '0 0;0 -12;0 0', 1.6 + i * .2)).join('') + fo(200, 60, 'H_2', 22, AM)),
+    esc3('Conduce la electricidad', circ(120, iob(96, 94, 9, 'H', 'H^{+}', 9) + iob(120, 102, 10, 'Cl', 'Cl^{−}', 9), 1))]);
+
+  LAM.gasagua = (N, _, k) => cel(k ? vaso(80, 88, 100, 74, 0, .78) + [[50, 50, 0], [84, 42, 1], [108, 62, 0], [66, 72, 1], [96, 74, 1], [44, 70, 0]].map((p, i) => vib(p[2] ? iob(p[0], p[1], 11, 'Cl', 'Cl^{−}', 10) : iob(p[0], p[1], 8, 'H', 'H^{+}', 9), 1.8, i)).join('') + pie5('HCl (ac)', SI)
+    : R(30, 14, 100, 72, 9, 'rgba(200,225,255,.08)', st('#9FC0EA', 2.4)) + [[52, 34], [100, 32], [72, 60], [112, 66]].map((p, i) => vib(at(p[0] - 11, p[1], 7, 'H', 'H', 8) + at(p[0] + 4, p[1], 11, 'Cl', 'Cl', 10), 2.6, i)).join('') + pie5('HCl (g)'), N[k]);
+  LAM.gasagua.rejilla = 2;
+
+  LAM.formaoxac = N => {
+    const H = 236, y = 108, so = (x, h) => (h ? [[-30, -26, 1], [30, -26, 1], [-30, 26, 2], [30, 26, 2]] : [[0, -36, 2], [-32, 22, 2], [32, 22, 2]]).map((q, i) => enl(x, y, x + q[0], y + q[1], q[2]) + (h && i < 2 ? enl(x + q[0], y + q[1], x + q[0] * 1.72, y + q[1] * .9, 1) + at(x + q[0] * 1.75, y + q[1] * .9, 9, 'H', 'H', 10) : '') + at(x + q[0], y + q[1], 14, 'O', 'O', 14)).join('') + at(x, y, 19, 'S', 'S', 18);
+    return lam(so(70) + T(132, y + 9, '+', 26) + mueve(agH(184, y - 10, 1), '0 0;0 -4;0 0', 2.4) + meF(226, y, 260, y, '#fff', 4) + so(336, 1) + fo(70, 172, 'SO_3', 20, NJ) + fo(184, 172, 'H_2O', 20, CE) + fo(336, 172, 'H_2SO_4', 20, SI) +
+      L(N, 0, 70, 30, 70, y - 50) + L(N, 1, 184, 214, 184, 180) + L(N, 2, 336, 30, 336, y - 22), H, 'Formación del ácido sulfúrico');
+  };
+
+  LAM.polihidrata = (N, _, k) => cel(fo(34, 52, 'P_2O_5', 20, NJ) + T(66, 53, '+', 20) + Array.from({ length: k + 1 }, (_, i) => mueve(agua(0, 0, 1.05), k > 1 ? ['98 34;98 30;98 34', '134 34;134 30;134 34', '116 64;116 60;116 64'][i] : `${(k ? 94 : 112) + i * 36} 46;${(k ? 94 : 112) + i * 36} 42;${(k ? 94 : 112) + i * 36} 46`, 2 + i * .3)).join('') + pie5(['HPO_3', 'H_4P_2O_7', 'H_3PO_4'][k], SI), N[k]);
   LAM.polihidrata.rejilla = 3;
 
-  LAM.sales4 = (N, _, k) => { const f = ['NaCl', 'K_2SO_4', 'NaHCO_3', 'CuSO_4·5H_2O'][k], c = ['#fff', '#FFE58A', '#DCE6FF', '#2F8FFF'][k], o = ['#7F8FCB', '#8A6A00', '#6A7AA8', '#0B3A8E'][k]; return cel(D('M50 84L42 48L66 18L98 14L120 44L112 84Z', c, o, 2.4) + D('M66 18L78 50L42 48M78 50L120 44M78 50L84 84', 0, o, 1.8) + sm(D('M100 24l3 7l7 3l-7 3l-3 7l-3 -7l-7 -3l7 -3Z', '#fff'), '1;.1;1', 1.7) + (k === 3 ? agua(26, 30, .8) + agua(136, 26, .8) + agua(138, 72, .8) : '') + fx(80, 104, f, 15, '#FFC93C'), N[k]); };
-  LAM.sales4.rejilla = 4;
+  LAM.poliac = (N, _, k) => { const e = ['S', 'X', 'Cl'][k], t = ['S', 'Cr', 'Cl'][k], x = k > 1 ? [26, 62, 98, 134] : [50, 110]; return cel(x.slice(1).map((q, i) => enl(x[i], 46, q, 46, 1)).join('') + x.slice(1).map((q, i) => at((x[i] + q) / 2, 46, k > 1 ? 7 : 12, 'O', k > 1 ? '' : 'O', 13)).join('') + x.map((q, i) => (k > 1 ? [[0, -26], [0, 26]] : [[0, -30], [0, 30], [i ? 32 : -32, 0]]).map(v => enl(q, 46, q + v[0], 46 + v[1], 1) + at(q + v[0], 46 + v[1], 8, 'O')).join('') + at(q, 46, k > 1 ? 13 : 17, e, t, k > 1 ? 12 : 15)).join('') + pie5(['H_2S_2O_7', 'H_2Cr_2O_7', 'H_2Cl_4O_{11}'][k]), N[k]); };
+  LAM.poliac.rejilla = 3;
 
-  LAM.productosq = (N, _, k) => {
-    const c = ['#E9EEF8', '#DCE6FF', '#FFF3A6', '#CFE8FF', '#F2E6D0', '#FFC6DE', '#FFE0B8', '#C9F0E0'][k], f = ['CaO', 'Ca(OH)_2', 'NaClO', 'NaHCO_3', 'CaCO_3', 'NaOH', 'Mg(OH)_2', 'H_2SO_4'][k];
-    const bolsa = D('M44 24C60 16 100 16 116 24L122 86C100 92 60 92 38 86Z', c, '#3A4A6E', 2.4) + D('M46 30C66 24 94 24 114 30', 0, '#3A4A6E', 1.8, ' stroke-dasharray="4 4"'), bot = D('M66 12H94V24L108 36V84Q108 90 102 90H58Q52 90 52 84V36L66 24Z', c, '#3A4A6E', 2.4) + R(64, 8, 32, 9, 3, '#E2384A', st('#5E0A16', 1.6)), roca = D('M34 84L48 44L78 24L112 36L128 84Z', c, '#7A6A4A', 2.4) + D('M48 44L70 58L78 24M70 58L62 84M70 58L104 60L112 36M104 60L108 84', 0, '#B9A888', 2);
-    return cel([bolsa, bolsa, bot, bolsa, roca, bolsa, bot, bot][k] + (k === 4 ? '' : R(56, 44, 48, 26, 5, '#fff', st('#3A4A6E', 1.4))) + (k === 4 ? fx(80, 104, f, 15, '#FFC93C') : fx(80, 61, f, f.length > 7 ? 10 : 12, '#1B2A4A')), N[k]);
+  LAM.tioac = (N, _, k) => { const q = [[[-34, 0], [34, 0]], [[0, -30], [34, 0], [0, 30], [-34, 0]], [[0, -30], [-32, 20], [32, 20]]][k], n = [1, 2, 3][k]; return cel(q.map((v, i) => { const s = k === 0 ? i === 1 : k === 1 ? i < 2 : true; return enl(80, 48, 80 + v[0], 48 + v[1], 1) + (s ? sm(C(80 + v[0], 48 + v[1], 14.5, 'none', st(AM, 2.4)), '1;.3;1', 1.6) : '') + at(80 + v[0], 48 + v[1], 11, s ? 'S' : 'O', s ? 'S' : 'O', 12); }).join('') + at(80, 48, 16, ['Cl', 'S', 'C'][k], ['Cl', 'S', 'C'][k], 14) + pie5(['HClOS', 'H_2S_3O_2', 'H_2CS_3'][k]), N[k]); };
+  LAM.tioac.rejilla = 3;
+
+  // ===== Iones y sales =====
+  LAM.cationanion = (N, _, k) => cel(k ? capas(54, 50, '17+', [2, 8, 8], [14, 25, 37], ['#8FA3D9', '#8FA3D9', CE], 4) + meF(136, 26, 100, 40, AM, 2.4) + mueve(ele(0, 0, 5), '136 26;104 38;136 26', 2.4) + fo(126, 74, 'Cl^{1−}', 24, CE) + T(126, 95, 'gana 1 e⁻', 12, GR)
+    : capas(50, 50, '12+', [2, 8], [16, 30], ['#8FA3D9', NJ], 4) + [0, 1].map(i => meF(86, 38 - i * 14, 116, 28 - i * 14, AM, 2.4) + mueve(ele(0, 0, 5), `${86} ${38 - i * 14};118 ${27 - i * 14};86 ${38 - i * 14}`, 2.4 + i * .3)).join('') + fo(122, 74, 'Mg^{2+}', 24, NJ) + T(122, 95, 'pierde 2 e⁻', 12, GR), N[k]);
+  LAM.cationanion.rejilla = 2;
+
+  LAM.neutral = N => {
+    const H = 300, g = (x, y, r, e, t, z, i) => vib(iob(x, y, r, e, t, z), 1.6, i);
+    return lam(vaso(92, 136, 112, 84, '#4A3A8E', .72) + vaso(348, 136, 112, 84, '#1E5A7E', .72) + g(68, 104, 13, 'H', 'H^{+}', 13, 1) + g(112, 110, 17, 'Cl', 'Cl^{−}', 14, 2) + g(326, 106, 15, 'Na', 'Na^{+}', 13, 3) + g(372, 108, 16, 'O', 'OH^{−}', 12, 4) + fo(92, 160, 'HCl', 18, RS) + fo(348, 160, 'NaOH', 18, CE) + meF(126, 172, 164, 206, '#8FA3D9', 4) + meF(314, 172, 276, 206, '#8FA3D9', 4) + vaso(220, 282, 150, 100, 0, .74) + g(178, 240, 15, 'Na', 'Na^{+}', 13, 5) + g(206, 256, 17, 'Cl', 'Cl^{−}', 14, 6) + vib(agH(256, 236, .8), 1.6, 2) +
+      L(N, 0, 92, 30, 74, 92) + L(N, 1, 348, 30, 370, 92) + L(N, 2, 376, 216, 268, 236) + L(N, 3, 62, 226, 164, 240), H, 'Neutralización del ácido clorhídrico con hidróxido de sodio');
   };
-  LAM.productosq.rejilla = 4;
+
+  LAM.clasesal = (N, _, k) => cel([
+    () => iob(80, 46, 26, 'S', 'SO_4^{2−}', 17) + iob(32, 46, 17, 'Na', 'Na^{+}', 14) + iob(128, 46, 17, 'Na', 'Na^{+}', 14) + pie5('Na_2SO_4'),
+    () => iob(48, 46, 19, 'Na', 'Na^{+}', 15) + at(100, 46, 26, 'C') + fo(105, 52, 'CO_3^{2−}', 15, '#fff') + sm(C(74, 30, 13.5, 'none', st(AM, 2.4)), '1;.3;1', 1.6) + at(74, 30, 10, 'H', 'H', 12) + pie5(`Na[${AM}|H]CO_3`, '#fff'),
+    () => iob(80, 46, 21, 'M', 'Mg^{2+}', 15) + iob(34, 46, 19, 'O', 'OH^{−}', 13) + sm(C(34, 46, 22.5, 'none', st(AM, 2.4)), '1;.3;1', 1.6) + iob(126, 46, 20, 'Cl', 'Cl^{−}', 15) + pie5(`Mg[${AM}|(OH)]Cl`, '#fff'),
+    () => iob(26, 46, 17, 'M', 'Ca^{2+}', 13) + iob(62, 46, 19, 'C', 'CO_3^{2−}', 12.500) + iob(98, 46, 16, 'Cu', 'Mg^{2+}', 12) + iob(134, 46, 19, 'C', 'CO_3^{2−}', 12.500) + pie5(`[${AM}|CaMg](CO_3)_2`, '#fff'),
+    () => P(80, 80, 1.3, D('M-40 0Q0 -58 40 0Z', '#F4F7FB', '#AEB9D6', 1.6) + nub(20, 6).map(q => C((-20 + q[0] * 40).toFixed(1), (-7 - q[1] * 12).toFixed(1), 1.6, '#C3CEE2')).join('')) + pie5('CuSO_4'),
+    () => cris(80, 48, .95, '#2F8FFF', '#0B3A8E') + mueve(agua(24, 30, 1), '0 0;0 -4;0 0', 2) + mueve(agua(136, 34, 1), '0 0;0 -4;0 0', 2.4) + mueve(agua(28, 72, 1), '0 0;0 -4;0 0', 2.7) + pie5('CuSO_4·5H_2O', CE)][k](), N[k]);
+  LAM.clasesal.rejilla = 3;
+
+  LAM.salescasa = (N, _, k) => cel([
+    () => btl(80, 50, .88, '#FFF3A6', 'NaClO', 12) + pie5('NaClO'),
+    () => bol(56, 50, .86, '#DCE6FF', 'NaHCO_3', 11) + P(122, 60, 1, D('M-20 18V-2Q-24 -22 -8 -20Q0 -32 10 -20Q24 -20 20 -2V18Z', '#D99A4A', '#6E3E0E', 1.6) + D('M-8 -8L-4 4M2 -10L6 2', 0, '#F2CF92', 2.4)) + pie5('NaHCO_3'),
+    () => R(46, 16, 68, 10, 1, '#F2E6D0', st('#8A7A58', 1.6)) + R(54, 26, 52, 50, 0, '#F7F0E2', st('#8A7A58', 1.6)) + D('M64 26V76M74 26V76M86 26V76M96 26V76', 0, '#C9BC9C', 1.6) + R(44, 76, 72, 9, 1, '#F2E6D0', st('#8A7A58', 1.6)) + D('M58 34Q70 44 66 58M92 40Q100 52 90 66', 0, '#A89A78', 1.2) + pie5('CaCO_3'),
+    () => D('M40 20H70V58Q72 66 84 66H112Q126 66 126 76V84H50Q40 84 40 74Z', '#F7F9FC', '#8794AE', 1.8) + [28, 40, 52].map(y => D(`M40 ${y}Q55 ${y + 6} 70 ${y - 2}`, 0, '#C3CEE2', 1.6)).join('') + D('M86 66Q82 76 88 84M104 66Q100 76 106 84', 0, '#C3CEE2', 1.6) + D('M126 74q9 -2 9 4t-9 6', '#E8B48A', '#8A5A3A', 1.4) + pie5('CaSO_4·2H_2O')][k](), N[k]);
+  LAM.salescasa.rejilla = 4;
+
+  // ===== Ejemplos resueltos =====
+  const ASP = {   // izquierda, su carga, derecha, su carga, subíndices que recibe cada uno, fórmula, respuesta, ancho
+    PbH: ['Pb', '4+', 'H', '1−', '1', '4', `Pb[${CE}|]H[${AM}|_4]`, 'hidruro plúmbico', 170],
+    FeO: ['Fe', '3+', 'O', '2−', '2', '3', `Fe[${CE}|_2]O[${AM}|_3]`, 'óxido férrico', 140],
+    NO: ['N', '5+', 'O', '2−', '2', '5', `N[${CE}|_2]O[${AM}|_5]`, 'anhídrido nítrico', 170],
+    FeOH: ['Fe', '3+', 'OH', '1−', '1', '3', `Fe(OH)[${AM}|_3]`, 'hidróxido férrico', 170],
+    AlSO: ['Al', '3+', 'SO_4', '2−', '2', '3', `Al[${CE}|_2](SO_4)[${AM}|_3]`, 'sulfato de aluminio', 186]
+  };
+  LAM.ejaspa = a => {
+    const q = ASP[a] || ASP.FeO, g = q[2].length > 1, gx = g ? 236 : 230, w = q[2] === 'SO_4' ? 34 : g ? 28 : 15;
+    return cel(fo(92, 76, q[0], 42, VI) + fo(gx, 76, q[2], g ? 38 : 42, '#FF9A90') +
+      capa(1, T(134, 36, q[1], 23, AM) + T(gx + w + 18, 36, q[3], 23, CE)) +
+      capa(2, D(`M140 46C156 104 ${gx - 60} 82 ${gx + w + 2} 100M${gx + w + 20} 46C${gx + w + 32} 116 190 84 136 100`, 0, '#8FA3D9', 2.6, ' stroke-dasharray="5 5"') + sm(T(gx + w + 14, 108, q[5], 24, AM) + T(126, 108, q[4], 24, CE), '1;.45;1', 1.6)) +
+      capa(3, meF(160, 116, 160, 134, '#8FA3D9', 3.4) + fo(160, 172, q[6], 38)) +
+      capa(4, past(160, 211, q[7], q[8], 17)), 'Regla del aspa', 320, 236);
+  };
+
+  LAM.ejestado = a => {
+    const s = a === 'S', X = s ? [104, 216] : [58, 160, 262], F = s ? ['S', 'O_4'] : ['K_2', 'Cr_2', 'O_7'], E0 = s ? ['x', '−2'] : ['+1', 'x', '−2'], M = s ? ['x', '4(−2) = −8'] : ['2(+1) = +2', '2x', '7(−2) = −14'];
+    return cel(X.map((x, i) => R(x - 40, 46, 80, 50, 9, '#1A2250', st('#8FA3D9', 2)) + fo(x, 82, F[i], 32, E0[i] === 'x' ? VI : '#fff')).join('') + (s ? T(282, 52, '2−', 20, NJ) : '') +
+      capa(1, X.map((x, i) => E0[i] === 'x' ? T(x, 32, '?', 24, VI) : T(x, 32, E0[i], 22, CE)).join('')) +
+      capa(2, X.map((x, i) => T(x, 122, M[i], 17, AM)).join('')) +
+      capa(3, T(160, 160, s ? 'x − 8 = −2' : '2 + 2x − 14 = 0', 22, SI)) +
+      capa(4, past(160, 194, s ? 'S = +6' : 'Cr = +6', 110, 19) + sm(R(X[s ? 0 : 1] - 44, 42, 88, 58, 11, 'none', st(SI, 3.6)), '1;.35;1', 1.6)), 'Cálculo del estado de oxidación', 320, 218);
+  };
+
+  LAM.ejescala = () => {
+    const X = [44, 121, 198, 275], h = [36, 66, 96, 126], n = ['+1', '+3', '+5', '+7'], u = ['hipo-…-oso', '-oso', '-ico', 'per-…-ico'];
+    return cel(X.map((x, i) => R(x - 32, 176 - h[i], 64, h[i], 6, '#26306A', st('#8FA3D9', 2))).join('') + T(160, 24, 'Cl', 28, '#CFF7A6') +
+      capa(1, X.map((x, i) => T(x, 168, n[i], 22, CE)).join('')) +
+      capa(2, X.map((x, i) => T(x, 168 - h[i], u[i], 13, AM)).join('')) +
+      capa(3, sm(R(X[2] - 36, 76, 72, 104, 9, 'none', st(SI, 4)), '1;.35;1', 1.6)) +
+      capa(4, past(198, 204, 'clórico', 100, 18)), 'Los cuatro estados del cloro', 320, 228);
+  };
+
+  LAM.ejperox = () => cel(fo(92, 70, 'Ca', 40, VI) + fo(230, 70, 'O_2', 40, '#FF9A90') +
+    capa(1, T(132, 34, '2+', 22, AM) + T(270, 34, '2−', 22, CE) + R(196, 32, 60, 52, 9, 'none', st(CE, 2.4) + ' stroke-dasharray="5 4"')) +
+    capa(2, D('M134 42C150 96 210 82 262 92M276 42C290 112 190 84 132 92', 0, '#8FA3D9', 2.4, ' stroke-dasharray="5 5"') + fo(160, 134, `Ca[${CE}|_2](O_2)[${AM}|_2]`, 34)) +
+    capa(3, sm(D('M138 146L151 130M203 146L216 130', 0, NO, 4), '1;.4;1', 1.6) + T(262, 134, '÷ 2', 20, SI)) +
+    capa(4, fo(160, 178, 'CaO_2', 32, SI) + past(160, 218, 'peróxido de calcio', 176, 16)), 'Peróxido de calcio', 320, 240);
+
+  LAM.ejoxacido = () => cel(T(160, 26, 'ácido nítrico', 18, GR) + [70, 160, 250].map((x, i) => R(x - 36, 44, 72, 64, 10, '#1A2250', st('#8FA3D9', 2)) + T(x, 88, ['H', 'N', 'O'][i], 36, ['#fff', '#A9C1FF', '#FF9A90'][i])).join('') +
+    capa(1, T(160, 130, 'n = +5', 18, CE)) + capa(2, T(70, 130, 'impar: 1 H', 15, AM)) +
+    capa(3, T(250, 130, '(5 + 1) ÷ 2', 15, SI) + T(273, 98, '3', 20, SI)) +
+    capa(4, fo(160, 174, 'HNO_3', 34, SI) + past(160, 215, 'ácido nítrico', 136, 17)), 'Fórmula del ácido nítrico', 320, 238);
+
+  LAM.ejpiro = () => cel(T(160, 26, 'ácido pirofosfórico', 18, GR) +
+    capa(1, R(24, 42, 104, 58, 10, '#1A2250', st(CE, 2.4)) + fo(76, 80, 'P_2O_5', 28, CE)) +
+    capa(2, T(148, 80, '+', 26) + mueve(agua(196, 66, 1.5), '0 0;0 -4;0 0', 2.2) + mueve(agua(258, 66, 1.5), '0 0;0 -4;0 0', 2.6) + fo(227, 112, '2H_2O', 20, AM)) +
+    capa(3, [['H', '4', 62], ['P', '2', 160], ['O', '5 + 2 = 7', 258]].map(q => T(q[2], 142, q[0] + ': ' + q[1], 18, SI)).join('')) +
+    capa(4, fo(160, 180, 'H_4P_2O_7', 32, SI) + past(160, 219, 'pirofosfórico', 142, 16)), 'Fórmula del ácido pirofosfórico', 320, 242);
+
+  LAM.ejanion = () => { const x = 150, y = 78, o = [[-30, -26], [30, -26], [-30, 26], [30, 26]]; return cel(o.map(q => enl(x, y, x + q[0], y + q[1], 1) + at(x + q[0], y + q[1], 15, 'O', 'O', 15)).join('') + at(x, y, 20, 'S', 'S', 19) +
+    capa(1, fo(38, 84, `[${AM}|H_2]SO_4`, 19, CE)) +
+    capa(2, [[-1, 66], [1, 66]].map((q, i) => mueve(iob(0, 0, 13, 'H', 'H^{+}', 13), `${i ? 258 : 292} ${i ? 118 : 118};${i ? 264 : 298} 110;${i ? 258 : 292} 118`, 2 + i * .3)).join('') + T(276, 148, 'salen 2', 14, AM)) +
+    capa(3, D('M218 24H226V132H218M82 24H74V132H82', 0, '#8FA3D9', 2) + sm(T(244, 40, '2−', 26, NJ), '1;.4;1', 1.6)) +
+    capa(4, T(160, 164, 'sulfúr-ico  →  sulf-ato', 18, AM)) +
+    capa(5, past(160, 196, 'ion sulfato', 126, 18)), 'Del ácido sulfúrico al ion sulfato', 320, 220); };
+
+  LAM.ejneutra = () => cel(fo(82, 34, `[${AM}|H_2]CO_3`, 26) + T(160, 34, '+', 24) + fo(240, 34, `Ca[${AM}|(OH)_2]`, 26) +
+    capa(1, R(18, 8, 122, 40, 9, 'none', st(CE, 2.4)) + R(180, 8, 122, 40, 9, 'none', st(CE, 2.4))) +
+    capa(2, [58, 98].map((x, i) => iob(x, 78, 13, 'H', 'H^{+}', 13) + iob(x + 32 + 0, 78, 0.1, 'H', '', 1)).join('') + [218, 258].map(x => iob(x, 78, 16, 'O', 'OH^{−}', 12)).join('') + meF(124, 78, 144, 78, AM, 2.8) + meF(194, 78, 178, 78, AM, 2.8) + fo(161, 116, '2H_2O', 21, AM)) +
+    capa(3, iob(116, 154, 22, 'M', 'Ca^{2+}', 16) + iob(204, 154, 25, 'C', 'CO_3^{2−}', 16) + meF(142, 154, 152, 154, SI, 2.6) + meF(176, 154, 168, 154, SI, 2.6)) +
+    capa(4, past(160, 206, 'CaCO₃ + 2 H₂O', 160, 18)), 'Neutralización del ácido carbónico con hidróxido de calcio', 320, 230);
 })();
