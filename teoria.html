@@ -1455,7 +1455,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       if (an) c.style.gridTemplateColumns = '';
       if (innerWidth < 700) return;
       var r = svg.getBoundingClientRect(), l = letraMin(c), dos = columnas(c) > 1, borde = c.querySelector('.fig').offsetWidth - r.width, k = 1;
-      if (r.height > ALTO) k = Math.max(ALTO / r.height, LETRA / l);
+      if (r.height > ALTO) k = Math.max(ALTO / r.height, 10 / l);
       else if (an && dos && l < 8.5) k = Math.min(8.5 / l, (c.clientWidth * .62 - borde) / r.width, 500 / r.height);
       if (k > .97 && k < 1.03 || k > 1 && !an) return;
       if (dos) c.style.gridTemplateColumns = Math.ceil(r.width * k + borde) + 'px minmax(0,1fr)';
