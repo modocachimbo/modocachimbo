@@ -1387,6 +1387,7 @@
   {
     "num": "06",
     "name": "El Estado Peruano",
+    "teoria": "ciu-estado-peruano",
     "questions": [
       {
         "text": "Perú es un Estado:",
