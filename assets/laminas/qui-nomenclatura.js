@@ -74,7 +74,7 @@
       D('M220 90H362M220 192H362', 0, '#5E6E9E', 2, ' stroke-dasharray="4 5"') + L(N, 0, 220, 90, 94, 90) + L(N, 1, 220, 192, 94, 192) + L(N, 2, 220, 288, 142, 302), H, d);
   };
   LAM.mapafunc = N => mapaF(N, [['METAL', 'Ca', VI], ['NO METAL', 'S', SI], ['ÓXIDO BÁSICO', 'CaO', AM], ['ÓXIDO ÁCIDO', 'SO_3', NJ], ['HIDRÓXIDO', 'Ca(OH)_2', CE], ['ÁCIDO OXÁCIDO', 'H_2SO_4', RS], ['SAL OXISAL + AGUA', 'CaSO_4 + 2H_2O', '#fff']], at(0, 0, 8, 'O'), 'Funciones que se forman con oxígeno');
-  LAM.mapahid = N => mapaF(N, [['METAL', 'Na', VI], ['NO METAL', 'Cl', SI], ['HIDRURO METÁLICO', 'NaH', AM], ['HIDRURO NO METÁLICO', 'HCl (g)', NJ], ['HIDRÓXIDO', 'NaOH', CE], ['ÁCIDO HIDRÁCIDO', 'HCl (ac)', RS], ['SAL HALOIDEA + AGUA', 'NaCl + H_2O', '#fff']], at(0, 0, 8, 'H'), 'Funciones que se forman con hidrógeno');
+  LAM.mapahid = N => mapaF(N, [['METAL', 'Na', VI], ['NO METAL', 'Cl', SI], ['HIDRURO METÁLICO', 'NaH', AM], ['HIDRURO NO METÁLICO', 'HCl (g)', NJ], ['HIDRÓXIDO', 'NaOH + H_2', CE], ['ÁCIDO HIDRÁCIDO', 'HCl (ac)', RS], ['SAL HALOIDEA + AGUA', 'NaCl + H_2O', '#fff']], at(0, 0, 8, 'H'), 'Funciones que se forman con hidrógeno');
 
   LAM.cuantosel = (N, _, k) => cel([
     () => at(58, 46, 22, 'M', 'Ca', 17) + at(102, 46, 22, 'O', 'O', 18) + pie5('CaO'),
