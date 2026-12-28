@@ -194,6 +194,40 @@
       ver(4 + d, sm(R(px - 7, py - 7, A + 13, A + 13, 5, '#fff', st('#FF5F6E', 3)), '1;.7;1', 1.4) + T(px + A / 2 - .8, py + A / 2 + 5, a, 18, '#10142A'))), 'Ubicación de ' + a + ' en la tabla periódica', W, H + d * 32);
   };
 
+  // Los demás ejemplos resueltos con capas: el penúltimo paso va en amarillo y el último en verde, como sus números
+  const capa = (n, h) => `<g class="oculto" data-ver="${n}">${h}</g>`, YA = '#FFC93C';
+  LAM.ejtriada = () => {
+    const X = [58, 160, 262], caj = (x, t, c, r) => R(x - 34, 110, 68, 30, 9, '#1A2250', st(c, 2.4) + (r || '')) + T(x, 131, t, 19, '#fff');
+    return cel(at(X[0], 58, 25, 'Cl', 'Cl', 20) + at(X[1], 58, 32, 'P', 'Br', 24) + at(X[2], 58, 38, 'Y', 'I', 28) + X.map((x, i) => caj(x, i === 1 ? '?' : '', '#8FA3D9')).join('') +
+      capa(1, sm(C(X[0], 58, 31, 'none', st(YA, 3)) + C(X[2], 58, 44, 'none', st(YA, 3)), '1;.4;1', 1.8) + caj(X[0], '35,5', YA) + caj(X[2], '127', YA)) +
+      capa(2, D(`M${X[0]} 142V172H${X[1] - 6}M${X[2]} 142V172H${X[1] + 6}`, 0, SI, 2.8) + meF(X[1], 174, X[1], 146, SI, 4) + T(160, 202, '(35,5 + 127) ÷ 2', 18, SI)) +
+      capa(3, R(X[1] - 38, 106, 76, 38, 10, SI) + sm(R(X[1] - 42, 102, 84, 46, 13, 'none', st(SI, 2)), '1;.2;1', 1.6) + T(X[1], 132, '81,25', 21, '#10142A')), 'Tríada de cloro, bromo y yodo', 320, 218);
+  };
+  LAM.ejradio = () => {
+    const d = [['S', '2−', 16, 'S', 60], ['Ar', '', 18, 'X', 160], ['Ca', '2+', 20, 'P', 260]], o = [[2, 60, 18], [1, 150, 27], [0, 252, 35]], nom = (x, y, q, z) => ion(x, y, q[0], q[1], z, '#10142A');
+    return cel(d.map(q => at(q[4], 34, 24, q[3]) + nom(q[4], 40, q, 19) + T(q[4], 76, q[2] + ' p⁺', 15, '#fff')).join('') +
+      capa(1, d.map(q => R(q[4] - 28, 84, 56, 24, 8, YA) + T(q[4], 101, '18 e⁻', 16, '#10142A')).join('')) +
+      capa(2, meF(36, 124, 286, 124, SI, 4.5) + T(160, 144, 'más protones, menor radio', 16, SI)) +
+      capa(3, o.map(p => { const q = d[p[0]]; return at(p[1], 190, p[2], q[3]) + nom(p[1], 196, q, p[2] < 20 ? 14 : 19); }).join('') + T(100, 197, '<', 26, '#fff') + T(198, 197, '<', 26, '#fff')), 'Iones con 18 electrones ordenados por radio', 320, 234);
+  };
+  LAM.ejionizacion = () => {
+    const v = [738, 1451, 7733], X = [40, 98, 156], B = 194, h = v.map(q => q / 7733 * 138), bar = (i, c) => R(X[i] - 20, (B - h[i]).toFixed(1), 40, h[i].toFixed(1), 3, c);
+    return cel(D('M12 194H186', 0, '#8FA3D9', 2.4) + v.map((q, i) => bar(i, '#6F7FC4') + T(X[i], B - h[i] - 8, q, 16, '#fff') + T(X[i], 213, (i + 1) + '.ª', 16, '#fff')).join('') +
+      capa(1, D('M40 150Q68 126 94 140', 0, '#5CC8FF', 2.6) + punta(94, 140, 30, '#5CC8FF') + T(66, 122, '× 2', 17, '#5CC8FF')) +
+      capa(2, D('M100 138Q104 92 130 76', 0, YA, 3.4) + punta(130, 76, -32, YA) + T(98, 88, '× 5', 19, YA) + sm(R(X[2] - 23, B - 141, 46, 144, 5, 'none', st(YA, 3)), '1;.35;1', 1.6) + T(78, 24, 'gran salto', 17, YA)) +
+      capa(3, bar(0, SI) + bar(1, SI) + capas(254, 96, '12p', [2, 8, 2], [20, 36, 54], ['#5CC8FF', '#5CC8FF', SI], 4.5) + T(254, 172, '2 electrones', 16, SI) + T(254, 190, 'de valencia', 16, SI)) +
+      capa(4, R(204, 200, 100, 28, 9, '#fff') + sm(R(204, 200, 100, 28, 9, 'none', st('#FF5F6E', 3)), '1;.3;1', 1.6) + T(254, 220, 'Mg: IIA', 18, '#10142A')), 'Salto en las energías de ionización del magnesio', 320, 236);
+  };
+  LAM.ejelectroneg = () => {
+    const A = 15.6, X = 26, Y = 22, p = { K: [0, 3], Ca: [1, 3], Br: [16, 3], F: [16, 1] }, cx = t => X + p[t][0] * A + 7, cy = t => Y + p[t][1] * A + 7, L4 = ['K', 'Ca', 'Br', 'F'], en = ['0,8', '1,0', '2,8', '4,0'];
+    const ficha = (x, y, t, c) => R(x - 12, y - 12, 24, 24, 5, c || '#fff', st(OS, 1.6)) + T(x, y + 6, t, 16, '#10142A');
+    return cel(tabla(X, Y, A, () => '#4A5794', false).replace(/<text[\s\S]*?<\/text>/g, '') +
+      capa(1, L4.map(t => ficha(cx(t) + (t === 'K' ? -9 : 0), cy(t), t)).join('')) +
+      capa(2, TB[3].map((t, i) => i > 2 && i < 16 ? R((X + i * A).toFixed(1), Y + 3 * A, 14, 14, 3, YA) : '').join('') + D(`M${X + 3 * A + 5} ${Y + 3 * A + 7}H${X + 15 * A}`, 0, '#10142A', 3) + punta(X + 15.1 * A, Y + 3 * A + 7, 0, '#10142A') + T(150, 60, 'aumenta', 17, YA)) +
+      capa(3, meF(cx('Br') + 23, cy('Br') + 4, cx('F') + 23, cy('F') - 8, SI, 4.5) + T(238, 18, 'aumenta', 17, SI)) +
+      capa(4, L4.map((t, i) => { const x = 48 + i * 75; return at(x, 172, 21, ['P', 'M', 'Cu', 'Cl'][i], t, 19) + T(x, 212, en[i], 17, '#fff') + (i ? T(x - 37, 180, '<', 25, '#fff') : ''); }).join('')), 'K, Ca, Br y F ordenados por electronegatividad', 320, 224);
+  };
+
   // ===== Clases de elementos =====
   const MT = 'B Si Ge As Sb Te Po At'.split(' ');
   LAM.tablametal = N => {
