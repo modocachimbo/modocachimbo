@@ -113,7 +113,7 @@
         "correct": 2
       },
       {
-        "text": "El Congreso aprueba una ley que permite detener 5 días sin juez por terrorismo.\n¿Qué proceso constitucional procede para derogarla?",
+        "text": "Una ley permite que la policía detenga hasta 10 días, sin llevarlo ante el juez, a quien es acusado de un robo simple.\n¿Qué proceso constitucional sirve para anular esa ley con efectos para todos?",
         "topic": "Ciudadanía · Derechos humanos",
         "options": [
           {
@@ -130,11 +130,11 @@
           },
           {
             "letter": "D",
-            "text": "Habeas corpus."
+            "text": "Hábeas corpus."
           },
           {
             "letter": "E",
-            "text": "Acción competencial."
+            "text": "Proceso competencial."
           }
         ],
         "correct": 1
@@ -194,28 +194,28 @@
         "correct": 0
       },
       {
-        "text": "Perú ratifica el Estatuto de Roma en 2001. La CPI quiere juzgar un delito de 1995.\n¿Qué decide la CPI?",
+        "text": "En 2015, un general de un país que es parte del Estatuto de Roma ordenó exterminar a un grupo étnico. Los jueces de su país se niegan a investigarlo.\n¿Qué tribunal internacional puede juzgarlo a él como persona?",
         "topic": "Ciudadanía · Derechos humanos",
         "options": [
           {
             "letter": "A",
-            "text": "Sí, porque es delito de lesa humanidad."
+            "text": "La Corte Penal Internacional."
           },
           {
             "letter": "B",
-            "text": "No, por el principio de irretroactividad."
+            "text": "La Corte Interamericana de Derechos Humanos."
           },
           {
             "letter": "C",
-            "text": "Sí, porque Perú es miembro."
+            "text": "La Corte Internacional de Justicia."
           },
           {
             "letter": "D",
-            "text": "No, porque es delito común."
+            "text": "La Comisión Interamericana de Derechos Humanos."
           },
           {
             "letter": "E",
-            "text": "Sí, si lo autoriza el Congreso."
+            "text": "El Tribunal Constitucional."
           }
         ],
         "correct": 0
@@ -1444,28 +1444,28 @@
         "correct": 1
       },
       {
-        "text": "Los elementos del Estado son:",
+        "text": "Un pueblo numeroso comparte historia y lengua y vive en un territorio delimitado, pero otro país lo gobierna y le impone sus leyes.\n¿Qué elemento le falta para ser un Estado?",
         "topic": "Ciudadanía · El Estado Peruano",
         "options": [
           {
             "letter": "A",
-            "text": "Forma de gobierno, nación, soberanía."
+            "text": "Poder soberano."
           },
           {
             "letter": "B",
-            "text": "Territorio, población, costumbres."
+            "text": "Población."
           },
           {
             "letter": "C",
-            "text": "Congreso, presidente, jueces."
+            "text": "Territorio."
           },
           {
             "letter": "D",
-            "text": "Leyes, decretos, ordenanzas."
+            "text": "Cultura propia."
           },
           {
             "letter": "E",
-            "text": "Partidos, sindicatos, iglesias."
+            "text": "Un idioma común."
           }
         ],
         "correct": 0
@@ -1663,12 +1663,12 @@
   },
   {
     "num": "07",
-    "name": "El Poder Ejecutivo y Poder Legislativoivo",
+    "name": "El Poder Ejecutivo y Poder Legislativo",
     "teoria": "ciu-ejecutivo-legislativo",
     "questions": [
       {
         "text": "El Congreso delega al Ejecutivo facultades para legislar en materia económica por 90 días. Al día 80, el Ejecutivo dicta un decreto legislativo que crea un impuesto nuevo. La Comisión de Constitución del Congreso no lo revisa hasta después de 6 meses.\n¿Qué principio constitucional se vulnera y qué proceso garantiza el control?",
-        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativoivo",
+        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativo",
         "options": [
           {
             "letter": "A",
@@ -1695,7 +1695,7 @@
       },
       {
         "text": "El Presidente de la República observa una ley aprobada por el Congreso y la devuelve señalando que es inconstitucional. El Congreso insiste y la promulga. Meses después se evidencia que la ley viola derechos fundamentales.\n¿Qué órgano declara la inconstitucionalidad?",
-        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativoivo",
+        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativo",
         "options": [
           {
             "letter": "A",
@@ -1722,7 +1722,7 @@
       },
       {
         "text": "Caso: Un diputado presenta proyecto de ley para disolver el Tribunal Constitucional. Analiza: ¿Qué principios constitucionales se rompen?",
-        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativoivo",
+        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativo",
         "options": [
           {
             "letter": "A",
@@ -1749,7 +1749,7 @@
       },
       {
         "text": "El Ejecutivo decreta estado de emergencia por 60 días restringiendo libertad de tránsito. El Senado no lo prorroga, pero sigue rigiendo sus efectos. Un ciudadano presenta habeas corpus.\n¿Qué principio limita la duración?",
-        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativoivo",
+        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativo",
         "options": [
           {
             "letter": "A",
@@ -1776,7 +1776,7 @@
       },
       {
         "text": "El Congreso aprueba una ley que da inmunidad penal a todos los funcionarios públicos durante su mandato. El Defensor del Pueblo interpone una demanda de inconstitucionalidad.\n¿Qué derecho fundamental se afecta?",
-        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativoivo",
+        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativo",
         "options": [
           {
             "letter": "A",
@@ -1803,7 +1803,7 @@
       },
       {
         "text": "Durante la interpelación a un ministro, se le niega el uso de la palabra y se vota la censura sin debate. El ministro argumenta que se violó su derecho.\n¿Qué principio del control político se violó y qué función del Congreso se ejerció mal?",
-        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativoivo",
+        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativo",
         "options": [
           {
             "letter": "A",
@@ -1830,7 +1830,7 @@
       },
       {
         "text": "El Ejecutivo presenta proyecto de presupuesto con déficit de 5% del PBI sin explicar el financiamiento. El Congreso lo aprueba.\n¿Qué principio presupuestal se vulnera y qué atribución del Congreso no se usó correctamente?",
-        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativoivo",
+        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativo",
         "options": [
           {
             "letter": "A",
@@ -1856,35 +1856,35 @@
         "correct": 0
       },
       {
-        "text": "Un decreto supremo del Ejecutivo regula materia que solo puede ser regulada por ley del Congreso, según la Constitución.\n¿Qué garantía se interpone?",
-        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativoivo",
+        "text": "Un ministerio reglamenta una ley mediante un decreto supremo, pero en él exige un pago que esa misma ley prohíbe.\n¿Qué proceso constitucional procede contra el decreto y ante quién se presenta?",
+        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativo",
         "options": [
           {
             "letter": "A",
-            "text": "Acción de Inconstitucionalidad"
+            "text": "Acción de inconstitucionalidad, ante el Tribunal Constitucional."
           },
           {
             "letter": "B",
-            "text": "Acción Popular ante el Poder Judicial"
+            "text": "Hábeas data, ante la Defensoría del Pueblo."
           },
           {
             "letter": "C",
-            "text": "Habeas Corpus"
+            "text": "Acción de cumplimiento, ante el Congreso."
           },
           {
             "letter": "D",
-            "text": "Acción de Cumplimiento"
+            "text": "Proceso competencial, ante el Tribunal Constitucional."
           },
           {
             "letter": "E",
-            "text": "Proceso competencial"
+            "text": "Acción popular, ante el Poder Judicial."
           }
         ],
         "correct": 4
       },
       {
         "text": "El Presidente disuelve el Congreso invocando \"cuestión de confianza\", el Congreso censura al gabinete ministerial por primera vez.\n¿Se configuró causal constitucional de disolución y qué principio rige la cuestión de confianza?",
-        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativoivo",
+        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativo",
         "options": [
           {
             "letter": "A",
@@ -1911,7 +1911,7 @@
       },
       {
         "text": "El Congreso crea una comisión investigadora sobre corrupción. El Ejecutivo se niega a entregar documentos clasificados como \"reservados\" sin motivar.\n¿Qué derecho del Congreso se afecta y qué límite sí se puede oponer al Ejecutivo?",
-        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativoivo",
+        "topic": "Ciudadanía · El Poder Ejecutivo y Poder Legislativo",
         "options": [
           {
             "letter": "A",
