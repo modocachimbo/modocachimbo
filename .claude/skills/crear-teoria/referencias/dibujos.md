@@ -43,6 +43,29 @@ Liseth hizo rehacer cursos enteros porque los dibujos «estaban flojos». Hazlo 
 - La letra es siempre Nunito.
 - Las láminas llevan fondo oscuro en ambos modos; lo demás del modo claro va solo con `html[data-modo="claro"]`, sin tocar el oscuro.
 
+## Ejemplos con dibujo por pasos
+En el texto, dentro del `[EJEMPLO]`, después de `RESPUESTA:` va una línea `DIBUJO: nombre` (o `DIBUJO: nombre dato`, si la figura recibe un dato). La figura se dibuja en `assets/laminas/<codigo>.js` y se registra en `f:` de `LAM_TEMA` (`assets/teoria.js`).
+
+```js
+const capa = (n, h) => `<g class="oculto" data-ver="${n}">${h}</g>`;   // sale con el paso n
+LAM.ejnombre = () => cel(
+  /* lo que da el enunciado, visible desde el inicio */ +
+  capa(1, /* paso 1 */) + capa(2, /* paso 2 */) + capa(3, /* respuesta */),
+  'Descripción corta', 320, 210);
+```
+
+- **Una capa por paso y la última es la respuesta:** con 3 pasos, la respuesta es `capa(4, …)`. Las capas se suman, no se borran: reserva el sitio de cada una para que no se tapen.
+- **Lo que se ve al inicio no da la solución:** solo los datos del enunciado, con las casillas vacías o un «?».
+- **Colores iguales a los números de los pasos:** los primeros en celeste, el penúltimo en amarillo y el último en verde; la respuesta, en una pastilla verde.
+- **El dibujo muestra lo que dice el paso**, con sus mismos números. No agregues datos que no estén en el ejemplo.
+- **Animación corta y con sentido:** el marco que parpadea señala dónde mirar, la flecha indica el cambio. Quieto (t = 0) debe verse completo, porque así sale en el PDF.
+- **Fondo oscuro con letras o flechas encima:** ponle `data-papel="#FFF3C4"` (u otro claro) para que se lea en el PDF.
+- **Tamaño:** unos 320 × 210. En PC va a la izquierda de los pasos y en celular, arriba. Todo junto cabe en una pantalla.
+- **Revisa** cada paso, no solo el final, en PC y celular, y la hoja del PDF.
+- Modelos: `ejcuatro`, `ejcasillas`, `ejenergia`, `ejfosforo`, `ejcloro`, `ejhierro` (`qui-configuracion.js`); `ejprobeta`, `ejfases`, `ejbohr` (`qui-materia-atomo.js`); `ubicaejem`, `ejtriada`, `ejradio`, `ejionizacion`, `ejelectroneg` (`qui-tabla-periodica.js`). En Sociales: gráficos de oferta y demanda `ejpescado`, `ejmenu`, `ejequil`, `ejrosas`, `ejcine` (`eco-precios.js`); barras `ejchacra` y conteo `ejpea` (`eco-proceso-economico.js`); `ejfob`, `ejventaja`, `ejpbi` (`eco-comercio-ciclos.js`); husos y mapa `ejhusoeste`, `ejantipoda` (`geo-geodesia.js`); árbol familiar `ejprima` (`ciu-familia.js`); escalera `ejjuicio` y pirámide `ejnorma`.
+- Piezas listas en `window.MCLamKit.EJ` (`teoria-laminas.js`): `cua` (cuadro 320×210), `capa(n, …)` (sale con el paso n), `late` (parpadea para guiar la vista), `pas` (pastilla con letra oscura), `fle` (flecha), `ejes` (gráfico; el último dato baja el nombre del eje si choca con los números), `guia` (línea punteada), `tx` y los colores `CE`, `YA`, `VE`, `GR`.
+- En el PDF, un texto de menos de 4 letras escrito justo después de un `circle` se queda blanco: encierra el círculo en `<g>`. A un fondo oscuro que no sea el cuadro grande, ponle `data-papel="#E6ECFA"`.
+
 ## Rótulos
 - En las láminas anchas (`LAM.x.ancha = true`) los rótulos de `L()` y sus líneas se achican solos; un nombre de lugar en un mapa también, si va dentro de `<g class="lp-r">`. Pasa en PC y tablet, para que no se vean gigantes. Liseth los quiere de un tamaño parecido al del texto: compruébalo en la captura de PC.
 - Piezas de época colonial en `assets/laminas/hp-invasion-europea.js`: `esp` (español con peto y morrión; `g` sombrero y gorguera, `n` sin casco, `e` espada), `jinete`, `cab` (caballo), `nave` (carabela), `fraile`, `canon`, `arcab`, `iglesia`, `casaE`, `cofre`. Mapas reales ya recortados: `ATLA` (Atlántico), `COSTA` (Panamá a Perú), `PERUM`, `GOBER` (Sudamérica) y `CARIBE`.

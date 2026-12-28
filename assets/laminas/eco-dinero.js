@@ -84,4 +84,12 @@
     () => cieloC('#8ACDF4', '#EFF9FF', calleC() + cbar(120, 146, 82, 72, '#E8A05A') + per(62, 126, 1.12, { r: '#2FAE6E', b: [[-14, -14], [16, 0]] }) + docu(82, 98, 44, 38, 'DEUDA', 8.6) + flec(104, 58, 90, 34, '#2FAE4E') + bien(162, 58, 10) + usd(30, 160, .8))]);
 
   for (const n of 'ekvalord ekliquidez ekcanasta'.split(' ')) LAM[n].ancha = true;
+  // ── Ejemplos resueltos con dibujo por pasos (piezas EJ de teoria-laminas.js)
+  const { CE, YA, VE, GR, tx, capa, late, pas, fle, guia, cua } = window.MCLamKit.EJ;
+  LAM.ejarroz = () => { const saco = (x, y) => D(`M${x - 6} ${y}Q${x - 9} ${y - 9} ${x - 5} ${y - 16}L${x - 7} ${y - 20}H${x + 7}L${x + 5} ${y - 16}Q${x + 9} ${y - 9} ${x + 6} ${y}Z`, '#FFF8E4', OS, 1.1) + D0(`M${x - 5} ${y - 16}H${x + 5}`, 0, '#C9402E', 1.8) + D0(`M${x - 2} ${y - 6}l2 -3M${x + 2} ${y - 6}l2 -3`, 0, '#C9BE98', 1.2), en = (i, y) => [112 + (i % 10) * 21, y + Math.floor(i / 10) * 25], fila = (y, m, p) => tx(46, y - 19, m, 13, '#fff') + bill(46, y, 1.3, 0, '100') + tx(46, y + 29, 'kilo: ' + p, 11.5, GR);
+    return cua(fila(42, 'enero', 'S/ 5') + fil(20, i => saco(...en(i, 36))) + tx(206, 80, '20 kilos', 12.5, '#fff') + D0('M10 92H310', 0, '#3A4684', 1.6) + fila(128, 'diciembre', 'S/ 6,25') +
+    capa(1, fil(16, i => saco(...en(i, 122))) + tx(172, 166, '16 kilos', 13, CE)) +
+    capa(2, fil(4, i => { const q = en(16 + i, 122); return D0(`M${q[0] - 7} ${q[1] - 19}H${q[0] + 7}V${q[1]}H${q[0] - 7}Z`, 'none', YA, 1.6, ' stroke-dasharray="3 3"'); }) + tx(270, 166, '4 menos', 13, YA)) +
+    capa(3, late(D0('M226 124H314V150H226Z', 'none', VE, 2.4)) + tx(206, 184, '4 de cada 20 = 20 %', 13, VE)) +
+    capa(4, pas(160, 206, 'dice S/ 100, pero compra 20 % menos', VE, 12)), 'Con S/ 100 se compran 20 kilos en enero y 16 en diciembre', 320, 222); };
 })();

@@ -77,4 +77,13 @@
     escena('Una fiscal con un expediente', '#DDEBFA', '#F6FBFF', cuar('#D6E4F4') + dam(72, 82, 1.1, { r: '#23202E', z: lent, b: [[-13, 9], [22, -4]] }) + docu(110, 26, 82, 78, 'ACUSACIÓN', 11) + lupa(200, 86, .8)),
     escena('El defensor recomienda', '#E8DCF6', '#FAF6FE', cuar('#DDD0F0') + trj(70, 82, 1.1, { p: '#A8ACB8', b: [[-13, 9], [18, -14]] }) + glob(92, 16, 118, 30, 'recomiendo reparar', -1, 11.5) + andi(188, 88, 1)),
     escena('Una contralora ante una obra', '#8ACDF4', '#EFF9FF', calle() + D('M124 108V56H222V108Z', '#D9A06A', OS, 1.8) + D0('M124 74H222M124 92H222M156 56V108M190 56V108', 0, '#8A5230', 1.8) + dam(56, 86, 1.1, { r: '#33507E', z: lent, b: [[-13, 9], [22, 0]] }) + lupa(98, 80, .9) + mone(172, 40, 11))]);
+  // ── Ejemplos resueltos con dibujo por pasos (piezas EJ de teoria-laminas.js)
+  const { cbar } = window.MCEco;
+  const { CE, YA, VE, GR, tx, capa, late, pas, fle, guia, cua } = window.MCLamKit.EJ;
+  LAM.ejjuicio = () => { const gra = (x, y, w, c) => D(`M${x} ${y}h${w}V212h${-w}Z`, c, '#8FA3D9', 1.2).replace('<path', '<path data-papel="#E6ECFA"'), hu1 = (x, y) => tx(x, y, '?', 22, '#8FA3D9'); return cua(gra(6, 172, 102, '#26306A') + gra(108, 136, 102, '#303C7E') + gra(210, 100, 104, '#3A4892') + hu1(57, 160) + hu1(159, 124) + hu1(262, 88) +
+    cbar(50, 60, 40, 38) + per(28, 38, .6, { r: '#2F6FD4', b: [[-13, 6], [16, -6]] }) + per(112, 38, .6, { r: '#F2801E', b: [[-16, -6], [13, 6]] }) + tx(70, 78, 'pelean una casa', 11.5, '#fff') +
+    capa(1, temp(57, 168, .72, 'JUZGADO', 13) + tx(57, 192, '1.ª instancia', 12.5, CE) + tx(57, 207, 'juzgado civil', 11, '#fff')) +
+    capa(2, temp(159, 132, .72, 'SUPERIOR', 13, '#F6E2B0') + tx(159, 158, 'apelación', 12.5, YA) + tx(159, 173, 'Corte Superior', 11, '#fff') + tx(159, 187, 'de Huaura', 11, '#fff') + fle(96, 100, 112, 84, YA, 3)) +
+    capa(3, temp(262, 96, .72, 'SUPREMA', 13, '#D8F0C0') + tx(262, 122, 'casación', 12.5, VE) + tx(262, 137, 'Corte Suprema', 11, '#fff') + tx(262, 151, 'solo casos de ley', 11, '#fff') + fle(198, 62, 214, 46, VE, 3)) +
+    capa(4, late(D0('M214 22H312V98H214Z', 'none', VE, 2.4)) + pas(262, 188, 'revisa la ley', VE, 11)), 'Un juicio sube del juzgado a la Corte Superior y a la Suprema', 320, 214); };
 })();

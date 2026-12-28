@@ -102,4 +102,26 @@
     () => cieloC('#DDEBFA', '#F6FBFF', calleC(D0('M4 32H216V138H4Z', '#CFE0F2')) + bcr(60, 146, .94, 'BCRP', 17) + per(174, 130, 1.04, { m: 't', r: '#F2A02A', b: [[-13, 9], [13, 9]] }) + docu(118, 84, 40, 40, 'CRÉDITO', 7.6) + malE(150, 128, 8) + eti(140, 56, 'menos gasto, tasa ▲', '#FFD0C8', 116))]);
 
   for (const n of 'ekincoterm ekbalpagos ekintegra ekchancay ekciclo'.split(' ')) LAM[n].ancha = true;
+  // ── Ejemplos resueltos con dibujo por pasos (piezas EJ de teoria-laminas.js)
+  const { pan } = window.MCEco;
+  const { CE, YA, VE, GR, tx, capa, late, pas, fle, guia, cua } = window.MCLamKit.EJ;
+  LAM.ejventaja = () => { const pais = (y, t, c, a, b) => D0(`M8 ${y - 38}H214V${y + 38}H8Z`, '#26306A', 0, 0, ' data-papel="#E6ECFA"') + C(28, y, 13, c, st('#fff', 1.6)) + tx(28, y + 5, t, 15, '#10142A') + fil(a, i => polo(60 + i * 25, y - 18, .66, c)) + fil(b, i => pan(58 + (i % 6) * 25, y + (b > 6 ? 10 + Math.floor(i / 6) * 16 : 18), 1)), eq = (y, n, c) => polo(238, y, .66, c) + tx(256, y + 5, '=', 16, '#fff') + fil(n, i => pan(276 + i * 22, y + 2, 1.05));
+    return cua(tx(110, 14, 'en una hora', 11.5, GR) + pais(58, 'A', '#FF9F5A', 6, 12) + pais(142, 'B', '#C9A6FF', 4, 4) +
+    capa(1, tx(266, 34, '1 camisa cuesta', 11.5, CE) + eq(56, 2, '#FF9F5A') + tx(266, 84, '2 panes', 14, CE)) +
+    capa(2, tx(266, 118, '1 camisa cuesta', 11.5, YA) + eq(140, 1, '#C9A6FF') + tx(266, 168, '1 pan', 14, YA)) +
+    capa(3, late(D0('M220 106H314V176H220Z', 'none', VE, 2.6)) + tx(266, 192, 'menos', 13, VE)) +
+    capa(4, pas(60, 204, 'A hace panes') + pas(182, 204, 'B hace camisas')), 'La camisa cuesta 2 panes en A y 1 pan en B', 320, 222); };
+  LAM.ejfob = () => { const fila = (y, n, w, v, c, z) => tx(12, y + 5, n, 13, c, 'start') + D(`M50 ${y - 8}h${w}v16h${-w}Z`, '#8FA3D9', OS, 1) + (z || '') + tx(310, y + 5, v, 13, c, 'end');
+    return cua(D0('M0 0H320V104H0Z', '#BFE3F8') + D0('M0 78H320V104H0Z', '#2F7AB8') + D('M0 74H62V104H0Z', '#B9AF9C', OS, 1.4) + D('M282 74H320V104H282Z', '#B9AF9C', OS, 1.4) + D0('M14 74V26H70M70 26V40', 0, '#E0602A', 4) + barco(118, 74, .92) + edP(286, 74, 32, 40, '#E4DCC8', '') + fil(5, i => D0(`M${74 + i * 44} 92q6 -4 12 0t12 0`, 0, '#BDE4F8', 1.6)) +
+    P(26, 74, 1, D('M-14 -16H14V0H-14Z', '#C98E54', OS, 1.4) + fil(5, i => C(-10 + i * 5, -18, 3.4, '#8A3A9E', st('#4A1A5E', .8)))) +
+    ['FOB', 'CFR', 'CIF'].map((t, i) => tx(12, 129 + i * 26, t, 13, GR, 'start') + guia(`M50 ${124 + i * 26}H258`, '#4A5794')).join('') +
+    capa(1, late(D0('M66 34H172V84H66Z', 'none', '#1C6FC4', 2.4, ' stroke-dasharray="6 5"')) + fila(124, 'FOB', 170, '20 000', CE)) +
+    capa(2, `<g class="mv">${D('M178 60H252L252 53L266 63L252 73V66H178Z', YA, OS, 1.2)}</g>` + tx(220, 46, 'flete 2 500', 12.5, '#10142A') + fila(150, 'CFR', 170, '22 500', YA, D('M220 142h21v16h-21Z', YA, OS, 1))) +
+    capa(3, P(118, 26, .62, D('M-30 -6Q-26 -30 0 -32Q26 -30 30 -6Q24 -12 18 -6Q12 -12 6 -6Q0 -12 -6 -6Q-12 -12 -18 -6Q-24 -12 -30 -6Z', VE, OS, 1.8) + D0('M0 -8V20', 0, OS, 3)) + tx(176, 20, 'seguro 300', 12.5, '#10142A') + fila(176, 'CIF', 170, '22 800', VE, D('M220 168h21v16h-21Z', YA, OS, 1) + D('M241 168h4v16h-4Z', VE, OS, 1))) +
+    capa(4, pas(160, 204, 'cada letra nueva suma un costo', VE, 12)), 'Valor FOB, CFR y CIF de un lote de uvas', 320, 222); };
+  LAM.ejpbi = () => { const p = [[58, 62], [138, 142], [218, 66]], bola = (q, t, d) => '<g>' + C(q[0], q[1], 6, '#fff', st('#3A4684', 2)) + '</g>' + tx(q[0], q[1] + d, t, 14, '#fff'); return cua(D0('M24 172H300', 0, GR, 2) + ['primer año', 'segundo', 'tercero'].map((t, i) => tx(p[i][0], 190, t, 11.5, GR)).join('') + guia('M58 62H300', CE) + tx(24, 24, 'PBI', 13, GR, 'start') + D0(`M${p.map(q => q.join(' ')).join('L')}`, 0, '#8FA3D9', 2.4) + bola(p[0], '200', -14) + bola(p[1], '190', 24) + bola(p[2], '199,5', -14) +
+    capa(1, fle(68, 70, 128, 131, CE, 4) + pas(78, 118, '−5 %', CE)) +
+    capa(2, fle(147, 131, 208, 73, YA, 4) + pas(196, 118, '+5 %', YA)) +
+    capa(3, C(274, 112, 34, '#26306A', st(VE, 2.6) + ' data-papel="#EEF3FF"') + guia('M244 100H304', CE) + tx(274, 94, '200', 11.5, CE) + D0('M250 146L274 116', 0, '#8FA3D9', 3) + C(274, 118, 6, '#fff', st(VE, 2)) + tx(274, 138, '199,5', 11.5, '#fff') + late(D0('M226 72L246 90', 0, VE, 2.4))) +
+    capa(4, pas(200, 24, 'aún no vuelve a 200')), 'El PBI cae 5 %, crece 5 % y no recupera su nivel', 320, 204); };
 })();

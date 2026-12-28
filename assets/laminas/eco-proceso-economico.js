@@ -92,4 +92,16 @@
     L(N, 0, 330, 282, 361, 250) + L(N, 1, 236, 58, 336, 96) + L(N, 2, 330, 28, 361, 50), 'Una planta de gaseosas y un medidor lleno hasta 6000 botellas de un máximo de 10000');
 
   for (const n of 'ekpea ekrendim ekcurva ekcapac'.split(' ')) LAM[n].ancha = true;
+  // ── Ejemplos resueltos con dibujo por pasos (piezas EJ de teoria-laminas.js)
+  const { CE, YA, VE, GR, tx, capa, late, pas, fle, guia, cua } = window.MCLamKit.EJ;
+  LAM.ejchacra = () => { const X = [46, 122, 198, 274], v = [10, 24, 36, 44], k = 2.5, B = 150, barra = (i, a, b, c) => D(`M${X[i] - 21} ${B - a * k}h42v${-(b - a) * k}h-42Z`, c, OS, 1.2), aum = (i, c) => barra(i, v[i - 1], v[i], c) + guia(`M${X[i - 1] + 21} ${B - v[i - 1] * k}H${X[i] - 21}`, c) + tx(X[i], B - (v[i] + v[i - 1]) / 2 * k + 5, '+' + (v[i] - v[i - 1]), 14, '#10142A');
+    return cua(D0('M0 150H320V214H0Z', '#8A5A34') + D0('M0 150H320', 0, '#5EAE4A', 5) + fil(3, i => D0(`M0 ${192 + i * 8}H320`, 0, '#6E4424', 1.6)) + X.map((x, i) => barra(i, 0, v[i], '#8FA3D9') + tx(x, B - v[i] * k - 7, v[i] + ' sacos', 12, '#fff') + fil(i + 1, j => camp(x + (j - i / 2) * 17, 178, .42, { so: ['#E4C27A', '#D9B06A'][j % 2], r: ['#C9402E', '#2F6FD4', '#2FAE6E', '#F2A02A'][j] }))).join('') +
+    capa(1, aum(1, CE)) + capa(2, aum(2, YA)) + capa(3, aum(3, VE)) +
+    capa(4, late(D0(`M${X[2] - 31} ${B - 112}H${X[2] + 31}V${B + 48}H${X[2] - 31}Z`, 'none', '#FF5F6E', 2.8)) + pas(96, 22, 'desde el 3.º suma menos', VE, 12.5)), 'Cada trabajador nuevo aporta 14, 12 y 8 sacos', 320, 214); };
+  LAM.ejpea = () => { const per1 = (x, y, c) => C(x, y - 6, 3.1, c) + D0(`M${x - 4} ${y + 6}V${y + 1}Q${x} ${y - 4} ${x + 4} ${y + 1}V${y + 6}Z`, c), gru = (x, n, f, c) => fil(n, i => per1(x + Math.floor(i / f) * 13.5, 74 + (i % f) * 18, c)), AZ1 = '#5C8BFF', NA1 = '#FF9F5A', GR1 = '#7C88B4';
+    return cua(tx(160, 16, 'cada figura = 10 personas de 14 años o más', 11, GR) + gru(18, 50, 5, AZ1) + gru(166, 6, 3, NA1) + gru(222, 24, 4, GR1) + tx(79, 172, '500 trabajan', 12.5, '#A9C1FF') + tx(176, 134, '60', 12.5, NA1) + tx(176, 148, 'buscan', 12.5, NA1) +
+    capa(1, D0('M10 58V48H190V58', 0, CE, 2.4) + pas(100, 40, 'PEA: 560', CE)) +
+    capa(2, D0('M213 58V48H300V58', 0, YA, 2.4) + pas(256, 40, 'No PEA: 240', YA, 12)) +
+    capa(3, late(D0('M156 60H190V120H156Z', 'none', VE, 2.6)) + tx(232, 172, '60 ÷ 560 = 0,107', 14, VE)) +
+    capa(4, pas(160, 196, 'desempleo: 10,7 % de la PEA')), 'De 800 personas, 560 forman la PEA y 60 buscan empleo', 320, 214); };
 })();
