@@ -23,7 +23,7 @@
         'animation:mcSigIn .45s cubic-bezier(.2,1.4,.4,1) both;-webkit-tap-highlight-color:transparent}' +
       '.mc-sig-tema:hover{background:rgba(198,224,0,.08)}' +
       '.mc-sig-tema b{font-size:18px;line-height:0;margin-left:5px;vertical-align:-1px}' +
-      '.mc-sig-tema small{font:800 11.5px/1.2 Nunito,Inter,sans-serif;opacity:.8;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '.mc-sig-tema small{font:800 11.5px/1.2 Nunito,Inter,sans-serif;opacity:.8;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}' +
       '.mc-sig-tema:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}' +
       '.mc-sig-fin{flex-direction:column;align-items:center;gap:6px;cursor:default;color:#fff;border-color:#FFC800;background:rgba(255,200,0,.06)}' +
       '.mc-sig-fin small{color:#cfc8ef;opacity:1;text-transform:none;letter-spacing:0;font-size:12px}' +

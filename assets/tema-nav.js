@@ -20,9 +20,9 @@
     '.tnav-btns.solo{grid-template-columns:1fr}' +
     '.tnav a{display:flex;align-items:center;gap:10px;text-decoration:none;border-radius:16px;padding:12px 14px;min-width:0;transition:transform .08s}' +
     '.tnav a:active{transform:translateY(4px)}' +
-    '.tnav a .tx{display:flex;flex-direction:column;min-width:0}' +
+    '.tnav a .tx{display:flex;flex-direction:column;gap:2px;min-width:0}' +
     '.tnav a small{font-weight:900;font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.8}' +
-    '.tnav a em{font-style:normal;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.tnav a em{font-style:normal;font-weight:800;font-size:14px;line-height:1.25;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}' +
     '.tnav a svg{flex:none;width:20px;height:20px}' +
     '.tnav .ant{background:#1F1936;color:var(--text,#EEEAF7);border:2px solid #3a3360;border-bottom-width:5px}' +
     '.tnav .sig{background:var(--accent,#C6E000);color:#2b3300;border:2px solid var(--accent,#C6E000);box-shadow:0 5px 0 #8fa300;margin-bottom:5px;justify-content:space-between}' +
