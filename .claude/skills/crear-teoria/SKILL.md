@@ -46,6 +46,7 @@ Definición → mapa (solo en la parte 1) → concepto con su lámina → caract
 - **Ahorra espacio: la teoría se imprime.** Listas largas (10 aminoácidos) van en un `[COMPARA]` compacto, con la abreviatura entre paréntesis.
 - **Sin nemotecnias:** no uses tarjetas de `[NEMOTECNIA]`, ni `[TRUCO]` con siglas para memorizar; ocupan espacio y repiten contenido. Si una guardaba un dato útil, pásalo a una tabla o viñeta. Solo si ella pide una, va en una línea debajo del cuadro («**Nemo aa esenciales:** ==frase==»).
 - **Un ejemplo en cada punto que lo necesite:** cada regla, tipo o uso lleva su oración o caso corto: `- regla > ejemplo` (sale debajo, con su color), columna «Ejemplo» en las tablas y `Nombre | detalle > ejemplo` en las láminas en zigzag. Si se comparan usos (tú/tu), un ejemplo para cada uno. No lo pongas si la viñeta ya es un ejemplo.
+- **Ejemplo resuelto con dibujo que avanza, solo donde haga falta.** En cada `[EJEMPLO]` pregúntate si el alumno necesita **ver** algo para entenderlo: una posición (casilla, tabla, mapa), un conteo, un orden, un cambio o un movimiento. Si es así, ponle un dibujo animado con la línea `DIBUJO:`, que avanza con cada «Ver paso». Si el paso es puro cálculo (reemplazar en una fórmula, convertir unidades), déjalo sin dibujo, porque distrae. Al enseñar la muestra, di qué ejemplos llevan dibujo y por qué. Cómo se hace: `referencias/dibujos.md`, «Ejemplos con dibujo por pasos».
 - **Casos y datos curiosos** de la vida real, mejor del Perú. Verifica lo médico en una fuente seria (NIDDK, Manual MSD) antes de escribirlo.
 - **Preguntas por parte:** 3 a 5 básicas (el `[ENGANCHE]` y cada línea de `[VF]` cuentan), 2 con `NIVEL: intermedio` y 2 con `NIVEL: avanzado`. Usa las de exámenes pasados con `FUENTE: CPU 2025-I`; **nunca inventes una fuente**. Si la pregunta es tuya, no pongas FUENTE. Reparte las claves entre A, B, C, D y E.
 - **Clave segura o no va.** Si una pregunta de examen no trae clave oficial, o la suya es dudosa, no la uses: crea otra propia, sin FUENTE, con respuesta comprobada. Revisa además las claves de las preguntas del tema en Libros y dile cada una que corregirías; cámbialas con su visto bueno.
@@ -59,6 +60,8 @@ Definición → mapa (solo en la parte 1) → concepto con su lámina → caract
 - **Listas con dibujo sin espacio vacío.** Una `tira` de 2 a 6 viñetas cortas, sin « > ejemplo», sale sola en tarjetas de 2 o 3 columnas con número, título y color (`.vi.tira.corta` en teoria.html). El título es el primer `==resaltado==` de la viñeta: que sea corto (`- ==Nómadas==: se movían…`).
 - **Mezcla formas: el ojo se cansa de un solo patrón.** En una misma parte no repitas la misma forma dos veces seguidas. Alterna tarjetas de color, `[FIGURA: fila]`, `[FIGURA: ruta]`, `[FIGURA: cuadro]`, tabla con mapa al lado, `[LÍNEA: fila]` y láminas a lo ancho o a un costado (`[LÁMINA: izquierda]` / `derecha`). Máximo dos láminas a todo lo ancho por parte; las de 4 o 5 partes van a un costado.
 - **Optimiza el espacio en todo el tema, no solo donde ella lo señale.** Antes de mandar la muestra, mira las partes completas en PC y busca huecos: listas de palabras sueltas (pasan a línea de tiempo), un párrafo corto junto a un mapa (pasa a tabla), columnas disparejas y tarjetas más altas que su dibujo.
+- **Dibujos finos** (2026-12-25, Química): nada de letras ni líneas gordas. Letras en peso 700 y tamaño moderado, trazos delgados. Copia `fino()` y `chico()` de `assets/laminas/qui-materia-atomo.js`.
+- **Fórmulas** (2026-12-25, Química): de un solo color, negro en modo claro y blanco en oscuro; en fila, con su nombre o uso debajo, y «Donde» en una línea.
 - **Rótulos y líneas finos.** Las letras de un dibujo se ven del tamaño del texto, nunca más grandes, y las líneas que señalan, delgadas. La web ya lo hace en PC y tablet con `L()` (`referencias/dibujos.md`, Rótulos); mide otros textos del dibujo en la captura.
 - **Ningún dibujo tapa letras.** Compruébalo en la captura.
 - **Escribe con tus palabras.** No copies párrafos de libros.
@@ -85,6 +88,7 @@ Código del tema: prefijo del curso y nombre corto, en minúsculas y con guiones
 - [ ] Dibujos con fondo, detalle y nadie flotando; toda lista con su figura
 - [ ] Términos revisados uno por uno: correctos y con aclaración corta
 - [ ] Sin nemotecnias y con ejemplo en cada regla, tipo o uso
+- [ ] Ejemplos resueltos: con dibujo por pasos donde hay algo que ver, sin dibujo donde es puro cálculo
 - [ ] Nada repetido ni partido en dos sitios
 - [ ] Preguntas de los tres niveles, con claves repartidas
 - [ ] Capturas vistas en claro y oscuro (PC, tablet y celular), y el PDF, sin letras tapadas ni cortadas

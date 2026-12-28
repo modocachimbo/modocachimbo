@@ -4,7 +4,7 @@
     "name": "SEMINARIO I",
     "questions": [
       {
-        "text": "Los derechos humanos son facultades inherentes a toda persona por su condición humana. ¿Cuál de las siguientes características explica el por qué una parte de este conjunto de derechos no pueden ser retirados arbitrariamente por el Estado?",
+        "text": "Don Julio firma un papel en el que entrega para siempre su libertad a cambio de que le perdonen una deuda. El documento no tiene ningún valor.\n¿Qué característica de los derechos humanos lo explica?",
         "topic": "Ciudadanía · SEMINARIO I",
         "options": [
           {
@@ -21,11 +21,11 @@
           },
           {
             "letter": "D",
-            "text": "Exclusividad"
+            "text": "Interdependencia"
           },
           {
             "letter": "E",
-            "text": "Indivisibilidad"
+            "text": "Irrenunciabilidad"
           }
         ],
         "correct": 4
@@ -713,12 +713,12 @@
         "correct": 0
       },
       {
-        "text": "A los vocales de la Corte Suprema; a los fiscales supremos; al Defensor del Pueblo y al Contralor General por infracción de la Constitución, los acusa:",
+        "text": "El contralor general es denunciado por infringir la Constitución. Según la reforma que devolvió las dos cámaras al Congreso (Ley 31988), ¿quién lo acusa ante el Senado?",
         "topic": "Ciudadanía · SEMINARIO II",
         "options": [
           {
             "letter": "A",
-            "text": "La Comisión Permanente"
+            "text": "La Cámara de Diputados"
           },
           {
             "letter": "B",
@@ -726,11 +726,11 @@
           },
           {
             "letter": "C",
-            "text": "El Fiscal de la Nación"
+            "text": "El fiscal de la Nación"
           },
           {
             "letter": "D",
-            "text": "El Procurador Público"
+            "text": "El procurador público"
           },
           {
             "letter": "E",

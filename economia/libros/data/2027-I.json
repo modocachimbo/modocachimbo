@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Ciencia económica",
+    "teoria": "eco-ciencia-economica",
     "questions": [
       {
         "text": "Durante una clase en la universidad, el profesor explica que la economía analiza cómo las personas, las empresas y el Estado toman decisiones frente a recursos limitados. Como ejemplo, menciona que una familia debe decidir entre gastar su dinero en alimentación, educación o salud debido a que sus ingresos no alcanzan para satisfacer todas sus necesidades al mismo tiempo.\nEn relación con el texto, ¿Cuál es el objeto de estudio de la ciencia económica?",
@@ -278,6 +279,7 @@
   {
     "num": "02",
     "name": "Doctrinas Económicas",
+    "teoria": "eco-doctrinas",
     "questions": [
       {
         "text": "Durante el siglo XVII, la monarquía española impulsó restricciones a las importaciones y promovió la acumulación de oro y plata provenientes de América. Los consejeros del rey afirmaban que un país sería más poderoso mientras más metales preciosos acumulara mediante el comercio exterior.\nSegún el contexto presentado, ¿qué principio del mercantilismo se evidencia?",
@@ -554,6 +556,7 @@
   {
     "num": "03",
     "name": "Necesidades humanas, bienes y servicios",
+    "teoria": "eco-necesidades-bienes",
     "questions": [
       {
         "text": "Un joven universitario participa constantemente en actividades artísticas, lee obras filosóficas y asiste a conciertos de música clásica porque considera que estas experiencias enriquecen su desarrollo personal y emocional, más allá de satisfacer necesidades materiales. Según la clasificación por su naturaleza de las necesidades humanas, el caso presentado corresponde a necesidades:",
@@ -830,6 +833,7 @@
   {
     "num": "04",
     "name": "Proceso Económico",
+    "teoria": "eco-proceso-economico",
     "questions": [
       {
         "text": "Una fábrica de calzado en Trujillo produce 500 pares de zapatos diarios con 25 trabajadores. Después de implementar nuevas máquinas y capacitar a sus empleados, la producción aumenta a 800 pares diarios con el mismo número de trabajadores.\nSegún el caso presentado, ¿Qué concepto económico se evidencia?",
@@ -1106,6 +1110,7 @@
   {
     "num": "05",
     "name": "La Empresa",
+    "teoria": "eco-empresa",
     "questions": [
       {
         "text": "Una empresa peruana de productos lácteos utiliza un nombre, un logotipo y un eslogan que permiten a los consumidores diferenciar sus productos de los ofrecidos por otras compañías del mercado. Gracias a ello, los clientes reconocen fácilmente sus productos en supermercados y tiendas.\nSegún el caso presentado, ¿qué elemento empresarial se describe?",
@@ -1382,6 +1387,7 @@
   {
     "num": "06",
     "name": "La Circulación y Mercados",
+    "teoria": "eco-mercados",
     "questions": [
       {
         "text": "Un inversionista peruano compra acciones de diversas empresas a través de una institución financiera donde se negocian títulos valores, bonos y acciones según la oferta y demanda de los inversionistas.\n¿A qué tipo de mercado hace referencia el texto?",
@@ -1658,6 +1664,7 @@
   {
     "num": "07",
     "name": "Teoría De Los Precios",
+    "teoria": "eco-precios",
     "questions": [
       {
         "text": "En un mercado de frutas de Lima, el precio de las manzanas disminuye debido a una gran cosecha. Como consecuencia, muchas familias comienzan a comprar más manzanas que antes.\nSegún la teoría económica, ¿qué ley explica esta situación?",
@@ -1934,6 +1941,7 @@
   {
     "num": "08",
     "name": "Dinero e Inflación",
+    "teoria": "eco-dinero",
     "questions": [
       {
         "text": "En las antiguas civilizaciones, algunas comunidades utilizaban sal, cacao o ganado como medio de intercambio para adquirir otros bienes y servicios, antes de la aparición de monedas y billetes modernos.\nSegún la evolución histórica del dinero, ¿cómo se denomina este tipo de dinero?",
@@ -2095,7 +2103,7 @@
             "text": "Reflación."
           }
         ],
-        "correct": 1
+        "correct": 4
       },
       {
         "text": "El Banco Central de Reserva del Perú establece como objetivo mantener la inflación anual dentro de un rango aproximado de $1\\ \\%$ a $3\\ \\%$ para garantizar estabilidad económica y confianza en la moneda nacional.\n¿Cómo se denomina esta estrategia monetaria?",
@@ -2210,6 +2218,7 @@
   {
     "num": "09",
     "name": "El Sistema Financiero",
+    "teoria": "eco-financiero",
     "questions": [
       {
         "text": "El Banco Central de Reserva del Perú dispone que las entidades financieras mantengan un porcentaje obligatorio de sus depósitos inmovilizados para garantizar liquidez y estabilidad monetaria en el sistema bancario.\n¿A qué instrumento del sistema financiero hace referencia el texto?",
@@ -2414,7 +2423,7 @@
           },
           {
             "letter": "C",
-            "text": "Pagaré hipotecario."
+            "text": "Pagaré."
           },
           {
             "letter": "D",
@@ -2486,6 +2495,7 @@
   {
     "num": "10",
     "name": "Comercio Internacional y los Ciclos Económicos",
+    "teoria": "eco-comercio-ciclos",
     "questions": [
       {
         "text": "Durante una crisis financiera internacional, varios países utilizan un activo de reserva emitido por el Fondo Monetario Internacional para complementar sus reservas oficiales y fortalecer su liquidez internacional.\n¿A qué instrumento monetario internacional hace referencia el texto?",
@@ -2596,16 +2606,16 @@
         "correct": 4
       },
       {
-        "text": "Un grupo de países acuerda eliminar barreras comerciales, permitir la libre circulación de mercancías, capitales y trabajadores, y establecer políticas económicas comunes.\nSegún la integración económica internacional, este nivel corresponde a un:",
+        "text": "Cuatro países ya comercian sin aranceles entre ellos y cobran el mismo arancel a los productos que llegan de fuera. Ahora acuerdan que también los trabajadores y los capitales circulen libremente, pero cada país conserva su moneda y su propia política económica.\n¿Qué nivel de integración económica alcanzan?",
         "topic": "Economía · Comercio Internacional y los Ciclos Económicos",
         "options": [
           {
             "letter": "A",
-            "text": "Tratado bilateral."
+            "text": "Zona de libre comercio."
           },
           {
             "letter": "B",
-            "text": "Área de preferencias arancelarias."
+            "text": "Unión aduanera."
           },
           {
             "letter": "C",
@@ -2613,11 +2623,11 @@
           },
           {
             "letter": "D",
-            "text": "Zona de libre comercio simple."
+            "text": "Unión económica."
           },
           {
             "letter": "E",
-            "text": "Acuerdo aduanero parcial."
+            "text": "Área de preferencias arancelarias."
           }
         ],
         "correct": 2

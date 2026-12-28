@@ -1,0 +1,62 @@
+[
+  {
+    "codigo": "ciu-derechos-humanos",
+    "titulo": "Derechos humanos",
+    "partes": 8,
+    "actualizado": "2026-12-28T16:24:29.602Z"
+  },
+  {
+    "codigo": "ciu-garantias",
+    "titulo": "Garantías constitucionales",
+    "partes": 8,
+    "actualizado": "2026-12-28T16:03:57.233Z"
+  },
+  {
+    "codigo": "ciu-familia",
+    "titulo": "La Familia",
+    "partes": 8,
+    "actualizado": "2026-12-28T16:03:57.340Z"
+  },
+  {
+    "codigo": "ciu-constitucion",
+    "titulo": "Constitución Política del Perú",
+    "partes": 8,
+    "actualizado": "2026-12-28T16:03:57.448Z"
+  },
+  {
+    "codigo": "ciu-sistema-democratico",
+    "titulo": "Sistema Democrático",
+    "partes": 8,
+    "actualizado": "2026-12-28T16:09:49.183Z"
+  },
+  {
+    "codigo": "ciu-estado-peruano",
+    "titulo": "El Estado Peruano",
+    "partes": 8,
+    "actualizado": "2026-12-28T16:10:06.673Z"
+  },
+  {
+    "codigo": "ciu-ejecutivo-legislativo",
+    "titulo": "El Poder Ejecutivo y Poder Legislativo",
+    "partes": 8,
+    "actualizado": "2026-12-28T16:17:08.623Z"
+  },
+  {
+    "codigo": "ciu-judicial-autonomos",
+    "titulo": "El Poder Judicial y los Órganos Constitucionales Autónomos",
+    "partes": 8,
+    "actualizado": "2026-12-28T16:20:30.702Z"
+  },
+  {
+    "codigo": "ciu-identidad-cultural",
+    "titulo": "Identidad Cultural",
+    "partes": 8,
+    "actualizado": "2026-12-28T16:26:56.042Z"
+  },
+  {
+    "codigo": "ciu-conflictos-sociales",
+    "titulo": "Conflictos Sociales En El Perú",
+    "partes": 8,
+    "actualizado": "2026-12-28T16:24:31.282Z"
+  }
+]

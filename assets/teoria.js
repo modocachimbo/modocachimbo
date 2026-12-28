@@ -65,16 +65,36 @@
   var LAMINAS = ['hojafoto', 'respira', 'metabol', 'vias', 'atp', 'pigmentos', 'faseluz', 'calvin', 'plantasc', 'glucolisis', 'fermenta', 'krebs', 'cadenaresp', 'integra', 'teoriacel', 'historiacel', 'mosaico', 'movfosfo', 'porte', 'celanimal', 'celvegetal', 'paredveg', 'uniones', 'transporte', 'osmosis', 'vesiculas', 'citoesq', 'centrocilio', 'endomembranas', 'vacuolas', 'mitocondria', 'cloroplasto', 'endosimbiosis', 'nucleo', 'cromatina', 'cromosomas', 'virus', 'capsides', 'baltimore', 'cicloviral', 'vih', 'viroprion', 'bacteria', 'formasbact', 'flagelo', 'flagelotipos', 'gram', 'fision', 'recombina', 'arqueas', 'planta', 'celula', 'osa', 'epimeros', 'anillo', 'osas', 'disacaridos', 'digestion', 'almidon', 'glucogeno', 'celulosa', 'seres', 'glucemia', 'lactosa', 'grasos', 'adipocito', 'ceras', 'membrana', 'mielina', 'esteroides', 'vitaminas', 'arteria', 'digegrasa', 'enlaces', 'componentes', 'reacciones', 'circuito', 'funciones', 'organizadores', 'proteformas', 'aminoacido', 'peptidico', 'niveles', 'desnatura', 'falciforme', 'enzima', 'factores', 'inhibidores', 'nucleotido', 'bases', 'fosfodiester', 'dobleh', 'arn', 'replicacion', 'transcripcion', 'traduccion', 'protefunciones', 'redes', 'nivelengua', 'ciencias', 'caracteres', 'triada', 'variedades', 'lenguasperu', 'romances', 'acentos', 'vocalicas', 'diacritica', 'casostilde', 'mayus', 'homofonas', 'comas', 'puntos', 'dobles', 'morfemas', 'afijos', 'formacion', 'otrosproc', 'tiposigno', 'propsigno', 'denota', 'clasesnom', 'formanom', 'generonom', 'clasesadj', 'gradosadj', 'determinat', 'numerales', 'personasgram', 'usosse', 'clasespron', 'relaint', 'accidverbo', 'modosverbo', 'verboides', 'clasesverbo', 'conjugverbo', 'actitudhab', 'partessujeto', 'complverbo', 'coordinadas', 'subordinadas', 'prefgriegos', 'sufgriegos', 'preflatinos', 'elemlatinos', 'clasesin', 'clasesant', 'homografas', 'paronimas', 'nivelesleer', 'intenciones', 'sentidoctx', 'incompat', 'contenidotx', 'ubicaidea', 'argumentos', 'discontinuos', 'cuerpogriego', 'preguntasin', 'clasesinx', 'distractores', 'clasesantx', 'criteriosant', 'trampasant', 'clasesserie', 'criteriosexc', 'criterioselim', 'trampaselim', 'relana1', 'relana2', 'trampasana', 'relconcept', 'epicasmay', 'liricasmay', 'dramasmay', 'simet', 'figrepite', 'partesodisea', 'tragicos', 'trescantares', 'tresreinos', 'tragshakes', 'rimastemas', 'ismosz', 'tecnicasz', 'ascmist', 'salidasq', 'nivolasz', 'librosl', 'trilogiar', 'huevosz', 'renacol', 'melgarz', 'pradaz', 'vallejoz'];
   // Láminas que viven en su propio archivo, assets/laminas/<código>.js: v = versión que se baja; n = nombres de [LÁMINA]; f = nombres de [FIGURA]
   var LAM_TEMA = {
-    'geo-economica': { v: 1, n: ['ghsector', 'ghinten', 'ghexten', 'ghagro', 'ghirriga', 'ghcria', 'ghrazas', 'ghaflora', 'ghpesca', 'ghpeligro', 'ghminas', 'ghmina', 'ghenerg', 'ghindus', 'ghfactor', 'ghvias', 'ghtrans', 'ghturis'] },
-    'geo-geodesia': { v: 1, n: ['gomide', 'gocenit', 'goparal', 'goecuad', 'gomerid', 'gogreen', 'golinea', 'gocoord', 'goextre', 'goantip', 'gohusos', 'goregla', 'gomagne', 'gorosa', 'goorien', 'godocs', 'goproy', 'gocurvas', 'goreglas'] },
-    'geo-ocho-regiones': { v: 1, n: ['gwperfil', 'gwpistas', 'gwchala', 'gwyunga', 'gwyungas', 'gwquechua', 'gwsuni', 'gwpuna', 'gwjanca', 'gwrupa', 'gwomagua', 'gwpisos'] },
-    'geo-hidrografia-peru': { v: 1, n: ['gvcuenca', 'gvtipos', 'gvvert', 'gvalim', 'gvrasgos', 'gvcosta', 'gvforma', 'gvselva', 'gvfront', 'gvtiti', 'gvpuna', 'gvrepre', 'gvcuida', 'gvmar', 'gvcadena'] },
-    'geo-geomorfologia-peru': { v: 1, n: ['gyperfil', 'gymar', 'gycosta', 'gycoste', 'gylito', 'gyformas', 'gyandes', 'gypicos', 'gysierra', 'gycampe', 'gyselalta', 'gyselbaja', 'gyagua'] },
-    'geo-peru-politico': { v: 1, n: ['gdcaras', 'gdterri', 'gdvecino', 'gdlimit', 'gdtacna', 'gdmar', 'gdantar', 'gdnivel', 'gddepas', 'gdrecor', 'gdcentro', 'gdlima', 'gdhuaura', 'gdregion', 'gdmigra'] },
-    'geo-geodinamica': { v: 1, n: ['gifuerza', 'giagent', 'gipangea', 'gipruebas', 'gihess', 'giplacas', 'gilimit', 'giplieg', 'gifallas', 'gihorst', 'gisismo', 'giondas', 'gifisica', 'giquim', 'girio', 'gimar', 'giviento', 'giglac', 'gikarst'] },
-    'geo-geosfera': { v: 1, n: ['grcapas', 'grmetod', 'grcorteza', 'grconvec', 'grescudo', 'grsirve', 'grdisc', 'grondas', 'grmin', 'grciclo', 'grigneas', 'grsedi', 'grvolcan', 'grintru', 'grsecun'] },
-    'geo-la-tierra': { v: 1, n: ['gtgeoide', 'gtpruebas', 'gtbigbang', 'gtteorias', 'gtlactea', 'gtsolar', 'gtsol', 'gtmodelos', 'gtrota', 'gtrotcon', 'gtorbita', 'gtperi', 'gtrayos', 'gtzonas', 'gtfases', 'gteclipse', 'gtmareas', 'gtatmos', 'gtinverna', 'gtelem'] },
-    'geo-ciencia-geografica': { v: 1, n: ['gcgeosis', 'gcutil', 'gcpaisaje', 'gcelem', 'gcprin', 'gclocal', 'gcnino', 'gcformas', 'gceratos', 'gchumb', 'gccorr', 'gcaux', 'gcmetodo'] },
+    'eco-ciencia-economica': { v: 1, n: ['ekobjeto', 'ekescasez', 'ekcosto', 'ekfpp', 'ekpreg', 'eksist', 'ekfines', 'ekfenom', 'ekmetodo', 'ekotros', 'ekramas', 'ekmima', 'ekagente', 'ekpolit', 'ekhierro'] },
+    'eco-doctrinas': { v: 1, n: ['ekantig', 'ekbalanza', 'ekmerc', 'ekfisio', 'ekclases', 'ekalfiler', 'ekmano', 'ekventaja', 'ekmalthus', 'ekplusvalia', 'ekmarx', 'ekutil', 'ekequil', 'ekkeynes', 'ekcuatro'] },
+    'eco-necesidades-bienes': { v: 2, n: ['ekproceso', 'eksatis', 'ekrasgos', 'ekcambian', 'ekimporta', 'eknatura', 'ekmaslow', 'eklibre', 'ekmesa', 'ekdura', 'ekrelacion', 'ekingreso', 'ekley', 'ektocar', 'ekusuca', 'ekserv', 'ekquien'] },
+    'eco-proceso-economico': { v: 1, n: ['ekcinco', 'eksector', 'ekcadena', 'ekfactor', 'ekmateria', 'ekdivtra', 'ekpea', 'ekcapital', 'ekproduc', 'ekrendim', 'ekcostos', 'ekcurva', 'ekunit', 'ekescala', 'ekahorro', 'ekcapac'] },
+    'eco-empresa': { v: 1, n: ['ekempresa', 'ekfin', 'ekpropie', 'ekactiva', 'ektalla', 'ekunico', 'ekorgano', 'eksaca', 'eksocied', 'eknacer', 'ekmarca', 'ekcierre', 'ekalianza', 'ekgrupo'] },
+    'eco-mercados': { v: 1, n: ['ekinterc', 'ekpartes', 'ekflujo', 'ekclasmer', 'eklegal', 'ekespecial', 'ekaccion', 'ekperfecta', 'ekmonop', 'ekmonclase', 'ekconcentra', 'ekoligo', 'ekestruc', 'ekcompite'] },
+    'eco-precios': { v: 1, n: ['ekprecio', 'ekdemanda', 'ekefecto', 'ekmovim', 'ekfacdem', 'eksustcomp', 'ekoferta', 'ekfacof', 'ekpunto', 'ekcambeq', 'ekelast', 'ekingtot', 'ekotrelas'] },
+    'eco-dinero': { v: 1, n: ['ekdinero', 'ekhistdin', 'ekcaracd', 'ekvalord', 'ekliquidez', 'ekmotivo', 'ekcuanti', 'ekcanasta', 'ekclainf', 'ekcausinf', 'ekbcrpinf', 'ekganapier'] },
+    'eco-financiero': { v: 1, n: ['ekagentes', 'ekinterm', 'ektasas', 'ekbanco', 'ekpasivas', 'ekactivas', 'ekbcrbn', 'ekfunbcr', 'ekcajas', 'ekotrasent', 'ekprimsec', 'ekbolsa', 'ekgarantia', 'ektitulos', 'ekfmibm'] },
+    'eco-comercio-ciclos': { v: 1, n: ['ekcausacom', 'ekventajas', 'ekexportar', 'ekimportar', 'ekincoterm', 'ekregimen', 'ekdolar', 'ekarancel', 'ekefecaran', 'ekbalpagos', 'ekintegra', 'ekbloques', 'ekchancay', 'ekpbi', 'ekcrece', 'ekciclo', 'ekcausaciclo', 'ekpolciclo'] },
+    'ciu-garantias': { v: 1, n: ['cdgarantia', 'cddonde', 'cdrapido', 'cdtiposhc', 'cdamparo', 'cdcondi', 'cddata', 'cdexcep', 'cdcumplir', 'cdrango', 'cdlegit', 'cdpopular', 'cdconflic', 'cdtc'] },
+    'ciu-familia': { v: 1, n: ['cdayllu', 'cdtipofam', 'cdcambio', 'cdfunfam', 'cddebpad', 'cdparentes', 'cdgrados', 'cddebmat', 'cdregimen', 'cddivorcio', 'cdunion', 'cdfiguras', 'cdalimen', 'cdtestam', 'cdlegitima'] },
+    'ciu-constitucion': { v: 1, n: ['cdfincon', 'cdconstit', 'cdclacon', 'cdpartes', 'cdtrescon', 'cddoscon', 'cdnuevo', 'cdbicam', 'cdtitulos', 'cdarticu', 'cdpiramide', 'cdchoque', 'cdreforma', 'cdinicia', 'cdcontrol', 'cdregeco'] },
+    'ciu-sistema-democratico': { v: 1, n: ['cddemohis', 'cdprinci', 'cdtipodem', 'cdperudem', 'cdestder', 'cdautorit', 'cdvoto', 'cdsuspen', 'cdpartici', 'cdnorefe', 'cdorgele', 'cdpleno', 'cdqueelige', 'cddiavot', 'cdotrasp', 'cdpartido'] },
+    'ciu-estado-peruano': { v: 1, n: ['cdelement', 'cdestgob', 'cdterrit', 'cdvecinos', 'cdnaciona', 'cdsimbol', 'cdformest', 'cdformgob', 'cdpoderes', 'cddeberes', 'cdniveles', 'cdregion', 'cdmunici', 'cdservmun', 'cdfuerzas', 'cdreglas', 'cdriesgo'] },
+    'ciu-ejecutivo-legislativo': { v: 1, n: ['cddoscam', 'cdregcong', 'cdelige', 'cdorganos', 'cdinileg', 'cdpromulga', 'cdcontrolp', 'cdpremier', 'cdacusa', 'cdpermanente', 'cdatribu', 'cdvacan', 'cdminist', 'cdrefren', 'cdexcepc', 'cddisolu'] },
+    'ciu-judicial-autonomos': { v: 1, n: ['cdautono', 'cdgobjud', 'cdprinjus', 'cdrerere', 'cdescalera', 'cdfueros', 'cdjnj', 'cdjefes', 'cdfisdef', 'cddefenso', 'cdgarante', 'cdecono', 'cdbcrno', 'cddiez', 'cdtrucos'] },
+    'ciu-derechos-humanos': { v: 1, n: ['cdrasgo', 'cdorigen', 'cddeclara', 'cdgenera', 'cdcuarta', 'cdfunda', 'cdpondera', 'cdcamino', 'cdcapaci', 'cddeber', 'cdlimite', 'cdgrupos', 'cdinterno', 'cdinter'] },
+    'ciu-conflictos-sociales': { v: 1, n: ['cdactores', 'cdcausacon', 'cdtiposcon', 'cdfases', 'cdescala', 'cdmedios', 'cdhabil', 'cdtiposdis', 'cddenudis', 'cdcorrup', 'cdpreveni', 'cddelitos', 'cdsegur', 'cdpazdia'] },
+    'ciu-identidad-cultural': { v: 1, n: ['cdcultura', 'cdpueblos', 'cdmigran', 'cdinterc', 'cdactitud', 'cdclasepat', 'cdporque', 'cdsitios', 'cdinmater', 'cdvivatrad', 'cdenemigos', 'cdcuidar', 'cdanp', 'cdtresanp'] },
+    'geo-economica': { v: 2, n: ['ghsector', 'ghinten', 'ghexten', 'ghagro', 'ghirriga', 'ghcria', 'ghrazas', 'ghaflora', 'ghpesca', 'ghpeligro', 'ghminas', 'ghmina', 'ghenerg', 'ghindus', 'ghfactor', 'ghvias', 'ghtrans', 'ghturis'] },
+    'geo-geodesia': { v: 2, n: ['gomide', 'gocenit', 'goparal', 'goecuad', 'gomerid', 'gogreen', 'golinea', 'gocoord', 'goextre', 'goantip', 'gohusos', 'goregla', 'gomagne', 'gorosa', 'goorien', 'godocs', 'goproy', 'gocurvas', 'goreglas'] },
+    'geo-ocho-regiones': { v: 2, n: ['gwperfil', 'gwpistas', 'gwchala', 'gwyunga', 'gwyungas', 'gwquechua', 'gwsuni', 'gwpuna', 'gwjanca', 'gwrupa', 'gwomagua', 'gwpisos'] },
+    'geo-hidrografia-peru': { v: 2, n: ['gvciclo', 'gvcuenca', 'gvtipos', 'gvvert', 'gvalim', 'gvrasgos', 'gvcosta', 'gvforma', 'gvselva', 'gvfront', 'gvtiti', 'gvpuna', 'gvrepre', 'gvcuida', 'gvmar', 'gvcadena'] },
+    'geo-geomorfologia-peru': { v: 2, n: ['gyperfil', 'gymar', 'gycosta', 'gycoste', 'gylito', 'gyformas', 'gyandes', 'gypicos', 'gysierra', 'gycampe', 'gyselalta', 'gyselbaja', 'gyagua'] },
+    'geo-peru-politico': { v: 2, n: ['gdcaras', 'gdterri', 'gdvecino', 'gdlimit', 'gdtacna', 'gdmar', 'gdantar', 'gdnivel', 'gddepas', 'gdrecor', 'gdcentro', 'gdlima', 'gdhuaura', 'gdregion', 'gdmigra'] },
+    'geo-geodinamica': { v: 2, n: ['gifuerza', 'giagent', 'gipangea', 'gipruebas', 'gihess', 'giplacas', 'gilimit', 'giplieg', 'gifallas', 'gihorst', 'gisismo', 'giondas', 'gifisica', 'giquim', 'girio', 'gimar', 'giviento', 'giglac', 'gikarst'] },
+    'geo-geosfera': { v: 2, n: ['grcapas', 'grmetod', 'grcorteza', 'grconvec', 'grescudo', 'grsirve', 'grdisc', 'grondas', 'grmin', 'grciclo', 'grigneas', 'grsedi', 'grvolcan', 'grintru', 'grsecun'] },
+    'geo-la-tierra': { v: 2, n: ['gtgeoide', 'gtpruebas', 'gtbigbang', 'gtteorias', 'gtlactea', 'gtsolar', 'gtsol', 'gtmodelos', 'gtrota', 'gtrotcon', 'gtorbita', 'gtperi', 'gtrayos', 'gtzonas', 'gtfases', 'gteclipse', 'gtmareas', 'gtatmos', 'gtinverna', 'gtelem'] },
+    'geo-ciencia-geografica': { v: 2, n: ['gcgeosis', 'gcutil', 'gcpaisaje', 'gcelem', 'gcprin', 'gclocal', 'gcnino', 'gcformas', 'gceratos', 'gchumb', 'gccorr', 'gcaux', 'gcmetodo'] },
     'hu-guerra-fria': { v: 2, n: ['gfmundo', 'gfrasgos', 'gfeuropa', 'gfpaso', 'gfcorea', 'gfvietnam', 'gfviet', 'gfcuba', 'gfmisiles', 'gflatino', 'gfespacio', 'gfluna', 'gfmuro', 'gfrebel', 'gfsal', 'gfafrica', 'gfhunde', 'gfcaida', 'gfurss', 'gfactual', 'gfue', 'gfglobal'] },
     'hu-segunda-guerra': { v: 2, n: ['sgmundo', 'sgcausas', 'sgmarcha', 'sgrasgos', 'sgascenso', 'sgradio', 'sgcrisis', 'sgmadre', 'sgtreinta', 'sgeuropa', 'sggolpes', 'sgpearl', 'sgmarea', 'sgdiad', 'sgbomba', 'sgshoa', 'sgyalta', 'sgonu', 'sglarga', 'sgmao'] },
     'hu-primera-guerra': { v: 2, n: ['pgbandos', 'pgcausas', 'pgafrica', 'pgpaz', 'pgsarajevo', 'pgcadena', 'pgmarne', 'pgtrinchera', 'pgfoto', 'pgarmas', 'pgbarco', 'pgfinal', 'pgversalles', 'pgdiktat', 'pgnuevo', 'pgoctubre', 'pgsoviet', 'pgmexico', 'pgarticulos'] },
@@ -106,9 +126,9 @@
     'bio-ecologia': { v: 2, n: ['zonasmar', 'crecpob', 'redmar', 'piramide', 'magnifica', 'nitrogeno', 'carbono', 'sucesion', 'elnino', 'eutrof'] },
     'bio-evolucion': { v: 2, n: ['etapasevo', 'corrabio', 'creenabio', 'defabio', 'rediexp', 'spalltyn', 'cisnefino', 'panspermi', 'meteoritos', 'apoyoquim', 'otrasteo', 'lamdarwin', 'postdarwin', 'pinzonfino', 'fuerzafin', 'selecfin', 'derivafin', 'linajes', 'converge', 'paralelo', 'coevoluc', 'adaptipo', 'defensab', 'especfin', 'analogos', 'vestigios', 'embrio', 'fosilfin', 'adncomp', 'evohumana'] },
     'bio-origen-evolucion': { v: 2, n: ['quimicaevo', 'miller', 'tiempovida', 'homologos'] },
-    'ana-epitelial-conectivo': { v: 1, n: ['epicelula', 'epitelios', 'glandulas', 'secrecion', 'conectivo', 'tiposconec', 'cartilagos', 'adiposo', 'piel'] },
-    'ana-muscular-nervioso': { v: 1, n: ['musculos', 'fibramus', 'sarcomero', 'acopla', 'neurona', 'tiponeu', 'reflejo', 'neuroglia', 'impulso', 'sinapsis'] },
-    'ana-oseo': { v: 1, n: ['quimicahueso', 'celoseas', 'osteona', 'huesolargo', 'tiposhueso', 'osifica', 'calciohueso', 'craneo', 'columna', 'vertebras', 'esqueleto', 'mano', 'articul'] },
+    'ana-epitelial-conectivo': { v: 4, n: ['histocomp', 'gastrulahi', 'cuatrotej', 'regenhi', 'epiregion', 'unioneshi', 'funepihi', 'simpleshi', 'seudohi', 'estrathi', 'glanuni', 'glanorig', 'secrecionhi', 'adenomhi', 'anficrinhi', 'conechi', 'embrionhi', 'laxodenso', 'elasreti', 'linfohi', 'adiposohi', 'cartcelhi', 'cartiposhi', 'oseocelhi', 'oseotiphi', 'pielhi', 'estratoshi', 'quemahi'] },
+    'ana-muscular-nervioso': { v: 6, n: ['funmus', 'promus', 'tipmus', 'orgmus', 'fibmus', 'sarcodet', 'sarcocon', 'acopmus', 'proneu', 'neuest', 'neutip', 'neufun', 'grisbl', 'gliatip', 'impfas', 'impcur', 'sinqui'] },
+    'ana-oseo': { v: 2, n: ['funose', 'matrizos', 'quimicahueso', 'celoseas', 'resorcio', 'esponjos', 'osteona', 'madurez', 'huesolargo', 'capashue', 'tiposhueso', 'osifmem', 'osifica', 'fractura', 'calciohueso', 'craneo', 'columna', 'vertebras', 'esqueleto', 'mano', 'articul'] },
     'ana-sangre': { v: 2, n: ['tubosangre', 'eritro', 'epoaltura', 'leucos', 'fagocita', 'hemostasia', 'gruposabo', 'llaveabo', 'aglutina', 'rhfetal', 'vasos', 'intercambio'] },
     'ana-cardiovascular': { v: 1, n: ['corazon', 'paredcor', 'coronarias', 'conduccion', 'ciclocar', 'ecg', 'circula', 'cayado', 'placa'] },
     'ana-respiratorio': { v: 1, n: ['viasresp', 'laringe', 'alveolo', 'ventila', 'espiro', 'gasestrans', 'controlresp'] },
@@ -116,7 +136,7 @@
     'ana-excretor': { v: 1, n: ['viasuri', 'rinoncorte', 'vejigacorte', 'nefrona', 'pasosorina', 'yuxta', 'raas', 'adhagua'] },
     'ana-reproductor': { v: 1, n: ['mascul', 'testiculo', 'celtest', 'femen', 'ovarioc', 'ciclomen', 'viajecig', 'placenta'] },
     'ana-endocrino': { v: 1, n: ['glandendo', 'mecanismo', 'hipofisis', 'tiroides', 'retroneg', 'suprarren', 'islote', 'glucosahor'] },
-    'qui-materia-atomo': { v: 1, n: ['clasmateria', 'separa', 'estadosmat', 'cambiosest', 'curvacal', 'modelosat', 'laminaoro', 'nucleido', 'ionforma', 'isotopos', 'ondapartes', 'espectro', 'saltoelec'] },
+    'qui-materia-atomo': { v: 16, n: ['clasnano', 'divide', 'formasmat', 'densi', 'fenomat', 'conserva', 'matener', 'separasol', 'separaliq', 'propgen', 'proppart', 'sistemasq', 'fisfus', 'serieshid', 'zeeman', 'otrosmod', 'evolmod', 'estadosag', 'plasmaq', 'cambiosest', 'curvacal', 'fasesagua', 'postdalton', 'tubocat', 'thomcampos', 'gotaaceite', 'laminaoro', 'chadneut', 'atomozonas', 'quarksn', 'nuclidolee', 'ionespar', 'tiposnuc', 'isotopos', 'ondapartes', 'espectro'], f: ['democ', 'aristo', 'thomsonat', 'rutherat', 'bohrat', 'cuantat', 'ondat', 'modact', 'ejprobeta', 'ejfases', 'ejbohr'] },
     'fis-vectores': { v: 1, n: ['elemvector', 'tiposvector', 'porescalar', 'poligono', 'paralelog', 'casosres', 'abanico', 'compovector', 'notables', 'unitarios', 'sumaejes'] },
     'fis-cinematica-1': { v: 1, n: ['elemmov', 'velocimetro', 'mrutira', 'encuentros', 'trenpuente', 'signoacel', 'galileo', 'grafmov', 'areavt'] },
     'fis-cinematica-2': { v: 1, n: ['plumapiedra', 'lanzavertical', 'parabola', 'angulostiro', 'tirohorizontal', 'circular', 'transmision'] },
@@ -127,8 +147,8 @@
     'fis-estatica': { v: 1, n: ['fuerzasdcl', 'hooke', 'dclplano', 'semaforo', 'lamyfig', 'poleas', 'friccion', 'planoangulo', 'momento', 'subibaja', 'palancas'] },
     'fis-electrostatica': { v: 1, n: ['signocarga', 'electriza', 'grafcoulomb', 'lineascampo', 'campopunto', 'campounif', 'equipot', 'condensador', 'asociacond'] },
     'fis-electrodinamica': { v: 1, n: ['circuitosimple', 'factoresres', 'graficaohm', 'serieparal', 'mixto', 'kirchhoff', 'medidores', 'efectojoule'] },
-    'qui-configuracion': { v: 1, n: ['nivelsub', 'orbitales', 'moeller', 'reglasconf', 'anomalas', 'numcuant', 'magnetismo'] },
-    'qui-tabla-periodica': { v: 1, n: ['tablabloques', 'tablametal', 'gruposa', 'tendencias', 'radioion', 'graficaei'] },
+    'qui-configuracion': { v: 4, n: ['orgzona', 'capasq', 'orbitales', 'orbestado', 'numcuant', 'gatosch', 'mlcajas', 'girosp', 'arbolnq', 'notacq', 'energiarel', 'reglasconf', 'serrucho', 'piramq', 'valbromo', 'anomalas', 'bypass', 'ionesconf', 'isoelec', 'magnetismo'], f: ['reempe', 'tamn', 'formal', 'orienta', 'revisanq', 'comparaiso', 'ejcuatro', 'ejcasillas', 'ejenergia', 'ejfosforo', 'ejcloro', 'ejhierro'] },
+    'qui-tabla-periodica': { v: 6, n: ['porclasif', 'triadas', 'telurico', 'octavas', 'volmeyer', 'tablacorta', 'moseleyrx', 'rectamos', 'tpaq', 'natart', 'estadosel', 'periodosq', 'gruposa', 'familiasb', 'tablabloques', 'ubica', 'tablametal', 'metalprop', 'nometalq', 'zefec', 'radiocat', 'radioion', 'ionizali', 'afinli', 'sucesivas', 'graficaei', 'enhcl', 'resumtend'], f: ['berzprout', 'periodoc', 'semimet', 'tiporadio', 'varradio', 'carmetal', 'variaei', 'variaae', 'variaen', 'moseleypasos', 'ubicaejem', 'ejtriada', 'ejradio', 'ejionizacion', 'ejelectroneg'] },
     'qui-enlace': { v: 1, n: ['tiposenlace', 'lewisgrupos', 'escalaen', 'covalentes', 'sigmapi', 'hibridos', 'geometrias', 'polaridad', 'intermol', 'ebullhid'] },
     'qui-nomenclatura': { v: 1, n: ['mapafunc', 'cruceval', 'especiales', 'polihidrata', 'sales4', 'productosq'] },
     'qui-gases': { v: 1, n: ['variablesgas', 'barometrot', 'leyesgas', 'grafgas', 'volmolar', 'presparcial', 'difusion'] },
@@ -138,9 +158,9 @@
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); FIGURAS = FIGURAS.concat(LAM_TEMA[k].f || []); });
-  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^hu-/, 'assets/laminas/hu-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=1']];   // piezas que comparten los temas de Física, Historia Universal y Geografía
+  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|qui-materia-atomo|qui-configuracion|qui-tabla-periodica)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-)/, 'assets/laminas/eco-kit.js?v=2'], [/^ciu-/, 'assets/laminas/ciu-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=2']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres) y Geografía
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
-    var m, rx = /\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]\s*([a-z0-9]+)/gi, usa = {};
+    var m, rx = /(?:\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]|DIBUJO\s*:)\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;
     var ks = Object.keys(LAM_TEMA).filter(function (k) { return LAM_TEMA[k].n.concat(LAM_TEMA[k].f || []).some(function (x) { return usa[x]; }); });
     return KITS.filter(function (q) { return ks.some(function (k) { return q[0].test(k); }); }).map(function (q) { return q[1]; }).concat(ks.map(function (k) { return 'assets/laminas/' + k + '.js?v=' + LAM_TEMA[k].v; }));
@@ -259,7 +279,7 @@
     if (t === 'tabla') {
       var fs = L.filter(function (l) { return l.trim() && !/^\s*\|?\s*:?-{2,}/.test(l); }).map(function (l) { return l.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|').map(function (c) { return c.trim(); }); });
       if (fs.length < 2) errores.push('[TABLA] necesita encabezado y al menos 1 fila (línea ' + n + ')');
-      return { tipo: t, titulo: b.resto || '', filas: fs };
+      return { tipo: t, titulo: b.resto || '', filas: fs, columnas: /^columnas$/i.test(b.arg) };
     }
     // Línea de tiempo con detalle: 2004 | Facebook | facebook | ejemplo, y debajo sus viñetas
     if (t === 'linea' && L.some(function (l) { return /^\s*-/.test(l); })) {
@@ -307,10 +327,11 @@
       return { tipo: t, titulo: b.resto || '', frase: fr, items: nm };
     }
     if (t === 'ejemplo') {
-      var rp = '', ps3 = L.filter(function (l) { var m5 = l.trim().match(/^(?:RESPUESTA|RPTA\.?)\s*:\s*(.+)$/i); if (m5) rp = m5[1]; return l.trim() && !m5; });
+      var rp = '', dj = null, ps3 = L.filter(function (l) { var md = l.trim().match(/^DIBUJO\s*:\s*([a-z0-9]+)\s*(.*)$/i); if (md) { dj = { n: md[1].toLowerCase(), a: md[2].trim() }; return false; } var m5 = l.trim().match(/^(?:RESPUESTA|RPTA\.?)\s*:\s*(.+)$/i); if (m5) rp = m5[1]; return l.trim() && !m5; });
       if (!b.resto) errores.push('[EJEMPLO] escribe el enunciado al lado (línea ' + n + ')');
       if (!ps3.length || !rp) errores.push('[EJEMPLO] necesita pasos y RESPUESTA: (línea ' + n + ')');
-      return { tipo: t, enunciado: b.resto, pasos: ps3.map(function (l) { var k5 = l.indexOf('|'); return k5 < 0 ? { t: l.trim(), d: '' } : { t: l.slice(0, k5).trim(), d: l.slice(k5 + 1).trim() }; }), respuesta: rp };
+      if (dj && FIGURAS.indexOf(dj.n) < 0) errores.push('[EJEMPLO] DIBUJO: «' + dj.n + '» no existe (línea ' + n + ')');
+      return { tipo: t, dibujo: dj || undefined, enunciado: b.resto, pasos: ps3.map(function (l) { var k5 = l.indexOf('|'); return k5 < 0 ? { t: l.trim(), d: '' } : { t: l.slice(0, k5).trim(), d: l.slice(k5 + 1).trim() }; }), respuesta: rp };
     }
     if (t === 'ficha' || t === 'texto') {
       var kf = (b.resto || '').indexOf('·'), fi = { tipo: t, nombre: (kf < 0 ? b.resto : b.resto.slice(0, kf)).trim(), sub: kf < 0 ? '' : b.resto.slice(kf + 1).trim() };
