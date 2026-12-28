@@ -114,4 +114,10 @@
 
   for (const n of 'gcgeosis gclocal gcnino gceratos gchumb gcaux'.split(' ')) LAM[n].ancha = true;
   K.detalla('gcgeosis gcutil gcpaisaje gcelem gcprin gclocal gcnino gcformas gceratos gchumb gccorr gcaux gcmetodo'.split(' '), MAS);
+  // ── Ejemplos resueltos con dibujo por pasos (piezas EJ de teoria-laminas.js)
+  const { CE, YA, VE, GR, tx, capa, late, pas, fle, guia, cua } = window.MCLamKit.EJ;
+  LAM.ejcircunf = () => { const X = 108, Y = 108, r = 78, p = (g, q) => { const a = (g - 90) * Math.PI / 180; return `${(X + q * Math.cos(a)).toFixed(1)} ${(Y + q * Math.sin(a)).toFixed(1)}`; }, cu = (g, h) => D(`M${X} ${Y}L${p(g, r)}A${r} ${r} 0 0 1 ${p(h, r)}Z`, '#FFC93C', '#fff', 1); return cua(C(X, Y, r, '#3A78B8', st('#8FD0FF', 2)).replace('<circle', '<circle data-papel="#CFE6F8"') + cu(0, 7.2) + C(X, Y, 3.4, '#fff') + D(`M${p(0, r + 5)}A${r + 5} ${r + 5} 0 0 1 ${p(7.2, r + 5)}`, 0, '#FF5F6E', 4) + D('M120 24Q150 8 196 22', 0, GR, 1.4) + tx(200, 20, 'un trozo: 7,2°', 13, '#fff', 'start') + tx(200, 38, '= 5000 estadios', 13, '#fff', 'start') +
+    capa(1, D(fila(50, i => `M${X} ${Y}L${p(i * 7.2, r)}`), 0, '#fff', .8, ' stroke-opacity=".7"') + cu(0, 7.2) + tx(256, 86, '360 ÷ 7,2 = 50', 14, YA) + tx(256, 103, 'caben 50 trozos', 12, YA)) +
+    capa(2, C(X, Y, r + 5, 'none', st(VE, 4)) + `<g class="mv">${C(X, Y - r - 5, 5, '#fff')}<animateTransform attributeName="transform" type="rotate" from="0 ${X} ${Y}" to="360 ${X} ${Y}" dur="5s" repeatCount="indefinite"/></g>` + tx(256, 134, '50 × 5000', 14, VE)) +
+    capa(3, pas(248, 166, '250 000 estadios', VE, 12.5)), 'El ángulo de 7,2° cabe 50 veces en la circunferencia', 320, 208); };
 });

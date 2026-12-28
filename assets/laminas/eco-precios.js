@@ -88,4 +88,39 @@
     escena('Una faja llena de galletas y un palto pequeño que recién crece', '#DDEBFA', '#F6FBFF', cto2('#D6E4F4') + D('M6 90H122V100H6Z', '#3A4050', OS, 1.6) + fil(6, i => C(14 + i * 20, 95, 3.6, '#A8B0C0', st(OS, 1))) + D0('M20 100V126M108 100V126', 0, '#5E6474', 5) + fil(4, i => bols(20 + i * 29, 90, .8, ['#F2B82A', '#E3323E'][i % 2], 'gall')) + eti(64, 24, 'en un día', '#D9F5B8', 58) + D0('M136 104H236V135H136Z', '#8A5A2C') + P(164, 110, .9, D0('M0 0V-26', 0, '#5E3A1E', 3) + D('M0 -12Q-14 -14 -16 -26Q-2 -24 0 -12ZM0 -16Q14 -18 16 -30Q2 -28 0 -16ZM0 -24Q-6 -34 0 -42Q6 -34 0 -24Z', '#4EA84E', '#1E5A26', 1.2)) + camp(208, 84, .94) + eti(186, 24, 'en 3 años', '#FFE45A', 60))]);
 
   for (const n of 'ekdemanda ekoferta ekpunto ekcambeq'.split(' ')) LAM[n].ancha = true;
+  // ── Ejemplos resueltos con dibujo por pasos (piezas EJ de teoria-laminas.js)
+  const { CE, YA, VE, GR, tx, capa, late, pas, fle, ejes: ejE, guia, cua } = window.MCLamKit.EJ;
+  const linE = (d, c) => D0(d, 0, c, 3), ptoE = (x, y, c) => '<g>' + C(x, y, 5.5, c, st('#fff', 1.6)) + '</g>';
+  const plaza = (x, y, w) => E(x, y, w, 5, '#2B3670');
+  LAM.ejpescado = () => cua(ejE(40, 178, 200, 134, 'pescados', 'precio') + guia('M40 104H232') + tx(45, 98, 'mismo precio', 11, GR, 'start') + linE('M80 44L190 164', CE) + tx(76, 58, 'D₁', 13, CE, 'end') + guia('M135 104V178', CE) + ptoE(135, 104, CE) + tx(133, 194, '50', 13, CE, 'end') +
+    plaza(278, 166, 34) + pue(278, 164, .66, '#2F6FD4', sen(0, -38, .8, { r: '#2FAE6E', z: mand('#fff') })) + fil(3, i => pez(262 + i * 16, 142, .7)) +
+    capa(1, fle(139, 104, 162, 104, YA) + pas(194, 88, '+15', YA)) +
+    capa(2, linE('M109 44L219 164', VE) + tx(224, 160, 'D₂', 13, VE, 'start') + guia('M164 104V178', VE) + ptoE(164, 104, VE) + tx(164, 194, '65', 13, VE)) +
+    capa(3, late(fle(100, 56, 116, 56, VE, 3)) + pas(222, 26, 'la curva va a la derecha', VE, 12)), 'La demanda de pescado pasa de 50 a 65 al mismo precio', 320, 208);
+  LAM.ejmenu = () => { const x = q => 48 + q * 1.8, y = p => 170 - (p - 7) * 25; return cua(ejE(48, 170, 184, 142, 'menús', 'precio', 30) + [12, 10, 8].map(p => tx(43, y(p) + 4, 'S/ ' + p, 11.5, p === 8 ? '#fff' : GR, 'end')).join('') + guia(`M48 ${y(8)}H214`, '#fff') +
+    linE(`M${x(20)} ${y(12)}L${x(50)} ${y(10)}L${x(90)} ${y(8)}`, '#C9A6FF') + tx(x(20) + 8, y(12) - 5, 'compran', 11.5, '#C9A6FF', 'start') + linE(`M${x(80)} ${y(12)}L${x(50)} ${y(10)}L${x(25)} ${y(8)}`, '#FF9F5A') + tx(x(80) + 6, y(12) + 2, 'venden', 11.5, '#FF9F5A', 'start') +
+    plaza(284, 166, 28) + per(284, 135, .82, { r: '#fff', c: '#6E7486', b: [[-12, 4], [12, 4]], z: G('translate(0 2) scale(.8)', plat(0, 0, 1)) }) + tx(284, 188, '¿hay menú?', 11.5, '#fff') +
+    capa(1, guia(`M${x(90)} ${y(8)}V170`, CE) + ptoE(x(90), y(8), CE) + tx(x(90), 186, '90', 14, CE)) +
+    capa(2, guia(`M${x(25)} ${y(8)}V170`, YA) + ptoE(x(25), y(8), YA) + tx(x(25), 186, '25', 14, YA)) +
+    capa(3, late(D0(`M${x(25) + 9} ${y(8)}H${x(90) - 9}`, 0, VE, 5)) + pas(x(57), y(8) + 13, 'faltan 65', VE, 12)) +
+    capa(4, fle(230, y(8), 230, y(10) + 2, VE, 3) + tx(238, 86, 'el precio', 11.5, VE, 'start') + tx(238, 99, 'subirá', 11.5, VE, 'start') + pas(264, 20, '65 sin menú')), 'A S/ 8 compran 90, venden 25 y faltan 65', 320, 206); };
+  LAM.ejequil = () => { const x = q => 44 + q * 1.45, y = p => 174 - p * 7; return cua(ejE(44, 174, 154, 146, 'cantidad', 'precio') + linE(`M${x(8)} ${y(18.4)}L${x(92)} ${y(1.6)}`, '#C9A6FF') + tx(x(92) + 6, y(1.6) - 1, 'Qd', 13, '#C9A6FF', 'start') + linE(`M${x(23)} ${y(1)}L${x(77)} ${y(19)}`, '#FF9F5A') + tx(x(77) + 6, y(19) + 6, 'Qo', 13, '#FF9F5A', 'start') +
+    tx(262, 26, 'Qd = 100 − 5P', 12.5, '#C9A6FF') + tx(262, 44, 'Qo = 20 + 3P', 12.5, '#FF9F5A') + D0('M212 54H312', 0, '#3A4684', 1.6) +
+    capa(1, late(C(x(50), y(10), 11, 'none', st(CE, 2.6))) + tx(262, 74, '100 − 5P = 20 + 3P', 11.5, CE)) +
+    capa(2, tx(262, 98, '80 = 8P', 13, CE)) +
+    capa(3, guia(`M44 ${y(10)}H${x(50)}`, YA) + tx(38, y(10) + 5, '10', 14, YA, 'end') + tx(262, 122, 'P = 10', 14, YA)) +
+    capa(4, guia(`M${x(50)} ${y(10)}V174`, VE) + tx(x(50), 190, '50', 14, VE) + tx(262, 146, '100 − 50 = 50', 13, VE)) +
+    capa(5, ptoE(x(50), y(10), VE) + pas(262, 176, 'S/ 10 y 50', VE, 14)), 'La demanda y la oferta se cruzan en S/ 10 y 50 unidades', 320, 206); };
+  LAM.ejrosas = () => { const x = q => 44 + q * .5, y = p => 174 - p * 24, rosa = (a, b) => D0(`M${a} ${b}L${a * .3} 14`, 0, '#4EA84E', 1.8) + C(a, b, 5, '#E3323E', st('#7A0E18', 1)) + D0(`M${a - 2} ${b}q2 -3 4 0`, 0, '#FFB0B8', 1.1); return cua(ejE(44, 174, 206, 138, 'rosas', 'precio', 30) + linE(`M${x(130)} ${y(.66)}L${x(385)} ${y(5.7)}`, '#FF9F5A') + tx(x(385) + 5, y(5.7) + 6, 'O', 13, '#FF9F5A', 'start') + linE(`M${x(110)} ${y(3.7)}L${x(222)} ${y(1.6)}`, CE) + tx(x(110) - 5, y(3.7) + 2, 'D₁', 13, CE, 'end') +
+    tx(39, y(2) + 4, 'S/ 2', 11.5, CE, 'end') + tx(x(200), 190, '200', 13, CE) + ptoE(x(200), y(2), CE) + plaza(284, 162, 28) + dam(284, 132, .82, { r: '#D9567E', b: [[-10, 4], [10, 4]], z: P(0, -4, .85, [[-9, -4], [9, -4], [0, -10], [-5, 1], [5, 1]].map(q => rosa(q[0], q[1])).join('') + D('M-8 3H8L3 17H-3Z', '#FFF6DC', OS, 1.2)) }) +
+    capa(1, D0(`M44 ${y(2)}H${x(200)}V174H44Z`, CE, CE, 1.6, op(.28)) + ptoE(x(200), y(2), CE) + tx(80, 154, 'S/ 400', 13.5, '#fff')) +
+    capa(2, D0(`M44 ${y(5)}H${x(350)}V174H${x(200)}V${y(2)}H44Z`, YA, YA, 1.6, op(.2)) + linE(`M${x(290)} ${y(6.1)}L${x(420)} ${y(3.7)}`, YA) + tx(x(420) + 5, y(3.7) + 5, 'D₂', 13, YA, 'start') + tx(39, y(5) + 4, 'S/ 5', 11.5, YA, 'end') + tx(x(350), 190, '350', 13, YA) + ptoE(x(350), y(5), YA) + tx(98, 72, 'S/ 1 750', 13.5, YA)) +
+    capa(3, late(D0(`M46 ${y(5) + 2}H${x(350) - 2}V172H${x(200) + 3}V${y(2) - 3}H46Z`, 'none', VE, 3)) + pas(186, 146, '+1 350', VE, 12)) +
+    capa(4, pas(260, 20, 'subió S/ 1 350', VE, 12)), 'El ingreso por las rosas sube de S/ 400 a S/ 1 750', 320, 212); };
+  LAM.ejcine = () => { const x = q => 46 + q * .95, y = p => 174 - p * 6; return cua(ejE(46, 174, 168, 134, 'entradas', 'precio', 30) + [[100, 20, CE], [160, 15, YA]].map(q => tx(41, y(q[1]) + 4, 'S/ ' + q[1], 11.5, q[2], 'end') + tx(x(q[0]), 190, q[0], 13, q[2]) + ptoE(x(q[0]), y(q[1]), q[2])).join('') + D0('M240 174H314', 0, GR, 2) + tx(277, 190, 'recauda', 11.5, GR) +
+    P(168, 30, 1, D('M-30 -14H30V-5A5 5 0 0 0 30 5V14H-30V5A5 5 0 0 0 -30 -5Z', '#E3323E', OS, 1.4) + D0('M14 -12V12', 0, '#fff', 1.6, ' stroke-dasharray="3 3"') + letC(-8, 5, 'CINE', 13, '#fff')) +
+    capa(1, D0(`M46 ${y(20)}H${x(100)}V174H46Z`, CE, CE, 2, op(.28)) + tx(92, 112, 'S/ 2 000', 13, '#fff') + D('M244 174V94H272V174Z', CE, OS, 1.2) + tx(258, 88, '2 000', 11.5, CE)) +
+    capa(2, D0(`M46 ${y(15)}H${x(160)}V174H46Z`, YA, YA, 2, op(.18)) + tx(170, 152, 'S/ 2 400', 12.5, YA) + D('M282 174V78H310V174Z', YA, OS, 1.2) + tx(296, 72, '2 400', 11.5, YA)) +
+    capa(3, D('M282 94V78H310V94Z', VE, OS, 1.2) + late(D0('M282 94V78H310V94Z', 'none', '#fff', 2)) + guia('M272 94H282', VE) + tx(296, 56, '+400', 14, VE)) +
+    capa(4, pas(260, 26, 'sí le conviene', VE, 12)), 'Con entradas a S/ 15 el cine recauda S/ 400 más', 320, 212); };
 })();

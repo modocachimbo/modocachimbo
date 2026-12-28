@@ -92,4 +92,11 @@
     () => cieloC('#8ACDF4', '#EFF9FF', FO.mont(110, '#4E9A5A', 50, 216) + D0('M4 110H216V174H4Z', '#6EB05A') + D('M70 174Q96 140 90 122Q86 112 104 110H112Q104 116 112 126Q126 146 120 174Z', '#5A5E6C', OS, 1.5) + D0('M95 170Q108 142 101 124', 0, '#FFE27A', 2.6, ' stroke-dasharray="8 6"') + arbo(30, 140, .8) + arbo(56, 126, .6) + D('M142 150V108H206V150Z', '#EAF6FF', OS, 1.8) + D('M136 108L174 86L212 108Z', '#C9584A', OS, 1.6) + cruz(174, 122, 9) + D0('M166 150V134H182V150Z', '#5E6A84', OS, 1.2) + obr(140, 146, .7) + bcr(60, 84, .5, 'BANCO MUNDIAL', 11))]);
 
   LAM.ekfunbcr.ancha = true;
+  // ── Ejemplos resueltos con dibujo por pasos (piezas EJ de teoria-laminas.js)
+  const { CE, YA, VE, GR, tx, capa, late, pas, fle, guia, cua } = window.MCLamKit.EJ;
+  LAM.ejencaje = () => { const X = 20, W = 280, MO = '#C9A6FF', bar = (y, c) => D(`M${X} ${y}h${W}v28h${-W}Z`, c || '#3A4684', '#8FA3D9', 1.4), corte = (y, p, c, a, b) => { const w = W * p; return D(`M${X} ${y}h${w}v28h${-w}Z`, MO, OS, 1.2) + D(`M${X + w} ${y}h${W - w}v28h${w - W}Z`, '#5FB87A', OS, 1.2) + tx(X, y + 43, 'guarda ' + a, 12.5, MO, 'start') + tx(X + W, y + 43, 'presta ' + b, 12.5, c, 'end') + fil(p > .2 ? 3 : 1, i => mone(X + 14 + (i ? 4 : 0) + i * 21, y + 14, 9)) + fil(Math.floor((W - w - 42) / 37) + 1, i => bill(X + w + 24 + i * 37, y + 14, .74)); };
+    return cua(tx(160, 18, 'depósitos: S/ 1 000 000', 13, '#fff') + tx(X, 40, 'encaje 10 %', 13, '#fff', 'start') + bar(48) + tx(X, 118, 'encaje 25 %', 13, '#fff', 'start') + bar(126) +
+    capa(1, corte(48, .1, CE, '100 000', '900 000')) + capa(2, corte(126, .25, YA, '250 000', '750 000')) +
+    capa(3, late(D0('M48 126H90V154H48Z', 'none', VE, 3)) + fle(152, 112, 94, 122, VE) + tx(156, 115, '150 000 más guardados', 12.5, VE, 'start')) +
+    capa(4, pas(160, 194, 'S/ 150 000 menos para prestar')), 'Con encaje de 25 % los bancos prestan S/ 150 000 menos', 320, 212); };
 })();
