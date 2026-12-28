@@ -701,6 +701,16 @@ html[data-modo="claro"] .ejr-p b{color:#13322C}html[data-modo="claro"] .fic-d b{
 @media(max-width:480px){.fin-l{display:none}.fin{padding:16px 14px 18px}.fin h1{font-size:32px}.fin-b .cta.o{font-size:13px;letter-spacing:.02em}}
 html[data-modo="claro"] .fin{background:#fff;border-color:#E2E4E8;border-bottom-color:#CBD0D6}html[data-modo="claro"] .fin p,html[data-modo="claro"] .fin .premio small{color:#13322C}
 html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-color:#E2E4E8;border-bottom-color:#CBD0D6}
+/* final en una sola pantalla, sin deslizar: el búho cede el alto que falte; con poca altura todo se compacta y el celular echado va en dos columnas */
+.en-fin .wrap{display:flex;flex-direction:column;height:100vh;height:100dvh;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.en-fin #app,.en-fin .vista{flex:1;min-height:0;display:flex;flex-direction:column}.en-fin .vista>*{flex:none}
+.en-fin .vista>.fin{flex:0 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;margin-top:0}
+.en-fin .fin>*{flex:none}.en-fin .fin>img{flex:0 1 auto;min-height:0;align-self:center;object-fit:contain}
+@media(max-height:700px){.en-fin .fin{padding-top:14px;padding-bottom:16px}.en-fin .fin p{margin-bottom:0}.en-fin .premio{margin:12px 0}.en-fin .premio div{padding:8px 6px}.en-fin .fin-b{margin-top:0}}
+@media(max-height:560px){.en-fin .wrap{padding-top:max(10px,env(safe-area-inset-top))}.en-fin .top{margin-bottom:8px}.en-fin .fin{padding-top:10px;padding-bottom:12px}.en-fin .fin h1{font-size:28px;margin:2px 0}.en-fin .fin p{font-size:14px;line-height:1.3}.en-fin .premio{margin:8px 0}.en-fin .premio div{display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 6px}.en-fin .premio b{font-size:19px}.en-fin .fin-b{gap:8px}.en-fin .fin-b .cta{padding:9px 8px}}
+@media(max-height:480px) and (min-width:540px){.en-fin .vista>.fin{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);column-gap:20px;align-content:center;max-width:760px}.en-fin .fin>*{grid-column:2}.en-fin .fin>img{grid-column:1;grid-row:1/5;align-self:center;justify-self:center;width:100%;max-height:calc(100vh - 110px)}.en-fin .fin-l{display:none}.en-fin .fin-b .cta.o{font-size:13px;letter-spacing:.02em;white-space:nowrap}}
+@media(max-height:340px) and (min-width:540px){.en-fin .vista>.fin{padding-top:6px;padding-bottom:8px}.en-fin .fin h1{font-size:24px;margin:0}.en-fin .fin p{font-size:13px;line-height:1.2}.en-fin .premio{margin:6px 0}.en-fin .premio div{padding:2px 6px}.en-fin .fin-b{gap:6px}.en-fin .fin-b .cta{padding:7px 8px}}
+@media(max-height:295px) and (min-width:540px){.en-fin .fin p{display:none}}
 </style>
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
@@ -1492,6 +1502,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     else if (h[0] === 'fin') H = fin();
     else { var a0 = av(); H = parte(a0.fin ? 0 : Math.min(P.length - 1, a0.vista || 0)); }
     app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + (CURSO === 'quimica' ? ' qm' : '') + (/^(geografia|economia)$/.test(CURSO) ? ' gg' : '') + '">' + H + '</div>';
+    document.body.classList.toggle('en-fin', h[0] === 'fin');   // el final entra en una sola pantalla
     window.scrollTo(0, 0);
     katex(app); avisarVista();
     if (ojoTablas) { ojoTablas.disconnect(); app.querySelectorAll('.tbl').forEach(function (c) { ojoTablas.observe(c); }); }
