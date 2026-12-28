@@ -538,7 +538,7 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .qm .rj-g.n3 .rj-i>.fig{background:none;padding:7px 0 0}.qm .rj-g.n3 .rj-i>.fig>svg{display:block;width:76%;margin:0 auto;border-radius:10px}.qm [data-l=estadosag] .rj-g.n3 .rj-i>.fig{padding:0}.qm [data-l=estadosag] .rj-g.n3 .rj-i>.fig>svg{width:100%;max-height:none;border-radius:0}
 .qm .vi.tira.corta.t2 li{flex-direction:row;align-items:center;padding:0}.qm .vi.tira.corta.t2 .tira-d{width:47%;margin:8px 0 8px 8px;border-radius:12px}
 }
-/* Geografía en PC y tablet: la lámina grande va al lado de sus tarjetas, para que todo entre en una sola pantalla */
+/* Todos los cursos (Química tiene lo suyo, .qm) en PC y tablet: la lámina grande va al lado de sus tarjetas, para que todo entre en una sola pantalla */
 @media(min-width:700px){
 .gg .lam.ancha .lam-g{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}.gg .lam.ancha .lam-g>.fig{padding:4px}.gg .lam.ancha .fig svg{display:block;margin:0 auto;max-height:500px}
 .gg .lam.ancha[data-l] .lps{grid-template-columns:minmax(0,1fr);gap:6px}.gg .lam.ancha[data-l] .lps>*{grid-column:auto}
@@ -1445,6 +1445,23 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       if (l < LETRA - 1) c.querySelectorAll('.fig').forEach(function (f) { if (letraMin(f.parentElement) < LETRA - 1) f.insertAdjacentHTML('beforeend', '<button class="zoom-b" data-zoom aria-label="Ampliar el dibujo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg>Ampliar</button>'); });
     });
   }
+  // PC y tablet: ningún dibujo pasa de una pantalla (ALTO) mientras sus letras se lean; en las láminas anchas, si la letra queda chica, el dibujo toma un poco más de sitio
+  var ALTO = 520;
+  function midePantalla(z) {
+    if (z._mp === z.clientWidth || !z.clientWidth) return;
+    z._mp = z.clientWidth;
+    z.querySelectorAll('.lam-g').forEach(function (c) {
+      var svg = c.querySelector('.fig svg'), an = !!c.closest('.gg .lam.ancha'); if (!svg) return;
+      if (an) c.style.gridTemplateColumns = '';
+      if (innerWidth < 700) return;
+      var r = svg.getBoundingClientRect(), l = letraMin(c), dos = columnas(c) > 1, borde = c.querySelector('.fig').offsetWidth - r.width, k = 1;
+      if (r.height > ALTO) k = Math.max(ALTO / r.height, 10 / l);
+      else if (an && dos && l < 8.5) k = Math.min(8.5 / l, (c.clientWidth * .62 - borde) / r.width, 500 / r.height);
+      if (k > .97 && k < 1.03 || k > 1 && !an) return;
+      if (dos) c.style.gridTemplateColumns = Math.ceil(r.width * k + borde) + 'px minmax(0,1fr)';
+      if (k < 1) { svg.style.maxWidth = Math.floor(r.width * k) + 'px'; if (!dos) { svg.style.display = 'block'; svg.style.marginInline = 'auto'; } }
+    });
+  }
   function amplia(b) {
     var f = b.closest('.fig'), s = f.querySelector('svg'), l = letraMin(f.parentElement), v = document.createElement('div'), antes = document.activeElement;
     v.className = 'zoom-v'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Dibujo ampliado');
@@ -1464,14 +1481,14 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (h[0] === 'p') H = parte(Math.max(0, Math.min(P.length - 1, +h[1] || 0)));
     else if (h[0] === 'fin') H = fin();
     else { var a0 = av(); H = parte(a0.fin ? 0 : Math.min(P.length - 1, a0.vista || 0)); }
-    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + (CURSO === 'quimica' ? ' qm' : '') + (CURSO === 'geografia' ? ' gg' : '') + '">' + H + '</div>';
+    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + (CURSO === 'quimica' ? ' qm' : ' gg') + '">' + H + '</div>';
     window.scrollTo(0, 0);
     katex(app); avisarVista();
     if (ojoTablas) { ojoTablas.disconnect(); app.querySelectorAll('.tbl').forEach(function (c) { ojoTablas.observe(c); }); }
     if (vigia) vigia.disconnect();
     var bl = app.querySelectorAll('.blk');
     if (ancho) ancho.disconnect();
-    if ('ResizeObserver' in window) { ancho = new ResizeObserver(function (es) { es.forEach(function (e) { if (AJUSTA.test(CURSO)) ajustaDibujos(e.target); aireMarcas(e.target); cabeTitulos(e.target); }); }); bl.forEach(function (b) { ancho.observe(b); }); }
+    if ('ResizeObserver' in window) { ancho = new ResizeObserver(function (es) { es.forEach(function (e) { if (AJUSTA.test(CURSO)) ajustaDibujos(e.target); midePantalla(e.target); aireMarcas(e.target); cabeTitulos(e.target); }); }); bl.forEach(function (b) { ancho.observe(b); }); }
     if ('IntersectionObserver' in window) {
       vigia = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ver'); vigia.unobserve(e.target); } }); }, { threshold: .15 });
       bl.forEach(function (b) { vigia.observe(b); });
