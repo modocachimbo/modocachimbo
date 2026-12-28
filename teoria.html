@@ -653,6 +653,9 @@ html[data-modo="claro"] .ops li{background:#fff;border-color:#CFE6F7;color:#1332
 .ejr-p i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font:1000 13px Nunito}
 .ejr-p>div>span{flex:1;min-width:0;font-size:15px;color:var(--dim)}.ejr-p b .katex{font-size:1.15em}.ejr-p b{display:block;color:var(--t);font-size:18px;margin-top:2px}
 .ejr-r{margin-top:10px;background:rgba(88,204,2,.14);border:2px solid var(--verde);border-radius:14px;padding:10px 13px;font-size:16px;animation:sube .3s ease}
+/* Ejemplo con dibujo que avanza con los pasos: penúltimo paso amarillo (periodo) y último verde (grupo), como en el dibujo */
+.ejr-g{display:grid;gap:4px 16px;align-items:center;margin-top:10px}.ejr .ejr-d,html[data-modo="claro"] .ejr .ejr-d{margin:0;padding:4px;background:#151C3F}.ejr-d svg{display:block;width:100%}.ejr-d [data-ver]{animation:none}@media(min-width:700px){.ejr-g{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.ejr-g .ejr-p{margin-top:0}}
+.con-d .ejr-p>div:nth-last-child(2) i{background:#FFC93C;color:#10142A}.con-d .ejr-p>div:last-child i{background:#58CC02;color:#10142A}
 .ejr-b{display:block;width:100%;margin-top:12px;padding:12px;border-radius:14px;background:var(--azul);color:#fff;font:1000 14px Nunito;text-transform:uppercase;border-bottom:4px solid #0A6FB0}
 .fic{display:flex;gap:14px;align-items:center}.fic-a{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:1000 24px Nunito;color:#fff;background:linear-gradient(160deg,var(--mor),#5B32B8);border:3px solid #C6A6FF;overflow:hidden}.fic-a.con{width:92px;height:92px}.fic-a>*{grid-area:1/1}.fic-a img{width:100%;height:100%;object-fit:cover;display:block}.fic-c{color:var(--dim);font-size:11.5px;margin-top:8px}html[data-modo="claro"] .fic-c{color:#5B6B67}
 .fic strong{display:block;font-size:20px;line-height:1.2}.fic small{color:var(--dim);font-size:14px}
@@ -702,7 +705,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=116"></script>
+<script src="assets/teoria.js?v=117"></script>
 <script src="assets/teoria-laminas.js?v=69"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1180,7 +1183,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       var c = COLORES[k % COLORES.length], pre = x.t.slice(0, x.s.length), ig = pre.toUpperCase() === x.s.toUpperCase();
       return '<div class="nm" style="--c:' + c + ';animation-delay:' + (.1 * k) + 's"><b>' + tx(x.s) + '</b><span>' + (ig ? '<em>' + tx(pre) + '</em>' + tx(x.t.slice(x.s.length)) : tx(x.t)) + '</span>' + (x.d ? '<small>' + tx(x.d) + '</small>' : '') + '</div>';
     }).join('') + '</div></div>';
-    if (b.tipo === 'ejemplo') return '<div class="blk ejr">' + et(n, 'Ejemplo resuelto') + enunciadoHtml(b.enunciado) + '<div class="ejr-p">' + b.pasos.map(function (x, k) { return '<div class="oculto"><i>' + (k + 1) + '</i><span>' + tx(x.t) + (x.d ? '<b>' + tx(x.d) + '</b>' : '') + '</span></div>'; }).join('') + '</div><div class="ejr-r oculto">Respuesta: <b>' + tx(b.respuesta) + '</b></div><button class="ejr-b" data-paso>Ver paso 1</button></div>';
+    if (b.tipo === 'ejemplo') { var dj = b.dibujo && LAMS[b.dibujo.n] ? LAMS[b.dibujo.n](b.dibujo.a) : ''; return '<div class="blk ejr' + (dj ? ' con-d' : '') + '">' + et(n, 'Ejemplo resuelto') + enunciadoHtml(b.enunciado) + (dj ? '<div class="ejr-g"><div class="fig ejr-d">' + dj + '</div><div>' : '') + '<div class="ejr-p">' + b.pasos.map(function (x, k) { return '<div class="oculto"><i>' + (k + 1) + '</i><span>' + tx(x.t) + (x.d ? '<b>' + tx(x.d) + '</b>' : '') + '</span></div>'; }).join('') + '</div><div class="ejr-r oculto">Respuesta: <b>' + tx(b.respuesta) + '</b></div>' + (dj ? '</div></div>' : '') + '<button class="ejr-b" data-paso>Ver paso 1</button></div>'; }
     if (b.tipo === 'abierta') {
       var ck = 'mc-abierta:' + COD + ':' + b.pregunta.slice(0, 60), gu = ''; try { gu = localStorage.getItem(ck) || ''; } catch (e) {}
       return '<div class="blk abi">' + et(n, 'Pregunta abierta') + enunciadoHtml(b.pregunta) + (b.pista ? '<p class="abi-p"><b>Pista:</b> ' + tx(b.pista) + '</p>' : '') +
@@ -1513,6 +1516,8 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     }
     if (t.hasAttribute('data-paso')) {
       var ej = t.closest('.ejr'), oc = ej.querySelectorAll('.ejr-p>.oculto');
+      var va = ej.querySelectorAll('.ejr-p>div').length - oc.length + 1;   // paso que se destapa: el dibujo muestra sus capas data-ver hasta ahí; la respuesta es el paso siguiente
+      ej.querySelectorAll('.ejr-d [data-ver]').forEach(function (g) { if (+g.dataset.ver <= va + (oc.length <= 1 ? 1 : 0)) g.classList.remove('oculto'); });
       if (oc.length) oc[0].classList.remove('oculto');
       if (oc.length <= 1) { ej.querySelector('.ejr-r').classList.remove('oculto'); t.remove(); } else t.textContent = 'Ver paso ' + (ej.querySelectorAll('.ejr-p>div').length - oc.length + 2);
       katex(ej); son('toque'); return;

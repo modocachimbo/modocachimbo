@@ -128,6 +128,7 @@ POR QUÉ: …                → se muestra cuando el alumno responde
 [MAPA] Raíz               → mapa conceptual: «Rama | detalle | hijo; hijo» (con ejemplos: «Hijo: ejemplo / ejemplo»; [MAPA] Raíz · Título)
 [NEMOTECNIA] Para qué      → FRASE: … y «MA | Maltosa | detalle», una por línea
 [EJEMPLO] Enunciado       → problema resuelto: «Qué hago | operación» por línea y RESPUESTA: …
+                            Con dibujo que avanza con los pasos: una línea «DIBUJO: ubicaejem Fe» (Química, ubicar un elemento: Fe, Se o S)
 [ABIERTA] Pregunta        → el alumno escribe: PISTA: … (opcional), RESPUESTA: … (modelo) y «- » lo que debe tener
 [CASO] Título             → caso clínico: historia, PREGUNTA: … y RESPUESTA: … (se destapa)
 [FICHA] Nombre · años     → autor o personaje: «Obra | dato»
