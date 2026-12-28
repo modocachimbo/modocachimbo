@@ -2103,7 +2103,7 @@
             "text": "Reflación."
           }
         ],
-        "correct": 1
+        "correct": 4
       },
       {
         "text": "El Banco Central de Reserva del Perú establece como objetivo mantener la inflación anual dentro de un rango aproximado de $1\\ \\%$ a $3\\ \\%$ para garantizar estabilidad económica y confianza en la moneda nacional.\n¿Cómo se denomina esta estrategia monetaria?",
@@ -2423,7 +2423,7 @@
           },
           {
             "letter": "C",
-            "text": "Pagaré hipotecario."
+            "text": "Pagaré."
           },
           {
             "letter": "D",
@@ -2606,16 +2606,16 @@
         "correct": 4
       },
       {
-        "text": "Un grupo de países acuerda eliminar barreras comerciales, permitir la libre circulación de mercancías, capitales y trabajadores, y establecer políticas económicas comunes.\nSegún la integración económica internacional, este nivel corresponde a un:",
+        "text": "Cuatro países ya comercian sin aranceles entre ellos y cobran el mismo arancel a los productos que llegan de fuera. Ahora acuerdan que también los trabajadores y los capitales circulen libremente, pero cada país conserva su moneda y su propia política económica.\n¿Qué nivel de integración económica alcanzan?",
         "topic": "Economía · Comercio Internacional y los Ciclos Económicos",
         "options": [
           {
             "letter": "A",
-            "text": "Tratado bilateral."
+            "text": "Zona de libre comercio."
           },
           {
             "letter": "B",
-            "text": "Área de preferencias arancelarias."
+            "text": "Unión aduanera."
           },
           {
             "letter": "C",
@@ -2623,11 +2623,11 @@
           },
           {
             "letter": "D",
-            "text": "Zona de libre comercio simple."
+            "text": "Unión económica."
           },
           {
             "letter": "E",
-            "text": "Acuerdo aduanero parcial."
+            "text": "Área de preferencias arancelarias."
           }
         ],
         "correct": 2
