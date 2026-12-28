@@ -77,4 +77,12 @@
     escena('Una familia dueña de su casa', '#8ACDF4', '#EFF9FF', campo() + cbar(100, 112, 104, 84, '#F2C27A') + dam(48, 86, 1.06, { r: '#8A5AB4', b: [[-13, 9], [20, -4]] }) + docu(68, 48, 34, 38, 'TÍTULO', 7.4) + arbo(222, 110, .6))]);
 
   for (const n of 'cdtitulos cdpiramide'.split(' ')) LAM[n].ancha = true;
+  // ── Ejemplos resueltos con dibujo por pasos (piezas EJ de teoria-laminas.js)
+  const { CE, YA, VE, GR, tx, capa, late, pas, fle, guia, cua } = window.MCLamKit.EJ;
+  LAM.ejnorma = () => { const niv = (y, h, t, c) => { const a = (y - 18) * .5, b = (y + h - 18) * .5; return D(`M${100 - a} ${y}H${100 + a}L${100 + b} ${y + h}H${100 - b}Z`, c, OS, 1.6) + (t ? tx(100, y + h / 2 + 5, t, 13, '#10142A') : ''); }, doc = (y, t, a, d, c) => D(`M211 ${y}h106v62h-106Z`, '#FFFDF4', OS, 1.5) + D0(`M211 ${y}h106v18h-106Z`, c) + letC(264, y + 13, t, 11.5, '#fff') + tx(264, y + 36, d, 15, '#1B1426') + tx(264, y + 53, 'año ' + a, 12, '#4A4658');
+    return cua(D('M100 18L125 68H75Z', '#8FA3D9', OS, 1.6) + niv(68, 50, '', '#8FA3D9') + niv(118, 50, '', '#8FA3D9') + doc(18, 'LEY', 2015, '30 días', '#33507E') + doc(106, 'DECRETO SUPREMO', 2025, '15 días', '#8A5A34').replace('font-size="11.5"', 'font-size="9.5"') +
+    capa(1, niv(68, 50, 'ley', CE) + niv(118, 50, 'decreto supremo', '#C9A6FF') + fle(206, 48, 142, 88, CE) + fle(206, 140, 176, 144, '#C9A6FF')) +
+    capa(2, late(D0('M208 103H319V171H208Z', 'none', YA, 2.6)) + tx(264, 186, 'es más nuevo', 12.5, YA)) +
+    capa(3, fle(18, 166, 18, 34, VE, 3.4) + tx(28, 28, 'manda', 12.5, VE, 'start') + tx(28, 43, 'más', 12.5, VE, 'start') + tx(100, 186, 'primero, la jerarquía', 12.5, VE)) +
+    capa(4, late(D0('M208 15H319V83H208Z', 'none', VE, 3)) + pas(160, 206, 'se cumple la ley: 30 días')), 'La ley está sobre el decreto supremo aunque sea más antigua', 320, 224); };
 })();

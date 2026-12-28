@@ -85,4 +85,10 @@
       L(N, 0, 80, 24, null) + L(N, 1, 220, 24, null) + L(N, 2, 360, 24, null), 'Cuánto se puede dejar libremente según los herederos forzosos'); };
 
   LAM.cdgrados.ancha = LAM.cdlegitima.ancha = true;
+  // ── Ejemplos resueltos con dibujo por pasos (piezas EJ de teoria-laminas.js)
+  const { CE, YA, VE, GR, tx, capa, late, pas, fle, guia, cua } = window.MCLamKit.EJ;
+  LAM.ejprima = () => { const pr = (f, x, y, t, q) => C(x, y, 25, '#26306A', st('#8FA3D9', 1.8)) + G(`translate(${x} ${y + 6}) scale(.56)`, f(0, 0, 1, q)) + tx(x, y + 41, t, 12.5, '#fff'), paso = (n, d, x, y, c, a) => D0(d, 0, c, 3.4) + a + C(x, y, 11, c, st('#141B3E', 2)) + tx(x, y + 5, n, 14, '#10142A'), pu = (x, y, g, c) => G(`translate(${x} ${y}) rotate(${g})`, D('M-10 -6L0 0L-10 6Z', c));
+    return cua(D0('M84 166V120M96 84L136 58M184 58L224 84M236 120V166', 0, '#4A5794', 2, ' stroke-dasharray="4 5"') + pr(abue, 160, 38, 'tu abuela') + pr(dam, 84, 98, '', { r: '#2FAE6E' }) + tx(52, 102, 'tu mamá', 12.5, '#fff', 'end') + pr(dam, 236, 98, '', { r: '#F2A02A', p: '#1E1614' }) + tx(268, 102, 'tu tía', 12.5, '#fff', 'start') + pr(esco, 84, 186, 'tú') + pr(dam, 236, 186, 'tu prima', { r: '#D9567E' }) +
+    capa(1, paso(1, 'M84 160V134', 84, 142, CE, pu(84, 125, -90, CE))) + capa(2, paso(2, 'M104 78L126 60', 113, 68, CE, pu(134, 53, -39, CE))) + capa(3, paso(3, 'M186 53L210 73', 201, 66, YA, pu(217, 79, 39, YA))) + capa(4, paso(4, 'M236 124V150', 236, 137, VE, pu(236, 160, 90, VE))) +
+    capa(5, late(C(236, 186, 29, 'none', st(VE, 2.4))) + pas(160, 146, '4.º grado', VE, 15) + tx(160, 172, 'colateral', 13, VE)), 'De ti a tu prima hermana hay cuatro pasos', 320, 238); };
 })();

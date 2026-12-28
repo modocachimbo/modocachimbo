@@ -62,7 +62,9 @@ LAM.ejnombre = () => cel(
 - **Fondo oscuro con letras o flechas encima:** ponle `data-papel="#FFF3C4"` (u otro claro) para que se lea en el PDF.
 - **Tamaño:** unos 320 × 210. En PC va a la izquierda de los pasos y en celular, arriba. Todo junto cabe en una pantalla.
 - **Revisa** cada paso, no solo el final, en PC y celular, y la hoja del PDF.
-- Modelos: `ejcuatro`, `ejcasillas`, `ejenergia`, `ejfosforo`, `ejcloro`, `ejhierro` (`qui-configuracion.js`); `ejprobeta`, `ejfases`, `ejbohr` (`qui-materia-atomo.js`); `ubicaejem`, `ejtriada`, `ejradio`, `ejionizacion`, `ejelectroneg` (`qui-tabla-periodica.js`).
+- Modelos: `ejcuatro`, `ejcasillas`, `ejenergia`, `ejfosforo`, `ejcloro`, `ejhierro` (`qui-configuracion.js`); `ejprobeta`, `ejfases`, `ejbohr` (`qui-materia-atomo.js`); `ubicaejem`, `ejtriada`, `ejradio`, `ejionizacion`, `ejelectroneg` (`qui-tabla-periodica.js`). En Sociales: gráficos de oferta y demanda `ejpescado`, `ejmenu`, `ejequil`, `ejrosas`, `ejcine` (`eco-precios.js`); barras `ejchacra` y conteo `ejpea` (`eco-proceso-economico.js`); `ejfob`, `ejventaja`, `ejpbi` (`eco-comercio-ciclos.js`); husos y mapa `ejhusoeste`, `ejantipoda` (`geo-geodesia.js`); árbol familiar `ejprima` (`ciu-familia.js`); escalera `ejjuicio` y pirámide `ejnorma`.
+- Piezas listas en `window.MCLamKit.EJ` (`teoria-laminas.js`): `cua` (cuadro 320×210), `capa(n, …)` (sale con el paso n), `late` (parpadea para guiar la vista), `pas` (pastilla con letra oscura), `fle` (flecha), `ejes` (gráfico; el último dato baja el nombre del eje si choca con los números), `guia` (línea punteada), `tx` y los colores `CE`, `YA`, `VE`, `GR`.
+- En el PDF, un texto de menos de 4 letras escrito justo después de un `circle` se queda blanco: encierra el círculo en `<g>`. A un fondo oscuro que no sea el cuadro grande, ponle `data-papel="#E6ECFA"`.
 
 ## Rótulos
 - En las láminas anchas (`LAM.x.ancha = true`) los rótulos de `L()` y sus líneas se achican solos; un nombre de lugar en un mapa también, si va dentro de `<g class="lp-r">`. Pasa en PC y tablet, para que no se vean gigantes. Liseth los quiere de un tamaño parecido al del texto: compruébalo en la captura de PC.

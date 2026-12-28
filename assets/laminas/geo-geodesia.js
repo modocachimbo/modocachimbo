@@ -103,4 +103,21 @@
 
   for (const n of 'gomide gocenit goparal gomerid gogreen golinea goextre goantip gohusos gomagne gorosa gocurvas'.split(' ')) LAM[n].ancha = true;
   K.detalla('gomide gocenit goparal goecuad gomerid gogreen golinea gocoord goextre goantip gohusos goregla gomagne gorosa goorien godocs goproy gocurvas goreglas'.split(' '), MAS);
+  // ── Ejemplos resueltos con dibujo por pasos (piezas EJ de teoria-laminas.js)
+  const { CE, YA, VE, GR, tx, capa, late, pas, fle, guia, cua } = window.MCLamKit.EJ;
+  const mapaE = (id, x, y, w, h, tr) => `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">` + D(`M${x} ${y}h${w}v${h}h${-w}Z`, '#2F78B8') + G(tr, D(WORH, '#E8DDAE', '#8A7A4A', .9)) + '</g>';
+  LAM.ejantipoda = () => { const x = l => 6 + (l + 180) * .8556, y = b => 30 + (78 - b) * 1.0963, pt = (l, b, c) => C(x(l), y(b), 5.5, c, st('#fff', 1.8)); return cua(mapaE('ejant', 6, 30, 308, 149, 'translate(6 30) scale(.7)') + D(`M6 ${y(0)}H314`, 0, '#FF4A5A', 1.8) + letC(36, y(0) + 13, 'ecuador', 11, '#FFD0D4') + D(`M${x(0)} 30V179`, 0, '#FFE27A', 1.4, ' stroke-dasharray="4 4"') + pt(-77, -12, '#E3222E') + letC(x(-77) - 10, y(-12) + 22, 'Lima', 13, '#fff') + tx(x(-77), 20, '12° S, 77° O', 13, '#fff') +
+    capa(1, fle(x(-77), y(-12) - 7, x(-77), y(12) + 7, CE, 3) + pt(-77, 12, CE) + pas(x(-77) - 34, y(12) - 8, '12° N', CE, 12.5)) +
+    capa(2, guia(`M${x(-77) + 8} ${y(12)}H${x(103) - 8}`, YA) + `<g>${C(x(-77) + 14, y(12), 4, YA)}<animateTransform attributeName="transform" type="translate" values="0 0;${(180 * .8556 - 24).toFixed(0)} 0" dur="2.6s" repeatCount="indefinite"/></g>` + pas(x(0) + 4, y(12) - 16, '180° − 77° = 103°', YA, 12)) +
+    capa(3, pt(103, 12, VE) + late(C(x(103), y(12), 11, 'none', st(VE, 2.4))) + pas(x(103) + 18, y(12) + 24, '103° E', VE, 12.5)) +
+    capa(4, pas(160, 194, 'antípoda: 12° N, 103° E')), 'De Lima a su antípoda, cerca de Camboya', 320, 212); };
+  // Husos horarios: o = extremo oeste del mapa, k = puntos por grado, a = ciudad con hora conocida, b = ciudad que se pregunta
+  const husoE = (id, o, k, a, b, t, desc) => { const x = l => 16 + (l - o) * k, e = x(b[1]) > x(a[1]) ? 1 : -1, n = Math.abs(a[1] - b[1]) / 15, i0 = Math.min(a[1], b[1]), esc = k / 1.2222, reloj = (c, h) => relW(x(c[1]), 40, 24, h, 0), nom = c => tx(x(c[1]), 78, c[0] + ' · ' + c[2], 12.5, '#fff');
+    return cua(mapaE(id, 16, 86, 288, 64, `translate(${(16 - (o + 180) * k).toFixed(1)} ${(118 - 78 * 1.566 * esc).toFixed(1)}) scale(${esc.toFixed(4)})`) + fila(Math.floor(288 / (15 * k)) + 1, i => D(`M${(16 + i * 15 * k).toFixed(1)} 86V150`, 0, '#fff', 1, ' stroke-opacity=".55"')) + [a, b].map(c => D(`M${x(c[1])} 84V154`, 0, '#FF4A5A', 2.6) + nom(c)).join('') + reloj(a, a[3]) + C(x(b[1]), 40, 24, '#26306A', st(GR, 2)) + tx(x(b[1]), 47, '?', 20, '#fff') + tx(x(a[1]) + 30, 45, a[4], 13, '#fff', 'start') +
+    capa(1, D(`M${x(i0)} 158V165H${x(i0 + n * 15)}V158`, 0, CE, 2.4) + tx((x(a[1]) + x(b[1])) / 2, 181, t[0], 13.5, CE)) +
+    capa(2, fila(n, i => tx(x(i0) + (i + .5) * 15 * k, 124, e > 0 ? i + 1 : n - i, 14, '#10142A').replace(/^/, C(x(i0) + (i + .5) * 15 * k, 119, 10, YA)))) +
+    capa(3, fle(x(a[1]) + e * 4, 100, x(b[1]) - e * 4, 100, VE, 3) + pas((x(a[1]) + x(b[1])) / 2, 56, t[1], VE, 13)) +
+    capa(4, reloj(b, b[3]) + late(C(x(b[1]), 40, 28, 'none', st(VE, 2.4))) + pas(160, 200, t[2], VE, 13)), desc, 320, 216); };
+  LAM.ejhusoeste = () => husoE('ejhue', -90, 1.92, ['A', -75, '75° O', 8, '8 a. m.'], ['B', 45, '45° E', 4], ['75° + 45° = 120°', '+8 horas', 'en B son las 4 p. m.'], 'De 75° O a 45° E hay ocho horas más');
+  LAM.ejhusooeste = () => husoE('ejhuo', -120, 2.4, ['C', -30, '30° O', 1, '1 p. m.'], ['D', -90, '90° O', 9], ['90° − 30° = 60°', '−4 horas', 'en D son las 9 a. m.'], 'De 30° O a 90° O hay cuatro horas menos');
 });

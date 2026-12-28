@@ -97,4 +97,11 @@
     escena('Dos gerentes piensan qué hará el otro y ninguno se mueve', '#E4DCF4', '#F8F5FD', cto2('#D9D0EC') + trj(46, 84, 1.04, { b: [[-13, 9], [16, 4]] }) + dam(194, 84, 1.04, { r: '#C9202C', b: [[-16, 4], [13, 9]] }) + mesa(70, 98, 100, 26) + eti(92, 90, 'S/ 50', '#D9ECFF', 40) + eti(148, 90, 'S/ 50', '#FFD0C8', 40) + pien(84, 30, 20, 50, 48, eti(84, 30, '¿bajará?', '#fff', 62).replace(/<path[^>]*>/, '')) + pien(162, 30, 20, 190, 48, eti(162, 30, '¿bajará?', '#fff', 62).replace(/<path[^>]*>/, '')))]);
 
   for (const n of 'ekflujo ekperfecta ekestruc'.split(' ')) LAM[n].ancha = true;
+  // ── Ejemplos resueltos con dibujo por pasos (piezas EJ de teoria-laminas.js)
+  const { CE, YA, VE, GR, tx, capa, late, pas, fle, guia, cua } = window.MCLamKit.EJ;
+  LAM.ejflujo = () => cua(E(62, 146, 54, 6, '#2B3670') + fab(62, 144, .82) + tx(62, 168, 'empresas', 13, '#fff') + E(262, 146, 50, 6, '#2B3670') + cbar(238, 144, 58, 50) + per(222, 122, .62, { r: '#2FAE6E' }) + dam(246, 124, .58) + tx(262, 168, 'familias', 13, '#fff') +
+    [['salarios', '5 000'], ['alquileres', '2 000'], ['intereses y ganancias', '1 000']].map((q, i) => tx(188, 16 + i * 16, q[0], 12, '#fff', 'end') + tx(236, 16 + i * 16, q[1], 13, '#fff', 'end')).join('') +
+    capa(1, D0('M194 54H238', 0, YA, 1.8) + D0('M66 72Q160 48 252 76', 0, YA, 3) + G('translate(256 78) rotate(20)', D('M-9 -6L1 0L-9 6Z', YA)) + `<g>${mone(160, 61, 9)}<animateTransform attributeName="transform" type="translate" values="-84 9;0 0;84 9" dur="2.6s" repeatCount="indefinite"/></g>` + pas(160, 88, 'S/ 8 000', YA)) +
+    capa(2, D0('M252 178Q160 206 74 180', 0, VE, 3) + G('translate(70 178) rotate(198)', D('M-9 -6L1 0L-9 6Z', VE)) + `<g>${mone(160, 192, 9)}<animateTransform attributeName="transform" type="translate" values="84 -10;0 0;-84 -10" dur="2.6s" repeatCount="indefinite"/></g>` + tx(160, 174, 'S/ 8 000', 14, VE)) +
+    capa(3, pas(160, 216, 'lo que sale, regresa como compras', VE, 12)), 'El dinero va de las empresas a las familias y regresa', 320, 232);
 })();
