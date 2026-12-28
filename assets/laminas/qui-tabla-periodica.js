@@ -169,10 +169,12 @@
     return lam(tabla(X, Y, a, cb, true) + L(N, 0, 58, 24, X + 8, Y + 4) + L(N, 1, 324, 24, X + 13.5 * a, Y + a + 4) + L(N, 2, 172, 84, X + 6 * a, Y + 3 * a + 6) + L(N, 3, 226, 300, 220, Y + 9.3 * a), H, 'Bloques de la tabla periódica');
   };
 
-  LAM.ubica = (N, _, k) => { const o = (x, t, l, e, c) => sub(x, 62, t, l, e, 30, c), an = (x, y, r) => sm(C(x, y, r, 'none', st(AM, 3)), '1;.15;1', 1.8); return cel([
-    () => T(38, 62, '[Ne]', 22, GR) + o(98, 3, 's', '2') + o(158, 3, 'p', '1') + an(148, 52, 11.500) + meF(148, 70, 148, 92, AM, 3) + T(110, 118, 'mayor nivel: periodo 3', 15, '#fff'),
-    () => T(38, 62, '[Ne]', 22, GR) + o(98, 3, 's', '2') + o(158, 3, 'p', '1') + an(119, 42, 10) + an(178, 42, 10) + D('M119 60V82H178V60', 0, AM, 2.4) + T(110, 118, '2 + 1 = 3: grupo IIIA', 15, '#fff'),
-    () => T(38, 62, '[Ar]', 22, GR) + o(98, 4, 's', '2') + o(158, 3, 'd', '1') + an(119, 42, 10) + an(178, 42, 10) + D('M119 60V82H178V60', 0, AM, 2.4) + T(110, 118, '2 + 1 = 3: grupo IIIB', 15, '#fff')][k](), N[k], 220, 134); };
+  LAM.ubica = (N, _, k) => {
+    // Cada signo va en su propio punto, así el círculo queda centrado en él
+    const o = (x, n, l, e, c) => T(x, 64, n, 32, c) + T(x + 22, 64, l, 32, c) + T(x + 42, 45, e, 23, c), an = (x, y, r) => sm(C(x, y, r, 'none', st(AM, 3)), '1;.35;1', 1.8);
+    const g = T(32, 63, k < 2 ? '[Ne]' : '[Ar]', 22, GR);
+    return cel(g + o(74, k < 2 ? 3 : 4, 's', '2', CS[0]) + o(150, 3, k < 2 ? 'p' : 'd', '1', CS[k < 2 ? 1 : 2]) + (k ? an(116, 38, 12) + an(192, 38, 12) + D('M116 52V84H192V52', 0, AM, 2.4) : an(150, 54, 12.5) + meF(150, 71, 150, 96, AM, 3)) + T(110, 119, ['mayor nivel: periodo 3', '2 + 1 = 3: grupo IIIA', '2 + 1 = 3: grupo IIIB'][k], 15, '#fff'), N[k], 220, 134);
+  };
   LAM.ubica.rejilla = 3;
 
   // ===== Clases de elementos =====
