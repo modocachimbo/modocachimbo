@@ -2218,6 +2218,7 @@
   {
     "num": "09",
     "name": "Identidad Cultural",
+    "teoria": "ciu-identidad-cultural",
     "questions": [
       {
         "text": "Machu Picchu es patrimonio:",
