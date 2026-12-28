@@ -148,7 +148,7 @@
     'fis-electrostatica': { v: 1, n: ['signocarga', 'electriza', 'grafcoulomb', 'lineascampo', 'campopunto', 'campounif', 'equipot', 'condensador', 'asociacond'] },
     'fis-electrodinamica': { v: 1, n: ['circuitosimple', 'factoresres', 'graficaohm', 'serieparal', 'mixto', 'kirchhoff', 'medidores', 'efectojoule'] },
     'qui-configuracion': { v: 3, n: ['orgzona', 'capasq', 'orbitales', 'orbestado', 'numcuant', 'gatosch', 'mlcajas', 'girosp', 'arbolnq', 'notacq', 'energiarel', 'reglasconf', 'serrucho', 'piramq', 'valbromo', 'anomalas', 'bypass', 'ionesconf', 'isoelec', 'magnetismo'], f: ['reempe', 'tamn', 'formal', 'orienta', 'revisanq', 'comparaiso'] },
-    'qui-tabla-periodica': { v: 1, n: ['tablabloques', 'tablametal', 'gruposa', 'tendencias', 'radioion', 'graficaei'] },
+    'qui-tabla-periodica': { v: 2, n: ['porclasif', 'triadas', 'telurico', 'octavas', 'volmeyer', 'tablacorta', 'moseleyrx', 'rectamos', 'tpaq', 'natart', 'estadosel', 'periodosq', 'gruposa', 'familiasb', 'tablabloques', 'ubica', 'tablametal', 'metalprop', 'nometalq', 'zefec', 'radiocat', 'radioion', 'ionizali', 'afinli', 'sucesivas', 'graficaei', 'enhcl', 'resumtend'], f: ['berzprout', 'periodoc', 'semimet', 'tiporadio', 'varradio', 'carmetal', 'variaei', 'variaae', 'variaen'] },
     'qui-enlace': { v: 1, n: ['tiposenlace', 'lewisgrupos', 'escalaen', 'covalentes', 'sigmapi', 'hibridos', 'geometrias', 'polaridad', 'intermol', 'ebullhid'] },
     'qui-nomenclatura': { v: 1, n: ['mapafunc', 'cruceval', 'especiales', 'polihidrata', 'sales4', 'productosq'] },
     'qui-gases': { v: 1, n: ['variablesgas', 'barometrot', 'leyesgas', 'grafgas', 'volmolar', 'presparcial', 'difusion'] },
@@ -158,7 +158,7 @@
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); FIGURAS = FIGURAS.concat(LAM_TEMA[k].f || []); });
-  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|qui-materia-atomo|qui-configuracion)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-)/, 'assets/laminas/eco-kit.js?v=2'], [/^ciu-/, 'assets/laminas/ciu-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=2']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres) y Geografía
+  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|qui-materia-atomo|qui-configuracion|qui-tabla-periodica)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-)/, 'assets/laminas/eco-kit.js?v=2'], [/^ciu-/, 'assets/laminas/ciu-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=2']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres) y Geografía
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
     var m, rx = /\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;
