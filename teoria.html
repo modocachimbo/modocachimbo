@@ -538,6 +538,14 @@ html[data-modo="claro"] .reto h3{color:#13322C}
 .qm .rj-g.n3 .rj-i>.fig{background:none;padding:7px 0 0}.qm .rj-g.n3 .rj-i>.fig>svg{display:block;width:76%;margin:0 auto;border-radius:10px}.qm [data-l=estadosag] .rj-g.n3 .rj-i>.fig{padding:0}.qm [data-l=estadosag] .rj-g.n3 .rj-i>.fig>svg{width:100%;max-height:none;border-radius:0}
 .qm .vi.tira.corta.t2 li{flex-direction:row;align-items:center;padding:0}.qm .vi.tira.corta.t2 .tira-d{width:47%;margin:8px 0 8px 8px;border-radius:12px}
 }
+/* Geografía en PC y tablet: la lámina grande va al lado de sus tarjetas, para que todo entre en una sola pantalla */
+@media(min-width:700px){
+.gg .lam.ancha .lam-g{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}.gg .lam.ancha .lam-g>.fig{padding:4px}.gg .lam.ancha .fig svg{display:block;margin:0 auto;max-height:500px}
+.gg .lam.ancha[data-l] .lps{grid-template-columns:minmax(0,1fr);gap:6px}.gg .lam.ancha[data-l] .lps>*{grid-column:auto}
+.gg .lam.ancha .lp{padding:6px 9px;gap:8px}.gg .lam.ancha .lp i{width:22px;height:22px;font-size:12px}.gg .lam.ancha .lp b{font-size:14.5px;line-height:1.25}.gg .lam.ancha .lp small{font-size:13px;line-height:1.3}
+.gg .lam.ancha:not(.it *) .lp-r{transform:scale(.9)}
+.gg .lam.ancha.k8 .lps{gap:4px}.gg .lam.ancha.k8 .lp{padding:4px 8px}
+}
 /* Fórmulas de Química más juntas: menos aire entre la ecuación, su nombre y la nota */
 .qm .fq .formula{margin-top:0;padding:0;line-height:1}.qm .fq .fo:not(.va) .katex{font-size:1.02em}.qm .fq.reac .fo .katex{font-size:.98em}.qm .fq .fo.va .katex{font-size:.98em}.qm .fq .formula .katex-display{margin:0}.qm .fq .fo.va>div{padding:3px 8px}.qm .fq .formula small{margin-top:3px;font-size:13.5px}
 /* Fórmula a la izquierda y a la derecha qué es cada letra ; en el PDF sigue debajo, porque ahí va a media hoja; con varias, van de dos en dos */
@@ -1458,7 +1466,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (h[0] === 'p') H = parte(Math.max(0, Math.min(P.length - 1, +h[1] || 0)));
     else if (h[0] === 'fin') H = fin();
     else { var a0 = av(); H = parte(a0.fin ? 0 : Math.min(P.length - 1, a0.vista || 0)); }
-    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + (CURSO === 'quimica' ? ' qm' : '') + '">' + H + '</div>';
+    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + (CURSO === 'quimica' ? ' qm' : '') + (CURSO === 'geografia' ? ' gg' : '') + '">' + H + '</div>';
     window.scrollTo(0, 0);
     katex(app); avisarVista();
     if (ojoTablas) { ojoTablas.disconnect(); app.querySelectorAll('.tbl').forEach(function (c) { ojoTablas.observe(c); }); }
