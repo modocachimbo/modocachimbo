@@ -1110,6 +1110,7 @@
   {
     "num": "05",
     "name": "Sistema Democrático",
+    "teoria": "ciu-sistema-democratico",
     "questions": [
       {
         "text": "Para votar en Perú necesitas tener:",

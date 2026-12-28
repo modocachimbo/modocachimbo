@@ -79,6 +79,7 @@
     'ciu-garantias': { v: 1, n: ['cdgarantia', 'cddonde', 'cdrapido', 'cdtiposhc', 'cdamparo', 'cdcondi', 'cddata', 'cdexcep', 'cdcumplir', 'cdrango', 'cdlegit', 'cdpopular', 'cdconflic', 'cdtc'] },
     'ciu-familia': { v: 1, n: ['cdayllu', 'cdtipofam', 'cdcambio', 'cdfunfam', 'cddebpad', 'cdparentes', 'cdgrados', 'cddebmat', 'cdregimen', 'cddivorcio', 'cdunion', 'cdfiguras', 'cdalimen', 'cdtestam', 'cdlegitima'] },
     'ciu-constitucion': { v: 1, n: ['cdfincon', 'cdconstit', 'cdclacon', 'cdpartes', 'cdtrescon', 'cddoscon', 'cdnuevo', 'cdbicam', 'cdtitulos', 'cdarticu', 'cdpiramide', 'cdchoque', 'cdreforma', 'cdinicia', 'cdcontrol', 'cdregeco'] },
+    'ciu-sistema-democratico': { v: 1, n: ['cddemohis', 'cdprinci', 'cdtipodem', 'cdperudem', 'cdestder', 'cdautorit', 'cdvoto', 'cdsuspen', 'cdpartici', 'cdnorefe', 'cdorgele', 'cdpleno', 'cdqueelige', 'cddiavot', 'cdotrasp', 'cdpartido'] },
     'geo-economica': { v: 1, n: ['ghsector', 'ghinten', 'ghexten', 'ghagro', 'ghirriga', 'ghcria', 'ghrazas', 'ghaflora', 'ghpesca', 'ghpeligro', 'ghminas', 'ghmina', 'ghenerg', 'ghindus', 'ghfactor', 'ghvias', 'ghtrans', 'ghturis'] },
     'geo-geodesia': { v: 1, n: ['gomide', 'gocenit', 'goparal', 'goecuad', 'gomerid', 'gogreen', 'golinea', 'gocoord', 'goextre', 'goantip', 'gohusos', 'goregla', 'gomagne', 'gorosa', 'goorien', 'godocs', 'goproy', 'gocurvas', 'goreglas'] },
     'geo-ocho-regiones': { v: 1, n: ['gwperfil', 'gwpistas', 'gwchala', 'gwyunga', 'gwyungas', 'gwquechua', 'gwsuni', 'gwpuna', 'gwjanca', 'gwrupa', 'gwomagua', 'gwpisos'] },
