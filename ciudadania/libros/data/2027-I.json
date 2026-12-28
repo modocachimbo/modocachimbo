@@ -1941,6 +1941,7 @@
   {
     "num": "08",
     "name": "El Poder Judicial y los Órganos Constitucionales Autónomos",
+    "teoria": "ciu-judicial-autonomos",
     "questions": [
       {
         "text": "Un juez penal recibe una llamada del congresista de su distrito pidiéndole \"celeridad\" en un caso de corrupción. El juez resuelve igual conforme a ley.\n¿Qué principio jurisdiccional se pone a prueba y qué órgano garantiza la independencia y vela por la legalidad?",
