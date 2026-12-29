@@ -229,14 +229,16 @@
       if (!f) { while (resto.length && !resto[0].trim()) resto.shift(); f = (resto.shift() || '').trim(); }
       if (!f) errores.push('[FÓRMULA] vacía (línea ' + n + ')');
       var FS = [], donde = [], notas = [], suma = function (l) { var c = l.split(/\s+>\s+/); FS.push({ f: c[0].trim(), d: c.slice(1).join(' > ').trim() }); };
-      if (f) suma(f);
+      var aspa = null, esAspa = function (l) { var q = l.match(/^ASPA:\s*(\S+)\s+(\S+)\s+(\S+)\s+(\S+)$/i); if (q) aspa = q.slice(1); return !!q; };   // ASPA: E n+ O 2-  (símbolo y carga de cada uno)
+      if (f && !esAspa(f)) suma(f);
       resto.forEach(function (l) {
         var s = l.trim();
+        if (esAspa(s)) return;
         if (s.charAt(0) === '$' && s.indexOf('|') > 0) { var c = s.split('|').map(function (x) { return x.trim(); }); donde.push({ s: c[0], q: c[1] || '', u: c[2] || '' }); }
         else if (s.charAt(0) === '$') suma(s);
         else notas.push(l);
       });
-      return { tipo: t, titulo: (b.arg || '').trim(), f: f, formulas: FS, donde: donde, nota: parrafos(notas).join(' ') };
+      return { tipo: t, titulo: (b.arg || '').trim(), f: f, formulas: FS, donde: donde, nota: parrafos(notas).join(' '), aspa: aspa };
     }
     if (t === 'tarjetas' || t === 'arbol' || t === 'pasos') {
       var it = items(L);
