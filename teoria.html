@@ -679,6 +679,8 @@ html[data-modo="claro"] .ops li{background:#fff;border-color:#CFE6F7;color:#1332
 .ley-e{background-color:rgba(255,255,255,.03);background-image:linear-gradient(rgba(140,170,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,255,.1) 1px,transparent 1px);background-size:14px 14px}
 .ley-e{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;justify-content:center;padding:9px 10px;border-top:1.5px dashed color-mix(in srgb,var(--c) 55%,transparent);font-size:15px}.ley-e>b{font-size:13px;font-weight:900;color:var(--t)}.ley-e>span{min-width:0}
 html[data-modo="claro"] .ley{background:#fff}html[data-modo="claro"] .ley-f{color:#111}html[data-modo="claro"] .ley-e{background-color:#FBFDFF;background-image:linear-gradient(#E3EDF8 1px,transparent 1px),linear-gradient(90deg,#E3EDF8 1px,transparent 1px)}
+/* En celular: tarjeta baja, con la ecuación y su ejemplo lado a lado si entran */
+@media screen and (max-width:520px){.leyes{gap:8px;margin-inline:-6px}.ley{flex-flow:row wrap;align-items:stretch;gap:0 6px;padding:8px 8px 8px 10px;border-width:1.5px;border-left:5px solid var(--c);border-top-width:1.5px;border-top-color:color-mix(in srgb,var(--c) 55%,transparent);border-radius:13px}.ley h4{order:1;flex:1 0 100%;padding:0;font-size:14px}.ley h4 i{width:20px;height:20px;border-radius:6px;font-size:11.5px}.ley>p{order:2;flex:1 0 100%;margin:0;padding:1px 0 0 28px;text-align:left;font-size:12.5px}.ley-f{order:3;flex:99 1 auto;min-width:0;max-width:100%;min-height:0;padding:8px 2px 6px}.ley-e{order:4;flex:1 1 auto;min-width:0;max-width:100%;flex-flow:column;gap:1px;margin-top:6px;padding:4px 9px 6px;border:0;border-radius:10px}.ley-e>b{font-size:10.5px;line-height:1.2;color:var(--dim)}.mt .ley-f .katex{font-size:1.24em}.mt .ley-e .katex{font-size:1.06em}}
 .fic{display:flex;gap:14px;align-items:center}.fic-a{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:1000 24px Nunito;color:#fff;background:linear-gradient(160deg,var(--mor),#5B32B8);border:3px solid #C6A6FF;overflow:hidden}.fic-a.con{width:92px;height:92px}.fic-a>*{grid-area:1/1}.fic-a img{width:100%;height:100%;object-fit:cover;display:block}.fic-c{color:var(--dim);font-size:11.5px;margin-top:8px}html[data-modo="claro"] .fic-c{color:#5B6B67}
 .fic strong{display:block;font-size:20px;line-height:1.2}.fic small{color:var(--dim);font-size:14px}
 .fic-d{display:grid;gap:6px;margin-top:12px}.fic-d>div{display:grid;grid-template-columns:120px 1fr;gap:10px;background:var(--s2);border-radius:12px;padding:8px 11px;font-size:14.5px}.fic-d b{color:var(--lima)}@media(max-width:520px){.fic-d>div{grid-template-columns:minmax(0,1fr);gap:2px}}
@@ -1468,6 +1470,8 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     L.forEach(function (x) {
       var s = getComputedStyle(x.c), f = x.c.closest('tr'); x.W = x.c.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
       if (f) x.W = Math.max(x.W, f.clientWidth / f.children.length - 20);
+      var t = x.c.closest('.ley'), ts = t && getComputedStyle(t);   // en celular la tarjeta baja de línea lo que no entra: cuenta todo su ancho
+      if (t && ts.flexWrap === 'wrap') x.W = t.clientWidth - parseFloat(ts.paddingLeft) - parseFloat(ts.paddingRight) - (x.c.closest('.ley-e') ? 18 : 4);
     });
     L.forEach(function (x) { x.k.style.display = ''; });
     L.forEach(function (x) { if (x.W > 40 && x.w > x.W) x.k.style.fontSize = Math.max(.48, x.W / x.w * .97) * parseFloat(getComputedStyle(x.k).fontSize) + 'px'; });
