@@ -290,7 +290,7 @@ html[data-modo="claro"] .tira-d{border-color:#E2E4E8}
 @media(min-width:900px){.zz-c{grid-template-columns:1fr 1fr}.zz-c .zz-i,.zz-c .zz-i:nth-child(even){grid-template-columns:47% minmax(0,1fr);gap:12px;padding:10px}.zz-c .zz-i:nth-child(even) .zz-d{order:0}.zz-c .zz-t{padding:2px}.zz-c .zz-t strong{font-size:17px;gap:8px}
   .zz-c .zz-i:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:23.2% minmax(0,1fr);gap:18px}
   .zz-l .zz-i{grid-template-columns:250px minmax(0,1fr);gap:20px}.zz-l .zz-i:nth-child(even){grid-template-columns:minmax(0,1fr) 250px}
-  .zz-3{grid-template-columns:repeat(3,minmax(0,1fr))}.zz-3 .zz-i,.zz-3 .zz-i:nth-child(even){grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;padding:10px}.zz-3 .zz-i:nth-child(even) .zz-d{order:0}.zz-3 .zz-t strong{font-size:17px;gap:8px}}
+  .zz-2{grid-template-columns:1fr 1fr}.zz-2 .zz-i,.zz-2 .zz-i:nth-child(even){grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;padding:10px}.zz-2 .zz-i:nth-child(even) .zz-d{order:0}.zz-3{grid-template-columns:repeat(3,minmax(0,1fr))}.zz-3 .zz-i,.zz-3 .zz-i:nth-child(even){grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;padding:10px}.zz-3 .zz-i:nth-child(even) .zz-d{order:0}.zz-3 .zz-t strong{font-size:17px;gap:8px}}
 @media(min-width:900px) and (max-width:1150px){.zz-c .zz-t strong,.zz-3 .zz-t strong{font-size:15px;gap:6px}.zz-c .zz-t strong i,.zz-3 .zz-t strong i{width:24px;height:24px;font-size:13px}}
 @media(min-width:521px) and (max-width:700px){.zz-i{grid-template-columns:200px minmax(0,1fr);gap:12px}.zz-i:nth-child(even){grid-template-columns:minmax(0,1fr) 200px}.zz-t strong{font-size:18px;gap:8px}}
 @media(max-width:520px){.zz-i,.zz-i:nth-child(even){grid-template-columns:minmax(0,1fr);gap:10px}.zz-i:nth-child(even) .zz-d{order:0}}
@@ -1134,7 +1134,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   function zigzag(b, n) {
     var LC = ['#C6E000', '#1CB0F6', '#FF5FA2', '#FF9600', '#B98CFF', '#7BE03A'], f = LAMS[b.lamina]; LAMS.alto = 0;
     var dib = f ? f([], HAW) : '', h = LAMS.alto || 148;
-    return '<div class="blk zz-b">' + et(n, b.titulo || 'Lámina') + '<div class="zz' + claseZz(b.items) + '">' + b.items.map(function (t, k) {
+    return '<div class="blk zz-b">' + et(n, b.titulo || 'Lámina') + '<div class="zz' + (b.arriba ? ' zz-2' : claseZz(b.items)) + '">' + b.items.map(function (t, k) {
       var vb = (k % 2 ? 224 : 4) + ' ' + (2 + Math.floor(k / 2) * (h + 6) + 30) + ' 212 ' + (h - 34);
       // El fondo del panel pasa a la caja: así el dibujo llena la card aunque el texto sea alto
       var g = new RegExp('id="cmF' + h + k + '"[^>]*><stop offset="0" stop-color="([^"]+)"/><stop offset="1" stop-color="([^"]+)"').exec(dib);

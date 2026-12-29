@@ -1035,27 +1035,27 @@
     "area": "Ciencias Sociales",
     "asignatura": "Psicología",
     "topic": "Psicología · 2023-II",
-    "text": "Salvador es un catador de café, que se ha entrenado para distinguir la acidez presente en los cafés etíopes. Este ejemplo ilustra el concepto de:",
+    "text": "Salvador entra a una cafetería y percibe un intenso olor a café recién tostado. Después de veinte minutos en el lugar, ya casi no lo nota, aunque el aroma sigue siendo igual de fuerte; en cambio, un cliente que acaba de llegar lo percibe de inmediato. Lo que le ocurrió a Salvador ilustra el concepto de:",
     "options": [
       {
         "letter": "A",
-        "text": "Adaptación sensorial"
-      },
-      {
-        "letter": "B",
         "text": "Umbral absoluto"
       },
       {
+        "letter": "B",
+        "text": "Constancia perceptiva"
+      },
+      {
         "letter": "C",
-        "text": "Ilusión gustativa"
+        "text": "Ilusión olfativa"
       },
       {
         "letter": "D",
-        "text": "Cenestesia"
+        "text": "Adaptación sensorial"
       },
       {
         "letter": "E",
-        "text": "Distorsión sensorial"
+        "text": "Agnosia olfativa"
       }
     ],
     "correct": 3
