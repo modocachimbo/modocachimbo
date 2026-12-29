@@ -1666,6 +1666,7 @@
   {
     "num": "07",
     "name": "MCM y MCD",
+    "teoria": "ari-mcm-mcd",
     "questions": [
       {
         "text": "En una reunión de docentes, conversaban acerca de la cantidad de ingresantes que tiene en total las academias en la que trabajan, Juan dice que en la academia donde labora han ingresado en total $3\\,780$; Julio dice $5\\,940$ y Jorge $1\\,080$. ¿Cuántos divisores positivos comunes tienen dichas cantidades de ingresantes mencionadas por los tres amigos?",
