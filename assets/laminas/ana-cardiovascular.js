@@ -123,7 +123,7 @@
   };
   const CLE = '<defs>' + clip('ev', EV) + clip('ead', EAD) + clip('oi', OI) + '</defs>';
   // ---- piezas comunes -------------------------------------------------------------------
-  let nsm = 0, FZ = 0;
+  let nsm = 0;
   const sm = (d, ...o) => { const i = 'cvsm' + (nsm++); return `<clipPath id="${i}"><path d="${d}"/></clipPath><g clip-path="url(#${i})">${som(d, ...o)}</g>`; };
   const hoja = (s, h, w, d) => recorta(svg(DF + CLI + CLE + s, h, d)), fon = (h, c) => lis(4, i => R(i * 110, 0, 110.500, h, 0, c || '#FFF3EA'));
   const cel = (h, n, w, hh, bg) => meCel(DF + CLI + `<clipPath id="cvm${w}x${hh}"><rect width="${w}" height="${hh}"/></clipPath><g clip-path="url(#cvm${w}x${hh})">${h}</g>`, w, hh, n).replace('<svg ', bg ? `<svg style="background:${bg}" ` : '<svg ');
@@ -138,24 +138,13 @@
   // pulmón: v = 1 el de la izquierda del dibujo
   const pulm = (x, y, k, v) => `<g transform="translate(${x} ${y}) scale(${v ? k : -k} ${k})">` + D('M96 6C70 -6 42 26 26 74C8 128 -4 190 4 232C10 252 40 244 74 232C98 224 112 218 112 200C110 160 116 120 114 80C114 40 112 14 96 6Z', '#F4A9A8', '#A84A56', 2.400) + TR('M20 96C50 108 84 104 112 92M8 178C40 150 76 142 112 140', '#A84A56', 2) + sm('M96 6C70 -6 42 26 26 74C8 128 -4 190 4 232C10 252 40 244 74 232C98 224 112 218 112 200C110 160 116 120 114 80C114 40 112 14 96 6Z', '#A84A56', 30, .07) + lis(26, i => { const a = (i * 37 % 80) + 22, b = 40 + (i * 53 % 180); return C(a, b, 5 + i % 3, '#FFC9C6', ' fill-opacity=".6"'); }) + TR('M112 92C92 92 76 80 62 62M92 90C72 104 50 112 36 140M78 98C74 130 66 170 40 206M76 128C88 150 90 176 88 206M58 118C44 116 36 112 30 104', '#C8606A', 3.400, ' stroke-linecap="round"') + TR('M112 92C92 92 76 80 62 62M92 90C72 104 50 112 36 140M78 98C74 130 66 170 40 206M76 128C88 150 90 176 88 206', '#FFE3DE', 1.300, ' stroke-linecap="round"') + '</g>';
 
-  // fondo del corazón: brillo, pulmones al trasluz, ondas del latido, pulso y células flotando
-  const FO = [['#F4FFFD', '#A6E3E4', '#3E9DB4', '#1F6C8C', '#1C6480'], ['#FFF8EE', '#FFC9BC', '#D9708E', '#7C3A78', '#8E3A6E'], ['#2F7F9E', '#17496B', '#0E2342', '#080F24', '#5FE0E8']];
-  const fonC = (w, h, x, y, z, solo) => {
-    const q = FO[z || 0], i = `cvfo${z || 0}${w}x${h}`, m = Math.min(w, h), k = m / 440;
-    let s = `<defs><radialGradient id="${i}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${f1(Math.hypot(w, h) * .62)}"><stop offset="0" stop-color="${q[0]}"/><stop offset=".42" stop-color="${q[1]}"/><stop offset=".82" stop-color="${q[2]}"/><stop offset="1" stop-color="${q[3]}"/></radialGradient></defs>` + R(-1, -1, w + 2, h + 2, 0, `url(#${i})`);
-    // pulmones y costillas al trasluz
-    s += `<g opacity=".3">` + [1, -1].map(g => `<g transform="translate(${x + g * 30 * k} ${y - 190 * k}) scale(${g * 1.750 * k} ${1.600 * k})">` + D('M10 6C36 -6 74 26 92 74C112 128 122 190 114 232C106 252 78 244 46 232C22 224 6 218 6 200C8 160 0 116 2 80C2 40 -4 14 10 6Z', '#fff', 'none', 0, ' fill-opacity=".42"') + TR('M4 92C24 92 40 80 54 62M24 90C44 104 66 112 80 140M38 98C42 130 50 170 76 206M40 128C30 150 28 176 30 206M58 118C72 116 80 112 88 104M66 128C84 136 92 150 98 172', '#fff', 3.200, ' stroke-linecap="round" stroke-opacity=".9"') + '</g>').join('') + '</g>';
-    s += lis(6, j => TR(`M${-10 * k} ${f1(y + (-150 + j * 62) * k)}Q${x} ${f1(y + (-215 + j * 62) * k)} ${w + 10 * k} ${f1(y + (-150 + j * 62) * k)}`, '#fff', f1(9 * k), ' stroke-opacity=".13"'));
-    // ondas que nacen con cada latido
-    s += lis(3, j => `<circle cx="${x}" cy="${y}" r="${f1((150 + j * 45) * k)}" fill="none" stroke="#fff" stroke-width="${f1(2.500 * k)}" stroke-opacity="${.5 - j * .13}"><animate attributeName="r" values="${f1(120 * k)};${f1(300 * k)}" dur="4.8s" begin="${-j * 1.600}s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".6;0" dur="4.8s" begin="${-j * 1.600}s" repeatCount="indefinite"/></circle>`);
-    // textura fina de puntos
-    s += `<pattern id="${i}p" width="${f1(11 * k)}" height="${f1(11 * k)}" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="${f1(.9 * k)}" fill="#fff"/></pattern><rect width="${w}" height="${h}" fill="url(#${i}p)" fill-opacity="${z === 2 ? .16 : .3}"/>`;
-    // trazo del pulso
-    if (!solo) { const py = h - 34 * k, d = `M-5 ${f1(py)}` + lis(4, j => { const p = j * w / 4; return `H${f1(p + 20 * k)}q${f1(7 * k)} ${f1(-10 * k)} ${f1(14 * k)} 0h${f1(8 * k)}l${f1(5 * k)} ${f1(6 * k)}l${f1(7 * k)} ${f1(-46 * k)}l${f1(8 * k)} ${f1(60 * k)}l${f1(5 * k)} ${f1(-20 * k)}h${f1(8 * k)}q${f1(8 * k)} ${f1(-14 * k)} ${f1(16 * k)} 0`; }) + `H${w + 5}`; s += TR(d, '#fff', 7 * k, ' stroke-linejoin="round" stroke-opacity=".16"') + TR(d, '#fff', 1.800 * k, ' stroke-linejoin="round" stroke-opacity=".65"') + `<path d="${d}" pathLength="100" fill="none" stroke="#fff" stroke-width="${f1(3 * k)}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 100" stroke-dashoffset="10"><animate attributeName="stroke-dashoffset" values="10;-100" dur="4.8s" repeatCount="indefinite"/></path>`; }
-    return s;
+  // fondo del corazón: azul noche liso con luz suave al centro y puntos finos, sin movimiento
+  const fonC = (w, h, x, y) => {
+    const i = `cvfo${w}x${h}`, k = Math.min(w, h) / 440, p = f1(13 * k);
+    return `<defs><radialGradient id="${i}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${f1(Math.hypot(w, h) * .6)}"><stop offset="0" stop-color="#2C3E7C"/><stop offset=".5" stop-color="#1E2A5A"/><stop offset="1" stop-color="#1A244E"/></radialGradient><pattern id="${i}p" width="${p}" height="${p}" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="${f1(.9 * k)}" fill="#fff"/></pattern></defs>` + R(-1, -1, w + 2, h + 2, 0, `url(#${i})`) + `<rect width="${w}" height="${h}" fill="url(#${i}p)" fill-opacity=".13"/>`;
   };
   // luz suave detrás del corazón y su sombra
-  const halo = (d, o) => TR(d, '#fff', 60, ' stroke-linejoin="round" stroke-opacity=".10"') + TR(d, '#fff', 36, ' stroke-linejoin="round" stroke-opacity=".16"') + TR(d, '#fff', 16, ' stroke-linejoin="round" stroke-opacity=".34"');
+  const halo = d => lis(8, i => TR(d, '#7FA6FF', 96 - i * 12, ' stroke-linejoin="round" stroke-opacity=".045"'));
 
   // ---- 1 Ubicación y corazón por fuera
   LAM.ubicor = function (N) {
@@ -171,13 +160,13 @@
   };
   LAM.corext = function (N) {
     const S = ['Cava superior', 'Aorta', 'Tronco pulmonar', 'Aurícula D', 'Coronarias', 'Ventrículo D', 'Ápex'], n = S.map((t, i) => N[i] == null ? null : t);
-    return hoja(fonC(440, 500, 212, 258, FZ) + G('translate(44 44) scale(.56)', halo(AFU) + corE()) + L(n, 0, 78, 20, 146, 120) + L(n, 1, 350, 20, 262, 96) + L(n, 2, 356, 108, 300, 152) + L(n, 3, 64, 230, 128, 262) + L(n, 4, 374, 286, 286, 300) + L(n, 5, 76, 430, 206, 350) + L(n, 6, 390, 462, 330, 438), 500, 0, 'El corazón por fuera');
+    return hoja(fonC(440, 500, 212, 258) + G('translate(44 44) scale(.56)', halo(AFU) + corE()) + L(n, 0, 78, 20, 146, 120) + L(n, 1, 350, 20, 262, 96) + L(n, 2, 356, 108, 300, 152) + L(n, 3, 64, 230, 128, 262) + L(n, 4, 374, 286, 286, 300) + L(n, 5, 76, 430, 206, 350) + L(n, 6, 390, 462, 330, 438), 500, 0, 'El corazón por fuera');
   };
 
   // ---- 2 Por dentro y válvulas
   LAM.corazon = function (N) {
     const S = ['Cava superior', 'Aurícula D', 'Fosa oval', 'Tricúspide', 'Ventrículo D', 'Tronco pulmonar', 'Aurícula I', 'Mitral', 'Ventrículo I', 'Aorta'], n = S.map((t, i) => N[i] == null ? null : t);
-    return hoja(fonC(440, 500, 212, 258, FZ) + G('translate(44 44) scale(.56)', halo(AFU) + corI() + SAN() + SAA()) + L(n, 0, 78, 20, 146, 120) + L(n, 1, 62, 226, 146, 226) + L(n, 2, 58, 284, 175, 252) + L(n, 3, 60, 344, 166, 328) + L(n, 4, 70, 414, 212, 368) + L(n, 5, 356, 106, 300, 148) + L(n, 6, 382, 178, 290, 206) + L(n, 7, 388, 292, 316, 262) + L(n, 8, 372, 446, 306, 350) + L(n, 9, 340, 20, 262, 96), 500, 0, 'El corazón por dentro');
+    return hoja(fonC(440, 500, 212, 258) + G('translate(44 44) scale(.56)', halo(AFU) + corI() + SAN() + SAA()) + L(n, 0, 78, 20, 146, 120) + L(n, 1, 62, 226, 146, 226) + L(n, 2, 58, 284, 175, 252) + L(n, 3, 60, 344, 166, 328) + L(n, 4, 70, 414, 212, 368) + L(n, 5, 356, 106, 300, 148) + L(n, 6, 382, 178, 290, 206) + L(n, 7, 388, 292, 316, 262) + L(n, 8, 372, 446, 306, 350) + L(n, 9, 340, 20, 262, 96), 500, 0, 'El corazón por dentro');
   };
   LAM.valvulas = function (N, _h, k) {
     const w = 200, h = 180, X = 100, Y = 90, r = 54, semi = k > 1, p = (q, g) => [f1(q * Math.cos(g * Math.PI / 180)), f1(q * Math.sin(g * Math.PI / 180))];
@@ -214,7 +203,7 @@
     const S = ['Aorta', 'Coronaria D', 'Coronaria I', 'Interventricular', 'Circunfleja', 'Infarto'], n = S.map((t, i) => N[i] == null ? null : t);
     let c = corE({ inf: 1 });
     const zoom = P(76, 432, 1, C(0, 0, 47, '#FFF6EE', st('#2A3350', 2.400)) + `<clipPath id="cvzo"><circle r="45"/></clipPath><g clip-path="url(#cvzo)">` + R(-50, -22, 100, 44, 0, '#D8564E', st('#7A141E', 2)) + R(-50, -15, 100, 30, 0, '#F9C2BE', st('#A8503A', 1.200)) + D('M-24 -15C-14 6 6 8 22 -15Z', '#F7D98C', '#A8741E', 1.300) + D('M-22 15C-12 -2 8 -4 24 15Z', '#F7D98C', '#A8741E', 1.300) + D('M-10 -4C-2 -9 10 -7 13 0C10 8 -4 8 -9 5Z', '#7A0E1C', '#4A0612', 1.200) + rbc(-38, 0, .7, 0, 20) + rbc(-24, 2, .7, 0, -30) + `<g>${rbc(-46, -2, .7, 0, 0)}<animateMotion path="M-10 0L8 0L8 0" dur="1.6s" repeatCount="indefinite"/></g>` + '</g>');
-    return hoja(fonC(440, 500, 212, 258, FZ) + G('translate(44 44) scale(.56)', halo(AFU) + c) + TR('M104 394L294 332', '#2A3350', 1.600, ' stroke-dasharray="5 4"') + C(293, 333, 7, 'none', st('#2A3350', 2)) + zoom + L(n, 0, 350, 20, 262, 96) + L(n, 1, 70, 196, 176, 268) + L(n, 2, 372, 176, 271, 232) + L(n, 3, 352, 244, 280, 306) + L(n, 4, 382, 316, 348, 300) + L(n, 5, 386, 462, 320, 400), 500, 0, 'Arterias coronarias e infarto');
+    return hoja(fonC(440, 500, 212, 258) + G('translate(44 44) scale(.56)', halo(AFU) + c) + TR('M104 394L294 332', '#2A3350', 1.600, ' stroke-dasharray="5 4"') + C(293, 333, 7, 'none', st('#2A3350', 2)) + zoom + L(n, 0, 350, 20, 262, 96) + L(n, 1, 70, 196, 176, 268) + L(n, 2, 372, 176, 271, 232) + L(n, 3, 352, 244, 280, 306) + L(n, 4, 382, 316, 348, 300) + L(n, 5, 386, 462, 320, 400), 500, 0, 'Arterias coronarias e infarto');
   };
 
   // ---- 4 Sistema nodal y ECG
@@ -228,7 +217,7 @@
     const bri = (x, y, r, a) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFF3A0" opacity="0"><animate attributeName="opacity" values="0;0;.9;0;0" keyTimes="0;${a};${a + .04};${(a + .16).toFixed(2)};1" dur="${T}s" repeatCount="indefinite"/><animate attributeName="r" values="${r * .5};${r * .5};${r};${r * 1.500};${r * 1.500}" keyTimes="0;${a};${a + .04};${(a + .16).toFixed(2)};1" dur="${T}s" repeatCount="indefinite"/></circle>`;
     const nod = (x, y, a, b, g) => P(x, y, 1, E(0, 0, a, b, '#FFB400', st('#7A4A00', 3)) + E(-a * .2, -b * .25, a * .6, b * .5, '#FFF0A8') + lis(5, i => TR(`M${-a + 5 + i * a * .38} ${b * .3}q4 -6 9 0`, '#B86A00', 1.500)), g);
     const c = G('', corI(0, { poco: 1 })) + D(AFU, '#FFF6EE', 'none', 0, ' fill-opacity=".34"') + PU.map(d => ner(d, 4)).join('') + HI.map(d => ner(d, 8)).join('') + IN.map(d => ner(d, 5)).join('') + bri(174, 312, 34, .02) + bri(286, 442, 28, .3) + nod(174, 312, 19, 12, 60) + nod(286, 442, 15, 11, -10) + IN.map(d => luz(d, .04, .3, 5)).join('') + luz(HI[0], .4, .48, 7) + luz(HI[1], .47, .56, 7) + luz(HI[2], .47, .56, 7) + PU.map((d, i) => luz(d, i % 4 ? .56 : .54, .74, 4)).join('');
-    return hoja(fonC(440, 500, 212, 258, FZ) + G('translate(44 44) scale(.56)', halo(AFU) + c) + L(n, 0, 66, 170, 141, 219) + L(n, 1, 66, 336, 134, 288) + L(n, 2, 62, 424, 204, 291) + L(n, 3, 384, 326, 246, 296) + L(n, 4, 382, 424, 327, 386), 500, 0, 'Sistema nodal');
+    return hoja(fonC(440, 500, 212, 258) + G('translate(44 44) scale(.56)', halo(AFU) + c) + L(n, 0, 66, 170, 141, 219) + L(n, 1, 66, 336, 134, 288) + L(n, 2, 62, 424, 204, 291) + L(n, 3, 384, 326, 246, 296) + L(n, 4, 382, 424, 327, 386), 500, 0, 'Sistema nodal');
   };
   LAM.ecg = function (N) {
     const S = ['Onda P', 'QRS', 'Onda T'], n = S.map((t, i) => N[i] == null ? null : t), T = 3.6, h = 350, y0 = 158;
@@ -250,7 +239,7 @@
       f(92, 590, 168, 548) + f(236, 700, 286, 640) + f(590, 540, 520, 526) + f(560, 690, 500, 640),
       va('M310 580C330 500 306 430 318 390C312 290 324 246 352 218C390 188 440 188 530 194', 1) + va('M450 540C430 460 400 400 350 346C300 316 272 290 268 222C264 138 322 92 384 96', 0) + f(320, 470, 326, 300) + f(424, 470, 372, 372) + f(290, 300, 268, 200),
       va('M190 330C190 360 200 380 220 400', 1) + va('M420 270C430 290 440 300 450 310', 0) + f(268, 640, 200, 690) + f(130, 540, 70, 580) + f(510, 520, 594, 530) + f(490, 650, 560, 700)][k];
-    return cel(fonC(280, 300, 142, 155, FZ, 1) + P(24, 8, .37, halo(AFU) + corI(k, { poco: 1 }) + ex) + (k % 2 ? eti(238, 28, k === 1 ? '«lub»' : '«dub»', '#fff', 19) : ''), N[k], 280, 300); };
+    return cel(fonC(280, 300, 142, 155) + P(24, 8, .37, halo(AFU) + corI(k, { poco: 1 }) + ex) + (k % 2 ? eti(238, 28, k === 1 ? '«lub»' : '«dub»', '#fff', 19) : ''), N[k], 280, 300); };
   LAM.ciclocar.rejilla = 4;
 
   // ---- 6 Capilares y cayado
@@ -278,7 +267,7 @@
   LAM.cayado = function (N) {
     const S = ['Braquiocefálico', 'Carótida I', 'Subclavia I', 'Ascendente', 'Descendente'], n = S.map((t, i) => N[i] == null ? null : t), h = 440;
     const AO1 = 'M150 372C146 300 138 236 160 186C186 128 262 126 290 190C304 226 304 330 304 452', fl = (d, i, t) => flu(d, rbc(0, 0, .95, 0, i * 47), t, i * t / 5);
-    let s = fonC(440, h, 220, 230, FZ, 1) + D('M206 -4H252V200C252 222 282 240 300 256L286 274C262 256 238 242 229 232C220 242 196 256 172 274L158 256C176 240 206 222 206 200Z', '#DCE9F2', '#6A8AA2', 1.800, ' fill-opacity=".85"') + lis(15, i => TR(`M208 ${6 + i * 14}H250`, '#A8C4D6', 4)) + lis(3, i => R(268, 262 + i * 62, 74, 48, 9, '#FFF2D0', st('#A8884E', 1.600)) + R(270, 312 + i * 62, 70, 10, 4, '#BFD8EA', st('#6A8AA2', 1)));
+    let s = fonC(440, h, 220, 230) + D('M206 -4H252V200C252 222 282 240 300 256L286 274C262 256 238 242 229 232C220 242 196 256 172 274L158 256C176 240 206 222 206 200Z', '#DCE9F2', '#6A8AA2', 1.800, ' fill-opacity=".85"') + lis(15, i => TR(`M208 ${6 + i * 14}H250`, '#A8C4D6', 4)) + lis(3, i => R(268, 262 + i * 62, 74, 48, 9, '#FFF2D0', st('#A8884E', 1.600)) + R(270, 312 + i * 62, 70, 10, 4, '#BFD8EA', st('#6A8AA2', 1)));
     s += lis(4, i => tubo(`M304 ${268 + i * 46}C340 ${262 + i * 46} 372 ${270 + i * 46} 404 ${288 + i * 46}`, 9, 'r')) + tubo('M194 158C184 116 168 96 150 76', 26, 'r') + tubo('M152 80C146 54 150 30 152 4', 17, 'r') + tubo('M154 82C124 62 92 58 48 78', 18, 'r') + tubo('M238 150C240 100 232 56 230 4', 18, 'r') + tubo('M272 164C288 106 318 72 384 66', 20, 'r') + tubo(AO1, 58, 'r');
     // raíz: senos, válvula y coronarias
     s += tubo('M124 366C96 366 84 390 70 424', 11, 'r') + tubo('M178 362C206 366 226 386 238 420', 11, 'r') + D('M116 352C104 372 110 396 126 404H176C194 394 198 370 184 350Z', TON.r[3], TON.r[0], 2) + sm('M116 352C104 372 110 396 126 404H176C194 394 198 370 184 350Z', TON.r[0], 16, .1) + D('M126 404C122 380 144 376 151 392C158 376 180 380 176 404Z', '#FFF3DA', '#A8743A', 1.600) + boca(151, 406, 27, 8, 'r') + boca(48, 78, 5, 9, 'r', -20) + boca(152, 4, 8.500, 4, 'r') + boca(230, 4, 9, 4, 'r') + boca(385, 66, 5, 10, 'r', -4);
@@ -292,7 +281,7 @@
   LAM.circula = function (N) {
     const h = 540, T = 5, S = ['Ventrículo D', 'Pulmones', 'Aurícula I', 'Ventrículo I', 'Tejidos', 'Aurícula D'], n = S.map((t, i) => N[i] == null ? null : t);
     const hx = x => f1(130 + x * .28), hy = y => f1(130 + y * .28);
-    let s = `<defs><linearGradient id="cvrz"><stop offset="0" stop-color="#3553B8"/><stop offset="1" stop-color="#DE3440"/></linearGradient><linearGradient id="cvzr"><stop offset="0" stop-color="#DE3440"/><stop offset="1" stop-color="#3553B8"/></linearGradient><linearGradient id="cvpv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3553B8"/><stop offset="1" stop-color="#DE3440"/></linearGradient></defs>` + fonC(440, h, 220, 230, FZ, 1);
+    let s = `<defs><linearGradient id="cvrz"><stop offset="0" stop-color="#3553B8"/><stop offset="1" stop-color="#DE3440"/></linearGradient><linearGradient id="cvzr"><stop offset="0" stop-color="#DE3440"/><stop offset="1" stop-color="#3553B8"/></linearGradient><linearGradient id="cvpv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3553B8"/><stop offset="1" stop-color="#DE3440"/></linearGradient></defs>` + fonC(440, h, 220, 230);
     s += pulm(6, 44, 1.120, 1) + pulm(434, 44, 1.120, 0);
     const red = (x, sg) => lis(5, i => TR(`M${x} 128C${x + sg * (14 + i * 9)} ${136 + i * 3} ${x + sg * (14 + i * 9)} ${196 - i * 3} ${x} 206`, 'url(#cvpv)', 3.400) + '') + lis(6, i => alv(x + sg * (26 + (i % 3) * 13), 142 + i * 10, 5));
     s += red(352, 1) + red(88, -1);
@@ -341,13 +330,13 @@
   // ---- 8 Presión y placa
   LAM.presarte = function (N, _h, k) {
     const w = 360, h = 246, s0 = !k, y = 196, b = s0 ? 30 : 19, dur = 1.2;
-    let s = fonC(w, h, 190, 70, s0 ? 1 : 0, 1) + R(0, 144, w, 110, 0, '#F9D8C2') + lis(22, i => C(8 + i * 17, i % 2 ? 150 : 246, 8, '#FFF0BE', st('#D0982E', 1.200)));
+    let s = fonC(w, h, 190, 70) + R(0, 144, w, 110, 0, '#F9D8C2') + lis(22, i => C(8 + i * 17, i % 2 ? 150 : 246, 8, '#FFF0BE', st('#D0982E', 1.200)));
     s += P(28, 0, .185, halo(AFU) + corI(s0 ? 2 : 0, { poco: 1 }));
     const wal = q => `M-4 ${y - q}C80 ${y - q} 110 ${y - q - (s0 ? 8 : 0)} 180 ${y - q - (s0 ? 8 : 0)}S290 ${y - q} 364 ${y - q}V${y + q}C290 ${y + q} 250 ${y + q + (s0 ? 8 : 0)} 180 ${y + q + (s0 ? 8 : 0)}S80 ${y + q} -4 ${y + q}Z`;
     s += pulsa(D(wal(b + 12), '#F6D3A4', '#8A5A24', 1.500) + D(wal(b + 8), '#D8564E', '#7A141E', 1.200) + TR(wal(b + 5), '#F7A79C', 1.400, ' stroke-dasharray="14 4"') + TR(wal(b + 2.500), '#FFE07A', 1.500) + D(wal(b), '#C81F2E', '#FFD0B4', 2.400) + som(wal(b), '#5E0812', 14, .1), 180, y, s0 ? 1.090 : .97, dur, 1);
     s += corre(lis(s0 ? 16 : 8, i => rbc(10 + i * (s0 ? 22.500 : 45), y + ((i * 17) % (b * 1.300)) - b * .62, .8, 0, i * 50)), 360, s0 ? 2.400 : 7);
     s += s0 ? fle(180, 184, 180, 152, '#1B2238', 4) + fle(180, 208, 180, 240, '#1B2238', 4) : '';
-    s += txt(258, 78, s0 ? '120' : '80', 46, s0 ? '#C81F2E' : '#2F56C0', 800) + txt(258, 100, 'mmHg', 14, '#4A5064');
+    s += txt(258, 78, s0 ? '120' : '80', 46, s0 ? '#FF8A92' : '#8FD0FF', 800) + txt(258, 100, 'mmHg', 14, '#E6ECFF');
     return cel(s, N[k], w, h);
   };
   LAM.presarte.rejilla = 2;
