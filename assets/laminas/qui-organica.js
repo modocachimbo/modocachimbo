@@ -149,6 +149,9 @@
     () => [[34, 88], [56, 90], [45, 74], [70, 80]].map(q => C(q[0], q[1], 11, '#F6F8FC', st('#8FA0BF', 1.4)) + E(q[0] - 3, q[1] - 4, 3, 2, '#fff')).join('') + osc.map(i => sm(D(`M${34 + i * 14} 60q-4 -5 0 -10t0 -10`, 0, '#DCE5F2', 2), '.1;.8;.1', 2, 0, i * .5)).join('') + D('M95 52V74L114 85L133 74V52L114 41Z', 'rgba(201,166,255,.14)', VI, 3) + sm(C(114, 63, 12, 'none', st(VI, 2.6)), '1;.3;1', 1.8) + T(114, 28, 'benceno', 13, VI) + T(44, 16, 'naftalina', 14, '#fff')][k](), N[k]);
   LAM.qoclases.rejilla = 2;
 
+  LAM.qoresumen = N => { const H = 252, y = 104, X = i => 60 + i * 64, t = (h, i) => { const a = .05 + i * .18; return `<g>${h}<animate attributeName="opacity" values="1;1;.2;1;1" keyTimes="0;${a.toFixed(2)};${(a + .05).toFixed(2)};${(a + .1).toFixed(2)};1" dur="7s" repeatCount="indefinite"/></g>`; }, pz = (x, w, q, c) => R(x, 198, w, 32, 8, c, st('#10142A', 1)) + T(x + w / 2, 219, q, 16, '#10142A');
+    return lamG(t(banda([[X(0) - 4, y], [X(5) + 4, y]]), 0) + cad(X(0), y, 64, ['CH3', 'C', 'CH', 'CH', 'CH2', 'CH3'], [2, 1, 1, 1, 1].map((_, i) => i === 1 ? 2 : 1), 17) + ram(X(1), y, 'u', ['CH3'], 17, 0, 42) + ram(X(3), y, 'd', ['C2H5'], 17, 0, 54) + t(osc.concat(3, 4, 5).map(i => nume(X(i) + (i === 3 ? 16 : 0), y + 26, i + 1)).join(''), 1) + t(anillo(X(1), y - 42, 50, 28, SI) + anillo(X(3), y + 54, 54, 28, RS), 2) + t(anillo(X(1) + 32, y, 98, 34, CE), 3) + t(pz(112, 72, '4-etil-', RS) + pz(188, 82, '2-metil', SI) + pz(274, 50, 'hex', AM) + pz(328, 68, '-2-eno', CE), 4) + L(N, 0, 318, 34, X(4), y - 20) + L(N, 1, 60, 168, X(0), y + 35) + L(N, 2, 54, 214, 111, 214), H, 'Resumen para nombrar un hidrocarburo'); };
+
   // ===== 7. Radicales =====
   const HM = [[0, -32], [-32, 0], [0, 32]];
   LAM.qoradical = (N, _, k) => { const x = k === 2 ? 96 : k ? 62 : 80, y = 54, c3 = HM.map(q => enl(x, y, x + q[0], y + q[1], 1) + at(x + q[0], y + q[1], 10, 'H', 'H')).join(''); return celG([
