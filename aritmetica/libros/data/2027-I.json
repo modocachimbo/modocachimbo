@@ -1943,6 +1943,7 @@
   {
     "num": "08",
     "name": "Razones y Proporciones",
+    "teoria": "ari-razones",
     "questions": [
       {
         "text": "Gina y Hugo son hijos de Fernando, Hugo nació cuando Gina tenía 12 años, Fernando forma dos razones geométricas distintas usando en ambas las edades de sus hijos, luego las resta y obtiene la fracción 33/28. Calcule la edad en años de Gina dentro de dos años.",
@@ -1999,7 +2000,7 @@
         "correct": 2
       },
       {
-        "text": "En una fiesta se observa que por cada 7 hombres hay 5 mujeres que no bailan y por cada 5 personas que bailan hay 2 hombres que no bailan. ¿Cuántas mujeres no bailan en dicho momento, si después de retirarse 46 hombres, todos los hombres que quedaron sacaron a bailar a las mujeres y la mitad de las mujeres se quedó sin bailar?",
+        "text": "En una fiesta se observa que por cada 7 hombres, bailen o no, hay 5 mujeres que no bailan y por cada 5 personas que bailan hay 2 hombres que no bailan. ¿Cuántas mujeres no bailan en dicho momento, si después de retirarse 46 hombres, todos los hombres que quedaron sacaron a bailar a las mujeres y la mitad de las mujeres se quedó sin bailar?",
         "topic": "Aritmética · Razones y Proporciones",
         "options": [
           {
