@@ -168,10 +168,12 @@
 
   // 8, 9 y 10. Leyes: cilindro y gráfica al mismo ritmo
   const punto = (f, c) => rit(C(0, 0, 7, c, st('#fff', 2)), f);
+  // mano que agarra el émbolo y empuja: el puño envuelve la manija y el brazo entra desde arriba (0,0 = cara de arriba del émbolo)
+  const manoEmp = x => R(x - 15, -230, 30, 152, 6, 'url(#gaAz)', st('#0E2A50', 1.4)) + D(`M${x - 7} -226V-92`, 0, 'rgba(255,255,255,.22)', 3) + R(x - 17, -88, 34, 12, 4, '#DCEBFF', st('#7C8AA8', 1.2)) + D(`M${x - 11} -77L${x - 13} -64H${x + 13}L${x + 11} -77Z`, 'url(#gaPi)', '#8A5230', 1.2) + D(`M${x - 20} -56Q${x - 20} -67 ${x - 9} -67H${x + 9}Q${x + 20} -67 ${x + 20} -56V-42Q${x + 20} -34 ${x + 15} -34Q${x + 10} -34 ${x + 10} -38Q${x + 10} -33 ${x + 5} -33Q0 -33 ${x} -38Q${x} -33 ${x - 5} -33Q${x - 10} -33 ${x - 10} -38Q${x - 10} -34 ${x - 15} -34Q${x - 20} -34 ${x - 20} -42Z`.replace(`Q0 -33 ${x} -38`, `Q${x} -33 ${x} -38`), 'url(#gaPi)', '#8A5230', 1.4) + D(`M${x - 10} -38V-53M${x} -38V-54M${x + 10} -38V-53`, 0, '#B4714A', 1.5) + D(`M${x - 17} -58Q${x - 4} -52 ${x + 8} -57`, 0, '#B4714A', 1.3);
   LAM.gaboyle = N => {
     const H = 250, f = v => [250 + v * 150, 190 - 26 / v], g = curva(f, .19, 1), g2 = curva(v => [250 + v * 150, 190 - 44 / v], .32, 1);
-    const s = mesa(222, 0, 214) + cil(96, 214, 118, 176, 128, 54, { n: 12, r: 6, s: 14, carga: rit(pesa(96, -46, 46, 22, 'kg') + pesa(96, -74, 34, 18), (u) => [0, mz(-60, 0, u)]) }) + mano(186, 124, 21, .22, .72, 'P') + D('M157 200H186V149', 0, '#F2B21A', 4) + plano(250, 190, 160, 146, 'Volumen', 'Presión') + D(g2, 0, '#FF9F5A', 2, ' stroke-dasharray="5 5"') + T(388, 122, 'más T', 11, '#FF9F5A') + D(g, 0, CE, 3.6) + punto(u => f(mz(.95, .24, u)), AM);
-    return lamG(s + L(N, 0, 172, 22, 128, 120) + L(N, 1, 346, 22, 292, 86), H, 'Ley de Boyle-Mariotte');
+    const s = mesa(222, 0, 214) + cil(96, 214, 118, 150, 116, 52, { n: 12, r: 6, s: 14, carga: manoEmp(96) }) + mano(186, 124, 21, .22, .72, 'P') + D('M157 200H186V149', 0, '#F2B21A', 4) + plano(250, 190, 160, 146, 'Volumen', 'Presión') + D(g2, 0, '#FF9F5A', 2, ' stroke-dasharray="5 5"') + T(388, 122, 'más T', 11, '#FF9F5A') + D(g, 0, CE, 3.6) + punto(u => f(mz(.95, .24, u)), AM);
+    return lamG(s + L(N, 0, 182, 22, 138, 194) + L(N, 1, 352, 22, 292, 86), H, 'Ley de Boyle-Mariotte');
   };
   LAM.gacharles = N => {
     const H = 250, f = t => [250 + t * 160, 190 - t * 128];
