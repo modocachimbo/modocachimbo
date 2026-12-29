@@ -160,7 +160,7 @@
     'qui-configuracion': { v: 4, n: ['orgzona', 'capasq', 'orbitales', 'orbestado', 'numcuant', 'gatosch', 'mlcajas', 'girosp', 'arbolnq', 'notacq', 'energiarel', 'reglasconf', 'serrucho', 'piramq', 'valbromo', 'anomalas', 'bypass', 'ionesconf', 'isoelec', 'magnetismo'], f: ['reempe', 'tamn', 'formal', 'orienta', 'revisanq', 'comparaiso', 'ejcuatro', 'ejcasillas', 'ejenergia', 'ejfosforo', 'ejcloro', 'ejhierro'] },
     'qui-tabla-periodica': { v: 6, n: ['porclasif', 'triadas', 'telurico', 'octavas', 'volmeyer', 'tablacorta', 'moseleyrx', 'rectamos', 'tpaq', 'natart', 'estadosel', 'periodosq', 'gruposa', 'familiasb', 'tablabloques', 'ubica', 'tablametal', 'metalprop', 'nometalq', 'zefec', 'radiocat', 'radioion', 'ionizali', 'afinli', 'sucesivas', 'graficaei', 'enhcl', 'resumtend'], f: ['berzprout', 'periodoc', 'semimet', 'tiporadio', 'varradio', 'carmetal', 'variaei', 'variaae', 'variaen', 'moseleypasos', 'ubicaejem', 'ejtriada', 'ejradio', 'ejionizacion', 'ejelectroneg'] },
     'qui-enlace': { v: 2, n: ['sustcasa', 'curvaenl', 'valenciaq', 'lewisgrupos', 'enpauling', 'octetona', 'transfiere', 'redcris', 'comparte', 'escalaen', 'covalentes', 'origenpar', 'polarenl', 'sigmapi', 'parenlace', 'resonan', 'marelec', 'cizalla', 'hibridos', 'geometrias', 'polaridad', 'intraenter', 'dipdip', 'puenteh', 'london', 'iondip', 'ebullhid'], f: ['excepoct', 'reticular', 'propion', 'propcov', 'variaenl', 'propmetal', 'dondeph', 'licua', 'ejlewis', 'ejbf3', 'ejiones', 'ejagua', 'ejsigma', 'ejgeom', 'ejpolar', 'ejebull'] },
-    'qui-nomenclatura': { v: 8, n: ['mapafunc', 'valhid', 'mapahid', 'prefijos', 'cuantosel', 'cargaeo', 'tablaeo', 'anfotero', 'tresnomb', 'cruceval', 'hidespec', 'hidacid', 'oxusos', 'oxdoble', 'lluviaac', 'puenteo', 'formahid', 'basescasa', 'gasagua', 'formaoxac', 'polihidrata', 'poliac', 'tioac', 'cationanion', 'neutral', 'clasesal', 'salescasa'], f: ['propbase', 'propacid', 'ejaspa', 'ejestado', 'ejescala', 'ejperox', 'ejoxacido', 'ejpiro', 'ejanion', 'ejneutra'] },
+    'qui-nomenclatura': { v: 10, n: ['mapafunc', 'valhid', 'mapahid', 'prefijos', 'cuantosel', 'cargaeo', 'tablaeo', 'anfotero', 'tresnomb', 'cruceval', 'hidespec', 'hidacid', 'oxusos', 'oxdoble', 'lluviaac', 'puenteo', 'formahid', 'basescasa', 'gasagua', 'formaoxac', 'polihidrata', 'poliac', 'tioac', 'cationanion', 'neutral', 'clasesal', 'salescasa'], f: ['propbase', 'propacid', 'ejaspa', 'ejestado', 'ejescala', 'ejperox', 'ejoxacido', 'ejpiro', 'ejanion', 'ejneutra'] },
     'qui-gases': { v: 1, n: ['variablesgas', 'barometrot', 'leyesgas', 'grafgas', 'volmolar', 'presparcial', 'difusion'] },
     'qui-reacciones': { v: 1, n: ['evidencias', 'tiposreac', 'perfilreac', 'catalizador', 'redoxflujo', 'escalared'] },
     'qui-estequiometria': { v: 1, n: ['puentemol', 'molejemplos', 'composicion', 'balanzamasa', 'sanguche'] },
@@ -239,14 +239,16 @@
       if (!f) { while (resto.length && !resto[0].trim()) resto.shift(); f = (resto.shift() || '').trim(); }
       if (!f) errores.push('[FÓRMULA] vacía (línea ' + n + ')');
       var FS = [], donde = [], notas = [], suma = function (l) { var c = l.split(/\s+>\s+/); FS.push({ f: c[0].trim(), d: c.slice(1).join(' > ').trim() }); };
-      if (f) suma(f);
+      var aspa = null, esAspa = function (l) { var q = l.match(/^ASPA:\s*(\S+)\s+(\S+)\s+(\S+)\s+(\S+)$/i); if (q) aspa = q.slice(1); return !!q; };   // ASPA: E n+ O 2-  (símbolo y carga de cada uno)
+      if (f && !esAspa(f)) suma(f);
       resto.forEach(function (l) {
         var s = l.trim();
+        if (esAspa(s)) return;
         if (s.charAt(0) === '$' && s.indexOf('|') > 0) { var c = s.split('|').map(function (x) { return x.trim(); }); donde.push({ s: c[0], q: c[1] || '', u: c[2] || '' }); }
         else if (s.charAt(0) === '$') suma(s);
         else notas.push(l);
       });
-      return { tipo: t, titulo: (b.arg || '').trim(), f: f, formulas: FS, donde: donde, nota: parrafos(notas).join(' ') };
+      return { tipo: t, titulo: (b.arg || '').trim(), f: f, formulas: FS, donde: donde, nota: parrafos(notas).join(' '), aspa: aspa };
     }
     if (t === 'tarjetas' || t === 'arbol' || t === 'pasos') {
       var it = items(L);

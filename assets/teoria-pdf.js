@@ -74,6 +74,8 @@
       '.zona{position:absolute;left:' + L / M.z + 'px;top:' + 80 / M.z + 'px;width:' + (AW - 2 * L) / M.z + 'px;height:' + (AH - 134) / M.z + 'px;zoom:' + M.z + '}' +
       '.it{position:absolute}.it .blk{margin:0!important;box-shadow:none!important;border-width:1.5px!important;border-radius:14px!important;padding:12px 15px!important}' +
       '.fo>div,.fo .katex-display{overflow:visible!important}.fo-d{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))!important}' +
+      '.it .fcs.fcd{grid-template-columns:1fr 1fr!important}.fcg{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:10px;align-content:center}.it .fcg .fig{grid-row:1/3;align-self:center;background:none!important;width:auto!important;border:0!important;padding:0!important}.it .fcg dl{grid-template-columns:auto minmax(0,1fr)!important;gap:1px 7px!important}.it .fcg dt{margin:0!important}' +
+      '.it .fcs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}.fcp{border:1.5px solid #D9DEE6;border-left:4px solid #16A82B;border-radius:11px;padding:7px 10px;color:#1B2A4A}.fcp>b{display:block;font-size:14px;margin-bottom:4px;white-space:nowrap}.it .fcp mark{background:none!important;padding:0!important;color:#0F7A1F!important}.it .fcp dt{color:#5B6B67}' +
       '.it .duo{margin:0!important;border:1.5px solid #D9DEE6!important;border-radius:14px;overflow:hidden;box-shadow:none!important}.it .duo>.blk{border:0!important}.it .duo.fus>.blk+.blk{padding:0 15px 12px!important}' +
       '.it .fig{background:#fff!important;border:0!important;padding:2px!important}.it .fig svg{max-height:350px}.it .fig svg.alta{max-height:470px}.it [data-l="bactcel"] .fig svg.alta,.it [data-l="cianocel"] .fig svg.alta{max-height:590px}' +
       '.it .zz-i{grid-template-columns:230px minmax(0,1fr)!important}.it .zz-i:nth-child(even){grid-template-columns:minmax(0,1fr) 230px!important}.it .zz-d{background:none!important}.it .blk td:has(mark){line-height:inherit!important}.it .zz.zz-3{grid-template-columns:1fr}.it .zz.zz-3>.zz-i:nth-child(n){grid-template-columns:230px minmax(0,1fr)!important;align-content:center}.it .zz:is(.zz-c,.zz-2){grid-template-columns:1fr 1fr}.it .zz:is(.zz-c,.zz-2)>.zz-i:nth-child(n){grid-template-columns:44% minmax(0,1fr)!important;gap:10px}.it .zz:is(.zz-c,.zz-2)>.zz-i:last-child:nth-child(odd){grid-template-columns:22% minmax(0,1fr)!important}.it .zz:has(>.zz-i:nth-child(5)){grid-template-columns:1fr 1fr}.it .zz:has(>.zz-i:nth-child(5))>.zz-i{grid-template-columns:44% minmax(0,1fr)!important;gap:10px}.it .zz:has(>.zz-i:nth-child(5))>.zz-i .zz-d{order:0}.it .zz:has(>.zz-i:nth-child(5)) .zz-t strong{font-size:16.5px;gap:7px}' +   // en papel, el dibujo va chico y con fondo blanco; con 5 cards o más, en dos columnas
@@ -189,7 +191,7 @@
   }
 
   /* ---------- Armar las páginas ---------- */
-  var ANCHO = /class="duo|nemo|map-r|<table|class="tcs|class="lam|cmp|flips|tj|arbol|linea|tlv|class="zz|cifras|class="cau/;
+  var ANCHO = /class="duo|nemo|map-r|<table|class="fcs|class="blk fq reac f2|class="lam|cmp|flips|tj|arbol|linea|tlv|class="zz|cifras|class="cau/;
   // Hoja de trabajo aparte (iframe) con los estilos de la teoría en modo claro; se mide recién con la letra lista
   function lienzo(R, M) {
     var f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
@@ -215,6 +217,8 @@
       cada(e, '.oculto', function (x) { x.classList.remove('oculto'); }); cada(e, '.ejr-b', function (x) { x.remove(); });
       cada(e, '.abi-l', function (x) { var r = d.createElement('div'); r.innerHTML = '<b>Tu respuesta</b>' + Array(5).join('<div style="height:24px;border-bottom:1.5px solid #B9C4C0"></div>'); x.replaceWith(r); }); cada(e, '.abi-n', function (x) { x.remove(); });
       cada(e, '.fig svg', aclarar);
+      cada(e, '.fc-h', function (x) { x.remove(); });   // flashcards de compuestos: en papel van abiertas, con todos sus nombres
+      cada(e, '.flip.fc', function (x) { var g = d.createElement('div'), z = x.querySelector('.r>b'); if (z) z.remove(); var fg = x.querySelector('.fig'); g.className = 'fc fcp' + (fg ? ' fcg' : ''); g.innerHTML = (fg ? fg.outerHTML : '') + '<b>' + x.querySelector('.a b').innerHTML + '</b><dl><dt>' + x.querySelector('.a i').innerHTML + '</dt><dd>' + x.querySelector('.a span').innerHTML + '</dd>' + x.querySelector('dl').innerHTML + '</dl>'; x.replaceWith(g); });
       cada(e, '.flips', function (fl) {   // las tarjetas que se giran salen con su respuesta al lado
         var g = d.createElement('div'); g.className = 'glo';
         g.innerHTML = Array.prototype.map.call(fl.querySelectorAll('.flip'), function (x) { var a = x.querySelector('.a'), s = a.querySelector('small'); if (s) s.remove(); return '<div style="' + x.getAttribute('style') + '"><b>' + a.innerHTML + ':</b> ' + x.querySelector('.r').innerHTML + '</div>'; }).join('');
