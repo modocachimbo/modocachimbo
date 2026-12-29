@@ -2220,6 +2220,7 @@
   {
     "num": "09",
     "name": "Magnitudes Proporcionales",
+    "teoria": "ari-magnitudes",
     "questions": [
       {
         "text": "Se tienen dos hornos de fundición de la facultad de ingeniería industrial, cuyas capacidades son entre sí como $5$ es a $2$, y cuyas potencias caloríficas son entre sí como $8$ es a $11$, respectivamente. Si el rendimiento del horno grande es de $3\\,600\\text{ kg}$ de fundición por día de $12\\text{ horas}$ de trabajo, determine la cantidad, en kilogramos, de fundición que produce el horno pequeño en $18\\text{ horas}$ de trabajo por día.",
