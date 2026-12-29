@@ -245,7 +245,7 @@
     FeOH: ['Fe', '3+', 'OH', '1−', '1', '3', `Fe(OH)[${AM}|_3]`, 'hidróxido férrico', 170],
     AlSO: ['Al', '3+', 'SO_4', '2−', '2', '3', `Al[${CE}|_2](SO_4)[${AM}|_3]`, 'sulfato de aluminio', 186]
   };
-  // En una sola fila, como «Ejemplo visual»; .fila = el dibujo va a todo lo ancho y los pasos debajo, en columnas
+  // En una sola fila, como «Ejemplo visual»
   LAM.ejaspa = a => {
     const q = ASP[a] || ASP.FeO, g = q[2].length > 1, V = '#3DDC6A', gx = g ? 204 : 186, w = q[2] === 'SO_4' ? 36 : g ? 28 : 15, cx = gx + w + 23, so = q[2] === 'SO_4', fx = so ? 386 : g ? 372 : 350;
     const c1 = `M100 62C112 98 160 116 ${gx + 20} 98`, c2 = `M${cx - 12} 38C${cx - 48} 4 112 14 84 92`, nu = (x, t, c) => E(x, 46, 17, 12, 'none', st(V, 1.6)) + T(x, 51, t, 15, c);
@@ -255,7 +255,6 @@
       capa(3, meF(cx + 24, 74, cx + 46, 74, '#8FA3D9', 3) + fo(fx, 86, q[6], so ? 30 : g ? 34 : 40)) +
       capa(4, past(fx, 124, q[7], q[8], 15)), 'Regla del aspa', so ? 488 : g ? 462 : 448, 146);
   };
-  LAM.ejaspa.fila = 1;
 
   LAM.ejestado = a => {
     const s = a === 'S', X = s ? [104, 216] : [58, 160, 262], F = s ? ['S', 'O_4'] : ['K_2', 'Cr_2', 'O_7'], E0 = s ? ['x', '−2'] : ['+1', 'x', '−2'], M = s ? ['x', '4(−2) = −8'] : ['2(+1) = +2', '2x', '7(−2) = −14'];
