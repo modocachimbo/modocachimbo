@@ -11,7 +11,7 @@ hasta la próxima marca es su contenido):
 A) opción  B) opción  C) opción   (una por línea)
 CLAVE: B
 POR QUÉ: explicación que se muestra al final de la parte
-[TEMA] Nombre              → las partes siguientes son de otro tema (barra de otro color)
+[TEMA] Nombre              → las partes siguientes son de otro tema (barra de otro color). Para fijar el color: [TEMA: rosa] Nombre (verde, naranja, celeste, rosa o morado)
 [CONCEPTO] Título          → párrafos; «- » viñeta, «-- » sub-viñeta; **negrita**, ==resaltado==, _cursiva_ (nombres científicos: _Vibrio cholerae_), $fórmula$
   Foto del autor opcional: FOTO: assets/img/<curso>/autores/x.webp | crédito
 [FÓRMULA] $E = \rho g V$   → debajo, una por línea: $símbolo$ | qué es | unidad  (tabla «Donde»); una línea sin | es la nota.
