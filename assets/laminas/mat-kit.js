@@ -6,7 +6,7 @@
   const f1 = n => +(+n).toFixed(1);
   const st = (c, w, x) => ` stroke="${c || GR}" stroke-width="${w || 1.6}"${x || ''}`;
   // Texto de fórmula con la misma letra de las ecuaciones: M(x, y, 'x^{3} = 27', tamaño, color, ancla). Letras en cursiva; ^{…} exponente y _{…} subíndice (un nivel)
-  const let1 = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/ /g, '\u00A0').replace(/[A-Za-z]+/g, w => /^(sen|cos|tan|log|ln|cis)$/.test(w) ? w : `<tspan font-family="KaTeX_Math,'Times New Roman',serif" font-style="italic">${w}</tspan>`);
+  const let1 = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/ /g, '\u00A0').replace(/&\w+;|[A-Za-z]+/g, w => /^(&.*|sen|cos|tan|log|ln|cis)$/.test(w) ? w : `<tspan font-family="KaTeX_Math,'Times New Roman',serif" font-style="italic">${w}</tspan>`);
   function mat(s, z) {
     let sal = '', baja = 0;
     String(s).split(/([_^]\{[^}]*\})/).forEach(p => {
