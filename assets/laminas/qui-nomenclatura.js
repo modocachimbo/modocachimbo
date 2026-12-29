@@ -436,6 +436,22 @@
   LAM.crucehalo = N => cruz5(N, { a: [44, 'S', 38, AM], ca: [82, '2−'], mas: 122, b: [168, 'Fe', 36, '#FFB884'], cb: [212, '3+'], c1: 'M82 62C94 98 142 116 190 100', p1: 'M179 97L191 100L183 108', c2: 'M200 38C164 2 94 14 62 92', p2: 'M59 81L61 93L70 85', l1: 336, ly: 100, fin: meF(242, 74, 274, 74, '#8FA3D9', 3) + fo(330, 86, `[#FFB884|Fe][${AM}|_2S][${CE}|_3]`, 32), fx: 243, mk: [118, 366], ec: [[62, `3H_2[${AM}|S]`, 'ácido sulfhídrico', 'Ácido hidrácido'], [180, '2[#FFB884|Fe](OH)_3', 'hidróxido férrico', 'Hidróxido'], [318, `[#FFB884|Fe_2][${AM}|S_3]`, 'sulfuro férrico', 'Sal haloidea'], [402, '6H_2O', '', 'Agua']] }, 'Ecuación del sulfuro férrico y cruce del hierro con el azufre');
   LAM.crucesal = N => cruz5(N, { a: [50, 'PO_4', 34, '#FFB884'], ca: [100, '3−'], mas: 140, b: [182, 'Ca', 36, VI], cb: [226, '2+'], c1: 'M100 62C110 98 156 116 204 100', p1: 'M193 97L205 100L197 108', c2: 'M214 38C182 2 114 14 87 96', p2: 'M83 85L86 97L95 89', l1: 372, ly: 100, fin: meF(256, 74, 284, 74, '#8FA3D9', 3) + fo(356, 86, `[${VI}|Ca][${AM}|_3](PO_4)[${CE}|_2]`, 27), fx: 240, mk: [115, 371], ec: [[58, '2H_3[#FFB884|PO_4]', 'ácido fosfórico', 'Ácido oxácido'], [177, `3[${VI}|Ca](OH)_2`, 'hidróxido de calcio', 'Hidróxido'], [318, `[${VI}|Ca_3](%PO%)_2`.replace('%PO%', '[#FFB884|PO_4]'), 'fosfato de calcio', 'Sal oxisal'], [404, '6H_2O', '', 'Agua']] }, 'Ecuación del fosfato de calcio y cruce del calcio con el fosfato');
 
+  // nemotecnia de las haloideas: lo hídrico choca con el muro (-hídrico, -uro)
+  LAM.nemhal = N => {
+    const H = 138, RO = '#FF8FBE', V = '#3DDC6A', M = '#4A1A10';
+    const defs = '<defs>' + xoG('NhA', '#7FE0FF #2E9BE0 #135A9E', 1) + xoG('NhB', '#5CC8FF #1E7AC4 #0E3F78', 1) + xoG('NhL', '#D9775A #B4492E #8A3220', 1) + '</defs>';
+    // muro de ladrillos con sombra y musgo
+    let lad = '';
+    for (let j = 0; j < 7; j++) for (let i = 0; i < 3; i++) { const x0 = 128 + i * 24 - (j % 2 ? 12 : 0), a = Math.max(128, x0), b = Math.min(182, x0 + 22); if (b - a > 3) lad += R(a, 20 + j * 12, b - a, 10, 1.500, (i + j) % 3 ? 'url(#xoNhL)' : '#C65E40', st(M, .8)) + D(`M${a + 2} ${22.500 + j * 12}h${Math.max(1, b - a - 6)}`, 0, 'rgba(255,220,200,.35)', 1); }
+    const muro = R(125, 17, 60, 88, 2, '#CFC4B4', st(M, 1.200)) + lad + R(121, 12, 68, 7, 2, '#E6DCCB', st('#6A5A48', 1.200)) + D('M185 24L191 28V105H185Z', '#7A6A5A', M, 1) + D('M126 104Q132 95 138 104Q144 97 150 104Z', '#5E9A3E', '#2E5A1E', 1);
+    const ola = D('M14 105C16 70 34 38 70 34C96 32 114 46 112 62C108 54 96 52 90 60C84 70 94 82 124 80V105Z', 'url(#xoNhA)', '#0E3F78', 1.400) + D('M14 105C30 88 52 92 66 97C84 103 104 92 124 94V105Z', 'url(#xoNhB)', '#0E3F78', 1) +
+      D('M30 82C36 62 52 48 74 46M44 86C48 70 60 60 78 58M60 88C62 78 70 72 82 74', 0, 'rgba(235,250,255,.65)', 2) + D('M66 35C80 26 104 30 114 44C120 52 118 62 112 64C114 54 106 46 96 45C84 43 74 40 66 35Z', '#F2FBFF', '#8FC4E8', 1);
+    const gotas = [[108, 30, 3.4], [117, 38, 2.6], [98, 20, 2.4], [112, 18, 2], [119, 70, 2.4], [106, 72, 1.8]].map((q, i) => mueve(C(q[0], q[1], q[2], '#BDEBFF', st('#2E9BE0', .8)), '0 0;-5 -6;0 0', 1.300 + i * .2)).join('');
+    return lam(defs + E(104, 107, 92, 4, 'rgba(0,0,0,.3)') + muro + ola + gotas +
+      T(316, 30, 'Lo', 13, '#B9C6E8') + T(316, 53, 'HÍDRICO', 25, RO) + T(316, 70, 'choca con el', 13, '#B9C6E8') + fo(316, 95, `M[${V}|URO]`, 26) +
+      L(N, 0, 316, 122, 316, 102), H, 'Lo hídrico choca con el muro');
+  };
+
   // nemotecnia de las oxisales: pico de pato (-ico, -ato) y oso chiquito (-oso, -ito)
   LAM.nemoxi = N => {
     const H = 138, RO = '#FF8FBE', V = '#3DDC6A', B = '#3A2408';
