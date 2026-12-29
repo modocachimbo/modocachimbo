@@ -23,7 +23,7 @@
    [DATO] ¿Sabías que…?
    [GRÁFICO: tipo] … [/GRÁFICO]  (mismos gráficos que en las preguntas)
    [IMAGEN] https://…         → la línea de abajo es el pie
-   [FIGURA: fila] nombre     → lista con dibujos en otra forma: fila, ruta (zigzag) o cuadro; [LÁMINA: izquierda|derecha] pone la lámina a un costado; [LÍNEA: fila] = línea horizontal
+   [FIGURA: fila] nombre     → lista con dibujos en otra forma: fila, ruta (zigzag) o cuadro; [LÁMINA: izquierda|derecha] pone la lámina a un costado; [LÁMINA: zigzag arriba] = dos cards por fila con el dibujo encima; [LÍNEA: fila] = línea horizontal
    [FIGURA] glucosa           → figuras animadas: glucosa, enlace, trigliceridos, fotosintesis, fischer, haworth, anomeros, reserva, estructural (si va justo después de un bloque, se pone al lado)
    [LABORATORIO] lab-celula   → botón al simulador; abajo, el texto
    [ENTENDISTE] pregunta + A) B) C) + CLAVE + POR QUÉ (y si quieres NIVEL: intermedio o avanzado)
@@ -85,6 +85,16 @@
     'ciu-derechos-humanos': { v: 1, n: ['cdrasgo', 'cdorigen', 'cddeclara', 'cdgenera', 'cdcuarta', 'cdfunda', 'cdpondera', 'cdcamino', 'cdcapaci', 'cddeber', 'cdlimite', 'cdgrupos', 'cdinterno', 'cdinter'] },
     'ciu-conflictos-sociales': { v: 1, n: ['cdactores', 'cdcausacon', 'cdtiposcon', 'cdfases', 'cdescala', 'cdmedios', 'cdhabil', 'cdtiposdis', 'cddenudis', 'cdcorrup', 'cdpreveni', 'cddelitos', 'cdsegur', 'cdpazdia'] },
     'ciu-identidad-cultural': { v: 1, n: ['cdcultura', 'cdpueblos', 'cdmigran', 'cdinterc', 'cdactitud', 'cdclasepat', 'cdporque', 'cdsitios', 'cdinmater', 'cdvivatrad', 'cdenemigos', 'cdcuidar', 'cdanp', 'cdtresanp'] },
+    'psi-aspectos-basicos': { v: 1, n: ['pkobjeto', 'pkciencia', 'pkprocesos', 'pkrasgos', 'pkalmas', 'pklab', 'pkprecur', 'pkobjetivos', 'pkmetodos', 'pkbasicas', 'pkaplicadas', 'pkotras'], f: ['ejsueno'] },
+    'psi-enfoques': { v: 1, n: ['pmperro', 'pmdos', 'pmrio', 'pmtodo', 'pmgest', 'pmiceberg', 'pmvias', 'pmer', 'pmcond', 'pmeor', 'pmneo', 'pmhumcog', 'pmhoy', 'pmbps'], f: ['ejabc'] },
+    'psi-bases-biologicas': { v: 1, n: ['bbneurona', 'bbtipos', 'bbsinapsis', 'bbviaja', 'bbsn', 'bbarco', 'bbauto', 'bbencefalo', 'bbdanos', 'bblimbico', 'bbmangue', 'bblobulos', 'bbusos', 'bbhemis', 'bbafasia', 'bbendo', 'bbgenes'] },
+    'psi-desarrollo-humano': { v: 1, n: ['dhcrecer', 'dhfactores', 'dhprenatal', 'dhutero', 'dhreflejos', 'dhapego', 'dhsocial', 'dhpiaget', 'dherikson', 'dhayuda', 'dhkohl', 'dhadol', 'dhmarcia', 'dhproyecto', 'dhadulto', 'dhvejez'], f: ['ejvasos'] },
+    'psi-sensacion-percepcion': { v: 1, n: ['spcamino', 'spelementos', 'spumbral', 'sppesos', 'spadapta', 'spcinco', 'spdentro', 'spcaminos', 'sprasgos', 'spgestalt', 'spfondo', 'spconst', 'sptresd', 'spfalla', 'spilusion'], f: ['ejweber'] },
+    'psi-memoria': { v: 1, n: ['mefases', 'mealmac', 'mesens', 'metrabajo', 'meserial', 'melargo', 'merecup', 'mepistas', 'mecurva', 'meinter', 'meamnes', 'medeja', 'mealzh', 'mecereb', 'meestra'], f: ['ejagrupa'] },
+    'psi-inteligencia': { v: 1, n: ['inrasgos', 'infactores', 'incurva', 'inunovar', 'incattell', 'inguil', 'intriar', 'inadapta', 'ingardner', 'ingoleman', 'inaserti', 'inapoyo', 'inanillos', 'inpensar', 'inrazona', 'increa'] },
+    'psi-procesos-afectivos': { v: 1, n: ['afrasgos', 'afavisan', 'afcompo', 'afseis', 'afteor', 'afcereb', 'afselye', 'afregula', 'aftres', 'afsenti', 'aftriang', 'afciclo', 'afmaslow', 'afvolun', 'afhabito', 'afalter', 'afayuda'], f: ['ejsusto'] },
+    'psi-personalidad': { v: 1, n: ['perasgos', 'peauto', 'pecomp', 'peapti', 'pehipo', 'pekrets', 'pejung', 'pespran', 'peallport', 'pebig', 'peiceb', 'pefreud', 'pemecan', 'pepruebas', 'pesana'], f: ['ejcelu'] },
+    'psi-aprendizaje': { v: 1, n: ['aprasgos', 'apfactores', 'apvida', 'apfenom', 'apmiedo', 'apcuatro', 'apprograma', 'aptriple', 'apmolde', 'apbandura', 'apauto', 'apcogni', 'apzona', 'apestra', 'apmeta'], f: ['ejpavlov'] },
     'geo-economica': { v: 2, n: ['ghsector', 'ghinten', 'ghexten', 'ghagro', 'ghirriga', 'ghcria', 'ghrazas', 'ghaflora', 'ghpesca', 'ghpeligro', 'ghminas', 'ghmina', 'ghenerg', 'ghindus', 'ghfactor', 'ghvias', 'ghtrans', 'ghturis'] },
     'geo-geodesia': { v: 3, n: ['gomide', 'gocenit', 'goparal', 'goecuad', 'gomerid', 'gogreen', 'golinea', 'gocoord', 'goextre', 'goantip', 'gohusos', 'goregla', 'gomagne', 'gorosa', 'goorien', 'godocs', 'goproy', 'gocurvas', 'goreglas'], f: ['ejantipoda', 'ejhusoeste', 'ejhusooeste'] },
     'geo-ocho-regiones': { v: 2, n: ['gwperfil', 'gwpistas', 'gwchala', 'gwyunga', 'gwyungas', 'gwquechua', 'gwsuni', 'gwpuna', 'gwjanca', 'gwrupa', 'gwomagua', 'gwpisos'] },
@@ -158,7 +168,7 @@
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); FIGURAS = FIGURAS.concat(LAM_TEMA[k].f || []); });
-  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|qui-materia-atomo|qui-configuracion|qui-tabla-periodica|qui-enlace|qui-nomenclatura)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-)/, 'assets/laminas/eco-kit.js?v=2'], [/^ciu-/, 'assets/laminas/ciu-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=2']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres) y Geografía
+  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|psi-|qui-materia-atomo|qui-configuracion|qui-tabla-periodica|qui-enlace|qui-nomenclatura)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-|psi-)/, 'assets/laminas/eco-kit.js?v=2'], [/^(ciu-|psi-)/, 'assets/laminas/ciu-kit.js?v=1'], [/^psi-/, 'assets/laminas/psi-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=2']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres), Psicología (usa cuatro) y Geografía
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
     var m, rx = /(?:\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]|DIBUJO\s*:)\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;
@@ -378,7 +388,7 @@
       L = L.filter(function (l) { var m = l.trim().match(/^FOTOS\s*:\s*(.+)$/i); if (m) crl = m[1]; return !m; }); il = items(L);
       if (LAMINAS.indexOf(nl) < 0) errores.push('[LÁMINA] «' + nl + '» no existe. Hay: ' + LAMINAS.join(', ') + ' (línea ' + n + ')');
       if (!il.length) errores.push('[LÁMINA] escribe sus partes, una por línea: Nombre | explicación (línea ' + n + ')');
-      return { tipo: t, lamina: nl, zigzag: /^zig/i.test(b.arg || ''), titulo: kl < 0 ? '' : b.resto.slice(kl + 1).trim(), items: il, credito: crl, lado: /^(izquierda|derecha)$/i.test((b.arg || '').trim()) ? b.arg.trim().toLowerCase() : undefined };
+      return { tipo: t, lamina: nl, zigzag: /^zig/i.test(b.arg || ''), arriba: /^zig.*arriba/i.test(b.arg || '') || undefined, titulo: kl < 0 ? '' : b.resto.slice(kl + 1).trim(), items: il, credito: crl, lado: /^(izquierda|derecha)$/i.test((b.arg || '').trim()) ? b.arg.trim().toLowerCase() : undefined };
     }
     if (t === 'mapa') {
       var rm = L.filter(function (l) { return l.trim(); }).map(function (l) {
