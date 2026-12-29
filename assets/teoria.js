@@ -186,7 +186,7 @@
     'alg-division-cocientes': { v: 2, n: [], f: ['divbarra', 'horpartes', 'rufcamino', 'restoruta', 'factoranillo', 'cnescalera', 'cnregla', 'cnlugares', 'ejdivlarga', 'ejhorner', 'ejruffini', 'ejruffinidos'] },
     'alg-productos-notables': { v: 1, n: [], f: ['pncuadrado', 'pndifcuad', 'pncubo', 'pncubos', 'pninverso', 'pntrinomio', 'pnargand', 'pncero'] },
     'qui-estequiometria': { v: 3, n: ['esuma', 'esisot', 'esmasa', 'escuenta', 'esunmol', 'espuente', 'escompo', 'eseq', 'eslavoi', 'esleer', 'esleyes', 'esvolu', 'eslimit', 'espureza', 'esrend'], f: ['ejprom', 'ejsuma', 'ejcadena', 'ejbarra', 'ejtres', 'ejlimit', 'ejpureza', 'ejrend'] },
-    'qui-soluciones': { v: 2, n: ['sosal', 'soestado', 'sohidra', 'sosemeja', 'socalor', 'socurva', 'sogaseosa', 'soclases', 'soconduce', 'somasa', 'sovolm', 'soppm', 'somolar', 'sotheta', 'somolal', 'sodiluc', 'somezcla', 'sotitula', 'socamino', 'soacbas', 'soindica', 'soteoria', 'sopares', 'sophesc'], f: ['ejcristal', 'ejmasa', 'ejsoprobeta', 'ejmolar', 'ejnormal', 'ejmolal', 'ejdiluye', 'ejsomezcla', 'ejsoneutra', 'ejcamino', 'ejph'] },
+    'qui-soluciones': { v: 3, n: ['sosal', 'soestado', 'sohidra', 'sosemeja', 'socalor', 'socurva', 'sogaseosa', 'soclases', 'soconduce', 'somasa', 'sovolm', 'soppm', 'somolar', 'sotheta', 'somolal', 'sodiluc', 'somezcla', 'sotitula', 'socamino'], f: ['ejcristal', 'ejmasa', 'ejsoprobeta', 'ejmolar', 'ejnormal', 'ejmolal', 'ejdiluye', 'ejsomezcla', 'ejsoneutra', 'ejcamino'] },
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); FIGURAS = FIGURAS.concat(LAM_TEMA[k].f || []); });
