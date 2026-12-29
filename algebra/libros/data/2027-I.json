@@ -279,6 +279,7 @@
   {
     "num": "02",
     "name": "Polinomios",
+    "teoria": "alg-polinomios",
     "questions": [
       {
         "text": "La altura en metros que alcanza un proyectil al cabo de $t$ segundos está dada por un polinomio cuadrático $h(t)$, que carece de término independiente y cuyo coeficiente principal es negativo. Si el coeficiente del término lineal de dicho polinomio es diez veces el opuesto de su coeficiente principal, ¿al cabo de cuántos segundos, el proyectil cae a tierra?",
@@ -416,7 +417,7 @@
         "correct": 0
       },
       {
-        "text": "Juan vende zapatillas por catálogo, ganando un $10m\\%$ del precio de costo. Si el precio de costo de un cierto par de zapatillas, en cientos de soles, es igual a la suma de coeficientes del polinomio:\n$${\\large\\displaystyle p(x,y) = -5xy^{2n+8} + 2x^2 y^{n+5} - (n-3)x^3 y^m + \\left(\\frac{n+1}{2}\\right)x^4 y^{7+n}}$$\nel cual es homogéneo. Determine el precio de venta del mencionado par de zapatillas.",
+        "text": "Juan vende zapatillas por catálogo, ganando un $10m\\%$ del precio de costo. Si el precio de costo de un cierto par de zapatillas, en cientos de soles, es igual a la suma de coeficientes del polinomio:\n$${\\large\\displaystyle p(x,y) = -4xy^{2n+8} + 2x^2 y^{n+5} - (n-3)x^3 y^m + \\left(\\frac{n+1}{2}\\right)x^4 y^{3+n}}$$\nel cual es homogéneo. Determine el precio de venta del mencionado par de zapatillas.",
         "topic": "Álgebra · Polinomios",
         "options": [
           {
