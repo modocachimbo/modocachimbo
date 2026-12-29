@@ -16,6 +16,7 @@ POR QUÉ: explicación que se muestra al final de la parte
   Foto del autor opcional: FOTO: assets/img/<curso>/autores/x.webp | crédito
 [FÓRMULA] $E = \rho g V$   → debajo, una por línea: $símbolo$ | qué es | unidad  (tabla «Donde»); una línea sin | es la nota.
   Título propio: [FÓRMULA: Empuje] $…$ · Más fórmulas del mismo grupo: otra línea que empiece con $…$, con « > cuándo se usa» si hace falta
+  Formación y formulación en dos mitades: debajo de la fórmula, la línea `ASPA: E n+ O 2-` (símbolo y carga de cada uno); el producto se arma solo
   Color por letra (igual en la fórmula y en «Donde»): \va{F} \vb{m} \vc{a} … hasta \vf · Química: $\ce{2H2 + O2 -> 2H2O}$ (mhchem) · Valor absoluto: \lvert x \rvert (el | separa columnas)
 [TARJETAS] Título          → una por línea: Nombre | detalle
 [ÁRBOL] Raíz               → una rama por línea: Nombre | detalle
@@ -34,7 +35,7 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
   Para ahorrar filas: «dato // dato» pone dos en la misma celda. Última fila «Nemo: ==frase==» si la lista tiene nemotecnia
 [TABLA] Título             → filas con | ; la 1.ª es el encabezado
 [TABLA: columnas] Título   → 3 columnas que valen igual (sólido | líquido | gas): en celular no usa la 1.ª como título
-[TABLA: tarjetas] Título   → una tarjeta por fila (compuestos con sus nombres): 1.ª celda = título, 2.ª = dato chico, las demás salen con el nombre de su columna
+[TABLA: tarjetas] Título   → una tarjeta por fila que se voltea (compuestos): adelante la 1.ª celda (la reacción, $\ce{… -> …}$) y la 2.ª (un nombre); atrás las demás, con el nombre de su columna. En el PDF van abiertas. Con dibujo: última columna «Dibujo» (lámina en rejilla y número: `oxusos 1`) y la 2.ª «Común»; adelante salen dibujo, nombre común, reacción e IUPAC; la fila sin dibujo sale debajo, en tarjeta simple
 [CIFRAS]                   → una por línea: 4 | kcal por gramo
 [TRUCO] CHONPS             → abajo, qué significa
 [GLOSARIO] Título          → tarjetas que giran: Término | definición
