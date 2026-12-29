@@ -177,6 +177,7 @@
     'qui-reacciones': { v: 2, n: ['rxenlace', 'rxevid', 'rxecuacion', 'rxzinc', 'rxbaile1', 'rxbaile2', 'rxbaile3', 'rxbaile4', 'rxadic', 'rxdesc', 'rxserie', 'rxsimple', 'rxdoble', 'rxenerg', 'rxperfil', 'rxcatal', 'rxsent', 'rxcomb', 'rxredox', 'rxescala', 'rxredusos', 'rxtipos', 'rxelec', 'rxmedio'], f: ['ejbal', 'ejarcos', 'ejperfil'] },
     'alg-exponentes': { v: 2, n: ['algpartes', 'algraizpartes'], f: ['algescalera', 'algcadena', 'algcubo', 'algbloques', 'algdentro', 'algbalanza', 'algespejo', 'ejalgtorre', 'ejalgradical', 'ejalgbacter'] },
     'alg-polinomios': { v: 1, n: ['polpartes'], f: ['polfichas', 'polrect', 'polgrados', 'polmaquina', 'polcadena', 'polescalon', 'polparejas', 'ejpolpelota'] },
+    'alg-radicacion': { v: 1, n: [], f: ['radlado', 'radsaca', 'radsuma', 'radgrado', 'raddoble', 'radfin', 'radcompleta', 'radconj', 'ejradpoli'] },
     'alg-factorizacion': { v: 1, n: [], f: ['facrect', 'faccomun', 'facguia', 'facaspa', 'facdoble', 'facespecial', 'facceros', 'faccambio', 'facvenn', 'faccancela', 'ejfacaspa', 'ejfacdoble', 'ejfacespecial', 'ejfaccero'] },
     'alg-division-cocientes': { v: 2, n: [], f: ['divbarra', 'horpartes', 'rufcamino', 'restoruta', 'factoranillo', 'cnescalera', 'cnregla', 'cnlugares', 'ejdivlarga', 'ejhorner', 'ejruffini', 'ejruffinidos'] },
     'alg-productos-notables': { v: 1, n: [], f: ['pncuadrado', 'pndifcuad', 'pncubo', 'pncubos', 'pninverso', 'pntrinomio', 'pnargand', 'pncero'] },
