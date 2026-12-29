@@ -833,6 +833,7 @@
   {
     "num": "04",
     "name": "División de Polinomios y Cocientes Notables",
+    "teoria": "alg-division-cocientes",
     "questions": [
       {
         "text": "La empresa LAKITA compra diariamente $(8x^5 - 14x^4 - 11x^3 + 7x^2 - 6x - 1)$ litros de leche, los cuales se distribuyen a diversas tiendas de Huacho en envases de $(2x^2 - 5x + 1)$ litros. Si en dicho proceso de envase hay un sobrante de 13 litros, determine la cantidad de envases que reparte diariamente la empresa.",
