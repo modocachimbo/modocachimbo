@@ -188,7 +188,7 @@ mark .katex{color:inherit!important}
 .sigue .nodo{background:#211B3A;color:#7d76a3;border:2px dashed #4a4270}
 .cu{min-width:0;overflow-wrap:anywhere}
 .u.nuevo .cu{animation:sube .45s ease}
-.blk .et{min-height:22px}
+.blk .et{min-height:22px}.et-s{font:800 15px/1.4 Nunito;margin:-2px 0 10px}
 /* figura dentro de la misma tarjeta, sin «Míralo» */
 .duo{background:var(--s);border:2px solid var(--b);border-bottom-width:5px;border-radius:22px;margin-bottom:14px;display:grid;overflow:hidden}
 .duo>.blk{background:none;border:0;border-radius:0;margin:0}
@@ -1148,7 +1148,8 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   // ---------- Bloques ----------
   // dibujo de ejemplo apaisado (el doble de ancho que de alto, o más): va en una fila, con los pasos debajo
   function enFila(d) { var v = /viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)/.exec(d); return !!v && v[1] / v[2] >= 2; }
-  function et(n, t) { return '<div class="et">' + (n === '' ? '' : '<b>' + n + '</b>') + esc(t) + '</div>'; }
+  // «Título | subtítulo»: el subtítulo va debajo, sin mayúsculas, y no sale en el índice
+  function et(n, t) { var s = String(t).split(' | '); return '<div class="et">' + (n === '' ? '' : '<b>' + n + '</b>') + esc(s[0]) + '</div>' + (s[1] ? '<div class="et-s">' + esc(s[1]) + '</div>' : ''); }
   var LAMS = window.MCLaminas || {};
   // Lámina: el dibujo con sus partes numeradas y, al lado, la lista (tocar una parte la enfoca en los dos)
   // Zigzag: una card por parte; el dibujo es su panel de la lámina, recortado sin la etiqueta
@@ -1388,7 +1389,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       // Una [LÁMINA] sin título se une al bloque de arriba: el texto en 2 columnas (PC) y el dibujo debajo
       if (b.tipo === 'lamina' && !b.titulo && ult0 && !ult0.fig) { ult0.html = '<div class="duo fus">' + ult0.html + bloque(b, k, '') + '</div>'; ult0.fig = true; return; }
       var esp = ['ojo', 'dato'].indexOf(b.tipo) >= 0;
-      var tit = String(b.titulo || b.termino || (b.tipo === 'ficha' && b.nombre) || (b.tipo === 'compara' && b.a + ' y ' + b.b) || NOMBRE[b.tipo] || '').replace(/\*\*/g, '').replace(/^\d+\s*[·.]\s*/, '');
+      var tit = String(b.titulo || b.termino || (b.tipo === 'ficha' && b.nombre) || (b.tipo === 'compara' && b.a + ' y ' + b.b) || NOMBRE[b.tipo] || '').split(' | ')[0].replace(/\*\*/g, '').replace(/^\d+\s*[·.]\s*/, '');
       uni.push({ html: bloque(b, k, esp ? 0 : ''), n: esp ? (b.tipo === 'ojo' ? '!' : 'i') : ++num, t: tit, esp: esp });
     });
     return uni;
