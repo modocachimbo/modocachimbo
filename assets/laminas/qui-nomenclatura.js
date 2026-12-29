@@ -113,6 +113,12 @@
     return R(x, y, 76, 80, 11, '#1A2250', st('#8FA3D9', 1.6)) + T(x + 38, y + 40, i + 1, 32, CE) + fo(x + 38, y + 67, q[1] ? `${q[0]}[${AM}|${q[1]}]` : q[0], 20);
   }).join(''), 202, 'Prefijos del uno al diez');
 
+  // Hidrógenos que lleva cada grupo: arriba IA a IVA y abajo VA a VIIA, con un hidruro de ejemplo
+  LAM.valhid = () => lam([['IA', 1, 'NaH'], ['IIA', 2, 'MgH_2'], ['IIIA', 3, 'AlH_3'], ['IVA', 4, 'CH_4'], ['VA', 3, 'NH_3'], ['VIA', 2, 'H_2S'], ['VIIA', 1, 'HCl']].map((q, i) => {
+    const a = i < 4, x = a ? 16 + i * 104 : 68 + (i - 4) * 104, y = a ? 14 : 124, c = a ? '#C6E000' : CE;
+    return R(x, y, 96, 98, 11, '#1A2250', st(c, 1.8)) + T(x + 48, y + 22, q[0], 15, c) + T(x + 48, y + 57, q[1], 30, '#fff') + fo(x + 48, y + 84, q[2], 18, AM);
+  }).join(''), 236, 'Hidrógenos que lleva el hidruro de cada grupo');
+
   LAM.hidespec = (N, _, k) => cel([
     () => [[60, 22], [60, 70], [22, 22], [22, 70]].length && (enl(56, 46, 80, 24, 1) + enl(56, 46, 80, 68, 1) + enl(104, 46, 80, 24, 1) + enl(104, 46, 80, 68, 1) + enl(56, 46, 28, 26, 1) + enl(56, 46, 28, 66, 1) + enl(104, 46, 132, 26, 1) + enl(104, 46, 132, 66, 1) + at(56, 46, 14, 'Y', 'B', 14) + at(104, 46, 14, 'Y', 'B', 14) + [[80, 23], [80, 69], [28, 26], [28, 66], [132, 26], [132, 66]].map(q => at(q[0], q[1], 9, 'H', 'H', 10)).join('')) + pie5('B_2H_6'),
     () => [[80, 14], [42, 62], [118, 58], [90, 78]].map(q => enl(80, 46, q[0], q[1], 1) + at(q[0], q[1], 9.5, 'H', 'H', 10)).join('') + at(80, 46, 17, 'C', 'C', 16) + pie5('CH_4'),

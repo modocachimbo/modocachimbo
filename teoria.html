@@ -237,6 +237,9 @@ mark{background:#16A82B;color:#fff;font-weight:900;padding:1px 7px;border-radius
 /* [TABLA: columnas]: las 3 columnas valen igual; en celular siguen lado a lado, sin usar la primera como título */
 .t3c{table-layout:fixed}@media(max-width:520px){.t3c td,.t3c th{padding:7px 6px;font-size:12.5px;line-height:1.45}.t3c td mark{padding:1px 4px}}
 .tbl{overflow-x:auto;margin-top:4px}
+/* [TABLA: tarjetas]: un compuesto por tarjeta con sus nombres debajo; en celular, la fórmula a la izquierda */
+.tcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:6px}.tcs-i{background:var(--s2);border:1.5px solid var(--b);border-left:4px solid #C6E000;border-radius:13px;padding:8px 11px 9px}.tcs-f{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}.tcs-f b{font-size:17px}.tcs-f small{font-size:12px;color:var(--dim)}.tcs dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:baseline}.tcs dt{font-size:10.5px;font-weight:800;color:var(--dim)}.tcs dd{margin:0;font-size:13px;font-weight:800;line-height:1.35}.tcs dd mark{background:none;padding:0;color:#C6E000}html[data-modo="claro"] .tcs dd mark{color:#0F7A1F}html[data-modo="claro"] .tcs-i{border-left-color:#16A82B}
+@media(max-width:899px){.tcs{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tcs{grid-template-columns:1fr;gap:7px}.tcs-i{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center}.tcs-f{display:grid;gap:3px;margin:0}}
 table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border-radius:14px;overflow:hidden;border:2px solid var(--b)}
 .t th{background:var(--lima);color:#151A03;padding:9px;text-align:left;font-weight:1000;white-space:nowrap}
 .t td{padding:9px;border-top:1px solid var(--b)}.t tr:nth-child(odd) td{background:var(--s2)}
@@ -715,7 +718,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=124"></script>
+<script src="assets/teoria.js?v=125"></script>
 <script src="assets/teoria-laminas.js?v=70"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1225,6 +1228,9 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     // «a // b» en una celda: dos datos en columnas, para que ocupe la mitad de filas
     function par(c) { var q = (c || '').split(' // '); return q.length > 1 ? '<div class="cmp-2">' + q.map(function (x) { return '<span>' + tx(x) + '</span>'; }).join('') + '</div>' : tx(q[0]); }
     if (b.tipo === 'compara') return '<div class="blk">' + et(n, b.titulo || 'Compara') + '<div class="cmp"><div class="cmp-h"><span style="--c:var(--azul)">' + tx(b.a) + '</span><i>vs</i><span style="--c:var(--rosa)">' + tx(b.b) + '</span></div>' + b.filas.map(function (f, k) { return '<div class="cmp-f" style="--i:' + k + '"><div>' + par(f[0]) + '</div><div>' + par(f[1]) + '</div></div>'; }).join('') + '</div></div>';
+    // [TABLA: tarjetas]: una tarjeta por fila; la 1.ª celda es el título, la 2.ª su dato chico y las demás van con el nombre de su columna
+    if (b.tipo === 'tabla' && b.tarjetas) return '<div class="blk">' + et(n, b.titulo || 'Ejemplos') + '<div class="tcs">' + b.filas.slice(1).map(function (f) {
+      return '<div class="tcs-i"><div class="tcs-f"><b>' + tx(f[0]) + '</b><small>' + tx(f[1] || '') + '</small></div><dl>' + f.slice(2).map(function (c, k) { return '<dt>' + tx(b.filas[0][k + 2] || '') + '</dt><dd>' + tx(c) + '</dd>'; }).join('') + '</dl></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t' + (b.filas[0].length === 3 ? (b.columnas ? ' t3c' : ' t3') : '') + '"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td' + (f.length === 1 ? ' colspan="' + b.filas[0].length + '"' : '') + '>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
     if (b.tipo === 'cifras') return '<div class="blk">' + et(n, b.titulo || 'Cifras clave') + '<div class="cifras">' + b.items.map(function (t, k) { return '<div class="cifra" style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
@@ -1631,6 +1637,6 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=31" defer></script>
+<script src="assets/descarga-pdf.js?v=32" defer></script>
 </body>
 </html>
