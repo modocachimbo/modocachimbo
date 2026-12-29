@@ -409,7 +409,7 @@
 
   function parsear(texto) {
     var lineas = String(texto || '').replace(/\r/g, '').split('\n');
-    var partes = [], errores = [], parte = null, blk = null, graf = false, tema = '', ti = 0;
+    var partes = [], errores = [], parte = null, blk = null, graf = false, tema = '', ti = 0, tc = null, TINTES = { verde: 0, naranja: 1, celeste: 2, rosa: 3, morado: 4 };
     function cerrar() {
       if (!blk) return;
       if (blk.tipo === 'parte') { blk = null; return; }
@@ -437,10 +437,10 @@
         return;
       }
       cerrar();
-      // [TEMA] Nombre: las partes que siguen son de otro tema (su barra va de otro color)
-      if (tipo === 'tema') { if (tema || partes.length) ti++; tema = (m[4] || '').trim(); blk = null; return; }
+      // [TEMA] Nombre: las partes que siguen son de otro tema (su barra va de otro color). [TEMA: rosa] Nombre fija el color
+      if (tipo === 'tema') { if (tema || partes.length) ti++; tema = (m[4] || '').trim(); tc = TINTES[(m[3] || '').trim().toLowerCase()]; if (m[3] && tc == null) errores.push('Línea ' + n + ': el color de [TEMA] puede ser verde, naranja, celeste, rosa o morado'); blk = null; return; }
       if (tipo === 'parte') {
-        parte = { titulo: (m[4] || '').trim() || 'Parte ' + (partes.length + 1), enganche: null, bloques: [], linea: n, tema: tema, ti: ti };
+        parte = { titulo: (m[4] || '').trim() || 'Parte ' + (partes.length + 1), enganche: null, bloques: [], linea: n, tema: tema, ti: ti }; if (tc != null) parte.tc = tc;
         partes.push(parte);
         blk = { tipo: 'parte' };
         return;
