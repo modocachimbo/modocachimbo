@@ -94,7 +94,7 @@
     'psi-procesos-afectivos': { v: 1, n: ['afrasgos', 'afavisan', 'afcompo', 'afseis', 'afteor', 'afcereb', 'afselye', 'afregula', 'aftres', 'afsenti', 'aftriang', 'afciclo', 'afmaslow', 'afvolun', 'afhabito', 'afalter', 'afayuda'], f: ['ejsusto'] },
     'psi-personalidad': { v: 1, n: ['perasgos', 'peauto', 'pecomp', 'peapti', 'pehipo', 'pekrets', 'pejung', 'pespran', 'peallport', 'pebig', 'peiceb', 'pefreud', 'pemecan', 'pepruebas', 'pesana'], f: ['ejcelu'] },
     'psi-aprendizaje': { v: 1, n: ['aprasgos', 'apfactores', 'apvida', 'apfenom', 'apmiedo', 'apcuatro', 'apprograma', 'aptriple', 'apmolde', 'apbandura', 'apauto', 'apcogni', 'apzona', 'apestra', 'apmeta'], f: ['ejpavlov'] },
-    'psi-bases-biologicas': { v: 2, n: ['bbneurona', 'bbtipos', 'bbsinapsis', 'bbviaja', 'bbsn', 'bbarco', 'bbauto', 'bbencefalo', 'bbdanos', 'bblimbico', 'bbmangue', 'bblobulos', 'bbusos', 'bbhemis', 'bbafasia', 'bbendo', 'bbgenes'] },
+    'psi-bases-biologicas': { v: 3, n: ['bbneurona', 'bbtipos', 'bbsinapsis', 'bbviaja', 'bbsn', 'bbarco', 'bbauto', 'bbencefalo', 'bbdanos', 'bblimbico', 'bbmangue', 'bblobulos', 'bbusos', 'bbhemis', 'bbafasia', 'bbendo', 'bbgenes'] },
     'geo-economica': { v: 2, n: ['ghsector', 'ghinten', 'ghexten', 'ghagro', 'ghirriga', 'ghcria', 'ghrazas', 'ghaflora', 'ghpesca', 'ghpeligro', 'ghminas', 'ghmina', 'ghenerg', 'ghindus', 'ghfactor', 'ghvias', 'ghtrans', 'ghturis'] },
     'geo-geodesia': { v: 3, n: ['gomide', 'gocenit', 'goparal', 'goecuad', 'gomerid', 'gogreen', 'golinea', 'gocoord', 'goextre', 'goantip', 'gohusos', 'goregla', 'gomagne', 'gorosa', 'goorien', 'godocs', 'goproy', 'gocurvas', 'goreglas'], f: ['ejantipoda', 'ejhusoeste', 'ejhusooeste'] },
     'geo-ocho-regiones': { v: 2, n: ['gwperfil', 'gwpistas', 'gwchala', 'gwyunga', 'gwyungas', 'gwquechua', 'gwsuni', 'gwpuna', 'gwjanca', 'gwrupa', 'gwomagua', 'gwpisos'] },
@@ -168,7 +168,7 @@
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); FIGURAS = FIGURAS.concat(LAM_TEMA[k].f || []); });
-  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|psi-|qui-materia-atomo|qui-configuracion|qui-tabla-periodica|qui-enlace|qui-nomenclatura)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-|psi-)/, 'assets/laminas/eco-kit.js?v=2'], [/^(ciu-|psi-)/, 'assets/laminas/ciu-kit.js?v=1'], [/^psi-/, 'assets/laminas/psi-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=2']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres), Psicología (usa cuatro) y Geografía
+  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|psi-|qui-materia-atomo|qui-configuracion|qui-tabla-periodica|qui-enlace|qui-nomenclatura)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-|psi-)/, 'assets/laminas/eco-kit.js?v=2'], [/^(ciu-|psi-)/, 'assets/laminas/ciu-kit.js?v=1'], [/^psi-/, 'assets/laminas/psi-kit.js?v=2'], [/^geo-/, 'assets/laminas/geo-kit.js?v=2']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres), Psicología (usa cuatro) y Geografía
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
     var m, rx = /(?:\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]|DIBUJO\s*:)\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;
