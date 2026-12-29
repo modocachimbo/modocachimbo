@@ -1941,6 +1941,7 @@
   {
     "num": "08",
     "name": "Ecuaciones",
+    "teoria": "alg-ecuaciones",
     "questions": [
       {
         "text": "Román observa que su hijo da $(n+2)$ pasos más cuando sube las escaleras de $n$ en $n$ escalones que cuando baja la misma escalera de $n+1$ en $n+1$ escalones. ¿Cuántos escalones tiene dicha escalera?",
@@ -2024,7 +2025,7 @@
         "correct": 2
       },
       {
-        "text": "María compró cierta cantidad de ventiladores. El costo de cada uno es igual al número de ventiladores que compró aumentado en diez, pero si hubiese comprado el doble de número de ventiladores hubiera pagado por cada uno menos de la quinta parte del número de ventiladores que compró y hubiese gastado 625 soles más. ¿Cuántos ventiladores compró?",
+        "text": "María compró cierta cantidad de ventiladores. El costo de cada uno es igual al número de ventiladores que compró aumentado en diez, pero si hubiese comprado el doble de número de ventiladores cada uno le habría costado menos, en una cantidad de soles igual a la quinta parte del número de ventiladores que compró, y hubiese gastado 625 soles más. ¿Cuántos ventiladores compró?",
         "topic": "Álgebra · Ecuaciones",
         "options": [
           {
