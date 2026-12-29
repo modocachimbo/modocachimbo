@@ -1,21 +1,9 @@
 /* Láminas de Álgebra · División de Polinomios y Cocientes Notables (usa las piezas de assets/laminas/mat-kit.js) */
 (window.MCMatCola = window.MCMatCola || []).push(function (K) {
-  const { EJ, LAM, C, R, D, AM, CE, VE, RS, MO, NA, GR, BL, OS, f1, st, M, t, cel, ficha } = K, { capa, late, pas, fle } = EJ, NO = '#0E1330';
+  const { EJ, LAM, C, R, D, AM, CE, VE, RS, MO, NA, GR, BL, OS, f1, st, M, t, cel, ficha, ruf } = K, { capa, late, pas, fle } = EJ, NO = '#0E1330';
   const num = v => String(v).replace('-', '−'), nada = (n, s) => s;
   // Bolita que recorre el camino d en s segundos
   const bola = (d, s) => `<circle class="mv" r="5" fill="${AM}"><animateMotion path="${d}" dur="${s}s" repeatCount="indefinite"/></circle>`;
-
-  // Cuadro de Ruffini calculado solo. co = coeficientes, r = valor; cp(n, svg) reparte por pasos; e = etiqueta de r
-  const ruf = (co, r, X, Y, w, cp, e) => {
-    const b = [co[0]], p = [null];
-    for (let i = 1; i < co.length; i++) { p[i] = b[i - 1] * r; b[i] = co[i] + p[i]; }
-    const x = i => X + w * (i + .5), n = co.length - 1, fin = X + w * (n + 1);
-    const arriba = co.map((c, i) => M(x(i), Y, num(c), 20, BL)).join('') + M(X - 24, Y + 34, e || num(r), 20, AM) + D(`M${X - 4} ${Y - 18}V${Y + 44}H${fin}`, 0, GR, 1.6);
-    const abajo = b.map((v, i) => (i ? M(x(i), Y + 34, num(p[i]), 18, CE) : '') + (i < n ? M(x(i), Y + 68, num(v), 21, VE) : '')).join('') + ficha(x(n) - 17, Y + 50, 34, 26, RS, 6) + M(x(n), Y + 69, num(b[n]), 20, RS);
-    let d = `M${x(0)} ${Y + 6}V${Y + 48}`;
-    for (let i = 1; i <= n; i++) d += `L${x(i) - 14} ${Y + 28}L${x(i)} ${Y + 48}`;
-    return { b, x, n, fin, camino: d, svg: cp(1, arriba) + cp(2, abajo) };
-  };
 
   // Cuadro de Horner calculado solo. co = dividendo, d = divisor; cp(n, svg) reparte por pasos
   const hor = (co, d, X, Y, w, h, cp) => {
