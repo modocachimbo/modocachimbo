@@ -2,9 +2,10 @@
   {
     "num": "01",
     "name": "Lógica proposicional",
+    "teoria": "ari-logica",
     "questions": [
       {
-        "text": "En una conferencia organizada por la facultad de ciencias de la UNI, el expositor mencionó las siguientes expresiones:\nI. El número 20 tiene 6 divisores.\nII. El cuadrado de 4 más el cuadrado de 3 es 25.\nIII. Si un número es tres entonces el doble de un número es 6.\nIV. Harald Helfgott resolvió la conjetura débil de Goldbach en 2013.\nV. Considerado primer sabio matemático del Perú nacido en Huánuco es Mariano Dámaso Beraún.\nVI. Mariano Dámaso Beraún publicó el \"Ensayo sobre la trisección del ángulo\".\nVII. Tanto la física como las matemáticas son ciencias.\nCon esta información ayudemos al expositor a responder cuántas son proposiciones:",
+        "text": "En una conferencia organizada por la facultad de ciencias de la UNI, el expositor mencionó las siguientes expresiones:\nI. El número 20 tiene 6 divisores.\nII. El cuadrado de 4 más el cuadrado de 3 es 25.\nIII. Si un número es 3, entonces su doble es 6.\nIV. Harald Helfgott resolvió la conjetura débil de Goldbach en 2013.\nV. Mariano Dámaso Beraún, considerado el primer sabio matemático del Perú, nació en Huánuco.\nVI. Mariano Dámaso Beraún publicó el \"Ensayo sobre la trisección del ángulo\".\nVII. Tanto la física como las matemáticas son ciencias.\nCon esta información ayudemos al expositor a responder: ¿cuántas son proposiciones?",
         "topic": "Aritmética · Lógica proposicional",
         "options": [
           {
@@ -31,7 +32,7 @@
         "correct": 4
       },
       {
-        "text": "En la conferencia anual organizada por la CONAMAT, se pidió a cada participante que escribiera proposiciones simples y compuestas para poder ingresar, ellos escribieron:\n- 94 es número compuesto o 94 es primo.\n- El número 80 es par y el 35 es impar.\n- Los números 40 y 27 son pares.\n- Juan y Pedro son primos.\n- O Juan viaja a Tumbes por avión o viaja a Tumbes por tren.\n- Un ángulo es recto si y solo si su medida es 90°.\nDespués de una revisión, ¿indicar cuántas son proposiciones bicondicionales?",
+        "text": "En la conferencia anual organizada por la CONAMAT, se pidió a cada participante que escribiera proposiciones simples y compuestas para poder ingresar, ellos escribieron:\n- 94 es número compuesto o 94 es primo.\n- El número 80 es par y el 35 es impar.\n- Los números 40 y 27 son pares.\n- Juan y Pedro son primos.\n- O Juan viaja a Tumbes por avión o viaja a Tumbes por tren.\n- Un ángulo es recto si y solo si su medida es 90°.\nDespués de una revisión, indicar cuántas son proposiciones bicondicionales:",
         "topic": "Aritmética · Lógica proposicional",
         "options": [
           {
@@ -194,7 +195,7 @@
         "correct": 1
       },
       {
-        "text": "Dadas las proposiciones:\n- $p$: Marco es comerciante.\n- $q$: Marco es un próspero industrial.\n- $r$: Marco es ingeniero.\nAl simbolizar el enunciado:\n\"Si no es el caso que, Marcos sea un comerciante y un próspero industrial, entonces es ingeniero o no es comerciante\". Indicar cuántas son verdades en la matriz principal:",
+        "text": "Dadas las proposiciones:\n- $p$: Marco es comerciante.\n- $q$: Marco es un próspero industrial.\n- $r$: Marco es ingeniero.\nAl simbolizar el enunciado:\n\"Si no es el caso que Marco sea comerciante y un próspero industrial, entonces es ingeniero o no es comerciante\". Indicar cuántos valores verdaderos hay en la matriz principal:",
         "topic": "Aritmética · Lógica proposicional",
         "options": [
           {
