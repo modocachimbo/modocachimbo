@@ -175,7 +175,7 @@
     'qui-nomenclatura': { v: 25, n: ['nemhal', 'nemoxi', 'crucehalo', 'hdrusos', 'oxaus', 'ionusos', 'salusos', 'crucehac', 'crucesal', 'cruceoh', 'crucehnm', 'hnmusos', 'crucehid', 'hidusos', 'superusos', 'crucesup', 'cruceper', 'perusos', 'cruceac', 'anhusos', 'mapafunc', 'valhid', 'mapahid', 'prefijos', 'cuantosel', 'cargaeo', 'tablaeo', 'anfotero', 'tresnomb', 'cruceval', 'hidespec', 'hidacid', 'oxusos', 'oxdoble', 'lluviaac', 'puenteo', 'formahid', 'basescasa', 'gasagua', 'formaoxac', 'polihidrata', 'poliac', 'tioac', 'cationanion', 'neutral', 'clasesal', 'salescasa'], f: ['propbase', 'propacid', 'ejaspa', 'ejestado', 'ejescala', 'ejperox', 'ejoxacido', 'ejpiro', 'ejanion', 'ejneutra'] },
     'qui-gases': { v: 1, n: ['variablesgas', 'barometrot', 'leyesgas', 'grafgas', 'volmolar', 'presparcial', 'difusion'] },
     'qui-reacciones': { v: 1, n: ['evidencias', 'tiposreac', 'perfilreac', 'catalizador', 'redoxflujo', 'escalared'] },
-    'alg-exponentes': { v: 1, n: ['algpartes', 'algraizpartes'], f: ['algescalera', 'algcadena', 'algcubo', 'algbloques', 'algdentro', 'algbalanza', 'algespejo', 'ejalgtorre', 'ejalgradical', 'ejalgbacter'] },
+    'alg-exponentes': { v: 2, n: ['algpartes', 'algraizpartes'], f: ['algescalera', 'algcadena', 'algcubo', 'algbloques', 'algdentro', 'algbalanza', 'algespejo', 'ejalgtorre', 'ejalgradical', 'ejalgbacter'] },
     'qui-estequiometria': { v: 1, n: ['puentemol', 'molejemplos', 'composicion', 'balanzamasa', 'sanguche'] },
     'qui-soluciones': { v: 1, n: ['disolucion', 'saturacion', 'solubil', 'dilucionm', 'titulacion', 'escalaph'] },
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
