@@ -1112,6 +1112,7 @@
   {
     "num": "05",
     "name": "Números Primos y Compuestos",
+    "teoria": "ari-primos",
     "questions": [
       {
         "text": "Marquito Gamarra inicia su empresa de crianza de codornices, el número de ellas es igual a la cantidad de números naturales que son menores a 18 000 y primos entre sí con dicho número. Calcule la suma de cifras del número de codornices con los que inició su negocio nuestro amigo Marquito.",
@@ -1195,7 +1196,7 @@
         "correct": 3
       },
       {
-        "text": "Federico organiza una rifa y solo vende todos los boletos cuya numeración tiene 3 cifras, cuando realiza el sorteo observa que el número del boleto ganador es un número par cuya suma de cifras es impar y que además posee 6 divisores positivos, calcule la suma de cifras del número del boleto ganador.",
+        "text": "Federico organiza una rifa y solo vende todos los boletos cuya numeración tiene 3 cifras, cuando realiza el sorteo observa que el número del boleto ganador es un número par, no múltiplo de 4, cuya suma de cifras es impar y que además posee 6 divisores positivos, calcule la suma de cifras del número del boleto ganador.",
         "topic": "Aritmética · Números Primos y Compuestos",
         "options": [
           {
@@ -1303,7 +1304,7 @@
         "correct": 0
       },
       {
-        "text": "Camilo y su esposa Daniela se reúnen con sus hijos y sus nietos, Camilo como buen matemático observa que su esposa sus hijos y nietos todos tienen edades diferentes y que estas edades dividen exactamente a sus 60 años, además que la suma de dichas edades es igual a M, calcule la suma de cifras del máximo valor de M.",
+        "text": "Camilo y su esposa Daniela se reúnen con sus hijos y sus nietos, Camilo como buen matemático observa que su esposa sus hijos y nietos todos tienen edades diferentes entre sí y distintas de la suya, y que estas edades dividen exactamente a sus 60 años, además que la suma de dichas edades es igual a M, calcule la suma de cifras del máximo valor de M.",
         "topic": "Aritmética · Números Primos y Compuestos",
         "options": [
           {
