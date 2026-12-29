@@ -177,6 +177,7 @@
     'qui-reacciones': { v: 1, n: ['evidencias', 'tiposreac', 'perfilreac', 'catalizador', 'redoxflujo', 'escalared'] },
     'alg-exponentes': { v: 2, n: ['algpartes', 'algraizpartes'], f: ['algescalera', 'algcadena', 'algcubo', 'algbloques', 'algdentro', 'algbalanza', 'algespejo', 'ejalgtorre', 'ejalgradical', 'ejalgbacter'] },
     'alg-polinomios': { v: 1, n: ['polpartes'], f: ['polfichas', 'polrect', 'polgrados', 'polmaquina', 'polcadena', 'polescalon', 'polparejas', 'ejpolpelota'] },
+    'alg-productos-notables': { v: 1, n: [], f: ['pncuadrado', 'pndifcuad', 'pncubo', 'pncubos', 'pninverso', 'pntrinomio', 'pnargand', 'pncero'] },
     'qui-estequiometria': { v: 1, n: ['puentemol', 'molejemplos', 'composicion', 'balanzamasa', 'sanguche'] },
     'qui-soluciones': { v: 1, n: ['disolucion', 'saturacion', 'solubil', 'dilucionm', 'titulacion', 'escalaph'] },
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
