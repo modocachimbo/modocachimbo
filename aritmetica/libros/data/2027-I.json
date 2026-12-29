@@ -1389,6 +1389,7 @@
   {
     "num": "06",
     "name": "Números racionales",
+    "teoria": "ari-racionales",
     "questions": [
       {
         "text": "Un grifo A llena una piscina vacía en 5 horas y un grifo B llena la misma piscina vacía en 10 horas. Estando vacía ¿Cuánto tiempo les tomará a ambos grifos, A y B, abiertos a la vez, llenarla?",
@@ -1580,7 +1581,7 @@
         "correct": 3
       },
       {
-        "text": "Daniel acudió al supermercado y gastó el $59,\\!4\\overline{59}$ del dinero que tenía comprando alimentos. De lo que le quedó, gastó el $54,\\!\\overline{16}$% comprando ropa y le quedó al final S/.55. ¿Cuántos soles tenía Daniel al iniciar sus compras?",
+        "text": "Daniel acudió al supermercado y gastó el $59,\\!\\overline{459}$ % del dinero que tenía comprando alimentos. De lo que le quedó, gastó el $54,\\!1\\overline{6}$ % comprando ropa y le quedó al final S/.55. ¿Cuántos soles tenía Daniel al iniciar sus compras?",
         "topic": "Aritmética · Números racionales",
         "options": [
           {
