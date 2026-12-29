@@ -87,7 +87,7 @@
     'ciu-identidad-cultural': { v: 1, n: ['cdcultura', 'cdpueblos', 'cdmigran', 'cdinterc', 'cdactitud', 'cdclasepat', 'cdporque', 'cdsitios', 'cdinmater', 'cdvivatrad', 'cdenemigos', 'cdcuidar', 'cdanp', 'cdtresanp'] },
     'psi-aspectos-basicos': { v: 2, n: ['pkobjeto', 'pkciencia', 'pkprocesos', 'pkrasgos', 'pkalmas', 'pklab', 'pkprecur', 'pkobjetivos', 'pkmetodos', 'pkbasicas', 'pkaplicadas', 'pkotras'], f: ['ejsueno'] },
     'psi-enfoques': { v: 2, n: ['pmperro', 'pmdos', 'pmrio', 'pmtodo', 'pmgest', 'pmiceberg', 'pmvias', 'pmer', 'pmcond', 'pmeor', 'pmneo', 'pmhumcog', 'pmhoy', 'pmbps'], f: ['ejabc'] },
-    'psi-desarrollo-humano': { v: 2, n: ['dhcrecer', 'dhfactores', 'dhprenatal', 'dhutero', 'dhreflejos', 'dhapego', 'dhsocial', 'dhpiaget', 'dherikson', 'dhayuda', 'dhkohl', 'dhadol', 'dhmarcia', 'dhproyecto', 'dhadulto', 'dhvejez'], f: ['ejvasos'] },
+    'psi-desarrollo-humano': { v: 3, n: ['dhcrecer', 'dhfactores', 'dhprenatal', 'dhutero', 'dhreflejos', 'dhapego', 'dhsocial', 'dhpiaget', 'dherikson', 'dhayuda', 'dhkohl', 'dhadol', 'dhmarcia', 'dhproyecto', 'dhadulto', 'dhvejez'], f: ['ejvasos'] },
     'psi-sensacion-percepcion': { v: 2, n: ['spcamino', 'spelementos', 'spumbral', 'sppesos', 'spadapta', 'spcinco', 'spdentro', 'spcaminos', 'sprasgos', 'spgestalt', 'spfondo', 'spconst', 'sptresd', 'spfalla', 'spilusion'], f: ['ejweber'] },
     'psi-memoria': { v: 2, n: ['mefases', 'mealmac', 'mesens', 'metrabajo', 'meserial', 'melargo', 'merecup', 'mepistas', 'mecurva', 'meinter', 'meamnes', 'medeja', 'mealzh', 'mecereb', 'meestra'], f: ['ejagrupa'] },
     'psi-inteligencia': { v: 2, n: ['inrasgos', 'infactores', 'incurva', 'inunovar', 'incattell', 'inguil', 'intriar', 'inadapta', 'ingardner', 'ingoleman', 'inaserti', 'inapoyo', 'inanillos', 'inpensar', 'inrazona', 'increa'] },
@@ -168,7 +168,7 @@
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); FIGURAS = FIGURAS.concat(LAM_TEMA[k].f || []); });
-  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|psi-|qui-materia-atomo|qui-configuracion|qui-tabla-periodica|qui-enlace|qui-nomenclatura)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-|psi-)/, 'assets/laminas/eco-kit.js?v=2'], [/^(ciu-|psi-)/, 'assets/laminas/ciu-kit.js?v=1'], [/^psi-/, 'assets/laminas/psi-kit.js?v=3'], [/^geo-/, 'assets/laminas/geo-kit.js?v=2']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres), Psicología (usa cuatro) y Geografía
+  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|psi-|qui-materia-atomo|qui-configuracion|qui-tabla-periodica|qui-enlace|qui-nomenclatura)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-|psi-)/, 'assets/laminas/eco-kit.js?v=2'], [/^(ciu-|psi-)/, 'assets/laminas/ciu-kit.js?v=1'], [/^psi-/, 'assets/laminas/psi-kit.js?v=4'], [/^geo-/, 'assets/laminas/geo-kit.js?v=2']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres), Psicología (usa cuatro) y Geografía
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
     var m, rx = /(?:\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]|DIBUJO\s*:)\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;
