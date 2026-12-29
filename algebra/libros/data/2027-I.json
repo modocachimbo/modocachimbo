@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Teoría de exponentes",
+    "teoria": "alg-exponentes",
     "questions": [
       {
         "text": "El último dígito del documento de identidad de Helena viene dado por la suma de las cifras del valor numérico de\n$$H(x)=\\frac{3^{x+1}+3^{x+2}+3^{x+3}+3^{x+4}}{3^{x-1}+3^{x-2}+3^{x-3}+3^{x-4}}$$\nhalle ese último dígito.",
@@ -31,7 +32,7 @@
         "correct": 4
       },
       {
-        "text": "Miguel juntó $(m+3)$ caracoles en el parque. Luego en su casa le regaló $(n-2)$ caracoles a su hermanita.\n$$m=\\sqrt{156+\\sqrt{156+\\sqrt{156+\\dots}}} \\quad \\text{y} \\quad n=\\sqrt{343+\\sqrt{343+\\sqrt{343+\\dots}}}$$\n¿Cuántos caracoles le quedaron a Miguel?",
+        "text": "Miguel juntó $(m+3)$ caracoles en el parque. Luego en su casa le regaló $(n-2)$ caracoles a su hermanita.\n$$m=\\sqrt{156+\\sqrt{156+\\sqrt{156+\\dots}}} \\quad \\text{y} \\quad n=\\sqrt{343\\div\\sqrt{343\\div\\sqrt{343\\div\\dots}}}$$\n¿Cuántos caracoles le quedaron a Miguel?",
         "topic": "Álgebra · Teoría de exponentes",
         "options": [
           {
@@ -85,7 +86,7 @@
         "correct": 4
       },
       {
-        "text": "Ingrid sale de paseo con destino a Tarapoto a las 7 p.m. del día sábado. Ella puede llegar en\n$$H=18\\left(\\frac{10!\\sqrt{B}}{-3^{3^{10}}(A)}\\right)\\text{ horas}$$\nDonde $A = \\Big( (m-1)^{k^{-3^5}} \\Big)^{k^{3^5}} - \\Big( (m)^{R^{-4^7}} \\Big)^{R^{4^7}} \\quad \\text{y} \\quad B = \\Bigg( \\cdots \\Big( (3^3)^6 \\Big)^9 \\cdots \\Bigg)^{30}$\n¿Cuándo y a qué hora llega a esta hermosa ciudad?",
+        "text": "Ingrid sale de paseo con destino a Tarapoto a las 7 p.m. del día sábado. Ella puede llegar en\n$$H=18\\left(\\frac{\\sqrt[10!]{B}}{-3^{3^{10}}(A)}\\right)\\text{ horas}$$\nDonde $A = \\Big( (m-1)^{k^{-3^5}} \\Big)^{k^{3^5}} - \\Big( (m)^{R^{-4^7}} \\Big)^{R^{4^7}} \\quad \\text{y} \\quad B = \\Bigg( \\cdots \\Big( (3^3)^6 \\Big)^9 \\cdots \\Bigg)^{30}$\n¿Cuándo y a qué hora llega a esta hermosa ciudad?",
         "topic": "Álgebra · Teoría de exponentes",
         "options": [
           {
@@ -193,28 +194,28 @@
         "correct": 2
       },
       {
-        "text": "La edad de Roberto es $k(k+2)$ años y la edad de su hijo Luis es $k^{2}-1$ años, donde $k=\\sqrt{x^{-1}}$ y $x$ es tal que\n$$x^{x^{2}}=\\left(\\frac{1}{2}\\right)^{\\left(\\frac{1}{2}\\right)^{3}}$$\nHalle la suma de las edades de Roberto y Luis dentro de 5 años.",
+        "text": "La edad de Roberto es $k(k+6)$ años y la edad de su hijo Luis es $k^{2}-4$ años, donde $k=x^{-1}$ y $x$ es un número menor que $\\frac{1}{2}$ que cumple:\n$$x^{x^{2}}=\\left(\\frac{1}{2}\\right)^{\\left(\\frac{1}{2}\\right)^{3}}$$\nHalle la suma de las edades de Roberto y Luis dentro de 5 años.",
         "topic": "Álgebra · Teoría de exponentes",
         "options": [
           {
             "letter": "A",
-            "text": "32"
+            "text": "57"
           },
           {
             "letter": "B",
-            "text": "40"
+            "text": "60"
           },
           {
             "letter": "C",
-            "text": "37"
+            "text": "62"
           },
           {
             "letter": "D",
-            "text": "41"
+            "text": "64"
           },
           {
             "letter": "E",
-            "text": "36"
+            "text": "67"
           }
         ],
         "correct": 2
@@ -247,7 +248,7 @@
         "correct": 2
       },
       {
-        "text": "Si se vende 30 formularios de álgebra y 50 de formularios de aritmética a un precio unitario de $p_{1}$ soles y $p_{2}$ soles respectivamente, donde $x^{-1}=\\sqrt[P1]{M}^{P2^{-1}}$. Si el costo unitario de cada formulario es $M-1$ soles, determine la utilidad, sabiendo que $x$ cumpla la siguiente ecuación:\n$$\\sqrt[5]{3}^{\\,2\\cdot\\sqrt[5]{3}^{\\,16}}=\\left(\\frac{1}{x}\\right)^{\\left[\\sqrt[4]{2}\\;x\\right]^{-4}},\\quad x\\neq0$$",
+        "text": "Una librería vende 30 formularios de álgebra a $p$ soles cada uno y 50 formularios de aritmética a $q$ soles cada uno. Cada formulario le costó $M$ soles. Si se cumple que\n$$2^{p-1}=4^{2}\\,;\\quad 3^{q+1}+3^{q}=108\\,;\\quad M^{M}=4$$\ndetermine la utilidad que obtuvo.",
         "topic": "Álgebra · Teoría de exponentes",
         "options": [
           {

@@ -145,6 +145,7 @@
     });
     cada(s, 'path,ellipse,rect', function (d) { var f = PAPEL[d.getAttribute('fill')]; if (f) d.setAttribute('fill', f); });
     cada(s, '[data-papel]', function (d) { d.setAttribute('fill', d.getAttribute('data-papel')); });   // la lámina dice su color en papel
+    cada(s, '[data-tinta]', function (d) { d.setAttribute('stroke', '#1B2A4A'); });   // trazo blanco que en papel va oscuro (raíces de Matemática)
     cada(s, 'path[fill="url(#vhB)"]', function (d) { d.setAttribute('fill', '#E3F2FC'); });   // citoplasma de la lámina vih
     cada(s, 'path', function (d) {
       var b = (d.getAttribute('stroke') || '').toLowerCase() === '#fff', r = (d.getAttribute('fill') || '').toLowerCase() === '#fff';
@@ -191,7 +192,7 @@
   }
 
   /* ---------- Armar las páginas ---------- */
-  var ANCHO = /class="duo|nemo|map-r|<table|class="fcs|class="blk fq reac f2|class="lam|cmp|flips|tj|arbol|linea|tlv|class="zz|cifras|class="cau/;
+  var ANCHO = /class="duo|nemo|map-r|<table|class="fcs|class="blk fq reac f2|class="lam|cmp|flips|tj|arbol|linea|tlv|class="zz|class="leyes|cifras|class="cau/;
   // Hoja de trabajo aparte (iframe) con los estilos de la teoría en modo claro; se mide recién con la letra lista
   function lienzo(R, M) {
     var f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
