@@ -2374,27 +2374,27 @@
     "area": "Ciencias Sociales",
     "asignatura": "Filosofía",
     "topic": "Filosofía · 2027-I-1",
-    "text": "El filósofo presocrático llamado el \"Oscuro\" es decir Heráclito iniciador del movilismo, del relativismo llegó a considerar al logos como:",
+    "text": "Heráclito de Éfeso, llamado «el Oscuro», enseñó que todo fluye y que nadie se baña dos veces en el mismo río. Sin embargo, afirmó que ese cambio no es un desorden, porque sigue una medida o ley universal. ¿Con qué nombre designó a esa razón que ordena el cambio?",
     "options": [
       {
         "letter": "A",
-        "text": "Manifestación terna que no cambia."
+        "text": "Ápeiron."
       },
       {
         "letter": "B",
-        "text": "Estrato de la realidad que gobierna a los hombres."
+        "text": "Nous."
       },
       {
         "letter": "C",
-        "text": "Principio universal que da orden a las cosas."
+        "text": "Átomo."
       },
       {
         "letter": "D",
-        "text": "Inteligencia divina que ordena las cosas."
+        "text": "Logos."
       },
       {
         "letter": "E",
-        "text": "Dios que ordena las cosas."
+        "text": "Ser."
       }
     ],
     "correct": 3

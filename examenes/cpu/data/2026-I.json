@@ -2186,30 +2186,30 @@
     "area": "Ciencias Sociales",
     "asignatura": "Filosofía",
     "topic": "Filosofía · 2026-I",
-    "text": "¿Qué obra de José Carlos Mariátegui es fundamental para entender el problema del indígena y la tierra en el Perú?",
+    "text": "¿En qué obra, publicada en 1928, José Carlos Mariátegui explica que el problema del indio es, en el fondo, el problema de la tierra?",
     "options": [
       {
         "letter": "A",
-        "text": "\"La ciudad y los perros\""
+        "text": "«La ciudad y los perros»"
       },
       {
         "letter": "B",
-        "text": "\"Los ríos profundos\""
+        "text": "«Los ríos profundos»"
       },
       {
         "letter": "C",
-        "text": "\"El mundo es ancho y ajeno\""
+        "text": "«El mundo es ancho y ajeno»"
       },
       {
         "letter": "D",
-        "text": "\"Peruanicemos el Perú\""
+        "text": "«7 ensayos de interpretación de la realidad peruana»"
       },
       {
         "letter": "E",
-        "text": "⚠ FALTA (el PDF está cortado)"
+        "text": "«Páginas libres»"
       }
     ],
-    "correct": null
+    "correct": 3
   },
   {
     "num": "74",

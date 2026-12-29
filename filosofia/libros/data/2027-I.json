@@ -2,9 +2,10 @@
   {
     "num": "01",
     "name": "Introducción a la filosofía",
+    "teoria": "fil-introduccion",
     "questions": [
       {
-        "text": "Claudia, estudiante universitaria lee un articulo periodistico que afirma que la democracia es el mejor sistema de gobierno. Lejos de aceptar sin mas esa idea, decide investigar sus fundamentos, cuestionarla y contrastarla con otros sistemas políticos. Esta actitud de Claudia refleja principalmente el carácter ________ de la filosofía.",
+        "text": "Claudia, estudiante universitaria, lee un artículo periodístico que afirma que la democracia es el mejor sistema de gobierno. Lejos de aceptar sin más esa idea, decide investigar sus fundamentos, cuestionarla y contrastarla con otros sistemas políticos. Esta actitud de Claudia refleja principalmente el carácter ________ de la filosofía.",
         "topic": "Filosofía · Introducción a la filosofía",
         "options": [
           {
@@ -13,11 +14,11 @@
           },
           {
             "letter": "B",
-            "text": "Sistematico."
+            "text": "Sistemático."
           },
           {
             "letter": "C",
-            "text": "Critico."
+            "text": "Crítico."
           },
           {
             "letter": "D",
@@ -25,7 +26,7 @@
           },
           {
             "letter": "E",
-            "text": "Metodico."
+            "text": "Metódico."
           }
         ],
         "correct": 2
@@ -214,7 +215,7 @@
           },
           {
             "letter": "E",
-            "text": "Materialismo dialectico de Karl Marx."
+            "text": "Materialismo dialéctico de Karl Marx."
           }
         ],
         "correct": 2
@@ -278,6 +279,7 @@
   {
     "num": "02",
     "name": "Filosofía cosmológica",
+    "teoria": "fil-cosmologica",
     "questions": [
       {
         "text": "Un astrofísico contemporáneo afirma en una conferencia: \"En el universo primitivo, todo lo que existe emergió de una masa densa, caliente e indeterminada que contenía el potencial de todas las cosas que vemos hoy, expandiéndose continuamente hacia lo diferenciado\". Desde la perspectiva de la filosofía presocrática, las afirmaciones del científico guardan una profunda afinidad teórica con el concepto de:",
@@ -388,7 +390,7 @@
         "correct": 1
       },
       {
-        "text": "Durante la preparación para un debate sobre bioética, un estudiante de medicina sostiene la siguiente tesis: \"La salud del cuerpo humano no depende de que un solo órgano o sustancia domine por completo, sino del perfecto equilibrio, armonía y proporción proporcional de todas nuestras funciones corporales\". El principio subyacente a este razonamiento médico guarda una herencia directa con el pensamiento de:",
+        "text": "Durante la preparación para un debate sobre bioética, un estudiante de medicina sostiene la siguiente tesis: \"La salud del cuerpo humano no depende de que un solo órgano o sustancia domine por completo, sino del perfecto equilibrio, armonía y proporción de todas nuestras funciones corporales\". El principio subyacente a este razonamiento médico guarda una herencia directa con el pensamiento de:",
         "topic": "Filosofía · Filosofía cosmológica",
         "options": [
           {
@@ -401,7 +403,7 @@
           },
           {
             "letter": "C",
-            "text": "El monismo hilezoísta de Tales."
+            "text": "El monismo hilozoísta de Tales."
           },
           {
             "letter": "D",
@@ -455,7 +457,7 @@
           },
           {
             "letter": "C",
-            "text": "Hilezoísmo-Tales de Mileto"
+            "text": "Hilozoísmo-Tales de Mileto"
           },
           {
             "letter": "D",
@@ -554,6 +556,7 @@
   {
     "num": "03",
     "name": "Filosofía Antropológica - Ontológica",
+    "teoria": "fil-antropologica-ontologica",
     "questions": [
       {
         "text": "Durante un debate, el maestro Jacinto sostiene que una misma acción puede ser considerada justa o injusta dependiendo de la cultura y de las circunstancias particulares de cada individuo. Por ello, afirma que no existen verdades morales universales.\nLa postura descrita se identifica principalmente con el pensamiento de los:",
@@ -691,31 +694,31 @@
         "correct": 2
       },
       {
-        "text": "Juan y Carlitos manifiestan que el cuerpo domina o controla la mente. Ellos expresan lo siguiente: «Siempre hago lo que me pide mi cuerpo, como comer comida chatarra o beber cantidades abundantes de alcohol». Estas afirmaciones concuerdan con el pensamiento de Platón que sostiene que el cuerpo es la fuente de todos los males y es un estorbo para el alma, pues impide la visión de las ideas. Se deduce que para Platón el cuerpo:",
+        "text": "Juan reconoce: «Quiero estudiar, pero mi cuerpo me pide comida y diversión, y termino sin pensar en nada importante». Al leer el Fedón, encuentra que para Platón el cuerpo, con sus deseos y sus sentidos, es como una cárcel del alma. Según Platón, ¿por qué el cuerpo es un obstáculo para el filósofo?",
         "topic": "Filosofía · Filosofía Antropológica - Ontológica",
         "options": [
           {
             "letter": "A",
-            "text": "Distancia al hombre del conocimiento."
+            "text": "Porque el cuerpo es más real que las Ideas."
           },
           {
             "letter": "B",
-            "text": "Seduce al alma mediante la persuasión."
+            "text": "Porque sus deseos y sentidos apartan al alma del conocimiento de las Ideas."
           },
           {
             "letter": "C",
-            "text": "Representa el complemento del alma."
+            "text": "Porque el alma muere junto con el cuerpo."
           },
           {
             "letter": "D",
-            "text": "Genera deseos y necesidades al alma."
+            "text": "Porque el alma y el cuerpo son una misma sustancia."
           },
           {
             "letter": "E",
-            "text": "Coadyuva con los intereses del alma."
+            "text": "Porque los sentidos son la única fuente de la ciencia."
           }
         ],
-        "correct": 0
+        "correct": 1
       },
       {
         "text": "Para Aristóteles, un ser viviente es un compuesto de alma y cuerpo; estos no pueden separarse si se quiere que algo tenga vida. El cuerpo por sí mismo no tiene vida. Se necesita que el cuerpo posea alma para que sea algo viviente. De la información anterior, se puede inferir que para Aristóteles:",
@@ -830,6 +833,7 @@
   {
     "num": "04",
     "name": "Filosofía Helenística",
+    "teoria": "fil-helenistica",
     "questions": [
       {
         "text": "Dos filósofos coinciden en que la felicidad requiere alcanzar la tranquilidad del alma. Sin embargo, uno sostiene que esta se obtiene eliminando los temores irracionales y moderando los deseos; el otro afirma que se alcanza aceptando racionalmente el destino y viviendo conforme al orden universal.\nA partir del texto, se puede concluir que la diferencia principal entre ambas posiciones radica en que:",
@@ -1106,6 +1110,7 @@
   {
     "num": "05",
     "name": "Filosofía Medieval",
+    "teoria": "fil-medieval",
     "questions": [
       {
         "text": "José, un estudiante del CPU - Sede Huaral, sostiene que las verdades matemáticas y lógicas poseen validez universal e inmutable, por lo que no pueden proceder de los sentidos, ya que estos captan únicamente realidades cambiantes. Según él, tales verdades son conocidas porque el intelecto humano es iluminado por una fuente superior de conocimiento.\nLa posición descrita es compatible con la tesis de:",
@@ -1382,6 +1387,7 @@
   {
     "num": "06",
     "name": "Filosofía Moderna",
+    "teoria": "fil-moderna",
     "questions": [
       {
         "text": "Un investigador decide rechazar provisionalmente todas aquellas creencias que admitan la más mínima posibilidad de error. Incluso pone en duda la información proporcionada por los sentidos y las demostraciones matemáticas, hasta encontrar una verdad absolutamente indudable que sirva de fundamento para todo conocimiento posterior.\nLa actitud descrita corresponde al propósito de:",
@@ -1657,11 +1663,12 @@
   },
   {
     "num": "07",
-    "name": "FILOSOFÍA CONTEMPORÁNEA",
+    "name": "Filosofía Contemporánea",
+    "teoria": "fil-contemporanea",
     "questions": [
       {
         "text": "Un líder motivacional ha suscitado polémica por declarar que cuando ayudamos a otros con una moneda o dándoles una palabra de aliento no los ayudamos a salir de su miseria. Hacer esto solo logra que la persona que recibe la ayuda siga en su condición sin encontrar el impulso para luchar contra su situación. Para este líder, resulta más útil enseñar a pescar que regalar un pescado. Frente a este caso, Nietzsche diría que:",
-        "topic": "Filosofía · FILOSOFÍA CONTEMPORÁNEA",
+        "topic": "Filosofía · Filosofía Contemporánea",
         "options": [
           {
             "letter": "A",
@@ -1688,7 +1695,7 @@
       },
       {
         "text": "A juicio de Hegel, la noción kantiana de cosa en sí, como la dimensión incognoscible de la realidad, es un absurdo. Pues esto significa aceptar que el hombre da constancia de un aspecto de la realidad que se le oculta. En este sentido, Hegel también diría que:",
-        "topic": "Filosofía · FILOSOFÍA CONTEMPORÁNEA",
+        "topic": "Filosofía · Filosofía Contemporánea",
         "options": [
           {
             "letter": "A",
@@ -1715,7 +1722,7 @@
       },
       {
         "text": "Luis considera que la explicación de lo que sucede en la realidad solo se puede hacer a partir de los hechos positivos, es decir, sin apelar a términos abstractos. Además, piensa que la ciencia tiene que ser comprobada mediante la experiencia empírica. Se podría decir que las ideas de Luis se corresponden con el pensamiento filosófico de:",
-        "topic": "Filosofía · FILOSOFÍA CONTEMPORÁNEA",
+        "topic": "Filosofía · Filosofía Contemporánea",
         "options": [
           {
             "letter": "A",
@@ -1742,7 +1749,7 @@
       },
       {
         "text": "Considera que el hombre tiene un origen natural, aunque es una especie animal que ha perdido sus instintos.",
-        "topic": "Filosofía · FILOSOFÍA CONTEMPORÁNEA",
+        "topic": "Filosofía · Filosofía Contemporánea",
         "options": [
           {
             "letter": "A",
@@ -1769,7 +1776,7 @@
       },
       {
         "text": "Corriente del S. XIX que se caracteriza por su rechazo a la metafísica y la especulación y por su cientificismo.",
-        "topic": "Filosofía · FILOSOFÍA CONTEMPORÁNEA",
+        "topic": "Filosofía · Filosofía Contemporánea",
         "options": [
           {
             "letter": "A",
@@ -1796,7 +1803,7 @@
       },
       {
         "text": "Para Miguel, la historia de la filosofía sigue un movimiento que pasa por tres momentos. En el primero, se defiende una afirmación; en el segundo, se presenta una negación. Finalmente, se presenta una síntesis. Usa el siguiente ejemplo: «En la filosofía moderna, el racionalismo consideró que la razón era la fuente del conocimiento. Luego, el empirismo ensalzó la experiencia. Finalmente, Kant realizó una síntesis entre ambas posturas». La forma en que Miguel entiende la historia de la filosofía tiene una clara influencia:",
-        "topic": "Filosofía · FILOSOFÍA CONTEMPORÁNEA",
+        "topic": "Filosofía · Filosofía Contemporánea",
         "options": [
           {
             "letter": "A",
@@ -1823,7 +1830,7 @@
       },
       {
         "text": "De acuerdo con la filosofía de Heidegger el Dasein.",
-        "topic": "Filosofía · FILOSOFÍA CONTEMPORÁNEA",
+        "topic": "Filosofía · Filosofía Contemporánea",
         "options": [
           {
             "letter": "A",
@@ -1850,7 +1857,7 @@
       },
       {
         "text": "Hegel y Marx coinciden al momento de concebir la historia de la humanidad como ____________. No obstante, mientras que el primero desarrolla esta perspectiva desde el idealismo absoluto, el segundo lo hace desde el materialismo histórico.",
-        "topic": "Filosofía · FILOSOFÍA CONTEMPORÁNEA",
+        "topic": "Filosofía · Filosofía Contemporánea",
         "options": [
           {
             "letter": "A",
@@ -1877,7 +1884,7 @@
       },
       {
         "text": "Nietzsche ha pasado a la historia de la filosofía, entre otras razones, porque emprendió una crítica radical del cristianismo. Ahora bien, esta forma de religiosidad le resultaba criticable, principalmente, porque",
-        "topic": "Filosofía · FILOSOFÍA CONTEMPORÁNEA",
+        "topic": "Filosofía · Filosofía Contemporánea",
         "options": [
           {
             "letter": "A",
@@ -1904,7 +1911,7 @@
       },
       {
         "text": "El filósofo francés Jean-Paul Sartre sostiene que el hombre está condenado a ser libre, pues no existe una esencia previa que determine su existencia. En este sentido, la responsabilidad absoluta de elegir y construir su vida es ineludible. Frente a esta postura, podemos afirmar que Sartre se inscribe en la corriente filosófica denominada:",
-        "topic": "Filosofía · FILOSOFÍA CONTEMPORÁNEA",
+        "topic": "Filosofía · Filosofía Contemporánea",
         "options": [
           {
             "letter": "A",
@@ -1934,33 +1941,34 @@
   {
     "num": "08",
     "name": "Filosofía Peruana",
+    "teoria": "fil-peruana",
     "questions": [
       {
-        "text": "En el siglo XIX aparece el positivismo en Latinoamérica, una filosofía que proponía una **revolución mental** que se extendiera por la sociedad y modificara no sólo las opiniones de determinadas personas, sino las de toda la población. Se necesitaba una nueva educación, y el positivismo prometía formar hombres prácticos y libres. Se puede decir que el positivismo quería:",
+        "text": "A fines del siglo XIX, tras la guerra con Chile, varios intelectuales peruanos afirmaron que el país debía dejar la mentalidad teológica y escolástica, confiar en la ciencia y formar ciudadanos para el trabajo y la industria. ¿Qué corriente filosófica defendían?",
         "topic": "Filosofía · Filosofía Peruana",
         "options": [
           {
             "letter": "A",
-            "text": "Acabar con la mentalidad teológica y escolástica."
+            "text": "La escolástica."
           },
           {
             "letter": "B",
-            "text": "Imponer una educación basada en la sociología."
+            "text": "El espiritualismo."
           },
           {
             "letter": "C",
-            "text": "El positivismo buscaba reforzar la enseñanza escolástica medieval como base del progreso social."
+            "text": "El existencialismo."
           },
           {
             "letter": "D",
-            "text": "Forma un pensamiento para la libertad y la democracia."
+            "text": "El positivismo."
           },
           {
             "letter": "E",
-            "text": "Combatir las ideas racionalistas y especulativas."
+            "text": "El romanticismo."
           }
         ],
-        "correct": 0
+        "correct": 3
       },
       {
         "text": "En un debate sobre el positivismo en Latinoamérica, un estudiante de filosofía afirma que los filósofos latinoamericanos interpretaron el positivismo y lo adaptaron a sus interrogantes, reflexiones y necesidades sociales. Una alumna sostiene que esta filosofía es asumida sin cuestionamiento por nuestros filósofos, lo que produce una falsa concepción del mundo, asumiendo como paradigma nuestro una concepción ajena a nuestra realidad material y espiritual. Los argumentos de la alumna coinciden con el planteamiento de",
@@ -2209,11 +2217,12 @@
   },
   {
     "num": "09",
-    "name": "ANTROPOLOGÍA FILOSÓFICA",
+    "name": "Antropología Filosófica",
+    "teoria": "fil-antropologia",
     "questions": [
       {
         "text": "\"El desarrollo del cerebro y de los sentidos a su servicio, la creciente claridad de conciencia, la capacidad de abstracción y de discernimiento cada vez mayores, reaccionaron a su vez sobre el trabajo y la palabra, estimulando más y más su desarrollo\". El fragmento anterior se corresponde, fundamentalmente, con la perspectiva antropológica defendida por:",
-        "topic": "Filosofía · ANTROPOLOGÍA FILOSÓFICA",
+        "topic": "Filosofía · Antropología Filosófica",
         "options": [
           {
             "letter": "A",
@@ -2240,7 +2249,7 @@
       },
       {
         "text": "Desde tiempos inmemoriales, los seres humanos han creado diversos mitos y leyendas que les han servido para darle una serie de formas al universo. Por tal motivo, podría decirse que hemos creado un mundo entre nosotros y la realidad natural. De esta manera pueden explicarse el desarrollo de la religión, la política, la ciencia, la poesía y el lenguaje. Entre los filósofos que defienden una postura acerca del problema de la esencia o naturaleza del hombre, aquel que podría coincidir con la reflexión anterior es",
-        "topic": "Filosofía · ANTROPOLOGÍA FILOSÓFICA",
+        "topic": "Filosofía · Antropología Filosófica",
         "options": [
           {
             "letter": "A",
@@ -2267,7 +2276,7 @@
       },
       {
         "text": "Ignacio piensa que el ser humano se comporta movido por sus instintos naturales y que, en esencia, los valores que rigen nuestra conducta son los de la altivez, el orgullo y el egoísmo. No obstante, a lo largo del tiempo nos han hecho creer que el hombre actúa de forma compasiva y piadosa con los demás. El pensador que hizo énfasis en que estas características son las que definen la esencia del ser humano fue",
-        "topic": "Filosofía · ANTROPOLOGÍA FILOSÓFICA",
+        "topic": "Filosofía · Antropología Filosófica",
         "options": [
           {
             "letter": "A",
@@ -2294,7 +2303,7 @@
       },
       {
         "text": "El filósofo inglés Herbert Spencer aplicó el concepto de evolución para explicar no solo la biología, sino también el desarrollo de la sociedad y el ser humano. Según Spencer, la evolución ocurre como:",
-        "topic": "Filosofía · ANTROPOLOGÍA FILOSÓFICA",
+        "topic": "Filosofía · Antropología Filosófica",
         "options": [
           {
             "letter": "A",
@@ -2321,7 +2330,7 @@
       },
       {
         "text": "El naturalismo propone que el ser humano es parte de la naturaleza y está determinado por leyes físicas y biológicas. Por ello, si la estudiante Maricarmen asume esta filosofía, consideraría que la esencia del ser humano radica en:",
-        "topic": "Filosofía · ANTROPOLOGÍA FILOSÓFICA",
+        "topic": "Filosofía · Antropología Filosófica",
         "options": [
           {
             "letter": "A",
@@ -2348,7 +2357,7 @@
       },
       {
         "text": "El filósofo santo Tomás de Aquino asumió la idea de la creación divina, argumentando que la vida y el universo tienen un origen trascendental. Según el creacionismo, la diversidad de la vida se debe a:",
-        "topic": "Filosofía · ANTROPOLOGÍA FILOSÓFICA",
+        "topic": "Filosofía · Antropología Filosófica",
         "options": [
           {
             "letter": "A",
@@ -2374,35 +2383,35 @@
         "correct": 2
       },
       {
-        "text": "Una docente de educación especial que tiene a su cargo niños que presentan graves dificultades en su desarrollo intelectual, cierto día su rutina le llevó a reflexionar sobre qué es lo que nos define como seres humanos. Si es cierto lo que sostenía ________ sobre el hombre, a las personas que sufren de limitaciones intelectuales congénitas, en rigor cabría considerarlas como seres no humanos.",
-        "topic": "Filosofía · ANTROPOLOGÍA FILOSÓFICA",
+        "text": "Una docente lee en la Política: «El hombre es, entre los animales, el único que tiene palabra (logos)», y por eso puede distinguir lo justo de lo injusto y vivir en la ciudad. ¿A qué filósofo pertenece esta concepción del ser humano como animal racional y político?",
+        "topic": "Filosofía · Antropología Filosófica",
         "options": [
           {
             "letter": "A",
-            "text": "Descartes"
+            "text": "Friedrich Nietzsche."
           },
           {
             "letter": "B",
-            "text": "Aristóteles"
+            "text": "Jean-Paul Sartre."
           },
           {
             "letter": "C",
-            "text": "Cassirer"
+            "text": "Ernst Cassirer."
           },
           {
             "letter": "D",
-            "text": "Marx"
+            "text": "Friedrich Engels."
           },
           {
             "letter": "E",
-            "text": "Thales"
+            "text": "Aristóteles."
           }
         ],
-        "correct": 1
+        "correct": 4
       },
       {
         "text": "Arturo es un señor que vive a las afueras de la ciudad, no porque no pueda vivir en esta, sino porque piensa que viviendo lejos de todos se puede vivir mejor, además, da cuenta que con pocas cosas se puede vivir y que por sí mismo se puede ser feliz apartado de las convenciones sociales. ¿Con qué postura será compatible la forma de vivir del señor Arturo?",
-        "topic": "Filosofía · ANTROPOLOGÍA FILOSÓFICA",
+        "topic": "Filosofía · Antropología Filosófica",
         "options": [
           {
             "letter": "A",
@@ -2429,7 +2438,7 @@
       },
       {
         "text": "Determine la verdad (V) o falsedad (F) de las siguientes proposiciones y marque la secuencia correcta.\nI. Aristóteles consideró que la esencia del ser humano es la razón.\nII. Karl Marx sostuvo que el hombre es un producto de la sociedad.\nIII. René Descartes sostuvo que el ser del hombre es solo biológico.\nIV. Jean-Paul Sartre propuso que el hombre tiene una esencia fija.",
-        "topic": "Filosofía · ANTROPOLOGÍA FILOSÓFICA",
+        "topic": "Filosofía · Antropología Filosófica",
         "options": [
           {
             "letter": "A",
@@ -2456,7 +2465,7 @@
       },
       {
         "text": "El dualismo plantea que el ser humano está compuesto por cuerpo y alma, mientras que el naturalismo sostiene que su esencia se basa en su biología. Según el dualismo, la esencia humana radica en:",
-        "topic": "Filosofía · ANTROPOLOGÍA FILOSÓFICA",
+        "topic": "Filosofía · Antropología Filosófica",
         "options": [
           {
             "letter": "A",
@@ -2485,11 +2494,12 @@
   },
   {
     "num": "10",
-    "name": "GNOSEOLOGÍA",
+    "name": "Gnoseología",
+    "teoria": "fil-gnoseologia",
     "questions": [
       {
         "text": "En un aula de biología, la profesora Díaz plantea que el conocimiento científico se basa en la observación y experimentación para garantizar su validez. Según la gnoseología, este tipo de conocimiento se clasifica como:",
-        "topic": "Filosofía · GNOSEOLOGÍA",
+        "topic": "Filosofía · Gnoseología",
         "options": [
           {
             "letter": "A",
@@ -2516,7 +2526,7 @@
       },
       {
         "text": "Durante la Edad Media, las discusiones entre escolásticos se centraron en si el conocimiento humano dependía de las ideas universales o de la experiencia directa. Según la gnoseología, este debate aborda:",
-        "topic": "Filosofía · GNOSEOLOGÍA",
+        "topic": "Filosofía · Gnoseología",
         "options": [
           {
             "letter": "A",
@@ -2543,7 +2553,7 @@
       },
       {
         "text": "En una clase de filosofía, el profesor menciona que el conocimiento que se adquiere a través de la experiencia sensorial es diferente al que se obtiene mediante la reflexión lógica. Según la gnoseología, estos tipos de conocimiento se clasifican, respectivamente, como:",
-        "topic": "Filosofía · GNOSEOLOGÍA",
+        "topic": "Filosofía · Gnoseología",
         "options": [
           {
             "letter": "A",
@@ -2569,8 +2579,8 @@
         "correct": 2
       },
       {
-        "text": "El notable físico alemán Albert Einstein desarrolló la teoría de la relatividad mediante razonamientos abstractos que no dependían de observaciones directas. Este conocimiento se clasifica como:",
-        "topic": "Filosofía · GNOSEOLOGÍA",
+        "text": "Un matemático afirma: «Que todo triángulo tiene tres lados lo sé con solo entender qué es un triángulo; no necesito medir ninguno». Según la gnoseología, este conocimiento, universal, necesario e independiente de la experiencia, se clasifica como:",
+        "topic": "Filosofía · Gnoseología",
         "options": [
           {
             "letter": "A",
@@ -2578,7 +2588,7 @@
           },
           {
             "letter": "B",
-            "text": "Intuitivo."
+            "text": "A posteriori."
           },
           {
             "letter": "C",
@@ -2586,18 +2596,18 @@
           },
           {
             "letter": "D",
-            "text": "Discursivo."
+            "text": "Vulgar."
           },
           {
             "letter": "E",
-            "text": "Técnico."
+            "text": "Probable."
           }
         ],
         "correct": 0
       },
       {
         "text": "El filósofo griego Platón desarrolló ideas fundamentales sobre las Formas basándose en conceptos universales que no dependían de la experiencia sensorial. Este tipo de conocimiento se clasifica como:",
-        "topic": "Filosofía · GNOSEOLOGÍA",
+        "topic": "Filosofía · Gnoseología",
         "options": [
           {
             "letter": "A",
@@ -2623,35 +2633,35 @@
         "correct": 0
       },
       {
-        "text": "Juan Cuadros es un reconocido historiador, él dice conocer la historia universal a la perfección. No obstante, su amigo filósofo Evaristo Díaz le objeta que no es posible, pues afirma que la historia tiene cada vez más nuevos estudios que descubren más y más cosas no reveladas, contadas o descubiertas. Lo que se conoce en la historia, es lo aparente, lo parcial, más no la esencia misma de todo lo ocurrido. De acuerdo al problema de la posibilidad del conocimiento, ¿con qué postura está relacionada la mención de Díaz?",
-        "topic": "Filosofía · GNOSEOLOGÍA",
+        "text": "Durante un debate, Evaristo sostiene: «Ni los sentidos ni la razón nos dan certeza sobre nada; por eso lo más sensato es suspender el juicio y no afirmar ni negar». De acuerdo con el problema de la posibilidad del conocimiento, ¿qué postura defiende Evaristo?",
+        "topic": "Filosofía · Gnoseología",
         "options": [
           {
             "letter": "A",
-            "text": "Criticismo"
+            "text": "Dogmatismo."
           },
           {
             "letter": "B",
-            "text": "Dogmatismo"
+            "text": "Criticismo."
           },
           {
             "letter": "C",
-            "text": "Escepticismo"
+            "text": "Escepticismo."
           },
           {
             "letter": "D",
-            "text": "Racionalismo"
+            "text": "Pragmatismo."
           },
           {
             "letter": "E",
-            "text": "Cinismo"
+            "text": "Racionalismo."
           }
         ],
         "correct": 2
       },
       {
         "text": "Mauro le dice lo siguiente a su hija Lucía: \"No dudes de lo que digo hija, las cosas son exactamente como yo te las he explicado desde hace mucho tiempo\". Según el problema de la posibilidad del conocimiento, la actitud de Mauro guarda afinidad con la postura filosófica conocida como:",
-        "topic": "Filosofía · GNOSEOLOGÍA",
+        "topic": "Filosofía · Gnoseología",
         "options": [
           {
             "letter": "A",
@@ -2678,7 +2688,7 @@
       },
       {
         "text": "Una perspectiva filosófica como la de los presocráticos, centrada en la comprensión racional del origen, fundamento y fin de todas las cosas (arjé), puede ser catalogada, en líneas generales, como:",
-        "topic": "Filosofía · GNOSEOLOGÍA",
+        "topic": "Filosofía · Gnoseología",
         "options": [
           {
             "letter": "A",
@@ -2705,7 +2715,7 @@
       },
       {
         "text": "Tanto en el _Discurso del método_ como en las _Meditaciones metafísicas_, Descartes sostiene que estamos frente a una verdad cuando aquello que se nos presenta a la razón cumple los requisitos de ser ___________ y ___________. Por eso, su teoría de la verdad ha recibido el nombre de teoría de la verdad como evidencia.",
-        "topic": "Filosofía · GNOSEOLOGÍA",
+        "topic": "Filosofía · Gnoseología",
         "options": [
           {
             "letter": "A",
@@ -2732,7 +2742,7 @@
       },
       {
         "text": "De acuerdo con una serie de importantes representantes de la filosofía posmoderna, enarbolar en la actualidad la defensa de una comprensión sistemática y totalizadora acerca de la historia, la política, la moral y el conocimiento resulta absurdo en tanto que se ha consumado la muerte de los grandes relatos. En líneas generales, dicha perspectiva posmoderna podría enmarcarse dentro de la tesis filosófica denominada:",
-        "topic": "Filosofía · GNOSEOLOGÍA",
+        "topic": "Filosofía · Gnoseología",
         "options": [
           {
             "letter": "A",
