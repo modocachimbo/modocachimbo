@@ -2218,9 +2218,10 @@
   {
     "num": "09",
     "name": "Inecuaciones",
+    "teoria": "alg-inecuaciones",
     "questions": [
       {
-        "text": "La edad de Luis en el año 2010 fue la suma de las tres menores soluciones enteras positivas de la inecuación\n$\\frac{x^4 - 21x^3 + 124x^2 - 60x - 800}{x^3 - 5x^2 - 9x + 45} > 0$\nhalle la edad dentro de 5 años.",
+        "text": "La edad de Luis en el año 2010 fue la suma de las tres menores soluciones enteras positivas de la inecuación\n$\\frac{x^4 - 21x^3 + 124x^2 - 60x - 800}{x^3 - 5x^2 - 9x + 45} > 0$\nhalle la edad que tuvo 5 años después.",
         "topic": "Álgebra · Inecuaciones",
         "options": [
           {
@@ -2247,7 +2248,7 @@
         "correct": 2
       },
       {
-        "text": "Pablo es propietario de un edificio, cuyo número de pisos y el número de departamentos que tiene cada piso está dado por el valor de $(ab)$ y $(c+d)$ respectivamente. Si $\\langle a, b \\rangle \\cup [c, d] - \\{d\\}$ es el conjunto solución de la inecuación\n$\\frac{(x^3 - 1)(x^2 - 9)}{(x^2 + 5x + 6)(x + 6)} \\leq 0$\nhalle el total de departamentos que tiene el edificio de Pablo.",
+        "text": "Pablo es propietario de un edificio, cuyo número de pisos y el número de departamentos que tiene cada piso está dado por el valor de $(ab)$ y $(c+d)$ respectivamente. Si $\\langle a, b \\rangle \\cup [c, d] - \\{-d\\}$ es el conjunto solución de la inecuación\n$\\frac{(x^3 - 1)(x^2 - 9)}{(x^2 + 5x + 6)(x + 6)} \\leq 0$\nhalle el total de departamentos que tiene el edificio de Pablo.",
         "topic": "Álgebra · Inecuaciones",
         "options": [
           {
@@ -2271,7 +2272,7 @@
             "text": "48"
           }
         ],
-        "correct": 2
+        "correct": 4
       },
       {
         "text": "Don Julián tiene dos hijos, donde la edad del hijo menor es la suma de las soluciones enteras de la inecuación\n$\\frac{(x - 3)^{2018}(x + 2)^{2019}}{\\sqrt[2020]{x - 1}(x - 5)(x + 6)^{2020}} \\leq 0$\nSi el producto de las soluciones enteras es la edad del hijo mayor, ¿En cuánto se diferencian sus edades?",
@@ -2355,7 +2356,7 @@
         "correct": 4
       },
       {
-        "text": "La edad de Juan excede en 4 años a la edad de Junior, donde la edad de Junior es la suma de los cuadrados de los elementos enteros del conjunto solución de la inecuación:\n$\\frac{(4 + 3x - x^2)^3 \\sqrt[7]{x^2 - 100}}{\\sqrt[5]{30 + x - x^2}(x^3 - 27)^7} > 0$\n¿Qué edad tendrá Juan dentro de 10 años?",
+        "text": "La edad de Juan excede en 4 años a la edad de Junior, donde la edad de Junior es la suma de los cuadrados de los elementos enteros del conjunto solución de la inecuación:\n$\\frac{(4 + 3x - x^2)^3 \\sqrt[7]{x^2 - 100}}{\\sqrt[4]{30 + x - x^2}(x^3 - 27)^7} > 0$\n¿Qué edad tendrá Juan dentro de 10 años?",
         "topic": "Álgebra · Inecuaciones",
         "options": [
           {
@@ -2382,7 +2383,7 @@
         "correct": 4
       },
       {
-        "text": "Cierto día en el Perú, se presentaron $(2\\alpha)(\\beta + 1)(\\alpha - \\beta + 4)$ casos de personas contagiadas por el COVID-19, siendo $\\alpha$ el número de soluciones enteras de la inecuación\n$\\frac{(x^3 - 27)(x^2 + x + 3)\\sqrt{3 - |x - 2|}}{x^6 + 6} < 0$ y $\\beta$ la mayor solución entera, halle la cantidad de casos de personas contagiadas ese día.",
+        "text": "Cierto día en el Perú, se presentaron $\\overline{(2\\alpha)(\\beta + 1)(\\alpha - \\beta + 4)}$ casos de personas contagiadas por el COVID-19, siendo $\\alpha$ el número de soluciones enteras de la inecuación\n$\\frac{(x^3 - 27)(x^2 + x + 3)\\sqrt{3 - |x - 2|}}{x^6 + 6} < 0$ y $\\beta$ la mayor solución entera, halle la cantidad de casos de personas contagiadas ese día.",
         "topic": "Álgebra · Inecuaciones",
         "options": [
           {
@@ -2409,7 +2410,7 @@
         "correct": 3
       },
       {
-        "text": "Antonio va al mercado central y ve que hay una oferta de \"$a$\" kg de papa huayro a \"$b$\" soles. Si decide comprar \"$c$\" kg de papa huayro, donde $\\langle -4, \\frac{b}{2} - 2] \\cup \\langle c - 8, +\\infty \\rangle$ es el conjunto solución de la inecuación $\\frac{|x - 1| - |x|}{1 - |x|} \\geq 0$, ¿Cuánto paga por la compra de las papas?",
+        "text": "Antonio va al mercado central y ve que hay una oferta de \"$a$\" kg de papa huayro a \"$b$\" soles. Si decide comprar \"$c$\" kg de papa huayro, donde $\\langle a - 4, \\frac{b}{2} - 2] \\cup \\langle c - 8, +\\infty \\rangle$ es el conjunto solución de la inecuación $\\frac{|x - 1| - |x|}{1 - |x|} \\geq 0$, ¿Cuánto paga por la compra de las papas?",
         "topic": "Álgebra · Inecuaciones",
         "options": [
           {
@@ -2463,7 +2464,7 @@
         "correct": 1
       },
       {
-        "text": "José tiene $6(abcd)$ soles para comprar casacas en una tienda deportiva cuyo precio unitario de cada casaca es de $3(3l + |b| + |d| + 3)$ soles. Si $[a, b\\rangle \\cup [c, d]$ es el conjunto solución de la inecuación\n$\\frac{(x - 2)^9(x - 3)^{16}\\sqrt{36 - x^2}}{|x - 4| - 7} \\leq 0$,\n¿Cuántas casacas del mismo precio como máximo puede comprar José?",
+        "text": "José tiene $6(abcd)$ soles para comprar casacas en una tienda deportiva cuyo precio unitario de cada casaca es de $3(3|a| + |b| + |d| + 3)$ soles. Si $[a, b\\rangle \\cup [c, d]$ es el conjunto solución de la inecuación\n$\\frac{(x - 2)^9(x - 3)^{16}\\sqrt{36 - x^2}}{|x - 4| - 7} \\leq 0$,\n¿Cuántas casacas del mismo precio como máximo puede comprar José?",
         "topic": "Álgebra · Inecuaciones",
         "options": [
           {
@@ -2487,7 +2488,7 @@
             "text": "14"
           }
         ],
-        "correct": 3
+        "correct": 4
       }
     ]
   },
