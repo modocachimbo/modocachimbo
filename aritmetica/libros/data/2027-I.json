@@ -558,6 +558,7 @@
   {
     "num": "03",
     "name": "Numeración",
+    "teoria": "ari-numeracion",
     "questions": [
       {
         "text": "Un agricultor registra la producción de sacos de café de su finca utilizando dos sistemas de numeración distintos según el tipo de cliente. Para un cliente local, la producción se expresa como $\\overline{7mn}_{(x)}$, mientras que para la exportación se registra como $584_{(9)}$. Si ambas expresiones representan la misma cantidad total de sacos, determine el valor de $m+n+x$.",
@@ -627,7 +628,7 @@
           },
           {
             "letter": "C",
-            "text": "8"
+            "text": "5"
           },
           {
             "letter": "D",
@@ -641,7 +642,7 @@
         "correct": 3
       },
       {
-        "text": "Un laboratorio de biotecnología codifica la cantidad de muestras analizadas en un día mediante una ecuación matemática basada en diferentes sistemas de numeración: $15424_{(a)} = \\overline{a1}_{(b)} \\cdot \\overline{b3}_{(8)}$. Si las variables $a$ y $b$ representan parámetros de calibración enteros y positivos de los equipos de lectura, determine el código final expresado por el numeral de base diez $\\overline{ab}$.",
+        "text": "Un laboratorio de biotecnología codifica la cantidad de muestras analizadas en un día mediante una ecuación matemática basada en diferentes sistemas de numeración: $15425_{(a)} = \\overline{a1}_{(b)} \\cdot \\overline{b3}_{(8)}$. Si las variables $a$ y $b$ representan parámetros de calibración enteros y positivos de los equipos de lectura, determine el código final expresado por el numeral de base diez $\\overline{ab}$.",
         "topic": "Aritmética · Numeración",
         "options": [
           {
