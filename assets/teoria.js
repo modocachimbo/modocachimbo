@@ -180,6 +180,7 @@
     'alg-complejos': { v: 1, n: [], f: ['comejes', 'comciclo', 'comsuma', 'comgiro', 'comconj', 'commodulo', 'comcirculo', 'comraiz', 'compolar', 'comhexa', 'ejcompolar', 'ejcomraices'] },
     'alg-ecuaciones': { v: 1, n: [], f: ['ecubalanza', 'ecurecta', 'ecucompleta', 'ecudiscri', 'ecueje', 'ecumulti', 'ecuvieta', 'ecubicua', 'ecuradical', 'ecurectas', 'ecutraduce', 'ejecuruf', 'ejecubarra'] },
     'alg-inecuaciones': { v: 1, n: [], f: ['ineintervalo', 'ineopera', 'inegira', 'inerecta', 'ineparab', 'inesiempre', 'inesignos', 'ejinecuad', 'ejinepuntos', 'inehueco', 'ineabs', 'ineraiz', 'inefrases'] },
+    'alg-funciones': { v: 1, n: [], f: ['funsagital', 'funvertical', 'funmaquina', 'fundominio', 'funrango', 'funlineal', 'funcuadra', 'ejfuncua', 'funbasicas', 'funpiso', 'funmueve', 'funrefleja', 'ejfuntras', 'funcompone', 'funhoriz', 'funinversa', 'funexpo'] },
     'alg-radicacion': { v: 1, n: [], f: ['radlado', 'radsaca', 'radsuma', 'radgrado', 'raddoble', 'radfin', 'radcompleta', 'radconj', 'ejradpoli'] },
     'alg-factorizacion': { v: 1, n: [], f: ['facrect', 'faccomun', 'facguia', 'facaspa', 'facdoble', 'facespecial', 'facceros', 'faccambio', 'facvenn', 'faccancela', 'ejfacaspa', 'ejfacdoble', 'ejfacespecial', 'ejfaccero'] },
     'alg-division-cocientes': { v: 2, n: [], f: ['divbarra', 'horpartes', 'rufcamino', 'restoruta', 'factoranillo', 'cnescalera', 'cnregla', 'cnlugares', 'ejdivlarga', 'ejhorner', 'ejruffini', 'ejruffinidos'] },
