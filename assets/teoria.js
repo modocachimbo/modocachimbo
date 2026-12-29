@@ -85,26 +85,26 @@
     'ciu-derechos-humanos': { v: 1, n: ['cdrasgo', 'cdorigen', 'cddeclara', 'cdgenera', 'cdcuarta', 'cdfunda', 'cdpondera', 'cdcamino', 'cdcapaci', 'cddeber', 'cdlimite', 'cdgrupos', 'cdinterno', 'cdinter'] },
     'ciu-conflictos-sociales': { v: 1, n: ['cdactores', 'cdcausacon', 'cdtiposcon', 'cdfases', 'cdescala', 'cdmedios', 'cdhabil', 'cdtiposdis', 'cddenudis', 'cdcorrup', 'cdpreveni', 'cddelitos', 'cdsegur', 'cdpazdia'] },
     'ciu-identidad-cultural': { v: 1, n: ['cdcultura', 'cdpueblos', 'cdmigran', 'cdinterc', 'cdactitud', 'cdclasepat', 'cdporque', 'cdsitios', 'cdinmater', 'cdvivatrad', 'cdenemigos', 'cdcuidar', 'cdanp', 'cdtresanp'] },
-    'psi-aspectos-basicos': { v: 1, n: ['pkobjeto', 'pkciencia', 'pkprocesos', 'pkrasgos', 'pkalmas', 'pklab', 'pkprecur', 'pkobjetivos', 'pkmetodos', 'pkbasicas', 'pkaplicadas', 'pkotras'], f: ['ejsueno'] },
-    'psi-enfoques': { v: 1, n: ['pmperro', 'pmdos', 'pmrio', 'pmtodo', 'pmgest', 'pmiceberg', 'pmvias', 'pmer', 'pmcond', 'pmeor', 'pmneo', 'pmhumcog', 'pmhoy', 'pmbps'], f: ['ejabc'] },
-    'psi-desarrollo-humano': { v: 1, n: ['dhcrecer', 'dhfactores', 'dhprenatal', 'dhutero', 'dhreflejos', 'dhapego', 'dhsocial', 'dhpiaget', 'dherikson', 'dhayuda', 'dhkohl', 'dhadol', 'dhmarcia', 'dhproyecto', 'dhadulto', 'dhvejez'], f: ['ejvasos'] },
-    'psi-sensacion-percepcion': { v: 1, n: ['spcamino', 'spelementos', 'spumbral', 'sppesos', 'spadapta', 'spcinco', 'spdentro', 'spcaminos', 'sprasgos', 'spgestalt', 'spfondo', 'spconst', 'sptresd', 'spfalla', 'spilusion'], f: ['ejweber'] },
-    'psi-memoria': { v: 1, n: ['mefases', 'mealmac', 'mesens', 'metrabajo', 'meserial', 'melargo', 'merecup', 'mepistas', 'mecurva', 'meinter', 'meamnes', 'medeja', 'mealzh', 'mecereb', 'meestra'], f: ['ejagrupa'] },
-    'psi-inteligencia': { v: 1, n: ['inrasgos', 'infactores', 'incurva', 'inunovar', 'incattell', 'inguil', 'intriar', 'inadapta', 'ingardner', 'ingoleman', 'inaserti', 'inapoyo', 'inanillos', 'inpensar', 'inrazona', 'increa'] },
-    'psi-procesos-afectivos': { v: 1, n: ['afrasgos', 'afavisan', 'afcompo', 'afseis', 'afteor', 'afcereb', 'afselye', 'afregula', 'aftres', 'afsenti', 'aftriang', 'afciclo', 'afmaslow', 'afvolun', 'afhabito', 'afalter', 'afayuda'], f: ['ejsusto'] },
-    'psi-personalidad': { v: 1, n: ['perasgos', 'peauto', 'pecomp', 'peapti', 'pehipo', 'pekrets', 'pejung', 'pespran', 'peallport', 'pebig', 'peiceb', 'pefreud', 'pemecan', 'pepruebas', 'pesana'], f: ['ejcelu'] },
-    'psi-aprendizaje': { v: 1, n: ['aprasgos', 'apfactores', 'apvida', 'apfenom', 'apmiedo', 'apcuatro', 'apprograma', 'aptriple', 'apmolde', 'apbandura', 'apauto', 'apcogni', 'apzona', 'apestra', 'apmeta'], f: ['ejpavlov'] },
-    'psi-bases-biologicas': { v: 2, n: ['bbneurona', 'bbtipos', 'bbsinapsis', 'bbviaja', 'bbsn', 'bbarco', 'bbauto', 'bbencefalo', 'bbdanos', 'bblimbico', 'bbmangue', 'bblobulos', 'bbusos', 'bbhemis', 'bbafasia', 'bbendo', 'bbgenes'] },
+    'psi-aspectos-basicos': { v: 2, n: ['pkobjeto', 'pkciencia', 'pkprocesos', 'pkrasgos', 'pkalmas', 'pklab', 'pkprecur', 'pkobjetivos', 'pkmetodos', 'pkbasicas', 'pkaplicadas', 'pkotras'], f: ['ejsueno'] },
+    'psi-enfoques': { v: 2, n: ['pmperro', 'pmdos', 'pmrio', 'pmtodo', 'pmgest', 'pmiceberg', 'pmvias', 'pmer', 'pmcond', 'pmeor', 'pmneo', 'pmhumcog', 'pmhoy', 'pmbps'], f: ['ejabc'] },
+    'psi-desarrollo-humano': { v: 3, n: ['dhcrecer', 'dhfactores', 'dhprenatal', 'dhutero', 'dhreflejos', 'dhapego', 'dhsocial', 'dhpiaget', 'dherikson', 'dhayuda', 'dhkohl', 'dhadol', 'dhmarcia', 'dhproyecto', 'dhadulto', 'dhvejez'], f: ['ejvasos'] },
+    'psi-sensacion-percepcion': { v: 2, n: ['spcamino', 'spelementos', 'spumbral', 'sppesos', 'spadapta', 'spcinco', 'spdentro', 'spcaminos', 'sprasgos', 'spgestalt', 'spfondo', 'spconst', 'sptresd', 'spfalla', 'spilusion'], f: ['ejweber'] },
+    'psi-memoria': { v: 2, n: ['mefases', 'mealmac', 'mesens', 'metrabajo', 'meserial', 'melargo', 'merecup', 'mepistas', 'mecurva', 'meinter', 'meamnes', 'medeja', 'mealzh', 'mecereb', 'meestra'], f: ['ejagrupa'] },
+    'psi-inteligencia': { v: 2, n: ['inrasgos', 'infactores', 'incurva', 'inunovar', 'incattell', 'inguil', 'intriar', 'inadapta', 'ingardner', 'ingoleman', 'inaserti', 'inapoyo', 'inanillos', 'inpensar', 'inrazona', 'increa'] },
+    'psi-procesos-afectivos': { v: 2, n: ['afrasgos', 'afavisan', 'afcompo', 'afseis', 'afteor', 'afcereb', 'afselye', 'afregula', 'aftres', 'afsenti', 'aftriang', 'afciclo', 'afmaslow', 'afvolun', 'afhabito', 'afalter', 'afayuda'], f: ['ejsusto'] },
+    'psi-personalidad': { v: 2, n: ['perasgos', 'peauto', 'pecomp', 'peapti', 'pehipo', 'pekrets', 'pejung', 'pespran', 'peallport', 'pebig', 'peiceb', 'pefreud', 'pemecan', 'pepruebas', 'pesana'], f: ['ejcelu'] },
+    'psi-aprendizaje': { v: 2, n: ['aprasgos', 'apfactores', 'apvida', 'apfenom', 'apmiedo', 'apcuatro', 'apprograma', 'aptriple', 'apmolde', 'apbandura', 'apauto', 'apcogni', 'apzona', 'apestra', 'apmeta'], f: ['ejpavlov'] },
+    'psi-bases-biologicas': { v: 4, n: ['bbneurona', 'bbtipos', 'bbsinapsis', 'bbviaja', 'bbsn', 'bbarco', 'bbauto', 'bbencefalo', 'bbdanos', 'bblimbico', 'bbmangue', 'bblobulos', 'bbusos', 'bbhemis', 'bbafasia', 'bbendo', 'bbgenes'] },
     'fil-introduccion': { v: 1, n: ['fiafuentes', 'fiamileto', 'fiacondi', 'fiarasgos', 'fiadisci', 'fiaactit', 'fiarasact', 'fiasirve', 'fiaantig', 'fiamoder'], f: ['ejfiacausas'] },
     'fil-cosmologica': { v: 1, n: ['fibclave', 'fibmileto', 'fibpita', 'fibvida', 'fibherac', 'fibser', 'fibraices', 'fibanax', 'fibatom', 'fibmapa', 'fibherencia'], f: ['ejfibaquiles'] },
     'fil-antropologica-ontologica': { v: 1, n: ['ficcambio', 'ficsofis', 'ficmetodo', 'ficetica', 'ficcaverna', 'ficalma', 'ficestado', 'ficser', 'ficmedio', 'ficpolis', 'ficabstra'], f: ['ejficdialogo', 'ejficsilog'] },
     'fil-helenistica': { v: 1, n: ['fidcrisis', 'fidcinicos', 'fiddeseos', 'fidestoicos', 'fidromanos', 'fidroma', 'fidescep', 'fidemana', 'fidretorno', 'fidcolas', 'fidciencia'], f: ['ejfidcontrol'] },
     'fil-moderna': { v: 1, n: ['fifcausas', 'fifrenace', 'fifmetodo', 'fifracion', 'fifidolos', 'fifempi', 'fifhume', 'fifilustra', 'fifkant', 'fifdeber'], f: ['ejfifcogito', 'ejfifbillar'] },
     'fil-contemporanea': { v: 1, n: ['figcontexto', 'figdialec', 'figestados', 'figutil', 'figmarx', 'figclaves', 'fignietz', 'figtransf', 'figpragma', 'figdasein', 'figciencia', 'figposmo'], f: ['ejfigobra', 'ejfigepoje'] },
-    'fil-peruana': { v: 1, n: ['fihrasgos', 'fihpachas', 'fihandino', 'fihvalla', 'fihescola', 'fihilustra', 'fihdebate', 'fihvoto', 'fihespir', 'fihcoinc', 'fihpropia', 'fihmiro'], f: ['ejfihurna', 'ejfihtierra'] },
     'fil-antropologia': { v: 1, n: ['fiiproble', 'fiiorigen', 'fiihomini', 'fiidual', 'fiialmas', 'fiinatural', 'fiitrabajo', 'fiimarx', 'fiisimbolos', 'fiicultura', 'fiigrados', 'fiiespiritu', 'fiisartre'], f: ['ejfiimente', 'ejfiisenal'] },
     'fil-gnoseologia': { v: 1, n: ['fijacto', 'fijcarac', 'fijposib', 'fijorigen', 'fijesencia', 'fijniveles', 'fijrasgos', 'fijverdad', 'fijbunge', 'fijavanza', 'fijetica'], f: ['ejfijcafe', 'ejfijlapiz', 'ejfijfecha', 'ejfijplanta'] },
     'fil-medieval': { v: 1, n: ['fiecambio', 'fiepadres', 'fieagus', 'fiemal', 'fieciudad', 'fiearabes', 'fievias', 'fieuniver', 'fiefin'], f: ['ejfieanselmo', 'ejfienavaja'] },
+    'fil-peruana': { v: 1, n: ['fihrasgos', 'fihpachas', 'fihandino', 'fihvalla', 'fihescola', 'fihilustra', 'fihdebate', 'fihvoto', 'fihespir', 'fihcoinc', 'fihpropia', 'fihmiro'], f: ['ejfihurna', 'ejfihtierra'] },
     'geo-economica': { v: 2, n: ['ghsector', 'ghinten', 'ghexten', 'ghagro', 'ghirriga', 'ghcria', 'ghrazas', 'ghaflora', 'ghpesca', 'ghpeligro', 'ghminas', 'ghmina', 'ghenerg', 'ghindus', 'ghfactor', 'ghvias', 'ghtrans', 'ghturis'] },
     'geo-geodesia': { v: 3, n: ['gomide', 'gocenit', 'goparal', 'goecuad', 'gomerid', 'gogreen', 'golinea', 'gocoord', 'goextre', 'goantip', 'gohusos', 'goregla', 'gomagne', 'gorosa', 'goorien', 'godocs', 'goproy', 'gocurvas', 'goreglas'], f: ['ejantipoda', 'ejhusoeste', 'ejhusooeste'] },
     'geo-ocho-regiones': { v: 2, n: ['gwperfil', 'gwpistas', 'gwchala', 'gwyunga', 'gwyungas', 'gwquechua', 'gwsuni', 'gwpuna', 'gwjanca', 'gwrupa', 'gwomagua', 'gwpisos'] },
@@ -170,7 +170,7 @@
     'qui-configuracion': { v: 4, n: ['orgzona', 'capasq', 'orbitales', 'orbestado', 'numcuant', 'gatosch', 'mlcajas', 'girosp', 'arbolnq', 'notacq', 'energiarel', 'reglasconf', 'serrucho', 'piramq', 'valbromo', 'anomalas', 'bypass', 'ionesconf', 'isoelec', 'magnetismo'], f: ['reempe', 'tamn', 'formal', 'orienta', 'revisanq', 'comparaiso', 'ejcuatro', 'ejcasillas', 'ejenergia', 'ejfosforo', 'ejcloro', 'ejhierro'] },
     'qui-tabla-periodica': { v: 6, n: ['porclasif', 'triadas', 'telurico', 'octavas', 'volmeyer', 'tablacorta', 'moseleyrx', 'rectamos', 'tpaq', 'natart', 'estadosel', 'periodosq', 'gruposa', 'familiasb', 'tablabloques', 'ubica', 'tablametal', 'metalprop', 'nometalq', 'zefec', 'radiocat', 'radioion', 'ionizali', 'afinli', 'sucesivas', 'graficaei', 'enhcl', 'resumtend'], f: ['berzprout', 'periodoc', 'semimet', 'tiporadio', 'varradio', 'carmetal', 'variaei', 'variaae', 'variaen', 'moseleypasos', 'ubicaejem', 'ejtriada', 'ejradio', 'ejionizacion', 'ejelectroneg'] },
     'qui-enlace': { v: 2, n: ['sustcasa', 'curvaenl', 'valenciaq', 'lewisgrupos', 'enpauling', 'octetona', 'transfiere', 'redcris', 'comparte', 'escalaen', 'covalentes', 'origenpar', 'polarenl', 'sigmapi', 'parenlace', 'resonan', 'marelec', 'cizalla', 'hibridos', 'geometrias', 'polaridad', 'intraenter', 'dipdip', 'puenteh', 'london', 'iondip', 'ebullhid'], f: ['excepoct', 'reticular', 'propion', 'propcov', 'variaenl', 'propmetal', 'dondeph', 'licua', 'ejlewis', 'ejbf3', 'ejiones', 'ejagua', 'ejsigma', 'ejgeom', 'ejpolar', 'ejebull'] },
-    'qui-nomenclatura': { v: 13, n: ['mapafunc', 'valhid', 'mapahid', 'prefijos', 'cuantosel', 'cargaeo', 'tablaeo', 'anfotero', 'tresnomb', 'cruceval', 'hidespec', 'hidacid', 'oxusos', 'oxdoble', 'lluviaac', 'puenteo', 'formahid', 'basescasa', 'gasagua', 'formaoxac', 'polihidrata', 'poliac', 'tioac', 'cationanion', 'neutral', 'clasesal', 'salescasa'], f: ['propbase', 'propacid', 'ejaspa', 'ejestado', 'ejescala', 'ejperox', 'ejoxacido', 'ejpiro', 'ejanion', 'ejneutra'] },
+    'qui-nomenclatura': { v: 20, n: ['cruceoh', 'crucehnm', 'hnmusos', 'crucehid', 'hidusos', 'superusos', 'crucesup', 'cruceper', 'perusos', 'cruceac', 'anhusos', 'mapafunc', 'valhid', 'mapahid', 'prefijos', 'cuantosel', 'cargaeo', 'tablaeo', 'anfotero', 'tresnomb', 'cruceval', 'hidespec', 'hidacid', 'oxusos', 'oxdoble', 'lluviaac', 'puenteo', 'formahid', 'basescasa', 'gasagua', 'formaoxac', 'polihidrata', 'poliac', 'tioac', 'cationanion', 'neutral', 'clasesal', 'salescasa'], f: ['propbase', 'propacid', 'ejaspa', 'ejestado', 'ejescala', 'ejperox', 'ejoxacido', 'ejpiro', 'ejanion', 'ejneutra'] },
     'qui-gases': { v: 1, n: ['variablesgas', 'barometrot', 'leyesgas', 'grafgas', 'volmolar', 'presparcial', 'difusion'] },
     'qui-reacciones': { v: 1, n: ['evidencias', 'tiposreac', 'perfilreac', 'catalizador', 'redoxflujo', 'escalared'] },
     'qui-estequiometria': { v: 1, n: ['puentemol', 'molejemplos', 'composicion', 'balanzamasa', 'sanguche'] },
@@ -178,7 +178,7 @@
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
   Object.keys(LAM_TEMA).forEach(function (k) { LAMINAS = LAMINAS.concat(LAM_TEMA[k].n); FIGURAS = FIGURAS.concat(LAM_TEMA[k].f || []); });
-  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|psi-|fil-|qui-materia-atomo|qui-configuracion|qui-tabla-periodica|qui-enlace|qui-nomenclatura)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-|psi-|fil-)/, 'assets/laminas/eco-kit.js?v=2'], [/^(ciu-|psi-|fil-)/, 'assets/laminas/ciu-kit.js?v=1'], [/^(psi-|fil-)/, 'assets/laminas/psi-kit.js?v=1'], [/^fil-/, 'assets/laminas/fil-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=2']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres), Psicología (usa cuatro), Filosofía (usa cinco) y Geografía
+  var KITS = [[/^fis-/, 'assets/laminas/fis-kit.js?v=1'], [/^(hu-|eco-|ciu-|psi-|fil-|qui-materia-atomo|qui-configuracion|qui-tabla-periodica|qui-enlace|qui-nomenclatura)/, 'assets/laminas/hu-kit.js?v=1'], [/^(eco-|ciu-|psi-|fil-)/, 'assets/laminas/eco-kit.js?v=2'], [/^(ciu-|psi-|fil-)/, 'assets/laminas/ciu-kit.js?v=1'], [/^(psi-|fil-)/, 'assets/laminas/psi-kit.js?v=4'], [/^fil-/, 'assets/laminas/fil-kit.js?v=1'], [/^geo-/, 'assets/laminas/geo-kit.js?v=2']];   // piezas que comparten los temas de Física, Historia Universal, Economía (usa dos, en este orden), Ciudadanía (usa tres), Psicología (usa cuatro), Filosofía (usa cinco) y Geografía
   function archivos(texto) {   // qué archivos de dibujos necesita este texto
     var m, rx = /(?:\[\s*(?:L[ÁA]MINA|FIGURA)[^\]]*\]|DIBUJO\s*:)\s*([a-z0-9]+)/gi, usa = {};
     while ((m = rx.exec(texto || ''))) usa[m[1].toLowerCase()] = 1;
@@ -419,7 +419,7 @@
 
   function parsear(texto) {
     var lineas = String(texto || '').replace(/\r/g, '').split('\n');
-    var partes = [], errores = [], parte = null, blk = null, graf = false, tema = '', ti = 0;
+    var partes = [], errores = [], parte = null, blk = null, graf = false, tema = '', ti = 0, tc = null, TINTES = { verde: 0, naranja: 1, celeste: 2, rosa: 3, morado: 4 };
     function cerrar() {
       if (!blk) return;
       if (blk.tipo === 'parte') { blk = null; return; }
@@ -447,10 +447,10 @@
         return;
       }
       cerrar();
-      // [TEMA] Nombre: las partes que siguen son de otro tema (su barra va de otro color)
-      if (tipo === 'tema') { if (tema || partes.length) ti++; tema = (m[4] || '').trim(); blk = null; return; }
+      // [TEMA] Nombre: las partes que siguen son de otro tema (su barra va de otro color). [TEMA: rosa] Nombre fija el color
+      if (tipo === 'tema') { if (tema || partes.length) ti++; tema = (m[4] || '').trim(); tc = TINTES[(m[3] || '').trim().toLowerCase()]; if (m[3] && tc == null) errores.push('Línea ' + n + ': el color de [TEMA] puede ser verde, naranja, celeste, rosa o morado'); blk = null; return; }
       if (tipo === 'parte') {
-        parte = { titulo: (m[4] || '').trim() || 'Parte ' + (partes.length + 1), enganche: null, bloques: [], linea: n, tema: tema, ti: ti };
+        parte = { titulo: (m[4] || '').trim() || 'Parte ' + (partes.length + 1), enganche: null, bloques: [], linea: n, tema: tema, ti: ti }; if (tc != null) parte.tc = tc;
         partes.push(parte);
         blk = { tipo: 'parte' };
         return;
