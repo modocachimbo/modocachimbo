@@ -1664,9 +1664,10 @@
   {
     "num": "07",
     "name": "Números Complejos",
+    "teoria": "alg-complejos",
     "questions": [
       {
-        "text": "El número de integrantes de una familia está representado por el valor de $N = 2|4+z| - 3\\text{ Re}(z) + \\text{Im}(z)$, donde $z$ es un número complejo no real tal que $3|z-z^2| = 3|z-|z|^2|$.",
+        "text": "El número de integrantes de una familia está representado por el valor de $N = 2|4+z| - 3\\text{ Re}(z) + \\text{Im}(z)$, donde $z$ es un número imaginario puro, con parte imaginaria positiva, tal que $|z-z^2| = 3|1-z|$.",
         "topic": "Álgebra · Números Complejos",
         "options": [
           {
@@ -1747,7 +1748,7 @@
         "correct": 0
       },
       {
-        "text": "Si la longitud (en metros) de la diagonal de un cuadrado está dado por el módulo del número complejo:\n$$z = (1+i) \\left[ \\left( \\frac{\\sqrt{2} + \\sqrt{6}i}{\\sqrt{3} - i} \\right)^3 \\cdot \\left( \\frac{2 + \\sqrt{2}i}{\\sqrt{6} + i} \\right) \\right]$$\ndetermine el área de dicho cuadrado.",
+        "text": "Si la longitud (en metros) de la diagonal de un cuadrado está dado por el módulo del número complejo:\n$$z = (1+i) \\left[ \\left( \\frac{\\sqrt{2} + \\sqrt{6}i}{\\sqrt{3} - i} \\right)^3 \\cdot \\left( \\frac{2\\sqrt{3} + \\sqrt{2}i}{\\sqrt{6} + i} \\right) \\right]$$\ndetermine el área de dicho cuadrado.",
         "topic": "Álgebra · Números Complejos",
         "options": [
           {
@@ -1828,7 +1829,7 @@
         "correct": 1
       },
       {
-        "text": "En un supermercado, se observa que el precio de un kilógramo de arroz es igual a $\\text{Re}(z)$ soles, mientras que el kilógramo de azúcar tiene un costo de $\\text{Im}(z)$ soles; si la Sra. Rachel decide comprar 2 kilógramos más de arroz que de azúcar, determine el costo total, sabiendo que el número de kilógramos de arroz a comprar es igual a $|z|$, donde\n$$z = \\frac{(2 - i)^2 \\cdot (1 + i)^{134} \\cdot (1 - i)^{82}}{(8 + 8i)^{28} \\cdot (2 - 2i)^5 \\cdot (i)^{10}}$$",
+        "text": "En un supermercado, se observa que el precio de un kilógramo de arroz es igual a $\\text{Re}(z)$ soles, mientras que el kilógramo de azúcar tiene un costo de $\\text{Im}(z)$ soles; si la Sra. Rachel decide comprar 2 kilógramos más de arroz que de azúcar, determine el costo total, sabiendo que el número de kilógramos de arroz a comprar es igual a $|z|$, donde\n$$z = \\frac{(2 - i)^2 \\cdot (1 + i)^{134} \\cdot (1 - i)^{82}}{(8 + 8i)^{28} \\cdot (2 - 2i)^6 \\cdot (i)^{10}}$$",
         "topic": "Álgebra · Números Complejos",
         "options": [
           {
@@ -1882,7 +1883,7 @@
         "correct": 0
       },
       {
-        "text": "Sean los números complejos $z = (a+bi)^2$ y $w = -46i$ con $a, b \\in \\mathbb{Z}^+$. Se tiene que el número de canicas que tiene Sebastián es igual a $(z + w + 20)$. Si Sebastián pierde 5 canicas, ¿Cuántas canicas le queda a Sebastián?",
+        "text": "Sean los números complejos $z = (a+bi)^2$ y $w = -40i$ con $a, b \\in \\mathbb{Z}^+$ y $a < b$. Se tiene que el número de canicas que tiene Sebastián es igual a $(z + w + 20)$. Si Sebastián pierde 5 canicas, ¿Cuántas canicas le queda a Sebastián?",
         "topic": "Álgebra · Números Complejos",
         "options": [
           {
@@ -1909,7 +1910,7 @@
         "correct": 4
       },
       {
-        "text": "Hace 6 años la suma de edades de los padres de Rocío era $6L$, donde $L$ es la parte real de:\n$$M = \\left[ \\frac{16 + 20i}{|z|^2} + \\frac{W}{|24 - 30i|} \\right]^2 \\cdot \\left| \\frac{W - 12i}{5 \\cdot |z + 8i|} \\right| \\cdot W z$$\nDetermine la edad actual de la madre de Rocío si es menor por dos años con respecto a la edad del padre y $z = 16 - 20i$, $W = 24 + 30i$.",
+        "text": "Hace 6 años la suma de edades de los padres de Rocío era $6L$, donde $L$ es la parte real de:\n$$M = \\left| \\frac{W - 12i}{z + 8i} \\right| \\cdot \\frac{8Wz}{|W| \\cdot |z|}$$\nDetermine la edad actual de la madre de Rocío si es menor por dos años con respecto a la edad del padre y $z = 16 - 20i$, $W = 24 + 30i$.",
         "topic": "Álgebra · Números Complejos",
         "options": [
           {
