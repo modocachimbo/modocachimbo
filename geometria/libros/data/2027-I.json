@@ -567,9 +567,10 @@
   {
     "num": "03",
     "name": "Polígonos y Cuadriláteros",
+    "teoria": "geom-poligonos",
     "questions": [
       {
-        "text": "Colocar una V si es verdadero o una F si es falso, según lo que corresponda en las siguientes proposiciones:\nI. La diagonal de un polígono es un segmento que tiene por extremos dos vértices del polígono.\nII. Un ángulo externo en un polígono convexo es el ángulo adyacente y suplementario a un ángulo del polígono.\nIII. En un polígono de $n$ lados, la suma de las medidas de los ángulos externos es $360^\\circ$.\nIV. Sean $S$ y $T$ paralelogramos con la misma base y alturas congruentes, entonces $S \\cong T$.",
+        "text": "Colocar una V si es verdadero o una F si es falso, según lo que corresponda en las siguientes proposiciones:\nI. La diagonal de un polígono es un segmento que tiene por extremos dos vértices del polígono.\nII. Un ángulo externo en un polígono convexo es el ángulo adyacente y suplementario a un ángulo del polígono.\nIII. En un polígono convexo de $n$ lados, la suma de las medidas de los ángulos externos (uno por vértice) es $360^\\circ$.\nIV. Sean $S$ y $T$ paralelogramos con la misma base y alturas congruentes, entonces $S \\cong T$.",
         "topic": "Geometría · Polígonos y Cuadriláteros",
         "options": [
           {
@@ -593,7 +594,7 @@
             "text": "FVFF"
           }
         ],
-        "correct": 2
+        "correct": 1
       },
       {
         "text": "Un terreno rectangular $APQD$ cuyas dimensiones son: $AP = 6\\text{ u}$ y $AD = 10\\text{ u}$. El propietario del terreno diseña caminos en el interior de la región rectangular que forma con $AD$ una región trapezoidal. Determine el máximo recorrido entero (en u) que podría realizar una persona para ir de $A$ hacia $P$ sin pasar por $AP$.\n[IMG:assets/img/geometria/2027-I/t03-2qaedxij3a.webp]",
@@ -704,7 +705,7 @@
         "correct": 4
       },
       {
-        "text": "Colocar una V si es verdadero o una F si es falso, según lo que corresponda en las siguientes proposiciones:\nI. La medida del ángulo central del dodecágono regular es $30^\\circ$.\nII. La medida del ángulo interior de un octágono regular es el triple de su medida angular externa.\nIII. La apotema de un polígono es el segmento que tiene por extremos el centro del polígono y el punto medio de un lado.\nIV. Se denomina polígono convexo, si la unión de los segmentos que forma el polígono es un conjunto convexo.",
+        "text": "Colocar una V si es verdadero o una F si es falso, según lo que corresponda en las siguientes proposiciones:\nI. La medida del ángulo central del dodecágono regular es $30^\\circ$.\nII. La medida del ángulo interior de un octágono regular es el triple de su medida angular externa.\nIII. En cualquier polígono, aunque no sea regular, la apotema es el segmento que tiene por extremos el centro del polígono y el punto medio de un lado.\nIV. Se denomina polígono convexo, si la unión de los segmentos que forma el polígono es un conjunto convexo.",
         "topic": "Geometría · Polígonos y Cuadriláteros",
         "options": [
           {
@@ -731,28 +732,28 @@
         "correct": 0
       },
       {
-        "text": "El mundial del 2026 se jugará con 48 selecciones distribuidas en grupos de 4 equipos. Se sabe que para la segunda ronda pasarán 32 equipos (dos o tres por grupo) para jugar una eliminatoria de 16 partidos en total, que solo podrán jugarse entre equipos que no sean del mismo grupo. Si Brasil, Argentina y Francia son las primeras selecciones en pasar a la segunda ronda ¿Cuántas opciones de partidos como máximo podrían tener en total estos equipos para esta fase?",
+        "text": "En la inauguración de un campeonato en Huacho, 12 delegados se sientan alrededor de una mesa circular. Cada delegado estrecha la mano de todos los demás, excepto de los dos que están sentados a su lado. ¿Cuántos apretones de mano hubo en total?",
         "topic": "Geometría · Polígonos y Cuadriláteros",
         "options": [
           {
             "letter": "A",
-            "text": "45"
+            "text": "54"
           },
           {
             "letter": "B",
-            "text": "39"
+            "text": "66"
           },
           {
             "letter": "C",
-            "text": "42"
+            "text": "45"
           },
           {
             "letter": "D",
-            "text": "41"
+            "text": "108"
           },
           {
             "letter": "E",
-            "text": "37"
+            "text": "60"
           }
         ],
         "correct": 0
@@ -843,9 +844,10 @@
   {
     "num": "04",
     "name": "Circunferencia: Propiedades y Longitud",
+    "teoria": "geom-circunferencia",
     "questions": [
       {
-        "text": "De las siguientes afirmaciones, indique el valor de verdad.\nI. $AB$ y $BC$ son arcos de la misma circunferencia, que solo tienen en común el punto $B$ y su unión es un arco $AC$, por lo tanto la $\\text{m}\\overgroup{AB} + \\text{m}\\overgroup{BC} = \\text{m}\\overgroup{AC}$\nII. Un ángulo inscrito en un semicírculo es un ángulo recto.\nIII. No hay dos círculos diferentes que se intersequen en más de dos puntos.\nIV. La intersección de una recta y una circunferencia, necesariamente corta en un punto o dos.",
+        "text": "De las siguientes afirmaciones, indique el valor de verdad.\nI. $AB$ y $BC$ son arcos de la misma circunferencia, que solo tienen en común el punto $B$ y su unión es un arco $AC$, por lo tanto la $\\text{m}\\overgroup{AB} + \\text{m}\\overgroup{BC} = \\text{m}\\overgroup{AC}$\nII. Un ángulo inscrito en un semicírculo es un ángulo recto.\nIII. No hay dos circunferencias diferentes que se intersequen en más de dos puntos.\nIV. La intersección de una recta y una circunferencia, necesariamente corta en un punto o dos.",
         "topic": "Geometría · Circunferencia: Propiedades y Longitud",
         "options": [
           {
@@ -872,7 +874,7 @@
         "correct": 1
       },
       {
-        "text": "Alrededor de una moneda se colocan monedas idénticas de igual longitud y radio $r$ ($r = 2\\text{ u}$) tal como lo recrea la figura 1. Determine el perímetro (en u) de la figura 1.\n[IMG-DER:assets/img/geometria/2027-I/t04-u0c9k7slc5.webp]",
+        "text": "Alrededor de una moneda se colocan monedas idénticas de igual longitud y radio $r$ ($r = 2\\text{ u}$) tal como lo recrea la figura 1. Si alrededor entra el máximo número de monedas, tangentes a la del centro y entre sí, determine la suma de las longitudes (en u) de todas las circunferencias, incluida la del centro.\n[IMG-DER:assets/img/geometria/2027-I/t04-u0c9k7slc5.webp]",
         "topic": "Geometría · Circunferencia: Propiedades y Longitud",
         "options": [
           {
@@ -899,7 +901,7 @@
         "correct": 2
       },
       {
-        "text": "Un estudiante observa una foto de recuerdo, donde aparece un arcoíris. Si en la fotografía logra medir la longitud de $AB$ de dicho arcoíris, siendo su longitud $12\\text{ u}$, determine la distancia de sus extremos.\n[IMG-DER:assets/img/geometria/2027-I/t04-u0c9kyp35q.webp]",
+        "text": "Un estudiante observa una foto de recuerdo, donde aparece un arcoíris. Si en la fotografía logra medir la longitud de $AB$ de dicho arcoíris, una semicircunferencia, siendo su longitud $12\\pi\\text{ u}$, determine la distancia entre sus extremos.\n[IMG-DER:assets/img/geometria/2027-I/t04-u0c9kyp35q.webp]",
         "topic": "Geometría · Circunferencia: Propiedades y Longitud",
         "options": [
           {
@@ -1007,7 +1009,7 @@
         "correct": 3
       },
       {
-        "text": "Un monociclista realiza malabares sobre una rampa semicircular de diámetro $r = 5\\text{ u}$. Determine el número de vueltas que debe recorrer la rueda del ciclista para pasar de $A$ hacia $B$, si el radio de esta rueda es $0,2\\text{ u}$.\n[IMG-DER:assets/img/geometria/2027-I/t04-u0c9ku6pw6.webp] ",
+        "text": "Un monociclista realiza malabares sobre una rampa semicircular de radio $r = 5\\text{ u}$. Determine el número de vueltas que debe recorrer la rueda del ciclista para pasar de $A$ hacia $B$, si el radio de esta rueda es $0,2\\text{ u}$.\n[IMG-DER:assets/img/geometria/2027-I/t04-u0c9ku6pw6.webp] ",
         "topic": "Geometría · Circunferencia: Propiedades y Longitud",
         "options": [
           {
@@ -1061,7 +1063,7 @@
         "correct": 2
       },
       {
-        "text": "El gráfico muestra tres ingenieros haciendo mediciones desde los puntos $A$ y $C$ hacia puntos estratégicos de una piscina circular. Se pide determine el máximo valor de $\\xi$ para que las tuberías $CB$ y $AD$ conecte tangencialmente a la piscina en los puntos $B$ y $D$ donde se construirán grifos. Además; se sabe por medición que $m\\angle BCD = m\\angle BAD = \\xi$ y $m\\angle ADC$ es par.\n[IMG:assets/img/geometria/2027-I/t04-u0c9kz6vju.webp]",
+        "text": "El gráfico muestra tres ingenieros haciendo mediciones desde los puntos $A$ y $C$ hacia puntos estratégicos de una piscina circular. Se pide determinar el máximo valor entero, en grados, de $\\xi$ para que las tuberías $CB$ y $AD$ conecte tangencialmente a la piscina en los puntos $B$ y $D$ donde se construirán grifos. Además; se sabe por medición que $m\\angle BCD = m\\angle BAD = \\xi$ y $m\\angle ADC$ es un número par de grados.\n[IMG:assets/img/geometria/2027-I/t04-u0c9kz6vju.webp]",
         "topic": "Geometría · Circunferencia: Propiedades y Longitud",
         "options": [
           {
@@ -1088,7 +1090,7 @@
         "correct": 3
       },
       {
-        "text": "La figura $ABC$ es un dibujo de un estudiante que muestra el triángulo equilátero $ABC$, donde $\\overline{AC}$ es diámetro de la semicircunferencia cuya longitud es $8\\text{ u}$. Si el estudiante determinó correctamente el perímetro (en u) de la región sombreada, determine su respuesta.\n[IMG:assets/img/geometria/2027-I/t04-u0c9kcc29r.webp]",
+        "text": "La figura $ABC$ es un dibujo de un estudiante que muestra el triángulo equilátero $ABC$, donde $\\overline{AC}$ es diámetro de la semicircunferencia y mide $8\\text{ u}$. Si el estudiante determinó correctamente el perímetro (en u) de la región sombreada, determine su respuesta.\n[IMG:assets/img/geometria/2027-I/t04-u0c9kcc29r.webp]",
         "topic": "Geometría · Circunferencia: Propiedades y Longitud",
         "options": [
           {
@@ -1119,6 +1121,7 @@
   {
     "num": "05",
     "name": "Puntos Notables",
+    "teoria": "geom-puntos-notables",
     "questions": [
       {
         "text": "De las siguientes afirmaciones, indique el valor de verdad:\nI. El baricentro es el punto de concurrencia de las tres medianas del triángulo, y divide a estos en segmentos cuya longitud está en la relación de 2 a 1.\nII. El ortocentro siempre se encuentra en el interior del triángulo no obtusángulo.\nIII. El circuncentro no siempre se encuentra en el interior del triángulo.\nIV. En una circunferencia de diámetro CD y centro O. Si la cuerda AB biseca perpendicularmente a CO, entonces $\\overline{AD} = \\overline{BD}$.",
@@ -1202,7 +1205,7 @@
         "correct": 4
       },
       {
-        "text": "Del gráfico, ABC es un triángulo cuyas longitudes de sus lados son $12\\text{ u}$, $35\\text{ u}$ y $37\\text{ u}$; determine la distancia (en u) entre el inradio y circunradio de dicho triángulo.\n[IMG-DER:assets/img/geometria/2027-I/t05-3qznkux4tm.webp]",
+        "text": "Del gráfico, ABC es un triángulo cuyas longitudes de sus lados son $12\\text{ u}$, $35\\text{ u}$ y $37\\text{ u}$; determine la distancia (en u) entre el incentro y el circuncentro de dicho triángulo.\n[IMG-DER:assets/img/geometria/2027-I/t05-3qznkux4tm.webp]",
         "topic": "Geometría · Puntos Notables",
         "options": [
           {
@@ -1310,7 +1313,7 @@
         "correct": 1
       },
       {
-        "text": "Un arqueólogo desea hacer algunas mediciones a una pirámide descubierta en una ciudad cerca de Rabat, y en su bosquejo que realiza al cortar de forma transversal, descubre que tiene la forma de un triángulo isósceles de $30\\text{ m}$ de base y un ángulo desigual de $37^\\circ$ como indica la figura; además, el segmento PQ conduce desde una entrada secreta ubicada en Q, a una cámara secreta ubicada en P. Si P representa el ortocentro, halle la longitud del camino PQ.\n[IMG-DER:assets/img/geometria/2027-I/t05-3qznkcku3d.webp]",
+        "text": "Un arqueólogo desea hacer algunas mediciones a una pirámide descubierta en una ciudad cerca de Rabat, y en su bosquejo que realiza al cortar de forma transversal, descubre que tiene la forma de un triángulo isósceles de $30\\text{ m}$ de base y un ángulo desigual de $37^\\circ$ como indica la figura; además, el segmento PQ conduce desde una entrada secreta ubicada en Q, a una cámara secreta ubicada en P. Si P representa el ortocentro y $\\overline{\\text{PQ}}$ es perpendicular a uno de los lados iguales, donde se encuentra Q, halle la longitud del camino PQ.\n[IMG-DER:assets/img/geometria/2027-I/t05-3qznkcku3d.webp]",
         "topic": "Geometría · Puntos Notables",
         "options": [
           {
@@ -1395,6 +1398,7 @@
   {
     "num": "06",
     "name": "Proporcionalidad y Semejanza",
+    "teoria": "geom-semejanza",
     "questions": [
       {
         "text": "En la figura, la escalera tiene las siguientes medidas: $6AB = 3BC = 4CD = 12DE$. Halle $x$.",
@@ -1414,7 +1418,7 @@
           },
           {
             "letter": "D",
-            "text": "40 cm"
+            "text": "45 cm"
           },
           {
             "letter": "E",
@@ -1675,6 +1679,7 @@
   {
     "num": "07",
     "name": "RELACIONES MÉTRICAS",
+    "teoria": "geom-relaciones",
     "questions": [
       {
         "text": "Debido a los constantes sismos se sostiene un poste eléctrico con dos soportes representados por AB y BC que miden 12 m y 8 m, respectivamente, como se muestra en la figura. Halle la longitud de la proyección del mayor soporte sobre AD.",
@@ -1786,7 +1791,7 @@
         "correct": 1
       },
       {
-        "text": "En un centro recreativo se diseña una zona con forma de trapecio rectángulo AOQC, recto en las vértices O y Q. Para decorar el lugar, se construyen dos jardines representados por los cuadrángulos AOB y COB, donde el punto B pertenece al segmento OQ. Durante el diseño se obtiene que AC = 8 m y (OB)(BQ) = 12 $m^2$. Determine la distancia del punto B hacia el segmento AC.",
+        "text": "En un centro recreativo se diseña una zona con forma de trapecio rectángulo AOQC, recto en las vértices O y Q. Para decorar el lugar, se construyen dos jardines representados por los triángulos rectángulos isósceles AOB y CQB, donde el punto B pertenece al segmento OQ. Durante el diseño se obtiene que AC = 8 m y (OB)(BQ) = 12 $m^2$. Determine la distancia del punto B hacia el segmento AC.",
         "topic": "Geometría · RELACIONES MÉTRICAS",
         "options": [
           {
@@ -1840,7 +1845,7 @@
         "correct": 4
       },
       {
-        "text": "En la figura se muestra la parte de una conexión de agua con tubos representados por AB, BC y CD tal que AB = 13 pies, B = 7 pies y CD = 5 pies. Si se instala la tubería directamente desde el punto A hasta D, halle el porcentaje de ahorro de agua.\n[IMG:assets/img/geometria/2027-I/t07-tv3j9logp6.webp]",
+        "text": "En la figura se muestra la parte de una conexión de agua con tubos representados por AB, BC y CD tal que AB = 13 pies, BC = 7 pies y CD = 5 pies. Si se instala la tubería directamente desde el punto A hasta D, halle el porcentaje de ahorro de agua.\n[IMG:assets/img/geometria/2027-I/t07-tv3j9logp6.webp]",
         "topic": "Geometría · RELACIONES MÉTRICAS",
         "options": [
           {
@@ -1867,7 +1872,7 @@
         "correct": 2
       },
       {
-        "text": "Un arquitecto diseña una ventana decorativa con forma de trapecio isósceles ABCD, donde las bases AD y BC son paralelas. Para reforzar la estructura, se instala una barra horizontal MN, siendo M un punto ubicado sobre el lado AB. Durante el diseño se conocen las siguientes medidas: CD = 10 m, NB = 8 m y MD = 12 m. Determine la longitud de la barra mediana MN.",
+        "text": "Un arquitecto diseña una ventana decorativa con forma de trapecio isósceles ABCD, donde las bases AD y BC son paralelas. Para reforzar la estructura, se instala una barra horizontal MN, siendo M y N los puntos medios de los lados AB y CD. Durante el diseño se conocen las siguientes medidas: CD = 10 m, NB = 8 m y MD = 12 m. Determine la longitud de la barra mediana MN.",
         "topic": "Geometría · RELACIONES MÉTRICAS",
         "options": [
           {
@@ -1953,6 +1958,7 @@
   {
     "num": "08",
     "name": "Áreas",
+    "teoria": "geom-areas",
     "questions": [
       {
         "text": "En la figura, se muestra la vista de planta de los terrenos de áreas $2\\,700\\ \\text{m}^2$ y $1\\,500\\ \\text{m}^2$ que están limitados por el trapecio isósceles ABCD y el rectángulo BPQC, respectivamente. Si el metro lineal de malla metálica cuesta S/ 5, halle el costo para cercar ambos terrenos y realizar la división con dicha malla.\n[IMG:assets/img/geometria/2027-I/t08-wxqa9yy07t.webp]",
@@ -2009,7 +2015,7 @@
         "correct": 2
       },
       {
-        "text": "Un agricultor posee un terreno triangular ABC cuya superficie total es de $8\\ \\text{m}^2$. Con el propósito de ampliar una zona de cultivo, prolonga el lado AC hasta un punto D de manera que el nuevo tramo tenga la misma longitud que el lado BC, además, se instala un punto de referencia M en el lado BC, siendo M el punto medio de dicho segmento. Si se desea conocer el área de la parcela triangular delimitada por M, C y D.",
+        "text": "Un agricultor posee un terreno triangular ABC cuya superficie total es de $8\\ \\text{m}^2$. Con el propósito de ampliar una zona de cultivo, prolonga el lado AC hasta un punto D de manera que el nuevo tramo tenga la misma longitud que el lado AC; además, se instala un punto de referencia M en el lado BC, siendo M el punto medio de dicho segmento. Si se desea conocer el área de la parcela triangular delimitada por M, C y D.",
         "topic": "Geometría · Áreas",
         "options": [
           {
@@ -2036,7 +2042,7 @@
         "correct": 1
       },
       {
-        "text": "En una reserva natural con forma triangular ABC, se construirá un mirador en la parte superior del terreno. Para ello, se ubican los puntos M sobre AC y N sobre BC, de manera que el sendero MN // AB. Dentro de la zona triangular MNC, se traza una vía de acceso perpendicular CH. Durante las mediciones se obtiene que: AB = NC y además: $(HC)(BC) = 10\\ \\text{m}^2$. Determine el área total del terreno triangular ABC.",
+        "text": "En una reserva natural con forma triangular ABC, se construirá un mirador en la parte superior del terreno. Para ello, se ubican los puntos M sobre AC y N sobre BC, de manera que el sendero MN // AB. Dentro de la zona triangular MNC, se traza la vía de acceso CH, perpendicular a MN. Durante las mediciones se obtiene que: AB = NC y además: $(HC)(BC) = 10\\ \\text{m}^2$. Determine el área total del terreno triangular ABC.",
         "topic": "Geometría · Áreas",
         "options": [
           {
@@ -2090,7 +2096,7 @@
         "correct": 3
       },
       {
-        "text": "Un arquitecto diseña una plaza con forma de hexágono convexo ABCDEF. Para lograr una distribución simétrica, establece que cada par de lados opuestos entre sí son paralelos y además son paralelos entre sí. Con el fin de instalar una escultura en el centro, delimitará una zona triangular uniendo los vértices A, C y E. Si se desea comparar el área ocupada por esta zona triangular con el área total de la plaza, ¿cuánto es dicha relación?",
+        "text": "Un arquitecto diseña una plaza con forma de hexágono convexo ABCDEF. Para lograr una distribución simétrica, establece que cada par de lados opuestos entre sí son paralelos y de la misma longitud. Con el fin de instalar una escultura en el centro, delimitará una zona triangular uniendo los vértices A, C y E. Si se desea comparar el área ocupada por esta zona triangular con el área total de la plaza, ¿cuánto es dicha relación?",
         "topic": "Geometría · Áreas",
         "options": [
           {
@@ -2117,7 +2123,7 @@
         "correct": 0
       },
       {
-        "text": "En el diseño de una plaza ornamental con forma de hexágono regular ABCDEF, se sabe que el área total de la plaza es: $6\\sqrt{3}\\ \\text{m}^2$. Para instalar una zona de descanso, se formará una región triangular en el interior de la plaza, formada uniendo los puntos medios de los lados AB, CD y AF. Determine el área de dicha región cuadrangular.",
+        "text": "En el diseño de una plaza ornamental con forma de hexágono regular ABCDEF, se sabe que el área total de la plaza es: $6\\sqrt{3}\\ \\text{m}^2$. Para instalar una zona de descanso, se formará una región cuadrangular en el interior de la plaza, formada uniendo los puntos medios de los lados AB, CD, DE y AF. Determine el área de dicha región cuadrangular.",
         "topic": "Geometría · Áreas",
         "options": [
           {
@@ -2144,7 +2150,7 @@
         "correct": 1
       },
       {
-        "text": "Un ingeniero diseña una plaza triangular ABC cuyos lados miden: AB = 10 m, BC = 12 m y AC = 14 m. La plaza está inscrita en una pista circular con centro O. Para decorar el espacio, se construirá un anillo ornamental (corona circular) delimitado por dos circunferencias concéntricas en O y es tangente a los lados AB y AC. Determine el área de la corona circular comprendida entre ambas circunferencias.",
+        "text": "Un ingeniero diseña una plaza triangular ABC cuyos lados miden: AB = 10 m, BC = 12 m y AC = 14 m. La plaza está inscrita en una pista circular con centro O. Para decorar el espacio, se construirá un anillo ornamental (corona circular) delimitado por dos circunferencias concéntricas en O, una tangente al lado AB y la otra tangente al lado AC. Determine el área de la corona circular comprendida entre ambas circunferencias.",
         "topic": "Geometría · Áreas",
         "options": [
           {
@@ -2229,6 +2235,7 @@
   {
     "num": "09",
     "name": "Geometría del Espacio y Sólidos Geométricos",
+    "teoria": "geom-espacio",
     "questions": [
       {
         "text": "Un teleférico une dos estaciones representadas por los puntos $A$ y $B$, mediante un cable recto de longitud $AB = 10\\text{ m}$. Ambas estaciones se encuentran a diferentes alturas respecto a una plataforma horizontal $P$. Se sabe que la distancia de $A$ a la plataforma es $16\\text{ m}$, la distancia de $B$ a la plataforma es $8\\text{ m}$. Si se proyecta el cable $AB$ sobre la plataforma $P$, determine la longitud de dicha proyección.",
@@ -2505,6 +2512,7 @@
   {
     "num": "10",
     "name": "Geometría Analítica",
+    "teoria": "geom-analitica",
     "questions": [
       {
         "text": "Una empresa de telecomunicaciones desea instalar una antena en el punto $A(3,3)$ de una ciudad. La zona de cobertura de una estación existente está representada por la circunferencia: $x^2 + y^2 + 4x - 6y - 12 = 0$. Para garantizar una conexión óptima sin ingresar al área de cobertura directa, el cable debe seguir una trayectoria recta tangente a dicha circunferencia desde el punto $A$. Determine la ecuación de la recta tangente trazada desde el punto $A$ a la circunferencia dada.",
@@ -2615,7 +2623,7 @@
         "correct": 4
       },
       {
-        "text": "La figura muestra la vista superior de un parque recreacional donde los ejes $X$ e $Y$ representan las veredas tal que $P$, $Q$ y $T$ son puntos de tangencia; los círculos representan a las piscinas, y la región sombreada donde las personas pueden recrearse. Si la ecuación de la circunferencia de centro $B$ es $x^2 + y^2 - 6x - 4y + 9 = 0$, el área sombreada es $28\\text{ m}^2$ y $MP = PO$, halle el área de la región circular de centro $A$ ($B$, $Q$ y $A$ son colineales).\n[IMG-DER:assets/img/geometria/2027-I/t10-sieghxtrq8.webp]",
+        "text": "La figura muestra la vista superior de un parque recreacional donde los ejes $X$ e $Y$ representan las veredas tal que $P$, $Q$ y $T$ son puntos de tangencia; los círculos representan a las piscinas, y la región sombreada donde las personas pueden recrearse. Si la ecuación de la circunferencia de centro $B$ es $x^2 + y^2 - 6x - 4y + 9 = 0$, el área sombreada es $28\\text{ m}^2$ y $MP = PO$, halle el área de la región circular de centro $A$ ($B$, $O$ y $A$ son colineales).\n[IMG-DER:assets/img/geometria/2027-I/t10-sieghxtrq8.webp]",
         "topic": "Geometría · Geometría Analítica",
         "options": [
           {
@@ -2696,7 +2704,7 @@
         "correct": 4
       },
       {
-        "text": "En una zona industrial se proyectan dos zonas circulares de cobertura para una red de sensores. La primera zona está representada por la circunferencia $x^2 + y^2 - 4x + 2y - 47 = 0$. La segunda zona de cobertura tiene radio $\\sqrt{13}\\text{ metros}$ y es tangente a la primera exactamente en el punto $(6, 5)$. Determine las coordenadas del centro de la segunda zona de cobertura.",
+        "text": "En una zona industrial se proyectan dos zonas circulares de cobertura para una red de sensores. La primera zona está representada por la circunferencia $x^2 + y^2 - 4x + 2y - 47 = 0$. La segunda zona de cobertura tiene radio $\\sqrt{13}\\text{ metros}$ y es tangente exteriormente a la primera exactamente en el punto $(6, 5)$. Determine las coordenadas del centro de la segunda zona de cobertura.",
         "topic": "Geometría · Geometría Analítica",
         "options": [
           {
