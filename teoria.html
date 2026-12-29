@@ -768,7 +768,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 (function () {
   var q = new URLSearchParams(location.search);
   var CURSO = (q.get('curso') || '').replace(/[^a-z0-9-]/g, '');
-  function conFQ() { return /^(quimica|geografia|economia|ciudadania|psicologia|filosofia|historia-peru|historia-universal|algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO); }   // fórmulas en formato .fq: Química, Ciencias Sociales y Matemática
+  function conFQ() { return /^(quimica|anatomia|geografia|economia|ciudadania|psicologia|filosofia|historia-peru|historia-universal|algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO); }   // fórmulas en formato .fq: Química, Anatomía, Ciencias Sociales y Matemática
   var COD = (q.get('c') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   var BORRADOR = q.get('borrador') === '1';
   var VOLVER = q.get('volver') || '';
