@@ -1110,6 +1110,7 @@
   {
     "num": "05",
     "name": "Factorización",
+    "teoria": "alg-factorizacion",
     "questions": [
       {
         "text": "En un aula de 50 estudiantes del segundo ciclo de Economía de la UNJFSC que cursan \"Geometría analítica\" se sabe que el número de factores primos algebraicos en $\\mathbb{Z}[x]$ del polinomio\n$$p(x) = x^6 - x^5 + x^4 + x^3 - x^2 + x - 6(x^2 - x + 1)$$\nrepresenta el número de docenas de estudiantes aprobados. ¿Cuántos estudiantes desaprobaron el curso de \"Geometría analítica\"?",
@@ -1136,7 +1137,7 @@
             "text": "14"
           }
         ],
-        "correct": 4
+        "correct": 1
       },
       {
         "text": "El número de factores primos de $p(x, y) = x^3 + 28y^3 + 3xy(x + y)$ en $\\mathbb{Q}[x, y]$ representa la cantidad de estuches de lapiceros que compró Jesús y la suma de coeficientes de $p(x, y)$ representa el precio (en soles) de cada estuche de lapicero. ¿Cuánto gastó Jesús en la compra?",
@@ -1328,7 +1329,7 @@
         "correct": 2
       },
       {
-        "text": "Ana y Claudia son dos amigas que cumplen años el mismo día, sin embargo Ana es mayor que Claudia por $[h(-2) - h(2) + 3.5]$ años; donde $h(x)$ es aquel factor primo del polinomio $p(x) = (x^6 + 6x^3 + 8)(x^6 - 2x^3) - 9$ en $\\mathbb{Z}[x]$ con menor suma de coeficientes. Determine la edad de Claudia, sabiendo que Ana cumplió 19 años.",
+        "text": "Ana y Claudia son dos amigas que cumplen años el mismo día, sin embargo Ana es mayor que Claudia por $[h(-2) - h(2) + 35]$ años; donde $h(x)$ es aquel factor primo del polinomio $p(x) = (x^6 + 6x^3 + 8)(x^6 - 2x^3) - 9$ en $\\mathbb{Z}[x]$ con menor suma de coeficientes. Determine la edad de Claudia, sabiendo que Ana cumplió 19 años.",
         "topic": "Álgebra · Factorización",
         "options": [
           {

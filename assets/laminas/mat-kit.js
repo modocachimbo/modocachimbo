@@ -30,7 +30,19 @@
   // Cubito con volumen; (x, y) = esquina de abajo a la izquierda de la cara de frente
   const cubo = (x, y, l, c) => { const p = l * .42, q = l * .3, b = st('#0E1330', 1.2); return R(x, y - l, l, l, 0, c, b) + D(`M${x} ${y - l}l${p} ${-q}h${l}l${-p} ${q}Z`, c, '#0E1330', 1.2) + D(`M${x} ${y - l}l${p} ${-q}h${l}l${-p} ${q}Z`, 'rgba(255,255,255,.35)') + D(`M${x + l} ${y - l}l${p} ${-q}v${l}l${-p} ${q}Z`, c, '#0E1330', 1.2) + D(`M${x + l} ${y - l}l${p} ${-q}v${l}l${-p} ${q}Z`, 'rgba(0,0,0,.28)'); };
   const ficha = (x, y, w, h, c, r) => R(x, y, w, h, r == null ? 8 : r, '#1D2656', st(c, 1.8) + ' data-papel="#EEF3FF"');
-  const K = { B, EJ, LAM: B.LAM, T, C, E, R, D, G, L, NOCHE, AM, CE, VE, RS, MO, NA, GR, BL, OS, f1, st, M, t, malla, fondo, cel, lam, raiz, cubo, ficha };
+  const num1 = v => String(v).replace('-', '−');
+  // Cuadro de Ruffini calculado solo. co = coeficientes, r = valor; cp(n, svg) reparte por pasos; e = etiqueta de r
+  const ruf = (co, r, X, Y, w, cp, e) => {
+    const b = [co[0]], p = [null];
+    for (let i = 1; i < co.length; i++) { p[i] = b[i - 1] * r; b[i] = co[i] + p[i]; }
+    const x = i => X + w * (i + .5), n = co.length - 1, fin = X + w * (n + 1);
+    const arriba = co.map((c, i) => M(x(i), Y, num1(c), 20, BL)).join('') + M(X - 24, Y + 34, e || num1(r), 20, AM) + D(`M${X - 4} ${Y - 18}V${Y + 44}H${fin}`, 0, GR, 1.6);
+    const abajo = b.map((v, i) => (i ? M(x(i), Y + 34, num1(p[i]), 18, CE) : '') + (i < n ? M(x(i), Y + 68, num1(v), 21, VE) : '')).join('') + ficha(x(n) - 17, Y + 50, 34, 26, RS, 6) + M(x(n), Y + 69, num1(b[n]), 20, RS);
+    let d = `M${x(0)} ${Y + 6}V${Y + 48}`;
+    for (let i = 1; i <= n; i++) d += `L${x(i) - 14} ${Y + 28}L${x(i)} ${Y + 48}`;
+    return { b, x, n, fin, camino: d, svg: cp(1, arriba) + cp(2, abajo) };
+  };
+  const K = { B, EJ, LAM: B.LAM, T, C, E, R, D, G, L, NOCHE, AM, CE, VE, RS, MO, NA, GR, BL, OS, f1, st, M, t, malla, fondo, cel, lam, raiz, cubo, ficha, ruf };
   window.MCMat = K;
   const cola = window.MCMatCola || [];
   window.MCMatCola = { push: f => f(K) };
