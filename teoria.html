@@ -726,7 +726,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=144"></script>
+<script src="assets/teoria.js?v=145"></script>
 <script src="assets/teoria-laminas.js?v=70"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1220,8 +1220,20 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (b.tipo === 'ojo') return '<div class="blk ojo">' + et('!', 'Ojo, cae en el examen') + pars(b.parrafos) + '</div>';
     if (b.tipo === 'dato') return '<div class="blk dato">' + et('i', '¿Sabías que…?') + pars(b.parrafos) + '</div>';
     if (b.tipo === 'concepto') return '<div class="blk">' + (b.foto ? '<div class="cfo"><img src="' + esc(b.foto) + '" alt="" onerror="this.remove()">' + et(n, b.titulo) + '</div>' : et(n, b.titulo)) + pars(b.parrafos) + '</div>';
+    // Forma práctica: M x+ (ion del hidrácido) y-, con las cargas cruzadas como subíndices
+    function aspaP(q) {
+      var V = '#16A82B', w = q[2].split('_'), l2 = w.pop(), l1 = w.join(' '), a = Math.max(l1.length, l2.length) * 7.400 + 6, x1 = 70, x2 = x1 + 9 + a, c = x1 + 9 + a / 2, W = x2 + 48;
+      function t(x, y, z, s, k) { return '<text x="' + x + '" y="' + y + '" font-size="' + z + '"' + (k || '') + '>' + s + '</text>'; }
+      function ion(x, s) { return '<ellipse cx="' + x + '" cy="25" rx="14" ry="10" fill="none" stroke="' + V + '" stroke-width="1.5"/>' + t(x, 30, 15, s.replace(/[a-z]/, '<tspan class="v">$&</tspan>').replace('-', '−'), ' text-anchor="middle"'); }
+      function fl(d) { return '<path d="' + d + '" fill="none" stroke="' + V + '" stroke-width="1.7" marker-end="url(#asq)"/>'; }
+      var it = ' class="v"', m = ' text-anchor="middle"', n = function (s) { return s.replace(/[+\-−]/g, ''); };
+      return '<svg class="aspa" viewBox="0 0 ' + W + ' 84" style="width:' + Math.round(W * .95) + 'px" role="img" aria-label="Forma práctica: las cargas se cruzan y bajan como subíndices"><defs><marker id="asq" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5.500" markerHeight="5.500" orient="auto"><path d="M0 0L8 4L0 8Z" fill="' + V + '"/></marker></defs>' +
+        t(8, 50, 23, q[0]) + ion(44, q[1]) + t(30, 60, 16, n(q[3]), it) + t(x1, 52, 30, '(') + t(c, 39, 14, l1, m) + t(c, 54, 14, l2, m) + t(x2, 52, 30, ')') + ion(x2 + 27, q[3]) + t(x2 + 14, 62, 16, n(q[1]), it) +
+        fl('M50 35C58 76 ' + (x2 - 30) + ' 88 ' + (x2 + 11) + ' 63') + fl('M' + (x2 + 20) + ' 15C' + (x2 - 10) + ' -4 82 0 66 24C60 38 54 52 41 57') + '</svg>';
+    }
     // Aspa: los E.O. se cruzan y bajan como subíndices. q = [símbolo, carga, símbolo, carga]
     function aspaF(q) {
+      if (/_/.test(q[2])) return aspaP(q);
       var X = 8, o = '', V = '#16A82B', num = function (c) { return c.replace(/[+\-−]/g, ''); }, an = function (t) { var w = 0; t.replace(/./g, function (c) { w += /\d/.test(c) ? 8 : c === '(' || c === ')' ? 9 : c === 'M' ? 21 : 17; }); return w; };
       function let_(t) { t.replace(/\d+|\D/g, function (c) { var d = /\d/.test(c); o += '<text x="' + X + '" y="' + (d ? 49 : 44) + '" font-size="' + (d ? 15 : 23) + '">' + c + '</text>'; X += an(c); }); }
       function sub(c) { if (c === '1') return; o += '<text x="' + X + '" y="49" font-size="15"' + (/\d/.test(c) ? '' : ' class="v"') + '>' + c + '</text>'; X += 9; }
@@ -1236,7 +1248,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     }
     if (b.tipo === 'formula') {
       var fos = b.formulas.map(function (x) { return '<div>' + tx(x.f.replace(/^\$([^$]+)\$$/, '$$$$$1$$$$')) + (x.d ? '<small>' + tx(x.d) + '</small>' : '') + '</div>'; }).join('');
-      if (b.aspa && fos) return '<div class="blk fq reac f2"><div>' + et(n, b.titulo || 'Formación') + '<div class="formula"><div class="fo' + (b.formulas.length > 1 ? ' va' : '') + '">' + fos + '</div></div></div><div>' + et('', 'Formulación' + (b.aspa[2] === 'O2' && /^2/.test(b.aspa[3]) ? ' (forma práctica)' : '')) + '<div class="formula">' + aspaF(b.aspa) + '</div></div></div>';
+      if (b.aspa && fos) return '<div class="blk fq reac f2"><div>' + et(n, b.titulo || 'Formación') + '<div class="formula"><div class="fo' + (b.formulas.length > 1 ? ' va' : '') + '">' + fos + '</div></div></div><div>' + et('', 'Formulación' + (/_/.test(b.aspa[2]) || b.aspa[2] === 'O2' && /^2/.test(b.aspa[3]) ? ' (forma práctica)' : '')) + '<div class="formula">' + aspaF(b.aspa) + '</div></div></div>';
       if (b.aspa) fos = '<div>' + aspaF(b.aspa) + '</div>';
       return '<div class="blk' + (conFQ() ? ' fq' + (b.formulas.some(function (x) { return /->|rightarrow/.test(x.f); }) ? ' reac' : '') : '') + '">' + et(n, b.titulo || (b.formulas.length > 1 ? 'Fórmulas' : 'Fórmula')) + '<div class="formula"><div class="fo' + (b.formulas.length > 1 ? ' va' : '') + '">' + fos + '</div>' + (b.nota ? '<small>' + tx(b.nota) + '</small>' : '') + '</div>' +
         (b.donde.length ? '<div class="fo-d">' + b.donde.map(function (x) { return '<div><i>' + tx(x.s) + '</i><span>' + tx(x.q) + '</span>' + (x.u ? '<u>' + tx(x.u) + '</u>' : '') + '</div>'; }).join('') + '</div>' : '') + '</div>';

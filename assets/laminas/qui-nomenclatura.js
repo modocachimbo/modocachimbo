@@ -429,6 +429,7 @@
     return lam(fo(p.a[0], 86, p.a[1], p.a[2], p.a[3]) + nu(p.ca[0], p.ca[1], AM) + T(p.mas, 84, '+', 26, '#fff') + fo(p.b[0], 86, p.b[1], p.b[2], p.b[3]) + nu(p.cb[0], p.cb[1], CE) + D(p.c1, 0, V, 1.8, q) + D(p.p1, 0, V, 1.8) + D(p.c2, 0, V, 1.8, q) + D(p.p2, 0, V, 1.8) + meFl(p.c1, T(0, 5, p.ca[1][0], 17, AM), 3) + meFl(p.c2, T(0, 5, p.cb[1][0], 17, CE), 3) + p.fin + L(N, 0, 126, 130, 126, 106) + L(N, 1, p.l1, 130, p.l1, p.ly || 84), H, n);
   };
   LAM.crucehac = N => cruz5(N, { a: [48, 'H', 38, '#CFE3FF'], ca: [84, '1+'], mas: 122, b: [158, 'S', 38, AM], cb: [194, '2−'], c1: 'M84 62C96 98 138 116 172 98', p1: 'M162 95L173 98L165 106', c2: 'M182 38C152 4 98 14 68 92', p2: 'M65 81L67 93L76 85', l1: 336, fin: meF(216, 74, 236, 74, '#8FA3D9', 3) + fo(276, 86, `H[${CE}|_2]S[${AM}|_1]`, 26) + meF(324, 74, 348, 74, '#8FA3D9', 3) + fo(388, 86, `H[${CE}|_2]S`, 32) }, 'Cruce del hidrógeno con el azufre');
+  LAM.crucehalo = N => cruz5(N, { a: [48, 'Fe', 36, '#FFB884'], ca: [92, '3+'], mas: 130, b: [166, 'S', 38, AM], cb: [202, '2−'], c1: 'M92 62C104 98 146 116 180 98', p1: 'M170 95L181 98L173 106', c2: 'M190 38C160 2 106 14 76 92', p2: 'M73 81L75 93L84 85', l1: 336, ly: 100, fin: meF(236, 74, 270, 74, '#8FA3D9', 3) + fo(326, 86, `Fe[${CE}|_2]S[${AM}|_3]`, 32) }, 'Cruce del hierro con el azufre');
   LAM.crucesal = N => cruz5(N, { a: [46, 'Ca', 36, VI], ca: [90, '2+'], mas: 128, b: [178, 'PO_4', 34, '#FFB884'], cb: [226, '3−'], c1: 'M90 62C102 98 150 116 200 100', p1: 'M189 97L201 100L193 108', c2: 'M214 38C176 2 104 14 72 92', p2: 'M69 81L71 93L80 85', l1: 372, ly: 100, fin: meF(258, 74, 288, 74, '#8FA3D9', 3) + fo(356, 86, `Ca[${CE}|_3](PO_4)[${AM}|_2]`, 27) }, 'Cruce del calcio con el fosfato');
 
   LAM.oxdoble = (N, _, k) => cel([
@@ -572,7 +573,8 @@
     NaOO: ['Na', '1+', 'O_2', '2−', '2', '1', `Na[${CE}|_2]O_2`, 'peróxido de sodio', 170],
     CsOO: ['Cs', '1+', 'O_2', '1−', '1', '1', 'CsO_2', 'superóxido de cesio', 178],
     HS: ['H', '1+', 'S', '2−', '2', '1', `H[${CE}|_2]S`, 'sulfuro de hidrógeno', 186],
-    HSe: ['H', '1+', 'Se', '2−', '2', '1', `H[${CE}|_2]Se`, 'ácido selenhídrico', 186]
+    HSe: ['H', '1+', 'Se', '2−', '2', '1', `H[${CE}|_2]Se`, 'ácido selenhídrico', 186],
+    CaCl: ['Ca', '2+', 'Cl', '1−', '1', '2', `CaCl[${AM}|_2]`, 'cloruro de calcio', 186]
   };
   // En una sola fila, como «Ejemplo visual»
   LAM.ejaspa = a => {
