@@ -57,6 +57,7 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
                              Con dibujo que avanza con los pasos: después de RESPUESTA, una línea «DIBUJO: nombre» o «DIBUJO: nombre dato» (ej.: «DIBUJO: ubicaejem Fe»). Solo si hay algo que ver; cómo se hace: dibujos.md, «Ejemplos con dibujo por pasos»
                              Las claves van seguidas en la misma línea (A) … B) …, I. … II. … o 1) … 2) …): la web las pone debajo del enunciado, cada una en su cuadro. En [ENTENDISTE] y [ABIERTA] hace lo mismo con los datos (Relaciona: I. …, II. … / A. …, B. … sale en dos columnas)
 [FICHA] Nombre · subtítulo → autor o personaje; una por línea: Obra | dato. Foto opcional: FOTO: assets/img/<curso>/autores/nombre.webp | crédito (solo licencia libre)
+[LEYES] Título              → tarjetas de leyes o propiedades (Matemática): la ecuación grande y su ejemplo debajo; una por línea: Nombre | $fórmula$ | $ejemplo$ | condición corta (las dos últimas, opcionales). 2 o 4 van de dos en dos; 3, 5 o 6, de tres en tres
 [CAUSAS] Hecho             → causas y consecuencias; por línea: C: … o E: … (nunca justo antes del [OJO] final: en el PDF se encoge y corta palabras)
 [TEXTO] Título · autor     → fragmento para leer, con ==resaltado==; si es un poema, termina cada verso con « /» y sale uno por línea
 [CASO] Título              → caso clínico o de la vida real: la historia; PREGUNTA: … (se piensa) y luego RESPUESTA: … con viñetas «- » (se destapa)

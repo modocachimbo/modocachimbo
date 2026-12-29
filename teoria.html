@@ -668,6 +668,17 @@ html[data-modo="claro"] .ops li{background:#fff;border-color:#CFE6F7;color:#1332
 @media(min-width:600px){.ejr:not(.ab) .ejr-w{display:flex;gap:12px;align-items:center}.ejr:not(.ab) .ejr-e{flex:1;min-width:0}.ejr:not(.ab) .ejr-b{margin:0;width:auto;padding:11px 18px;white-space:nowrap}}
 .con-d .ejr-p>div:nth-last-child(2) i{background:#FFC93C;color:#10142A}.con-d .ejr-p>div:last-child i{background:#58CC02;color:#10142A}
 .ejr-b{display:block;width:100%;margin-top:12px;padding:12px;border-radius:14px;background:var(--azul);color:#fff;font:1000 14px Nunito;text-transform:uppercase;border-bottom:4px solid #0A6FB0}
+/* Matemática: tarjetas de leyes, con la ecuación grande y su ejemplo debajo */
+.leyes{display:grid;gap:10px;margin-top:4px;grid-template-columns:minmax(0,1fr)}@media(min-width:600px){.leyes.l2,.leyes.l3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:900px){.leyes.l3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ley{display:flex;flex-direction:column;min-width:0;border:2px solid color-mix(in srgb,var(--c) 55%,transparent);border-top:5px solid var(--c);border-radius:16px;overflow:hidden;background:var(--s2)}
+.ley h4{display:flex;align-items:center;gap:8px;margin:0;padding:9px 12px 0;font:900 14.5px/1.25 Nunito;color:var(--t)}.ley h4 i{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#10142A;font:1000 12.5px Nunito;font-style:normal}
+.ley-f{flex:1;display:grid;place-items:center;padding:12px 10px;min-height:62px;color:#fff}.ley-f .katex{font-size:1.32em}.ley .katex,.mt .ejr-p b .katex{white-space:nowrap}
+@media screen and (max-width:520px){.t3m,.t3m tbody,.t3m tr{display:block!important}.t3m tr:first-child{display:none!important}.t3m tr:not(:first-child) td{display:block!important;width:auto!important;padding:3px 12px!important;border:0!important;font-size:15px}.t3m tr:not(:first-child) td:first-child{padding-top:11px!important}.t3m tr:not(:first-child) td:last-child{padding-bottom:12px!important;font-size:14px}.t3m tr:nth-child(n+3){border-top:1.5px solid var(--b)}}/* Mal, Bien y Por qué: en celular, uno debajo del otro */
+.mt .blk .katex{font-size:1.16em}.mt .ley-f .katex{font-size:1.42em}.mt .ley-e .katex{font-size:1.14em}.mt .fq .fo:not(.va) .katex,.mt .fq .fo.va .katex{font-size:1.16em}.mt .blk .ejr-q .katex-display,.mt .q .katex-display{margin:9px 0 3px}.mt .blk .katex-display .katex{font-size:1.3em}.mt .blk .ejr-p b .katex{font-size:1.24em}
+.ley>p{margin:-4px 0 0;padding:0 12px 9px;text-align:center;font-size:13px;font-weight:700;line-height:1.35;color:var(--dim)}
+.ley-e{background-color:rgba(255,255,255,.03);background-image:linear-gradient(rgba(140,170,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,255,.1) 1px,transparent 1px);background-size:14px 14px}
+.ley-e{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;justify-content:center;padding:9px 10px;border-top:1.5px dashed color-mix(in srgb,var(--c) 55%,transparent);font-size:15px}.ley-e>b{font-size:13px;font-weight:900;color:var(--t)}.ley-e>span{min-width:0}
+html[data-modo="claro"] .ley{background:#fff}html[data-modo="claro"] .ley-f{color:#111}html[data-modo="claro"] .ley-e{background-color:#FBFDFF;background-image:linear-gradient(#E3EDF8 1px,transparent 1px),linear-gradient(90deg,#E3EDF8 1px,transparent 1px)}
 .fic{display:flex;gap:14px;align-items:center}.fic-a{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:1000 24px Nunito;color:#fff;background:linear-gradient(160deg,var(--mor),#5B32B8);border:3px solid #C6A6FF;overflow:hidden}.fic-a.con{width:92px;height:92px}.fic-a>*{grid-area:1/1}.fic-a img{width:100%;height:100%;object-fit:cover;display:block}.fic-c{color:var(--dim);font-size:11.5px;margin-top:8px}html[data-modo="claro"] .fic-c{color:#5B6B67}
 .fic strong{display:block;font-size:20px;line-height:1.2}.fic small{color:var(--dim);font-size:14px}
 .fic-d{display:grid;gap:6px;margin-top:12px}.fic-d>div{display:grid;grid-template-columns:120px 1fr;gap:10px;background:var(--s2);border-radius:12px;padding:8px 11px;font-size:14.5px}.fic-d b{color:var(--lima)}@media(max-width:520px){.fic-d>div{grid-template-columns:minmax(0,1fr);gap:2px}}
@@ -726,7 +737,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=143"></script>
+<script src="assets/teoria.js?v=144"></script>
 <script src="assets/teoria-laminas.js?v=70"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -738,7 +749,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 (function () {
   var q = new URLSearchParams(location.search);
   var CURSO = (q.get('curso') || '').replace(/[^a-z0-9-]/g, '');
-  function conFQ() { return /^(quimica|geografia|economia|ciudadania|psicologia|filosofia|historia-peru|historia-universal)$/.test(CURSO); }   // fórmulas en formato .fq: Química y Ciencias Sociales
+  function conFQ() { return /^(quimica|geografia|economia|ciudadania|psicologia|filosofia|historia-peru|historia-universal|algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO); }   // fórmulas en formato .fq: Química, Ciencias Sociales y Matemática
   var COD = (q.get('c') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   var BORRADOR = q.get('borrador') === '1';
   var VOLVER = q.get('volver') || '';
@@ -1216,6 +1227,8 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (b.tipo === 'caso') return '<div class="blk caso">' + et(n, /^(biologia|anatomia)$/.test(CURSO) ? 'Caso clínico' : 'Caso de la vida real') + '<div class="caso-c"><img src="' + buho('pensativo') + '" alt=""><div><strong>' + tx(b.titulo) + '</strong>' + pars(b.historia) + '</div></div><div class="caso-q">' + tx(b.pregunta) + '</div><div class="caso-r oculto">' + pars(b.respuesta) + '</div><button class="ejr-b" data-caso>Ver respuesta</button></div>';
     if (b.tipo === 'ficha') return '<div class="blk">' + et(n, 'Ficha') + '<div class="fic"><div class="fic-a' + (b.foto ? ' con' : '') + '"' + (b.foto ? '' : ' aria-hidden="true"') + '><span>' + esc(b.nombre.replace(/[^A-ZÁÉÍÓÚÑ]/g, '').slice(0, 2)) + '</span>' + (b.foto ? '<img src="' + esc(b.foto) + '" alt="' + esc(b.nombre) + '" onerror="this.parentNode.classList.remove(\'con\');this.remove()">' : '') + '</div><div><strong>' + tx(b.nombre) + '</strong>' + (b.sub ? '<small>' + tx(b.sub) + '</small>' : '') + '</div></div><div class="fic-d">' + b.items.map(function (x) { return '<div><b>' + tx(x.t) + '</b><span>' + tx(x.d) + '</span></div>'; }).join('') + '</div>' + '</div>';
     if (b.tipo === 'texto') return '<div class="blk txo">' + et(n, 'Lee con atención') + pars(b.parrafos) + (b.nombre ? '<small class="txo-a"><b>' + tx(b.nombre) + '</b>' + (b.sub ? ' · ' + tx(b.sub) : '') + '</small>' : '') + '</div>';
+    // Matemática: tarjetas de leyes (fórmula grande y su ejemplo en papel cuadriculado)
+    if (b.tipo === 'leyes') { var nl = b.items.length; return '<div class="blk">' + et(n, b.titulo || 'Leyes') + '<div class="leyes l' + (nl % 3 === 0 || nl > 4 ? 3 : nl === 1 ? 1 : 2) + '">' + b.items.map(function (x, k) { return '<div class="ley" style="--c:' + COLORES[k % COLORES.length] + '"><h4><i>' + (k + 1) + '</i>' + tx(x[0]) + '</h4><div class="ley-f">' + tx(x[1]) + '</div>' + (x[3] ? '<p>' + tx(x[3]) + '</p>' : '') + (x[2] ? '<div class="ley-e"><b>Ejemplo:</b><span>' + tx(x[2]) + '</span></div>' : '') + '</div>'; }).join('') + '</div></div>'; }
     if (b.tipo === 'causas') { var li = function (l) { return l.map(function (x) { return '<span>' + tx(x) + '</span>'; }).join(''); }; return '<div class="blk">' + et(n, 'Causas y consecuencias') + '<div class="cau"><div class="cau-l" style="--c:#FF9600"><small>Causas</small>' + li(b.causas) + '</div><div class="cau-h">' + tx(b.hecho) + '</div><div class="cau-l" style="--c:#1CB0F6"><small>Consecuencias</small>' + li(b.efectos) + '</div></div></div>'; }
     if (b.tipo === 'ojo') return '<div class="blk ojo">' + et('!', 'Ojo, cae en el examen') + pars(b.parrafos) + '</div>';
     if (b.tipo === 'dato') return '<div class="blk dato">' + et('i', '¿Sabías que…?') + pars(b.parrafos) + '</div>';
@@ -1265,7 +1278,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       var fs = b.filas.slice(1), cd = fs.filter(function (f) { return di && f[di]; }), sd = fs.filter(function (f) { return !(di && f[di]); });
       return '<div class="blk">' + et(n, b.titulo || 'Ejemplos') + '<div class="fc-h"><span>Toca una tarjeta para ver sus otros nombres</span><button class="fc-t" type="button">Voltear todas</button></div>' + (cd.length ? '<div class="fcs fcd">' + cd.map(una).join('') + '</div>' : '') + (sd.length ? '<div class="fcs' + (di && !cd.length ? ' fcm' : '') + '">' + sd.map(una).join('') + '</div>' : '') + '</div>';
     }
-    if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t' + (b.filas[0].length === 3 ? (b.columnas ? ' t3c' : ' t3') : '') + '"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td' + (f.length === 1 ? ' colspan="' + b.filas[0].length + '"' : '') + '>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
+    if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t' + (b.filas[0].length === 3 ? (b.filas[0][0] === 'Mal' ? ' t3 t3m' : b.columnas ? ' t3c' : ' t3') : '') + '"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td' + (f.length === 1 ? ' colspan="' + b.filas[0].length + '"' : '') + '>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
     if (b.tipo === 'cifras') return '<div class="blk">' + et(n, b.titulo || 'Cifras clave') + '<div class="cifras">' + b.items.map(function (t, k) { return '<div class="cifra" style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
     if (b.tipo === 'glosario') return '<div class="blk">' + et(n, b.titulo || 'Glosario · toca para girar') + '<div class="flips n' + b.items.length + '">' + b.items.map(function (t, k) { return '<button class="flip" style="--c:' + COLORES[k % COLORES.length] + '"><div><div class="a">' + tx(t.t) + '<small>toca</small></div><div class="r">' + tx(t.d) + '</div></div></button>'; }).join('') + '</div></div>';
@@ -1332,7 +1345,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   // ---------- Bloques de una parte, ya agrupados (cada uno es un paso de la ruta) ----------
   function unidades(p) {
     var uni = [], num = 0;
-    var NOMBRE = { formula: 'Fórmula', definicion: 'Definición', arbol: 'Clasificación', figura: 'Míralo', imagen: 'Míralo', grafico: 'Míralo', truco: 'Truco para recordar', glosario: 'Glosario', ojo: 'Ojo, cae en el examen', dato: '¿Sabías que…?', laboratorio: 'Pruébalo tú', lamina: 'Lámina', mapa: 'Mapa conceptual', nemo: 'Nemotecnia', ejemplo: 'Ejemplo resuelto', caso: 'Caso clínico', abierta: 'Pregunta abierta', causas: 'Causas y consecuencias', texto: 'Lee con atención' };
+    var NOMBRE = { formula: 'Fórmula', definicion: 'Definición', arbol: 'Clasificación', figura: 'Míralo', imagen: 'Míralo', grafico: 'Míralo', truco: 'Truco para recordar', glosario: 'Glosario', ojo: 'Ojo, cae en el examen', dato: '¿Sabías que…?', laboratorio: 'Pruébalo tú', lamina: 'Lámina', mapa: 'Mapa conceptual', nemo: 'Nemotecnia', ejemplo: 'Ejemplo resuelto', caso: 'Caso clínico', abierta: 'Pregunta abierta', causas: 'Causas y consecuencias', leyes: 'Leyes', texto: 'Lee con atención' };
     p.bloques.forEach(function (b, k) {
       if (b.tipo === 'check' || b.tipo === 'vf') return; // van al final, de una en una
       var ult0 = uni[uni.length - 1];
@@ -1445,7 +1458,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   function cabeKatex(el) {
     var L = [];
     el.querySelectorAll('.katex').forEach(function (k) {
-      var c = k.closest('.fo:not(.va)') ? k.closest('.formula') : k.parentElement, w = 0, una = k.closest('.fo');   // en .fo la ecuación va en una sola línea
+      var c = k.closest('.fo:not(.va)') ? k.closest('.formula') : k.closest('.ley-f') || k.parentElement, w = 0, una = k.closest('.fo,.ley-f,.ley-e,.katex-display,.mt .ejr-p b');   // en .fo la ecuación va en una sola línea
       while (c && c !== el && /^(inline|contents)/.test(getComputedStyle(c).display)) c = c.parentElement;
       k.style.fontSize = '';
       k.querySelectorAll('.base').forEach(function (b) { var a = b.scrollWidth || b.getBoundingClientRect().width; w = una ? w + a : Math.max(w, a); });
@@ -1541,7 +1554,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (h[0] === 'p') H = parte(Math.max(0, Math.min(P.length - 1, +h[1] || 0)));
     else if (h[0] === 'fin') H = fin();
     else { var a0 = av(); H = parte(a0.fin ? 0 : Math.min(P.length - 1, a0.vista || 0)); }
-    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + (CURSO === 'quimica' ? ' qm' : '') + (/^(geografia|economia)$/.test(CURSO) ? ' gg' : '') + '">' + H + '</div>';
+    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + (CURSO === 'quimica' ? ' qm' : '') + (/^(geografia|economia)$/.test(CURSO) ? ' gg' : '') + (/^(algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO) ? ' mt' : '') + '">' + H + '</div>';
     document.body.classList.toggle('en-fin', h[0] === 'fin');   // el final entra en una sola pantalla
     window.scrollTo(0, 0);
     katex(app); avisarVista();
@@ -1677,6 +1690,6 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=38" defer></script>
+<script src="assets/descarga-pdf.js?v=39" defer></script>
 </body>
 </html>
