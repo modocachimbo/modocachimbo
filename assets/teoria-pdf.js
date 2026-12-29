@@ -214,7 +214,7 @@
     var almacen = d.createElement('div'); almacen.className = 'zona'; almacen.style.position = 'relative'; d.body.appendChild(almacen);
     function pieza(html) {
       var e = d.createElement('div'); e.className = 'it'; e.innerHTML = html;
-      cada(e, '.oculto', function (x) { x.classList.remove('oculto'); }); cada(e, '.ejr-b', function (x) { x.remove(); });
+      cada(e, '.oculto', function (x) { x.classList.remove('oculto'); }); cada(e, '.ejr-b,.ejr-x', function (x) { x.remove(); }); cada(e, '.ejr', function (x) { x.classList.add('ab'); });
       cada(e, '.abi-l', function (x) { var r = d.createElement('div'); r.innerHTML = '<b>Tu respuesta</b>' + Array(5).join('<div style="height:24px;border-bottom:1.5px solid #B9C4C0"></div>'); x.replaceWith(r); }); cada(e, '.abi-n', function (x) { x.remove(); });
       cada(e, '.fig svg', aclarar);
       cada(e, '.fc-h', function (x) { x.remove(); });   // flashcards de compuestos: en papel van abiertas, con todos sus nombres
