@@ -181,7 +181,7 @@
     'alg-factorizacion': { v: 1, n: [], f: ['facrect', 'faccomun', 'facguia', 'facaspa', 'facdoble', 'facespecial', 'facceros', 'faccambio', 'facvenn', 'faccancela', 'ejfacaspa', 'ejfacdoble', 'ejfacespecial', 'ejfaccero'] },
     'alg-division-cocientes': { v: 2, n: [], f: ['divbarra', 'horpartes', 'rufcamino', 'restoruta', 'factoranillo', 'cnescalera', 'cnregla', 'cnlugares', 'ejdivlarga', 'ejhorner', 'ejruffini', 'ejruffinidos'] },
     'alg-productos-notables': { v: 1, n: [], f: ['pncuadrado', 'pndifcuad', 'pncubo', 'pncubos', 'pninverso', 'pntrinomio', 'pnargand', 'pncero'] },
-    'qui-estequiometria': { v: 2, n: ['esuma', 'esisot', 'esmasa', 'escuenta', 'esunmol', 'espuente', 'escompo', 'eseq', 'eslavoi', 'esleyes', 'esvolu', 'eslimit', 'espureza', 'esrend'], f: ['ejprom', 'ejsuma', 'ejcadena', 'ejbarra', 'ejtres', 'ejlimit', 'ejpureza', 'ejrend'] },
+    'qui-estequiometria': { v: 3, n: ['esuma', 'esisot', 'esmasa', 'escuenta', 'esunmol', 'espuente', 'escompo', 'eseq', 'eslavoi', 'esleer', 'esleyes', 'esvolu', 'eslimit', 'espureza', 'esrend'], f: ['ejprom', 'ejsuma', 'ejcadena', 'ejbarra', 'ejtres', 'ejlimit', 'ejpureza', 'ejrend'] },
     'qui-soluciones': { v: 1, n: ['disolucion', 'saturacion', 'solubil', 'dilucionm', 'titulacion', 'escalaph'] },
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
   };
