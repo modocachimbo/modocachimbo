@@ -1,7 +1,17 @@
 /* Láminas de Álgebra · Teoría de exponentes (usa las piezas de assets/laminas/mat-kit.js) */
 (window.MCMatCola = window.MCMatCola || []).push(function (K) {
   const { EJ, LAM, C, R, D, G, L, AM, CE, VE, RS, MO, NA, GR, BL, OS, f1, st, M, t, cel, lam, raiz, cubo, ficha } = K, { capa, late, pas, fle } = EJ;
-  const mueve = (h, v, s) => `<g>${h}<animateTransform attributeName="transform" type="translate" values="${v}" dur="${s}s" repeatCount="indefinite"/></g>`;
+  // Bolita que baja a saltos: recorre los n arcos de `d` (todos iguales) y descansa en cada escalón; al final se apaga y vuelve a empezar
+  const salta = (d, n) => {
+    const T = 8, q = .5, h = .8, kt = [0], kp = [0], sp = [];
+    for (let i = 0; i < n; i++) { const a = i * (q + h) + q; kt.push(f4(a / T), f4((a + h) / T)); kp.push(f4(i / n), f4((i + 1) / n)); sp.push('0 0 1 1', '.4 0 .6 1'); }
+    kt.push(1); kp.push(1); sp.push('0 0 1 1');
+    const c = ` dur="${T}s" repeatCount="indefinite"`;
+    return `<circle class="mv" r="5" fill="${AM}"><animateMotion path="${d}" calcMode="spline" keyTimes="${kt.join(';')}" keyPoints="${kp.join(';')}" keySplines="${sp.join(';')}"${c}/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.03;.93;.97;1"${c}/></circle>`;
+  };
+  const f4 = v => +v.toFixed(4);
+  // Gira alrededor de (x, y); con signo -1 deja derecho lo que cuelga de algo que gira
+  const mece = (x, y, k) => `<animateTransform attributeName="transform" type="rotate" values="${[0, 2.5, 0, -2.5, 0].map(a => `${a * k} ${x} ${y}`).join(';')}" dur="6s" repeatCount="indefinite"/>`;
 
   // Partes de una potencia: 3⁴ = 3·3·3·3 = 81
   LAM.algpartes = N => lam(
@@ -19,8 +29,10 @@
   // Al bajar el exponente en 1, se divide entre 2: así salen el exponente cero y el negativo
   LAM.algescalera = () => {
     const P = [['2^{3}', '8', CE], ['2^{2}', '4', CE], ['2^{1}', '2', CE], ['2^{0}', '1', AM], ['2^{-1}', '1/2', RS], ['2^{-2}', '1/4', RS]];
-    return cel(P.map((p, i) => { const x = 14 + i * 49, y = 40 + i * 19, al = 200 - y; return R(x, y, 45, al, 5, '#1D2656', st(p[2], 1.6) + ' data-papel="#EEF3FF"') + M(x + 22, y + 22, p[0], 18, p[2]) + (i < 5 ? D(`M${x + 24} ${y - 6}q26 -12 40 16`, 0, GR, 1.5, ' stroke-dasharray="3 3"') + t(x + 56, y - 9, '÷ 2', 11.5, BL, 'start') : '') + M(x + 22, 191, p[1], 18, BL); }).join('') +
-      mueve(C(36, 34, 5, AM), P.map((p, i) => `${i * 49} ${i * 19}`).join(';'), 6),
+    const X = i => 36.5 + i * 49, Y = i => 34 + i * 19, n = P.length - 1;   // centro de cada escalón, donde se apoya la bolita
+    return cel(P.map((p, i) => { const x = 14 + i * 49, y = 40 + i * 19; return R(x, y, 45, 200 - y, 5, '#1D2656', st(p[2], 1.6) + ' data-papel="#EEF3FF"') + M(X(i), y + 24, p[0], 18, p[2]) + M(X(i), 191, p[1], 18, BL); }).join('') +
+      P.slice(1).map((p, i) => D(`M${X(i)} ${Y(i)}q30 -26 49 19`, 0, GR, 1.5, ' stroke-dasharray="3 3"') + t(X(i) + 36, Y(i) - 10, '÷ 2', 11.5, BL, 'start')).join('') +
+      salta(`M${X(0)} ${Y(0)}` + 'q30 -26 49 19'.repeat(n), n),
       'Escalera de potencias de dos: 8, 4, 2, 1, un medio y un cuarto; en cada escalón se divide entre dos', 316, 208);
   };
 
@@ -55,7 +67,7 @@
   // Balanza: si las bases son iguales, los exponentes también
   LAM.algbalanza = () => {
     const pl = (x, e, c) => D(`M${x} 62L${x - 34} 112M${x} 62L${x + 34} 112`, 0, GR, 1.4) + D(`M${x - 42} 112h84q-8 18 -42 18t-42 -18Z`, '#3A4A8C', '#7F8FCB', 1.6) + R(x - 26, 74, 52, 38, 7, c) + M(x, 101, e, 25, OS);
-    return cel(D('M150 48V164', 0, '#7F8FCB', 5) + D('M112 170h76', 0, '#7F8FCB', 7, ' stroke-linecap="round"') + `<g>${D('M70 62H230', 0, '#C9D3F5', 4, ' stroke-linecap="round"') + pl(70, '2^{x}', CE) + pl(230, '2^{5}', CE)}<animateTransform attributeName="transform" type="rotate" values="0 150 62;2.5 150 62;0 150 62;-2.5 150 62;0 150 62" dur="6s" repeatCount="indefinite"/></g>` + C(150, 62, 7, AM) + t(150, 28, 'igual base: compara los exponentes', 12.5, BL) + M(230, 164, 'x = 5', 21, VE),
+    return cel(D('M150 48V164', 0, '#7F8FCB', 5) + D('M112 170h76', 0, '#7F8FCB', 7, ' stroke-linecap="round"') + `<g>${D('M70 62H230', 0, '#C9D3F5', 4, ' stroke-linecap="round"')}<g>${pl(70, '2^{x}', CE)}${mece(70, 62, -1)}</g><g>${pl(230, '2^{5}', CE)}${mece(230, 62, -1)}</g>${mece(150, 62, 1)}</g>` + C(150, 62, 7, AM) + t(150, 28, 'igual base: compara los exponentes', 12.5, BL) + M(230, 164, 'x = 5', 21, VE),
       'Balanza en equilibrio con dos a la x y dos a la cinco: equis vale cinco', 300, 184);
   };
 
