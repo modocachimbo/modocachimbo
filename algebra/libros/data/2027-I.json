@@ -2495,9 +2495,10 @@
   {
     "num": "10",
     "name": "Funciones",
+    "teoria": "alg-funciones",
     "questions": [
       {
-        "text": "Dado el conjunto $T = \\{1; 2; 4; 6; 7; 8; 12; 19\\}$ y las funciones\n$f = \\{(8; 5), (6; 19), (8; m + 3), (7; n), (12; p + 5), (12; 6)\\}$\n$g = \\{(x; y) \\in T \\times T / y = px^2 + kx + n\\}$\nde modo que $f(8) = g(1)$, $f(6) = g(2)$, calcule el valor de:\n$L = m + n + p + k$.",
+        "text": "Dado el conjunto $T = \\{1; 2; 4; 5; 6; 7; 8; 12; 19\\}$ y las funciones\n$f = \\{(8; 5), (6; 19), (8; m + 3), (7; n), (12; p + 5), (12; 6)\\}$\n$g = \\{(x; y) \\in T \\times T / y = px^2 + kx + n\\}$\nde modo que $f(8) = g(1)$, $f(6) = g(2)$, calcule el valor de:\n$L = m + n + p + k$.",
         "topic": "Álgebra · Funciones",
         "options": [
           {
@@ -2514,7 +2515,7 @@
           },
           {
             "letter": "D",
-            "text": "12"
+            "text": "10"
           },
           {
             "letter": "E",
@@ -2524,7 +2525,7 @@
         "correct": 2
       },
       {
-        "text": "La edad de Roberto es \"$J$\" años, donde: $J = 1 + 3a + 15b + 45ab$ y $\\langle a; b \\rangle$ es el rango de la función: $f: \\mathbb{R} \\rightarrow \\mathbb{R}$, definida por:\n$f(x) = \\frac{4x^2 - 4x + 9}{12x^2 - 12x + 8}$\n¿Qué edad tendrá Roberto dentro de 4 años?",
+        "text": "La edad de Roberto es \"$J$\" años, donde: $J = 1 + 3a + 15b + 45ab$ y $\\langle a; b]$ es el rango de la función: $f: \\mathbb{R} \\rightarrow \\mathbb{R}$, definida por:\n$f(x) = \\frac{4x^2 - 4x + 9}{12x^2 - 12x + 8}$\n¿Qué edad tendrá Roberto dentro de 4 años?",
         "topic": "Álgebra · Funciones",
         "options": [
           {
@@ -2575,10 +2576,10 @@
             "text": "$\\langle 0; 90 ]$"
           }
         ],
-        "correct": 4
+        "correct": 3
       },
       {
-        "text": "En la figura, se muestra la gráfica de la función $f$ definida por:\n$f(x) = a + \\sqrt{x - b}$; $\\{a; b\\} \\subset \\mathbb{Z}$.\nCalcule el valor de $L = \\frac{a + 2b + 3k}{f(5) \\cdot (1 - \\sqrt{6})}$\n[GRÁFICO: función]\nf: y = 3 * raiz((x - 3) / 5) + 3 [3; 11]\nx: -1, 12\ny: -1, 8\nmarcas x: 3, 8\nmarcas y: 3, k=6\npuntos: (3; 3), (8; 6)\ncuadrícula: no\nguías: sí\n[/GRÁFICO]",
+        "text": "En la figura, se muestra la gráfica de la función $f$ definida por:\n$f(x) = a + \\sqrt{x + b}$; $\\{a; b\\} \\subset \\mathbb{Z}$.\nCalcule el valor de $L = \\frac{a + 2b + 3k}{f(5) \\cdot (1 - \\sqrt{6})}$\n[GRÁFICO: función]\nf: y = raiz(x + 1) + 1 [-1; 9]\nx: -2, 9\ny: -1, 6\nmarcas x: -1, 8\nmarcas y: 1, k=4\npuntos: (-1; 1), (8; 4)\ncuadrícula: no\nguías: sí\n[/GRÁFICO]",
         "topic": "Álgebra · Funciones",
         "options": [
           {
@@ -2605,7 +2606,7 @@
         "correct": 1
       },
       {
-        "text": "En un examen de Estadística Inferencial, se presentaron \"$m$\" estudiantes y desaprobaron \"$d$\" estudiantes. Determinar el número de estudiantes que aprobaron dicho examen, si \"$m$\" representa la suma de los elementos del $Ran(f)$ y \"$d$\" representa la suma de los dos mayores elementos enteros del $Ran(f)$, siendo la función \"$f$\", definida por la regla:\n$f(x) = \\frac{9x^2 - 6}{x^2 + 4}$",
+        "text": "En un examen de Estadística Inferencial, se presentaron \"$m$\" estudiantes y desaprobaron \"$d$\" estudiantes. Determinar el número de estudiantes que aprobaron dicho examen, si \"$m$\" representa la suma de los elementos enteros del $Ran(f)$ y \"$d$\" representa la suma de los dos mayores elementos enteros del $Ran(f)$, siendo la función \"$f$\", definida por la regla:\n$f(x) = \\frac{9x^2 - 6}{x^2 + 4}$",
         "topic": "Álgebra · Funciones",
         "options": [
           {
@@ -2713,7 +2714,7 @@
         "correct": 2
       },
       {
-        "text": "El administrador de una distribuidora de artículos de limpieza ha registrado los ingresos (en cientos de soles) obtenidos durante cada uno de los primeros \"$m$\" días de esta semana y observa que dicho ingreso es la imagen de \"$m$\" bajo la función \"$f$\" definida por\n$f(x) = \\frac{\\sqrt{x^2 - 2x - 3}}{(x - 2) \\sqrt{\\lvert x \\rvert - 1}} + 5x$\nSi \"$m$\" es el elemento entero del $Dom(f)$, ¿a cuánto asciende el total del ingreso obtenido por la distribuidora al cabo de estos primeros \"$m$\" días de la semana en curso?",
+        "text": "El administrador de una distribuidora de artículos de limpieza ha registrado los ingresos (en cientos de soles) obtenidos durante cada uno de los primeros \"$m$\" días de esta semana y observa que dicho ingreso es la imagen de \"$m$\" bajo la función \"$f$\" definida por\n$f(x) = \\frac{\\sqrt{x^2 - 2x - 3}}{(x - 2) \\sqrt{\\lvert x \\rvert - 1}} + 5x$\nSi \"$m$\" es el menor elemento entero positivo del $Dom(f)$, ¿a cuánto asciende el total del ingreso obtenido por la distribuidora al cabo de estos primeros \"$m$\" días de la semana en curso?",
         "topic": "Álgebra · Funciones",
         "options": [
           {
@@ -2745,23 +2746,23 @@
         "options": [
           {
             "letter": "A",
-            "text": "Ganará 600 soles"
+            "text": "Ganará 600 mil soles"
           },
           {
             "letter": "B",
-            "text": "Perderá 500 soles"
+            "text": "Perderá 500 mil soles"
           },
           {
             "letter": "C",
-            "text": "Perderá 600 soles"
+            "text": "Perderá 600 mil soles"
           },
           {
             "letter": "D",
-            "text": "Ganará 500 soles"
+            "text": "Ganará 500 mil soles"
           },
           {
             "letter": "E",
-            "text": "Perderá 400 soles"
+            "text": "Perderá 400 mil soles"
           }
         ],
         "correct": 2
