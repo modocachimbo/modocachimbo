@@ -556,6 +556,7 @@
   {
     "num": "03",
     "name": "Productos Notables",
+    "teoria": "alg-productos-notables",
     "questions": [
       {
         "text": "Periódicamente Isabel y Rebeca reciben de propina una misma cantidad, los cuales son $(a+b)$ y $24-c$ soles. Si Isabel decide ahorrar $(b-10)(a-9)$ soles mensualmente ¿En cuántos meses podrá ahorrar un total de $(a-9)^3+(b-10)^3+(c-5)^3$ soles?",
@@ -747,7 +748,7 @@
         "correct": 4
       },
       {
-        "text": "Sea $M=\\dfrac{(c-b)^3+b^3-a^3}{(b-c)ab}$ tal que $\\dfrac{a-2b+c}{3a-2b-c}=1$. Si $M$ representa el número de docenas de polos de la selección peruana que Aurora ha vendido el día de hoy al precio de $(\\dfrac{c}{a}+1)(\\dfrac{c}{a}+4)$ soles cada polo, halle el ingreso obtenido por Aurora en la venta de hoy.",
+        "text": "Sea $M=\\dfrac{(c-b)^3+b^3-a^3}{(b-c)ab}$ tal que $\\dfrac{a-2b+c}{3a-2b-c}=1$. Si $M$ representa el número de docenas de polos de la selección peruana que Aurora ha vendido el día de hoy al precio de $\\left(\\dfrac{c}{a}+4\\right)^2$ soles cada polo, halle el ingreso obtenido por Aurora en la venta de hoy.",
         "topic": "Álgebra · Productos Notables",
         "options": [
           {
