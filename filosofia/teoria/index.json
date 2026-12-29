@@ -1,0 +1,62 @@
+[
+  {
+    "codigo": "fil-introduccion",
+    "titulo": "Introducción a la filosofía",
+    "partes": 8,
+    "actualizado": "2026-12-29T03:04:17.076Z"
+  },
+  {
+    "codigo": "fil-cosmologica",
+    "titulo": "Filosofía cosmológica",
+    "partes": 8,
+    "actualizado": "2026-12-29T03:04:17.354Z"
+  },
+  {
+    "codigo": "fil-contemporanea",
+    "titulo": "Filosofía Contemporánea",
+    "partes": 8,
+    "actualizado": "2026-12-29T03:04:18.767Z"
+  },
+  {
+    "codigo": "fil-gnoseologia",
+    "titulo": "Gnoseología",
+    "partes": 8,
+    "actualizado": "2026-12-29T03:04:19.676Z"
+  },
+  {
+    "codigo": "fil-antropologica-ontologica",
+    "titulo": "Filosofía Antropológica - Ontológica",
+    "partes": 8,
+    "actualizado": "2026-12-29T03:04:17.641Z"
+  },
+  {
+    "codigo": "fil-helenistica",
+    "titulo": "Filosofía Helenística",
+    "partes": 8,
+    "actualizado": "2026-12-29T03:04:17.918Z"
+  },
+  {
+    "codigo": "fil-medieval",
+    "titulo": "Filosofía Medieval",
+    "partes": 8,
+    "actualizado": "2026-12-29T03:04:31.897Z"
+  },
+  {
+    "codigo": "fil-moderna",
+    "titulo": "Filosofía Moderna",
+    "partes": 8,
+    "actualizado": "2026-12-29T03:04:18.475Z"
+  },
+  {
+    "codigo": "fil-peruana",
+    "titulo": "Filosofía Peruana",
+    "partes": 8,
+    "actualizado": "2026-12-29T04:10:09.349Z"
+  },
+  {
+    "codigo": "fil-antropologia",
+    "titulo": "Antropología Filosófica",
+    "partes": 8,
+    "actualizado": "2026-12-29T03:04:19.364Z"
+  }
+]
