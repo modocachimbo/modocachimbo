@@ -16,7 +16,7 @@ POR QUÉ: explicación que se muestra al final de la parte
   Foto del autor opcional: FOTO: assets/img/<curso>/autores/x.webp | crédito
 [FÓRMULA] $E = \rho g V$   → debajo, una por línea: $símbolo$ | qué es | unidad  (tabla «Donde»); una línea sin | es la nota.
   Título propio: [FÓRMULA: Empuje] $…$ · Más fórmulas del mismo grupo: otra línea que empiece con $…$, con « > cuándo se usa» si hace falta
-  Formación y formulación en dos mitades: debajo de la fórmula, la línea `ASPA: E n+ O 2-` (símbolo y carga de cada uno); el producto se arma solo
+  Formación y formulación en dos mitades: debajo de la fórmula, la línea `ASPA: E n+ O 2-` (símbolo y carga de cada uno); el producto se arma solo. Con `_` en el nombre (`ASPA: M x+ ion_del_hidrácido y-`) sale la forma práctica
   Color por letra (igual en la fórmula y en «Donde»): \va{F} \vb{m} \vc{a} … hasta \vf · Química: $\ce{2H2 + O2 -> 2H2O}$ (mhchem) · Valor absoluto: \lvert x \rvert (el | separa columnas)
 [TARJETAS] Título          → una por línea: Nombre | detalle
 [ÁRBOL] Raíz               → una rama por línea: Nombre | detalle
