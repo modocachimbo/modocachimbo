@@ -245,13 +245,15 @@
     FeOH: ['Fe', '3+', 'OH', '1−', '1', '3', `Fe(OH)[${AM}|_3]`, 'hidróxido férrico', 170],
     AlSO: ['Al', '3+', 'SO_4', '2−', '2', '3', `Al[${CE}|_2](SO_4)[${AM}|_3]`, 'sulfato de aluminio', 186]
   };
+  // En una sola fila, como «Ejemplo visual»
   LAM.ejaspa = a => {
-    const q = ASP[a] || ASP.FeO, g = q[2].length > 1, gx = g ? 236 : 230, w = q[2] === 'SO_4' ? 34 : g ? 28 : 15;
-    return cel(fo(92, 76, q[0], 42, VI) + fo(gx, 76, q[2], g ? 38 : 42, '#FF9A90') +
-      capa(1, T(134, 36, q[1], 23, AM) + T(gx + w + 18, 36, q[3], 23, CE)) +
-      capa(2, D(`M140 46C156 104 ${gx - 60} 82 ${gx + w + 2} 100M${gx + w + 20} 46C${gx + w + 32} 116 190 84 136 100`, 0, '#8FA3D9', 2.6, ' stroke-dasharray="5 5"') + sm(T(gx + w + 14, 108, q[5], 24, AM) + T(126, 108, q[4], 24, CE), '1;.45;1', 1.6)) +
-      capa(3, meF(160, 116, 160, 134, '#8FA3D9', 3.4) + fo(160, 172, q[6], 38)) +
-      capa(4, past(160, 211, q[7], q[8], 17)), 'Regla del aspa', 320, 236);
+    const q = ASP[a] || ASP.FeO, g = q[2].length > 1, V = '#3DDC6A', gx = g ? 204 : 186, w = q[2] === 'SO_4' ? 36 : g ? 28 : 15, cx = gx + w + 23, so = q[2] === 'SO_4', fx = so ? 386 : g ? 372 : 350;
+    const c1 = `M100 62C112 98 160 116 ${gx + 20} 98`, c2 = `M${cx - 12} 38C${cx - 48} 4 112 14 84 92`, nu = (x, t, c) => E(x, 46, 17, 12, 'none', st(V, 1.6)) + T(x, 51, t, 15, c);
+    return cel(fo(58, 86, q[0], 40, VI) + T(146, 84, '+', 28, '#fff') + fo(gx, 86, q[2], g ? 36 : 40, '#FF9A90') +
+      capa(1, nu(98, q[1], AM) + nu(cx, q[3], CE)) +
+      capa(2, D(c1, 0, V, 1.8, ' stroke-dasharray="5 5"') + D(`M${gx + 10} 95L${gx + 21} 98L${gx + 13} 106`, 0, V, 1.8) + D(c2, 0, V, 1.8, ' stroke-dasharray="5 5"') + D('M81 81L83 93L92 85', 0, V, 1.8) + meFl(c1, T(0, 5, q[5], 17, AM), 3) + meFl(c2, T(0, 5, q[4], 17, CE), 3)) +
+      capa(3, meF(cx + 24, 74, cx + 46, 74, '#8FA3D9', 3) + fo(fx, 86, q[6], so ? 30 : g ? 34 : 40)) +
+      capa(4, past(fx, 124, q[7], q[8], 15)), 'Regla del aspa', so ? 488 : g ? 462 : 448, 146);
   };
 
   LAM.ejestado = a => {
