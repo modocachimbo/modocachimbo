@@ -205,7 +205,7 @@
   function armar(doc, op, info, R, M, A) {
     var Z = M.z, W = (AW - 2 * M.lado) / Z, HH = (AH - 134) / Z, G = 10, d = A.d;
     var temas = [];   // un tema de la web puede traer 2 o 3 (Glúcidos y Lípidos): van todos seguidos, cada uno con su franja
-    doc.partes.forEach(function (p, i) { var u = temas[temas.length - 1]; if (!u || u.ti !== (p.ti || 0)) temas.push(u = { ti: p.ti || 0, nombre: p.tema || doc.titulo, partes: [] }); p.n = i + 1; u.partes.push(p); });
+    doc.partes.forEach(function (p, i) { var u = temas[temas.length - 1]; if (!u || u.ti !== (p.ti || 0)) temas.push(u = { ti: p.ti || 0, co: p.tc != null ? p.tc : temas.length, nombre: p.tema || doc.titulo, partes: [] }); p.n = i + 1; u.partes.push(p); });
     var varios = temas.length > 1, COL = ['#16A82B', '#C2570C', '#0A6EB4', '#C2256B', '#7B3FBF'];
     function lista(ps) { return ps.map(function (p) { return '<li><i>' + p.n + '</i><span>' + esc(p.titulo) + '</span></li>'; }).join(''); }
     var hojas = [], regalo = !!op.regalo, ca = AREA[doc.area] || '#16A82B', marca = esc(regalo ? 'modocachimbo.com' : info.apodo + ' · ' + info.email) + '          ';
@@ -271,7 +271,7 @@
     var conReto = '', codigo = qr(doc.url), conPortada = +op.modelo !== 3, n = doc.partes.length, piezas = [];
     doc.partes.forEach(function (p) {
       var k = temas.findIndex(function (t) { return t.partes[0] === p; });
-      if (varios && k >= 0) piezas.push({ alto: {}, todo: true, pega: true, tema: temas[k].nombre, e: pieza('<div class="tema" style="--tc:' + COL[k % COL.length] + '"><small>TEMA ' + (k + 1) + ' DE ' + temas.length + '</small><b>' + esc(temas[k].nombre) + '</b></div>') });
+      if (varios && k >= 0) piezas.push({ alto: {}, todo: true, pega: true, tema: temas[k].nombre, e: pieza('<div class="tema" style="--tc:' + COL[temas[k].co % COL.length] + '"><small>TEMA ' + (k + 1) + ' DE ' + temas.length + '</small><b>' + esc(temas[k].nombre) + '</b></div>') });
       if (!p.bloques.length) return;
       piezas.push({ alto: {}, todo: true, pega: true, e: pieza('<div class="tit"><i>' + p.n + '</i><div><small>PARTE ' + p.n + ' DE ' + n + '</small><b>' + esc(p.titulo) + '</b></div></div>') });
       p.bloques.forEach(function (u, i) { piezas.push({ alto: {}, parte: i === p.bloques.length - 1 ? p.n - 1 : null, todo: ANCHO.test(u), e: pieza(u) }); });
@@ -295,7 +295,7 @@
     if (conPortada) {
       var tl = doc.titulo.length, hay = portadas(doc), cual = hay.indexOf(+op.portada) >= 0 ? +op.portada : hay[0], ph, tit = esc(doc.titulo).replace(/ (y|e|de) /g, ' $1&nbsp;');   // la «y» no se queda sola al final del renglón
       var pie = '<div class="fr"><p>Nombre: <u></u></p><div>Practica este tema<small>modocachimbo.com</small></div>' + codigo + '</div>' + wm;
-      var indice = '<div class="temas' + (varios ? temas.length > 2 ? ' t3' : '' : ' uno') + '" style="grid-template-columns:repeat(' + Math.min(3, temas.length) + ',1fr)">' + temas.map(function (t, k) { return '<div style="--tc:' + (varios ? COL[k % COL.length] : ca) + '">' + (varios ? '<b>' + esc(t.nombre) + '</b>' : '') + '<ol' + (!varios && n > (cual === 2 ? 4 : 7) ? ' class="dos"' : '') + '>' + lista(t.partes) + '</ol></div>'; }).join('') + '</div>';
+      var indice = '<div class="temas' + (varios ? temas.length > 2 ? ' t3' : '' : ' uno') + '" style="grid-template-columns:repeat(' + Math.min(3, temas.length) + ',1fr)">' + temas.map(function (t, k) { return '<div style="--tc:' + (varios ? COL[t.co % COL.length] : ca) + '">' + (varios ? '<b>' + esc(t.nombre) + '</b>' : '') + '<ol' + (!varios && n > (cual === 2 ? 4 : 7) ? ' class="dos"' : '') + '>' + lista(t.partes) + '</ol></div>'; }).join('') + '</div>';
       if (cual === 2) {
         var ms = murales(doc);
         ph = nueva(' port mu', '<div class="mur' + (ms.length < 5 ? ' m4' : '') + '">' + ms.map(function (l, k) { return '<div class="t" style="grid-area:' + 'abcde'[k] + '">' + recorte(l) + '</div>'; }).join('') + '</div>' +
@@ -305,7 +305,7 @@
         var tres = temas.length > 2, cor = tres ? [[0, 0], [360, 300], [660, 600], [920, 920]] : [[0, 0], [570, 304], [920, 920]];
         var L3 = laminasDe(doc), fr = '', tx = '';
         temas.forEach(function (t, k) {
-          var a = cor[k], b = cor[k + 1], f = k ? 11 : 0, c = COL[k % COL.length], nl = t.nombre.length, der = !tres && k === 1, ls = (L3.filter(function (u) { return u.ti === t.ti; })[0] || { l: [] }).l;
+          var a = cor[k], b = cor[k + 1], f = k ? 11 : 0, c = COL[t.co % COL.length], nl = t.nombre.length, der = !tres && k === 1, ls = (L3.filter(function (u) { return u.ti === t.ti; })[0] || { l: [] }).l;
           var l = ls.filter(function (x) { return FOCO[x.k][1]; })[0] || ls[0], tam = nl > 18 ? 40 : nl > 10 ? 60 : tres ? 66 : 100, y0 = tres ? [146, 402, 704][k] : [138, 592][k], y1 = y0 + (tres ? tam * 1.1 : 112);
           fr += '<div style="background:' + c + ';clip-path:polygon(0 ' + (a[0] + f) + 'px,742px ' + (a[1] + f) + 'px,742px ' + b[1] + 'px,0 ' + b[0] + 'px)"></div>';
           tx += '<h1 style="font-size:' + tam + 'px;line-height:1;top:' + y0 + 'px;' + (der ? 'left:auto;right:54px' : 'left:52px') + '">' + esc(t.nombre) + '</h1><ol style="--tc:' + c + ';top:' + y1 + 'px;' + (der ? 'right:44px;width:390px' : 'left:54px;width:' + (tres ? 480 : 390) + 'px') + '">' + lista(t.partes) + '</ol>';

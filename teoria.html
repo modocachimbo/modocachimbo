@@ -726,7 +726,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=139"></script>
+<script src="assets/teoria.js?v=140"></script>
 <script src="assets/teoria-laminas.js?v=70"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1359,7 +1359,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     // Los créditos de las fotos no salen en la teoría: están en creditos.html; el pie del PDF lleva ahí si una foto lo exige (CC BY)
     var cc = P.some(function (p) { return p.bloques.some(function (b) { return /CC BY/.test(b.credito || ''); }); });
     return { fotosCC: cc, practica: practica, reto: cortas[Math.floor(Math.random() * cortas.length)] || null, titulo: D.titulo, ref: CURSO + '/teoria/' + COD, url: url,
-      partes: P.map(function (p) { return { titulo: p.titulo, ti: p.ti || 0, tema: p.tema || '', bloques: unidades(Object.assign({}, p, { bloques: p.bloques.filter(function (b) { return ['caso', 'laboratorio'].indexOf(b.tipo) < 0; }) })).map(function (u) { return u.html; }) }; }) };
+      partes: P.map(function (p) { return { titulo: p.titulo, ti: p.ti || 0, tc: p.tc, tema: p.tema || '', bloques: unidades(Object.assign({}, p, { bloques: p.bloques.filter(function (b) { return ['caso', 'laboratorio'].indexOf(b.tipo) < 0; }) })).map(function (u) { return u.html; }) }; }) };
   }
 
   // ---------- Una parte ----------
@@ -1375,7 +1375,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     var leidas = av().fin ? P.length : Math.max(n + 1, a.vista || 0);
     H += '<nav class="pasos" aria-label="Partes de la teoría">' + P.map(function (x, k) {
       var ya = k < leidas;
-      return '<button data-ir="' + k + '"' + (k === n ? ' class="aq" aria-current="step"' : '') + (ya ? '' : ' disabled') + ' aria-label="Parte ' + (k + 1) + ': ' + esc(x.titulo) + '" style="--tc:' + TC[(x.ti || 0) % TC.length] + '"><i class="' + (ya ? 'on' : '') + '"></i><span aria-hidden="true"><b>Parte ' + (k + 1) + '</b>' + esc(x.titulo) + '</span></button>';
+      return '<button data-ir="' + k + '"' + (k === n ? ' class="aq" aria-current="step"' : '') + (ya ? '' : ' disabled') + ' aria-label="Parte ' + (k + 1) + ': ' + esc(x.titulo) + '" style="--tc:' + TC[(x.tc != null ? x.tc : x.ti || 0) % TC.length] + '"><i class="' + (ya ? 'on' : '') + '"></i><span aria-hidden="true"><b>Parte ' + (k + 1) + '</b>' + esc(x.titulo) + '</span></button>';
     }).join('') + '</nav>';
     // El tema va junto a «Parte N de M»; al empezar un tema, su nombre es el título (y debajo, el de la parte si dice otra cosa); después, el subtítulo de cada parte
     var tema = p.tema || D.titulo, empieza = !n || (P[n - 1].ti || 0) !== (p.ti || 0), sub = '';
@@ -1383,7 +1383,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       sub = p.titulo.toLowerCase().indexOf(tema.toLowerCase() + ':') === 0 ? p.titulo.slice(tema.length + 1).trim() : p.titulo;
       sub = sub.toLowerCase() === tema.toLowerCase() ? '' : sub.charAt(0).toUpperCase() + sub.slice(1);
     }
-    H += '<h2 class="disp lec" style="--tc:' + TC[(p.ti || 0) % TC.length] + '"><small><span class="tema">' + esc(tema) + '</span> · <span class="np">Parte ' + (n + 1) + ' de ' + P.length + '</span></small>' + esc(empieza ? tema : p.titulo) + (sub ? '<em class="lec-s">' + esc(sub) + '</em>' : '') + '</h2>';
+    H += '<h2 class="disp lec" style="--tc:' + TC[(p.tc != null ? p.tc : p.ti || 0) % TC.length] + '"><small><span class="tema">' + esc(tema) + '</span> · <span class="np">Parte ' + (n + 1) + ' de ' + P.length + '</span></small>' + esc(empieza ? tema : p.titulo) + (sub ? '<em class="lec-s">' + esc(sub) + '</em>' : '') + '</h2>';
     // Como en el Ordinario: primero la lección; en PC «Ojo» y «¿Sabías que?» a la derecha
     // y, después de la lección, las preguntas (la de la lección y los «¿Entendiste?»).
     var uni = unidades(p);
@@ -1676,6 +1676,6 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=37" defer></script>
+<script src="assets/descarga-pdf.js?v=38" defer></script>
 </body>
 </html>
