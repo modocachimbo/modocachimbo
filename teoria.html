@@ -672,7 +672,7 @@ html[data-modo="claro"] .ops li{background:#fff;border-color:#CFE6F7;color:#1332
 .leyes{display:grid;gap:10px;margin-top:4px;grid-template-columns:minmax(0,1fr)}@media(min-width:600px){.leyes.l2,.leyes.l3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:900px){.leyes.l3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ley{display:flex;flex-direction:column;min-width:0;border:2px solid color-mix(in srgb,var(--c) 55%,transparent);border-top:5px solid var(--c);border-radius:16px;overflow:hidden;background:var(--s2)}
 .ley h4{display:flex;align-items:center;gap:8px;margin:0;padding:9px 12px 0;font:900 14.5px/1.25 Nunito;color:var(--t)}.ley h4 i{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#10142A;font:1000 12.5px Nunito;font-style:normal}
-.ley-f{flex:1;display:grid;place-items:center;padding:12px 10px;min-height:62px;color:#fff}.ley-f .katex{font-size:1.32em}.ley .katex,.mt .katex{white-space:nowrap}.mt .t3m td{line-height:1.5}.mt .blk .ejr-p b{padding-top:3px}
+.ley-f{flex:1;display:grid;place-items:center;padding:12px 10px;min-height:62px;color:#fff}.ley-f .katex{font-size:1.32em}.ley .katex,.mt .katex,.t3m .katex{white-space:nowrap}.mt .t3m td{line-height:1.5}.mt .blk .ejr-p b{padding-top:3px}
 /* Exponentes más grandes: el primero de .7 a .77 y el exponente de un exponente de .5 a .64 de la letra */
 .mt .katex .msupsub .sizing.reset-size6.size3{font-size:.77em}.mt .katex .msupsub .sizing.reset-size3.size1{font-size:.83em}.mt .katex .msupsub .sizing.reset-size6.size1{font-size:.64em}
 .mt [class*="va-"]{color:inherit!important}
@@ -1494,7 +1494,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     }); });
   }
   function opcKatex(salida) {
-    var mate = /^(algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO), m = {}; (mate ? 'abcdefghijkl' : 'abcdef').split('').forEach(function (l) { m['\\v' + l] = conFQ() && !mate ? '#1' : '\\htmlClass{va-' + l + '}{#1}'; if (mate) m['\\v' + l.toUpperCase()] = '\\htmlClass{va-' + l + ' va-z}{#1}'; });   // Química y Ciencias Sociales: fórmulas de un solo color, el del modo
+    var mate = /^(algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO), m = {}; (mate ? 'abcdefghijkl' : 'abcdef').split('').forEach(function (l) { m['\\v' + l] = conFQ() && !mate ? '#1' : mate && salida ? '{#1}' : '\\htmlClass{va-' + l + '}{#1}'; if (mate) m['\\v' + l.toUpperCase()] = salida ? '{#1}' : '\\htmlClass{va-' + l + ' va-z}{#1}'; });   // Química y Ciencias Sociales: fórmulas de un solo color, el del modo; Matemática también en el PDF (salida)
     // Matemática: la fracción de un exponente se lee del tamaño de cualquier otro exponente, no a la mitad
     if (mate) m['\\frac'] = '\\mathchoice{\\dfrac{#1}{#2}}{\\tfrac{#1}{#2}}{\\tfrac{#1}{#2}}{\\tfrac{#1}{#2}}';
     return { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, strict: false, macros: m, output: salida || 'htmlAndMathml',
@@ -1517,7 +1517,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   function cabeKatex(el) {
     var L = [];
     el.querySelectorAll('.katex').forEach(function (k) {
-      var c = k.closest('.fo:not(.va)') ? k.closest('.formula') : k.closest('.ley-f') || k.parentElement, w = 0, una = k.closest('.fo,.ley-f,.ley-e,.katex-display,.mt');   // en .fo y en Matemática la ecuación va en una sola línea: baja el texto, no ella
+      var c = k.closest('.fo:not(.va)') ? k.closest('.formula') : k.closest('.ley-f') || k.parentElement, w = 0, una = k.closest('.fo,.ley-f,.ley-e,.katex-display,.mt,.t3m');   // en .fo y en Matemática la ecuación va en una sola línea: baja el texto, no ella
       while (c && c !== el && /^(inline|contents)/.test(getComputedStyle(c).display)) c = c.parentElement;
       k.style.fontSize = '';
       k.querySelectorAll('.base').forEach(function (b) { var a = b.scrollWidth || b.getBoundingClientRect().width; w = una ? w + a : Math.max(w, a); });
@@ -1759,6 +1759,6 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 })();
 </script>
 <script src="assets/sonido.js"></script>
-<script src="assets/descarga-pdf.js?v=39" defer></script>
+<script src="assets/descarga-pdf.js?v=40" defer></script>
 </body>
 </html>
