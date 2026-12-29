@@ -835,6 +835,7 @@
   {
     "num": "04",
     "name": "Divisibilidad",
+    "teoria": "ari-divisibilidad",
     "questions": [
       {
         "text": "Un mayorista textil empaqueta lotes de prendas asignándoles códigos correlativos de tres cifras (desde el 100 hasta el 999). Para la campaña de invierno, el sistema clasifica las telas de lana usando códigos que sean múltiplos de 3; sin embargo, descarta los códigos que también sean múltiplos de 5 porque corresponden a saldos de algodón. ¿Cuántos códigos de tres cifras calificarán exclusivamente para las prendas de lana?",
