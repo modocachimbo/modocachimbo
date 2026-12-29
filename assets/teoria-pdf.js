@@ -232,7 +232,14 @@
     }
     function alto(e) { return e.getBoundingClientRect().height / Z; }
     function aire(e) { if (window.MCAireMarcas) MCAireMarcas(e); }   // separa los subrayados que quedan uno sobre otro (teoria.html)
-    function cabe(e) { if (window.MCKatex && MCKatex.cabe) MCKatex.cabe(e); }   // achica las ecuaciones que no entran en su caja (teoria.html)
+    function cabe(e) {
+      if (!window.MCKatex || !MCKatex.cabe) return;
+      MCKatex.cabe(e);
+      cada(e, '.fo.va', function (x) {   // dos fórmulas lado a lado que ni achicadas entran: una debajo de la otra
+        if (![].some.call(x.children, function (c) { var k = c.querySelector('.katex'), b = k && k.querySelectorAll('.base'); return b && b.length && b[b.length - 1].getBoundingClientRect().right > Math.min(c.getBoundingClientRect().right, x.getBoundingClientRect().right) - 4; })) return;
+        x.style.gridTemplateColumns = '1fr'; MCKatex.cabe(x);
+      });
+    }   // achica las ecuaciones que no entran en su caja (teoria.html)
     // Alto de una pieza a escala s; se mide una sola vez (medir es lo lento)
     function medir(p, s, todo, w) {
       var c = s.toFixed(2) + todo; if (p.alto[c]) return p.alto[c];
