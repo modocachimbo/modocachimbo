@@ -2668,7 +2668,7 @@
         "options": [
           {
             "letter": "A",
-            "text": "7-bromo-4-propil-6-vinildec-2-en-8-ino"
+            "text": "7-bromo-4-etil-6-vinildec-2-en-8-ino"
           },
           {
             "letter": "B",
@@ -2687,7 +2687,7 @@
             "text": "4-bromo-7-metil-6-vinildec-2-en-8-ino"
           }
         ],
-        "correct": 2
+        "correct": 0
       },
       {
         "text": "¿Cuál es el alqueno cuya combustión completa de $0{,}02\\text{ mol}$ produce $1{,}08\\text{ g}$ de agua?",
