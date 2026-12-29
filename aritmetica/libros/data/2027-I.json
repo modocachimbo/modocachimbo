@@ -281,9 +281,10 @@
   {
     "num": "02",
     "name": "Teoría de conjuntos",
+    "teoria": "ari-conjuntos",
     "questions": [
       {
-        "text": "La edad de Camila, en años, está determinada por el número cardinal del conjunto:\n$$\\left\\{\\frac{x^3-x}{x-2}\\;\\middle/\\; x\\in \\mathbb{Z} \\wedge -3 < x < 4\\right\\}$$\nCalcular cuántos años cumplirá Camila.",
+        "text": "La edad de Camila, en años, está determinada por el número cardinal del conjunto:\n$$\\left\\{\\frac{x^3-x}{x-2}\\;\\middle/\\; x\\in \\mathbb{Z} \\wedge -3 < x < 4 \\wedge x\\neq 2\\right\\}$$\nCalcular cuántos años cumplirá Camila.",
         "topic": "Aritmética · Teoría de conjuntos",
         "options": [
           {
