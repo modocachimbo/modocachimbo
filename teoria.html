@@ -726,7 +726,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=137"></script>
+<script src="assets/teoria.js?v=138"></script>
 <script src="assets/teoria-laminas.js?v=70"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1236,7 +1236,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     }
     if (b.tipo === 'formula') {
       var fos = b.formulas.map(function (x) { return '<div>' + tx(x.f.replace(/^\$([^$]+)\$$/, '$$$$$1$$$$')) + (x.d ? '<small>' + tx(x.d) + '</small>' : '') + '</div>'; }).join('');
-      if (b.aspa && fos) return '<div class="blk fq reac f2"><div>' + et(n, b.titulo || 'Formación') + '<div class="formula"><div class="fo' + (b.formulas.length > 1 ? ' va' : '') + '">' + fos + '</div></div></div><div>' + et('', 'Formulación' + (b.aspa[2] === 'O2' ? ' (forma práctica)' : '')) + '<div class="formula">' + aspaF(b.aspa) + '</div></div></div>';
+      if (b.aspa && fos) return '<div class="blk fq reac f2"><div>' + et(n, b.titulo || 'Formación') + '<div class="formula"><div class="fo' + (b.formulas.length > 1 ? ' va' : '') + '">' + fos + '</div></div></div><div>' + et('', 'Formulación' + (b.aspa[2] === 'O2' && /^2/.test(b.aspa[3]) ? ' (forma práctica)' : '')) + '<div class="formula">' + aspaF(b.aspa) + '</div></div></div>';
       if (b.aspa) fos = '<div>' + aspaF(b.aspa) + '</div>';
       return '<div class="blk' + (conFQ() ? ' fq' + (b.formulas.some(function (x) { return /->|rightarrow/.test(x.f); }) ? ' reac' : '') : '') + '">' + et(n, b.titulo || (b.formulas.length > 1 ? 'Fórmulas' : 'Fórmula')) + '<div class="formula"><div class="fo' + (b.formulas.length > 1 ? ' va' : '') + '">' + fos + '</div>' + (b.nota ? '<small>' + tx(b.nota) + '</small>' : '') + '</div>' +
         (b.donde.length ? '<div class="fo-d">' + b.donde.map(function (x) { return '<div><i>' + tx(x.s) + '</i><span>' + tx(x.q) + '</span>' + (x.u ? '<u>' + tx(x.u) + '</u>' : '') + '</div>'; }).join('') + '</div>' : '') + '</div>';
