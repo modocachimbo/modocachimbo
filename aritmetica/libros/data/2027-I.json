@@ -2497,6 +2497,7 @@
   {
     "num": "10",
     "name": "Regla de Tanto por Cuanto e interés",
+    "teoria": "ari-porcentajes",
     "questions": [
       {
         "text": "En una conferencia, con respecto al número de personas que hay, se sabe que el $65\\%$ de las personas son varones, además el $40\\%$ de los varones y el $40\\%$ de las mujeres usan anteojos. Si $180$ personas no usan anteojos, determine la cantidad de personas que hay en dicha conferencia.",
