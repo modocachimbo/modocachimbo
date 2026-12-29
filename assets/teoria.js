@@ -176,6 +176,7 @@
     'qui-gases': { v: 5, n: ['gaestado', 'gatres', 'gaprop', 'gavar', 'gakelvin', 'gabaro', 'gareal', 'gaenerg', 'ganemo', 'gacn', 'gaavog', 'gageneral', 'gaboyle', 'gacharles', 'gagay', 'ganemley', 'gaboyus', 'gachaus', 'gagayus', 'gamezcla', 'gaaire', 'gadalton', 'gagraham'], f: ['ejgas', 'ejmezcla'] },
     'qui-reacciones': { v: 1, n: ['evidencias', 'tiposreac', 'perfilreac', 'catalizador', 'redoxflujo', 'escalared'] },
     'alg-exponentes': { v: 2, n: ['algpartes', 'algraizpartes'], f: ['algescalera', 'algcadena', 'algcubo', 'algbloques', 'algdentro', 'algbalanza', 'algespejo', 'ejalgtorre', 'ejalgradical', 'ejalgbacter'] },
+    'alg-polinomios': { v: 1, n: ['polpartes'], f: ['polfichas', 'polrect', 'polgrados', 'polmaquina', 'polcadena', 'polescalon', 'polparejas', 'ejpolpelota'] },
     'qui-estequiometria': { v: 1, n: ['puentemol', 'molejemplos', 'composicion', 'balanzamasa', 'sanguche'] },
     'qui-soluciones': { v: 1, n: ['disolucion', 'saturacion', 'solubil', 'dilucionm', 'titulacion', 'escalaph'] },
     'qui-organica': { v: 1, n: ['carbonoprop', 'alotropos', 'tiposcarb', 'nombrecad', 'aromaticos', 'funcionesorg', 'isomeros', 'torrepetro'] },
