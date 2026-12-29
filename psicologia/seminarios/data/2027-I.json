@@ -713,7 +713,7 @@
         "correct": 3
       },
       {
-        "text": "Un bombero experimentado le aconseja a un bombero novato, que en un incendio debe cambiar de procedimiento cuando el fuego, pase a tener una tonalidad azulada, como la que hay en la hornilla de una cocina común. La escuela psicológica que permite explicar mejor este ejemplo es la",
+        "text": "Un investigador pide a sus participantes que observen una manzana y describan por separado cada sensación elemental que experimentan: color, brillo, forma y textura. Con esas descripciones busca descomponer la conciencia en sus elementos más simples. La escuela psicológica que orienta su trabajo es la",
         "topic": "Psicología · SEMINARIO II",
         "options": [
           {
@@ -722,11 +722,11 @@
           },
           {
             "letter": "B",
-            "text": "gestáltica."
+            "text": "estructuralista."
           },
           {
             "letter": "C",
-            "text": "cognitivista."
+            "text": "funcionalista."
           },
           {
             "letter": "D",
@@ -734,7 +734,7 @@
           },
           {
             "letter": "E",
-            "text": "estructuralista."
+            "text": "conductista."
           }
         ],
         "correct": 1
@@ -836,28 +836,28 @@
         "correct": 3
       },
       {
-        "text": "La mamá de Mayra nota que su hija está dibujando un sol y muchos árboles que tienen caritas tristes. Al preguntarle al respecto, la niña explica que «el sol está triste porque el árbol está triste y si el árbol está triste yo le dibujo carita triste». Acorde al desarrollo cognoscitivo, respectivamente se están ilustrando los conceptos de",
+        "text": "Mayra, de 4 años, tropieza con una silla y le grita: «¡Silla mala, me golpeaste a propósito!». Luego, mientras habla por teléfono con su abuela, le muestra su rodilla y le pregunta: «¿Ves dónde me duele?», convencida de que ella también puede verla. Según Piaget, estos hechos ilustran, respectivamente,",
         "topic": "Psicología · SEMINARIO II",
         "options": [
           {
             "letter": "A",
-            "text": "pensamiento egocéntrico y animismo."
+            "text": "el animismo y el egocentrismo."
           },
           {
             "letter": "B",
-            "text": "pensamiento sincrético y animismo."
+            "text": "el egocentrismo y el animismo."
           },
           {
             "letter": "C",
-            "text": "pensamiento egocéntrico y sincrético."
+            "text": "el artificialismo y la reversibilidad."
           },
           {
             "letter": "D",
-            "text": "animismo y pensamiento sincrético."
+            "text": "la conservación y el egocentrismo."
           },
           {
             "letter": "E",
-            "text": "animismo y lateralidad."
+            "text": "el animismo y la permanencia del objeto."
           }
         ],
         "correct": 0
