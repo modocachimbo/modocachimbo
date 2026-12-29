@@ -675,6 +675,11 @@ html[data-modo="claro"] .ops li{background:#fff;border-color:#CFE6F7;color:#1332
 .ley-f{flex:1;display:grid;place-items:center;padding:12px 10px;min-height:62px;color:#fff}.ley-f .katex{font-size:1.32em}.ley .katex,.mt .katex{white-space:nowrap}.mt .t3m td{line-height:1.5}.mt .blk .ejr-p b{padding-top:3px}
 /* Exponentes más grandes: el primero de .7 a .77 y el exponente de un exponente de .5 a .64 de la letra */
 .mt .katex .msupsub .sizing.reset-size6.size3{font-size:.77em}.mt .katex .msupsub .sizing.reset-size3.size1{font-size:.83em}.mt .katex .msupsub .sizing.reset-size6.size1{font-size:.64em}
+.mt [class*="va-"]{color:inherit!important}
+/* Ejemplo resuelto de Matemática: lo que cambia se ilumina, baja a la línea nueva y se convierte (piezas \\va{…} a \\vl{…}; en mayúscula, quietas) */
+.mt .pz{color:var(--pz)!important;transition:color .3s}.mt .pz.va-luz{animation:pzluz .5s ease}.mt .pz-no{visibility:hidden}.mt .pz-nada{opacity:0!important;animation:none!important}.mt .pz-ya{animation:pzya .35s ease}
+.pz-v{position:absolute;z-index:3;margin:0;pointer-events:none;white-space:nowrap;transform-origin:0 0;color:var(--pz);will-change:transform,opacity}
+@keyframes pzluz{50%{text-shadow:0 0 14px var(--pz)}}@keyframes pzya{0%{text-shadow:0 0 16px var(--pz)}}
 /* Marca de bien (verde) y mal (rojo) al empezar una celda */
 .t .bienmal{font-style:normal}.t .bienmal.si{color:#6FE03A}.t .bienmal.no{color:#FF6B6B}html[data-modo="claro"] .t .bienmal.si{color:#12912A}html[data-modo="claro"] .t .bienmal.no{color:#D92D20}
 @media screen and (max-width:520px){.t3m,.t3m tbody,.t3m tr{display:block!important}.t3m tr:first-child{display:none!important}.t3m tr:not(:first-child) td{display:block!important;width:auto!important;padding:3px 12px!important;border:0!important;font-size:15px}.t3m tr:not(:first-child) td:first-child{padding-top:11px!important}.t3m tr:not(:first-child) td:last-child{padding-bottom:12px!important;font-size:14px}.t3m tr:nth-child(n+3){border-top:1.5px solid var(--b)}}/* Mal, Bien y Por qué: en celular, uno debajo del otro */
@@ -1454,12 +1459,46 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   // ---------- Router ----------
   var vigia = null, mueve = null;
   // Opciones de KaTeX (también las usa el PDF): \va…\vf pintan una letra; solo se confía en esas clases
+  // Anima un paso: cada pieza \\va…\\vl de la línea nueva sale de la misma pieza en la línea anterior más cercana que la tenga; en mayúscula (\\vA) no se mueve: solo queda lista para el paso siguiente
+  var PZ = ['#FFC93C', '#5CC8FF', '#FF8FBE', '#8BE04E', '#C9A6FF', '#FF9F5A'], PZC = ['#B45F00', '#0A6FB0', '#C2256B', '#2E7D0B', '#7B3FBF', '#C2410C'];
+  function piezas(el) { var o = {}; el.querySelectorAll('.katex-html [class*="va-"]').forEach(function (x) { var l = (x.className.baseVal || x.className).match(/va-([a-l])\b/); if (l) (o[l[1]] = o[l[1]] || []).push(x); }); return o; }
+  function animaPaso(ej, linea, antes, luego) {
+    if (ej._pz) ej._pz();
+    var P = piezas(linea), pares = [], nuevas = [], col = document.documentElement.dataset.modo === 'claro' ? PZC : PZ, T = [], v = [], tocadas = [];
+    Object.keys(P).sort().forEach(function (l) { var n = pares.length; for (var i = antes.length - 1; i >= 0; i--) { var o = piezas(antes[i])[l]; if (o) { P[l].forEach(function (d, k) { if (!d.classList.contains('va-z')) pares.push([o[Math.min(k, o.length - 1)], d, col[pares.length % 6]]); }); break; } } if (i < 0) nuevas = nuevas.concat(P[l].filter(function (x) { return !x.classList.contains('va-z'); })); });   // sin origen: es un resultado, sale al final
+    var fin = function () { ej._pz = null; T.forEach(clearTimeout); v.forEach(function (x) { x.remove(); }); tocadas.forEach(function (x) { x.classList.remove('pz', 'va-luz', 'pz-no', 'pz-ya', 'pz-nada'); x.style.removeProperty('--pz'); }); linea.style.animation = ''; if (luego) { luego(); luego = null; } };
+    if (!pares.length || matchMedia('(prefers-reduced-motion:reduce)').matches) return fin();
+    ej._pz = fin; linea.style.animation = 'none';
+    var tras = function (ms, f) { T.push(setTimeout(f, ms)); };
+    var dentro = function (x) { return pares.some(function (p) { return p[1].contains(x) || x.contains(p[1]); }); }; nuevas = nuevas.filter(function (x) { return !dentro(x); });
+    pares.forEach(function (p) { p[1].classList.add('pz-no'); tocadas.push(p[0], p[1]); }); nuevas.forEach(function (x) { x.classList.add('pz-no'); tocadas.push(x); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (ej._pz !== fin) return;
+      var PASO = 750, t0 = 350;
+      pares.forEach(function (p, i) {
+        var o = p[0], d = p[1];
+        tras(t0 + i * PASO, function () { o.style.setProperty('--pz', p[2]); o.classList.add('pz', 'va-luz'); });
+        tras(t0 + i * PASO + 400, function () {
+          var B = ej.getBoundingClientRect(), a = o.getBoundingClientRect(), b = d.getBoundingClientRect();
+          var hace = function (x, r) { var c = document.createElement('span'); c.className = 'katex pz-v'; c.setAttribute('aria-hidden', 'true'); c.style.cssText = '--pz:' + p[2] + ';font-size:' + getComputedStyle(x).fontSize + ';left:0;top:0'; var h = x.cloneNode(true); h.className = h.className.replace(/pz\S*|va-luz/g, ''); h.querySelectorAll('*').forEach(function (e) { e.classList && e.classList.remove('pz', 'pz-no', 'va-luz'); }); c.appendChild(h); ej.appendChild(c); v.push(c); var q = h.getBoundingClientRect(), w = c.getBoundingClientRect(); c._dx = q.left - w.left; c._dy = q.top - w.top; c._w = q.width; c._h = q.height; return c; };
+          var A = hace(o, a), D = hace(d, b), en = function (c, r, k) { return 'translate(' + (r.left - B.left - ej.clientLeft - c._dx * k) + 'px,' + (r.top - B.top - ej.clientTop - c._dy * k) + 'px) scale(' + k + ')'; };
+          var op = { duration: 750, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' }, cx = function (r, c) { return { left: r.left + (r.width - c._w) / 2, top: r.top + (r.height - c._h) / 2 }; };
+          A.animate([{ transform: en(A, a, 1), opacity: 1 }, { opacity: 1, offset: .55 }, { transform: en(A, cx(b, A), 1), opacity: 0 }], op);
+          D.animate([{ transform: en(D, cx(a, D), 1), opacity: 0 }, { opacity: 0, offset: .5 }, { transform: en(D, b, 1), opacity: 1 }], op);
+          tras(750, function () { d.style.setProperty('--pz', p[2]); d.classList.remove('pz-no'); d.classList.add('pz', 'pz-ya'); A.remove(); D.remove(); });
+        });
+      });
+      var tn = t0 + pares.length * PASO + 550;
+      nuevas.forEach(function (x) { tras(tn, function () { x.style.setProperty('--pz', col[3]); x.classList.remove('pz-no'); x.classList.add('pz', 'pz-ya'); }); });
+      tras(tn + (nuevas.length ? 1300 : 950), fin);
+    }); });
+  }
   function opcKatex(salida) {
-    var m = {}; 'abcdef'.split('').forEach(function (l) { m['\\v' + l] = conFQ() ? '#1' : '\\htmlClass{va-' + l + '}{#1}'; });   // Química y Ciencias Sociales: fórmulas de un solo color, el del modo
+    var mate = /^(algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO), m = {}; (mate ? 'abcdefghijkl' : 'abcdef').split('').forEach(function (l) { m['\\v' + l] = conFQ() && !mate ? '#1' : '\\htmlClass{va-' + l + '}{#1}'; if (mate) m['\\v' + l.toUpperCase()] = '\\htmlClass{va-' + l + ' va-z}{#1}'; });   // Química y Ciencias Sociales: fórmulas de un solo color, el del modo
     // Matemática: la fracción de un exponente se lee del tamaño de cualquier otro exponente, no a la mitad
-    if (/^(algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO)) m['\\frac'] = '\\mathchoice{\\dfrac{#1}{#2}}{\\tfrac{#1}{#2}}{\\tfrac{#1}{#2}}{\\tfrac{#1}{#2}}';
+    if (mate) m['\\frac'] = '\\mathchoice{\\dfrac{#1}{#2}}{\\tfrac{#1}{#2}}{\\tfrac{#1}{#2}}{\\tfrac{#1}{#2}}';
     return { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, strict: false, macros: m, output: salida || 'htmlAndMathml',
-      trust: function (c) { return c.command === '\\htmlClass' && /^va-[a-f]$/.test(c['class']); } };
+      trust: function (c) { return c.command === '\\htmlClass' && /^va-[a-l]( va-z)?$/.test(c['class']); } };
   }
   window.MCKatex = opcKatex;
   function katex(el) {
@@ -1619,6 +1658,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     }
     if (t.hasAttribute('data-cierra')) {
       var ex = t.closest('.ejr'), bp = ex.querySelector('[data-paso]'); ex.classList.remove('ab');
+      if (ex._pz) ex._pz();
       ex.querySelectorAll('.ejr-p>div,.ejr-r,.ejr-d [data-ver]').forEach(function (x) { x.classList.add('oculto'); });
       bp.classList.remove('oculto'); bp.textContent = 'Ver paso 1'; bp.focus({ preventScroll: true }); ex.scrollIntoView({ block: 'nearest' }); son('toque'); return;
     }
@@ -1627,8 +1667,15 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       var va = ej.querySelectorAll('.ejr-p>div').length - oc.length + 1;   // paso que se destapa: el dibujo muestra sus capas data-ver hasta ahí; la respuesta es el paso siguiente
       ej.querySelectorAll('.ejr-d [data-ver]').forEach(function (g) { if (+g.dataset.ver <= va + (oc.length <= 1 ? 1 : 0)) g.classList.remove('oculto'); });
       if (oc.length) oc[0].classList.remove('oculto');
+      if (ej._pz) ej._pz();
       if (oc.length <= 1) { ej.querySelector('.ejr-r').classList.remove('oculto'); t.classList.add('oculto'); } else t.textContent = 'Ver paso ' + (ej.querySelectorAll('.ejr-p>div').length - oc.length + 2);
-      katex(ej); son('toque'); return;
+      katex(ej); son('toque');
+      if (oc.length && ej.querySelector('[class*="va-"]') && ej.closest('.mt')) {   // la respuesta espera a que termine de moverse el último paso
+        var ls = [ej.querySelector('.ejr-e')].concat([].slice.call(ej.querySelectorAll('.ejr-p>div:not(.oculto)'))), rp = oc.length <= 1 && ej.querySelector('.ejr-r');
+        if (rp) rp.classList.add('pz-nada');
+        animaPaso(ej, ls[ls.length - 1], ls.slice(0, -1), rp && function () { rp.classList.remove('pz-nada'); });
+      }
+      return;
     }
     if (t.hasAttribute('data-sigq')) { son('toque'); pasarQ(); return; }
     if (t.hasAttribute('data-otra')) { var ao = av(); Object.keys(ao.res || {}).forEach(function (k) { if (k.indexOf(CUR + '-q') === 0) delete ao.res[k]; }); guardarAv(ao); son('toque'); pasarQ(); return; }
