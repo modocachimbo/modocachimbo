@@ -1,0 +1,62 @@
+[
+  {
+    "codigo": "psi-aspectos-basicos",
+    "titulo": "Aspectos Básicos de la Psicología",
+    "partes": 8,
+    "actualizado": "2026-12-29T01:52:09.050Z"
+  },
+  {
+    "codigo": "psi-enfoques",
+    "titulo": "Enfoques Psicológicos",
+    "partes": 8,
+    "actualizado": "2026-12-29T01:52:09.329Z"
+  },
+  {
+    "codigo": "psi-bases-biologicas",
+    "titulo": "Bases Biológicas de la Conducta",
+    "partes": 8,
+    "actualizado": "2026-12-29T01:52:09.618Z"
+  },
+  {
+    "codigo": "psi-desarrollo-humano",
+    "titulo": "Desarrollo Humano",
+    "partes": 8,
+    "actualizado": "2026-12-29T01:52:09.898Z"
+  },
+  {
+    "codigo": "psi-sensacion-percepcion",
+    "titulo": "Sensación y Percepción",
+    "partes": 8,
+    "actualizado": "2026-12-29T01:52:10.170Z"
+  },
+  {
+    "codigo": "psi-memoria",
+    "titulo": "Memoria",
+    "partes": 8,
+    "actualizado": "2026-12-29T01:52:10.449Z"
+  },
+  {
+    "codigo": "psi-aprendizaje",
+    "titulo": "El Aprendizaje",
+    "partes": 8,
+    "actualizado": "2026-12-29T01:52:46.460Z"
+  },
+  {
+    "codigo": "psi-inteligencia",
+    "titulo": "Inteligencia",
+    "partes": 8,
+    "actualizado": "2026-12-29T01:52:11.028Z"
+  },
+  {
+    "codigo": "psi-procesos-afectivos",
+    "titulo": "Procesos Afectivos",
+    "partes": 8,
+    "actualizado": "2026-12-29T01:52:11.315Z"
+  },
+  {
+    "codigo": "psi-personalidad",
+    "titulo": "Personalidad",
+    "partes": 8,
+    "actualizado": "2026-12-29T01:52:46.775Z"
+  }
+]

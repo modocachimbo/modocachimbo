@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Aspectos básicos de la psicología",
+    "teoria": "psi-aspectos-basicos",
     "questions": [
       {
         "text": "Un equipo de investigadores desea saber si un nuevo programa de meditación de atención plena reduce los niveles de cortisol (la hormona del estrés) en trabajadores de un hospital. Para ello, seleccionan dos grupos de médicos: a uno se le aplica el programa durante un mes y al otro no. Al final, se miden los niveles hormonales de ambos grupos. ¿Qué método de investigación y qué rama de la psicología se están aplicando principalmente?",
@@ -112,7 +113,7 @@
         "correct": 1
       },
       {
-        "text": "Una empresa de tecnología nota que sus desarrolladores de software se distraen mucho revisando redes sociales durante las horas de oficina. Para solucionarlo, implementan un software que bloquea el acceso a internet recreativo. Sin embargo, si un empleado logra terminar su meta de programación del día antes de las 4:00 p.m., el sistema le desbloquea automáticamente el acceso libre a internet por el resto de la jornada. Según B.F. Skinner, la estrategia de la empresa para aumentar la productividad es un ejemplo de:",
+        "text": "En un curso, el docente anuncia que los estudiantes que entreguen todas sus tareas de la semana quedarán libres de rendir la evaluación oral del viernes, que casi todos encuentran muy desagradable. Desde entonces aumenta el número de tareas entregadas. Según B. F. Skinner, el procedimiento empleado es un ejemplo de:",
         "topic": "Psicología · Aspectos básicos de la psicología",
         "options": [
           {
@@ -139,7 +140,7 @@
         "correct": 3
       },
       {
-        "text": "Wilson es un joven pintor que pasa hasta 10 horas seguidas en su estudio sin importarle el hambre, el cansancio o el hecho de que sus obras no se vendan a precios altos. Él manifiesta que el simple acto de mezclar los colores y plasmar sus ideas en el lienzo le genera una profunda paz y satisfacción personal. De acuerdo con las teorías de la motivación, el comportamiento de Gael está guiado por una:",
+        "text": "Wilson es un joven pintor que pasa hasta 10 horas seguidas en su estudio sin importarle el hambre, el cansancio o el hecho de que sus obras no se vendan a precios altos. Él manifiesta que el simple acto de mezclar los colores y plasmar sus ideas en el lienzo le genera una profunda paz y satisfacción personal. De acuerdo con las teorías de la motivación, el comportamiento de Wilson está guiado por una:",
         "topic": "Psicología · Aspectos básicos de la psicología",
         "options": [
           {
@@ -247,7 +248,7 @@
         "correct": 2
       },
       {
-        "text": "Rocio sufrió un traumatismo craneoencefálico severo tras caerse de una bicicleta. Semanas después de salir del hospital, su familia nota que recuerda perfectamente su infancia, las tablas de multiplicar y sabe quién es el presidente del país. Sin embargo, es incapaz de recordar qué almorzó hace dos horas, no reconoce al médico que la atiende todos los días y olvida las indicaciones que le dieron hace diez minutos. Sofía presenta una:",
+        "text": "Rocío sufrió un traumatismo craneoencefálico severo tras caerse de una bicicleta. Semanas después de salir del hospital, su familia nota que recuerda perfectamente su infancia, las tablas de multiplicar y sabe quién es el presidente del país. Sin embargo, es incapaz de recordar qué almorzó hace dos horas, no reconoce al médico que la atiende todos los días y olvida las indicaciones que le dieron hace diez minutos. Rocío presenta una:",
         "topic": "Psicología · Aspectos básicos de la psicología",
         "options": [
           {
@@ -278,6 +279,7 @@
   {
     "num": "02",
     "name": "Enfoques psicológicos",
+    "teoria": "psi-enfoques",
     "questions": [
       {
         "text": "En el laboratorio de psicología de una prestigiosa universidad decimonónica, se le pide a un sujeto que observe fijamente una manzana de color rojo intenso y que describa minuciosamente sus sensaciones conscientes más elementales: la tonalidad del color, la intensidad del brillo, la textura percibida en la retina y el agrado o desagrado inmediato que le produce, evitando decir la palabra \"manzana\" para no contaminar el análisis con conceptos ya aprendidos. ¿Qué método y qué escuela psicológica clásica se están aplicando en esta experiencia?",
@@ -523,7 +525,7 @@
         "correct": 1
       },
       {
-        "text": "Para comprender las causas de la esquizofrenia, un grupo de científicos utiliza resonancias magnéticas funcionales con el fin de mapear el cerebro de los pacientes. Descubren que quienes padecen el trastorno muestran una hiperactividad en las vías dopaminérgicas (exceso del neurotransmisor dopamina) y una ligera atrofia en los ventrículos cerebrales en comparación con sujetos sanos. ¿A qué enfoque contemporáneo de la psicología responde esta investigación?",
+        "text": "Para comprender las causas de la esquizofrenia, un grupo de científicos utiliza resonancias magnéticas funcionales con el fin de mapear el cerebro de los pacientes. Descubren que quienes padecen el trastorno muestran una hiperactividad en las vías dopaminérgicas (exceso del neurotransmisor dopamina) y un ligero agrandamiento de los ventrículos cerebrales en comparación con sujetos sanos. ¿A qué enfoque contemporáneo de la psicología responde esta investigación?",
         "topic": "Psicología · Enfoques psicológicos",
         "options": [
           {
@@ -554,6 +556,7 @@
   {
     "num": "03",
     "name": "Bases Biológicas de la Conducta",
+    "teoria": "psi-bases-biologicas",
     "questions": [
       {
         "text": "Mariano estudiante de medicina estuvo estudiando acerca de las funciones del \"sistema límbico\" le sorprendió saber que está formado por un conjunto de estructuras, que se encuentran por debajo de la corteza cerebral. En relación a las funciones de este sistema, identifique el valor de verdad (V o F) de las siguientes afirmaciones.\nI. Una lesión en este sistema se evidencia en un marcado deterioro en la coordinación motora.\nII. La expresión de miedo que experimenta un niño ante un insecto, implica su activa participación.\nIII. La actividad endocrina presente en un episodio de estrés, está relacionada con su funcionamiento.",
@@ -830,9 +833,10 @@
   {
     "num": "04",
     "name": "Desarrollo humano",
+    "teoria": "psi-desarrollo-humano",
     "questions": [
       {
-        "text": "Un adolescente de 15 años manifiesta que ciertas normas familiares le parecen injustas porque limitan la libertad individual. Después de analizarlas, concluye que algunas reglas deberían modificarse para garantizar mayores derechos a todas las personas, incluso si ello implica cuestionar la autoridad establecida.\nSegún la teoría de Kohlberg, el razonamiento del adolescente corresponde al nivel:",
+        "text": "Una enfermera se niega a participar en un trato cruel hacia un detenido, aunque la orden viene de una autoridad y negarse puede costarle el trabajo. Explica: «Ninguna ley ni acuerdo puede estar por encima de la dignidad de un ser humano; mi conciencia no me permite hacerlo». Según la teoría de Kohlberg, su razonamiento corresponde al nivel:",
         "topic": "Psicología · Desarrollo humano",
         "options": [
           {
@@ -1106,6 +1110,7 @@
   {
     "num": "05",
     "name": "Sensación y Percepción",
+    "teoria": "psi-sensacion-percepcion",
     "questions": [
       {
         "text": "Mientras caminaba por el mercado, Lucía percibió el aroma de un pan recién horneado. Primero, las moléculas odoríferas estimularon sus receptores olfativos y luego ella identificó que se trataba de pan.\nEl proceso de captar el estímulo corresponde a la ____________ y el reconocimiento del olor corresponde a la ____________.",
@@ -1291,7 +1296,7 @@
           },
           {
             "letter": "E",
-            "text": "EVV"
+            "text": "FFV"
           }
         ],
         "correct": 2
@@ -1382,6 +1387,7 @@
   {
     "num": "06",
     "name": "Memoria",
+    "teoria": "psi-memoria",
     "questions": [
       {
         "text": "Luego de sufrir un traumatismo craneoencefálico, un paciente recuerda con precisión su infancia y adolescencia, pero es incapaz de almacenar información nueva por más de unos minutos.\nEl caso descrito corresponde principalmente a una:",
@@ -1411,7 +1417,7 @@
         "correct": 2
       },
       {
-        "text": "Un estudiante memoriza una fórmula matemática únicamente para rendir un examen y la olvida pocas horas después. Según el modelo multialmacén de Atkinson y Shiffrin, la información no llegó a consolidarse en la memoria:",
+        "text": "Un estudiante explica con seguridad que la fotosíntesis transforma energía luminosa en energía química, pero no recuerda cuándo ni dónde lo aprendió. Dentro de la memoria a largo plazo, este conocimiento pertenece a la memoria:",
         "topic": "Psicología · Memoria",
         "options": [
           {
@@ -1428,7 +1434,7 @@
           },
           {
             "letter": "D",
-            "text": "Corto plazo."
+            "text": "De corto plazo."
           },
           {
             "letter": "E",
@@ -1586,7 +1592,7 @@
           },
           {
             "letter": "C",
-            "text": "Evocación."
+            "text": "Reaprendizaje."
           },
           {
             "letter": "D",
@@ -1658,6 +1664,7 @@
   {
     "num": "07",
     "name": "El Aprendizaje",
+    "teoria": "psi-aprendizaje",
     "questions": [
       {
         "text": "Rosita es la auxiliar encargada de tocar el timbre que anuncia el recreo en el colegio. Por ello, cada vez que los niños la ven pasar se alegran y aplauden eufóricamente demostrando su alegría. De acuerdo a la teoría del condicionamiento clásico se deduce que la alegría de los niños al ver a la auxiliar Rosita, representa la variable denominada:",
@@ -1934,6 +1941,7 @@
   {
     "num": "08",
     "name": "Inteligencia",
+    "teoria": "psi-inteligencia",
     "questions": [
       {
         "text": "Señale la alternativa relacionada con el uso de la inteligencia fluida.\nI. Laura escribe la palabra «paleolítico» en el buscador de Google para conocer su significado.\nII. Otoniel es un niño shipibo, que, a pesar de tener solo 12 años, puede reconocer si una serpiente es venenosa o inofensiva, pues lo aprendió de sus padres.\nIII. Roberto arma una carpa por primera vez, ensamblándola siguiendo al detalle las indicaciones de un experimentado excursionista.\nIV. Rocío es una mujer analfabeta asháninca que logra reproducir en su cuaderno la palabra «Lenguaje», segundos después que su maestra alfabetizadora lo borrase de la pizarra.",
@@ -1990,7 +1998,7 @@
         "correct": 1
       },
       {
-        "text": "Mirella ha sido evaluada intelectualmente, sus resultados han sido expresados en meses y todas las habilidades y destrezas están de acuerdo con la mayoría de las personas de su misma edad, nos estamos refiriendo a su...",
+        "text": "Mirella tiene 10 años y en una prueba de inteligencia resuelve los ejercicios que resuelve, en promedio, un niño de 12 años. El dato «12 años», que expresa su nivel de rendimiento intelectual, corresponde a su:",
         "topic": "Psicología · Inteligencia",
         "options": [
           {
@@ -1999,7 +2007,7 @@
           },
           {
             "letter": "B",
-            "text": "Madurez mental."
+            "text": "Edad mental."
           },
           {
             "letter": "C",
@@ -2011,61 +2019,61 @@
           },
           {
             "letter": "E",
-            "text": "Capacidad social."
+            "text": "Factor general."
           }
         ],
         "correct": 1
       },
       {
-        "text": "Gustavo adquirió ciertas destrezas y habilidades para poder ser aceptado en el equipo de fútbol, esto le ha permitido destacar entre los otros postulantes para ocupar el puesto de delantero, por consiguiente, Gustavo está feliz porque está haciendo lo que le apasiona, todas estas actividades forman parte de sus...",
+        "text": "Gustavo, delantero de su equipo, controla su cuerpo con gran precisión: calcula el salto, domina el balón y coordina cada movimiento para anotar. Según Howard Gardner, en él destaca la inteligencia:",
         "topic": "Psicología · Inteligencia",
         "options": [
           {
             "letter": "A",
-            "text": "Actitudes."
+            "text": "Interpersonal."
           },
           {
             "letter": "B",
-            "text": "Capacidades."
+            "text": "Corporal-cinestésica."
           },
           {
             "letter": "C",
-            "text": "Aptitudes."
+            "text": "Intrapersonal."
           },
           {
             "letter": "D",
-            "text": "Destrezas."
+            "text": "Naturalista."
           },
           {
             "letter": "E",
-            "text": "Conocimientos."
+            "text": "Lingüística."
           }
         ],
         "correct": 1
       },
       {
-        "text": "Las capacidades integran destrezas y habilidades adquiridas que permiten ejecutar actividades con eficacia. Gustavo desarrolla competencias futbolísticas que le posibilitan destacar como delantero, evidenciando capacidad práctica que combina preparación técnica, desempeño competitivo y satisfacción personal en su pasión deportiva.\nLas mejores expresiones de la inteligencia social lo encontramos en el siguiente ejemplo:...",
+        "text": "La inteligencia interpersonal permite comprender los sentimientos e intenciones de los demás y relacionarse bien con ellos. ¿Cuál de los siguientes casos la ejemplifica mejor?",
         "topic": "Psicología · Inteligencia",
         "options": [
           {
             "letter": "A",
-            "text": "Manolo es egoísta con su hermano al no prestarle sus juguetes que no usa."
+            "text": "Manolo resuelve con rapidez problemas de álgebra."
           },
           {
             "letter": "B",
-            "text": "Miriam interactúa con sus amigas, pero habla mal de ellas cuando no están."
+            "text": "Miriam reconoce qué situaciones la ponen nerviosa y se prepara para enfrentarlas."
           },
           {
             "letter": "C",
-            "text": "Jorge se presentó a una entrevista de trabajo y fue seleccionado."
+            "text": "Jorge nota que un compañero nuevo se siente excluido y logra integrarlo al grupo."
           },
           {
             "letter": "D",
-            "text": "Paolo siempre discute con su enamorada, porque es muy celoso."
+            "text": "Paolo toca de oído una melodía que acaba de escuchar."
           },
           {
             "letter": "E",
-            "text": "Mariana evita conversar con sus compañeros porque siente desconfianza constante."
+            "text": "Mariana clasifica las plantas de su comunidad por sus hojas."
           }
         ],
         "correct": 2
@@ -2210,6 +2218,7 @@
   {
     "num": "09",
     "name": "PROCESOS AFECTIVOS",
+    "teoria": "psi-procesos-afectivos",
     "questions": [
       {
         "text": "Jimena es una bióloga que forma parte de investigaciones científicas. A diferencia de todos los científicos, ella disfruta de dichas actividades, y las realiza con deleite, por ello, ocupa la mayor parte de su tiempo investigando sobre biología, incluso fuera de su horario de trabajo. El tipo de proceso afectivo descrito en Jimena se denomina:",
@@ -2320,7 +2329,7 @@
         "correct": 1
       },
       {
-        "text": "Se ha demostrado científicamente que la mejor alternativa de solución a la depresión es la psicoterapia y no los psicofármacos de uso psiquiátrico. Pues, el psicoterapeuta enseña al paciente a evaluar su situación personal y le brinda nuevas estrategias para afrontar los problemas de la vida, algo que los psicofármacos, por sí solos, nunca podrán hacer. Por lo tanto, podemos afirmar que la clave del tratamiento de la depresión es entender la influencia que tiene ________ sobre ________",
+        "text": "Un psicólogo ayuda a una paciente a cambiar la idea «si me equivoco, no valgo nada» por «equivocarme es parte de aprender». Con las semanas, su tristeza y su ansiedad disminuyen. Este cambio muestra la influencia que tiene ________ sobre ________.",
         "topic": "Psicología · PROCESOS AFECTIVOS",
         "options": [
           {
@@ -2486,6 +2495,7 @@
   {
     "num": "10",
     "name": "PERSONALIDAD",
+    "teoria": "psi-personalidad",
     "questions": [
       {
         "text": "Sebastián se caracteriza porque tiene facilidad para hacer amistades nuevas con relativa rapidez, así mismo tiende a ser bastante expresivo y fluido en su comunicación, llegando incluso en ocasiones a ser aventurero; por lo que su madre lo califica de poco reflexivo. De acuerdo a la Tipología de C. Jung, diríamos que su personalidad es de tipo:",
