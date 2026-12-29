@@ -251,8 +251,8 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;bord
 .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:4px}
 .cifra{text-align:center;background:var(--s2);border-radius:14px;padding:12px 6px;border-bottom:4px solid var(--c)}
 .cifra b{display:block;font:1000 30px Nunito;color:var(--c);line-height:1.05}.cifra small{font-size:12px;color:var(--dim)}
-/* [CIFRAS: chicas]: seis pares en una fila (tres en celular); arriba el dato de partida, abajo el resultado */
-.cifras.chicas{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.chicas .cifra{display:flex;flex-direction:column-reverse;gap:3px;padding:8px 4px 7px;border-bottom-width:3px;border-radius:12px}.chicas .cifra b{font-size:20px}.chicas .cifra small{font-size:14px;font-weight:800;color:var(--t)}@media(max-width:620px){.cifras.chicas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* [CIFRAS: chicas]: hasta seis pares en una fila que llena el ancho (tres en celular); arriba el dato de partida, abajo el resultado */
+.cifras.chicas{grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:7px}.chicas .cifra{display:flex;flex-direction:column-reverse;gap:3px;padding:8px 4px 7px;border-bottom-width:3px;border-radius:12px}.chicas .cifra b{font-size:20px}.chicas .cifra small{font-size:14px;font-weight:800;color:var(--t)}@media(max-width:620px){.cifras.chicas{grid-template-columns:repeat(var(--m,3),minmax(0,1fr))}}
 .mne{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.mne span{width:42px;height:48px;border-radius:12px;color:#151A03;font:1000 26px Nunito;display:grid;place-items:center;border-bottom:4px solid rgba(0,0,0,.25);opacity:0}
 .ver .mne span{animation:pop .4s ease forwards}
 .mne-p{font-size:15px!important}
@@ -756,7 +756,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=177"></script>
+<script src="assets/teoria.js?v=181"></script>
 <script src="assets/teoria-laminas.js?v=70"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1311,7 +1311,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       return '<div class="blk">' + et(n, b.titulo || 'Ejemplos') + '<div class="fc-h"><span>Toca una tarjeta para ver sus otros nombres</span><button class="fc-t" type="button">Voltear todas</button></div>' + (cd.length ? '<div class="fcs fcd">' + cd.map(una).join('') + '</div>' : '') + (sd.length ? '<div class="fcs' + (di && !cd.length ? ' fcm' : '') + '">' + sd.map(una).join('') + '</div>' : '') + '</div>';
     }
     if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t' + (b.filas[0].length === 3 ? (b.filas[0][0] === 'Mal' ? ' t3 t3m' : b.columnas ? ' t3c' : ' t3') : '') + '"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td' + (f.length === 1 ? ' colspan="' + b.filas[0].length + '"' : '') + '>' + tx(c).replace(/^\s*([✗✓])\s*/, function (_, g) { return '<i class="bienmal ' + (g === '✓' ? 'si' : 'no') + '">' + g + '</i>\u00a0'; }) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
-    if (b.tipo === 'cifras') return '<div class="blk">' + et(n, b.titulo || 'Cifras clave') + '<div class="cifras' + (b.chicas ? ' chicas' : '') + '">' + b.items.map(function (t, k) { return '<div class="cifra" style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
+    if (b.tipo === 'cifras') return '<div class="blk">' + et(n, b.titulo || 'Cifras clave') + '<div class="cifras' + (b.chicas ? ' chicas" style="--n:' + Math.min(6, b.items.length) + ';--m:' + Math.min(3, b.items.length) : '') + '">' + b.items.map(function (t, k) { return '<div class="cifra" style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
     if (b.tipo === 'glosario') return '<div class="blk">' + et(n, b.titulo || 'Glosario · toca para girar') + '<div class="flips n' + b.items.length + '">' + b.items.map(function (t, k) { return '<button class="flip" style="--c:' + COLORES[k % COLORES.length] + '"><div><div class="a">' + tx(t.t) + '<small>toca</small></div><div class="r">' + tx(t.d) + '</div></div></button>'; }).join('') + '</div></div>';
     if (b.tipo === 'linea' && b.detalle) return '<div class="blk">' + et(n, b.titulo || 'Línea de tiempo') + '<div class="tlv">' + b.items.map(function (t, k) {
