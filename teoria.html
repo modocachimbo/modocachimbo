@@ -672,7 +672,9 @@ html[data-modo="claro"] .ops li{background:#fff;border-color:#CFE6F7;color:#1332
 .leyes{display:grid;gap:10px;margin-top:4px;grid-template-columns:minmax(0,1fr)}@media(min-width:600px){.leyes.l2,.leyes.l3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:900px){.leyes.l3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ley{display:flex;flex-direction:column;min-width:0;border:2px solid color-mix(in srgb,var(--c) 55%,transparent);border-top:5px solid var(--c);border-radius:16px;overflow:hidden;background:var(--s2)}
 .ley h4{display:flex;align-items:center;gap:8px;margin:0;padding:9px 12px 0;font:900 14.5px/1.25 Nunito;color:var(--t)}.ley h4 i{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#10142A;font:1000 12.5px Nunito;font-style:normal}
-.ley-f{flex:1;display:grid;place-items:center;padding:12px 10px;min-height:62px;color:#fff}.ley-f .katex{font-size:1.32em}.ley .katex,.mt .ejr-p b .katex{white-space:nowrap}
+.ley-f{flex:1;display:grid;place-items:center;padding:12px 10px;min-height:62px;color:#fff}.ley-f .katex{font-size:1.32em}.ley .katex,.mt .katex{white-space:nowrap}.mt .t3m td{line-height:1.5}.mt .blk .ejr-p b{padding-top:3px}
+/* Marca de bien (verde) y mal (rojo) al empezar una celda */
+.t .bienmal{font-style:normal}.t .bienmal.si{color:#6FE03A}.t .bienmal.no{color:#FF6B6B}html[data-modo="claro"] .t .bienmal.si{color:#12912A}html[data-modo="claro"] .t .bienmal.no{color:#D92D20}
 @media screen and (max-width:520px){.t3m,.t3m tbody,.t3m tr{display:block!important}.t3m tr:first-child{display:none!important}.t3m tr:not(:first-child) td{display:block!important;width:auto!important;padding:3px 12px!important;border:0!important;font-size:15px}.t3m tr:not(:first-child) td:first-child{padding-top:11px!important}.t3m tr:not(:first-child) td:last-child{padding-bottom:12px!important;font-size:14px}.t3m tr:nth-child(n+3){border-top:1.5px solid var(--b)}}/* Mal, Bien y Por qué: en celular, uno debajo del otro */
 .mt .blk .katex{font-size:1.16em}.mt .ley-f .katex{font-size:1.42em}.mt .ley-e .katex{font-size:1.14em}.mt .fq .fo:not(.va) .katex,.mt .fq .fo.va .katex{font-size:1.16em}.mt .blk .ejr-q .katex-display,.mt .q .katex-display{margin:9px 0 3px}.mt .blk .katex-display .katex{font-size:1.3em}.mt .blk .ejr-p b .katex{font-size:1.24em}
 .ley>p{margin:-4px 0 0;padding:0 12px 9px;text-align:center;font-size:13px;font-weight:700;line-height:1.35;color:var(--dim)}
@@ -1292,7 +1294,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       var fs = b.filas.slice(1), cd = fs.filter(function (f) { return di && f[di]; }), sd = fs.filter(function (f) { return !(di && f[di]); });
       return '<div class="blk">' + et(n, b.titulo || 'Ejemplos') + '<div class="fc-h"><span>Toca una tarjeta para ver sus otros nombres</span><button class="fc-t" type="button">Voltear todas</button></div>' + (cd.length ? '<div class="fcs fcd">' + cd.map(una).join('') + '</div>' : '') + (sd.length ? '<div class="fcs' + (di && !cd.length ? ' fcm' : '') + '">' + sd.map(una).join('') + '</div>' : '') + '</div>';
     }
-    if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t' + (b.filas[0].length === 3 ? (b.filas[0][0] === 'Mal' ? ' t3 t3m' : b.columnas ? ' t3c' : ' t3') : '') + '"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td' + (f.length === 1 ? ' colspan="' + b.filas[0].length + '"' : '') + '>' + tx(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
+    if (b.tipo === 'tabla') return '<div class="blk">' + et(n, b.titulo || 'Cuadro') + '<div class="tbl"><table class="t' + (b.filas[0].length === 3 ? (b.filas[0][0] === 'Mal' ? ' t3 t3m' : b.columnas ? ' t3c' : ' t3') : '') + '"><tr>' + b.filas[0].map(function (c) { return '<th>' + tx(c) + '</th>'; }).join('') + '</tr>' + b.filas.slice(1).map(function (f) { return '<tr>' + f.map(function (c) { return '<td' + (f.length === 1 ? ' colspan="' + b.filas[0].length + '"' : '') + '>' + tx(c).replace(/^\s*([✗✓])\s*/, function (_, g) { return '<i class="bienmal ' + (g === '✓' ? 'si' : 'no') + '">' + g + '</i>\u00a0'; }) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
     if (b.tipo === 'cifras') return '<div class="blk">' + et(n, b.titulo || 'Cifras clave') + '<div class="cifras">' + b.items.map(function (t, k) { return '<div class="cifra" style="--c:' + COLORES[k % COLORES.length] + '"><b>' + tx(t.t) + '</b><small>' + tx(t.d) + '</small></div>'; }).join('') + '</div></div>';
     if (b.tipo === 'truco') return '<div class="blk">' + et(n, 'Truco para recordar') + '<div class="mne">' + Array.from(b.palabra).map(function (c, k) { return c.trim() ? '<span style="background:' + COLORES[k % COLORES.length] + ';animation-delay:' + (.08 * k) + 's">' + esc(c) + '</span>' : ''; }).join('') + '</div>' + [pars(b.parrafos).replace(/<p>/g, '<p class="mne-p">')].join('') + '</div>';
     if (b.tipo === 'glosario') return '<div class="blk">' + et(n, b.titulo || 'Glosario · toca para girar') + '<div class="flips n' + b.items.length + '">' + b.items.map(function (t, k) { return '<button class="flip" style="--c:' + COLORES[k % COLORES.length] + '"><div><div class="a">' + tx(t.t) + '<small>toca</small></div><div class="r">' + tx(t.d) + '</div></div></button>'; }).join('') + '</div></div>';
@@ -1452,6 +1454,8 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   // Opciones de KaTeX (también las usa el PDF): \va…\vf pintan una letra; solo se confía en esas clases
   function opcKatex(salida) {
     var m = {}; 'abcdef'.split('').forEach(function (l) { m['\\v' + l] = conFQ() ? '#1' : '\\htmlClass{va-' + l + '}{#1}'; });   // Química y Ciencias Sociales: fórmulas de un solo color, el del modo
+    // Matemática: la fracción de un exponente se lee del tamaño de cualquier otro exponente, no a la mitad
+    if (/^(algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO)) m['\\frac'] = '\\mathchoice{\\dfrac{#1}{#2}}{\\tfrac{#1}{#2}}{\\tfrac{#1}{#2}}{\\tfrac{#1}{#2}}';
     return { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, strict: false, macros: m, output: salida || 'htmlAndMathml',
       trust: function (c) { return c.command === '\\htmlClass' && /^va-[a-f]$/.test(c['class']); } };
   }
@@ -1472,7 +1476,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   function cabeKatex(el) {
     var L = [];
     el.querySelectorAll('.katex').forEach(function (k) {
-      var c = k.closest('.fo:not(.va)') ? k.closest('.formula') : k.closest('.ley-f') || k.parentElement, w = 0, una = k.closest('.fo,.ley-f,.ley-e,.katex-display,.mt .ejr-p b');   // en .fo la ecuación va en una sola línea
+      var c = k.closest('.fo:not(.va)') ? k.closest('.formula') : k.closest('.ley-f') || k.parentElement, w = 0, una = k.closest('.fo,.ley-f,.ley-e,.katex-display,.mt');   // en .fo y en Matemática la ecuación va en una sola línea: baja el texto, no ella
       while (c && c !== el && /^(inline|contents)/.test(getComputedStyle(c).display)) c = c.parentElement;
       k.style.fontSize = '';
       k.querySelectorAll('.base').forEach(function (b) { var a = b.scrollWidth || b.getBoundingClientRect().width; w = una ? w + a : Math.max(w, a); });
@@ -1481,7 +1485,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     L.forEach(function (x) { x.k.style.display = 'none'; });   // sin las ecuaciones, la caja mide lo que de verdad tiene
     L.forEach(function (x) {
       var s = getComputedStyle(x.c), f = x.c.closest('tr'); x.W = x.c.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
-      if (f) x.W = Math.max(x.W, f.clientWidth / f.children.length - 20);
+      if (f) x.W = Math.max(x.W, f.clientWidth * (x.c.closest('.t3m') ? .42 : 1 / f.children.length) - 20);
       var t = x.c.closest('.ley'), ts = t && getComputedStyle(t);   // en celular la tarjeta baja de línea lo que no entra: cuenta todo su ancho
       if (t && ts.flexWrap === 'wrap') x.W = t.clientWidth - parseFloat(ts.paddingLeft) - parseFloat(ts.paddingRight) - (x.c.closest('.ley-e') ? 18 : 4);
     });
