@@ -37,6 +37,7 @@ Ejemplo dentro de una viñeta: - regla ==clave== > oración de ejemplo   («>» 
 [TABLA: columnas] Título   → 3 columnas que valen igual (sólido | líquido | gas): en celular no usa la 1.ª como título
 [TABLA: tarjetas] Título   → una tarjeta por fila que se voltea (compuestos): adelante la 1.ª celda (la reacción, $\ce{… -> …}$) y la 2.ª (un nombre); atrás las demás, con el nombre de su columna. En el PDF van abiertas. Con dibujo: última columna «Dibujo» (lámina en rejilla y número: `oxusos 1`) y la 2.ª «Común»; adelante salen dibujo, nombre común, reacción e IUPAC; la fila sin dibujo sale debajo, en tarjeta simple
 [CIFRAS]                   → una por línea: 4 | kcal por gramo
+[CIFRAS: chicas] Título    → pares cortos en tarjetitas, 6 por fila (3 en celular): 300 K | 27 °C; sale arriba lo que va después de la barra. Úsalo en vez de una [TABLA] de 2 columnas con datos cortos
 [TRUCO] CHONPS             → abajo, qué significa
 [GLOSARIO] Título          → tarjetas que giran: Término | definición
 [LÍNEA] Título             → línea de tiempo: 1532 | hecho. Con detalle: 2004 | Facebook | facebook | ejemplo corto, y debajo viñetas con - (íconos: linkedin, facebook, youtube, x, whatsapp, instagram, pinterest, snapchat, twitch, telegram, discord, tiktok)
