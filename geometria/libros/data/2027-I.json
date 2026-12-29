@@ -2,9 +2,10 @@
   {
     "num": "01",
     "name": "Segmentos y ángulos",
+    "teoria": "geom-segmentos-angulos",
     "questions": [
       {
-        "text": "Colocar una V si es verdadero o una F si es falso, según lo que corresponda en las siguientes proposiciones:\nI. La intersección de dos rectas, siempre es un punto.\nII. Un punto es una figura geométrica.\nIII. Existe un punto P de AB, de modo que se cumpla: $\\text{AP} - \\text{PB} = 0$.\nIV. La distancia entre dos puntos distintos, siempre es un número real.",
+        "text": "Colocar una V si es verdadero o una F si es falso, según lo que corresponda en las siguientes proposiciones:\nI. La intersección de dos rectas, siempre es un punto.\nII. Un punto es una figura geométrica.\nIII. Existe un punto P de $\\overline{\\text{AB}}$, de modo que se cumpla: $\\text{AP} - \\text{PB} = 0$.\nIV. La distancia entre dos puntos distintos, siempre es un número real.",
         "topic": "Geometría · Segmentos y ángulos",
         "options": [
           {
@@ -28,7 +29,7 @@
             "text": "FFVV"
           }
         ],
-        "correct": 1
+        "correct": 3
       },
       {
         "text": "Sobre la cubierta de un portaviones norteamericano que se encuentra ingresando al Golfo Pérsico, se encuentran 8 aviones de combate F35 formados en línea recta cuyo orden de ubicación es del 1 hasta el 8 empezando por la proa. Si las distancias entre el primer avión con el tercero y el segundo con el cuarto son iguales; lo mismo para el tercer avión con el quinto y el cuarto con el sexto tienen la misma distancia; también para el quinto con el séptimo y el sexto con el octavo que también aquellas distancias son iguales. Si la distancia del primer avión con el segundo es $6\\text{ m}$; determine la distancia que tiene el séptimo y el octavo avión.",
@@ -59,7 +60,7 @@
         "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t01-o6vxm2piwf.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
-        "text": "Un estudiante del aula B1 de las instalaciones de la CPU Huacho, muy habilidoso, reta a sus amigos diciéndoles: \"Quien me conteste las 4 afirmaciones correctamente a la imagen le doy un regalito\".\nSe sabe que AB y PQ al medirlo, ambos tienen $5\\text{ cm}$ de longitud. Si uno de sus compañeros recibió el regalito ¿cuál fue su respuesta?\nI. $\\text{AB} = 5\\text{ cm}$\nII. $\\text{AB} \\cong \\text{PQ}$\nIII. $\\text{AB} = \\text{PQ}$\nIV. $\\overline{\\text{AB}} = \\overline{\\text{PQ}}$",
+        "text": "Un estudiante del aula B1 de las instalaciones de la CPU Huacho, muy habilidoso, reta a sus amigos diciéndoles: \"Quien me conteste las 4 afirmaciones correctamente a la imagen le doy un regalito\".\nSe sabe que AB y PQ al medirlo, ambos tienen $5\\text{ cm}$ de longitud. Si uno de sus compañeros recibió el regalito ¿cuál fue su respuesta?\nI. $\\overline{\\text{AB}} = 5\\text{ cm}$\nII. $\\text{AB} \\cong \\text{PQ}$\nIII. $\\text{AB} = \\text{PQ}$\nIV. $\\overline{\\text{AB}} = \\overline{\\text{PQ}}$",
         "topic": "Geometría · Segmentos y ángulos",
         "options": [
           {
@@ -87,7 +88,7 @@
         "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t01-o6vxm3gu85.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
-        "text": "Se diseña una línea recta donde se colocan los siguientes puntos de referencia: A, B, C, D y E; Además, se tiene como alcance lo siguiente:\n$${\\large\\displaystyle \\frac{\\text{AB}}{2} = \\frac{\\text{BC}}{3} = \\frac{\\text{CD}}{4} = \\frac{\\text{DE}}{\\text{AB}}}$$\nDetermine el mínimo valor entero (en u) que puede tener la longitud de $\\overline{\\text{AE}}$.",
+        "text": "Se diseña una línea recta donde se colocan los siguientes puntos de referencia: A, B, C, D y E; además, se cumple lo siguiente, donde la constante de proporcionalidad es un número entero positivo:\n$${\\large\\displaystyle \\frac{\\text{AB}}{2} = \\frac{\\text{BC}}{3} = \\frac{\\text{CD}}{4} = \\frac{\\text{DE}}{\\text{AB}}}$$\nDetermine el mínimo valor entero (en u) que puede tener la longitud de $\\overline{\\text{AE}}$.",
         "topic": "Geometría · Segmentos y ángulos",
         "options": [
           {
@@ -114,7 +115,7 @@
         "correct": 4
       },
       {
-        "text": "En un canal matriz de regadío en el distrito de Végueta, cuatro parceleros (1, 2, 3 y 4) son designados para la limpieza de $\\overline{\\text{AB}}$, $\\overline{\\text{BC}}$, $\\overline{\\text{CD}}$ y $\\overline{\\text{DE}}$ respectivamente, cuyas longitudes son iguales y los puntos son colineales tal como lo representa el gráfico. Si al término de la jornada al primer parcelero le faltó un tramo, el segundo solo hizo la mitad de su parte, el tercero solo le faltó $1\\text{ m}$ y el último parcelero le faltó el doble de lo que le faltó al primero. Determine el mínimo valor entero que puede tomar la matriz principal.",
+        "text": "En un canal matriz de regadío en el distrito de Végueta, cuatro parceleros (1, 2, 3 y 4) son designados para la limpieza de $\\overline{\\text{AB}}$, $\\overline{\\text{BC}}$, $\\overline{\\text{CD}}$ y $\\overline{\\text{DE}}$ respectivamente, cuyas longitudes son iguales y los puntos son colineales tal como lo representa el gráfico. Si al término de la jornada al primer parcelero le faltó un tramo, el segundo solo hizo la mitad de su parte, el tercero solo le faltó $1\\text{ m}$ y el último parcelero le faltó el doble de lo que le faltó al primero. Si todas las longitudes mencionadas son números enteros de metros, determine el mínimo valor que puede tomar la longitud total del canal, $\\overline{\\text{AE}}$.",
         "topic": "Geometría · Segmentos y ángulos",
         "options": [
           {
@@ -166,10 +167,10 @@
             "text": "FFFF"
           }
         ],
-        "correct": 0
+        "correct": 3
       },
       {
-        "text": "La figura muestra un tramo de dos rieles paralelas donde A y B son las estaciones de trenes para cada una. \"C\" es un lugar específico entre las rieles; entonces del gráfico ¿cuál debería ser la mínima medida del ángulo \"$y$\"?",
+        "text": "La figura muestra un tramo de dos rieles paralelas donde A y B son las estaciones de trenes para cada una. \"C\" es un lugar específico entre las rieles; entonces del gráfico ¿cuál debería ser la mínima medida entera, en grados, del ángulo \"$y$\"?",
         "topic": "Geometría · Segmentos y ángulos",
         "options": [
           {
@@ -197,7 +198,7 @@
         "graphic": "<img class=\"mc-img\" src=\"/assets/img/geometria/2027-I/t01-o6vxm67isd.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
-        "text": "Se tiene dos ángulos suplementarios AOB y BOC donde la $m\\angle\\text{AOB}$ es $40^\\circ40'40''$. Determine la medida del ángulo que forma la bisectriz de $m\\angle\\text{BOC}$, y el rayo $\\vec{\\text{OA}}$.",
+        "text": "Se tienen dos ángulos adyacentes suplementarios AOB y BOC donde la $m\\angle\\text{AOB}$ es $40^\\circ40'40''$. Determine la medida del ángulo que forma la bisectriz del $\\angle\\text{BOC}$ y el rayo $\\vec{\\text{OA}}$.",
         "topic": "Geometría · Segmentos y ángulos",
         "options": [
           {
@@ -224,7 +225,7 @@
         "correct": 3
       },
       {
-        "text": "Un estudiante del colegio adventista \"Ricardo Palma\" muy hábil con los cálculos desafía a su compañero al decirle: \"si sobre el interior de un ángulo agudo trazo \"$n$\" rayos, de modo que se determine ángulos de igual medida; entonces ¿cuál debe ser la medida del ángulo formado por el segundo y el último rayo trazado?\". Si el único dato que le ofrece a su compañero es que \"$n$\" es el igual a la cantidad de ceros en que termina $100!$. Halle la medida del ángulo solicitado por el estudiante.",
+        "text": "Un estudiante del colegio adventista \"Ricardo Palma\" muy hábil con los cálculos desafía a su compañero al decirle: \"si sobre el interior de un ángulo agudo trazo \"$n$\" rayos, de modo que se determine ángulos de igual medida; entonces ¿cuál es el mayor valor entero que puede tener la medida del ángulo formado por el segundo y el último rayo trazado?\". Si el único dato que le ofrece a su compañero es que \"$n$\" es igual a la cantidad de ceros en que termina $100!$. Halle la medida del ángulo solicitado por el estudiante.",
         "topic": "Geometría · Segmentos y ángulos",
         "options": [
           {
@@ -251,7 +252,7 @@
         "correct": 3
       },
       {
-        "text": "El siguiente gráfico representa dos rectas $\\text{L}_1$ y $\\text{L}_2$ de modo que son paralelas, diseñadas para elaborar un plano perimétrico de un terreno particular. Si $\\xi = 15^\\circ 15' 15''$ y $3\\beta = 0,5^\\circ n$, determine el valor de $x$.",
+        "text": "El siguiente gráfico representa dos rectas $\\text{L}_1$ y $\\text{L}_2$ de modo que son paralelas, diseñadas para elaborar un plano perimétrico de un terreno particular. Si $\\xi = 15^\\circ 15' 15''$ y $3\\beta = 0,5^\\circ$, determine el valor de $x$.",
         "topic": "Geometría · Segmentos y ángulos",
         "options": [
           {
