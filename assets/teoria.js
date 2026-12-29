@@ -153,7 +153,7 @@
     'ana-oseo': { v: 2, n: ['funose', 'matrizos', 'quimicahueso', 'celoseas', 'resorcio', 'esponjos', 'osteona', 'madurez', 'huesolargo', 'capashue', 'tiposhueso', 'osifmem', 'osifica', 'fractura', 'calciohueso', 'craneo', 'columna', 'vertebras', 'esqueleto', 'mano', 'articul'] },
     'ana-sangre': { v: 4, n: ['artven', 'funsangre', 'tubosangre', 'plasuero', 'oncotica', 'etapashemato', 'linsangre', 'eritro', 'transgases', 'vidaeritro', 'anemias', 'granulo', 'agranulo', 'linfoc', 'fagocita', 'megacario', 'hemostasia', 'cascada', 'gruposabo', 'pruebagrupo', 'aglutina', 'rhfetal', 'orglinf', 'defensas', 'estructig', 'adquirida', 'vasos', 'intercambio'] },
     'ana-cardiovascular': { v: 2, n: ['ubicor', 'corext', 'corazon', 'valvulas', 'paredcor', 'coronarias', 'conduccion', 'ecg', 'ciclocar', 'tiposcap', 'cayado', 'circula', 'fetal', 'presarte', 'placa'] },
-    'ana-respiratorio': { v: 1, n: ['viasresp', 'laringe', 'alveolo', 'ventila', 'espiro', 'gasestrans', 'controlresp'] },
+    'ana-respiratorio': { v: 2, n: ['viasresp', 'epiresp', 'nasal', 'senos', 'faringe', 'laringe', 'cuerdas', 'traquea', 'cortetraq', 'pulmones', 'pleura', 'acino', 'alveolo', 'membrana6', 'ventila', 'espiro', 'gasestrans', 'controlresp', 'enfresp'] },
     'ana-digestivo': { v: 1, n: ['tubodig', 'dientes', 'capasdig', 'estomago', 'glandgas', 'biliar', 'vellosidad', 'grueso'] },
     'ana-excretor': { v: 1, n: ['viasuri', 'rinoncorte', 'vejigacorte', 'nefrona', 'pasosorina', 'yuxta', 'raas', 'adhagua'] },
     'ana-reproductor': { v: 1, n: ['mascul', 'testiculo', 'celtest', 'femen', 'ovarioc', 'ciclomen', 'viajecig', 'placenta'] },
