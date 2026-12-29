@@ -664,6 +664,11 @@ html[data-modo="claro"] .ops li{background:#fff;border-color:#CFE6F7;color:#1332
 .ejr-r{margin-top:10px;background:rgba(88,204,2,.14);border:2px solid var(--verde);border-radius:14px;padding:10px 13px;font-size:16px;animation:sube .3s ease}
 /* Ejemplo con dibujo que avanza con los pasos: penúltimo paso amarillo (periodo) y último verde (grupo), como en el dibujo */
 .ejr-g{display:grid;gap:4px 16px;align-items:center;margin-top:10px}.ejr-g.sin{display:block;margin:0}.ejr .ejr-d,html[data-modo="claro"] .ejr .ejr-d{margin:0;padding:4px;background:#151C3F}.ejr-d svg{display:block;width:100%}.ejr-d [data-ver]{animation:none}@media(min-width:700px){.ejr-g:not(.sin){grid-template-columns:300px minmax(0,1fr)}.ejr-g:not(.sin) .ejr-p{margin-top:0}}
+/* Ejemplos cuyo dibujo se mueve una vez con el último paso: .antes = como empieza, .corre = se mueve y al final sale la respuesta. Sin esas clases (PDF) se ve el final */
+.ejm,.ejm3{transform:var(--f)}.ejw,.antes .ejm,.antes .ejm3{transform:var(--i)}.corre .ejm{animation:ejMv 1.7s .25s ease-in-out both}.corre .ejm.lin{animation-timing-function:linear}.corre .ejw{transform:var(--f);animation:ejMv 1.7s .25s ease-in-out both}.corre .ejm3{animation:ejMv3 2s .1s ease-in-out both}.corre .ejd{animation:ejDes 1.2s .3s both}
+@keyframes ejMv{from{transform:var(--i)}to{transform:var(--f)}}@keyframes ejMv3{0%{transform:var(--i)}42%,52%{transform:var(--m)}100%{transform:var(--f)}}@keyframes ejDes{to{opacity:.1}}@keyframes ejSale{from{opacity:0}to{opacity:1}}
+.ejr-d.corre [data-ver="3"],.ejr.mueve .ejr-r{animation:ejSale .35s 2s both}
+@media (prefers-reduced-motion:reduce){.corre .ejm,.corre .ejm3,.corre .ejw,.ejr-d.corre [data-ver="3"],.ejr.mueve .ejr-r{animation:none}.corre .ejd{animation:none;opacity:.1}}
 .ejr-g.fila{grid-template-columns:minmax(0,1fr)!important;gap:10px}.fila .ejr-d svg{max-width:387px;margin:0 auto}.con-d .ejr-p>div>span{font-size:13.5px}.con-d .ejr-p b{font-size:15.5px}.con-d .ejr-p i{width:23px;height:23px;font-size:12px}.con-d .ejr-r{font-size:14.5px;padding:8px 12px}@media(min-width:700px){.fila .ejr-p{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}}
 /* cerrado (sin .ab): solo la pregunta y el botón, en una línea; con el paso 1 se abre completo y «Ocultar pasos» lo vuelve a cerrar */
 .ejr{position:relative}.ejr-x{position:absolute;right:14px;top:10px;padding:5px 12px;border-radius:99px;border:1.5px solid var(--b);background:var(--s2);color:var(--t);font:800 12.5px Nunito;cursor:pointer}html[data-modo="claro"] .ejr-x{background:#fff;color:#13322C}.ejr:not(.ab) .ejr-x,.ejr:not(.ab) .ejr-g{display:none}
@@ -750,7 +755,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=153"></script>
+<script src="assets/teoria.js?v=154"></script>
 <script src="assets/teoria-laminas.js?v=70"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1659,7 +1664,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       az.querySelectorAll('.oculto').forEach(function (x) { x.classList.remove('oculto'); }); t.remove(); son('toque'); return;
     }
     if (t.hasAttribute('data-cierra')) {
-      var ex = t.closest('.ejr'), bp = ex.querySelector('[data-paso]'); ex.classList.remove('ab');
+      var ex = t.closest('.ejr'), bp = ex.querySelector('[data-paso]'); ex.classList.remove('ab', 'mueve');
       if (ex._pz) ex._pz();
       ex.querySelectorAll('.ejr-p>div,.ejr-r,.ejr-d [data-ver]').forEach(function (x) { x.classList.add('oculto'); });
       bp.classList.remove('oculto'); bp.textContent = 'Ver paso 1'; bp.focus({ preventScroll: true }); ex.scrollIntoView({ block: 'nearest' }); son('toque'); return;
@@ -1668,6 +1673,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       var ej = t.closest('.ejr'); ej.classList.add('ab'); var oc = ej.querySelectorAll('.ejr-p>.oculto');
       var va = ej.querySelectorAll('.ejr-p>div').length - oc.length + 1;   // paso que se destapa: el dibujo muestra sus capas data-ver hasta ahí; la respuesta es el paso siguiente
       ej.querySelectorAll('.ejr-d [data-ver]').forEach(function (g) { if (+g.dataset.ver <= va + (oc.length <= 1 ? 1 : 0)) g.classList.remove('oculto'); });
+      var dm = ej.querySelector('.ejr-d'); if (dm && dm.querySelector('.ejm,.ejm3,.ejw')) { dm.classList.toggle('antes', oc.length > 1); dm.classList.toggle('corre', oc.length <= 1); ej.classList.toggle('mueve', oc.length <= 1); }   // el dibujo se mueve con el último paso
       if (oc.length) oc[0].classList.remove('oculto');
       if (ej._pz) ej._pz();
       if (oc.length <= 1) { ej.querySelector('.ejr-r').classList.remove('oculto'); t.classList.add('oculto'); } else t.textContent = 'Ver paso ' + (ej.querySelectorAll('.ejr-p>div').length - oc.length + 2);
