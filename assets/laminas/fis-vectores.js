@@ -2,8 +2,8 @@
 (window.MCFisCola = window.MCFisCola || []).push(function (K) {
   const { LAM, L, C, E, R, G, OS, AZ, RO, AM, VE, NA, MO, GR, pizarra, mueve, late, hoja, celda, f1, gente, bloque, llanta, pasto } = K;
   // letras y trazos finos (regla de ella): afina lo que dibuja cada pieza
-  const fino = h => h.replace(/stroke-width="([\d.]+)"/g, (_, n) => `stroke-width="${+(n * .66).toFixed(2)}"`).replace(/font-weight="1000"/g, 'font-weight="700"'), fi = f => (...a) => fino(f(...a));
-  const [D, M, V, pil, F, raya, arco, cota] = ['D', 'M', 'V', 'pil', 'F', 'raya', 'arco', 'cota'].map(k => fi(K[k])), st = (c, w, x) => K.st(c, (w || 2) * .66, x);
+  const fino = h => h.replace(/stroke-width="([\d.]+)"/g, (_, n) => `stroke-width="${+(n * .56).toFixed(2)}"`).replace(/font-weight="1000"/g, 'font-weight="700"'), fi = f => (...a) => fino(f(...a));
+  const [D, M, V, pil, raya, arco, cota] = ['D', 'M', 'V', 'pil', 'raya', 'arco', 'cota'].map(k => fi(K[k])), st = (c, w, x) => K.st(c, (w || 2) * .56, x), F = K.Ff;
   const cs = a => Math.cos(a * Math.PI / 180), sn = a => Math.sin(a * Math.PI / 180);
   // flecha polar: desde (x, y), largo l, ángulo a (antihorario)
   const P = (x, y, l, a, c, w) => F(x, y, x + l * cs(a), y - l * sn(a), c, w);
@@ -76,7 +76,7 @@
     const O = [150, 178], A = 110, B = 90, n = 24, X = q => { const a = 90 - 90 * Math.cos(q * 2 * Math.PI); return [A + B * cs(a), -B * sn(a)]; };
     const li = (f, c, w) => `<path d="${f([A + B * cs(60), -B * sn(60)])}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"><animate attributeName="d" values="${Array.from({ length: n + 1 }, (_, i) => f(X(i / n))).join(';')}" dur="7s" repeatCount="indefinite"/></path>`;
     let s = pizarra(440, 214) + D(`M${O[0] + A + B} ${O[1]}A${B} ${B} 0 0 0 ${O[0] + A - B} ${O[1]}`, 0, '#8FA0D0', 1.8, ' stroke-dasharray="5 6"');
-    s += li(p => `M${O}L${f1(O[0] + p[0])} ${f1(O[1] + p[1])}`, RO, 6) + li(p => `M${O[0] + A} ${O[1]}L${f1(O[0] + p[0])} ${f1(O[1] + p[1])}`, AZ, 6) + F(...O, O[0] + A, O[1], AM, 6);
+    s += li(p => `M${O}L${f1(O[0] + p[0])} ${f1(O[1] + p[1])}`, RO, 2.8) + li(p => `M${O[0] + A} ${O[1]}L${f1(O[0] + p[0])} ${f1(O[1] + p[1])}`, AZ, 2.8) + F(...O, O[0] + A, O[1], AM, 6);
     s += mueve(C(0, 0, 8, '#fff', st(RO, 4)), q => { const p = X(q); return [O[0] + p[0], O[1] + p[1]]; }, 7, 24, .27) + V(206, 206, 'A', AM, 17) + V(354, 108, 'B', AZ, 17) + V(178, 98, 'R', RO, 18);
     s += pil(394, 190, 'máxima', VE, 12) + pil(110, 190, 'mínima', NA, 12) + K.T(80, 40, 'Si B gira,', 15, GR) + K.T(80, 58, 'R cambia', 15, GR);
     return hoja(s, 214, 'La resultante cambia con el ángulo');

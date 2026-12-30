@@ -31,6 +31,8 @@
   const pil = (x, y, s, c, z, w) => { z = z || 13; w = w || String(s).replace(/[_^{}]/g, '').length * z * .56 + 14; return R(f1(x - w / 2), f1(y - z * .92), f1(w), f1(z * 1.75), f1(z * .87), OS, st(c || BL, 1.6)) + M(x, f1(y + z * .32), s, z, c || BL); };
   // ---- flechas
   const F = (x, y, x2, y2, c, w) => meF(f1(x), f1(y), f1(x2), f1(y2), c, w || 4);
+  // vector fino (grosor mediano, punta delgada, sin borde): el que usan los temas pulidos; w en la misma escala que F
+  const Ff = (x, y, x2, y2, c, w) => { const g = Math.atan2(y2 - y, x2 - x), n = Math.max(2, (w || 4) * .46), l = 6 + n * 2, a = l * .38, u = Math.cos(g), v = Math.sin(g), bx = x2 - u * l, by = y2 - v * l; return D(`M${f1(x)} ${f1(y)}L${f1(bx + u)} ${f1(by + v)}`, 0, c || BL, +n.toFixed(2)) + D(`M${f1(x2)} ${f1(y2)}L${f1(bx - v * a)} ${f1(by + u * a)}L${f1(bx + v * a)} ${f1(by - u * a)}Z`, c || BL); };
   const cota = (x, y, x2, y2, s, dx, dy, c) => { const a = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI, p = (X, Y, g) => G(`translate(${f1(X)} ${f1(Y)}) rotate(${f1(g)})`, D('M6 -4L0 0L6 4', 0, c || GR, 1.8)); return D(`M${f1(x)} ${f1(y)}L${f1(x2)} ${f1(y2)}`, 0, c || GR, 1.8) + p(x, y, a) + p(x2, y2, a + 180) + (s ? M(f1((x + x2) / 2 + (dx || 0)), f1((y + y2) / 2 + (dy || 0)), s, 14, c || BL) : ''); };
   const raya = (d, c, w, g) => D(d, 0, c || GR, w || 1.8, ` stroke-dasharray="${g || '5 5'}"`);
   // arco de ángulo con centro (x, y), de a1 a a2 grados (antihorario, como en el cuaderno)
@@ -76,7 +78,7 @@
   // ---- salidas: hoja(440 de ancho) para láminas enteras y celda(ancho libre) para rejillas
   const hoja = (h, alto, t) => B.recorta(svg(defs() + h, alto, t || ''));
   const celda = (h, w, alto, t) => B.meCel(defs() + h, w, alto, t);
-  const K = Object.assign({}, B, { OS, AZ, RO, AM, VE, NA, MO, RJ, BL, GR, st, f1, M, V, pil, F, cota, raya, arco, panel, malla, pizarra, suelo, pasto, techo, tono, bola, bloque, llanta, auto, gente, muelle, polea, cuerda, mueve, gira, varia, late, ejes, hoja, celda });
+  const K = Object.assign({}, B, { OS, AZ, RO, AM, VE, NA, MO, RJ, BL, GR, st, f1, M, V, pil, F, Ff, cota, raya, arco, panel, malla, pizarra, suelo, pasto, techo, tono, bola, bloque, llanta, auto, gente, muelle, polea, cuerda, mueve, gira, varia, late, ejes, hoja, celda });
   window.MCFis = K;
   const cola = window.MCFisCola || [];
   window.MCFisCola = { push: f => f(K) };
