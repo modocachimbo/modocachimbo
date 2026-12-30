@@ -124,7 +124,7 @@ html.mc-astra .globo{border-bottom-color:#FF4FA3}html.mc-astra .globo b{color:#F
 .pasos button span b{display:block;font-size:11px;color:var(--dim)}
 .pasos button:focus-visible:not(:disabled) span{display:block}
 @media(hover:hover){.pasos button:not(:disabled):hover i{transform:scaleY(1.5)}.pasos button:not(:disabled):hover span{display:block}}
-.lec .tema{color:var(--tc,var(--lima))}.lec .np{white-space:nowrap}.lec .lec-s{display:block;margin-top:5px;font:900 17px/1.25 Nunito;font-style:normal;letter-spacing:0;color:var(--dim)}
+.lec .tema{color:var(--tc,var(--lima))}.lec .np{white-space:nowrap}
 /* viñetas (2026-12-17) */
 @media(min-width:900px){.tjs.n6,.tjs.n9{grid-template-columns:repeat(3,1fr)}.tjs.n4,.tjs.n8{grid-template-columns:repeat(4,1fr)}}
 .tj small{font-size:13px}
@@ -454,7 +454,7 @@ html[data-modo="claro"]{--bg:#FFFFFF;--s:#FFFFFF;--s2:#F3F4F6;--b:#E2E4E8;--t:#1
 html[data-modo="claro"] body{background:#fff;color:#13322C}
 html[data-modo="claro"] .top .back{color:#13322C}html[data-modo="claro"] .top .back svg{stroke:#13322C}
 html[data-modo="claro"] .home{background:#F3F4F6;border-color:#E2E4E8}html[data-modo="claro"] .home svg{fill:#13322C}
-html[data-modo="claro"] .lec{color:#13322C}html[data-modo="claro"] .lec :is(small,.lec-s){color:#5B6B67}
+html[data-modo="claro"] .lec{color:#13322C}html[data-modo="claro"] .lec  small{color:#5B6B67}
 html[data-modo="claro"] .pasos i{background:#E2E4E8}html[data-modo="claro"] .pasos i.on{background:var(--tc,#16A82B)}
 html[data-modo="claro"] .blk{background:#fff;border-color:#E2E4E8;border-bottom-color:#D3D8DE;box-shadow:0 2px 10px rgba(19,50,44,.04)}
 html[data-modo="claro"] .blk .et{color:#16A82B}html[data-modo="claro"] .blk .et b{background:#16A82B;color:#fff}
@@ -756,7 +756,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=202"></script>
+<script src="assets/teoria.js?v=203"></script>
 <script src="assets/teoria-laminas.js?v=70"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -1423,13 +1423,13 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       var ya = k < leidas;
       return '<button data-ir="' + k + '"' + (k === n ? ' class="aq" aria-current="step"' : '') + (ya ? '' : ' disabled') + ' aria-label="Parte ' + (k + 1) + ': ' + esc(x.titulo) + '" style="--tc:' + TC[(x.tc != null ? x.tc : x.ti || 0) % TC.length] + '"><i class="' + (ya ? 'on' : '') + '"></i><span aria-hidden="true"><b>Parte ' + (k + 1) + '</b>' + esc(x.titulo) + '</span></button>';
     }).join('') + '</nav>';
-    // El tema va junto a «Parte N de M»; al empezar un tema, su nombre es el título (y debajo, el de la parte si dice otra cosa); después, el subtítulo de cada parte
+    // El tema va junto a «Parte N de M»; el título es uno solo, sin subtítulo: en la parte 1, el nombre del tema; en las demás, el de la parte (sin repetir «Tema:»)
     var tema = p.tema || D.titulo, empieza = !n || (P[n - 1].ti || 0) !== (p.ti || 0), sub = '';
     if (empieza) {
       sub = p.titulo.toLowerCase().indexOf(tema.toLowerCase() + ':') === 0 ? p.titulo.slice(tema.length + 1).trim() : p.titulo;
       sub = sub.toLowerCase() === tema.toLowerCase() ? '' : sub.charAt(0).toUpperCase() + sub.slice(1);
     }
-    H += '<h2 class="disp lec" style="--tc:' + TC[(p.tc != null ? p.tc : p.ti || 0) % TC.length] + '"><small><span class="tema">' + esc(tema) + '</span> · <span class="np">Parte ' + (n + 1) + ' de ' + P.length + '</span></small>' + esc(empieza ? tema : p.titulo) + (sub ? '<em class="lec-s">' + esc(sub) + '</em>' : '') + '</h2>';
+    H += '<h2 class="disp lec" style="--tc:' + TC[(p.tc != null ? p.tc : p.ti || 0) % TC.length] + '"><small><span class="tema">' + esc(tema) + '</span> · <span class="np">Parte ' + (n + 1) + ' de ' + P.length + '</span></small>' + esc(!n ? tema : empieza ? sub || tema : p.titulo) + '</h2>';
     // Como en el Ordinario: primero la lección; en PC «Ojo» y «¿Sabías que?» a la derecha
     // y, después de la lección, las preguntas (la de la lección y los «¿Entendiste?»).
     var uni = unidades(p);

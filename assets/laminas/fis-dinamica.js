@@ -1,4 +1,4 @@
-/* Láminas de Física · Dinámica y gravitación (piezas en assets/laminas/fis-kit.js) */
+/* Láminas de Física · Dinámica (piezas en assets/laminas/fis-kit.js) */
 (window.MCFisCola = window.MCFisCola || []).push(function (K) {
   const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, arco, panel, malla, suelo, techo, pasto, bola, bloque, auto, gente, polea, cuerda, mueve, gira, hoja, celda, f1, pizarra, late, GU, tt, sombra, med, medv, tray, reloj, plano: ejesp, ej, mc, mcv, capa, pas, tx, CE, YA, V2 } = K.fina;
   const cs = a => Math.cos(a * Math.PI / 180), sn = a => Math.sin(a * Math.PI / 180);
@@ -51,16 +51,6 @@
   };
   LAM.centripeta.rejilla = 4;
 
-  LAM.gravita = function (N) {
-    const X = 118, Y = 118, tierra = r => C(X, Y, r, '#1C7FD0', st('#0E3F66', 2.4)) + D(`M${X - 30} ${Y - 26}q14 -16 30 -8q10 8 -2 16q2 14 -12 16q-20 -2 -16 -24ZM${X + 10} ${Y + 4}q18 -6 22 8q-4 18 -16 20q-10 -12 -6 -28ZM${X - 22} ${Y + 26}q10 -2 12 8q-8 8 -12 -8Z`, '#5DB82A', '#22560C', 1.4) + E(X - 18, Y - 26, 16, 8, '#fff', ' opacity=".25"'), luna = (x, y, r) => C(x, y, r, '#D5DCEC', st('#6A7698', 2)) + C(x - r * .3, y - r * .2, r * .22, '#A9B4D6') + C(x + r * .3, y + r * .3, r * .16, '#A9B4D6');
-    let s = panel(440, 380, '#14183C', '#080A1C') + Array.from({ length: 46 }, (_, i) => C(i * 97 % 437, i * 61 % 377, i % 3 * .5 + .7, '#fff', ' opacity=".7"')).join('');
-    s += tierra(48) + luna(338, 118, 22) + F(168, 118, 226, 118, AM, 6) + F(314, 118, 256, 118, AM, 6) + V(196, 102, 'F', AM, 17) + V(286, 102, 'F', AM, 17) + raya('M118 118V188M338 118V188', '#fff', 1.6) + cota(118, 182, 338, 182, '') + pil(228, 182, 'd', AZ, 15, 28) + M(118, 60, 'm_1', 16) + M(338, 84, 'm_2', 16);
-    s += D('M20 214H420', 0, '#2B3368', 2) + [[40, 100, 'F', 5.5], [260, 150, 'F/4', 2.6]].map((q, i) => bola(q[0], 290, 14, 'na') + bola(q[0] + q[1], 290, 14, 'az') + F(q[0] + 16, 290, q[0] + 16 + (i ? 14 : 32), 290, AM, q[3]) + F(q[0] + q[1] - 16, 290, q[0] + q[1] - 16 - (i ? 14 : 32), 290, AM, q[3]) + cota(q[0], 322, q[0] + q[1], 322, '') + pil(q[0] + q[1] / 2, 322, i ? '2d' : 'd', AZ, 13) + pil(q[0] + q[1] / 2, 258, q[2], AM, 14)).join('');
-    s += '<g>' + E(X, Y, 92, 78, 'none', st('#8FA3D9', 1.6, ' stroke-dasharray="4 6"')) + mueve(R(-7, -5, 14, 10, 2, '#FFE48A', st(OS, 1.6)) + R(-20, -4, 11, 8, 1, '#2E9BDC', st(OS, 1.2)) + R(9, -4, 11, 8, 1, '#2E9BDC', st(OS, 1.2)), q => [X + 92 * Math.cos(q * 2 * Math.PI + 2.4), Y - 78 * Math.sin(q * 2 * Math.PI + 2.4)], 7, 32) + '</g>';
-    s += L(N, 0, 236, 30, 212, 118) + L(N, 1, 346, 212, 300, 182) + L(N, 2, 330, 358, 378, 322) + L(N, 3, 66, 224, 74, 187);
-    return hoja(s, 380, 'Gravitación universal');
-  };
-
   const rampa = (x, y, b, a, l, h) => D(`M${x} ${y}H${x + b}V${f1(y - b * Math.tan(a * Math.PI / 180))}Z`, '#26305F', '#8FA0D0', 2.6, ' data-papel="#E3E9F7"') + G(`translate(${f1(x + l * cs(a))} ${f1(y - l * sn(a))}) rotate(${-a})`, h);
   const planeta = (x, y, r) => C(x, y, r, '#1C7FD0', st('#0E3F66', 2.4)) + G(`translate(${x} ${y}) scale(${f1(r / 48)})`, D('M-30 -26q14 -16 30 -8q10 8 -2 16q2 14 -12 16q-20 -2 -16 -24ZM10 4q18 -6 22 8q-4 18 -16 20q-10 -12 -6 -28ZM-22 26q10 -2 12 8q-8 8 -12 -8Z', '#5DB82A', '#22560C', 1.4));
   const sat = R(-5, -4, 10, 8, 2, '#FFE48A', st(OS, 1.4)) + R(-15, -3, 8, 6, 1, '#2E9BDC', st(OS, 1)) + R(7, -3, 8, 6, 1, '#2E9BDC', st(OS, 1));
@@ -102,26 +92,6 @@
     return celda(s, w, h, N[k]);
   };
   LAM.girovert.rejilla = 3;
-
-  LAM.galtura = function () {
-    const y = 104, u = 62, X = i => 64 + u * i; let s = pizarra(440, 200) + planeta(64, y, 46) + raya(`M64 ${y}H430`, GU, 1.6);
-    s += [1, 2, 3].map((i, k) => { const x = [110, 202, 294][k] ; return C(x, y, 5, AM, st(OS, 1.8)) + F(x, y - 12, x - [64, 26, 13][k], y - 12, RO, 6) + pil(x + (k ? 0 : 18), 58, ['g', 'g/4', 'g/9'][k], RO, 14); }).join('') + med(64, 110, 172, 'R', '#fff') + med(64, 202, 190, '', AZ).replace(/<rect[^>]*>/, '');
-    s = pizarra(440, 210) + planeta(64, y, 46) + raya(`M64 ${y}H430`, GU, 1.6);
-    s += [[112, 40, 'g'], [204, 24, 'g/4'], [296, 14, 'g/9']].map((p, k) => C(p[0], y, 5, AM, st(OS, 1.8)) + F(p[0], y + 14, p[0] - p[1], y + 14, RO, 5.5) + pil(p[0], y - 28, p[2], RO, 14) + raya(`M${p[0]} ${y + 8}V${156 + k * 18}`, GU, 1.4) + K.fina.cota(64, 152 + k * 18, p[0], 152 + k * 18, '', 0, 0, [AZ, VE, AM][k]) + tt(p[0] + 8, 157 + k * 18, ['R', '2R', '3R'][k], 14, [AZ, VE, AM][k], 'start')).join('');
-    s += mueve(sat, q => [380 + 26 * cs(360 * q), 60 + 14 * sn(360 * q)], 6, 24) + tt(372, 128, 'más lejos,', 13) + tt(372, 146, 'menos gravedad', 13);
-    return hoja(s, 210, 'La gravedad disminuye con el cuadrado de la distancia');
-  };
-
-  LAM.kepler = function (N, _h, k) {
-    const w = 160, h = 130, X = 80, Y = 66, A = 62, B = 46, c = Math.sqrt(A * A - B * B), P = e => [X + A * Math.cos(e), Y - B * Math.sin(e)]; let s = pizarra(w, h);
-    const kep = m => { let e = m; for (let i = 0; i < 8; i++) e = m + c / A * Math.sin(e); return e; };   // anomalía excéntrica con el Sol en el foco derecho: rápido cerca del Sol
-    if (k < 2) s += E(X, Y, A, B, 'none', st('#8FA0D0', 2.4)) + sol(X + c, Y, 9);
-    if (k === 0) s += C(X - c, Y, 3.4, GU) + tt(X + c, Y + 26, 'foco', 11.5, AM) + tt(X - c, Y + 18, 'foco', 11.5) + mueve(bola(0, 0, 7, 'az'), q => P(kep(2 * Math.PI * q)), 6, 40, .3);
-    if (k === 1) { const sec = (a, b, col) => { const p = Array.from({ length: 13 }, (_, i) => P(kep(a + (b - a) * i / 12)).map(f1).join(' ')); return D(`M${X + c} ${Y}L${p.join('L')}Z`, col, 0, 0, ' opacity=".4"'); }, d = .62; s += sec(-d / 1, d / 1, RO) + sec(Math.PI - d, Math.PI + d, AZ) + sol(X + c, Y, 9) + mueve(bola(0, 0, 7, 've'), q => P(kep(2 * Math.PI * q)), 6, 40, .3) + tt(X - 40, Y + 4, 'A', 14, '#fff') + tt(X + 56, Y - 34, 'A', 14, '#fff'); }
-    if (k === 2) s += sol(X, Y, 10) + [26, 54].map((r, i) => C(X, Y, r, 'none', st('#8FA0D0', 2)) + gira(bola(X + r, Y, 6 + i, i ? 'na' : 've'), X, Y, i ? 12 : 4, [0, -360])).join('') + tt(X, 14 + 112, 'lejos: lento', 11.5, NA);
-    return celda(s, w, h, N[k]);
-  };
-  LAM.kepler.rejilla = 3;
 
   // ---- ejemplos con dibujo por pasos
   ej('ejcajaocho', 'Caja jalada con fricción', () => suelo(0, 320, 136) + mueve(bloque(92, 135, 70, 54, 'ma', '8 kg', 15) + F(170, 106, 240, 106, AM, 6) + F(92, 144, 66, 144, RJ, 5.5), q => [40 * q * q, 0], 3, 16, 0) + tx(256, 92, '50 N', 14, AM) + tx(52, 166, '10 N', 14, RJ) +
@@ -173,12 +143,4 @@
   ej('ejmontanarusa', 'Fondo de una montaña rusa', () => D('M10 60Q100 236 190 60', 0, '#8FA0D0', 7) + D('M10 60Q100 236 190 60', 0, RJ, 2.4) + C(100, 48, 3.5, '#fff') + raya('M100 48V136', GU, 1.6) + tx(124, 74, '10 m', 13) + G('translate(100 146)', R(-22, -22, 44, 17, 5, '#2E9BDC', st('#0E3F66', 2)) + [-10, 8].map(x => C(x, -28, 6, '#E8B48A', st(OS, 1.4))).join('') + [-13, 13].map(x => C(x, -4, 5, OS, st('#8E9ABF', 2))).join('')) + F(126, 134, 172, 134, AZ, 5.5) + tx(166, 156, '20 m/s', 13, AZ) + F(92, 150, 92, 188, VE, 5.5) + tx(60, 188, '6000 N', 13, VE) +
     capa(1, F(108, 116, 108, 24, MO, 5.8) + tx(122, 32, 'N', 15, MO) + pas(248, 60, 'N − 6000 = 24 000', CE, 11.5)) + capa(2, pas(256, 92, '6000 + 24 000', YA, 12)) + capa(3, pas(256, 128, '30 kN', V2, 15)));
 
-  ej('ejnulagrav', 'Punto donde se anula la gravedad', () => { const X = d => 40 + 8 * d; return raya(`M${X(0)} 100H${X(30)}`, GU, 1.8) + bola(X(0), 100, 14, 'az') + bola(X(30), 100, 26, 'na') + tx(X(0), 72, 'm', 16, AZ) + tx(X(30), 62, '4m', 16, NA) + mc(X(0), X(30), 150, '30 m', '#C9D3F5') + C(X(10), 100, 7, '#fff', st(OS, 2)) + tx(X(10), 82, 'M', 14) +
-    capa(1, F(X(10) - 8, 100, X(10) - 42, 100, CE, 6) + F(X(10) + 8, 100, X(10) + 42, 100, YA, 6) + pas(160, 24, 'fuerzas iguales', CE)) + capa(2, pas(160, 50, '30 − x = 2x', YA)) + capa(3, mc(X(0), X(10), 182, 'x = 10 m', V2)); });
-
-  ej('ejaltura', 'Gravedad a una altura R', () => planeta(74, 112, 50) + raya('M74 112H250', GU, 1.6) + C(124, 112, 5, AM, st(OS, 2)) + tx(146, 98, '10 m/s²', 13, AM) + C(174, 112, 5, RO, st(OS, 2)) + K.fina.cota(74, 178, 124, 178, '', 0, 0, '#C9D3F5') + tx(99, 196, 'R', 14) + K.fina.cota(124, 178, 174, 178, '', 0, 0, '#C9D3F5') + tx(149, 196, 'h = R', 14) +
-    capa(1, mc(74, 174, 40, '2R', CE)) + capa(2, F(166, 122, 144, 122, YA, 5.5) + pas(252, 142, '10 ÷ 2²', YA)) + capa(3, pas(252, 176, '2,5 m/s²', V2, 14)));
-
-  ej('ejsatelites', 'Dos satélites a distinta distancia', () => { const X = 104, Y = 105; return planeta(X, Y, 14) + C(X, Y, 25, 'none', st('#8FA0D0', 2)) + C(X, Y, 94, 'none', st('#8FA0D0', 2)) + gira(G(`translate(${X + 25} ${Y}) scale(.7)`, sat), X, Y, 1.5, [0, -360]) + gira(G(`translate(${X} ${Y - 94})`, sat), X, Y, 12, [0, -360]) + tx(X + 42, Y + 20, 'r', 15, AM) + tx(X + 74, Y + 84, '4r', 15, AM) + tx(260, 34, 'el de r: 3 h', 14, AM) +
-    capa(1, pas(254, 74, '(T/3)² = 4³ = 64', CE, 12)) + capa(2, pas(260, 106, 'T/3 = 8', YA)) + capa(3, pas(260, 142, 'T = 24 h', V2, 14)); });
 });
