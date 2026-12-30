@@ -62,6 +62,7 @@ const REF = { datos: null, filtro: 'todos', buscar: '', anular: null, ocupado: f
   .ref-h { display: flex; gap: 12px; padding: 7px 2px; border-bottom: 1px solid #221C3C; font: 700 13.5px Nunito, sans-serif; color: var(--text-dim); }
   .ref-h b { color: #fff; } .ref-hf { flex: 0 0 56px; font-weight: 900; color: #A99FC8; }
   .ref-ojo { color: #FCD34D; font-weight: 900; }
+  @media (max-width: 560px) { .ref-gc { flex-wrap: wrap; } .ref-gn { flex-basis: calc(100% - 60px); } }
   @media (max-width: 700px) { .ref-res { grid-template-columns: 1fr 1fr; } .ref-fila { flex-wrap: wrap; } .ref-fil .inp { margin-left: 0; width: 100%; } }`;
   document.head.appendChild(st);
 })();
