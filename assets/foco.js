@@ -1,6 +1,6 @@
 /* =========================================================
-   Modo Cachimbo · Foco antiguo para cambiar modo claro / oscuro (BETA)
-   Solo admin + influencers (clase "arcade-si" de assets/arcade-beta.js).
+   Modo Cachimbo · Foco antiguo para cambiar modo claro / oscuro
+   Lo ven todos los alumnos; el inicial es oscuro y cada uno elige.
    Cuelga del techo del escenario del búho (#escena), a la izquierda
    de los accesos. Jalar la cadenita: prendido = claro, apagado = oscuro.
    Se guarda en localStorage 'mc-modo-beta' (lo lee index.html y guardia.js).
@@ -42,7 +42,6 @@
     '@keyframes fcGira{0%{transform:rotate(9deg)}25%{transform:rotate(-7deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}100%{transform:rotate(0)}}' +
     '#mcFoco .fc-vid{fill:url(#fcOff)}#mcFoco .fc-fil{stroke:#7a6a55}#mcFoco .fc-glow{opacity:0;transition:opacity .25s}' +
     '#mcFoco.on .fc-vid{fill:url(#fcOn)}#mcFoco.on .fc-fil{stroke:#fff3b0}#mcFoco.on .fc-glow{opacity:1}' +
-    '#mcFoco .fc-beta{position:absolute;left:50%;top:62px;transform:translateX(calc(-100% - 4px));font:900 8px/1 Nunito,sans-serif;letter-spacing:.5px;padding:2px 4px;border-radius:99px;background:#F59E0B;color:#2a1600}' +
     '@media (prefers-reduced-motion:reduce){#mcFoco,#mcFoco.gira{animation:none}}';
 
   function ubicar() {
@@ -76,25 +75,19 @@
     var e = document.getElementById('escena'); if (!e) return;
     if (!document.getElementById('mcFocoCss')) { var s = document.createElement('style'); s.id = 'mcFocoCss'; s.textContent = CSS; document.head.appendChild(s); }
     foco = document.createElement('button');
-    foco.type = 'button'; foco.id = 'mcFoco'; foco.title = 'Modo claro / oscuro (beta)';
-    foco.setAttribute('aria-label', 'Cambiar a modo claro u oscuro (beta)');
-    foco.innerHTML = SVG + '<span class="fc-beta">BETA</span>';
+    foco.type = 'button'; foco.id = 'mcFoco'; foco.title = 'Modo claro / oscuro';
+    foco.setAttribute('aria-label', 'Cambiar a modo claro u oscuro');
+    foco.innerHTML = SVG;
     foco.classList.toggle('on', modo() === 'claro');
     foco.addEventListener('click', jalar);
     foco.addEventListener('animationend', function () { foco.classList.remove('gira'); });
     e.appendChild(foco);
     ubicar();
   }
-  function quitar() {
-    if (foco) { foco.remove(); foco = null; }
-    // sin acceso a la beta: siempre oscuro (sin sesión aún no se sabe: se respeta lo guardado)
-    if (modo() === 'claro' && !raiz.classList.contains('mc-fuera')) ponerModo('oscuro');
-  }
-  function revisar(ok) { if (ok) crear(); else quitar(); }
-
   function iniciar() {
-    if (raiz.classList.contains('arcade-si')) crear();
-    document.addEventListener('mc-arcade', function (ev) { revisar(ev.detail); });
+    crear();
+    // Los accesos de la derecha cambian de ancho cuando se sabe si ve el Arcade: se reubica
+    document.addEventListener('mc-arcade', ubicar);
     window.addEventListener('resize', ubicar);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
