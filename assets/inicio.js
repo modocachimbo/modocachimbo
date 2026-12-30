@@ -393,6 +393,7 @@
       plat.innerHTML = id === 'escena-galaxia' ? '<i></i><i></i><i></i>' : C.piso(id);
     }
     var guardado = { id: id };
+    e.classList.toggle('con-foto', id !== 'escena-galaxia' && !!(C.fondoEscena && C.fondoEscena(id)));
     if (id === 'escena-galaxia') v.forEach(function (k) { e.style.removeProperty(k); });
     else {
       var fi = C.fondoEscena && C.fondoEscena(id);

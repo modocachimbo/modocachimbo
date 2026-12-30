@@ -487,11 +487,12 @@
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/buho.js"></script>
 <script src="assets/rango.js?v=186"></script>
-<script src="assets/coleccion.js?v=228"></script>
+<script src="assets/coleccion.js?v=229"></script>
 <script src="assets/tarjeta-perfil.js?v=212"></script>
 <script src="assets/buho/buho-datos.js"></script>
 <script src="assets/buho/astra-datos.js"></script>
 <script src="assets/buho/nova-urbano-datos.js"></script>
+<script src="assets/buho/nova-verano-datos.js"></script>
 <script src="assets/buho/nova-navideno-datos.js"></script>
 <script src="assets/buho/astra-navidena-datos.js"></script>
 <script src="assets/buho/astra-urbano-datos.js"></script>
@@ -613,6 +614,7 @@
     // El escenario: su cielo y su piso, como en el inicio
     var eid = P('escena'), et = C.escena(eid);
     if (eid === 'escena-galaxia') $('pEsc').style.removeProperty('--esc');
+    else if (C.fondoEscena(eid)) $('pEsc').style.setProperty('--esc', 'url("' + C.fondoEscena(eid) + '") center bottom/cover no-repeat, ' + et[3]);
     else $('pEsc').style.setProperty('--esc', 'radial-gradient(120% 85% at 50% 30%, ' + et[0] + ' 0%, ' + et[3] + ' 42%, #0b0818 85%)');
     $('pPiso').innerHTML = C.piso(eid);
     pintarTarjeta();

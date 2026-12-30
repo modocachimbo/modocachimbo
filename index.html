@@ -504,6 +504,8 @@ html:not(.arcade-si) .solo-beta { display: none !important; }
 :root[data-modo="claro"] .nubes { display: block; }
 .halo { position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 2px dashed var(--halo); animation: girar 40s linear infinite; z-index: -1; }
 @keyframes girar { to { rotate: 360deg; } }
+/* Escenario con imagen (Playa y los que se suben en el Panel): sin foco, nubes ni halo encima */
+.escena.con-foto::before, .escena.con-foto .halo, .escena.con-foto .nubes { display: none !important; }
 .plat { position: absolute; left: 30%; right: 30%; bottom: 17%; height: 11%; z-index: -1; }
 .plat i { position: absolute; inset: 0; clip-path: polygon(9% 0, 91% 0, 100% 50%, 91% 100%, 9% 100%, 0 50%); }
 .plat i:nth-child(1) { background: var(--plat-borde); filter: drop-shadow(0 0 10px var(--plat-borde)); }
@@ -518,7 +520,7 @@ html:not(.arcade-si) .solo-beta { display: none !important; }
 @keyframes buhoSombra { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.94); opacity: .85; } }
 .buho > .mcb, .buho > .mcb-disfraz { position: relative; z-index: 1; }
 .buho .mcb[class*="mcb-pj-"] { width: 112%; margin-left: -6%; }
-.buho .mcb.mcb-pj-nova-urbano, .buho .mcb.mcb-pj-nova-navideno, .buho .mcb.mcb-pj-astra-navidena, .buho .mcb.mcb-pj-astra-urbano, .buho .mcb.mcb-pj-nova-verde { width: 100%; margin-left: 0; }
+.buho .mcb.mcb-pj-nova-urbano, .buho .mcb.mcb-pj-nova-verano, .buho .mcb.mcb-pj-nova-navideno, .buho .mcb.mcb-pj-astra-navidena, .buho .mcb.mcb-pj-astra-urbano, .buho .mcb.mcb-pj-nova-verde { width: 100%; margin-left: 0; }
 .buho .mcb-disfraz { display: block; width: 118%; margin-left: -9%; height: auto; aspect-ratio: auto; translate: 0 6%; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .4)); transform-origin: 50% 100%; animation: buhoFlota 3.2s ease-in-out infinite; }
 .buho .mcb-antiguo { width: 100%; margin-left: 0; translate: 0 2%; }
 .buho .mcb-antiguo svg { display: block; width: 100%; height: auto; }
@@ -1998,7 +2000,7 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
           <div class="plat" aria-hidden="true"><i></i><i></i><i></i></div>
           <script>/* El escenario que llevas puesto, al instante al recargar (lo guarda pintarEscenario en assets/inicio.js); así no se ve antes el de siempre */
           (function(){try{var g=JSON.parse(localStorage.getItem('mc_escena_pintada')||'null');if(!g||!g.v||g.id==='escena-galaxia')return;
-          var e=document.getElementById('escena'),p=e.querySelector('.plat');Object.keys(g.v).forEach(function(k){if(g.v[k])e.style.setProperty(k,g.v[k]);});
+          var e=document.getElementById('escena'),p=e.querySelector('.plat');Object.keys(g.v).forEach(function(k){if(g.v[k])e.style.setProperty(k,g.v[k]);});if(/^url/.test(g.v['--esc-cielo']||''))e.classList.add('con-foto');
           if(g.piso){p.innerHTML=g.piso;p.setAttribute('data-fondo',g.id);}}catch(x){}})();</script>
           <div class="buho" id="buho"></div>
           <div class="globo" id="globo" role="status" aria-live="polite"></div>
@@ -2132,11 +2134,12 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 </template>
 
 <script src="assets/rango.js"></script>
-<script src="assets/coleccion.js?v=228"></script>
+<script src="assets/coleccion.js?v=229"></script>
 <script src="assets/tarjeta-perfil.js?v=212"></script>
 <script src="assets/buho/buho-datos.js"></script>
 <script src="assets/buho/astra-datos.js"></script>
 <script src="assets/buho/nova-urbano-datos.js"></script>
+<script src="assets/buho/nova-verano-datos.js"></script>
 <script src="assets/buho/nova-navideno-datos.js"></script>
 <script src="assets/buho/astra-navidena-datos.js"></script>
 <script src="assets/buho/astra-urbano-datos.js"></script>
@@ -2145,7 +2148,7 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <script src="assets/buho/rosa-antigua-datos.js"></script>
 <script src="assets/buho/buho-vivo.js"></script>
 <script src="assets/buho.js"></script>
-<script src="assets/inicio.js?v=220"></script>
+<script src="assets/inicio.js?v=221"></script>
 <script src="assets/foco.js?v=3"></script>
 <script src="assets/clanes.js?v=8"></script>
 <script src="assets/clanes-inicio.js?v=217"></script>
