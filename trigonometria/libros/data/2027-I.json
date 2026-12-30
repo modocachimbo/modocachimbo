@@ -563,6 +563,7 @@
   {
     "num": "03",
     "name": "Razones trigonométricas de ángulos en posición normal",
+    "teoria": "trig-posicion-normal",
     "questions": [
       {
         "text": "Del gráfico mostrado, efectúe:\n$E = \\sec\\theta + \\tan\\theta$\n[IMG:assets/img/trigonometria/2027-I/t03-aaphgpxk4u.webp]",
@@ -673,7 +674,7 @@
         "correct": 3
       },
       {
-        "text": "Gilbert se presentó a sus exámenes finales de Geometría y Trigonometría. Los puntajes $A$ y $B$, respectivamente, corresponden a las notas de cada materia. Averigüe en qué materia obtuvo el más alto puntaje.\n[IMG:assets/img/trigonometria/2027-I/t03-aaphgzg34j.webp]\n$A = 16\\operatorname{sen}\\alpha + 12$\n$B = 4\\sec^2\\phi + 13$",
+        "text": "Gilbert se presentó a sus exámenes finales de Geometría y Trigonometría. Los puntajes $A$ y $B$, respectivamente, corresponden a las notas de cada materia. Averigüe cuál fue su puntaje más alto.\n[IMG:assets/img/trigonometria/2027-I/t03-aaphgzg34j.webp]\n$A = 16\\operatorname{sen}^2\\alpha + 12$\n$B = 4\\sec^2\\phi + 13$",
         "topic": "Trigonometría · Razones trigonométricas de ángulos en posición normal",
         "options": [
           {
@@ -839,6 +840,7 @@
   {
     "num": "04",
     "name": "Reducción al Primer Cuadrante",
+    "teoria": "trig-reduccion",
     "questions": [
       {
         "text": "Reduzca:\n$$H = \\frac{\\operatorname{sen} 135^\\circ \\cdot \\tan 210^\\circ}{\\operatorname{sen} 120^\\circ \\cdot \\cos 315^\\circ}$$",
@@ -1084,28 +1086,28 @@
         "correct": 1
       },
       {
-        "text": "En la figura, $A$ y $B$ representan los puntos de contacto de las ruedas de una bicicleta en el suelo. Un día Juan va manejando su bicicleta hasta que la rueda trasera pasa por el punto $C$, donde $BC = 33\\pi\\text{ metros}$. Si las calorías perdidas por Juan al manejar dicho tramo son $(200 + 70\\cos\\theta)\\text{ calorías}$, donde $\\theta$ es el ángulo de giro de la rueda, y los radios de las ruedas miden $20\\text{ centímetros}$ cada una, ¿Cuántas calorías perdió Juan en el trayecto?",
+        "text": "En la figura, $A$ y $B$ representan los puntos de contacto de las ruedas de una bicicleta en el suelo. Un día Juan va manejando su bicicleta hasta que la rueda delantera pasa por el punto $C$, donde $BC = 33\\pi\\text{ metros}$. Si las calorías perdidas por Juan al manejar dicho tramo son $(200 + 70\\cos\\theta)\\text{ calorías}$, donde $\\theta$ es el ángulo de giro de la rueda, y los radios de las ruedas miden $20\\text{ centímetros}$ cada una, ¿Cuántas calorías perdió Juan en el trayecto?",
         "topic": "Trigonometría · Reducción al Primer Cuadrante",
         "options": [
           {
             "letter": "A",
-            "text": "166 cal"
+            "text": "270 cal"
           },
           {
             "letter": "B",
-            "text": "165 cal"
+            "text": "130 cal"
           },
           {
             "letter": "C",
-            "text": "170 cal"
+            "text": "200 cal"
           },
           {
             "letter": "D",
-            "text": "180 cal"
+            "text": "165 cal"
           },
           {
             "letter": "E",
-            "text": "185 cal"
+            "text": "235 cal"
           }
         ],
         "correct": 1,
@@ -1116,6 +1118,7 @@
   {
     "num": "05",
     "name": "Identidades Trigonométricas y Razones de Ángulos Compuestos",
+    "teoria": "trig-identidades",
     "questions": [
       {
         "text": "Simplifique:\n$$R = \\dfrac{\\operatorname{sen} x}{\\csc x} + \\dfrac{\\cos x}{\\sec x} + \\dfrac{\\tan x}{\\cot x}$$",
@@ -1247,7 +1250,7 @@
           },
           {
             "letter": "E",
-            "text": "32"
+            "text": "31"
           }
         ],
         "correct": 4
@@ -1392,6 +1395,7 @@
   {
     "num": "06",
     "name": "Identidades de ángulo doble, mitad y triple",
+    "teoria": "trig-angulo-doble",
     "questions": [
       {
         "text": "Si $\\tan x = 2/5$ y $x$ es agudo, calcule $\\operatorname{sen} 2x$.",
@@ -1529,7 +1533,7 @@
         "correct": 0
       },
       {
-        "text": "En la figura, se representa una instalación de tuberías para desagüe que desemboca en el punto E. Si $DE = 5\\text{ m}$, halle la longitud del tubo representado por el segmento BC.\n[IMG:assets/img/trigonometria/2027-I/t06-9prah2977d.webp]",
+        "text": "En la figura, se representa una instalación de tuberías para desagüe que desemboca en el punto E. Si $DE = 5\\text{ m}$ y el ángulo $ADC$ es recto, halle la longitud del tubo representado por el segmento BC.\n[IMG:assets/img/trigonometria/2027-I/t06-9prah2977d.webp]",
         "topic": "Trigonometría · Identidades de ángulo doble, mitad y triple",
         "options": [
           {
@@ -1668,6 +1672,7 @@
   {
     "num": "07",
     "name": "Transformaciones Trigonométricas",
+    "teoria": "trig-transformaciones",
     "questions": [
       {
         "text": "Simplifique: $E = 2\\operatorname{sen} 41^\\circ \\cos 19^\\circ - \\operatorname{sen} 22^\\circ$",
@@ -1944,6 +1949,7 @@
   {
     "num": "08",
     "name": "Circunferencia Trignométricas",
+    "teoria": "trig-circunferencia",
     "questions": [
       {
         "text": "En la CT mostrada, calcula el área sombreada.\n[IMG:assets/img/trigonometria/2027-I/t08-xg68le4wjr.webp]",
@@ -2086,23 +2092,23 @@
         "options": [
           {
             "letter": "A",
-            "text": "$1 + \\text{sen}\\,\\alpha - \\cos \\alpha$"
+            "text": "$1 + \\text{sen}\\,\\theta - \\cos \\theta$"
           },
           {
             "letter": "B",
-            "text": "$0{,}5(1 - \\text{sen}\\,\\alpha + \\cos \\alpha)$"
+            "text": "$0{,}5(1 - \\text{sen}\\,\\theta + \\cos \\theta)$"
           },
           {
             "letter": "C",
-            "text": "$\\text{sen}\\,\\alpha + \\cos \\alpha$"
+            "text": "$\\text{sen}\\,\\theta + \\cos \\theta$"
           },
           {
             "letter": "D",
-            "text": "$1 + \\tan \\alpha + \\cot \\alpha$"
+            "text": "$1 + \\tan \\theta + \\cot \\theta$"
           },
           {
             "letter": "E",
-            "text": "$0{,}5(1 - \\tan \\alpha - \\cot \\alpha)$"
+            "text": "$0{,}5(1 - \\tan \\theta - \\cot \\theta)$"
           }
         ],
         "correct": 4
@@ -2121,7 +2127,7 @@
           },
           {
             "letter": "C",
-            "text": "$2/3$"
+            "text": "$4/5$"
           },
           {
             "letter": "D",
@@ -2220,6 +2226,7 @@
   {
     "num": "09",
     "name": "Funciones Trigonométricas",
+    "teoria": "trig-funciones",
     "questions": [
       {
         "text": "Hallar el rango de la función:\n$f(x) = 1 + \\operatorname{sen} x + \\operatorname{sen}^2 x$",
@@ -2496,9 +2503,10 @@
   {
     "num": "10",
     "name": "Funciones Trigonométricas Inversas",
+    "teoria": "trig-inversas",
     "questions": [
       {
-        "text": "Calcula:\n$B = 2\\text{ArcSen}\\frac{\\sqrt{2}}{2} + 3\\text{ArcSen}{\\sqrt{3}}{}$",
+        "text": "Calcula:\n$B = 2\\text{ArcSen}\\frac{\\sqrt{2}}{2} + 3\\text{ArcSen}\\frac{\\sqrt{3}}{2}$",
         "topic": "Trigonometría · Funciones Trigonométricas Inversas",
         "options": [
           {
@@ -2687,7 +2695,7 @@
         "correct": 4
       },
       {
-        "text": "Un ingeniero civil está diseñando la rampa de acceso para un nuevo centro comercial. Para garantizar la seguridad de los peatones y carritos de compras, el ángulo de inclinación de la rampa inicial respecto a la horizontal, expresado en radianes como $\\theta_1 = \\text{ArcTan}\\,x$ y el ángulo complementario de diseño estructural, $\\theta_2 = \\text{ArcCos}$ deben cumplir con estándar de resistencia sísmica y distribución de cargas modelado por la siguiente relación:\n$3\\text{ArcTan}\\,x - \\frac{9\\pi}{8} - 2\\text{ArcCotx}$\nSi para la construcción se requiere calcular el valor del parámetro de diseño $x$, determine dicho valor.",
+        "text": "Un ingeniero civil está diseñando la rampa de acceso para un nuevo centro comercial. Para garantizar la seguridad de los peatones y carritos de compras, el ángulo de inclinación de la rampa inicial respecto a la horizontal, expresado en radianes como $\\theta_1 = \\text{ArcTan}\\,x$ y el ángulo complementario de diseño estructural, $\\theta_2 = \\text{ArcCot}\\,x$, deben cumplir con estándar de resistencia sísmica y distribución de cargas modelado por la siguiente relación:\n$3\\text{ArcTan}\\,x = \\frac{9\\pi}{8} - 2\\text{ArcCot}\\,x$\nSi para la construcción se requiere calcular el valor del parámetro de diseño $x$, determine dicho valor.",
         "topic": "Trigonometría · Funciones Trigonométricas Inversas",
         "options": [
           {

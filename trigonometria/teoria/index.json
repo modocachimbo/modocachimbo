@@ -10,5 +10,53 @@
     "titulo": "Razones trigonométricas de ángulos agudos",
     "partes": 10,
     "actualizado": "2026-12-30T05:32:58.094Z"
+  },
+  {
+    "codigo": "trig-posicion-normal",
+    "titulo": "Razones trigonométricas de ángulos en posición normal",
+    "partes": 8,
+    "actualizado": "2026-12-30T06:18:02.274Z"
+  },
+  {
+    "codigo": "trig-reduccion",
+    "titulo": "Reducción al primer cuadrante",
+    "partes": 8,
+    "actualizado": "2026-12-30T06:10:50.302Z"
+  },
+  {
+    "codigo": "trig-identidades",
+    "titulo": "Identidades trigonométricas y razones de ángulos compuestos",
+    "partes": 8,
+    "actualizado": "2026-12-30T06:11:01.267Z"
+  },
+  {
+    "codigo": "trig-angulo-doble",
+    "titulo": "Identidades de ángulo doble, mitad y triple",
+    "partes": 8,
+    "actualizado": "2026-12-30T06:18:14.555Z"
+  },
+  {
+    "codigo": "trig-transformaciones",
+    "titulo": "Transformaciones trigonométricas",
+    "partes": 8,
+    "actualizado": "2026-12-30T06:17:25.631Z"
+  },
+  {
+    "codigo": "trig-circunferencia",
+    "titulo": "Circunferencia trigonométrica",
+    "partes": 8,
+    "actualizado": "2026-12-30T06:15:48.901Z"
+  },
+  {
+    "codigo": "trig-funciones",
+    "titulo": "Funciones trigonométricas",
+    "partes": 8,
+    "actualizado": "2026-12-30T06:16:01.877Z"
+  },
+  {
+    "codigo": "trig-inversas",
+    "titulo": "Funciones trigonométricas inversas",
+    "partes": 8,
+    "actualizado": "2026-12-30T06:11:58.444Z"
   }
 ]
