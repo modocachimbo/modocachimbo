@@ -174,7 +174,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - musica-panel.js: Subir música · notificaciones-panel.js: Notificaciones push (Web) · novedades-panel.js: Avisos de temas y cursos nuevos
 - ojo-claves-panel.js: Editar preguntas: caja «Ojo de claves (Modo estudio)» · pausa-panel.js: Mantenimiento de la web · perfil-panel.js: Perfil del alumno
 - planes-panel.js: Planes y precios (Web) — solo admin · practica-panel.js: Ajustes de la práctica (Cursos) · prompt-ia.js: "Copiar prompt para IA"
-- recursos-panel.js: Recursos · referidos-panel.js: Referidos («Invita a 5», BETA) · regalos-panel.js: Regalos (se abre dentro de Correo → Regalos)
+- recursos-panel.js: Recursos (recVentana = ventana de precio para vender o quitar de la Tienda) · referidos-panel.js: Referidos («Invita a 5», BETA) · regalos-panel.js: Regalos (se abre dentro de Correo → Regalos)
 - reporte-descarga.js: Reportes: descargar la lista filtrada (todo o por curso) en PDF o en P · reportes-alumno.js: Estado de los reportes en "Mi perfil" del alumno · resenas-panel.js: Reseñas
 - simulacro-panel.js: Top 10 semanal del Simulacro (Alumnos) · subir.js: Subir tema · tarjetas-panel.js: Flashcards del profesor (Editar → tema → Tarjetas)
 - temas-fijos-panel.js: Temas fijos · tematicas-panel.js: Temáticas (con «Temáticas en beta (solo admins)»: Probar en mi cuenta) · teoria-panel.js: Teoría interactiva (CPU) · teoria-vincular.js: Teoría → «Vincular a temas»: vincula o quita con un clic por tema, curso, área o todo el ciclo; guarda en Supabase, ajustes clave teorias_<ciclo> (dígitos en letras: 2027-I = teorias_cach_i), por nombre del tema

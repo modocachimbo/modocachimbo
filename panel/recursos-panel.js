@@ -38,6 +38,55 @@ const recRango = n => window.MCRango ? MCRango.nombre(MCRango.nivel(REC_RANGO_XP
 (function estilosRecursos() {
   const st = document.createElement('style');
   st.textContent = `
+  .btn-ghost.en-tienda { border-color: #C64DF0; color: #E7A6FF; }
+  .rec-vt { width: min(400px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); margin: auto; padding: 0; border: 2px solid #2C2549; border-bottom-width: 5px; border-radius: 22px; background: #151127; color: #EEEAF7; font-family: 'Nunito', 'Inter', sans-serif; overflow: auto; }
+  .rec-vt::backdrop { background: rgba(6,4,14,.72); }
+  .rec-vt form { position: relative; display: flex; flex-direction: column; padding: 20px; }
+  .rec-vt .x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 12px; background: none; color: #A99FC8; cursor: pointer; }
+  .rec-vt .x:hover { background: #1D1834; color: #EEEAF7; }
+  .rec-vt .x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+  .rec-vt .cab { display: flex; align-items: center; gap: 14px; padding-right: 24px; margin-bottom: 18px; }
+  .rec-vt .dib { flex: none; width: 104px; height: 116px; display: grid; place-items: center; overflow: hidden; border-radius: 16px; background: #1D1834; border: 2px solid color-mix(in srgb, var(--c) 55%, transparent); }
+  .rec-vt .dib .mcc-dib { display: grid; place-items: center; width: 100%; height: 100%; }
+  .rec-vt .dib .mcc-dib img { max-width: 92px; max-height: 104px; object-fit: contain; }
+  .rec-vt .dib .ban { width: 100%; height: 26px; background: center/cover; }
+  .rec-vt h3 { margin: 0 0 8px; font-size: 21px; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+  .rec-vt .est { display: inline-flex; white-space: nowrap; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 800; color: #A99FC8; }
+  .rec-vt .est.si { color: #E7A6FF; }
+  .rec-vt .est .dia { width: 15px; height: 15px; }
+  .rec-vt label { font-size: 14px; font-weight: 800; margin-bottom: 7px; }
+  .rec-vt .campo { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 2px solid #2F284E; border-radius: 14px; background: #0E0B1D; }
+  .rec-vt .campo:focus-within { border-color: #C6E000; }
+  .rec-vt .campo .dia { flex: none; width: 24px; height: 24px; }
+  .rec-vt .campo input { flex: 1; min-width: 0; height: 52px; border: 0; outline: 0; background: none; color: inherit; font: 900 22px 'Nunito', 'Inter', sans-serif; }
+  .rec-vt .campo input::placeholder { color: #8078A0; font-weight: 700; font-size: 17px; }
+  .rec-vt .rap { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 7px; margin: 10px 0 18px; }
+  .rec-vt .rap button { min-height: 42px; padding: 0 4px; border: 2px solid #2F284E; border-radius: 12px; background: #1D1834; color: #D8D2EA; font: 800 14px 'Nunito', 'Inter', sans-serif; cursor: pointer; }
+  .rec-vt .rap button:hover { border-color: #C6E000; }
+  .rec-vt .rap button.on { background: #C6E000; border-color: #C6E000; color: #151A03; }
+  .rec-vt .err { margin: -6px 0 14px; font-size: 13.5px; font-weight: 700; color: #ff8a8a; }
+  .rec-vt .btn-main { width: 100%; min-height: 50px; font-size: 15px; }
+  .rec-vt .quitar { min-height: 46px; margin-top: 10px; border: 2px solid rgba(224,60,60,.5); border-radius: 14px; background: none; color: #ff8a8a; font: 800 14.5px 'Nunito', 'Inter', sans-serif; cursor: pointer; }
+  .rec-vt .quitar:hover { background: rgba(224,60,60,.12); }
+  .rec-vt button:disabled { opacity: .5; cursor: not-allowed; }
+  .rec-vt button:focus-visible { outline: 3px solid #C6E000; outline-offset: 2px; }
+  .rec-vt .nota { margin: 10px 0 0; font-size: 13px; line-height: 1.45; font-weight: 600; color: #A99FC8; text-align: center; }
+  .rec-vt .cab + .nota { margin: 0 0 6px; font-size: 14.5px; text-align: left; }
+  html[data-modo="claro"] .btn-ghost.en-tienda { border-color: #A928D4 !important; color: #8A1BB0 !important; }
+  html[data-modo="claro"] .rec-vt { background: #FFFFFF; border-color: #E2E4E8; color: #13322C; }
+  html[data-modo="claro"] .rec-vt :is(h3, label) { color: #13322C; }
+  html[data-modo="claro"] .rec-vt :is(.est, .nota, .x) { color: #3D4F4A; }
+  html[data-modo="claro"] .rec-vt .est.si { color: #8A1BB0; }
+  html[data-modo="claro"] .rec-vt .x:hover { background: #F3F4F6; }
+  html[data-modo="claro"] .rec-vt .dib { background: #F3F4F6; }
+  html[data-modo="claro"] .rec-vt .campo { background: #FFFFFF; border-color: #C9CED6; }
+  html[data-modo="claro"] .rec-vt .campo:focus-within { border-color: #16A82B; }
+  html[data-modo="claro"] .rec-vt .campo input { background: none !important; border: 0 !important; color: #13322C !important; }
+  html[data-modo="claro"] .rec-vt .campo input::placeholder { color: #5B6B67; }
+  html[data-modo="claro"] .rec-vt .rap button { background: #F3F4F6; border-color: #E2E4E8; color: #13322C; }
+  html[data-modo="claro"] .rec-vt .rap button.on { background: #16A82B; border-color: #16A82B; color: #FFFFFF; }
+  html[data-modo="claro"] .rec-vt :is(.err, .quitar) { color: #C22525; }
+  html[data-modo="claro"] .rec-vt button:focus-visible { outline-color: #16A82B; }
   .rec-zona { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 1; min-height: 90px; border-radius: 14px; border: 2px dashed #3A3260; background: #0f0b1e; color: var(--text-dim); font: 800 13px/1.4 Nunito, sans-serif; text-align: center; cursor: pointer; overflow: hidden; padding: 10px; }
   .rec-zona.sobre { border-color: var(--accent); color: var(--accent); }
   .rec-zona input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -425,11 +474,73 @@ function recMarcarRegla() {
 }
 
 /* ---------- Lista ---------- */
-// Vender en la Tienda (Personajes y skins) con diamantes: solo lo que no es «para todos»
+// Vender en la Tienda (sección Skins) con diamantes: solo lo que no es «para todos». Precio 0 = gratis; sin precio = no sale
 function recVentaHtml(x) {
   if (!recRegalable(x) || x.visible === false) return '';
-  const p = (REC.precios || {})[x.id];
-  return `<button class="btn-ghost" type="button" data-venta="${esc(x.id)}" title="Precio en diamantes en Tienda → Personajes y skins"${p ? ' style="border-color:#C64DF0;color:#E7A6FF"' : ''}>${p ? '💎 ' + p + ' · En Tienda' : 'Vender'}</button>`;
+  const p = (REC.precios || {})[x.id], hay = p != null;
+  return `<button class="btn-ghost${hay ? ' en-tienda' : ''}" type="button" data-venta="${esc(x.id)}" title="Precio en diamantes en Tienda → Skins">${hay ? (p > 0 ? '💎 ' + p : 'Gratis') + ' · En Tienda' : 'Vender'}</button>`;
+}
+// Los que tienda.html nunca muestra aunque tengan precio (NO_SK): regalos de antes
+const REC_NO_TIENDA = /^buho-(rosa-|nova-verde|antigu|nova-navideno)/;
+const REC_DIA = '<svg class="dia" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11L22 9.5 12 21 2 9.5z" fill="#35B8FF"/><path d="M6.5 4 8.5 9.5 12 4zM17.5 4l-2 5.5L12 4z" fill="#A9E4FF"/><path d="M8.5 9.5h7L12 21z" fill="#6FD0FF"/><path d="M2 9.5h6.5L12 21z" fill="#1893DB"/></svg>';
+// Ventana para vender, cambiar el precio, regalar en la Tienda o quitarlo de ella
+function recVentana(x) {
+  const p = (REC.precios || {})[x.id], hay = p != null, no = REC_NO_TIENDA.test(x.id), C = window.MCColeccion;
+  const it = x.fijo && C && (C.item(x.id) || (C.fijos || []).find(f => f.id === x.id));
+  const dib = x.fijo ? (it ? '<span class="mcc-dib">' + C.dibujo(it) + '</span>' : '')
+    : x.espacio === 'racha' ? `<span class="ban" style="background-image:url(&quot;${esc(x.img)}&quot;)"></span>` : recDibujo(x);
+  const R = REC_RAREZA[x.rareza] || REC_RAREZA.comun;
+  const d = document.createElement('dialog');
+  d.className = 'rec-vt'; d.setAttribute('aria-labelledby', 'recVtNom');
+  d.innerHTML = `<form method="dialog" novalidate>
+    <button class="x" type="button" data-vt="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="cab" style="--c:${R.c}"><div class="dib">${dib}</div>
+      <div><h3 id="recVtNom">${esc(x.nom)}</h3><span class="est${hay && !no ? ' si' : ''}">${no ? 'No se vende' : !hay ? 'No está en la Tienda' : p > 0 ? 'En la Tienda: ' + p + REC_DIA : 'Gratis en la Tienda'}</span></div></div>
+    ${no ? '<p class="nota">Es un regalo de un evento pasado, por eso la Tienda nunca lo muestra. Puedes entregarlo con «Regalar».</p>'
+      : `<label for="recVtPrecio">Precio en diamantes</label>
+    <div class="campo">${REC_DIA}<input id="recVtPrecio" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Ej.: 100" value="${hay ? p : ''}"></div>
+    <div class="rap">${[0, 50, 100, 200, 500].map(n => `<button type="button" data-n="${n}">${n || 'Gratis'}</button>`).join('')}</div>`}
+    <p class="err" role="alert" hidden></p>
+    ${no ? '' : `<button class="btn-main" type="submit"></button>`}
+    ${hay ? '<button class="quitar" type="button" data-vt="quitar">Quitar de la Tienda</button><p class="nota">Quien ya lo tiene lo conserva en su colección.</p>' : ''}
+  </form>`;
+  document.body.appendChild(d);
+  const inp = d.querySelector('input'), ok = d.querySelector('[type=submit]'), err = d.querySelector('.err');
+  const num = () => /^\d+$/.test(inp.value.trim()) ? +inp.value.trim() : null;
+  const ver = () => {
+    if (!inp) return;
+    const n = num(), vale = n !== null && n <= 100000;
+    d.querySelectorAll('[data-n]').forEach(b => b.classList.toggle('on', n !== null && +b.dataset.n === n));
+    ok.disabled = !vale || (hay && n === p);
+    ok.textContent = n === 0 ? 'Poner gratis' : hay ? 'Guardar precio' : 'Poner a la venta';
+    err.hidden = !inp.value.trim() || vale; err.textContent = 'Escribe un número entero de 0 a 100000.';
+  };
+  const guardar = async n => {
+    const bts = d.querySelectorAll('button:not(.x)'); bts.forEach(b => { b.disabled = true; });
+    let e = null;
+    try { const c = await MCAuth.listo; e = (await c.rpc('skin_precio', { p_item: x.id, p_precio: n })).error; } catch (er) { e = er; }
+    if (e) {
+      const m = e.message || '';
+      bts.forEach(b => { b.disabled = false; }); ver(); err.hidden = false;
+      err.textContent = /function|does not exist|column/i.test(m) ? 'Falta correr supabase/170-tienda-skins.sql.' : /es_gratis/.test(m) ? 'Lo que es para todos no se vende.' : 'No se pudo guardar: ' + (m || 'revisa tu conexión') + '.';
+      return;
+    }
+    REC.precios = REC.precios || {};
+    if (n === null) delete REC.precios[x.id]; else REC.precios[x.id] = n;
+    d.close(); recPintarLista();
+    toast(n === null ? `«${x.nom}» ya no está en la Tienda` : n ? `«${x.nom}» a la venta por ${n} diamantes` : `«${x.nom}» sale gratis en la Tienda`);
+  };
+  d.addEventListener('close', () => d.remove());
+  d.addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (ev.target === d || (b && b.dataset.vt === 'cerrar')) { d.close(); return; }
+    if (b && b.dataset.n) { inp.value = b.dataset.n; ver(); }
+    if (b && b.dataset.vt === 'quitar') guardar(null);
+  });
+  d.querySelector('form').addEventListener('submit', ev => { ev.preventDefault(); if (ok && !ok.disabled) guardar(num()); });
+  if (inp) inp.addEventListener('input', ver);
+  ver(); d.showModal();
+  if (inp) { inp.focus(); inp.select(); }
 }
 function recItemHtml(x) {
   if (x.fijo) return recFijoHtml(x);
@@ -645,20 +756,7 @@ async function recAccionLista(ev) {
   if (b.dataset.rgabrir) { REC.regalar = !REC.regalar; recPintarLista(); return; }
   if (b.dataset.rgp) { REC.rgPara = b.dataset.rgp; recPintarLista(); return; }
   const c = await MCAuth.listo;
-  if (b.dataset.venta) {
-    const x = buscar(b.dataset.venta), antes = (REC.precios || {})[x.id];
-    const t = prompt(`Precio de «${x.nom}» en diamantes en la Tienda (sección Skins). 0 = gratis (regalo).\nDéjalo vacío para quitarlo de la Tienda.`, antes || '');
-    if (t === null) return;
-    const n = String(t).trim() === '' ? null : parseInt(t, 10);
-    if (n !== null && !(n >= 0 && n <= 100000)) { toast('Escribe un número de 0 a 100000', true); return; }
-    b.disabled = true;
-    const r = await c.rpc('skin_precio', { p_item: x.id, p_precio: n });
-    b.disabled = false;
-    if (r.error) { toast(/function|does not exist|column/i.test(r.error.message || '') ? 'Falta correr supabase/170-tienda-skins.sql' : /es_gratis/.test(r.error.message || '') ? 'Lo que es para todos no se vende' : (r.error.message || 'No se pudo'), true); return; }
-    REC.precios = REC.precios || {};
-    if (n === null) delete REC.precios[x.id]; else REC.precios[x.id] = n;
-    toast(n === null ? 'Ya no se vende en la Tienda' : `A la venta por ${n} diamantes`); recPintarLista(); return;
-  }
+  if (b.dataset.venta) { recVentana(buscar(b.dataset.venta)); return; }
   if (b.dataset.rgok) {
     const d = REC.rgPara === 'todos' ? null : recDestinos(REC.rgTxt);
     if (d && d.malos.length) { toast('No se entiende: ' + d.malos.slice(0, 3).join(', '), true); return; }
