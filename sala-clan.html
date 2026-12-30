@@ -589,7 +589,7 @@ html[data-modo="claro"] .slot { border-color: #C4C9CE !important; }
         s.dataset.lado = li ? 'b' : 'a'; s.dataset.i = i; if (k) s.dataset.k = k;
         var w = document.createElement('div'); w.className = 'bh-w';
         if (j && j.codigo && !j.yo) { w.dataset.jug = j.codigo; w.setAttribute('role', 'button'); w.setAttribute('tabindex', '0'); w.setAttribute('aria-label', 'Ver a ' + (j.apodo || '')); }
-        var bh = document.createElement('div'); bh.className = 'bh', m = k && viejos[k];
+        var bh = document.createElement('div'), m = k && viejos[k]; bh.className = 'bh';
         if (!m && pj === 'antiguo') { m = document.createElement('div'); m.className = 'mcb mcb-antiguo'; m.innerHTML = MCBuho.svg(j && j.yo ? 'feliz' : 'normal', 200); }
         else if (!m && window.MCBuhoVivo) { try { m = MCBuhoVivo.crear(j && j.yo ? 'saludando' : 'oficial', pj); } catch (e) { m = null; } }
         if (m) bh.append(m);

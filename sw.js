@@ -19,6 +19,10 @@
      conexión se queda colgada): si en 4 s no responde, o responde con
      una redirección a otro sitio o un error 5xx, sale lo guardado.
    - «./» e «index.html» son la misma página (la app abre en «./»).
+   - Lo ya bajado de la publicación actual no se vuelve a pedir: GitHub Pages pone
+     a TODOS los archivos la hora de la última publicación (Last-Modified). Con la hora
+     de la página que se abre se sabe qué guardado está al día (alDia). Al publicar
+     algo nuevo, cambia la hora y todo se vuelve a pedir una vez.
    Cambiar este archivo NO necesita subir VERSION (el navegador ya trae el sw.js nuevo);
    subirla borra todo lo guardado y deja a los alumnos sin nada hasta que vuelvan a abrir cada página con internet.
    ========================================================= */
@@ -58,11 +62,24 @@ self.addEventListener('fetch', e => {
   e.respondWith(primeroInternet(req));
 });
 
+// Hora (ms) de la última publicación vista: la trae cada página que se abre con internet
+let publicada = 0;
+function hora(r) { return Date.parse((r && r.headers.get('Last-Modified')) || '') || 0; }
+// ¿Lo guardado es de esa publicación o más nuevo? Los archivos de una misma publicación
+// se llevan unos segundos entre sí (margen: 15 s). Sin hora (vista previa), se pregunta como siempre.
+// El panel publica y vuelve a leer con la página abierta: sus datos (.json) van siempre a internet.
+function alDia(r, req) {
+  if (!r || !publicada || hora(r) < publicada - 15000) return false;
+  if (req.cache === 'no-store' || req.cache === 'reload') return false;
+  return !(/\/panel\//.test(req.referrer) && /\.json$/i.test(new URL(req.url).pathname));
+}
+
 // Lo guardado sale al instante; en paralelo se pide al servidor y se guarda para la próxima.
 // Si no había nada guardado, espera al servidor como siempre.
 async function guardadoYRevisa(req, e) {
   const c = await caches.open(VERSION);
   const hit = await c.match(req) || await enPaquete(req);
+  if (alDia(hit, req)) return hit;
   const red = fetch(req, { cache: 'no-cache' }).then(async r => {
     if (r.ok && r.type === 'basic') { c.put(req, r.clone()); if ((await paquetes()).length) alPaquete(req, r.clone()); }
     return r;
@@ -114,12 +131,17 @@ let malaHasta = 0;
 async function primeroInternet(req) {
   const c = await caches.open(VERSION);
   const pagina = req.mode === 'navigate';
+  if (!pagina) {
+    const ya = await c.match(req);
+    if (alDia(ya, req)) return sinGuardar(ya);
+  }
   if (!pagina && Date.now() < malaHasta) {
     const ya = await guardadaDe(req, c);
     if (ya) { fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok && r.type === 'basic' && !r.redirected) c.put(req, r); }).catch(() => {}); return ya; }
   }
   // Pide al servidor (no-cache: si no cambió responde 304, casi sin datos) y guarda lo bueno
   const red = fetch(req, { cache: 'no-cache' }).then(async r => {
+    if (r.ok && r.type === 'basic' && pagina) publicada = Math.max(publicada, hora(r));
     if (r.ok && r.type === 'basic' && !r.redirected) { c.put(req, r.clone()); if ((await paquetes()).length) alPaquete(req, r.clone()); }
     return r;
   });

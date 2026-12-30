@@ -91,7 +91,10 @@
     var leerVersiones = function () {
       return Promise.all(archivos().map(function (p) {
         return fetch(p, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
-          return r.ok ? p + '=' + (r.headers.get('etag') || r.headers.get('last-modified') || '') : '';
+          // En GitHub Pages el etag es «hora de publicación-tamaño» y la hora cambia en TODOS los archivos con cada
+          // publicación: se compara solo el tamaño, para no recargar cuando el archivo sigue igual
+          var et = r.headers.get('etag') || '', m = /^(?:W\/)?"[0-9a-f]+-([0-9a-f]+)"$/i.exec(et);
+          return r.ok ? p + '=' + (m ? m[1] : et || r.headers.get('last-modified') || '') : '';
         }).catch(function () { return null; });
       })).then(function (l) { return l.indexOf(null) >= 0 ? null : l.join('|'); });
     };
@@ -112,7 +115,11 @@
       if (document.hidden) {
         oculta = Date.now();
         // La primera vez que se sale de la página se anota qué versión tiene cada archivo
-        if (!versiones && !revisando) { revisando = true; leerVersiones().then(function (v) { versiones = v; revisando = false; }); }
+        // (pasados 3 s: al ir a otra página también «se sale» y esos pedidos le quitaban señal a la que se abre)
+        if (!versiones && !revisando) setTimeout(function () {
+          if (!document.hidden || versiones || revisando) return;
+          revisando = true; leerVersiones().then(function (v) { versiones = v; revisando = false; });
+        }, 3000);
         return;
       }
       if (!oculta || Date.now() - oculta < 600000 || !versiones || revisando) return;
