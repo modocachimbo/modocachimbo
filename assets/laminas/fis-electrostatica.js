@@ -29,7 +29,7 @@
     const f = d => 1 / (d * d), F1 = (y, d, n, t) => q(40, y, 13, 1) + mueve(q(0, 0, 13, 1), () => [40 + d, y], 9, 1) + F(40 + d + 16, y, 40 + d + 16 + n, y, AM, 6) + cota(40, y + 22, 40 + d, y + 22, '') + pil(40 + d + 34 + n, y, t, AM, 13);
     const g = ejes(262, 196, 150, 150, '', 'F'), P = Array.from({ length: 24 }, (_, i) => 1 + i * 2.2 / 23);
     let s = panel(440, 244) + malla(440, 244, 20) + F1(36, 40, 76, 'F') + F1(104, 80, 19, 'F/4') + F1(172, 120, 10, 'F/9') + M(60, 80, 'd', 14) + M(80, 148, '2d', 14) + M(100, 216, '3d', 14) + g.s;
-    const p = d => [d / 3.4, f(d) * .9]; s += g.lin(P.map(p), RO, 5) + [1, 2, 3].map((d, i) => { const z = g.p(...p(d)); return raya(`M${z[0]} ${z[1]}V196`, 'rgba(255,255,255,.4)', 1.4) + C(z[0], z[1], 5.5, AM, st(OS, 2)) + M(z[0], 214, ['d', '2d', '3d'][i], 13); }).join('') + g.pto(z => p(1 + 2.2 * z), 4) + T(394, 232, 'distancia', 12, GR);
+    const p = d => [d / 3.4, f(d) * .9]; s += g.lin(P.map(p), RO, 5) + [1, 2, 3].map((d, i) => { const z = g.p(...p(d)); return raya(`M${z[0]} ${z[1]}V196`, GU, 1.4) + C(z[0], z[1], 5.5, AM, st(OS, 2)) + M(z[0], 214, ['d', '2d', '3d'][i], 13); }).join('') + g.pto(z => p(1 + 2.2 * z), 4) + T(394, 232, 'distancia', 12, GR);
     return hoja(s, 244, 'La fuerza baja con el cuadrado de la distancia');
   };
 
@@ -42,7 +42,7 @@
   LAM.lineascampo.rejilla = 4;
 
   LAM.campopunto = function () {
-    const f = (y, sg) => q(70, y, 22, sg) + raya(`M94 ${y}H380`, 'rgba(255,255,255,.45)', 1.6) + (sg > 0 ? F(270, y, 350, y, RO, 7) : F(270, y, 190, y, AZ, 7)) + C(270, y, 6.5, AM, st(OS, 2)) + M(270, y - 16, 'P', 16, AM) + V(sg > 0 ? 340 : 200, y - 16, 'E', sg > 0 ? RO : AZ, 17);
+    const f = (y, sg) => q(70, y, 22, sg) + raya(`M94 ${y}H380`, GU, 1.6) + (sg > 0 ? F(270, y, 350, y, RO, 7) : F(270, y, 190, y, AZ, 7)) + C(270, y, 6.5, AM, st(OS, 2)) + M(270, y - 16, 'P', 16, AM) + V(sg > 0 ? 340 : 200, y - 16, 'E', sg > 0 ? RO : AZ, 17);
     return hoja(panel(440, 204) + malla(440, 204, 20) + f(54, 1) + f(140, -1) + T(92, 92, 'se aleja de la carga +', 12, GR, 'start') + T(92, 178, 'se acerca a la carga −', 12, GR, 'start') + K.meFl('M284 54H400', q(0, 0, 7, 1), 2.4, 0) + K.meFl('M256 140H112', q(0, 0, 7, 1), 2.8, 0), 204, 'Dirección del campo eléctrico en un punto');
   };
 
@@ -70,7 +70,7 @@
   };
 
   LAM.asociacond = function (N, _h, k) {
-    const w = 200, h = 170, co = (x, y, c, n) => R(x - 12, y - 20, 24, 40, 0, k ? '#1E3B2C' : '#1D2A5C') + D(`M${x - 6} ${y - 20}V${y + 20}M${x + 6} ${y - 20}V${y + 20}`, 0, c, 5) + M(x, y - 27, n, 14, c), pi = (x, y) => R(x - 10, y - 18, 20, 36, 0, k ? '#1E3B2C' : '#1D2A5C') + D(`M${x - 5} ${y - 17}V${y + 17}`, 0, '#fff', 3) + D(`M${x + 5} ${y - 9}V${y + 9}`, 0, '#fff', 6);
+    const w = 200, h = 170, co = (x, y, c, n) => R(x - 12, y - 20, 24, 40, 0, '#141B3E') + D(`M${x - 6} ${y - 20}V${y + 20}M${x + 6} ${y - 20}V${y + 20}`, 0, c, 5) + M(x, y - 27, n, 14, c), pi = (x, y) => R(x - 10, y - 18, 20, 36, 0, '#141B3E') + D(`M${x - 5} ${y - 17}V${y + 17}`, 0, '#fff', 3) + D(`M${x + 5} ${y - 9}V${y + 9}`, 0, '#fff', 6);
     let s = panel(w, h, ['#22306B', '#23492F'][k]) + malla(w, h, 20), d = k ? 'M24 46H176V146H24ZM24 98H176' : 'M24 62H176V128H24Z';
     s += D(d, 0, '#E08A4A', 4) + (k ? co(100, 46, VE, 'C_1') + co(100, 98, AM, 'C_2') : co(66, 62, VE, 'C_1') + co(134, 62, AM, 'C_2')) + pi(100, k ? 146 : 128);
     s += [0, 1.5].map(b => K.meFl(k ? 'M176 146V46H112' : 'M176 128V62H146', C(0, 0, 4, '#7CC8FF', st(OS, 1.2)), 3, b) + K.meFl(k ? 'M88 98H24V146H86' : 'M54 62H24V128H86', C(0, 0, 4, '#7CC8FF', st(OS, 1.2)), 3, b)).join('');

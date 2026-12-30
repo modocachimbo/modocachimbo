@@ -4,8 +4,8 @@
   const CU = '#E08A4A', cable = d => D(d, 0, OS, 8) + D(d, 0, CU, 4.6);
   const elec = (d, n, t) => Array.from({ length: n }, (_, i) => K.meFl(d, C(0, 0, 5.4, '#1C7FD0', st('#DCF3FF', 1.2)) + D('M-2.6 0h5.2', 0, '#fff', 1.7), t, i * t / n)).join('');
   // resistor en zigzag sobre un fondo que tapa el cable; v = vertical
-  const res = (x, y, c, v, fo) => G(`translate(${x} ${y})${v ? ' rotate(90)' : ''}`, R(-28, -7, 56, 14, 0, fo || '#1D2456') + D('M-28 0H-22L-17 -9L-8 9L1 -9L10 9L17 -9L22 0H28', 0, OS, 7.4) + D('M-28 0H-22L-17 -9L-8 9L1 -9L10 9L17 -9L22 0H28', 0, c, 4));
-  const bat = (x, y, v, fo) => G(`translate(${x} ${y})${v ? ' rotate(-90)' : ''}`, R(-7, -18, 14, 36, 0, fo || '#1D2456') + D('M7 -17V17', 0, '#fff', 3.4) + D('M-7 -9V9', 0, '#fff', 7));
+  const res = (x, y, c, v, fo) => G(`translate(${x} ${y})${v ? ' rotate(90)' : ''}`, R(-28, -7, 56, 14, 0, fo || '#141B3E') + D('M-28 0H-22L-17 -9L-8 9L1 -9L10 9L17 -9L22 0H28', 0, OS, 7.4) + D('M-28 0H-22L-17 -9L-8 9L1 -9L10 9L17 -9L22 0H28', 0, c, 4));
+  const bat = (x, y, v, fo) => G(`translate(${x} ${y})${v ? ' rotate(-90)' : ''}`, R(-7, -18, 14, 36, 0, fo || '#141B3E') + D('M7 -17V17', 0, '#fff', 3.4) + D('M-7 -9V9', 0, '#fff', 7));
   const medidor = (x, y, l, c, v) => C(x, y, 17, '#F4F7FF', st(OS, 2.6)) + C(x, y, 14.5, 'none', st(c, 2.4)) + T(x, y + 6, l, 17, c === AM ? '#A86A00' : '#1C5FA8');
   const nudo = (x, y) => C(x, y, 5, '#fff', st(OS, 2));
   const foco = (x, y, k, c) => G(`translate(${x} ${y}) scale(${k || 1})`, `<g>${C(0, 0, 34, '#FFE066', ' opacity=".28"')}${C(0, 0, 25, '#FFE066', ' opacity=".35"')}${varia('opacity', [1, .55, 1], 1.6)}</g>` + D('M0 -18C12 -18 17 -9 17 -1C17 8 9 11 8 19H-8C-9 11 -17 8 -17 -1C-17 -9 -12 -18 0 -18Z', '#FFF2A8', '#8A5A00', 2) + D('M-5 18V4L-2 -2L0 4L2 -2L5 4V18', 0, '#E07A00', 1.8) + R(-9, 19, 18, 12, 2, '#94A2C4', st(OS, 1.6)) + D('M-9 23h18M-9 27h18', 0, OS, 1.2));
@@ -13,7 +13,7 @@
   LAM.circuitosimple = function (N) {
     const d = 'M150 270H60V96H380V270H290', inv = 'M150 270H60V96H380V270H290'; let s = panel(440, 350) + malla(440, 350, 20) + cable(d) + elec(inv, 14, 9);
     s += R(140, 244, 160, 52, 10, '#2B3352', st(OS, 3)) + R(250, 244, 50, 52, 10, '#D9822B', st(OS, 3)) + R(300, 258, 9, 24, 3, '#C9D3F5', st(OS, 2)) + T(276, 278, '+', 24) + T(162, 277, '−', 24) + T(208, 277, '12 V', 17) + E(200, 250, 48, 3, '#fff', ' opacity=".25"');
-    s += foco(220, 86, 1.5) + R(100, 84, 44, 24, 4, '#1D2456') + cable('M100 96L142 96') + C(100, 96, 6, '#C9D3F5', st(OS, 2)) + C(144, 96, 6, '#C9D3F5', st(OS, 2));
+    s += foco(220, 86, 1.5) + R(100, 84, 44, 24, 4, '#141B3E') + cable('M100 96L142 96') + C(100, 96, 6, '#C9D3F5', st(OS, 2)) + C(144, 96, 6, '#C9D3F5', st(OS, 2));
     s += F(402, 236, 402, 160, AM, 6) + M(420, 202, 'I', 18, AM);
     s += L(N, 0, 214, 326, 220, 290) + L(N, 1, 82, 52, 122, 94) + L(N, 2, 316, 38, 242, 82) + L(N, 3, 284, 208, 400, 208) + L(N, 4, 138, 172, 62, 190);
     return hoja(s, 350, 'Circuito eléctrico simple');
