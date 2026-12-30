@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "TABLA DE DISTRIBUCIÓN DE FRECUENCIAS",
+    "teoria": "est-frecuencias",
     "questions": [
       {
         "text": "En el comité vecinal de San Juan de Lurigancho la nutricionista hace una encuesta a los niños que asisten al programa Qali Warma y al finalizar la encuesta pesa a cada niño y los resultados se registraron en una tabla de distribución de frecuencia, siendo el ancho de clase constante.\n¿Cuántos niños tienen un peso comprendido entre 16 y 20?\n| Peso | $f_i$ | $F_i$ |\n|---|---|---|\n| [ - > | $p + 3$ | |\n| [ - > | $p - 2$ | |\n| [18 - > | $p + 8$ | 45 |\n| [ -22> | $p - 1$ | |\n| [ - > | $p + 9$ | |",
@@ -58,7 +59,7 @@
         "correct": 4
       },
       {
-        "text": "En el Hospital Regional de Huacho en la mañana se internaron un grupo de pacientes para hacerle la prueba de descarte del COVID-19, la enfermera de turno de dicho Hospital registró las edades de los pacientes y al finalizar los resultados obtenidos se muestran en la siguiente tabla de distribución de frecuencias con ancho de clase constante.\n| | $x_i$ | $f_i$ | $h_i$ |\n|---|---|---|---|\n| [1 - > | | | |\n| [ - > | | | 0,15 |\n| [ - > | 26 | | |\n| [ - > | | 105 | 0,35 |\nDonde:\n$a$: marca de clase del primer intervalo\n$b$: frecuencia absoluta del primer intervalo\n$c$: frecuencia absoluta del tercer intervalo\nCalcule el valor de: $a + b + c$",
+        "text": "En el Hospital Regional de Huacho en la mañana se internaron un grupo de pacientes para hacerle la prueba de descarte del COVID-19, la enfermera de turno de dicho Hospital registró las edades de los pacientes y al finalizar los resultados obtenidos se muestran en la siguiente tabla de distribución de frecuencias con ancho de clase constante.\n| $I_i$ | $x_i$ | $f_i$ | $h_i$ |\n|---|---|---|---|\n| [1 - > | | | |\n| [ - > | | | 0,15 |\n| [ - > | 26 | | |\n| [ - > | | 105 | 0,35 |\nDonde:\n$a$: marca de clase del primer intervalo\n$b$: frecuencia absoluta del primer intervalo\n$c$: frecuencia absoluta del tercer intervalo\nCalcule el valor de: $a + b + c$",
         "topic": "Estadística · TABLA DE DISTRIBUCIÓN DE FRECUENCIAS",
         "options": [
           {
@@ -193,7 +194,7 @@
         "correct": 3
       },
       {
-        "text": "La tabla de frecuencias mostrada corresponde a las edades de los trabajadores de una empresa distribuidos con ancho de clase iguales. Complete la tabla e indique el valor de la tabla e indique el valor de $m + n + p + q$\n| $I_i$ | $x_i$ | $f_i$ | $F_i$ |\n|---|---|---|---|\n| [ - > | | 12 | |\n| [39 - > | $n$ | $2p + 1$ | |\n| [$m$ - > | | $3p + 1$ | 69 |\n| [ - > | | 21 | |\n| [ -67> | | $6q + 4$ | 130 |",
+        "text": "La tabla de frecuencias mostrada corresponde a las edades de los trabajadores de una empresa distribuidos con ancho de clase iguales. Complete la tabla e indique el valor de $m + n + p + q$\n| $I_i$ | $x_i$ | $f_i$ | $F_i$ |\n|---|---|---|---|\n| [ - > | | 12 | |\n| [39 - > | $n$ | $2p + 1$ | |\n| [$m$ - > | | $3p + 1$ | 69 |\n| [ - > | | 21 | |\n| [ -67> | | $6q + 4$ | 130 |",
         "topic": "Estadística · TABLA DE DISTRIBUCIÓN DE FRECUENCIAS",
         "options": [
           {
@@ -278,9 +279,10 @@
   {
     "num": "02",
     "name": "Gráficos estadísticos",
+    "teoria": "est-graficos",
     "questions": [
       {
-        "text": "Renato observa los resultados del club peruano Vergüenza Crema en la Copa Libertadores 2026.\n[GRÁFICO: barras]\neje x: tipo de / partido\neje y: cantidad\ncolores: degradado\nleyenda: G: ganados; E: empates; P: pendiente\nG: 7\nE: 5\nP: 6\n[/GRÁFICO]\nSi consideramos que por cada partido ganado se obtiene 3 puntos; por cada empate, 1 punto; y por cada partido perdido, 0 puntos. ¿Qué porcentaje del total de puntos posibles logró obtener?",
+        "text": "Renato observa los resultados del club peruano Vergüenza Crema en la Copa Libertadores 2026.\n[GRÁFICO: barras]\neje x: tipo de / partido\neje y: cantidad\ncolores: degradado\nleyenda: G: ganados; E: empates; P: perdidos\nG: 7\nE: 5\nP: 6\n[/GRÁFICO]\nSi consideramos que por cada partido ganado se obtiene 3 puntos; por cada empate, 1 punto; y por cada partido perdido, 0 puntos. ¿Qué porcentaje del total de puntos posibles logró obtener?",
         "topic": "Estadística · Gráficos estadísticos",
         "options": [
           {
@@ -415,7 +417,7 @@
         "correct": 4
       },
       {
-        "text": "En el siguiente histograma, el número de familias que tiene un gasto mensual entre 875 y 1520 es 544. ¿Cuántas personas hay en total?\n[GRÁFICO: histograma]\neje x: gastos mensuales\neje y: N° familias\nx: 500, 800, 1100, 1400, 1700, 2000\nalturas: n, 4n, 11n, 5n, 3n\n[/GRÁFICO]",
+        "text": "En el siguiente histograma, el número de familias que tiene un gasto mensual entre 875 y 1520 es 544. ¿Cuántas familias hay en total?\n[GRÁFICO: histograma]\neje x: gastos mensuales\neje y: N° familias\nx: 500, 800, 1100, 1400, 1700, 2000\nalturas: n, 4n, 11n, 5n, 3n\n[/GRÁFICO]",
         "topic": "Estadística · Gráficos estadísticos",
         "options": [
           {
@@ -554,6 +556,7 @@
   {
     "num": "03",
     "name": "Medidas de tendencia central - Promedio",
+    "teoria": "est-media",
     "questions": [
       {
         "text": "La media armónica de la altura y el radio de un cilindro recto es $22/3$ y su área total es $18\\text{ m}^2$. Hallar el volumen del cilindro.",
@@ -830,6 +833,7 @@
   {
     "num": "04",
     "name": "Medidas de Tendencia Central: Moda",
+    "teoria": "est-moda",
     "questions": [
       {
         "text": "A través de una encuesta realizada a 600 trabajadores sobre sus salarios mensuales, se pudo apreciar la siguiente tabla de distribución de frecuencias de igual ancho de clase.\n\n| $I_i$ | $f_i$ | $F_i$ | $h_i$ |\n| :---: | :---: | :---: | :---: |\n| $\\text{[} 320 \\text{ - } \\phantom{000} \\text{>}$ | | 124 | |\n| $\\text{[} \\phantom{000} \\text{-} \\phantom{000} \\text{>}$ | 97 | | |\n| $\\text{[} \\phantom{000} \\text{-} \\phantom{000} \\text{>}$ | | 345 | |\n| $\\text{[} \\phantom{000} \\text{- } 360 \\text{>}$ | | | |\n| $\\text{[} \\phantom{000} \\text{-} \\phantom{000} \\text{>}$ | | | 0,365 |\n\nCalcule la moda.",
@@ -1106,6 +1110,7 @@
   {
     "num": "05",
     "name": "Medidas de Tendencia Central: Mediana",
+    "teoria": "est-mediana",
     "questions": [
       {
         "text": "Dados 5 hermanos, donde el promedio de sus edades es 20 años, la mediana es 16 y la moda es 10. ¿Cuál es la mínima edad que puede tener el mayor de los hermanos?",
@@ -1270,7 +1275,7 @@
         "correct": 4
       },
       {
-        "text": "Se registra las edades de los alumnos de la escuela de Ingeniería Ambiental de la UNJFSC y se clasifican en 5 intervalos de un mismo ancho. Si la menor edad es 22 años, calcule $M_e - x_1$:\n| $I_i$ | $f_i$ | $h_i$ |\n| [$ \\quad - \\quad \\rangle$ |124 | 0,31| \n| [$ \\quad - \\quad \\rangle$ | | 0,14 |\n| [$ \\quad - \\quad \\rangle$ | 42 | | \n| [$ \\quad - 34 \\rangle$ | 79 | |\n| [$ \\quad - \\quad \\rangle$ | | | ",
+        "text": "Se registra las edades de los alumnos de la escuela de Ingeniería Ambiental de la UNJFSC y se clasifican en 5 intervalos de un mismo ancho. Si la menor edad es 22 años, calcule $M_e - x_1$:\n| $I_i$ | $f_i$ | $h_i$ |\n|---|---|---|\n| [$ \\quad - \\quad \\rangle$ |124 | 0,31| \n| [$ \\quad - \\quad \\rangle$ | | 0,14 |\n| [$ \\quad - \\quad \\rangle$ | 42 | | \n| [$ \\quad - 34 \\rangle$ | 79 | |\n| [$ \\quad - \\quad \\rangle$ | | | ",
         "topic": "Estadística · Medidas de Tendencia Central: Mediana",
         "options": [
           {
@@ -1297,7 +1302,7 @@
         "correct": 0
       },
       {
-        "text": "Dado el siguiente cuadro estadístico, halle $M_e + X_3$, si los intervalos de clase tienen ancho común:\n| $I_i$ | $f_i$ | $F_i$ | $h_i$ | $H_i$ |\n|---|---|---|---|---|\n| [$26 - \\quad \\rangle$ | | 15 | | |\n| [$ \\quad - \\quad \\rangle$ | | | | 0,31 |\n| [$ \\quad - 78 \\rangle$ | | 400 | | |\n| [$ \\quad - \\quad \\rangle$ | | | 0,43 | |",
+        "text": "Dado el siguiente cuadro estadístico, halle $M_e + X_3$, si los intervalos de clase tienen ancho común:\n| $I_i$ | $f_i$ | $F_i$ | $h_i$ | $H_i$ |\n|---|---|---|---|---|\n| [$26 - \\quad \\rangle$ | | 15 | | |\n| [$ \\quad - \\quad \\rangle$ | | | 0,31 | |\n| [$ \\quad - \\quad \\rangle$ | | | | |\n| [$ \\quad - 78 \\rangle$ | | 400 | 0,43 | |",
         "topic": "Estadística · Medidas de Tendencia Central: Mediana",
         "options": [
           {
@@ -1382,6 +1387,7 @@
   {
     "num": "06",
     "name": "Medidas de Posición",
+    "teoria": "est-posicion",
     "questions": [
       {
         "text": "Se registra las edades de los alumnos de la escuela de Ingeniería Ambiental de la UNJFSC y se clasifican en 5 intervalos de un mismo ancho. Calcule la edad que supera al $25\\%$ del total:\n| $I_i$ | $f_i$ | $F_i$ |\n|---|---|---|\n| [$ \\quad - \\quad \\rangle$ | 81 | |\n| [$21 - \\quad \\rangle$ | 213 | |\n| [$ \\quad - \\quad \\rangle$ | 110 | |\n| [$ \\quad - 30 \\rangle$ | 52 | |\n| [$ \\quad - \\quad \\rangle$ | | 600 |",
@@ -1658,9 +1664,10 @@
   {
     "num": "07",
     "name": "Medidas de Dispersión",
+    "teoria": "est-dispersion",
     "questions": [
       {
-        "text": "En el congreso de la república hay un congresista que tiene como trabajadores a una familia en el área de limpieza, dicha familia de esta compuesta por 5 integrantes (mamá, papá y sus hijos), el promedio de sus edades de los trabajadores es 29 años, la mediana es 23 y la moda es 19. Halle la varianza muestral, si la edad de la madre es menor por 6 años que su esposo.",
+        "text": "En el congreso de la república hay un congresista que tiene como trabajadores a una familia en el área de limpieza, dicha familia está compuesta por 5 integrantes (mamá, papá y sus hijos), el promedio de las edades de los trabajadores es 29 años, la mediana es 23 y la moda es 19. Halle la varianza muestral, si la edad de la madre es menor por 6 años que su esposo.",
         "topic": "Estadística · Medidas de Dispersión",
         "options": [
           {
@@ -1934,6 +1941,7 @@
   {
     "num": "08",
     "name": "Análisis Combinatorio",
+    "teoria": "est-combinatorio",
     "questions": [
       {
         "text": "Un grupo de amigos juegan un partido de fulbito en el estadio Segundo Aranda Torres y al final se encuentran cansados y desean tomar un refresco en una tienda ubicada al costado del estadio. ¿De cuántas maneras diferentes se puede comprar 8 refrescos en la tienda donde le ofrecen 5 sabores distintos?",
@@ -2125,7 +2133,7 @@
         "correct": 2
       },
       {
-        "text": "En cada lado de un hexágono regular se consideran 6 puntos (incluido sus vértices). ¿Cuántos triángulos que tienen como máximo al unirlos? ¿Cuántos triángulos que tienen como vértices a los puntos se obtendrán como máximo al unirlos?",
+        "text": "En cada lado de un hexágono regular se consideran 6 puntos (incluido sus vértices). ¿Cuántos triángulos que tienen como vértices a los puntos se obtendrán como máximo al unirlos?",
         "topic": "Estadística · Análisis Combinatorio",
         "options": [
           {
@@ -2210,6 +2218,7 @@
   {
     "num": "09",
     "name": "Probabilidades",
+    "teoria": "est-probabilidades",
     "questions": [
       {
         "text": "El gráfico muestra canaletas en el punto A se suelta una canica que se desplaza por las canaletas, al llegar a una bifurcación tiene la misma probabilidad de seguir cualquier ruta. ¿Cuál es la probabilidad de que la canica llegue al punto B?\n[IMG:assets/img/estadistica/2027-I/t09-bbteipdhud.webp]",
@@ -2486,6 +2495,7 @@
   {
     "num": "10",
     "name": "Probabilidad Condicional y Teorema de Bayes",
+    "teoria": "est-bayes",
     "questions": [
       {
         "text": "En una gasolinera ubicada en la avenida Arequipa el $25\\%$ de los clientes usan gasolina de 84 sin plomo; el $45\\%$ utiliza gasolina de 90 sin plomo y el resto usan gasolina de 95 sin plomo. De los que utilizan gasolina de 84 sin plomo solo el $30\\%$ llenan sus tanques mientras los que usan de 90 solo el $60\\%$ llenan sus tanques; en tanto de los que usan 95 sin plomo el $80\\%$ llenan sus tanques. ¿Cuál es la probabilidad que el cliente que ingresa a la gasolinera llene su tanque?",
@@ -2542,7 +2552,7 @@
         "correct": 4
       },
       {
-        "text": "Un automovilista hace recargar la batería de su vehículo y pide que le efectúen una carga rápida. Dicho automovilista admite que, a pesar de su pedido, es posible que le efectúen una carga lenta, asignándole a este hecho una probabilidad de $40\\%$. Su experiencia le indica que si la carga es rápida dura menos de un año con una probabilidad de $82\\%$. Si la carga es lenta, en cambio, esta probabilidad se reduce al $64\\%$. Si la batería falló después de 2 años, ¿Cuál es la probabilidad de la carga haya sido lenta?",
+        "text": "Un automovilista hace recargar la batería de su vehículo y pide que le efectúen una carga rápida. Dicho automovilista admite que, a pesar de su pedido, es posible que le efectúen una carga lenta, asignándole a este hecho una probabilidad de $40\\%$. Su experiencia le indica que si la carga es rápida dura menos de un año con una probabilidad de $82\\%$. Si la carga es lenta, en cambio, esta probabilidad se reduce al $64\\%$. Si la batería duró más de un año, ¿cuál es la probabilidad de que la carga haya sido lenta?",
         "topic": "Estadística · Probabilidad Condicional y Teorema de Bayes",
         "options": [
           {
@@ -2725,7 +2735,7 @@
           },
           {
             "letter": "E",
-            "text": "$\\frac{45}{167}$"
+            "text": "$\\frac{95}{337}$"
           }
         ],
         "correct": 4
