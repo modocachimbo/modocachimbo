@@ -180,7 +180,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - simulacro-panel.js: Top 10 semanal del Simulacro (Alumnos) · subir.js: Subir tema · tarjetas-panel.js: Flashcards del profesor (Editar → tema → Tarjetas)
 - temas-fijos-panel.js: Temas fijos · tematicas-panel.js: Temáticas (con «Temáticas en beta (solo admins)»: Probar en mi cuenta) · teoria-panel.js: Teoría interactiva (CPU) · teoria-vincular.js: Teoría → «Vincular a temas»: vincula o quita con un clic por tema, curso, área o todo el ciclo; guarda en Supabase, ajustes clave teorias_<ciclo> (dígitos en letras: 2027-I = teorias_cach_i), por nombre del tema
 - topxp-panel.js: Top de la semana (Alumnos) · tutorial-panel.js: Tutorial de primera visita · verificar-panel.js: Verificar claves (exámenes Ordinario, CPU, Control)
-- vista-alumno-panel.js: Vista del alumno al subir temas y exámenes · vocabulario-panel.js: Vocabulario (Razonamiento Verbal) · yape-panel.js: Recargas Yape («✉ Enviar mensaje al Correo» con mensajes listos para aprobar/rechazar y enlace opcional; al rechazar se elige el motivo; un plan aprobado sale «Le llegó a su Correo» hasta que lo active)
+- vista-alumno-panel.js: Vista del alumno al subir temas y exámenes · vocabulario-panel.js: Vocabulario (Razonamiento Verbal) · yape-panel.js: Recargas Yape («Borrar todos los pagos» y sus capturas al final de «Todas», SQL 216; «✉ Enviar mensaje al Correo» con mensajes listos para aprobar/rechazar y enlace opcional; al rechazar se elige el motivo; un plan aprobado sale «Le llegó a su Correo» hasta que lo active)
 
 ## Supabase (supabase/)
 SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva usa el siguiente número.
@@ -214,6 +214,7 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 - 208: plan por 1 semana (periodo «semanal», 7 días) en Amatista y Leyenda (yape_plan_precio)
 - 214: skin «Nova Verano» y escenario «Playa» (entran sin precio; se venden desde Panel → Recursos)
 - 215: skin «Astra Verano» (entra sin precio; se vende desde Panel → Recursos)
+- 216: Yape → borrar todos los pagos y capturas (yape_borrar_todo_ver, yape_borrar_todo, solo admin; deja un registro oculto del que dependen Correo, referidos y cupones)
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
 

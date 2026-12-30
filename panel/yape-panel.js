@@ -102,6 +102,16 @@ const YP_LLAVE = 'sb_publishable_clm6obUTs_391NA7FGG1YA_-eNuj7dU';
   .yp-reg-cap img { width: 52px; height: 88px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line, rgba(255,255,255,.1)); }
   .yp-reg-pie { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
   .yp-borrar-todo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; padding: 12px 14px; margin-bottom: 10px; border-radius: 14px; border: 1px dashed rgba(255,107,154,.45); background: rgba(255,107,154,.06); font-size: 13px; color: var(--text-faint); }
+  .es-ayudante .yp-bt { display: none; }
+  .yp-bt { justify-content: flex-start; margin-top: 18px; }
+  .yp-bt span { flex: 1 1 260px; }
+  .yp-bt-l { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13.5px; color: var(--text); line-height: 1.4; }
+  .yp-bt-l li { padding-left: 20px; position: relative; }
+  .yp-bt-l li::before { content: ''; position: absolute; left: 4px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: #FF6E6E; }
+  .yp-bt-l.queda li::before { background: #58CC02; }
+  .yp-reg-in h4 { margin: 0; font: 900 13.5px Nunito, sans-serif; }
+  .yp-bt-si { background: #D42F2F; color: #fff; border: 0; border-radius: 12px; padding: 11px 18px; font: 900 14px Nunito, sans-serif; cursor: pointer; }
+  .yp-bt-si:disabled { opacity: .45; cursor: not-allowed; }
   .yp-dia { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; padding: 10px 4px 2px; margin-top: 6px; border-bottom: 1px solid var(--line, rgba(255,255,255,.08)); }
   .yp-dia:first-child { margin-top: 0; }
   .yp-dia-t { display: flex; align-items: baseline; gap: 8px; }
@@ -310,7 +320,9 @@ function pintarYape() {
     F = L.filter(x => [x.apodo, x.email, x.jid, x.id, x.codigo, x.detalle].some(v => String(v == null ? '' : v).toLowerCase().includes(q)));
     cabeza = barra + (B && B.error ? `<div class="state-msg" style="color:#FFC800;padding:8px 0">${esc(B.error)}</div>` : '<div class="state-msg" style="padding:8px 0">Buscando en todas las compras…</div>');
   }
-  if (!F.length) { caja.innerHTML = cabeza + `<div class="state-msg">${B && B.lista ? 'Ninguna compra coincide con «' + esc(q) + '» (busqué en todas).' : porMes ? (q ? 'Ninguna compra de ' + esc(ypMesNom(YP.mes).toLowerCase()) + ' coincide con «' + esc(q) + '».' : 'No hubo compras en ' + esc(ypMesNom(YP.mes).toLowerCase()) + '.') : q ? 'Ninguna de las últimas 80 compras coincide con «' + esc(q) + '». Búscalo en Alumnos y fichas.' : YP.ver === 'revision' ? 'No hay recargas por revisar.' : YP.ver === 'solas' ? 'No hay recargas aprobadas solas esta semana.' : YP.ver === 'rechazadas' ? 'No hay compras rechazadas.' : 'Aún no hay recargas.'}</div>`; return; }
+  // Al final de «Todas»: borrar todos los pagos (solo el administrador; SQL 216)
+  const pieTodo = YP.ver === 'todas' && !q ? '<div class="yp-borrar-todo yp-bt"><span>Borra las compras aprobadas y rechazadas de <b>todos los meses</b> y las capturas que subieron. Lo que está en revisión no se toca.</span><button class="btn-ghost rech" type="button" id="ypVaciar">Borrar todos los pagos</button></div>' : '';
+  if (!F.length) { caja.innerHTML = cabeza + `<div class="state-msg">${B && B.lista ? 'Ninguna compra coincide con «' + esc(q) + '» (busqué en todas).' : porMes ? (q ? 'Ninguna compra de ' + esc(ypMesNom(YP.mes).toLowerCase()) + ' coincide con «' + esc(q) + '».' : (MES.recargas.length ? 'Las compras de ' + esc(ypMesNom(YP.mes).toLowerCase()) + ' se borraron. Arriba queda el total.' : 'No hubo compras en ' + esc(ypMesNom(YP.mes).toLowerCase()) + '.')) : q ? 'Ninguna de las últimas 80 compras coincide con «' + esc(q) + '». Búscalo en Alumnos y fichas.' : YP.ver === 'revision' ? 'No hay recargas por revisar.' : YP.ver === 'solas' ? 'No hay recargas aprobadas solas esta semana.' : YP.ver === 'rechazadas' ? 'No hay compras rechazadas.' : 'Aún no hay recargas.'}</div>` + pieTodo; return; }
   const YP_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg>';
   const tarjeta = x => `<div class="rcard yp-card r1y ${esc(x.estado)}" data-id="${x.id}">
       <div class="yp-cap" data-cap="${esc(x.captura || '')}">${x.captura ? 'Cargando…' : 'Sin captura'}</div>
@@ -353,7 +365,7 @@ function pintarYape() {
     const fecha = new Date(g.d + 'T12:00:00').toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric', month: 'short' });
     return `<div class="yp-dia"><div class="yp-dia-t"><b>${esc(nom)}</b>${g.d === hoy || g.d === ayer ? '<small>' + esc(fecha) + '</small>' : ''}</div>
       <div class="yp-dia-n"><span>${g.l.length} ${g.l.length === 1 ? 'compra' : 'compras'}</span>${rev ? '<span class="rev">' + rev + ' en revisión</span>' : ''}<span class="tot">Aprobado <b>${ypSol(suma)}</b></span></div></div>` + g.l.map(tarjeta).join('');
-  }).join('');
+  }).join('') + pieTodo;
   ypCapturas();
 }
 
@@ -558,6 +570,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#ypRegistrar')) { ypRegistrar(); return; }
   const br = e.target.closest('[data-borrar]'); if (br) { ypBorrar([+br.closest('[data-id]').dataset.id], br); return; }
   const bt = e.target.closest('#ypBorrarTodo'); if (bt) { ypBorrar((YP.d.recargas || []).filter(x => x.estado === 'rechazada').map(x => x.id), bt); return; }
+  const vt = e.target.closest('#ypVaciar'); if (vt) { ypVaciar(vt); return; }
   const lr = e.target.closest('[data-leer]'); if (lr) { ypLeer(lr); return; }
   if (e.target.closest('#ypIa')) { ypConfig({ ia: !(YP.d.ajustes || {}).ia }).catch(() => {}); return; }
   const b = e.target.closest('[data-yp]');
@@ -737,6 +750,62 @@ async function ypBorrar(ids, b) {
     toast(/yape_borrar|function/i.test(e.message || '') ? 'Falta correr el SQL 159 en Supabase.' : 'No se pudo borrar: ' + (e.message || ''), true);
     b.disabled = false; b.textContent = t;
   }
+}
+
+// ---------- Borrar TODOS los pagos y sus capturas · supabase/216 ----------
+const ypFalta216 = e => /yape_borrar_todo|schema cache|does not exist/i.test(e.message || '') ? 'Falta correr supabase/216-yape-borrar-todo.sql en Supabase.' : /no autorizado/i.test(e.message || '') ? 'Solo el administrador puede borrar todos los pagos.' : 'No se pudo borrar: ' + (e.message || '');
+async function ypVaciar(b) {
+  let c, V;
+  b.disabled = true;
+  try {
+    c = await MCAuth.listo; const r = await c.rpc('yape_borrar_todo_ver');
+    if (r.error) throw r.error;
+    V = r.data;
+  } catch (e) { toast(ypFalta216(e), true); return; } finally { b.disabled = false; }
+  const pl = (n, uno, mas) => (+n).toLocaleString('es-PE') + ' ' + (+n === 1 ? uno : mas);
+  if (!(V.aprobadas + V.rechazadas + V.capturas)) { toast('No hay pagos ni capturas por borrar.'); return; }
+  const mb = V.peso / 1048576;
+  const o = document.createElement('div'); o.className = 'yp-reg';
+  o.innerHTML = `<form class="yp-reg-in" role="dialog" aria-modal="true" aria-label="Borrar todos los pagos" autocomplete="off">
+    <h3>¿Borrar todos los pagos?</h3>
+    <h4>Se borra para siempre</h4>
+    <ul class="yp-bt-l"><li>${pl(V.aprobadas, 'compra aprobada', 'compras aprobadas')} y ${pl(V.rechazadas, 'rechazada', 'rechazadas')}</li>
+      <li>${pl(V.capturas, 'captura', 'capturas')}${mb >= .1 ? ' (' + mb.toFixed(1) + ' MB)' : ''}</li></ul>
+    <h4>No cambia</h4>
+    <ul class="yp-bt-l queda"><li>Los planes, diamantes y días por referidos de tus alumnos</li>
+      ${V.pendientes ? `<li>${pl(V.pendientes, 'compra por revisar, con su captura', 'compras por revisar, con sus capturas')}</li>` : ''}
+      <li>El total que entró cada mes</li></ul>
+    <div><label class="fld" for="ypVaciarTxt">Escribe BORRAR para confirmar</label><input class="inp" id="ypVaciarTxt" autocapitalize="characters" spellcheck="false"></div>
+    <div class="yp-reg-pie"><button class="btn-ghost" type="button" data-cerrar>Cancelar</button><button class="yp-bt-si" type="submit" disabled>Borrar todo</button></div>
+  </form>`;
+  document.body.appendChild(o);
+  const f = o.querySelector('form'), tx = o.querySelector('input'), si = o.querySelector('.yp-bt-si');
+  let yendo = false;
+  o.addEventListener('click', e => { if (!yendo && (e.target === o || e.target.closest('[data-cerrar]'))) o.remove(); });
+  o.addEventListener('keydown', e => { if (e.key === 'Escape' && !yendo) o.remove(); });
+  tx.addEventListener('input', () => { si.disabled = tx.value.trim().toUpperCase() !== 'BORRAR'; });
+  tx.focus();
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (yendo || si.disabled) return;
+    yendo = true; si.disabled = true; si.textContent = 'Borrando…';
+    try {
+      const { data, error } = await c.rpc('yape_borrar_todo', { p_hasta: V.hasta });
+      if (error) throw error;
+      const caps = data.capturas || []; let mal = 0;
+      for (let i = 0; i < caps.length; i += 100) {
+        const t = caps.slice(i, i + 100);
+        let r; try { r = await c.storage.from('yape').remove(t); } catch (er) { r = { error: er }; }
+        if (r.error) { mal += t.length; console.warn('Capturas', r.error); }
+        t.forEach(p => delete YP.urls[p]);
+        si.textContent = `Borrando… ${Math.min(i + 100, caps.length)} de ${caps.length}`;
+      }
+      o.remove();
+      if (mal) toast(`Se borraron los pagos, pero faltan ${pl(mal, 'captura', 'capturas')}. En una hora toca otra vez «Borrar todos los pagos».`, true);
+      else toast(`${pl(data.borradas, 'compra borrada', 'compras borradas')} · ${pl(caps.length, 'captura borrada', 'capturas borradas')}`);
+      cargarYape();
+    } catch (er) { yendo = false; si.disabled = false; si.textContent = 'Borrar todo'; toast(ypFalta216(er), true); }
+  });
 }
 
 // ---------- Enviar mensaje al Correo del alumno sobre su compra (pestaña Sistema) ----------
