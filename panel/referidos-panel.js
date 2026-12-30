@@ -97,14 +97,14 @@ function pintarReferidos() {
   const dias = val.reduce((s, x) => s + (x.dias_anf || 0) + (x.dias_inv || 0), 0);
   // Ojo: el mismo anfitrión con 3+ invitados que se registraron el mismo día
   const ojo = {};
-  L.forEach(x => { const k = x.anf_codigo + '|' + String(x.creado).slice(0, 10); ojo[k] = (ojo[k] || 0) + 1; });
+  L.forEach(x => { if (x.segundo) return; const k = x.anf_codigo + '|' + String(x.creado).slice(0, 10); ojo[k] = (ojo[k] || 0) + 1; });
   const raro = x => ojo[x.anf_codigo + '|' + String(x.creado).slice(0, 10)] >= 3;
   // Agrupado por el que invita
   const G = {};
   L.forEach(x => {
     const k = String(x.anf_codigo || '?');
-    const g = G[k] = G[k] || { cod: k, nom: x.anf_nombre, inv: [], val: 0, ley: 0, ama: 0, pen: 0, anu: 0, dias: 0, raro: false, ult: '' };
-    g.inv.push(x);
+    const g = G[k] = G[k] || { cod: k, nom: x.anf_nombre, inv: [], per: 0, val: 0, ley: 0, ama: 0, pen: 0, anu: 0, dias: 0, raro: false, ult: '' };
+    g.inv.push(x); if (!x.segundo) g.per++;
     if (x.estado === 'valido' && x.ciclo === ciclo) { g.val++; if (x.plan === 'total') g.ley++; else g.ama++; g.dias += x.dias_anf || 0; }
     if (x.estado === 'pendiente') g.pen++;
     if (x.estado === 'anulado' || x.estado === 'tope') g.anu++;
@@ -118,7 +118,7 @@ function pintarReferidos() {
   const fila = x => `<div class="ref-fila">
         <span class="ref-av chico">${esc((x.inv_nombre || '?').charAt(0).toUpperCase())}</span>
         <div><b>${esc(x.inv_nombre)}</b> <small style="display:inline">ID ${esc(x.inv_codigo || '—')}</small>
-          <small>Se registró ${refFecha(x.creado)}${x.validado ? ' · pagó ' + refFecha(x.validado) : ''}${x.plan ? ' · ' + (REF_PLAN[x.plan] || x.plan) : ''}${x.dias_anf ? ' · +' + x.dias_anf + ' días al que invitó' : ''}${x.nota ? ' · ' + esc(x.nota) : ''}</small></div>
+          <small>${x.segundo ? 'Segundo plan' : 'Se registró ' + refFecha(x.creado)}${x.validado ? ' · pagó ' + refFecha(x.validado) : ''}${x.plan ? ' · ' + (REF_PLAN[x.plan] || x.plan) : ''}${x.dias_anf ? ' · +' + x.dias_anf + ' días al que invitó' : ''}${x.nota ? ' · ' + esc(x.nota) : ''}</small></div>
         <span class="ref-chip ${x.estado}">${REF_EST[x.estado] || x.estado}</span>
         ${x.estado === 'valido' || x.estado === 'pendiente' ? `<button class="btn-ghost rojo" type="button" data-an="${x.invitado}">${REF.anular === x.invitado ? '¿Anular? Toca otra vez' : 'Anular'}</button>` : ''}
       </div>`;
@@ -126,7 +126,7 @@ function pintarReferidos() {
   const hist = [];
   L.forEach(x => {
     const a = `<b>${esc(x.anf_nombre)}</b>`, i = `<b>${esc(x.inv_nombre)}</b>`;
-    hist.push({ t: x.creado, txt: `${i} se registró con el código de ${a}` });
+    if (!x.segundo) hist.push({ t: x.creado, txt: `${i} se registró con el código de ${a}` });
     if (x.validado && x.estado !== 'tope') hist.push({ t: x.validado, txt: `${i} pagó ${REF_PLAN[x.plan] || 'su plan'} → ${a} ${x.dias_anf ? 'ganó <b>+' + x.dias_anf + ' días</b>' : 'suma 1 amigo'}` });
     if (x.estado === 'tope') hist.push({ t: x.validado || x.creado, txt: `${i} pagó, pero ${a} ya tenía el tope del ciclo` });
     if (x.estado === 'anulado') hist.push({ t: x.validado || x.creado, txt: `<span class="ref-anu">Anulado</span>: ${i} (de ${a})${x.nota ? ' · ' + esc(x.nota) : ''}` });
@@ -136,7 +136,7 @@ function pintarReferidos() {
 
   $('refCuerpo').innerHTML = `
     <div class="ref-res">
-      <div class="ref-num"><b>${val.length}</b><small>Amigos que pagaron · ciclo ${esc(ciclo)}</small></div>
+      <div class="ref-num"><b>${val.length}</b><small>Planes pagados por amigos · ciclo ${esc(ciclo)}</small></div>
       <div class="ref-num"><b>${L.filter(x => x.estado === 'pendiente').length}</b><small>Registrados sin pagar aún</small></div>
       <div class="ref-num"><b>${dias}</b><small>Días de regalo dados este ciclo</small></div>
       <div class="ref-num"><b>${conInv}</b><small>Alumnos que ya invitaron</small></div>
@@ -162,7 +162,7 @@ function pintarReferidos() {
         return `<div class="ref-g${abierto ? ' on' : ''}">
           <button type="button" class="ref-gc" data-g="${esc(g.cod)}">
             <span class="ref-av">${esc((g.nom || '?').charAt(0).toUpperCase())}</span>
-            <span class="ref-gn"><b>${esc(g.nom)}</b><small>MC-${esc(g.cod)} · ${g.inv.length} invitado${g.inv.length === 1 ? '' : 's'}${g.dias ? ' · ganó ' + g.dias + ' días' : ''}${g.raro ? ' · <span class="ref-ojo">Ojo: 3+ el mismo día</span>' : ''}</small></span>
+            <span class="ref-gn"><b>${esc(g.nom)}</b><small>MC-${esc(g.cod)} · ${g.per} invitado${g.per === 1 ? '' : 's'}${g.dias ? ' · ganó ' + g.dias + ' días' : ''}${g.raro ? ' · <span class="ref-ojo">Ojo: 3+ el mismo día</span>' : ''}</small></span>
             <span class="ref-cont${aj.por_plan ? ' dos' : ''}">${aj.por_plan ? `L ${g.ley}/${aj.maximo || 5} · A ${g.ama}/${aj.maximo || 5}` : `${g.val}/${aj.maximo || 5}`}</span>
             ${g.pen ? `<span class="ref-chip pendiente">${g.pen} sin pagar</span>` : ''}
             <span class="ref-flc">${abierto ? '▲' : '▼'}</span>

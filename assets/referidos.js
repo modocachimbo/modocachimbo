@@ -81,11 +81,12 @@
       '<div><h4>Cuándo cuenta</h4><ul class="rf-ul">' +
       '<li>Tu amigo debe usar tu código <b>antes de pagar su primer plan</b>. Después ya no se puede.</li>' +
       '<li>Ganas los días cuando <b>aprobamos su pago</b>. Solo registrarse no cuenta.</li>' +
-      '<li>Solo cuenta su <b>primer plan</b>. Si luego renueva o cambia de plan, no suma otra vez.</li></ul></div>' +
+      '<li>Cada amigo cuenta <b>una vez en cada barra</b>: si paga Amatista y después Leyenda (o al revés), ganas por los dos. Si <b>renueva el mismo plan</b>, no suma otra vez.</li></ul></div>' +
       '<div><h4>Cuántos días ganas</h4><ul class="rf-ul">' +
       '<li>Ganas desde el primer amigo, sin esperar a juntar ' + t.max + '.</li>' +
       '<li>Ganas <b>' + dd(t.max * t.dias) + '</b> solo si tus ' + t.max + ' amigos pagan <b>Leyenda mensual o de 3 meses</b>. Con ' + z.max + ' en Amatista mensual o de 3 meses ganas ' + dd(z.max * z.dias) + '.</li>' +
       '<li>Si alguno paga 2 semanas o 1 semana, la barra avanza igual, pero <b>ganas menos días</b>.</li>' +
+      '<li>Los días extra de tu amigo son solo en su primer plan.</li>' +
       '<li>Máximo ' + t.max + ' amigos con Leyenda y ' + z.max + ' con Amatista por ciclo. Los que pasen de ahí no te dan días.</li></ul></div>' +
       '<div><h4>Tu premio</h4><ul class="rf-ul">' +
       '<li>Siempre son días de <b>Leyenda</b> y se suman al final de la Leyenda que ya tengas. No incluyen Descargas PDF ni se cambian por plata.</li>' +
@@ -108,7 +109,7 @@
     if (!d.activo) { el.innerHTML = '<div class="rf-c"><p class="rf-dim">Las invitaciones están en pausa por ahora.</p></div>'; return; }
     var todos = d.invitados || [], ord = { valido: 0, pendiente: 1, tope: 2, anulado: 3 };
     todos = todos.slice().sort(function (a, b) { return (ord[a.estado] || 0) - (ord[b.estado] || 0); });
-    var L = d.lineas, inv = todos.slice(0, L ? 6 : d.maximo || 5), resto = todos.length - inv.length;
+    var L = d.lineas, inv = L ? todos : todos.slice(0, d.maximo || 5), resto = todos.length - inv.length;
     el.innerHTML = '<div class="rf-grid">' +
       '<div class="rf-c rf-gift"><div class="rf-top"><div class="rf-big">' + (L ? '+' + d.dias + '<small>' + (d.dias === 1 ? 'día ganado' : 'días ganados') + '</small>' : d.validos + '/' + d.maximo) + '</div><div><div class="rf-t">' + (L ? 'Invita a 5 y gana 1 mes de Leyenda' : 'Invita a 5 y gana Leyenda') + ' <em class="rf-beta">BETA</em></div>' +
       '<div class="rf-dim">' + (L ? '1 mes = ' + L.total.max + ' amigos con <b>Leyenda mensual o de 3 meses</b> · <span style="white-space:nowrap">Ciclo ' + esc(d.ciclo) + '</span>' : 'Ciclo ' + esc(d.ciclo) + ' · tu escuadrón se reinicia cada ciclo') + '</div></div></div>' + (L ? linea('total', L.total) + linea('area', L.area) :  barra(d) +
@@ -121,7 +122,7 @@
         : d.me_invito ? '<p class="rf-dim">✓ Usaste el código de <b>' + esc(d.me_invito) + '</b>. Ganas ' + hasta(d) + ' días extra en tu primer plan.</p>'
         : '<p class="rf-dim">El código de un amigo solo vale si nunca pagaste un plan.</p>') + '</div>' +
       '</div>' +
-      '<div class="rf-col"><div class="rf-c"><div class="rf-t rf-t2">Tus invitados</div>' + (inv.length ? inv.map(fila).join('') + (resto > 0 ? '<p class="rf-dim rf-mas">+' + resto + ' más esperando pagar</p>' : '') : '<p class="rf-dim" style="padding:10px 0">Aún no invitas a nadie. ¡Mándale tu enlace a un amigo!</p>') + '</div>' +
+      '<div class="rf-col"><div class="rf-c' + (L ? ' rf-inv' : '') + '"><div class="rf-t rf-t2">Tus invitados' + (L && inv.length ? ' <span class="rf-n">' + inv.length + '</span>' : '') + '</div>' + (L ? '<div class="rf-caja"><div class="rf-lista" tabindex="0" aria-label="Tus invitados">' : '') + (inv.length ? inv.map(fila).join('') + (resto > 0 ? '<p class="rf-dim rf-mas">+' + resto + ' más esperando pagar</p>' : '') : '<p class="rf-dim" style="padding:10px 0">Aún no invitas a nadie. ¡Mándale tu enlace a un amigo!</p>') + (L ? '</div></div>' : '') + '</div>' +
       (L ? '</div>' + reglas(d) : reglas(d) + '</div>') + '</div>';
     eventos(el, d);
   }
@@ -142,6 +143,12 @@
       var b = e.target.closest('[data-rf]'); if (!b) return;
       if (b.dataset.rf === 'wa') wsp(d); else if (b.dataset.rf === 'link') copiar(enlace(d), b);
     };
+    // Lista de invitados: se desliza sin barra; el borde de abajo se desvanece mientras quedan más
+    var li = el.querySelector('.rf-lista');
+    if (li) {
+      var ver = function () { li.classList.toggle('mas', li.scrollHeight - li.scrollTop - li.clientHeight > 6); };
+      li.onscroll = ver; ver(); if (window.ResizeObserver) new ResizeObserver(ver).observe(li);
+    }
     var f = el.querySelector('form[data-rf="usar"]');
     if (f) f.onsubmit = function (e) {
       e.preventDefault(); var v = f.querySelector('input').value.trim(), m = el.querySelector('.rf-msg');
@@ -170,6 +177,8 @@
     '.rf-m.ok{background:#22C55E}.rf-m span{position:absolute;top:34px;white-space:nowrap;font:800 13px Nunito,sans-serif;color:#A99FC8}.rf-m span.fin{right:-10px}.rf-m.ok span{color:#86EFAC}' +
     '.rf-ln{margin-top:14px}.rf-lt{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font:800 13.5px Nunito,sans-serif;color:#A99FC8}.rf-lt b{font:900 15.5px Nunito,sans-serif;color:#FFD54A}.rf-lt em{margin-left:auto;font:italic 900 22px/1 "Barlow Condensed",sans-serif;color:#fff}' +
     '.rf-big small{display:block;font:800 11px/1.2 Nunito,sans-serif;color:#A99FC8;white-space:nowrap;text-align:center}html[data-modo="claro"] .rf-big small{color:#3D4F4A}' +
+    '.rf-n{font:900 13px Nunito,sans-serif;font-style:normal;color:#C084FC}.rf-inv{display:flex;flex-direction:column}.rf-caja{position:relative;flex:1;min-height:150px}.rf-lista{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;outline:0}.rf-lista::-webkit-scrollbar{display:none}.rf-lista:focus-visible{box-shadow:0 0 0 2px #C084FC;border-radius:8px}.rf-lista .rf-f:first-child{border:0}.rf-lista.mas{-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),transparent);mask-image:linear-gradient(#000 calc(100% - 46px),transparent)}' +
+    '@media (max-width:820px){.rf-caja{min-height:0}.rf-lista{position:static;max-height:262px}}html[data-modo="claro"] .rf-n{color:#7B3FBF}' +
     '.rf-reg{grid-column:1/-1}.rf-rg{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}@media (max-width:820px){.rf-rg{grid-template-columns:1fr}}' +
     '.rf-c h4{margin:11px 0 1px;font:900 13.5px Nunito,sans-serif;color:#C084FC}html[data-modo="claro"] .rf-c h4{color:#7B3FBF}' +
     '.rf-tb{width:100%;border-collapse:collapse;margin-top:8px;font:800 12.5px/1.25 Nunito,sans-serif;color:#fff}.rf-tb th,.rf-tb td{padding:6px 4px;text-align:center;border-bottom:1px solid #2C2549}.rf-tb th{color:#A99FC8;font-size:11.5px}.rf-tb th:first-child,.rf-tb td:first-child{text-align:left;padding-left:0}.rf-tb td:nth-child(2){color:#FFD54A}.rf-tb td:nth-child(3){color:#C084FC}.rf-tb td:nth-child(4){color:#86EFAC}' +
