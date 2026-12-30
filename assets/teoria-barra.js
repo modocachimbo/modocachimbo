@@ -2,8 +2,8 @@
    Modo Cachimbo · Barra «Teoría» en el tema de CPU (<curso>/libros/tema.html)
    Qué teoría usa cada tema: Supabase, ajustes clave teorias_<ciclo> (Panel → Estudio →
    Teoría → «Vincular a temas»); si el panel no guardó nada para el tema, vale el
-   "teoria": "<código>" de data/<año>.json. Con teoría vinculada, muestra una barra delgada sobre Flashcards/Practicar
-   con el avance y un botón cuadrado que abre teoria.html. Si no tiene, nada.
+   "teoria": "<código>" de data/<año>.json. Con teoría vinculada, muestra una tarjeta del color del área sobre
+   Flashcards/Practicar con el avance (un tramo por parte) y el botón Empezar/Seguir/Repasar que abre teoria.html. Si no tiene, nada.
    En Razonamiento Verbal, los temas de sinónimos y antónimos (VOCAB, por el nombre
    del tema) llevan además la barra «Vocabulario»: las dos van en la misma fila.
    ========================================================= */
@@ -52,7 +52,8 @@
   if (!/^[A-Za-z0-9-]+$/.test(year) || !/^\d{1,3}$/.test(tema)) return;
   // Nombre del tema → pestaña de vocabulario.html que se abre
   var VOCAB = [[/sem[aá]ntic/i, 'todo', 'Sinónimos y antónimos'], [/sin[oó]nim/i, 'sin', 'Sinónimos'], [/ant[oó]nim/i, 'ant', 'Antónimos']];
-  var FLECHA = '<span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#151A03" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>';
+  // Botón de la derecha: palabra (solo en PC y tablet con una sola barra) y flecha
+  function boton(txt) { return '<span class="go"><b>' + txt + '</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>'; }
   var fila = null;
   function pad(t) { return /^\d$/.test(t) ? '0' + t : t; }
 
@@ -95,9 +96,11 @@
     el.className = 'mc-tbar';
     el.href = '../../teoria.html?curso=' + encodeURIComponent(curso) + '&c=' + encodeURIComponent(cod) + '&volver=' + encodeURIComponent(curso + '/libros/tema.html?year=' + year + '&tema=' + pad(tema));
     el.setAttribute('aria-label', 'Abrir la teoría: ' + (info.titulo || ''));
-    el.innerHTML = '<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M16 4h36a4 4 0 0 1 4 4v40a4 4 0 0 1-4 4H17a3 3 0 0 0 0 6h37a2 2 0 0 1 0 4H17a7 7 0 0 1-7-7V10a6 6 0 0 1 6-6zM19 4h3v48h-3zM28 14v12h20V14zm4 4h12v4H32z"/><path d="M17 54h37v2H17z" opacity=".55"/></svg>' +
-      '<div class="mid"><div class="tt">Teoría <small>' + (a.fin ? 'Completa · ' + n + ' partes' : vista + ' de ' + n + (n === 1 ? ' parte' : ' partes')) + '</small></div><div class="mini"><i style="width:' + Math.round(vista / n * 100) + '%"></i></div></div>' +
-      FLECHA;
+    // Un tramo por parte: llenos los ya vistos y marcado el que sigue
+    var tramos = ''; for (var i = 0; i < n; i++) tramos += '<i' + (i < vista ? ' class="si"' : i === vista ? ' class="ya"' : '') + '></i>';
+    el.innerHTML = '<span class="caja"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M16 4h36a4 4 0 0 1 4 4v40a4 4 0 0 1-4 4H17a3 3 0 0 0 0 6h37a2 2 0 0 1 0 4H17a7 7 0 0 1-7-7V10a6 6 0 0 1 6-6zM19 4h3v48h-3zM28 14v12h20V14zm4 4h12v4H32z"/><path d="M17 54h37v2H17z" opacity=".55"/></svg></span>' +
+      '<div class="mid"><div class="tt">Teoría <small>' + (a.fin ? 'Completa · ' + n + ' partes' : vista + ' de ' + n + (n === 1 ? ' parte' : ' partes')) + '</small></div><div class="mini">' + tramos + '</div></div>' +
+      boton(a.fin || vista >= n ? 'Repasar' : vista ? 'Seguir' : 'Empezar');
     poner(el, true);
   }
 
@@ -107,22 +110,29 @@
       var cta = document.querySelector('.quiz-cta');
       if (!cta || !cta.parentNode) return;
       var st = document.createElement('style');
-      st.textContent = '.mc-tfila{display:flex;gap:12px;margin:0 0 16px}' +
-        '.mc-tbar{--tb:#C6E000;--tbs:#7a8a00;flex:1;min-width:0;box-sizing:border-box;display:flex;align-items:center;gap:12px;background:#151127;border:2px solid #2C2549;border-bottom:4px solid var(--tb);border-radius:16px;padding:10px 10px 10px 12px;color:#EEEAF7;text-decoration:none;font-family:Nunito,system-ui,sans-serif;transition:transform .1s}' +
-        '.mc-tbar:active{transform:translateY(2px)}' +
-        '.mc-tbar .ic{width:34px;height:34px;flex:none;fill:var(--tb)}' +
+      // Todo sale del color del área (--ac, --ac-rgb y --ac-d de assets/areas.css); el modo claro solo cambia --t*
+      st.textContent = '.mc-tfila{--ta:var(--ac,#C6E000);--tr:var(--ac-rgb,198,224,0);--td:var(--ac-d,#8fa300);--tf:#151127;--tx:#F4F1FB;--ts:#B9B0D6;--tl:#151127;display:flex;gap:12px;margin:18px 0 16px}' +
+        '.mc-tbar{position:relative;overflow:hidden;flex:1;min-width:0;box-sizing:border-box;display:flex;align-items:center;gap:16px;background:linear-gradient(100deg,rgba(var(--tr),.24),rgba(var(--tr),.07) 70%),var(--tf);border:2px solid rgba(var(--tr),.5);border-bottom:5px solid var(--td);border-radius:20px;padding:14px;color:var(--tx);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .1s,border-color .15s}' +
+        '.mc-tbar:hover{border-color:var(--ta);border-bottom-color:var(--td)}.mc-tbar:active{transform:translateY(3px)}' +
+        '.mc-tbar:focus-visible{outline:3px solid var(--ta);outline-offset:3px}' +
+        '.mc-tbar .caja{width:58px;height:58px;flex:none;border-radius:16px;background:var(--ta);box-shadow:inset 0 -4px 0 var(--td);display:grid;place-items:center;padding-bottom:3px;box-sizing:border-box}' +
+        '.mc-tbar .ic{width:32px;height:32px;fill:var(--tl)}' +
         '.mc-tbar .mid{flex:1;min-width:0}' +
-        '.mc-tbar .tt{font:900 italic 22px "Barlow Condensed",Nunito,sans-serif;text-transform:uppercase;line-height:1;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}' +
-        '.mc-tbar .tt small{font:800 12px Nunito,sans-serif;font-style:normal;text-transform:none;color:#A99FC8}' +
-        '.mc-tbar .mini{height:7px;border-radius:99px;background:#292245;overflow:hidden;margin-top:6px}.mc-tbar .mini i{display:block;height:100%;background:var(--tb);border-radius:99px;min-width:7px}' +
-        '.mc-tbar .go{width:48px;height:48px;flex:none;border-radius:13px;background:var(--tb);border-bottom:4px solid var(--tbs);display:grid;place-items:center}' +
-        '.mc-tbar .go svg{width:22px;height:22px}' +
-        '.mc-tbar .sub{font:800 12px/1.2 Nunito,sans-serif;color:#A99FC8;margin-top:4px}' +
-        '.mc-tbar.voc{--tb:#CE82FF;--tbs:#8A45BD}' +
+        '.mc-tbar .tt{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}' +
+        '.mc-tbar .tt:not(#z){font:italic 900 30px/1 "Barlow Condensed","Arial Narrow",sans-serif!important;text-transform:uppercase;letter-spacing:.01em}' +
+        '.mc-tbar .tt small:not(#z),.mc-tbar .sub:not(#z){font:800 13.5px/1.2 Nunito,sans-serif!important;text-transform:none;letter-spacing:0;color:var(--ts)}' +
+        '.mc-tbar .sub{margin-top:4px}' +
+        '.mc-tbar .mini{display:flex;gap:4px;margin-top:9px}' +
+        '.mc-tbar .mini i{flex:1;min-width:0;height:8px;border-radius:99px;background:rgba(var(--tr),.2)}.mc-tbar .mini i.si{background:var(--ta)}.mc-tbar .mini i.ya{box-shadow:inset 0 0 0 2px rgba(var(--tr),.75)}' +
+        '.mc-tbar .go{height:48px;min-width:48px;box-sizing:border-box;padding:0 16px;flex:none;border-radius:14px;background:var(--ta);box-shadow:inset 0 -4px 0 var(--td);color:var(--tl);display:flex;align-items:center;justify-content:center;gap:8px;padding-bottom:4px}' +
+        '.mc-tbar .go b:not(#z){font:900 14px/1 Nunito,sans-serif!important;text-transform:uppercase;letter-spacing:.6px}' +
+        '.mc-tbar .go svg{width:20px;height:20px;transition:transform .15s}.mc-tbar:hover .go svg{transform:translateX(3px)}' +
+        // Dos barras juntas (Teoría + Vocabulario): sin palabra en el botón
+        '.mc-tfila.dos .go b{display:none}.mc-tfila.dos .go{padding:0 0 4px}.mc-tfila.dos .mc-tbar{gap:12px;padding:12px}.mc-tfila.dos .caja{width:48px;height:48px;border-radius:14px}.mc-tfila.dos .ic{width:26px;height:26px}.mc-tfila.dos .tt:not(#z){font-size:25px!important}.mc-tfila.dos .tt small:not(#z){font-size:12.5px!important}' +
+        '@media (max-width:640px){.mc-tbar{gap:12px;padding:12px;border-radius:18px}.mc-tbar .caja{width:50px;height:50px;border-radius:14px}.mc-tbar .ic{width:28px;height:28px}.mc-tbar .go b{display:none}.mc-tbar .go{padding:0 0 4px}.mc-tbar .tt:not(#z){font-size:26px!important}.mc-tbar .tt small:not(#z){font-size:12.5px!important}' +
         // Celular con las dos barras: mitad y mitad, sin el botón (toda la barra se toca)
-        '@media (max-width:640px){.mc-tfila.dos{gap:8px}.mc-tfila.dos .mc-tbar{gap:6px;padding:10px 8px}.mc-tfila.dos .go{display:none}.mc-tfila.dos .ic{width:22px;height:22px}' +
-        '.mc-tfila.dos .tt{font-size:15px;flex-direction:column;gap:3px}.mc-tfila.dos .tt small{font-size:11.5px;line-height:1.2}}' +
-        '@media (max-width:380px){.mc-tfila.dos .ic{display:none}.mc-tfila.dos .tt{font-size:14px}}';
+        '.mc-tfila.dos{gap:8px}.mc-tfila.dos .mc-tbar{flex-direction:column;align-items:flex-start;gap:9px;padding:11px}.mc-tfila.dos .go{display:none}.mc-tfila.dos .caja{width:40px;height:40px;border-radius:12px}.mc-tfila.dos .ic{width:22px;height:22px}.mc-tfila.dos .mid{width:100%}.mc-tfila.dos .tt:not(#z){font-size:22px!important}.mc-tfila.dos .mini{gap:3px}}' +
+        '@media (prefers-reduced-motion:reduce){.mc-tbar,.mc-tbar .go svg{transition:none}}';
       document.head.appendChild(st);
       fila = document.createElement('div'); fila.className = 'mc-tfila';
       cta.parentNode.insertBefore(fila, cta);
@@ -140,8 +150,8 @@
     el.className = 'mc-tbar voc';
     el.href = '../../vocabulario.html?curso=' + encodeURIComponent(curso) + '&ver=' + v[1] + '&volver=' + encodeURIComponent(curso + '/libros/tema.html?year=' + year + '&tema=' + pad(tema));
     el.setAttribute('aria-label', 'Abrir el vocabulario: ' + v[2]);
-    el.innerHTML = '<svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><path d="M24 4h56a8 8 0 0 1 8 8v66a8 8 0 0 1-8 8H76V12H24z" opacity=".55"/><path fill-rule="evenodd" d="M18 12h52a8 8 0 0 1 8 8v68a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8zm34 0v28l7-6 7 6V12zM26 81h9V63l14 18h9V51h-9v18L35 51h-9zm1-34c3-6 8-6 12-3.5s7 3 10-1l4 3.5c-3 6-8 6-12 3.5s-7-3-10 1z"/></svg>' +
-      '<div class="mid"><div class="tt">Vocabulario</div><div class="sub">' + v[2] + '</div></div>' + FLECHA;
+    el.innerHTML = '<span class="caja"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><path d="M24 4h56a8 8 0 0 1 8 8v66a8 8 0 0 1-8 8H76V12H24z" opacity=".55"/><path fill-rule="evenodd" d="M18 12h52a8 8 0 0 1 8 8v68a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8zm34 0v28l7-6 7 6V12zM26 81h9V63l14 18h9V51h-9v18L35 51h-9zm1-34c3-6 8-6 12-3.5s7 3 10-1l4 3.5c-3 6-8 6-12 3.5s-7-3-10 1z"/></svg></span>' +
+      '<div class="mid"><div class="tt">Vocabulario</div><div class="sub">' + v[2] + '</div></div>' + boton('Abrir');
     poner(el, false);
   }
 })();
