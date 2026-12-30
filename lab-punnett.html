@@ -82,9 +82,12 @@ button.al:active{transform:scale(.9)}
 .cars .pea{flex:none}
 @media (max-width:860px),(orientation:portrait) and (max-width:1024px){
   .plano.pn{height:auto;min-height:0;padding:10px;overflow:visible}
-  .medio{grid-template-columns:1fr}
-  .padre{min-width:0;flex:1 1 150px;padding:8px}
+  .plano.pn{grid-template-columns:minmax(0,1fr)}
+  .medio{grid-template-columns:minmax(0,1fr)}
+  .padres{gap:8px}
+  .padre{min-width:0;flex:1 1 130px;padding:8px;gap:8px}
   .por{font-size:22px}
+  @media (max-width:380px){.padres{flex-direction:column;align-items:stretch}.por{line-height:.6;text-align:center}.padre{flex:none}}
   .al{min-width:30px;height:34px;font-size:18px;line-height:34px}
 }
 
@@ -229,7 +232,8 @@ function padres(){ var h='';
   S.p.forEach(function(g,k){ var p=fenotipo(g); h+=(k?'<span class="por">×</span>':'')+'<div class="padre">'+icono(p,52)+'<div><small>'+(k?'Padre 2':'Padre 1')+'</small><div class="gen">'+g.split('').map(function(a,i){ return '<button class="al'+(a===a.toUpperCase()?' dom':'')+'" data-k="'+k+'" data-i="'+i+'">'+a+'</button>'; }).join('')+'</div><em>'+p.nom+' · '+tipoGen(g)+'</em></div></div>'; });
   document.getElementById('padres').innerHTML=h;
   document.querySelectorAll('.al[data-k]').forEach(function(b){ b.onclick=function(){ if(RETO&&RETO.bloq) return; var k=+b.dataset.k, i=+b.dataset.i, g=S.p[k].split(''); g[i]=g[i]===g[i].toUpperCase()?g[i].toLowerCase():g[i].toUpperCase(); S.p[k]=norm(g.join('')); son('tic'); S.marca=null; padres(); lista(); dibujar(true); }; }); }
-function medida(n){ var pl=document.getElementById('plano'), chico=innerWidth<=860||(innerHeight>innerWidth&&innerWidth<=1024), w=chico?innerWidth-40:Math.min((pl.clientWidth||innerWidth-460)*.56,(pl.clientHeight||innerHeight-120)-150);
+function medida(n){ var pl=document.getElementById('plano'), chico=innerWidth<=860||(innerHeight>innerWidth&&innerWidth<=1024), w=Math.min((pl.clientWidth||innerWidth-460)*.56,(pl.clientHeight||innerHeight-120)-150);
+  if(chico) return Math.max(n>2?44:70,Math.min(n>2?108:150,Math.floor(((pl.clientWidth||innerWidth-36)-24-6*n)/(n+.55))));
   return Math.max(n>2?56:80,Math.min(n>2?108:150,Math.floor((w-60)/n-6))); }
 var tAnim=[];
 function dibujar(animar){ tAnim.forEach(clearTimeout); tAnim=[];

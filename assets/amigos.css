@@ -246,6 +246,7 @@
   .ma-rail .r .n { display: none; }
   .ma-rail .r .bdg { margin-left: 0; min-width: 20px; height: 20px; font-size: 12px; line-height: 20px; padding: 0 5px; }
   .ma-rail .r .spc { display: none; }
+  @media (max-width: 350px) { .ma-rail { gap: 4px; } .ma-rail .r { font-size: 15px; padding: 0 4px; gap: 4px; } }
   .ma-rail .mi { display: none; }
   .ma-rail.muchos { overflow-x: auto; grid-auto-columns: max-content; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
   .ma-rail.muchos::-webkit-scrollbar { display: none; }

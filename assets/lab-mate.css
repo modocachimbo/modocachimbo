@@ -127,7 +127,7 @@ html.lab-espera .app{display:none}
 @media (max-width:860px),(orientation:portrait) and (max-width:1024px){
   body{overflow:auto;height:auto;min-height:100%}
   .app{height:auto;min-height:100%}
-  .cuerpo{grid-template-columns:1fr}
+  .cuerpo{grid-template-columns:minmax(0,1fr)}
   .plano{height:min(92vw,52vh);min-height:260px}
   .ficha{overflow:visible}
   .ttl b{font-size:16px}

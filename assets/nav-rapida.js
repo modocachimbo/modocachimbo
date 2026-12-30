@@ -20,7 +20,7 @@
     '.navr.on{color:var(--accent,#C6E000);border-color:rgba(var(--ac-rgb,198,224,0),.55);background:rgba(var(--ac-rgb,198,224,0),.08)}' +
     '.navr.on i{background:var(--accent,#C6E000);color:#1b2000}' +
     '.navr:active{transform:translateY(2px);border-bottom-width:2px}' +
-    '@media (max-width:560px){.navr{margin-left:10px;padding:6px 9px}.navr b{display:none}}';
+    '@media (max-width:560px){.navr{margin-left:10px;padding:6px 9px}.navr b{display:none}}@media (max-width:350px){.navr{margin-left:4px;gap:4px;padding:6px 6px}}';
   function pintar(btn) {
     var on = activa();
     btn.className = 'navr' + (on ? ' on' : '');

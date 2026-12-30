@@ -20,7 +20,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
   celula, circuito, funciones, mitosis, mru, optica, parabolico, plano-inclinado, punnett, tabla, triangulos, trigo
 - lab-atlas.html — Atlas humano (gratis): sistemas óseo, muscular, órganos (por aparatos) y nervioso con ojo y oído en 3D y Lámina rotulada, zonas, capas, quitar músculo, Reto. Datos (nombres, textos, rótulos, preguntas): assets/laboratorio/atlas-datos.js (óseo) atlas-muscular.js, atlas-organos.js y atlas-nervioso.js (se bajan al elegirlos); atlas-oseo.bin, atlas-muscular.bin, atlas-organos.bin y atlas-nervioso.bin (modelos Z-Anatomy y BodyParts3D, CC BY-SA 4.0); atlas-3d.js (three.js + meshoptimizer empaquetados, no editar); atlas-portada.webp (tarjeta)
 - lab-celulas.html — Células (gratis, se entra desde Atlas humano): tarjetas que se voltean, por parte del cuerpo; Repasar / Ya me la sé (localStorage mc_celulas). Textos: assets/laboratorio/celulas-datos.js; dibujos SVG propios: assets/laboratorio/celulas-dibujos.js
-- sw.js — Service worker (app instalable, caché)
+- sw.js — Service worker (app instalable, caché); lo ya bajado de la publicación actual sale sin pedirlo otra vez (alDia, compara Last-Modified)
 
 ## Cursos y áreas (generados desde plantilla)
 - assets/plantilla/ — PLANTILLA de cada curso ({{AREA}}, {{NOMBRE}}). Un cambio de curso va aquí y en cada <curso>/.
@@ -44,7 +44,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/amigos.css — Amigos y perfil estilo juego
 - assets/amigos.js — Amigos (lo usan amigos.html y perfil.html)
 - assets/anuncios.js — Anuncios flotantes (solo en el inicio) · modo claro
-- assets/app.js — App instalable
+- assets/app.js — App instalable; al volver tras 10 min recarga solo si algún archivo cambió de tamaño
 - assets/img/nyxel-osc.png / nyxel-cla.png — Isotipo de Nyxel Studio para «Desarrollado por Nyxel» al pie de la bienvenida (oscuro = blanco, claro = azul)
 - assets/img/<curso>/autores/ (quimica, lenguaje, literatura, historia-peru, historia-universal, geografia, economia, ciudadania, psicologia, filosofia, raz-verbal, biologia) — Fotos de autores para [FICHA], [CONCEPTO], [LÍNEA] y la lámina teoriacel de teoría (licencia libre; el crédito va en la línea FOTO: del texto). assets/img/geografia/alpaca.webp: foto de la ficha de la alpaca
 - assets/app/icono-32.png — Ícono de la pestaña (favicon): cara del búho del logo. Los otros íconos de assets/app/ son los de la app instalada
@@ -158,7 +158,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/buho/ — mascota animada: buho-vivo.js (motor), escena.js/.css (pantallas inicio/final),
   buho.css (generado), *-datos.js = capas de cada skin (Nova, Astra y sus aspectos; Nova Verano: oficial, logro = salto, saludando = guiño; Astra Verano: logro = celebra)
 - assets/escenas/ — escenarios del inicio con imagen completa (playa.webp; CATALOGO `img` en coleccion.js; clase .escena.con-foto)
-- assets/laboratorio/ — datos: celula-animal.js, celula-vegetal.js, tabla-datos.js (118 elementos)
+- assets/laboratorio/ — datos: celula-animal.js, celula-vegetal.js, tabla-datos.js (118 elementos); celula-animal-chica.webp y celula-vegetal-chica.webp = copias livianas para la portada de laboratorio.html
 - assets/temas/halloween.js — temática Halloween · assets/temas/neon.js — temática Ciudad Neón (colores neón en toda la web; la ciudad lejana con sol, palmeras, letreros y autos detrás del búho del inicio y muy suave abajo en las páginas interiores (.neo-lejos, clase html.neo-fondo-int); botones inclinados con borde neón e íconos con brillo (clase html.neo-calle); letras Bungee/Permanent Marker; vista previa ?tematica=neon; en beta: solo la ve el admin que la prende en Panel → Temáticas, localStorage mc_tema_beta; botón «Radio» en la azotea = música de fondo propia hecha con Web Audio, guarda mc_tema_amb) · assets/temas-fijos/datos.js — Temas fijos (beta)
 
 ## Panel (panel/)
