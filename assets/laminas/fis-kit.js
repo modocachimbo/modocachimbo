@@ -60,9 +60,11 @@
   const polea = (x, y, r, t) => `<g>${C(x, y, r, '#8E9ABF', st('#2B3352', 2.4))}${C(x, y, r * .72, '#5B688F', st('#2B3352', 1.4))}${D(`M${x - r * .6} ${y}H${x + r * .6}M${x} ${y - r * .6}V${y + r * .6}`, 0, '#C9D3F5', 2)}${t ? `<animateTransform attributeName="transform" type="rotate" values="${t}" dur="4s" repeatCount="indefinite"/>` : ''}</g>` + C(x, y, r * .2, '#FFE48A', st('#2B3352', 1.4));
   const cuerda = d => D(d, 0, OS, 5) + D(d, 0, '#F0D9A8', 2.6);
   // ---- movimiento: f(s) da [x, y] con s de 0 a 1; se muestrea para que la física sea exacta. Quieto se ve en s0
-  const mueve = (h, f, t, n, s0, b) => { n = n || 24; const v = Array.from({ length: n + 1 }, (_, i) => f(i / n).map(f1).join(' ')).join(';'); return `<g transform="translate(${f(s0 || 0).map(f1).join(' ')})">${h}<animateTransform attributeName="transform" type="translate" values="${v}" dur="${t || 4}s" begin="${b || 0}s" repeatCount="indefinite"/></g>`; };
+  // un desfase b empieza «hacia atrás» (b − t): al abrir el dibujo todo ya está en marcha, sin piezas quietas esperando su turno
+  const fase = (b, t) => +(b > 0 ? b % t - t : b || 0).toFixed(3);
+  const mueve = (h, f, t, n, s0, b) => { n = n || 24; const v = Array.from({ length: n + 1 }, (_, i) => f(i / n).map(f1).join(' ')).join(';'); return `<g transform="translate(${f(s0 || 0).map(f1).join(' ')})">${h}<animateTransform attributeName="transform" type="translate" values="${v}" dur="${t || 4}s" begin="${fase(b, t || 4)}s" repeatCount="indefinite"/></g>`; };
   const gira = (h, x, y, t, a, b) => `<g>${h}<animateTransform attributeName="transform" type="rotate" ${a ? `values="${a.map(q => `${f1(q)} ${x} ${y}`).join(';')}"` : `from="0 ${x} ${y}" to="${b || 360} ${x} ${y}"`} dur="${t || 4}s" repeatCount="indefinite"/></g>`;
-  const varia = (at, vs, t, b) => `<animate attributeName="${at}" values="${vs.join(';')}" dur="${t || 4}s" begin="${b || 0}s" repeatCount="indefinite"/>`;
+  const varia = (at, vs, t, b) => `<animate attributeName="${at}" values="${vs.join(';')}" dur="${t || 4}s" begin="${fase(b, t || 4)}s" repeatCount="indefinite"/>`;
   const late = (h, t, b) => `<g>${h}${varia('opacity', [1, .25, 1], t || 1.6, b)}</g>`;
   // ---- gráficas: g = ejes(x0, y0, ancho, alto, 't (s)', 'v (m/s)'); g.p(fx, fy) da el punto con fracciones de 0 a 1
   function ejes(x, y, w, h, lx, ly, c) {
@@ -110,6 +112,9 @@
     o.plano = (x, y, w, h, nx, ny) => o.D(`M${x} ${y + 6}V${y - h}M${x - 6} ${y}H${x + w}`, 0, '#8FA3D9', 2.2) + o.D(`M${x - 4} ${y - h + 2}l4 -7l4 7ZM${x + w - 2} ${y - 4}l7 4l-7 4Z`, '#8FA3D9') + EJ.tx(x + 8, y - h + 4, ny, 12, GR, 'start') + EJ.tx(x + w + 4, y + 17, nx, 12, GR, 'end');
     return Object.assign({}, K, o, { GU, fino, fi, K, capa: EJ.capa, pas: EJ.pas, tx: EJ.tx, CE: EJ.CE, YA: EJ.YA, V2: EJ.VE });
   })();
+  // corriente(d, pieza, t, b): lo mismo que meFl, con el desfase ya en marcha
+  const corre = (d, h, t, b) => B.meFl(d, h, t, fase(b, t));
+  K.meFl = fina.meFl = corre;
   K.fina = fina;
   window.MCFis = K;
   const cola = window.MCFisCola || [];

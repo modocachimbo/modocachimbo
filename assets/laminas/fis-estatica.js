@@ -55,11 +55,12 @@
   };
 
   LAM.poleas = function (N, _h, k) {
-    const w = 160, h = 170, t = 4; let s = panel(w, h, ['#22306B', '#23492F', '#4A2350'][k]) + techo(16, 144, 18);
-    const va = (hh, d) => mueve(hh, q => [0, d * Math.sin(q * Math.PI)], t, 16), pesa = (x, y) => bloque(x - 16, y + 28, 32, 28, 'am', 'P', 14);
-    if (k === 0) s += D('M80 18V44', 0, '#C9D3F5', 4) + cuerda('M60 52V120M100 52V104') + polea(80, 50, 20, '0 80 50;-60 80 50;0 80 50') + va(pesa(60, 112), -14) + va(F(100, 96, 100, 140, RO, 5) + V(120, 128, 'F', RO, 15), 14);
-    if (k === 1) s += cuerda('M56 18V96M96 96V40') + va(polea(76, 92, 20) + D('M76 92V122', 0, '#C9D3F5', 4) + pesa(76, 120) + F(96, 74, 96, 34, RO, 5) + V(118, 46, 'F', RO, 15) + F(56, 84, 56, 56, NA, 4), -10);
-    if (k === 2) s += R(42, 24, 62, 9, 3, '#C9D3F5', st('#2B3352')) + D('M73 18V24', 0, '#C9D3F5', 4) + cuerda('M46 40V100M66 40V100M80 40V100M100 40V100M112 42L132 92') + polea(56, 40, 10) + polea(90, 40, 10) + D('M100 36Q110 34 112 42', 0, '#F0D9A8', 2.6) + va(polea(56, 100, 10) + polea(90, 100, 10) + R(42, 108, 62, 9, 3, '#C9D3F5', st('#2B3352')) + pesa(73, 122), -8) + va(F(127, 80, 139, 112, RO, 5), 6) + V(140, 140, 'F', RO, 15) + [46, 66, 80, 100].map((x, i) => C(x, 70, 7, '#0A0D20', st(AM, 1.4)) + T(x, 74, i + 1, 10, AM)).join('');
+    const w = 160, h = 170, t = 4, on = q => Math.sin(q * Math.PI) ** 2; let s = panel(w, h) + techo(16, 144, 18);
+    // bloque, cuerda y polea al mismo ritmo: gp gira lo que avanza la cuerda (grados)
+    const va = (hh, d, dx) => mueve(hh, q => [(dx || 0) * on(q), d * on(q)], t, 32), gp = (x, y, r, a) => gira(polea(x, y, r), x, y, t, Array.from({ length: 33 }, (_, i) => a * on(i / 32))), pesa = (x, y) => bloque(x - 16, y + 28, 32, 28, 'am', 'P', 14);
+    if (k === 0) s += D('M80 18V44', 0, '#C9D3F5', 4) + cuerda('M60 52V100M100 52V84') + gp(80, 50, 20, 40) + va(cuerda('M60 96V114') + pesa(60, 112), -14) + va(cuerda('M100 70V96') + F(100, 96, 100, 140, RO, 5) + V(120, 128, 'F', RO, 15), 14);
+    if (k === 1) s += cuerda('M56 18V84') + va(cuerda('M56 76V92M96 92V66') + gp(76, 92, 20, -20) + D('M76 92V122', 0, '#C9D3F5', 4) + pesa(76, 120) + F(56, 84, 56, 56, NA, 4), -7) + va(cuerda('M96 80V66') + F(96, 74, 96, 34, RO, 5) + V(118, 46, 'F', RO, 15), -14);
+    if (k === 2) s += R(42, 24, 62, 9, 3, '#C9D3F5', st('#2B3352')) + D('M73 18V24', 0, '#C9D3F5', 4) + cuerda('M46 40V100M66 40V100M80 40V100M100 40V100M112 42L132 92') + gp(56, 40, 10, 57) + gp(90, 40, 10, 115) + D('M100 36Q110 34 112 42', 0, '#F0D9A8', 2.6) + va(gp(56, 100, 10, -29) + gp(90, 100, 10, -86) + R(42, 108, 62, 9, 3, '#C9D3F5', st('#2B3352')) + pesa(73, 122), -5) + va(cuerda('M119 60L127 80') + F(127, 80, 139, 112, RO, 5) + V(114, 112, 'F', RO, 15), 18.6, 7.4) + [46, 66, 80, 100].map((x, i) => C(x, 70, 7, '#0A0D20', st(AM, 1.4)) + T(x, 74, i + 1, 10, AM)).join('');
     return celda(s, w, h, N[k]);
   };
   LAM.poleas.rejilla = 3;

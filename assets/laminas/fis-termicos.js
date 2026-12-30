@@ -100,9 +100,9 @@
   LAM.joulefig = function () {
     let s = pizarra(440, 230) + vaso(160, 70, 120, 130, 22, '#2374B8') + suelo(20, 420, 202);
     s += D('M220 26V176', 0, '#C9D3F5', 4) + R(204, 26, 32, 16, 3, '#8E9ABF', st('#2B3352', 2)) + [112, 140, 168].map(y => `<g>${D(`M188 ${y}H252`, 0, AM, 7)}<animateTransform attributeName="transform" type="translate" values="0 0;0 0" dur="1s"/></g>` + `<rect x="188" y="${y - 6}" width="64" height="12" rx="2" fill="${AM}">${varia('width', [64, 8, 64], 1.2)}${varia('x', [188, 216, 188], 1.2)}</rect>`).join('').replace(/<g>.*?<\/g>/g, '');
-    s += D('M204 34H76M236 34H364', 0, '#F0D9A8', 2.6) + polea(66, 42, 10) + polea(374, 42, 10) + [56, 384].map(x => mueve(D(`M${x} -160V0`, 0, '#F0D9A8', 2.6) + bloque(x - 17, 32, 32, 32, 'na'), q => [0, 66 + 84 * q], 6, 8, .4)).join('');
+    s += D('M204 34H76M236 34H364', 0, '#F0D9A8', 2.6) + [[66, -481], [374, 481]].map(p => gira(polea(p[0], 42, 10), p[0], 42, 6, [0, p[1]])).join('') + [56, 384].map(x => mueve(D(`M${x} -160V0`, 0, '#F0D9A8', 2.6) + bloque(x - 17, 32, 32, 32, 'na'), q => [0, 66 + 84 * q], 6, 8, .4)).join('');
     s = pizarra(440, 230) + `<g>${s.slice(s.indexOf('</g>') < 0 ? 0 : 0)}</g>` + R(30, 0, 60, 30, 0, '#141B3E', ' data-papel="#fff"') + R(354, 0, 60, 30, 0, '#141B3E', ' data-papel="#fff"');
-    s += term(262, 60, 90, .55, RJ) + F(28, 90, 28, 146, VE, 5.4) + tt(112, 118, 'la pesa cae', 13, NA) + tt(220, 222, 'el agua se calienta', 13, RJ);
+    s += term(262, 60, 90, .3, RJ).replace(/(<rect x="259.5"[^>]*?)\/>/, (_, a) => `${a}>${varia('height', [27, 63], 6)}${varia('y', [123, 87], 6)}</rect>`) + F(28, 90, 28, 146, VE, 5.4) + tt(112, 118, 'la pesa cae', 13, NA) + tt(220, 222, 'el agua se calienta', 13, RJ);
     return hoja(s, 230, 'Experimento de Joule');
   };
 
