@@ -113,10 +113,19 @@ const recRango = n => window.MCRango ? MCRango.nombre(MCRango.nivel(REC_RANGO_XP
   .rec-it .bts .btn-ghost { padding: 6px 10px; font-size: 12.5px; }
   .rec-it .bts .btn-ghost.rojo { color: var(--red); border-color: rgba(224,60,60,.4); }
   .rec-it .rg { padding: 0 12px 12px; }
-  .rec-it .im.fijo { display: grid; place-items: center; aspect-ratio: 4 / 1.6; padding: 8px; background: radial-gradient(circle at 50% 50%, rgba(var(--rc),.28), #0f0b1e 70%); }
-  .rec-it .im.fijo .mcc-dib { width: auto; height: 100%; max-width: 100%; aspect-ratio: 1; }
+  .rec-it .im.fijo { background: radial-gradient(circle at 50% 50%, rgba(var(--rc),.28), #0f0b1e 70%); }
+  /* De la web: el dibujo de Mi colección (cuadrado y a todo el ancho allá) entra completo en su recuadro, sin tapar el nombre */
+  .rec-it .im.mini.fijo { height: 124px; padding: 10px 12px; overflow: hidden; }
+  .rec-it .im.fijo .mcc-dib { width: 104px; height: 104px; flex: none; aspect-ratio: auto; }
   .rec-it .im.fijo .mcc-dib > * { max-height: 100%; }
-  .rec-it .im.fijo.ancho .mcc-dib { aspect-ratio: auto; width: 100%; }
+  .rec-it .im.fijo .mcc-dib > img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  .rec-it .im.fijo.ancho .mcc-dib { width: 100%; max-width: 330px; }
+  .rec-it .im.fijo :is(.mcc-fp, .mcc-cr) { aspect-ratio: auto; height: auto; }
+  .rec-it .im.fijo .mcc-fp-c { width: 100%; }
+  .rec-it .im.fijo.cuadro .mcc-dib { width: 170px; }
+  .rec-it .im.fijo.escena { padding: 0; }
+  .rec-it .im.fijo.escena .mcc-dib { width: 100%; height: 100%; }
+  .rec-it .im.fijo.escena .mcc-esc { width: 144px; height: 100%; aspect-ratio: auto; border-radius: 0; }
   .rec-sep { grid-column: 1 / -1; margin: 10px 0 0; font: 1000 12px Nunito, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); }
   .rec-sep small { display: block; letter-spacing: 0; text-transform: none; font-weight: 700; margin-top: 2px; }
   .rec-it .tx .sel { float: right; display: inline-flex; align-items: center; gap: 6px; font: 800 12px Nunito, sans-serif; color: var(--text-dim); cursor: pointer; margin-left: 8px; }
@@ -485,9 +494,8 @@ const REC_NO_TIENDA = /^buho-(rosa-|nova-verde|antigu|nova-navideno)/;
 const REC_DIA = '<svg class="dia" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11L22 9.5 12 21 2 9.5z" fill="#35B8FF"/><path d="M6.5 4 8.5 9.5 12 4zM17.5 4l-2 5.5L12 4z" fill="#A9E4FF"/><path d="M8.5 9.5h7L12 21z" fill="#6FD0FF"/><path d="M2 9.5h6.5L12 21z" fill="#1893DB"/></svg>';
 // Ventana para vender, cambiar el precio, regalar en la Tienda o quitarlo de ella
 function recVentana(x) {
-  const p = (REC.precios || {})[x.id], hay = p != null, no = REC_NO_TIENDA.test(x.id), C = window.MCColeccion;
-  const it = x.fijo && C && (C.item(x.id) || (C.fijos || []).find(f => f.id === x.id));
-  const dib = x.fijo ? (it ? '<span class="mcc-dib">' + C.dibujo(it) + '</span>' : '')
+  const p = (REC.precios || {})[x.id], hay = p != null, no = REC_NO_TIENDA.test(x.id);
+  const dib = x.fijo ? recFijoDib(x)
     : x.espacio === 'racha' ? `<span class="ban" style="background-image:url(&quot;${esc(x.img)}&quot;)"></span>` : recDibujo(x);
   const R = REC_RAREZA[x.rareza] || REC_RAREZA.comun;
   const d = document.createElement('dialog');
@@ -626,11 +634,16 @@ function recPintarLista() {
   const t = $('recRgPara');
   if (t) t.value = REC.rgTxt || '';
 }
+// El dibujo de algo «de la web». Nova va con su imagen: sin su motor de animación, coleccion.js pinta el búho antiguo
+function recFijoDib(x) {
+  const C = window.MCColeccion, it = C && (C.item(x.id) || (C.fijos || []).find(f => f.id === x.id));
+  if (!it) return '';
+  return '<span class="mcc-dib">' + (x.id === 'buho-clasico' ? '<img src="../assets/buho/avatar/clasico-cuerpo.webp" alt="" loading="lazy">' : C.dibujo(it)) + '</span>';
+}
 function recFijoHtml(x) {
-  const R = REC_RAREZA[x.rareza] || REC_RAREZA.comun, T = recTipoDe(x.espacio === 'buho' ? (recEsSkin(x) ? 'skin' : 'pj') : x.espacio), C = window.MCColeccion;
+  const R = REC_RAREZA[x.rareza] || REC_RAREZA.comun, T = recTipoDe(x.espacio === 'buho' ? (recEsSkin(x) ? 'skin' : 'pj') : x.espacio);
   const rc = { comun: '169,159,200', raro: '28,176,246', epico: '206,130,255', legendario: '255,200,0', evento: '255,75,75' }[x.rareza] || '169,159,200';
-  const it = C && (C.item(x.id) || (C.fijos || []).find(f => f.id === x.id));
-  const dib = it ? '<span class="mcc-dib">' + C.dibujo(it) + '</span>' : '';
+  const dib = recFijoDib(x);
   const seguro = REC.borrar === x.id;
   let bts;
   if (x.visible === false) bts = `<button class="btn-ghost" type="button" data-rew="${esc(x.id)}">Restaurar</button>`;
@@ -638,7 +651,7 @@ function recFijoHtml(x) {
     (x.defecto ? '<span class="hint" style="margin:0;font-size:12px">· Viene por defecto</span>'
       : `<button class="btn-ghost rojo" type="button" data-elw="${esc(x.id)}">${seguro ? '¿Eliminar? Toca otra vez' : 'Eliminar'}</button>`);
   return `<div class="rec-it${x.visible === false ? ' oculto' : ''}${REC.sel.includes(x.id) ? ' elegido' : ''}">
-    <div class="im mini fijo${x.espacio === 'racha' || x.espacio === 'titulo' ? ' ancho' : ''}" style="--rc:${rc}">${dib}</div>
+    <div class="im mini fijo${x.espacio === 'racha' || x.espacio === 'titulo' ? ' ancho' : x.espacio === 'escena' || x.espacio === 'cuadro' ? ' ' + x.espacio : ''}" style="--rc:${rc}">${dib}</div>
     <div class="tx">${recRegalable(x) ? `<label class="sel"><input type="checkbox" data-sel="${esc(x.id)}"${REC.sel.includes(x.id) ? ' checked' : ''}> Elegir</label>` : ''}<b>${esc(x.nom)}</b><small>${esc(recReglaTxt(x.regla))}</small>
       <span class="tag" style="--c:#C6E000">${esc(T.nom)}</span><span class="tag" style="--c:${R.c}">${R.nom}</span><span class="tag" style="--c:#8a83a8">De la web</span>${x.visible === false ? '<span class="tag" style="--c:#FF4B4B">Eliminado</span>' : ''}</div>
     <div class="bts">${bts}</div>
