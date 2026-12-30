@@ -45,18 +45,18 @@
     "codigo": "fis-termicos",
     "titulo": "Fenómenos térmicos",
     "partes": 12,
-    "actualizado": "2026-12-30T08:05:08.633Z"
+    "actualizado": "2026-12-30T08:08:36.804Z"
   },
   {
     "codigo": "fis-electrostatica",
     "titulo": "Electrostática",
-    "partes": 3,
-    "actualizado": "2026-12-24T15:34:02.273Z"
+    "partes": 12,
+    "actualizado": "2026-12-30T08:12:18.665Z"
   },
   {
     "codigo": "fis-electrodinamica",
     "titulo": "Electrodinámica",
-    "partes": 3,
-    "actualizado": "2026-12-24T15:34:03.324Z"
+    "partes": 12,
+    "actualizado": "2026-12-30T08:12:25.408Z"
   }
 ]
