@@ -1506,8 +1506,33 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     var mate = /^(algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO), m = {}; (mate ? 'abcdefghijkl' : 'abcdef').split('').forEach(function (l) { m['\\v' + l] = conFQ() && !mate ? '#1' : mate && salida ? '{#1}' : '\\htmlClass{va-' + l + '}{#1}'; if (mate) m['\\v' + l.toUpperCase()] = salida ? '{#1}' : '\\htmlClass{va-' + l + ' va-z}{#1}'; });   // Química y Ciencias Sociales: fórmulas de un solo color, el del modo; Matemática también en el PDF (salida)
     // Matemática: la fracción de un exponente se lee del tamaño de cualquier otro exponente, no a la mitad
     if (mate) m['\\frac'] = '\\mathchoice{\\dfrac{#1}{#2}}{\\tfrac{#1}{#2}}{\\tfrac{#1}{#2}}{\\tfrac{#1}{#2}}';
-    return { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, strict: false, macros: m, output: salida || 'htmlAndMathml',
-      trust: function (c) { return c.command === '\\htmlClass' && /^va-[a-l]( va-z)?$/.test(c['class']); } };
+    return { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, strict: false, macros: m, output: salida || 'htmlAndMathml', preProcess: mate ? marcaLineas : function (t) { return t; },
+      trust: function (c) { return c.command === '\\htmlClass' && /^(va-[a-l]( va-z)?|mc-l\d+)$/.test(c['class']); } };
+  }
+  // Matemática: una ecuación escrita en 2 o 3 renglones (\\begin{gathered}, con «{}» o «=» al empezar cada renglón) va en una sola línea si entra en su caja (PC) y solo se parte si no entra (celular)
+  var LINEAS = [];
+  function marcaLineas(t) {
+    var g = t.trim().match(/^\\begin\{gathered\}([\s\S]*)\\end\{gathered\}$/), p = g && g[1].replace(/(\\cdot\s*\{\})\s*\\\\/g, '$1\\\\{}').split(/\\\\\s*/);
+    if (!p || p.length < 2 || p.length > 4 || /\\begin/.test(g[1]) || p.slice(1).some(function (x) { return !/^(\{\}|=)/.test(x); })) return t;
+    var v = [], n = p.length - 1;
+    for (var i = 0; i < 1 << n; i++) { var c = 0, x = p[0]; for (var j = 0; j < n; j++) { if (i >> j & 1) { c++; x += '\\\\ ' + p[j + 1]; } else x += ' ' + p[j + 1].replace(/^\{\}/, ''); } v.push([c, x]); }
+    v.sort(function (a, b) { return a[0] - b[0]; });   // primero, la que tiene menos cortes
+    LINEAS.push(v.map(function (x) { return x[0] ? '\\begin{gathered}' + x[1] + '\\end{gathered}' : x[1]; }));
+    return '\\htmlClass{mc-l' + (LINEAS.length - 1) + '}{' + t + '}';
+  }
+  // Las formas de una ecuación de varios renglones: cada una se dibuja y se mide una sola vez (cambiar de forma no rompe la animación de los pasos)
+  function formas(k) {
+    if (k._f !== undefined) return k._f;
+    var m = k.querySelector('[class*="mc-l"]'), n = m && m.className.match(/mc-l(\d+)/), T = n && LINEAS[n[1]];
+    if (!T || !window.katex) return k._f = null;
+    var o = opcKatex(k.querySelector('.katex-mathml') ? '' : 'html'); o.displayMode = !!k.closest('.katex-display'); delete o.delimiters; delete o.preProcess;
+    return k._f = T.map(function (x) { var d = document.createElement('div'); o.macros = Object.assign({}, o.macros); window.katex.render(x, d, o); return { n: [].slice.call(d.querySelector('.katex').childNodes), w: 0 }; });
+  }
+  function ponForma(k, i) { if (k._i === i) return; k._i = i; k.replaceChildren.apply(k, k._f[i].n); }
+  function anchoForma(k, i) {
+    var f = k._f[i], z = parseFloat(getComputedStyle(k).fontSize);
+    if (!f.w) { var a = k._i; ponForma(k, i); var w = 0; k.querySelectorAll('.base').forEach(function (b) { w += b.scrollWidth || b.getBoundingClientRect().width; }); f.w = w / z; if (a !== undefined) ponForma(k, a); }
+    return f.w * z;
   }
   window.MCKatex = opcKatex;
   function katex(el) {
@@ -1516,7 +1541,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
   // Los bloques escondidos miden 0: al aparecer, o al girar el celular, se vuelve a medir
   var ojoKatex = window.ResizeObserver && new ResizeObserver(function (es) { es.forEach(function (e) { if (e.contentRect.width) cabeKatex(e.target); }); });
   // La letra de las fórmulas llega después de dibujarlas y es más ancha
-  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { cabeKatex(document.body); cabeTitulos(document.body); });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { document.querySelectorAll('.katex').forEach(function (k) { if (k._f) k._f.forEach(function (f) { f.w = 0; }); }); cabeKatex(document.body); cabeTitulos(document.body); });
   function vigilaKatex(el) {
     if (!ojoKatex) return;
     var v = [];
@@ -1528,7 +1553,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     el.querySelectorAll('.katex').forEach(function (k) {
       var c = k.closest('.fo:not(.va)') ? k.closest('.formula') : k.closest('.ley-f') || k.parentElement, w = 0, una = k.closest('.fo,.ley-f,.ley-e,.katex-display,.mt,.t3m');   // en .fo y en Matemática la ecuación va en una sola línea: baja el texto, no ella
       while (c && c !== el && /^(inline|contents)/.test(getComputedStyle(c).display)) c = c.parentElement;
-      k.style.fontSize = '';
+      k.style.fontSize = ''; if (formas(k)) { if (k._i === undefined) ponForma(k, 0); var t = k._f.map(function (f, i) { return anchoForma(k, i); }); if (c && Math.max.apply(0, t)) { L.push({ k: k, c: c, w: t[0], t: t }); return; } }
       k.querySelectorAll('.base').forEach(function (b) { var a = b.scrollWidth || b.getBoundingClientRect().width; w = una ? w + a : Math.max(w, a); });
       if (c && w > 90) L.push({ k: k, c: c, w: w });
     });
@@ -1540,6 +1565,8 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       if (t && ts.flexWrap === 'wrap') x.W = t.clientWidth - parseFloat(ts.paddingLeft) - parseFloat(ts.paddingRight) - (x.c.closest('.ley-e') ? 18 : 4);
     });
     L.forEach(function (x) { x.k.style.display = ''; });
+    // Menos renglones que entren; en PC y tablet, antes de partirla se achica un poco
+    L.forEach(function (x) { if (!x.t || !(x.W > 40)) return; var i = 0, z = innerWidth >= 700 ? .78 : .97; while (i < x.t.length - 1 && x.t[i] * z > x.W + .5) i++; ponForma(x.k, i); x.w = x.t[i]; });
     L.forEach(function (x) { if (x.W > 40 && x.w > x.W) x.k.style.fontSize = Math.max(.48, x.W / x.w * .97) * parseFloat(getComputedStyle(x.k).fontSize) + 'px'; });
   }
   window.MCKatex.cabe = cabeKatex;
