@@ -57,6 +57,7 @@
     // tienda: se consigue en Tienda → Skins; si no lo tienes, no sale en Mi colección
     { id: 'buho-nova-urbano', espacio: 'buho', nom: 'Nova Urbano', rareza: 'epico', regla: { tipo: 'regalo' }, tienda: true, pj: 'nova-urbano', foto: 'nova-urbano', desc: 'Nova con su sudadera negra y lima, guantes y zapatillas. Listo para la calle y para el examen.' },
     { id: 'buho-astra-urbano', espacio: 'buho', nom: 'Astra Urbana', rareza: 'epico', regla: { tipo: 'regalo' }, tienda: true, pj: 'astra-urbano', foto: 'astra-urbano', desc: 'Astra con gorra, casaca rosa y audífonos. Lista para la calle.' },
+    { id: 'buho-nova-verano', espacio: 'buho', nom: 'Nova Verano', rareza: 'epico', regla: { tipo: 'regalo' }, tienda: true, pj: 'nova-verano', foto: 'nova-verano', desc: 'Nova con camisa de flores, bermuda y lentes de sol. Listo para el verano.' },
     { id: 'buho-nova-navideno', espacio: 'buho', nom: 'Nova Navideño', rareza: 'evento', regla: { tipo: 'regalo' }, pj: 'nova-navideno', foto: 'nova-navideno', desc: 'Gorro de Papá Noel, bufanda a rayas y chompa navideña. Regalo del evento de Navidad.' },
     { id: 'buho-nova-verde', espacio: 'buho', nom: 'Búho Verde', rareza: 'evento', regla: { tipo: 'evento', evento: 'los primeros días de Modo Cachimbo', cinta: 'Veterano' }, pj: 'nova-verde', foto: 'nova-verde', desc: 'El búho verde de siempre, el que acompañó a Modo Cachimbo desde el inicio.' },
     // Aspectos de Astra (assets/buho/astra-navidad-datos.js). De regalo (panel → Regalos)
@@ -80,6 +81,8 @@
     { id: 'escena-luna', espacio: 'escena', nom: 'Luna', rareza: 'epico', regla: { tipo: 'rango', n: 2 }, tema: ['#4a3bc4', '#1b1458', '#3d30a8', '#130e40'], desc: 'Una roca lunar en plena noche.' },
     { id: 'escena-volcan', espacio: 'escena', nom: 'Volcán', rareza: 'epico', regla: { tipo: 'racha', n: 30 }, tema: ['#FF7A1A', '#c2271a', '#e05a12', '#8a1a0e'], desc: 'Roca con grietas de lava.' },
     { id: 'escena-hielo', espacio: 'escena', nom: 'Hielo', rareza: 'legendario', regla: { tipo: 'racha', n: 100 }, tema: ['#7b3cff', '#1d9b8a', '#6a35d8', '#3b1d86'], desc: 'Un bloque de hielo bajo la aurora.' },
+    // Con imagen (img): es todo el fondo, cielo y piso; el búho se para en su tarima
+    { id: 'escena-playa', espacio: 'escena', nom: 'Playa', rareza: 'epico', regla: { tipo: 'regalo' }, tienda: true, tema: ['#2FA8F0', '#0E7FC4', '#F2C27A', '#0B5E97'], img: BASE + 'assets/escenas/playa.webp', desc: 'Una tarima con luces frente al mar, con palmeras y tabla de surf.' },
     { id: 'escena-calabaza', espacio: 'escena', nom: 'Calabazas', rareza: 'evento', regla: { tipo: 'evento', evento: HALLOWEEN }, tema: ['#FF8A00', '#5b1f8a', '#d9700a', '#3b145c'], desc: 'Tierra de Halloween con calabazas.' },
 
     // Fondos de perfil: tu tarjeta de arriba, rectangular (Galaxia es el de siempre)
@@ -226,7 +229,7 @@
   };
   // Por ahora salen solo estos (los pines, todos). Los demás quedan guardados para más adelante:
   // si alguien llevaba uno de ellos, vuelve a lo de siempre.
-  var VISIBLES = ['buho-clasico', 'buho-antiguo', 'buho-rosa', 'buho-nova-urbano', 'buho-astra-urbano', 'buho-nova-navideno', 'buho-astra-navidena', 'buho-nova-verde', 'buho-rosa-antigua', 'buho-rosa-navidad', 'avatar-buho', 'avatar-foto', 'escena-galaxia', 'escena-nube',
+  var VISIBLES = ['buho-clasico', 'buho-antiguo', 'buho-rosa', 'buho-nova-urbano', 'buho-astra-urbano', 'buho-nova-verano', 'buho-nova-navideno', 'buho-astra-navidena', 'buho-nova-verde', 'buho-rosa-antigua', 'buho-rosa-navidad', 'avatar-buho', 'avatar-foto', 'escena-galaxia', 'escena-nube', 'escena-playa',
     'racha-galaxia', 'racha-cielo', 'cuadro-galaxia', 'cuadro-cielo', 'marco-ninguno', 'marco-lima', 'titulo-cachimbo', 'titulo-constante'];
   // Guerra de clanes: emblemas de cada temporada (supabase/134-guerra-clanes.sql). Solo hasta la temporada en curso.
   (function () {
