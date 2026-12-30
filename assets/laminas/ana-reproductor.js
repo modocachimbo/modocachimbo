@@ -147,7 +147,7 @@
     const DE = 'M254 500C300 520 366 500 396 440C420 380 414 200 406 -10'; s += TR(DE, '#5E3A14', 17, red) + TR(DE, '#F2D8B0', 13.500, red) + TR(DE, '#8A5A20', 3.500, red) + TR('M426 -10C430 160 432 300 412 420', '#C81F2E', 5, red) + TR('M388 -10C384 100 392 200 390 300', '#3F62C4', 6, red);
     s += TR(EP, '#6E360C', 46, red) + TR(EP, '#F6C078', 42, red); const q = cam([[186, 96], [240, 78], [304, 78], [350, 128], [368, 190], [370, 270], [362, 360], [340, 430], [300, 476], [254, 500]], 84), z = q.map((c, i) => { const e = q[Math.min(84, i + 1)], b = q[Math.max(0, i - 1)], t = Math.atan2(e[1] - b[1], e[0] - b[0]), o = (i % 2 ? 1 : -1) * 15; return [c[0] - o * Math.sin(t), c[1] + o * Math.cos(t)]; }), ze = pol(cam(z, 500)); s += TR(ze, '#8A4A14', 6.500, red) + TR(ze, '#FFDC9A', 4, red);
     s += lis(5, i => nada(`M70 ${230 + i * 34}L${M[0]} ${M[1]}L300 240Q316 160 250 90L304 78Q350 90 368 190Q376 330 340 430L254 500C300 520 366 500 396 440C420 380 414 200 406 -10`, .5, 14, i * 2.800));
-    return hoja(DX + s + l(0, 64, 74, 60, 184) + l(1, 70, 520, 92, 436) + l(2, 60, 404, 150, 388) + l(3, 66, 250, 142, 286) + l(4, 234, 540, 286, 330) + l(5, 176, 44, 280, 156) + l(6, 346, 372, 366, 300), h, 'Testículo cortado y epidídimo');
+    return hoja(DX + s + l(0, 64, 74, 66, 186) + l(1, 70, 520, 104, 434) + l(2, 60, 404, 150, 388) + l(3, 66, 250, 142, 286) + l(4, 234, 540, 286, 330) + l(5, 176, 44, 280, 156) + l(6, 346, 372, 366, 300), h, 'Testículo cortado y epidídimo');
   };
   LAM.celtest = function (N) {
     const h = 500, a = az(83), X = 206, Y = 236, l = lin3(N, ['Sertoli', 'Leydig', 'Espermatogonia', 'Espermatozoides', 'Capilar']), po = (r, t) => [f1(X + r * Math.cos(t)), f1(Y + r * Math.sin(t))];
