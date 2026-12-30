@@ -437,8 +437,9 @@ function tarjeta(k){
   }
   h='<div class="pk pk-'+k.tipo+(listo?' listo':'')+'" style="--c:'+k.color+'"><div class="pk-f"><div class="pk-ic">'+ic+(listo?'<span class="pk-ok"><svg class="i"><use href="#ic-ok"/></svg></span>':'')+'</div><div class="pk-t"><b>'+esc(k.nombre)+'</b><small>'+esc(k.sub)+'</small></div></div>';
   h+='<div class="pk-inc">'+k.inc.map(function(x){
-    var en=inf&&k.tipo==='lab'&&(inf.items||[]).indexOf(x[2])>=0;
-    return '<span class="'+(en||(inf&&k.tipo!=='lab')?'si':x[1]<0||x[1]===0?'ce':'')+'">'+(en||(inf&&k.tipo!=='lab')?'<svg class="i"><use href="#ic-ok"/></svg>':x[1]<0?'<svg class="i"><use href="#ic-cand"/></svg>':'')+esc(x[0])+(x[1]===0?' · pronto':'')+'</span>';
+    // Descargado: en el Laboratorio, los simuladores bajados; en los demás, todo (menos la teoría si se bajó antes de que existiera)
+    var en=inf&&(k.tipo==='lab'?(inf.items||[]).indexOf(x[2])>=0:!(x[0]==='Teoría'&&inf.teo==null));
+    return '<span class="'+(en?'si':x[1]<0||x[1]===0?'ce':'')+'">'+(en?'<svg class="i"><use href="#ic-ok"/></svg>':x[1]<0?'<svg class="i"><use href="#ic-cand"/></svg>':'')+esc(x[0])+(x[1]===0?' · pronto':'')+'</span>';
   }).join('')+'</div>';
   h+='<div class="pk-pie">'+pie+'</div></div>';
   return h;
