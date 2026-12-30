@@ -2,6 +2,7 @@
   {
     "num": "01",
     "name": "Sistema de medidas angulares",
+    "teoria": "trig-medidas-angulares",
     "questions": [
       {
         "text": "Se le preguntó al alumno César cuántos años se viene preparando en CPU y respondió, tengo $M$ años. ¿Cuántos años se está preparando César?\n$${\\Large M = \\frac{20^\\circ + 50^g + \\frac{\\pi}{36}\\text{ rad}}{\\frac{\\pi}{6}\\text{ rad} + 5^\\circ}}$$",
@@ -223,7 +224,7 @@
         "correct": 4
       },
       {
-        "text": "La figura muestra la vista transversal de una colina en la cual se distribuyen tres postes de luz conectados por cables tensos. Si $\\overline{\\text{MN}} // \\overline{\\text{AB}}$, $-\\theta$ es un número primo y $10 \\le \\alpha \\le 11$, determine la medida del ángulo de inclinación del cable $\\overline{\\text{MN}}$ con respecto a la horizontal.",
+        "text": "La vista transversal de una colina es un triángulo ABC cuya base AC es horizontal. La ladera AB sube desde A y la ladera BC baja hasta C. Si el ángulo B mide $110^g$ y el ángulo C mide ${\\displaystyle \\frac{17\\pi}{90}\\text{ rad}}$, determine la medida del ángulo de inclinación de la ladera AB con respecto a la horizontal.",
         "topic": "Trigonometría · Sistema de medidas angulares",
         "options": [
           {
@@ -247,8 +248,7 @@
             "text": "$45^\\circ$"
           }
         ],
-        "correct": 1,
-        "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t01-33u4x0kl68.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
+        "correct": 1
       },
       {
         "text": "Valentino parte de su casa en bicicleta rumbo a su trabajo y demora 12 minutos, girando un ángulo $\\alpha$ la aguja del minutero de su reloj. Si Valentino hubiera ido en bus, la aguja del minutero se habría movido un ángulo $\\beta$ complementario a $\\alpha$ y si hubiera caminado, el minutero habría recorrido un ángulo $\\theta$ suplemento de $\\alpha$. Determine $2\\theta - 3\\beta$.",
