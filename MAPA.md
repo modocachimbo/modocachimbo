@@ -116,7 +116,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/racha.js — Racha de estudio
 - assets/rango.js — Rangos de la semana
 - assets/ranking.js — Ranking semanal del Simulacro
-- assets/referidos.js — «Invita a 5» (BETA) · SQL 191
+- assets/referidos.js — «Invita a 5» (BETA): línea Leyenda y línea Amatista (sin SQL 213 se ve la barra de antes) · SQL 191, 193, 213
 - assets/repaso-dia.js — Tu repaso de hoy (solo en el inicio)
 - assets/reportes.js — Reporte de errores en claves; ventana en dos columnas en PC (≥860px), sin barra de desplazamiento visible, modo claro dentro del css
 - assets/resenas.css — Reseñas (assets/resenas.js)
@@ -200,6 +200,7 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
   duelo(175,182), simulacro(174,183,199 respuestas para Ver errores), diamantes gratis(184), ofertas/precios(185–189),
   referidos(191–193), permisos-ayudantes(194)
 - 210: Atlas humano en lab_sims (energía del Reto)
+- 213: referidos con dos líneas (Leyenda +6 / Amatista +2 días por amigo; 1 semana da la mitad)
 - 200: volver a bajar gratis un simulacro ya descargado (pedir_descarga + descarga_repetible)
 - 201: ofertas y preventa de Planes/PDF sin redondeo a .90 (yape_plan_precio)
 - 202: Buzón (buzon_mensajes, buzon_estado; regalos y compras dejan su mensaje con triggers; buzon_enviar, buzon_recoger…)

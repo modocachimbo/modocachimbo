@@ -2,7 +2,7 @@
    Panel · Referidos («Invita a 5», BETA)
    Quién invitó a quién, cuántos lleva cada uno en el ciclo,
    anular un referido sospechoso y pausar/cambiar el ciclo.
-   Solo admins. Datos: supabase/191-referidos.sql + 192-referidos-panel.sql
+   Solo admins. Datos: supabase/191-referidos.sql + 192-referidos-panel.sql + 213 (dos líneas)
    ========================================================= */
 const REF = { datos: null, filtro: 'todos', buscar: '', anular: null, ocupado: false, abierto: null, hist: 15 };
 
@@ -56,6 +56,7 @@ const REF = { datos: null, filtro: 'todos', buscar: '', anular: null, ocupado: f
   html[data-modo="claro"] .ref-h b { color: #13322C !important; }
   .ref-av.chico { width: 30px; height: 30px; font-size: 12.5px; }
   .ref-cont { font: italic 900 24px/1 'Barlow Condensed', sans-serif; color: #C084FC; }
+  .ref-cont.dos { font-size: 19px; white-space: nowrap; }
   .ref-flc { color: var(--text-dim); font-size: 12px; }
   .ref-inv { padding: 4px 14px 6px 24px; border-top: 1px solid #221C3C; }
   .ref-h { display: flex; gap: 12px; padding: 7px 2px; border-bottom: 1px solid #221C3C; font: 700 13.5px Nunito, sans-serif; color: var(--text-dim); }
@@ -100,9 +101,9 @@ function pintarReferidos() {
   const G = {};
   L.forEach(x => {
     const k = String(x.anf_codigo || '?');
-    const g = G[k] = G[k] || { cod: k, nom: x.anf_nombre, inv: [], val: 0, pen: 0, anu: 0, dias: 0, raro: false, ult: '' };
+    const g = G[k] = G[k] || { cod: k, nom: x.anf_nombre, inv: [], val: 0, ley: 0, ama: 0, pen: 0, anu: 0, dias: 0, raro: false, ult: '' };
     g.inv.push(x);
-    if (x.estado === 'valido' && x.ciclo === ciclo) { g.val++; g.dias += x.dias_anf || 0; }
+    if (x.estado === 'valido' && x.ciclo === ciclo) { g.val++; if (x.plan === 'total') g.ley++; else g.ama++; g.dias += x.dias_anf || 0; }
     if (x.estado === 'pendiente') g.pen++;
     if (x.estado === 'anulado' || x.estado === 'tope') g.anu++;
     if (raro(x)) g.raro = true;
@@ -143,10 +144,10 @@ function pintarReferidos() {
       <div class="ref-aj">
         <div><label for="refAct">Estado</label><select class="inp" id="refAct"><option value="1"${aj.activo ? ' selected' : ''}>Activo</option><option value="0"${aj.activo ? '' : ' selected'}>En pausa</option></select></div>
         <div><label for="refCiclo">Ciclo</label><input class="inp" id="refCiclo" maxlength="20" value="${esc(ciclo)}"></div>
-        <div><label for="refMax">Tope por ciclo</label><input class="inp" id="refMax" type="number" min="1" max="20" value="${aj.maximo || 5}"></div>
+        <div><label for="refMax">Tope por línea</label><input class="inp" id="refMax" type="number" min="1" max="20" value="${aj.maximo || 5}"></div>
         <button class="btn-main" type="button" id="refGuardar">Guardar</button><span class="inf-res" id="refRes"></span>
       </div>
-      <p class="hint" style="margin:10px 0 0">Al cambiar el ciclo, todos empiezan de nuevo en 0/${aj.maximo || 5}. Premios: 1 amigo +3 días, 3 amigos +1 semana, 5 amigos +2 semanas de Leyenda; el amigo gana +${aj.dias_amigo || 3} días.</p>
+      <p class="hint" style="margin:10px 0 0">Al cambiar el ciclo, todos empiezan de nuevo en 0/${aj.maximo || 5}. ${aj.por_plan ? `Por cada amigo: Leyenda +${aj.por_plan.total.dias} días (1 semana: +${aj.por_plan.total.semana}) y Amatista +${aj.por_plan.area.dias} días (1 semana: +${aj.por_plan.area.semana}). El tope es por línea: ${aj.maximo || 5} con Leyenda y ${aj.maximo || 5} con Amatista` : 'Falta correr <b>supabase/213-referidos-dos-lineas.sql</b>: aún se dan los premios de antes (1 amigo +3 días, 3 amigos +1 semana, 5 amigos +2 semanas)'}; el amigo gana +${aj.dias_amigo || 3} días.</p>
     </div>
     <div class="agp-form">
       <h3>Alumnos que invitaron <span class="inf-tag">${grupos.length}</span></h3>
@@ -160,7 +161,7 @@ function pintarReferidos() {
           <button type="button" class="ref-gc" data-g="${esc(g.cod)}">
             <span class="ref-av">${esc((g.nom || '?').charAt(0).toUpperCase())}</span>
             <span class="ref-gn"><b>${esc(g.nom)}</b><small>MC-${esc(g.cod)} · ${g.inv.length} invitado${g.inv.length === 1 ? '' : 's'}${g.dias ? ' · ganó ' + g.dias + ' días' : ''}${g.raro ? ' · <span class="ref-ojo">Ojo: 3+ el mismo día</span>' : ''}</small></span>
-            <span class="ref-cont">${g.val}/${aj.maximo || 5}</span>
+            <span class="ref-cont${aj.por_plan ? ' dos' : ''}">${aj.por_plan ? `L ${g.ley}/${aj.maximo || 5} · A ${g.ama}/${aj.maximo || 5}` : `${g.val}/${aj.maximo || 5}`}</span>
             ${g.pen ? `<span class="ref-chip pendiente">${g.pen} sin pagar</span>` : ''}
             <span class="ref-flc">${abierto ? '▲' : '▼'}</span>
           </button>
