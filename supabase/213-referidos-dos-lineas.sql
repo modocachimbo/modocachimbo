@@ -173,7 +173,7 @@ begin
     'dias', (select coalesce(sum(r.dias_anf), 0) from public.referidos r where r.anfitrion = yo and r.ciclo = aj.ciclo and r.estado = 'valido'),
     'invitados', coalesce((select jsonb_agg(jsonb_build_object(
         'nombre', coalesce(nullif(trim(p.apodo), ''), nullif(split_part(trim(p.nombre), ' ', 1), ''), 'Alumno'),
-        'estado', r.estado, 'plan', r.plan, 'dias', r.dias_anf,
+        'estado', r.estado, 'plan', r.plan, 'dias', r.dias_anf, 'segundo', r.segundo,
         'plazo', (select case when y.dias <= 7 then 'semana' when y.dias <= 14 then 'quince' when y.dias <= 31 then 'mes' else 'ciclo' end from public.yape_recargas y where y.id = r.recarga)) order by r.creado desc)
       from public.referidos r left join public.perfiles p on p.id = r.invitado
       where r.anfitrion = yo and (r.estado = 'pendiente' or r.ciclo = aj.ciclo)), '[]'::jsonb));

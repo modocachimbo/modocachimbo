@@ -122,7 +122,7 @@
         : d.me_invito ? '<p class="rf-dim">✓ Usaste el código de <b>' + esc(d.me_invito) + '</b>. Ganas ' + hasta(d) + ' días extra en tu primer plan.</p>'
         : '<p class="rf-dim">El código de un amigo solo vale si nunca pagaste un plan.</p>') + '</div>' +
       '</div>' +
-      '<div class="rf-col"><div class="rf-c' + (L ? ' rf-inv' : '') + '"><div class="rf-t rf-t2">Tus invitados' + (L && inv.length ? ' <span class="rf-n">' + inv.length + '</span>' : '') + '</div>' + (L ? '<div class="rf-caja"><div class="rf-lista" tabindex="0" aria-label="Tus invitados">' : '') + (inv.length ? inv.map(fila).join('') + (resto > 0 ? '<p class="rf-dim rf-mas">+' + resto + ' más esperando pagar</p>' : '') : '<p class="rf-dim" style="padding:10px 0">Aún no invitas a nadie. ¡Mándale tu enlace a un amigo!</p>') + (L ? '</div></div>' : '') + '</div>' +
+      '<div class="rf-col"><div class="rf-c' + (L ? ' rf-inv' : '') + '"><div class="rf-t rf-t2">Tus invitados' + (L && inv.length ? ' <span class="rf-n">' + inv.filter(function (x) { return !x.segundo; }).length + '</span>' : '') + '</div>' + (L ? '<div class="rf-caja"><div class="rf-lista" tabindex="0" aria-label="Tus invitados">' : '') + (inv.length ? inv.map(fila).join('') + (resto > 0 ? '<p class="rf-dim rf-mas">+' + resto + ' más esperando pagar</p>' : '') : '<p class="rf-dim" style="padding:10px 0">Aún no invitas a nadie. ¡Mándale tu enlace a un amigo!</p>') + (L ? '</div></div>' : '') + '</div>' +
       (L ? '</div>' + reglas(d) : reglas(d) + '</div>') + '</div>';
     eventos(el, d);
   }
