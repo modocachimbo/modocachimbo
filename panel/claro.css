@@ -994,14 +994,6 @@ html[data-modo="claro"] .te-prev .cab{border-bottom:1px solid #E2E4E8 !important
 html[data-modo="claro"] .te-prev iframe{background:#FFFFFF !important}
 html[data-modo="claro"] .te-ayuda{border:1px solid #E2E4E8 !important;background:var(--surface) !important}
 html[data-modo="claro"] .te-ayuda pre{color:var(--text-dim) !important}
-html[data-modo="claro"] .te-tabla{background:var(--surface) !important;border:1px solid #E2E4E8 !important}
-html[data-modo="claro"] .te-tabla th{color:var(--text-faint) !important;border-bottom:1px solid #E2E4E8 !important}
-html[data-modo="claro"] .te-tabla td{border-bottom:1px solid rgba(47,40,78,.6) !important}
-html[data-modo="claro"] .te-tabla td.n{color:var(--accent) !important}
-html[data-modo="claro"] .te-tabla .est{color:var(--text-faint) !important}
-html[data-modo="claro"] .te-tabla .est.ok{color:#9BEA5A !important}
-html[data-modo="claro"] .te-tabla .est.mal{color:#C62828 !important}
-html[data-modo="claro"] .te-sug{color:#FF8CC0 !important}
 html[data-modo="claro"] .txp-pts{color:#9A6700 !important}
 html[data-modo="claro"] .txp-res div{border:2px solid #E2E4E8 !important;background:var(--surface) !important;color:var(--text-dim) !important}
 html[data-modo="claro"] .txp-rgo.sin{color:var(--text-faint) !important}
@@ -1249,3 +1241,15 @@ html[data-modo="claro"] .bz-it.t-sistema .bz-tag.tp{background:#0A6EB4 !importan
   html[data-modo="claro"] body.panel-on .barra-movil { background: #FFFFFF !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom-color: #E2E4E8 !important; }
   html[data-modo="claro"] .barra-movil b { color: #13322C !important; }
 }
+/* Teoría → Vincular a temas (teoria-vincular.js) */
+html[data-modo="claro"] .tv-caja,html[data-modo="claro"] .tv-cur{background:#FFFFFF;border-color:#E2E4E8}
+html[data-modo="claro"] .tv-tema,html[data-modo="claro"] .tv-c{background:#FFFFFF;border-color:#D5D8DE;color:#3D4F4A}
+html[data-modo="claro"] .tv-tema.on,html[data-modo="claro"] .tv-c.on{background:#16A82B;border-color:#16A82B;color:#FFFFFF}
+html[data-modo="claro"] .tv-tema.medio{border-color:#16A82B;color:#0F7A1F}
+html[data-modo="claro"] .tv-c.rev{background:#FFF4E0;border-color:#D97706;color:#92500A}
+html[data-modo="claro"] .tv-c.no{background:#F3F4F6;border-color:#E2E4E8;color:#5B6B67}
+html[data-modo="claro"] .tv-rev{background:#FFF8EC;border-color:#F0C98A}
+html[data-modo="claro"] .tv-rev h3{color:#92500A}
+html[data-modo="claro"] .tv-rev li,html[data-modo="claro"] .tv-det li{border-color:#E2E4E8}
+html[data-modo="claro"] .tv-est{background:#F3F4F6;border-color:#E2E4E8;color:#13322C}
+html[data-modo="claro"] .tv-det b{color:#0F7A1F}

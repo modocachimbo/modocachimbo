@@ -3,13 +3,11 @@
    - Teorías: se escriben en texto con marcas ([PARTE], [ENGANCHE],
      [CONCEPTO]…, ver assets/teoria.js) y se guardan con un código
      (ej. bio-glucidos) en <curso>/teoria/<código>.json.
-   - Vincular: en cada ciclo, cada tema del libro elige qué teoría usa
-     ("teoria": "<código>" en data/<año>.json). Así no importa el orden
-     de los temas en cada ciclo.
+   - Vincular a temas: panel/teoria-vincular.js.
    - Vista previa: ../teoria.html?borrador=1 lee el texto de localStorage.
-   Necesita el Apps Script v25 (teorias, teoria, guardarTeoria, borrarTeoria, vincularTeoria).
+   Necesita el Apps Script v25 (teorias, teoria, guardarTeoria, borrarTeoria).
    ========================================================= */
-const TE = { curso: null, vista: 'lista', lista: null, edit: null, anio: null, temas: null, manifest: null };
+const TE = { curso: null, vista: 'lista', lista: null, edit: null };
 
 (function estilosTeoria() {
   const st = document.createElement('style');
@@ -51,15 +49,6 @@ const TE = { curso: null, vista: 'lista', lista: null, edit: null, anio: null, t
   .te-ayuda { margin-top: 12px; border: 1px solid #2F284E; border-radius: 14px; background: var(--surface); }
   .te-ayuda summary { cursor: pointer; padding: 10px 14px; font: 800 13px Nunito, sans-serif; }
   .te-ayuda pre { margin: 0; padding: 0 14px 14px; white-space: pre-wrap; font: 12.5px/1.55 ui-monospace, Menlo, monospace; color: var(--text-dim); }
-  .te-tabla { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid #2F284E; border-radius: 16px; overflow: hidden; }
-  .te-tabla th { font: 900 11px Nunito, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); text-align: left; padding: 10px 12px; border-bottom: 1px solid #2F284E; }
-  .te-tabla td { padding: 8px 12px; border-bottom: 1px solid rgba(47,40,78,.6); font-size: 14px; }
-  .te-tabla tr:last-child td { border-bottom: 0; }
-  .te-tabla td.n { width: 44px; font: 900 13px Nunito, sans-serif; color: var(--accent); }
-  .te-tabla select.inp { padding: 7px 10px; font-size: 13.5px; }
-  .te-tabla .est { width: 120px; font-size: 12px; color: var(--text-faint); }
-  .te-tabla .est.ok { color: #9BEA5A; } .te-tabla .est.mal { color: #ffb3b3; }
-  .te-sug { font-size: 11.5px; color: #FF8CC0; margin-top: 3px; cursor: pointer; }
   `;
   document.head.appendChild(st);
 })();
@@ -146,7 +135,7 @@ function teUrl(cod) { return SITE_ROOT + 'teoria.html?curso=' + encodeURICompone
 
 async function cargarTeoria(forzar) {
   if (!TE.curso) TE.curso = (teCursos()[0] || ['biologia'])[0];
-  if (forzar) { TE.lista = null; TE.temas = null; }
+  if (forzar) { TE.lista = null; TV.datos = null; }
   renderTeoria();
 }
 
@@ -156,12 +145,12 @@ function renderTeoria() {
   const cursos = teCursos();
   body.innerHTML = `
     <div class="te-fila">
-      <small>Curso</small>
-      <select class="inp" id="teCurso">${cursos.map(([id, n]) => `<option value="${esc(id)}"${id === TE.curso ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
+      ${TE.vista === 'vincular' ? '' : `<small>Curso</small>
+      <select class="inp" id="teCurso">${cursos.map(([id, n]) => `<option value="${esc(id)}"${id === TE.curso ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`}
       <div class="te-seg" id="teVista"><button type="button" data-v="lista" class="${TE.vista === 'lista' ? 'on' : ''}">Teorías</button><button type="button" data-v="vincular" class="${TE.vista === 'vincular' ? 'on' : ''}">Vincular a temas</button></div>
     </div>
     <div id="teCont"><div class="loader">Cargando…</div></div>`;
-  $('teCurso').onchange = e => { TE.curso = e.target.value; TE.lista = null; TE.temas = null; TE.manifest = null; TE.anio = null; renderTeoria(); };
+  if ($('teCurso')) $('teCurso').onchange = e => { TE.curso = e.target.value; TE.lista = null; renderTeoria(); };
   $('teVista').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; TE.vista = b.dataset.v; renderTeoria(); };
   if (TE.vista === 'vincular') renderVincular(); else renderListaTeoria();
 }
@@ -198,7 +187,7 @@ async function renderListaTeoria() {
     const cod = b.dataset.del;
     if (prompt('Se borra la teoría «' + cod + '». Los temas vinculados dejan de mostrarla. Escribe BORRAR para confirmar.') !== 'BORRAR') return;
     b.disabled = true;
-    try { await api('borrarTeoria', { curso: TE.curso, codigo: cod }); toast('Teoría borrada'); TE.lista = null; renderListaTeoria(); }
+    try { await api('borrarTeoria', { curso: TE.curso, codigo: cod }); toast('Teoría borrada'); TE.lista = null; TV.datos = null; renderListaTeoria(); }
     catch (e) { toast(e.message, true); b.disabled = false; }
   });
 }
@@ -282,52 +271,11 @@ async function teGuardar() {
   try {
     await api('guardarTeoria', { curso: TE.curso, codigo: E.codigo, titulo: E.titulo, texto: E.texto, partes: r.partes.length, nuevo: !!E.nuevo });
     toast('Teoría guardada. En 1–2 minutos se ve en la web.');
-    TE.lista = null; E.nuevo = false; E.cambio = false;
+    TE.lista = null; TV.datos = null; E.nuevo = false; E.cambio = false;
     b.textContent = 'Guardado';
     $('teCodigo').disabled = true;
     setTimeout(() => { if ($('teGuardar')) { $('teGuardar').disabled = false; $('teGuardar').textContent = 'Guardar y publicar'; } }, 1500);
   } catch (e) { toast(e.message, true); b.disabled = false; b.textContent = 'Guardar y publicar'; }
-}
-
-/* ---------- Vincular: en cada ciclo, qué teoría usa cada tema ---------- */
-async function renderVincular() {
-  const cont = $('teCont');
-  try {
-    await teTraerLista();
-    if (!TE.manifest) TE.manifest = ((await api('archivo', { carpeta: TE.curso })).manifest || []).filter(m => /^\d{4}-[IV]+$/.test(m.id));
-  } catch (e) { cont.innerHTML = `<div class="state-msg error">${esc(e.message)}</div>`; return; }
-  const ciclos = TE.manifest.map(m => m.id);
-  if (!ciclos.length) { cont.innerHTML = '<div class="state-msg">Este curso todavía no tiene ciclos.</div>'; return; }
-  if (!TE.anio || !ciclos.includes(TE.anio)) TE.anio = ciclos[ciclos.length - 1];
-  cont.innerHTML = `<div class="te-fila"><small>Ciclo</small><div class="te-seg" id="teCiclo">${ciclos.map(c => `<button type="button" data-c="${esc(c)}" class="${c === TE.anio ? 'on' : ''}">${esc(c)}</button>`).join('')}</div></div><div id="teTemas"><div class="loader">Cargando temas…</div></div>`;
-  $('teCiclo').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; TE.anio = b.dataset.c; TE.temas = null; renderVincular(); };
-  const caja = $('teTemas');
-  try { if (!TE.temas) TE.temas = (await api('archivo', { carpeta: TE.curso, anio: TE.anio })).temas || []; }
-  catch (e) { caja.innerHTML = `<div class="state-msg error">${esc(e.message)}</div>`; return; }
-  if (!TE.lista.length) { caja.innerHTML = '<div class="state-msg">Primero crea una teoría en la pestaña «Teorías».</div>'; return; }
-  const plano = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  caja.innerHTML = `<table class="te-tabla"><thead><tr><th>N°</th><th>Tema del ${esc(TE.anio)}</th><th>Teoría</th><th></th></tr></thead><tbody>${TE.temas.map(t => {
-    const sug = !t.teoria && TE.lista.find(x => plano(x.titulo) === plano(t.name));
-    return `<tr data-t="${esc(t.num)}"><td class="n">${esc(t.num)}</td><td>${esc(t.name)}</td>
-      <td><select class="inp">${['<option value="">— Sin teoría —</option>'].concat(TE.lista.map(x => `<option value="${esc(x.codigo)}"${x.codigo === t.teoria ? ' selected' : ''}>${esc(x.titulo)} (${esc(x.codigo)})</option>`)).join('')}${t.teoria && !TE.lista.some(x => x.codigo === t.teoria) ? `<option value="${esc(t.teoria)}" selected>${esc(t.teoria)} (ya no existe)</option>` : ''}</select>
-      ${sug ? `<div class="te-sug" data-sug="${esc(sug.codigo)}">Sugerida: ${esc(sug.titulo)} · tocar para usarla</div>` : ''}</td>
-      <td class="est">${t.teoria ? 'Vinculada' : ''}</td></tr>`;
-  }).join('')}</tbody></table><p class="hint">Cada cambio se guarda solo y se publica en 1–2 minutos. En el tema aparece la barra «Teoría».</p>`;
-  caja.querySelectorAll('tr[data-t]').forEach(tr => {
-    const s = tr.querySelector('select'), est = tr.querySelector('.est');
-    const guardar = async () => {
-      s.disabled = true; est.className = 'est'; est.textContent = 'Guardando…';
-      try {
-        await api('vincularTeoria', { curso: TE.curso, anio: TE.anio, tema: tr.dataset.t, codigo: s.value });
-        const t = TE.temas.find(x => String(x.num) === tr.dataset.t); if (t) { if (s.value) t.teoria = s.value; else delete t.teoria; }
-        est.className = 'est ok'; est.textContent = s.value ? 'Vinculada' : 'Quitada';
-        const sg = tr.querySelector('.te-sug'); if (sg) sg.remove();
-      } catch (e) { est.className = 'est mal'; est.textContent = 'Error'; toast(e.message, true); }
-      s.disabled = false;
-    };
-    s.onchange = guardar;
-    const sg = tr.querySelector('.te-sug'); if (sg) sg.onclick = () => { s.value = sg.dataset.sug; guardar(); };
-  });
 }
 
 /* ---------- Prompt para que la IA escriba la teoría con este formato ---------- */

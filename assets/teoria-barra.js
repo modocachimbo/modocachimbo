@@ -1,11 +1,49 @@
 /* =========================================================
    Modo Cachimbo · Barra «Teoría» en el tema de CPU (<curso>/libros/tema.html)
-   Si el tema tiene "teoria": "<código>" en data/<año>.json (se vincula en
-   Panel → Teoría), muestra una barra delgada sobre Flashcards/Practicar
+   Qué teoría usa cada tema: Supabase, ajustes clave teorias_<ciclo> (Panel → Estudio →
+   Teoría → «Vincular a temas»); si el panel no guardó nada para el tema, vale el
+   "teoria": "<código>" de data/<año>.json. Con teoría vinculada, muestra una barra delgada sobre Flashcards/Practicar
    con el avance y un botón cuadrado que abre teoria.html. Si no tiene, nada.
    En Razonamiento Verbal, los temas de sinónimos y antónimos (VOCAB, por el nombre
    del tema) llevan además la barra «Vocabulario»: las dos van en la misma fila.
    ========================================================= */
+/* MCTeoriaEnlace: reglas para saber qué teoría le toca a cada tema (las usan esta barra y el panel).
+   El vínculo se guarda por el NOMBRE del tema, no por su número: si cambia el orden, la teoría lo sigue.
+   valor = { <curso>: { <nombre normalizado>: "<num>|<código>|<1 vinculada, 0 quitada>" } } */
+(function () {
+  var VACIAS = /^(de|del|la|el|los|las|lo|y|e|en|a|al|un|una|su|sus|con)$/;
+  function norma(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  // Palabras que importan, recortadas a 5 letras (plural y singular cuentan igual)
+  function palabras(s) { var r = []; norma(s).split(' ').forEach(function (w) { if (w && !VACIAS.test(w)) { w = w.slice(0, 5); if (r.indexOf(w) < 0) r.push(w); } }); return r; }
+  function numeros(l) { return l.filter(function (w) { return /^([ivx]+|\d+)$/.test(w); }).sort().join(' '); }
+  // Parecido entre dos nombres: 1 = es el mismo; «Cinemática I» y «Cinemática II» no se parecen
+  function parecido(a, b) {
+    var x = palabras(a), y = palabras(b); if (!x.length || !y.length) return 0;
+    var c = x.filter(function (w) { return y.indexOf(w) >= 0; }).length;
+    if (c === x.length && c === y.length) return 1;
+    var r = Math.min(0.95, Math.max(2 * c / (x.length + y.length), 0.7 * c / Math.min(x.length, y.length)));
+    return numeros(x) === numeros(y) ? r : r * 0.4;
+  }
+  // Clave de cada tema; si dos se llaman igual, el segundo lleva «#2»
+  function claves(temas) { var v = {}; return temas.map(function (t) { var k = norma(t.name); v[k] = (v[k] || 0) + 1; return v[k] > 1 ? k + '#' + v[k] : k; }); }
+  function leer(x) { var p = String(x).split('|'); return { num: +p[0], cod: p[1] || '', on: p[2] === '1' && !!p[1] }; }
+  // Vínculo de cada tema: [{ cod, on }] en el orden de los temas
+  function resolver(temas, guardado) {
+    guardado = guardado || {};
+    var ks = claves(temas), sueltas = Object.keys(guardado).filter(function (k) { return ks.indexOf(k) < 0; });
+    return temas.map(function (t, i) {
+      if (guardado[ks[i]] != null) return leer(guardado[ks[i]]);
+      // Le cambiaron el nombre: mismo número y nombre parecido. Si no se parece, no se muestra nada
+      var viejo = sueltas.filter(function (k) { return leer(guardado[k]).num === +t.num; })[0];
+      if (viejo) return parecido(viejo, t.name) >= 0.5 ? leer(guardado[viejo]) : { cod: '', on: false };
+      return { cod: t.teoria || '', on: !!t.teoria };
+    });
+  }
+  // Las claves de ajustes solo aceptan letras: 2027-I → teorias_cach_i
+  function clave(ciclo) { return 'teorias_' + String(ciclo).toLowerCase().replace(/\d/g, function (d) { return 'abcdefghij'[d]; }).replace(/[^a-z]+/g, '_'); }
+  window.MCTeoriaEnlace = { norma: norma, parecido: parecido, claves: claves, leer: leer, resolver: resolver, clave: clave };
+})();
+
 (function () {
   var m = location.pathname.match(/\/([a-z0-9-]+)\/libros\/tema\.html$/);
   if (!m) return;
@@ -18,12 +56,30 @@
   var fila = null;
   function pad(t) { return /^\d$/.test(t) ? '0' + t : t; }
 
-  fetch('data/' + year + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (temas) {
-    var t = (temas || []).filter(function (x) { return pad(String(x.num)) === pad(tema); })[0];
+  // Vínculos del ciclo guardados en el panel. Se vuelven a pedir cada 2 min; sin señal, los últimos vistos
+  function vinculos() {
+    var K = 'mc_teo_vinc_' + year, g = null, cfg = window.MC_CONFIG || {};
+    try { g = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
+    var previo = (g && g.v) || {};
+    if (g && Date.now() - g.t < 120000 && Date.now() >= g.t) return Promise.resolve(previo);
+    if (!cfg.SUPABASE_URL) return Promise.resolve(previo);
+    var red = fetch(cfg.SUPABASE_URL + '/rest/v1/ajustes?clave=eq.' + MCTeoriaEnlace.clave(year) + '&select=valor', { headers: { apikey: cfg.SUPABASE_KEY }, cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (l) {
+        var v = (l[0] && l[0].valor) || {};
+        try { localStorage.setItem(K, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}
+        return v;
+      }).catch(function () { return previo; });
+    return Promise.race([red, new Promise(function (ok) { setTimeout(function () { ok(previo); }, 3000); })]);
+  }
+
+  Promise.all([fetch('data/' + year + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }), vinculos()]).then(function (res) {
+    var temas = res[0] || [], n = -1;
+    temas.forEach(function (x, i) { if (n < 0 && pad(String(x.num)) === pad(tema)) n = i; });
+    var t = temas[n];
     if (!t) return;
     var voc = curso === 'raz-verbal' && vocabVisible() && VOCAB.filter(function (v) { return v[0].test(t.name || ''); })[0];
     if (voc) pintarVocab(voc);
-    var cod = t.teoria;
+    var enl = MCTeoriaEnlace.resolver(temas, res[1][curso])[n], cod = enl.on ? enl.cod : '';
     if (!cod || !/^[a-z0-9-]+$/.test(cod)) return;
     return fetch('../teoria/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }).then(function (lista) {
       var info = (lista || []).filter(function (x) { return x.codigo === cod; })[0];
