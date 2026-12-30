@@ -10,5 +10,53 @@
     "titulo": "Triángulos",
     "partes": 10,
     "actualizado": "2026-12-29T21:05:00.842Z"
+  },
+  {
+    "codigo": "geom-poligonos",
+    "titulo": "Polígonos y Cuadriláteros",
+    "partes": 9,
+    "actualizado": "2026-12-29T21:49:01.569Z"
+  },
+  {
+    "codigo": "geom-circunferencia",
+    "titulo": "Circunferencia: Propiedades y Longitud",
+    "partes": 10,
+    "actualizado": "2026-12-29T21:53:33.197Z"
+  },
+  {
+    "codigo": "geom-puntos-notables",
+    "titulo": "Puntos Notables",
+    "partes": 8,
+    "actualizado": "2026-12-29T21:58:40.462Z"
+  },
+  {
+    "codigo": "geom-semejanza",
+    "titulo": "Proporcionalidad y Semejanza",
+    "partes": 7,
+    "actualizado": "2026-12-29T22:00:32.473Z"
+  },
+  {
+    "codigo": "geom-relaciones",
+    "titulo": "Relaciones métricas",
+    "partes": 8,
+    "actualizado": "2026-12-29T22:13:47.633Z"
+  },
+  {
+    "codigo": "geom-areas",
+    "titulo": "Áreas",
+    "partes": 8,
+    "actualizado": "2026-12-29T22:18:47.255Z"
+  },
+  {
+    "codigo": "geom-espacio",
+    "titulo": "Geometría del Espacio y Sólidos Geométricos",
+    "partes": 7,
+    "actualizado": "2026-12-29T22:12:09.243Z"
+  },
+  {
+    "codigo": "geom-analitica",
+    "titulo": "Geometría Analítica",
+    "partes": 7,
+    "actualizado": "2026-12-29T22:14:48.498Z"
   }
 ]
