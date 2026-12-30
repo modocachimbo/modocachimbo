@@ -5,7 +5,7 @@
     "teoria": "fis-vectores",
     "questions": [
       {
-        "text": "Los vectores $\\vec{P}$ y $\\vec{Q}$ tienen como módulos 50 y 120 unidades respectivamente. Si la diferencia:\n$${\\large\\displaystyle |\\vec{P} - \\vec{Q}| = 130\\text{ u}}$$\nCalcule el valor de \"$\\alpha$\" (el ángulo comprendido entre ellos es $2\\alpha$):",
+        "text": "Los vectores $\\vec{P}$ y $\\vec{Q}$ tienen como módulos 50 y 120 unidades respectivamente. Si la diferencia:\n$${\\large\\displaystyle |\\vec{P} - \\vec{Q}| = 130\\text{ u}}$$\nCalcule el valor de \"$\\alpha$\":",
         "topic": "Física · Vectores",
         "options": [
           {
