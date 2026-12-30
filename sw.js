@@ -68,7 +68,12 @@ async function guardadoYRevisa(req, e) {
     return r;
   });
   if (hit) { e.waitUntil(red.catch(() => {})); return hit; }
-  return sinGuardar(await red);
+  try { return sinGuardar(await red); } catch (err) {
+    // Sin internet y sin esa versión (?v=) guardada: sirve la que haya (ej. las láminas de la teoría descargada)
+    const otra = await c.match(req, { ignoreSearch: true }) || await enPaquete(req, { ignoreSearch: true });
+    if (otra) return otra;
+    throw err;
+  }
 }
 
 async function primeroGuardado(req) {

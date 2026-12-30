@@ -242,7 +242,7 @@ html[data-modo="claro"] [style*="#FF6B9A" i]{--c:#FF5FA2!important}
     <div>
       <span class="tag" id="hTag">Sin internet · Ciclo actual</span>
       <h1>Tu tienda de descargas</h1>
-      <p>Guarda en tu celular los cursos del ciclo actual, los simuladores y los exámenes. Después estudia donde sea, sin gastar datos.</p>
+      <p>Guarda en tu celular los cursos del ciclo actual con su teoría, los simuladores y los exámenes. Después estudia donde sea, sin gastar datos.</p>
       <div class="fila"><button class="btn" id="todo"><svg class="i"><use href="#ic-desc"/></svg><span>Descargar todo</span></button><span class="dato" id="hDato"></span></div>
     </div>
   </section>
@@ -254,7 +254,7 @@ html[data-modo="claro"] [style*="#FF6B9A" i]{--c:#FF5FA2!important}
 
   <div class="pie2">
     <div class="caja2"><svg class="i"><use href="#ic-mem"/></svg><div id="pUso">Todavía no descargaste nada.</div><button id="borrarTodo" hidden>Borrar todo</button></div>
-    <div class="caja2"><svg class="i"><use href="#ic-nube"/></svg><div>Sin internet puedes leer, practicar y usar los simuladores. Tu avance, la energía y los rankings se guardan solo con internet.</div></div>
+    <div class="caja2"><svg class="i"><use href="#ic-nube"/></svg><div>Sin internet puedes leer la teoría, practicar y usar los simuladores. Tu avance, la energía y los rankings se guardan solo con internet.</div></div>
   </div>
 </div>
 <div class="aviso" id="aviso"></div>
@@ -265,6 +265,7 @@ html[data-modo="claro"] [style*="#FF6B9A" i]{--c:#FF5FA2!important}
 <script src="assets/planes.js"></script>
 <script src="assets/lab-rayos.js"></script>
 <script src="assets/lab-catalogo.js"></script>
+<script src="assets/teoria-barra.js"></script>
 <script src="assets/paquetes.js"></script>
 <script>
 var P=window.MCPaquetes&&MCPaquetes.soportado()?MCPaquetes:null, R=window.MCRayos;
@@ -273,6 +274,7 @@ var AREA_COL={'ciencia-tecnologia':'#C6E000','matematica':'#1CB0F6','comunicacio
 var SECCIONES=[['libros','Libros'],['seminarios','Seminarios'],['banqueo','Banqueo']];
 var AREAS=[], CURSOS=[], INFO={}, BAJA=null, NUEVO={}, MODO='vip', ES_VIP=false, TAB='cursos';
 var ST=R&&R.guardado()||null;
+var VINC={};   // teorías vinculadas de cada ciclo (Panel → Teoría → «Vincular a temas»): { '2027-I': {curso:{…}} }
 
 function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function mb(b){ return b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1).replace('.',',')+' MB'; }
@@ -294,6 +296,55 @@ function revisarVip(){
 }
 function puede(){ return MODO==='todos'||(MODO==='vip'&&ES_VIP); }
 
+/* ---- Teoría ----
+   Cada curso baja las teorías vinculadas a sus temas: el texto, sus láminas y las fotos de autores. */
+function vinculos(ciclo){
+  var K='mc_teo_vinc_'+ciclo, C=window.MC_CONFIG||{};
+  function previo(){ try{ return (JSON.parse(localStorage.getItem(K)||'null')||{}).v||null; }catch(e){ return null; } }
+  if(sinRed()||!C.SUPABASE_URL) return Promise.resolve(previo());
+  return fetch(C.SUPABASE_URL+'/rest/v1/ajustes?clave=eq.'+MCTeoriaEnlace.clave(ciclo)+'&select=valor',{headers:{apikey:C.SUPABASE_KEY},cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(l){
+      var v=(l[0]&&l[0].valor)||{};
+      // La barra «Teoría» del tema lee esto mismo: así sale también sin internet
+      try{ localStorage.setItem(K,JSON.stringify({t:Date.now(),v:v})); }catch(e){}
+      return v;
+    }).catch(previo);
+}
+// Qué teorías tiene vinculadas el curso, en una línea: si cambia después de descargar, el paquete pide Actualizar
+function firmaTeo(g){
+  if(!g) return 'base';
+  return Object.keys(g).sort().map(function(k){ var x=MCTeoriaEnlace.leer(g[k]); return x.on?x.cod:'-'; }).join(',');
+}
+// Cuántas (sin vínculos guardados en el panel valen las del propio curso: una por tema)
+function cuantasTeo(g,temas){ return g?Object.keys(g).filter(function(k){ return MCTeoriaEnlace.leer(g[k]).on; }).length:temas; }
+// assets/teoria.js, el mismo que usa teoria.html: dice qué láminas necesita cada texto
+function motorTeoria(){
+  if(window.MCTeoria) return Promise.resolve();
+  return fetch('teoria.html',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){
+    var m=t.match(/src="(assets\/teoria\.js[^"]*)"/); if(!m) throw 0;
+    return new Promise(function(ok,mal){ var s=document.createElement('script'); s.src=m[1]; s.onload=ok; s.onerror=mal; document.head.appendChild(s); });
+  });
+}
+function bajarJson(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }); }
+function teoriaDe(c,ciclo){
+  var d=c.id+'/teoria/';
+  return Promise.all([bajarJson(c.id+'/libros/data/'+ciclo+'.json'), bajarJson(d+'index.json'), vinculos(ciclo), motorTeoria()]).then(function(r){
+    var g=(r[2]||{})[c.id], hay=r[1].map(function(x){ return x.codigo; }), cods=[];
+    MCTeoriaEnlace.resolver(r[0],g).forEach(function(e){ if(e.on&&hay.indexOf(e.cod)>=0&&cods.indexOf(e.cod)<0) cods.push(e.cod); });
+    if(!cods.length) return {opc:[],propios:[],firma:firmaTeo(g),n:0};
+    return Promise.all(cods.map(function(k){ return bajarJson(d+k+'.json'); })).then(function(ts){
+      var opc=['teoria.html',d+'index.json'], lam=[];
+      cods.forEach(function(k){ opc.push(d+k+'.json'); });
+      ts.forEach(function(t){ MCTeoria.archivos(t.texto).forEach(function(u){ if(lam.indexOf(u)<0) lam.push(u); }); });
+      // El búho de las preguntas (Nova o Astra, con el disfraz del área)
+      var masc=window.MCAuth&&MCAuth.mascota?MCAuth.mascota():'nova';
+      var buhos=['pensativo','feliz','triste'].map(function(p){ return 'assets/buho/disfraces/'+masc+'-'+c.area+'-'+p+'.webp'; });
+      // Las piezas que comparten varios cursos (…-kit.js) van a lo común; las láminas del tema, al paquete
+      return {opc:opc.concat(lam,buhos), propios:lam.filter(function(u){ return !/-kit\.js/.test(u); }), firma:firmaTeo(g), n:cods.length};
+    });
+  }).catch(function(){ return {opc:[],propios:[],n:0}; });   // sin firma: el curso baja igual y después pide Actualizar
+}
+
 /* ---- Los paquetes ---- */
 function labAbierto(sim){
   if(R&&R.puede(sim,ST)) return true;
@@ -305,8 +356,8 @@ function paquetes(){
     var inf=INFO[c.id]||{};
     L.push({id:'curso-'+c.id, tipo:'curso', tab:'cursos', nombre:c.nombre, color:AREA_COL[c.area]||'#C6E000', icono:c.icono,
       sub:inf.ciclo?'Ciclo '+inf.ciclo+(inf.temas?' · '+inf.temas+' temas':''):'Ciclo actual',
-      inc:[['Libros',1],['Seminarios',1],['Banqueo',1],['Repaso y Fijas',1]],
-      kb:420+(inf.temas||8)*14, curso:c});
+      inc:[['Libros',1]].concat(inf.teoN===0?[]:[['Teoría',1]],[['Seminarios',1],['Banqueo',1],['Repaso y Fijas',1]]),
+      kb:420+(inf.temas||8)*14+(inf.teoN==null?inf.temas||8:inf.teoN)*100, curso:c});
   });
   LAB.forEach(function(c){
     var listos=c[3].filter(function(s){ return s[3]!=='pronto'; }), ab=listos.filter(function(s){ return labAbierto(s[0]); });
@@ -345,7 +396,9 @@ function armar(k){
       ['index.html','temario.html','quiz.html','tema.html','data/manifest.json'].forEach(function(f){ opc.push(d+f); });
       if(n){ opc.push(d+'data/'+n.id+'.json', d+'data/'+n.id+'-fijas.json'); if(s[0]==='libros') ciclo=n.id; }
     });
-    return {nombre:k.nombre+(ciclo?' · '+ciclo:''), tipo:'curso', fijos:[id+'/index.html'], opc:opc, propios:[id+'/','assets/img/'+id+'/'], items:[ciclo], temas:(INFO[id]||{}).temas||0};
+    return (ciclo?teoriaDe(k.curso,ciclo):Promise.resolve({opc:[],propios:[],n:0})).then(function(t){
+      return {nombre:k.nombre+(ciclo?' · '+ciclo:''), tipo:'curso', fijos:[id+'/index.html'], opc:opc.concat(t.opc), propios:[id+'/','assets/img/'+id+'/'].concat(t.propios), items:[ciclo], temas:(INFO[id]||{}).temas||0, teo:t.firma, teoN:t.n};
+    });
   });
 }
 
@@ -359,7 +412,9 @@ function estadoDe(k){
   // Mejora (BASE_VER de assets/paquetes.js): cada paquete bajado con una versión anterior pide Actualizar
   // hasta que se actualice él mismo
   var bv=!!(inf&&P&&(P.packViejo?P.packViejo(k.id):P.baseVieja&&P.baseVieja()));
-  return {inf:inf, baja:baja, falt:falt, tn:tn, bv:bv, nuevo:!!NUEVO[k.id]||!!tn||bv};
+  // Teoría: 1 = se descargó cuando la teoría todavía no bajaba; 2 = después vinculaste o quitaste teorías
+  var te=inf&&i2&&i2.teo!=null&&inf.teo!==i2.teo?(inf.teo==null?(i2.teoN?1:0):2):0;
+  return {inf:inf, baja:baja, falt:falt, tn:tn, bv:bv, te:te, nuevo:!!NUEVO[k.id]||!!tn||!!te||bv};
 }
 function tarjeta(k){
   var e=estadoDe(k), inf=e.inf, h='', bt='', pie='';
@@ -375,15 +430,16 @@ function tarjeta(k){
     else if(inf) bt='<span class="pk-b ya"><svg class="i"><use href="#ic-ok"/></svg>Listo</span>';
     else if(k.tipo==='lab'&&!k.ab.length) bt='<span class="pk-b no"><svg class="i"><use href="#ic-cand"/></svg>Cerrados</span>';
     else bt=sinRed()?'<span class="pk-b no">Sin internet</span>':'<button class="pk-b" data-p="'+k.id+'"><svg class="i"><use href="#ic-desc"/></svg>Descargar</button>';
-    var tam=inf?(listo?'<span class="okt">Listo sin internet</span> · ':e.falt?'<span class="nvt">'+(e.falt===1?'1 simulador nuevo':e.falt+' simuladores nuevos')+'</span> · ':e.tn>0?'<span class="nvt">'+(e.tn===1?'1 tema nuevo':e.tn+' temas nuevos')+'</span> · ':e.tn<0?'<span class="nvt">Ciclo nuevo</span> · ':e.bv&&!NUEVO[k.id]?'<span class="nvt">Mejora para usar sin internet</span> · ':'<span class="nvt">Hay cambios nuevos</span> · ')+mb(inf.bytes)+' · '+hace(inf.t)
+    var tam=inf?(listo?'<span class="okt">Listo sin internet</span> · ':e.falt?'<span class="nvt">'+(e.falt===1?'1 simulador nuevo':e.falt+' simuladores nuevos')+'</span> · ':e.tn>0?'<span class="nvt">'+(e.tn===1?'1 tema nuevo':e.tn+' temas nuevos')+'</span> · ':e.tn<0?'<span class="nvt">Ciclo nuevo</span> · ':e.te?'<span class="nvt">'+(e.te===1?'Ahora con teoría':'Teoría nueva')+'</span> · ':e.bv&&!NUEVO[k.id]?'<span class="nvt">Mejora para usar sin internet</span> · ':'<span class="nvt">Hay cambios nuevos</span> · ')+mb(inf.bytes)+' · '+hace(inf.t)
       :k.tipo==='lab'&&!k.ab.length?(k.listos.length?'Ábrelos con energía en el Laboratorio':'')
       :'aprox. '+mb(k.kb*1024);
     pie='<div class="pk-tam">'+tam+'</div>'+bt+(inf?'<button class="pk-x" data-b="'+k.id+'" aria-label="Borrar '+esc(k.nombre)+'"><svg class="i"><use href="#ic-bote"/></svg></button>':'');
   }
   h='<div class="pk pk-'+k.tipo+(listo?' listo':'')+'" style="--c:'+k.color+'"><div class="pk-f"><div class="pk-ic">'+ic+(listo?'<span class="pk-ok"><svg class="i"><use href="#ic-ok"/></svg></span>':'')+'</div><div class="pk-t"><b>'+esc(k.nombre)+'</b><small>'+esc(k.sub)+'</small></div></div>';
   h+='<div class="pk-inc">'+k.inc.map(function(x){
-    var en=inf&&k.tipo==='lab'&&(inf.items||[]).indexOf(x[2])>=0;
-    return '<span class="'+(en||(inf&&k.tipo!=='lab')?'si':x[1]<0||x[1]===0?'ce':'')+'">'+(en||(inf&&k.tipo!=='lab')?'<svg class="i"><use href="#ic-ok"/></svg>':x[1]<0?'<svg class="i"><use href="#ic-cand"/></svg>':'')+esc(x[0])+(x[1]===0?' · pronto':'')+'</span>';
+    // Descargado: en el Laboratorio, los simuladores bajados; en los demás, todo (menos la teoría si se bajó antes de que existiera)
+    var en=inf&&(k.tipo==='lab'?(inf.items||[]).indexOf(x[2])>=0:!(x[0]==='Teoría'&&inf.teo==null));
+    return '<span class="'+(en?'si':x[1]<0||x[1]===0?'ce':'')+'">'+(en?'<svg class="i"><use href="#ic-ok"/></svg>':x[1]<0?'<svg class="i"><use href="#ic-cand"/></svg>':'')+esc(x[0])+(x[1]===0?' · pronto':'')+'</span>';
   }).join('')+'</div>';
   h+='<div class="pk-pie">'+pie+'</div></div>';
   return h;
@@ -405,7 +461,7 @@ function pintar(){
   document.getElementById('secs').innerHTML=TABS.map(function(t){
     var c=L.filter(function(k){ return k.tab===t[0]; });
     var tit=t[0]==='cursos'?'Cursos del ciclo '+(ciclo||'actual'):t[0]==='simuladores'?'Simuladores del Laboratorio':'Exámenes de admisión';
-    var nota=t[0]==='cursos'?'Libros, seminarios, banqueo, repaso y fijas':t[0]==='simuladores'?'Solo los que tienes abiertos':'Todos los años';
+    var nota=t[0]==='cursos'?'Libros, teoría, seminarios, banqueo, repaso y fijas':t[0]==='simuladores'?'Solo los que tienes abiertos':'Todos los años';
     var cuerpo=t[0]==='cursos'&&AREAS.length?AREAS.map(function(a){
       var cs=c.filter(function(k){ return k.curso.area===a.id; }); if(!cs.length) return '';
       var ok=cs.filter(function(k){ return estadoDe(k).inf; }).length;
@@ -504,7 +560,21 @@ fetch('assets/cursos.json',{cache:'no-cache'}).then(function(r){ return r.json()
   // Ciclo y número de temas de cada curso (manifest de Libros, pocos bytes)
   return Promise.all(CURSOS.map(function(c){
     return fetch(c.id+'/libros/data/manifest.json').then(function(r){ return r.ok?r.json():null; }).then(function(m){ var n=nuevo(m); if(n) INFO[c.id]={ciclo:n.id,temas:n.temas||0}; }).catch(function(){});
-  })).then(function(){ if(MODO!=='apagado') pintar(); });
+  })).then(function(){
+    if(MODO!=='apagado') pintar();
+    // Teorías vinculadas de cada ciclo (un pedido por ciclo)
+    var cs=[]; CURSOS.forEach(function(c){ var x=(INFO[c.id]||{}).ciclo; if(x&&cs.indexOf(x)<0) cs.push(x); });
+    return Promise.all(cs.map(function(x){ return vinculos(x).then(function(v){ if(v) VINC[x]=v; }); }));
+  }).then(function(){
+    CURSOS.forEach(function(c){
+      var i=INFO[c.id], v=i&&VINC[i.ciclo]; if(!v) return;
+      i.teo=firmaTeo(v[c.id]); i.teoN=cuantasTeo(v[c.id],i.temas);
+      // Descargado antes y sin teorías vinculadas: nada que actualizar (quita el punto rojo del inicio)
+      var p=P&&P.info().packs['curso-'+c.id];
+      if(p&&p.teo==null&&!i.teoN) P.anotar('curso-'+c.id,{teo:i.teo,teoN:0});
+    });
+    if(MODO!=='apagado'&&document.getElementById('secs')) pintar();
+  });
 }).catch(function(){ if(MODO==='apagado') cerrada(); else pintar(); });
 if(MODO==='apagado') cerrada();
 // Lo último de Supabase: quién puede usar la tienda, energía/simuladores abiertos y si eres administrador
