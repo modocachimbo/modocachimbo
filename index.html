@@ -33,7 +33,7 @@
   })();
 </script>
 <script>
-  // Modo oscuro siempre, salvo la beta del foco (admin + influencers, assets/foco.js)
+  // Modo oscuro al empezar; cada alumno elige el claro con el foco del inicio (assets/foco.js)
   (function () {
     var m = 'oscuro';
     try { localStorage.removeItem('mc-modo'); if (localStorage.getItem('mc-modo-beta') === 'claro') m = 'claro'; } catch (e) {}
@@ -2151,7 +2151,7 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <script src="assets/buho/buho-vivo.js"></script>
 <script src="assets/buho.js"></script>
 <script src="assets/inicio.js?v=221"></script>
-<script src="assets/foco.js?v=3"></script>
+<script src="assets/foco.js?v=4"></script>
 <script src="assets/clanes.js?v=8"></script>
 <script src="assets/clanes-inicio.js?v=217"></script>
 <script>

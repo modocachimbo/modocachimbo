@@ -5,7 +5,7 @@
    que se dibuje la página. auth.js confirma después con Supabase.
    ========================================================= */
 (function () {
-  // Modo oscuro siempre, salvo la beta del foco (admin + influencers, assets/foco.js)
+  // Modo oscuro al empezar; cada alumno elige el claro con el foco del inicio (assets/foco.js)
   var m = 'oscuro';
   try { localStorage.removeItem('mc-modo'); if (localStorage.getItem('mc-modo-beta') === 'claro') m = 'claro'; } catch (e) {}
   document.documentElement.setAttribute('data-modo', m);
