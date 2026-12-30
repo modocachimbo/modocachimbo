@@ -156,7 +156,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/volver.js — Botón volver con data-atras: regresa a la pantalla anterior si vienes de la web
 - assets/yape-plan.js — Comprar un plan con Yape (solo web; aprobado = «Tu plan te espera en tu Correo», botón Abrir mi Correo) · modo claro
 - assets/buho/ — mascota animada: buho-vivo.js (motor), escena.js/.css (pantallas inicio/final),
-  buho.css (generado), *-datos.js = capas de cada skin (Nova, Astra y sus aspectos; Nova Verano: oficial, logro = salto, saludando = guiño)
+  buho.css (generado), *-datos.js = capas de cada skin (Nova, Astra y sus aspectos; Nova Verano: oficial, logro = salto, saludando = guiño; Astra Verano: logro = celebra)
 - assets/escenas/ — escenarios del inicio con imagen completa (playa.webp; CATALOGO `img` en coleccion.js; clase .escena.con-foto)
 - assets/laboratorio/ — datos: celula-animal.js, celula-vegetal.js, tabla-datos.js (118 elementos)
 - assets/temas/halloween.js — temática Halloween · assets/temas/neon.js — temática Ciudad Neón (colores neón en toda la web; la ciudad lejana con sol, palmeras, letreros y autos detrás del búho del inicio y muy suave abajo en las páginas interiores (.neo-lejos, clase html.neo-fondo-int); botones inclinados con borde neón e íconos con brillo (clase html.neo-calle); letras Bungee/Permanent Marker; vista previa ?tematica=neon; en beta: solo la ve el admin que la prende en Panel → Temáticas, localStorage mc_tema_beta; botón «Radio» en la azotea = música de fondo propia hecha con Web Audio, guarda mc_tema_amb) · assets/temas-fijos/datos.js — Temas fijos (beta)
@@ -213,6 +213,7 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 - 209: Noticias → reaccionar a comentarios (familia_com_reacciones, familia_comentario_reaccionar; familia_comentario_json ahora trae reacciones y mia; correrlo después del 207)
 - 208: plan por 1 semana (periodo «semanal», 7 días) en Amatista y Leyenda (yape_plan_precio)
 - 214: skin «Nova Verano» y escenario «Playa» (entran sin precio; se venden desde Panel → Recursos)
+- 215: skin «Astra Verano» (entra sin precio; se vende desde Panel → Recursos)
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
 

@@ -487,12 +487,13 @@
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/buho.js"></script>
 <script src="assets/rango.js?v=186"></script>
-<script src="assets/coleccion.js?v=229"></script>
+<script src="assets/coleccion.js?v=230"></script>
 <script src="assets/tarjeta-perfil.js?v=212"></script>
 <script src="assets/buho/buho-datos.js"></script>
 <script src="assets/buho/astra-datos.js"></script>
 <script src="assets/buho/nova-urbano-datos.js"></script>
 <script src="assets/buho/nova-verano-datos.js"></script>
+<script src="assets/buho/astra-verano-datos.js"></script>
 <script src="assets/buho/nova-navideno-datos.js"></script>
 <script src="assets/buho/astra-navidena-datos.js"></script>
 <script src="assets/buho/astra-urbano-datos.js"></script>
@@ -790,8 +791,9 @@
       // (más los aspectos de Nova animados por capas: pj que empieza con «nova-», ej. Nova Urbano)
       aspectos: function () { return C.items('buho').filter(function (x) { return !x.pj || /^nova-/.test(x.pj); }).map(function (x) { return { id: x.id, nom: x.nom, rareza: x.rareza, item: x, pj: x.id === 'buho-clasico' ? '' : x.pj || null }; }); } },
     { id: 'astra', pj: 'astra', nom: 'Astra', tag: 'Nueva', c: 'rgba(230,40,200,.30)', tc: '#FF4FD8', desc: 'La mejor amiga de Nova. Mirada brillante, plumas magenta y siempre lista para celebrar.', dice: ['¡Vamos, tú puedes!', '¡Hoy toca brillar!', '¿Estudiamos juntas?'],
-      // Sus aspectos son ítems de la colección que se regalan desde el panel (buho-rosa = Astra base, buho-rosa-antigua = la Búha Rosa de antes, buho-rosa-navidad = Rosa Navidad)
-      aspectos: function () { return ['buho-rosa', 'buho-rosa-antigua', 'buho-rosa-navidad'].map(function (id) { return C.item(id); }).filter(Boolean).map(function (x) { return { id: x.id, nom: x.id === 'buho-rosa' ? 'Clásica' : x.nom, rareza: x.rareza, item: x, pj: x.pj, desc: x.desc }; }); } },
+      // Sus aspectos son ítems de la colección que se regalan desde el panel (buho-rosa = Astra base, buho-rosa-antigua = la Búha Rosa de antes, buho-rosa-navidad = Rosa Navidad);
+      // además salen los que ya tienes con pj que empieza con «astra-» (Urbana, Verano, Navideña)
+      aspectos: function () { return ['buho-rosa', 'buho-rosa-antigua', 'buho-rosa-navidad'].map(function (id) { return C.item(id); }).filter(Boolean).concat(C.items('buho').filter(function (x) { return /^astra-/.test(x.pj || ''); })).map(function (x) { return { id: x.id, nom: x.id === 'buho-rosa' ? 'Clásica' : x.nom, rareza: x.rareza, item: x, pj: x.pj, desc: x.desc }; }); } },
     { id: '?', nom: 'Muy pronto', tag: 'Sorpresa', c: 'rgba(120,110,170,.2)', tc: '#A99FC8', desc: 'Un nuevo amigo llega esta Navidad. ¿Quién será?' }
   ];
   var amListo = false, amVer = null, amAsp = {};
