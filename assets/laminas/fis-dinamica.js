@@ -44,7 +44,7 @@
   LAM.centripeta = function (N, _h, k) {
     const w = 160, h = 130; let s;
     if (k === 0) s = panel(w, h, '#2F7A3C', '#14431F') + D('M-10 118A92 92 0 0 1 170 118', 0, '#2B3048', 34) + D('M-10 118A92 92 0 0 1 170 118', 0, '#FFE48A', 2, ' stroke-dasharray="10 9"') + G('translate(80 34)', R(-19, -11, 38, 22, 7, '#FF5A4F', st(OS, 2)) + R(-6, -8, 14, 16, 3, '#CDEFFF', st(OS, 1.2)) + R(-15, -14, 9, 4, 1, OS) + R(7, -14, 9, 4, 1, OS) + R(-15, 10, 9, 4, 1, OS) + R(7, 10, 9, 4, 1, OS)) + F(80, 48, 80, 92, RJ, 5) + V(98, 88, 'f', RJ, 15) + F(100, 34, 134, 34, AZ, 4.5) + V(146, 52, 'v', AZ, 14) + C(80, 118, 4, '#fff');
-    if (k === 1) s = panel(w, h, '#1C4560') + malla(w, h, 16) + C(80, 72, 46, 'none', st('#8FA3D9', 2, ' stroke-dasharray="5 5"')) + gira(D('M80 72V34', 0, '#F0D9A8', 2.6) + D('M70 16H90L87 36H73Z', '#2E9BDC', OS, 2) + D('M71 24H89L87 36H73Z', '#9FD8FF'), 80, 72, 3.2) + C(80, 72, 5, '#E8B48A', st(OS, 2)) + F(40, 20, 40, 54, VE, 4.5) + V(24, 46, 'P', VE, 14) + F(120, 20, 120, 46, NA, 4.5) + V(136, 42, 'T', NA, 14);
+    if (k === 1) s = panel(w, h, '#1C4560') + malla(w, h, 16) + C(80, 62, 38, 'none', st('#8FA3D9', 2, ' stroke-dasharray="5 5"')) + gira(D('M80 62V34', 0, '#F0D9A8', 2.6) + D('M70 14H90L87 34H73Z', '#2E9BDC', OS, 2) + D('M71 22H89L87 34H73Z', '#9FD8FF') + F(80, 34, 80, 54, NA, 4.5), 80, 62, 4) + mueve(F(0, 0, 0, 25, VE, 4.5), q => [80 + 38 * sn(360 * q), 62 - 38 * cs(360 * q)], 4, 48, 0) + C(80, 62, 4, '#E8B48A', st(OS, 2)) + tt(22, 24, 'P', 14, VE) + tt(22, 42, 'T', 14, NA);   // P siempre hacia abajo, T siempre hacia el centro
     if (k === 2) s = panel(w, h, '#2C5C9E', '#173566') + D('M0 112Q80 26 160 112V130H0Z', '#5B688F', '#C9D3F5', 3) + D('M26 130Q80 62 134 130Z', '#2E8FD0') + auto(80, 68, .62, 'rj', .7) + F(66, 56, 66, 112, VE, 5) + F(94, 44, 94, 14, MO, 5) + V(48, 106, 'P', VE, 14) + V(112, 26, 'N', MO, 14);
     if (k === 3) s = panel(w, h, '#2C5C9E', '#173566') + D('M0 40Q80 144 160 40V130H0Z', '#2E7A34', '#7BE03A', 3) + auto(80, 91, .62, 'az', .7) + F(66, 82, 66, 116, VE, 5) + F(94, 64, 94, 12, MO, 5) + V(48, 116, 'P', VE, 14) + V(112, 26, 'N', MO, 14);
     return celda(s, w, h, N[k]);
@@ -73,12 +73,19 @@
   };
   LAM.planosube.rejilla = 2;
 
+  // péndulo cónico entero en movimiento: bola, cuerda y (con f) las flechas T y P van juntas; (X, y0) = punto de arriba
+  const giracono = (X, y0, y, r, ry, t, f) => {
+    const n = 48, p = q => [X + r * cs(360 * q), y + ry * sn(360 * q)], ps = Array.from({ length: n + 1 }, (_, i) => p(i / n));
+    const v = (g, c, w, x) => { const d = ps.map(g); return `<path d="${d[0]}" fill="${x ? c : 'none'}" stroke="${x ? 'none' : c}" stroke-width="${w}" stroke-linecap="round"><animate attributeName="d" values="${d.join(';')}" dur="${t}s" repeatCount="indefinite"/></path>`; };
+    const u = b => { const m = Math.hypot(X - b[0], y0 - b[1]); return [(X - b[0]) / m, (y0 - b[1]) / m]; }, l = 46;
+    return v(b => `M${X} ${y0}L${f1(b[0])} ${f1(b[1])}`, '#F0D9A8', 1.8) + (f ? mueve(F(0, 0, 0, 24, VE, 5) + V(17, 21, 'P', VE, 14), p, t, n, 0) : '') + mueve(bola(0, 0, 9, 'na'), p, t, n, 0) + (f ? v(b => { const q = u(b); return `M${f1(b[0])} ${f1(b[1])}L${f1(b[0] + q[0] * (l - 6))} ${f1(b[1] + q[1] * (l - 6))}`; }, NA, 2.8) + v(b => { const q = u(b), a = [b[0] + q[0] * l, b[1] + q[1] * l], z = [a[0] - q[0] * 9, a[1] - q[1] * 9]; return `M${a.map(f1).join(' ')}L${f1(z[0] - q[1] * 4.4)} ${f1(z[1] + q[0] * 4.4)}L${f1(z[0] + q[1] * 4.4)} ${f1(z[1] - q[0] * 4.4)}Z`; }, NA, 0, 1) + mueve(V(26, -12, 'T', NA, 14), p, t, n, 0) : '');
+  };
   LAM.girohoriz = function (N, _h, k) {
     const w = 160, h = 140; let s = pizarra(w, h);
     const carro = (x, y) => G(`translate(${x} ${y})`, R(-15, -20, 30, 15, 5, '#E23F35', st(OS, 1.8)) + D('M-10 -20L-7 -31H7L10 -20Z', '#CDEFFF', OS, 1.6) + R(-15, -7, 8, 8, 2, OS) + R(7, -7, 8, 8, 2, OS));
     if (k === 0) s += D('M0 92H160', 0, '#8FA0D0', 3) + carro(104, 91) + F(104, 98, 58, 98, RJ, 5) + F(104, 76, 104, 118, VE, 5) + F(112, 91, 112, 40, MO, 5) + V(48, 112, 'f', RJ, 14) + V(126, 50, 'N', MO, 14) + V(120, 126, 'P', VE, 14) + D('M20 96V30', 0, GU, 1.6, ' stroke-dasharray="4 4"') + tt(22, 24, 'centro', 11);
     if (k === 1) s += D('M20 114H150V62Z', '#26305F', '#8FA0D0', 2.4, ' data-papel="#E3E9F7"') + G('translate(98 83) rotate(-22)', carro(0, 0) + F(0, -14, 0, -66, MO, 5)) + F(92, 68, 92, 110, VE, 5) + F(92, 68, 72, 68, AM, .1 + 4) + V(56, 26, 'N', MO, 14) + V(78, 112, 'P', VE, 14) + arco(20, 114, 34, 0, 22, AM, 'θ', 12);
-    if (k === 2) s += raya('M80 14V104', GU, 1.6) + E(80, 104, 46, 13, 'none', st('#8FA0D0', 2, ' stroke-dasharray="5 5"')) + `<g>${[0]}</g>`.replace('0', '') + D('M80 14L126 104', 0, '#F0D9A8', 3) + bola(126, 104, 9, 'na') + F(126, 104, 104, 61, NA, 5) + F(126, 104, 126, 136, VE, 5) + V(126, 66, 'T', NA, 14) + V(144, 132, 'P', VE, 14) + arco(80, 14, 34, -90, -63, AM, 'θ', 12) + mueve(C(0, 0, 4, '#fff', st(OS, 1.4)), q => [80 + 46 * cs(360 * q), 104 + 13 * sn(360 * q)], 4, 32, .3);
+    if (k === 2) s += raya('M80 14V104', GU, 1.6) + E(80, 104, 46, 13, 'none', st('#8FA0D0', 2, ' stroke-dasharray="5 5"')) + giracono(80, 14, 104, 46, 13, 4, 1) + arco(80, 14, 34, -90, -63, AM, 'θ', 12);
     return celda(s, w, h, N[k]);
   };
   LAM.girohoriz.rejilla = 3;
@@ -134,7 +141,7 @@
   ej('ejcurvaplana', 'Rapidez máxima en una curva', () => D('M20 196A150 150 0 0 1 170 46H310', 0, '#26305F', 40, ' data-papel="#E3E9F7"') + D('M0 196A170 170 0 0 1 170 26H310M40 196A130 130 0 0 1 170 66H310', 0, '#8FA0D0', 2.4) + raya('M20 196A150 150 0 0 1 170 46H310', AM, 2) + C(170, 196, 4, '#fff') + med(170, 170, 196, '', GU).replace(/.*/, '') + raya('M170 196L64 90', GU, 1.6) + tx(134, 146, '20 m', 13) + G('translate(64 90) rotate(-45)', R(-17, -10, 34, 20, 6, '#FF5A4F', st(OS, 2)) + R(-5, -7, 13, 14, 3, '#CDEFFF', st(OS, 1.2))) + F(72, 78, 100, 50, AZ, 5) + tx(248, 90, 'μ = 0,5', 14, AM) +
     capa(1, F(74, 100, 108, 134, RJ, 6) + pas(226, 126, 'fricción = m v²/R', '#FF9CC6', 12)) + capa(2, pas(246, 156, 'v² = 100', YA)) + capa(3, pas(246, 188, '10 m/s', V2, 14)));
 
-  ej('ejconico', 'Péndulo cónico', () => { const X = 100, y = 146, r = 72; return techo(60, 140, 14) + raya(`M${X} 14V${y}`, GU, 1.6) + E(X, y, r, 17, 'none', st('#8FA0D0', 2, ' stroke-dasharray="5 5"')) + mueve(C(0, 0, 4, '#fff'), q => [X + r * cs(360 * q), y + 17 * sn(360 * q)], 4, 32, .3) + D(`M${X} 14L${X + r} ${y}`, 0, '#F0D9A8', 3.4) + bola(X + r, y, 11, 'na') + arco(X, 14, 42, -90, -61, AM, 'θ', 13) + tx(X + 30, y - 6, '20 cm', 12) +
+  ej('ejconico', 'Péndulo cónico', () => { const X = 100, y = 146, r = 72; return techo(60, 140, 14) + raya(`M${X} 14V${y}`, GU, 1.6) + E(X, y, r, 17, 'none', st('#8FA0D0', 2, ' stroke-dasharray="5 5"')) + sombra(giracono(X, 14, y, r, 17, 4, 0)) + D(`M${X} 14L${X + r} ${y}`, 0, '#F0D9A8', 3.4) + bola(X + r, y, 11, 'na') + arco(X, 14, 42, -90, -61, AM, 'θ', 13) + tx(X + 30, y - 6, '20 cm', 12) +
     capa(1, F(X + r, y, X + r, y + 44, VE, 5.5) + tx(X + r + 26, y + 42, 'mg', 14, VE) + F(X + r, y, X + r - 27, y - 50, NA, 5.6) + tx(X + r + 6, y - 44, 'T', 15, NA)) + capa(2, F(X + r, y, X + r - 40, y, CE, 5.6) + pas(60, 188, 'm ω² R', CE)) + capa(3, pas(260, 64, 'tan θ = 10/10', YA)) + capa(4, pas(260, 100, 'θ = 45°', V2, 14)); });
 
   ej('ejbalde', 'Balde en lo más alto', () => { const X = 104, Y = 112, r = 70; return C(X, Y, r, 'none', st('#8FA0D0', 2.4, ' stroke-dasharray="6 5"')) + sombra(gira(D(`M${X} ${Y}V${Y - r}`, 0, '#F0D9A8', 3) + cubeta(X, Y - r, 180), X, Y, 4)) + D(`M${X} ${Y}V${Y - r}`, 0, '#F0D9A8', 3) + cubeta(X, Y - r, 180) + C(X, Y, 5, '#E8B48A', st(OS, 2)) + medv(X - 28, Y - r, Y, '0,9 m', '#C9D3F5') + F(X + 18, Y - r, X + 62, Y - r, AZ, 5.5) + tx(X + 76, Y - r + 5, 'v', 15, AZ) +

@@ -1423,13 +1423,10 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
       var ya = k < leidas;
       return '<button data-ir="' + k + '"' + (k === n ? ' class="aq" aria-current="step"' : '') + (ya ? '' : ' disabled') + ' aria-label="Parte ' + (k + 1) + ': ' + esc(x.titulo) + '" style="--tc:' + TC[(x.tc != null ? x.tc : x.ti || 0) % TC.length] + '"><i class="' + (ya ? 'on' : '') + '"></i><span aria-hidden="true"><b>Parte ' + (k + 1) + '</b>' + esc(x.titulo) + '</span></button>';
     }).join('') + '</nav>';
-    // El tema va junto a «Parte N de M»; el título es uno solo, sin subtítulo: en la parte 1, el nombre del tema; en las demás, el de la parte (sin repetir «Tema:»)
-    var tema = p.tema || D.titulo, empieza = !n || (P[n - 1].ti || 0) !== (p.ti || 0), sub = '';
-    if (empieza) {
-      sub = p.titulo.toLowerCase().indexOf(tema.toLowerCase() + ':') === 0 ? p.titulo.slice(tema.length + 1).trim() : p.titulo;
-      sub = sub.toLowerCase() === tema.toLowerCase() ? '' : sub.charAt(0).toUpperCase() + sub.slice(1);
-    }
-    H += '<h2 class="disp lec" style="--tc:' + TC[(p.tc != null ? p.tc : p.ti || 0) % TC.length] + '"><small><span class="tema">' + esc(tema) + '</span> · <span class="np">Parte ' + (n + 1) + ' de ' + P.length + '</span></small>' + esc(!n ? tema : empieza ? sub || tema : p.titulo) + '</h2>';
+    // El tema va junto a «Parte N de M»; el título es uno solo, el de la parte, sin subtítulo («Lípidos: concepto…», al empezar Lípidos, queda en «Lípidos»)
+    var tema = p.tema || D.titulo, empieza = !n || (P[n - 1].ti || 0) !== (p.ti || 0);
+    var nomParte = empieza && p.titulo.toLowerCase().indexOf(tema.toLowerCase() + ':') === 0 ? tema : p.titulo;
+    H += '<h2 class="disp lec" style="--tc:' + TC[(p.tc != null ? p.tc : p.ti || 0) % TC.length] + '"><small><span class="tema">' + esc(tema) + '</span> · <span class="np">Parte ' + (n + 1) + ' de ' + P.length + '</span></small>' + esc(nomParte) + '</h2>';
     // Como en el Ordinario: primero la lección; en PC «Ojo» y «¿Sabías que?» a la derecha
     // y, después de la lección, las preguntas (la de la lección y los «¿Entendiste?»).
     var uni = unidades(p);
