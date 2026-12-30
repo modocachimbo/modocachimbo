@@ -690,23 +690,23 @@
         "options": [
           {
             "letter": "A",
-            "text": "$70\\text{ N}$"
+            "text": "$37^\\circ$"
           },
           {
             "letter": "B",
-            "text": "$80\\text{ N}$"
+            "text": "$60^\\circ$"
           },
           {
             "letter": "C",
-            "text": "$30\\text{ N}$"
+            "text": "$30^\\circ$"
           },
           {
             "letter": "D",
-            "text": "$100\\text{ N}$"
+            "text": "$53^\\circ$"
           },
           {
             "letter": "E",
-            "text": "$53/2\\text{ N}$"
+            "text": "$45^\\circ$"
           }
         ],
         "correct": 4

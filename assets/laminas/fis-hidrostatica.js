@@ -1,6 +1,7 @@
 /* Láminas de Física · Hidrostática (piezas en assets/laminas/fis-kit.js) */
 (window.MCFisCola = window.MCFisCola || []).push(function (K) {
-  const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, panel, malla, suelo, pasto, bola, bloque, gente, auto, mueve, gira, varia, hoja, celda, f1 } = K;
+  const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, panel, malla, suelo, pasto, bola, bloque, gente, auto, mueve, gira, varia, hoja, celda, f1, pizarra, late, GU, tt, sombra, med, medv, tray, reloj, agua, plano: EJP, ej, mc, mcv, capa, pas, tx, CE, YA, V2, muelle, polea, techo, arco } = K.fina;
+  const cs = a => Math.cos(a * Math.PI / 180), sn = a => Math.sin(a * Math.PI / 180);
   const AG = '#2E8FD0', AG2 = '#1B5C94', AC = '#F2B61E', AU = 'rgba(159,216,255,.9)';
   const vaso = d => D(d, 0, '#DCEBFF', 4) + D(d, 0, '#fff', 1.4);
   const burb = (x, y, h, t, b) => mueve(C(0, 0, 2.6, 'none', st('#DCF3FF', 1.4)), q => [x + 3 * Math.sin(q * 12), y - h * q], t || 3, 12, .5, b);
@@ -80,4 +81,121 @@
     s += F(56, 115, 92, 115, RO, 6) + F(300, 115, 384, 115, RO, 6) + M(74, 44, 'A_1', 17) + M(330, 78, 'A_2', 17) + pil(74, 194, 'ancho: lento', AZ, 13) + pil(330, 166, 'angosto: rápido', RO, 13) + pil(220, 24, 'A_1 v_1 = A_2 v_2', AM, 14, 128);
     return hoja(s, 220, 'Ecuación de continuidad');
   };
+
+  // ---- láminas y ejemplos nuevos
+  const tq = (x, y, w, h, n, c) => agua(`M${x} ${y + (n || 0)}H${x + w}V${y + h}H${x}Z`, c) + D(`M${x} ${y}V${y + h}H${x + w}V${y}`, 0, '#C9D3F5', 4) + (n == null ? '' : D(`M${x + 2} ${y + n}H${x + w - 2}`, 0, '#9FD8FF', 2));
+
+  LAM.mezclas = function (N, _h, k) {
+    const w = 210, h = 130; let s = pizarra(w, h); const v = (x, l, c, t) => tq(x, 36, 40, 66, 66 - l, c) + tt(x + 20, 120, t, 12);
+    s += k ? v(14, 52, AC, 'm') + v(78, 34, '#2374B8', 'm') : v(14, 42, AC, 'V') + v(78, 42, '#2374B8', 'V');
+    s += tt(66, 78, '+', 18) + F(124, 72, 148, 72, GU, 5) + tq(156, 20, 42, 82, k ? 0 : 0, '#6E7F66') + tt(177, 120, k ? '2m' : '2V', 12);
+    return celda(s, w, h, N[k]);
+  };
+  LAM.mezclas.rejilla = 2;
+
+  LAM.atmosfera = function () {
+    let s = pizarra(440, 230) + D('M0 206H120L214 92L246 122L286 58L372 164L440 184V230H0Z', '#26305F', '#8FA0D0', 2.6, ' data-papel="#E3E9F7"') + D('M286 58L266 88L280 84L290 96L300 82L310 88Z', '#EAF2FF', '#9FC8E8', 1.6) + agua('M0 206H112Q104 218 116 230H0Z');
+    const col = (x, y, n, c) => R(x - 15, 14, 30, y - 14, 3, c, ' opacity=".16"') + Array.from({ length: n }, (_, i) => mueve(C(x - 8 + i * 7 % 17, 20 + (y - 34) * ((i * i + i) / (n * n + n)), 2.4, '#CFE4FF'), q => [2 * Math.sin(6.28 * (q + i / 5)), 0], 3, 8)).join('') + F(x, y - 26, x, y - 3, c, 5.4);
+    s += col(66, 204, 26, AZ) + col(286, 56, 6, RO) + tt(140, 150, 'Huacho', 14, AZ, 'end') + tt(140, 168, '760 mmHg', 13, '#fff', 'end').replace('140', '144') + tt(362, 40, 'Cerro de Pasco', 14, RO) + tt(362, 58, 'unos 460 mmHg', 13) + tt(362, 76, '4338 m de altitud', 11.5);
+    return hoja(s, 230, 'A más altitud, menos aire encima y menos presión');
+  };
+
+  LAM.barometro = function () {
+    let s = pizarra(440, 230); const hg = '#B9C3D6';
+    s += D('M120 160H280V206H120Z', hg, 0, 0) + D('M118 140V208H282V140', 0, '#C9D3F5', 5) + D('M188 184V24Q200 12 212 24V184', '#0E1330', '#C9D3F5', 3, ' data-papel="#fff"') + R(190, 62, 20, 124, 0, hg) + late(D('M190 62H210', 0, AM, 3));
+    s += [142, 160, 236, 258].map(x => F(x, 116, x, 154, AZ, 5.4)).join('') + tt(150, 104, 'el aire empuja', 13, AZ, 'middle').replace('150', '146') + raya('M212 62H330M284 160H330', GU, 1.6) + cota(320, 62, 320, 160, '', 0, 0, AM) + tt(332, 116, '760 mm', 16, AM, 'start') + tt(222, 40, 'vacío', 13, GR, 'start') + tt(200, 222, 'mercurio', 12.5);
+    return hoja(s, 230, 'Barómetro de Torricelli');
+  };
+
+  LAM.fondopresion = function (N, _h, k) {
+    const w = 210, h = 140; let s = pizarra(w, h);
+    if (k === 0) { s += agua('M16 40H56V112H16ZM78 40H132L118 112H92ZM166 40H176L198 112H146Z') + D('M16 26V112H56V26M75 26L92 112H118L135 26M166 26V40L146 112H198L176 40V26', 0, '#C9D3F5', 3.6) + raya('M6 40H206', AM, 1.8) + [36, 105, 172].map(x => F(x, 90, x, 109, RO, 5) + C(x, 112, 3, RO)).join('') + tt(105, 131, 'igual presión en el fondo', 12, RO); }
+    else s += agua('M60 34H140V66H60Z', AC) + agua('M60 66H140V112H60Z') + D('M60 20V112H140V20', 0, '#C9D3F5', 4) + cota(48, 34, 48, 66, '') + cota(48, 66, 48, 112, '') + M(30, 54, 'h_1', 14) + M(30, 94, 'h_2', 14) + M(100, 55, '\u03c1_1', 14, OS) + M(100, 94, '\u03c1_2', 14, '#fff') + C(100, 112, 4, RO) + F(156, 50, 156, 108, RO, 5) + tt(180, 84, 'se suma', 12, RO);
+    return celda(s, w, h, N[k]);
+  };
+  LAM.fondopresion.rejilla = 2;
+
+  LAM.empujefig = function () {
+    let s = pizarra(440, 230) + tq(40, 24, 230, 186, 26) + R(120, 88, 70, 70, 3, '#B5793E', st('#5A3310', 2.4));
+    s += [132, 155, 178].map(x => F(x, 66, x, 85, AZ, 4.6)).join('') + [132, 155, 178].map(x => F(x, 200, x, 162, AZ, 5.4)).join('') + [104, 138].map((y, i) => F(98 - i * 8, y, 117, y, GU, 4) + F(212 + i * 8, y, 193, y, GU, 4)).join('');
+    s += tt(226, 72, 'poca presión', 12.5, '#fff').replace('226', '232') + tt(232, 192, 'más presión', 12.5, '#fff') + F(340, 160, 340, 84, RO, 7) + V(362, 124, 'E', RO, 20) + tt(340, 182, 'la diferencia', 13) + tt(340, 199, 'es el empuje', 13);
+    return hoja(s, 230, 'El empuje sale de la diferencia de presiones');
+  };
+
+  LAM.atados = function (N, _h, k) {
+    const w = 160, h = 150, y = [92, 84, 92][k]; let s = pizarra(w, h) + tq(20, 22, 120, 120, 18);
+    if (k === 0) s += techo(50, 110, 12) + D(`M80 12V${y - 16}`, 0, '#F0D9A8', 3) + bola(80, y, 16, 'gr') + F(80, y - 16, 80, y - 48, NA, 5) + V(62, y - 28, 'T', NA, 14) + F(92, y, 92, y - 28, RO, 5) + V(110, y - 14, 'E', RO, 14) + F(80, y + 4, 80, y + 44, VE, 5) + V(62, y + 38, 'P', VE, 14);
+    if (k === 1) s += D(`M80 ${y + 16}V140`, 0, '#F0D9A8', 3) + bola(80, y, 16, 'na') + F(80, y - 8, 80, y - 42, RO, 5) + V(62, y - 28, 'E', RO, 14) + F(80, y + 16, 80, y + 42, NA, 5) + V(98, y + 44, 'T', NA, 14) + F(68, y + 2, 68, y + 26, VE, 5) + V(48, y + 28, 'P', VE, 14);
+    if (k === 2) s += mueve(bola(54, 0, 13, 'na') + F(54, -12, 54, -32, RO, 5), q => [0, 122 - 58 * q * q], 2.6, 14, .6) + mueve(bola(106, 0, 13, 'gr') + F(106, 12, 106, 32, VE, 5), q => [0, 58 + 48 * q * q], 2.6, 14, .5);
+    return celda(s, w, h, N[k]);
+  };
+  LAM.atados.rejilla = 3;
+
+  LAM.bernoulli = function () {
+    let s = pizarra(440, 230) + agua('M10 110H140Q170 110 180 126H270Q280 110 300 110H430V190H300Q280 190 270 174H180Q170 190 140 190H10Z') + agua('M66 44H82V112H66ZM217 96H233V128H217ZM366 52H382V112H366Z');
+    s += D('M10 110H64V30M84 30V110H140Q170 110 180 126H215V30M235 30V126H270Q280 110 300 110H364V30M384 30V110H430M10 190H140Q170 190 180 174H270Q280 190 300 190H430', 0, '#C9D3F5', 4);
+    s += [132, 150, 168].map((y, j) => [0, .33, .66].map(o => mueve(C(0, 0, 3, '#DCF3FF'), q => { const u = (q + o + j * .1) % 1, x = u < .4 ? 14 + u * 380 : u < .6 ? 166 + (u - .4) * 600 : 286 + (u - .6) * 360; return [x, x > 176 && x < 274 ? 150 + (y - 150) * .7 : y]; }, 5, 40, .1)).join('')).join('');
+    s += F(24, 150, 56, 150, RO, 5.6) + F(196, 150, 262, 150, RO, 5.6) + tt(74, 212, 'lento: más presión', 13, AZ) + tt(225, 212, 'rápido: menos presión', 13, RO) + tt(150, 60, 'el agua sube menos', 12.5).replace('150', '150') + F(168, 72, 208, 92, GU, 4);
+    return hoja(s, 230, 'Donde el fluido va más rápido hay menos presión');
+  };
+
+  LAM.torricelli = function (N, _h, k) {
+    const w = 210, h = 140, f = q => [92 + 96 * q, 76 + 46 * q * q]; let s = pizarra(w, h) + suelo(4, 206, 124) + tq(24, 12, 66, 110, 14) + tray(f, '#5CC1F5', 5, '1 0') + [0, .33, .66].map(o => mueve(C(0, 0, 2.6, '#fff'), q => f((q + o) % 1), 1.6, 24, .1)).join('');
+    if (k === 0) s += cota(56, 27, 56, 76, '', 0, 0, AM) + M(42, 56, 'h', 15, AM) + F(92, 76, 134, 76, RO, 5.4) + V(148, 72, 'v', RO, 16) + raya('M118 26V74', GU, 1.6) + mueve(bola(0, 0, 6, 'na'), q => [118, 28 + 44 * q * q], 1.6, 12);
+    else s += F(92, 76, 126, 76, RO, 5.4) + V(140, 66, 'v', RO, 15) + cota(92, 134, 188, 134, '', 0, 0, AM) + M(140, 130, 'x', 15, AM).replace(/y="130"/, 'y="120"') + cota(198, 76, 198, 122, '').replace(/.*/, '') + tt(166, 44, 'tiro horizontal', 12);
+    return celda(s, w, h, N[k]);
+  };
+  LAM.torricelli.rejilla = 2;
+
+  ej('ejcubodens', 'Densidad de un cubo', () => bloque(50, 160, 96, 96, 'gr', '2,7 kg', 18) + mc(50, 146, 184, '10 cm', '#C9D3F5') +
+    capa(1, pas(240, 66, 'V = 0,001 m³', CE)) + capa(2, pas(240, 102, '2,7 ÷ 0,001', YA)) + capa(3, pas(240, 142, '2700 kg/m³', V2, 14)));
+
+  ej('ejmezclaliq', 'Mezcla de dos líquidos', () => tq(20, 50, 60, 110, 20, AC) + tx(50, 182, '3 L; 1200', 13) + tq(100, 50, 44, 110, 70) + tx(124, 182, '1 L; 800', 13) + tx(90, 116, '+', 18) +
+    capa(1, pas(50, 116, '3,6 kg', CE) + pas(122, 100, '0,8 kg', CE)) + capa(2, F(156, 108, 186, 108, YA, 5.5) + tq(200, 34, 76, 126, 14, '#6E7F66') + pas(238, 80, '4,4 kg', YA) + pas(238, 108, '4 L', YA)) + capa(3, pas(250, 184, '1100 kg/m³', V2, 14)));
+
+  ej('ejtacon', 'Presión de un tacón', () => suelo(0, 320, 178) + D('M54 40Q50 96 62 118Q100 128 128 160Q136 172 124 176H100Q74 168 66 140L62 176H52L46 130Q38 90 40 40Z', '#D23B5E', '#7A1230', 2.4) + C(57, 176, 14, 'none', st(AM, 3)) + F(86, 40, 86, 86, VE, 6) + tx(118, 66, '600 N', 14, VE) + tx(60, 200, '1 cm²', 13, AM) +
+    capa(1, pas(236, 62, 'A = 0,0001 m²', CE)) + capa(2, pas(236, 98, '600 ÷ 0,0001', YA)) + capa(3, pas(236, 136, '6 000 000 Pa', V2, 14)));
+
+  ej('ejpresionplano', 'Presión sobre un plano inclinado', () => D('M16 184H180V60Z', '#26305F', '#8FA0D0', 2.6, ' data-papel="#E3E9F7"') + G('translate(16 184) rotate(-37)', bloque(90, 0, 50, 34, 'az') + D('M90 0H140', 0, AM, 5)) + arco(16, 184, 34, 0, 37, AM, '37°', 16) + F(98, 100, 98, 152, VE, 5.6) + tx(72, 146, '40 N', 13, VE) + tx(64, 66, '4 kg', 14) + tx(238, 34, 'base: 0,02 m²', 14, AM) +
+    capa(1, F(98, 100, 124, 134, CE, 5.6) + pas(150, 158, '32 N', CE)) + capa(2, pas(250, 84, '32 ÷ 0,02', YA)) + capa(3, pas(250, 120, '1600 Pa', V2, 14)));
+
+  ej('ejbuzo', 'Buzo a 30 metros', () => agua('M0 48H320V210H0Z') + D('M0 48H320', 0, '#9FD8FF', 3) + tx(70, 34, 'aire: 1 atm', 13) + G('translate(150 170)', E(0, 0, 34, 10, '#1B2A55', st(OS, 2)) + C(38, -4, 9, '#E8B48A', st(OS, 1.6)) + R(-14, -20, 30, 11, 5, AM, st(OS, 1.6)) + D('M-32 -2L-58 -10M-32 4L-58 12', 0, '#1B2A55', 6) + D('M-54 -14l-12 0l6 10ZM-54 8l-12 8l12 4Z', '#2E9BDC', OS, 1.4)) + [0, .5].map(o => mueve(C(0, 0, 3, 'none', st('#DCF3FF', 1.6)), q => [196 + 3 * Math.sin(q * 12), 156 - 100 * ((q + o) % 1)], 4, 24)).join('') + medv(40, 48, 170, '30 m', '#C9D3F5') +
+    capa(1, pas(258, 84, 'agua: 3 atm', CE)) + capa(2, pas(258, 116, '3 + 1', YA)) + capa(3, pas(258, 152, '4 atm', V2, 15)));
+
+  ej('ejdoscapas', 'Presión de dos capas', () => agua('M62 40H162V96H62Z', AC) + agua('M62 96H162V180H62Z') + D('M62 24V180H162V24', 0, '#C9D3F5', 4.4) + tx(112, 74, 'aceite', 14, OS) + tx(112, 146, 'agua', 14, '#fff') + medv(34, 40, 96, '2 m', '#C9D3F5') + medv(34, 96, 180, '3 m', '#C9D3F5') + C(112, 180, 5, RO) +
+    capa(1, pas(242, 70, '16 000 Pa', CE)) + capa(2, pas(242, 134, '30 000 Pa', YA)) + capa(3, pas(242, 176, '46 kPa', V2, 15)));
+
+  const enU = (yL, yR, sep, ca, izq) => agua(`M50 ${izq}V150A60 44 0 0 0 170 150V${yR}H138V150A28 18 0 0 1 82 150V${izq}Z`, ca) + (sep == null ? '' : agua(`M50 ${yL}H82V${izq}H50Z`, sep)) + D('M50 20V150A60 44 0 0 0 170 150V20M82 20V150A28 18 0 0 0 138 150V20', 0, '#C9D3F5', 3.6);
+  ej('ejtubou', 'Desnivel en un tubo en U', () => enU(40, 60, AC, '#2374B8', 140) + tx(66, 100, 'aceite', 10, OS) + medv(28, 40, 140, '20 cm', '#C9D3F5') +
+    capa(1, raya('M16 140H206', CE, 2.4) + pas(248, 140, 'igual presión', CE, 12)) + capa(2, mcv(196, 60, 138, '16 cm', YA)) + capa(3, raya('M84 40H262M172 60H262', GU, 1.6) + K.fina.cota(236, 40, 236, 60, '', 0, 0, V2) + pas(282, 50, '4 cm', V2, 14)));
+
+  ej('ejmanometro', 'Manómetro de mercurio', () => { const hg = '#B9C3D6'; return enU(0, 60, null, hg, 130) + R(6, 12, 66, 30, 8, '#26305F', st('#8FA0D0', 2.4)).replace(/.*/, '') + D('M50 22H82V44H50Z', '#141B3E').replace(/.*/, '') + C(66, 22, 21, '#26305F', st('#8FA0D0', 2.6), ) + tx(66, 27, 'gas', 13, AM) + tx(154, 14, 'aire', 13) + raya('M172 60H222', GU, 1.6) + med(0, 0, 0, '').replace(/.*/, '') + medv(212, 60, 130, '25 cm', '#C9D3F5') +
+    capa(1, raya('M20 130H200', CE, 2.4) + C(66, 130, 5, CE) + C(154, 130, 5, CE)) + capa(2, pas(272, 95, '34 kPa', YA)) + capa(3, pas(262, 160, '134 kPa', V2, 15)); });
+
+  ej('ejprensa', 'Prensa hidráulica', () => agua('M40 84H66V160H150V106H270V186H40Z') + D('M38 50V188H272V72M68 50V158H148V72', 0, '#C9D3F5', 4) + R(41, 76, 24, 9, 2, '#C9D3F5', st(OS, 1.6)) + R(151, 97, 118, 10, 2, '#C9D3F5', st(OS, 1.6)) + auto(210, 96, 1.05, 'rj') + tx(96, 92, '10 cm²', 12) + tx(210, 128, '200 cm²', 12, '#fff') + F(210, 28, 210, 56, VE, 5.5) + tx(262, 44, '10 000 N', 13, VE) +
+    capa(1, pas(210, 158, '20 veces más área', CE, 12)) + capa(2, F(53, 30, 53, 72, YA, 6) + pas(92, 28, '500 N', YA)) + capa(3, mcv(26, 84, 160, '40 cm', V2, 11.5) + pas(296, 92, '2 cm', V2, 11.5)));
+
+  ej('ejcorona', 'La corona de Arquímedes', () => { const cor = y => D(`M-20 ${y}L-24 ${y - 24}L-11 ${y - 12}L0 ${y - 30}L11 ${y - 12}L24 ${y - 24}L20 ${y}Z`, '#F2C230', '#8A5A00', 2.4), din = (x, l, t) => D(`M${x} 14V28M${x} 68V${l}`, 0, '#C9D3F5', 3) + R(x - 17, 28, 34, 40, 5, '#0E1330', st(AM, 2.4), ' data-papel="#fff"') + tx(x, 53, t, 13, AM); return techo(20, 190, 14) + din(54, 110, '25 N') + G('translate(54 140)', cor(0)) + din(146, 122, '23 N') + tq(108, 96, 76, 90, 14) + G('translate(146 152)', cor(0)) +
+    capa(1, pas(254, 44, 'E = 2 N', CE) + F(172, 158, 172, 124, CE, 5.5)) + capa(2, pas(254, 78, 'V = 0,0002 m³', YA, 12)) + capa(3, pas(254, 112, '12 500 kg/m³', YA, 12)) + capa(4, pas(254, 150, 'no es oro puro', V2)); });
+
+  ej('ejdosliquidos', 'El mismo bloque en dos líquidos', () => tq(20, 40, 120, 130, 40) + R(50, 65, 60, 60, 3, '#B5793E', st('#5A3310', 2.4)) + raya('M50 80H110', '#9FD8FF', 2) + tx(80, 192, 'agua', 14) + tx(80, 108, '3/4', 16, '#fff') + tq(176, 40, 120, 130, 40, AC) + R(206, 74, 60, 60, 3, '#B5793E', st('#5A3310', 2.4)) + raya('M206 80H266', '#FFE48A', 2) + tx(236, 192, 'aceite', 14) + tx(236, 112, '9/10', 16, '#fff') +
+    capa(1, pas(80, 148, '750 kg/m³', CE)) + capa(2, pas(160, 20, '750 = 0,9 ρ', YA)) + capa(3, pas(236, 154, '833 kg/m³', V2)));
+
+  ej('ejcubocapas', 'Cubo entre aceite y agua', () => agua('M30 40H190V122H30Z', AC) + agua('M30 122H190V186H30Z') + D('M30 24V186H190V24', 0, '#C9D3F5', 4) + R(78, 62, 80, 80, 3, '#B5793E', st('#5A3310', 2.4)) + tx(118, 100, '850', 15, '#fff') + tx(54, 84, 'aceite', 11.5, OS) + tx(54, 160, 'agua', 12, '#fff') + raya('M78 122H158', '#fff', 1.6) + medv(172, 62, 142, '10', '#C9D3F5') +
+    capa(1, F(104, 176, 104, 146, CE, 5.5) + F(132, 176, 132, 146, CE, 5.5) + pas(256, 56, 'E₁ + E₂ = P', CE)) + capa(2, pas(256, 92, '200h = 500', YA)) + capa(3, raya('M158 122H210M158 142H210', GU, 1.6) + pas(256, 132, 'h = 2,5 cm', V2, 14)));
+
+  ej('ejboya', 'Boya atada al fondo', () => tq(24, 20, 146, 170, 20) + D('M97 118V188', 0, '#F0D9A8', 3.4) + bola(97, 94, 24, 'na') + tx(97, 99, '4 L', 14, OS) +
+    capa(1, F(97, 72, 97, 28, CE, 6) + pas(236, 40, 'E = 40 N', CE)) + capa(2, F(76, 106, 76, 134, YA, 5.5) + pas(236, 74, 'P = 16 N', YA)) + capa(3, F(97, 118, 97, 158, RO, 5.6) + pas(236, 108, '40 = 16 + T', '#FF9CC6')) + capa(4, pas(236, 146, 'T = 24 N', V2, 15)));
+
+  ej('ejresorteagua', 'Resorte y bloque sumergido', () => techo(60, 140, 14) + muelle(100, 14, 100, 92, 8, 11, AZ) + tq(30, 74, 140, 116, 12) + bloque(74, 142, 52, 46, 'gr', '', 13) + D('M100 80V96', 0, AZ, 2.6) + F(100, 126, 100, 180, VE, 5.8) + tx(68, 176, '140 N', 13, '#fff') +
+    capa(1, F(140, 132, 140, 104, CE, 5.6) + pas(236, 56, 'E = 70 N', CE)) + capa(2, pas(236, 90, '700x = 70', YA)) + capa(3, pas(236, 128, 'x = 10 cm', V2, 15)));
+
+  ej('ejbalde12', 'Caño que llena un balde', () => D('M10 40H84Q104 40 104 58V68H84V60H10Z', '#8E9ABF', '#2B3352', 2.4) + D('M40 40V26M26 26H54', 0, '#C9D3F5', 5) + late(D('M94 68V108', 0, '#5CC1F5', 11), .9) + D('M56 104H132L122 184H66Z', '#26305F', '#8FA0D0', 2.6, ' data-papel="#E3E9F7"') + agua('M59 128H129L122 182H66Z') + tx(94, 162, '12 L', 16, '#fff') + tx(138, 62, '2 cm²', 13, AM) + reloj(222, 44, 20, 6) + tx(272, 50, '1 min', 14, AM) +
+    capa(1, pas(236, 96, 'Q = 200 cm³/s', CE)) + capa(2, pas(236, 130, '200 ÷ 2', YA)) + capa(3, F(114, 74, 114, 100, V2, 5.5) + pas(236, 168, '1 m/s', V2, 15)));
+
+  ej('ejagujero', 'Chorro que sale de un tanque', () => { const f = q => [98 + 160 * q, 144 + 40 * q * q]; return suelo(0, 320, 186) + tq(20, 14, 76, 170, 16) + tray(f, '#5CC1F5', 6, '1 0') + [0, .33, .66].map(o => mueve(C(0, 0, 2.6, '#fff'), q => f((q + o) % 1), 1.5, 24, .1)).join('') + medv(58, 30, 144, '5 m', '#C9D3F5') + medv(122, 144, 185, '1,25 m', '#C9D3F5').replace(/x="[\d.]+" y="[\d.]+"/, m => m) +
+    capa(1, F(98, 144, 150, 144, CE, 6) + pas(186, 126, '10 m/s', CE)) + capa(2, pas(248, 60, 't = 0,5 s', YA)) + capa(3, pas(248, 94, '10 × 0,5 = 5 m', V2))   ; });
+
+  ej('ejventuri', 'Presión en un tubo que se angosta', () => agua('M10 70H130Q150 70 162 88H310V122H162Q150 140 130 140H10Z') + D('M10 70H130Q150 70 162 88H310M10 140H130Q150 140 162 122H310', 0, '#C9D3F5', 4) + F(30, 105, 62, 105, RO, 5.6) + tx(90, 110, '2 m/s', 14, '#fff') + F(180, 105, 236, 105, RO, 5.6) + tx(266, 110, '6 m/s', 14, '#fff') + tx(70, 56, '50 kPa', 14, AM) + tx(236, 74, 'P₂ = ?', 14, AM) +
+    capa(1, pas(160, 24, 'misma altura', CE)) + capa(2, pas(110, 176, '50 + 2 = P₂ + 18', YA)) + capa(3, pas(260, 176, '34 kPa', V2, 15)));
 });

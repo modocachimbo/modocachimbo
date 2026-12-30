@@ -735,7 +735,7 @@
         "correct": 4
       },
       {
-        "text": "Un objeto de $3,5\\text{ kg}$ se lanza tal como se muestra. (Considere $g = 10\\text{ m/s}^2$).\n[IMG:assets/img/fisica/2027-I/t03-1vuymjamfl.webp]\nIndique la secuencia correcta del valor de verdad (V) o Falsedad (F) con respecto a las siguientes proposiciones:\nI. La altura máxima es de $60\\text{ m}$.\nII. $2\\text{ s}$ antes de impactar en el piso, la rapidez es de $20\\text{ m/s}$.\nIII. En el sexto segundo de su movimiento, el recorrido es de $20\\text{ m}$.",
+        "text": "Un objeto de $3,5\\text{ kg}$ se lanza tal como se muestra. (Considere $g = 10\\text{ m/s}^2$).\n[IMG:assets/img/fisica/2027-I/t03-lanzamiento-40j.webp]\nIndique la secuencia correcta del valor de verdad (V) o Falsedad (F) con respecto a las siguientes proposiciones:\nI. La altura máxima es de $60\\text{ m}$.\nII. $2\\text{ s}$ antes de impactar en el piso, la rapidez es de $20\\text{ m/s}$.\nIII. En el sexto segundo de su movimiento, el recorrido es de $20\\text{ m}$.",
         "topic": "Física · Cinemática II",
         "options": [
           {
@@ -877,7 +877,7 @@
         "correct": 0
       },
       {
-        "text": "En una clase acerca del rozamiento, un profesor coloca un bloque de $11\\text{ kg}$ de masa sobre una pared y lo presenta a sus alumnos. ¿Qué mínima fuerza $F$ debería aplicar de tal modo que el bloque se mantenga en reposo? ($g = 10\\text{ m/s}^2$; $\\mu = 0,5$; ángulo de inclinación de la fuerza respecto a la horizontal de $37^\\circ$).\n[IMG-DER:assets/img/fisica/2027-I/t04-tacnsvgint.webp]",
+        "text": "En una clase acerca del rozamiento, un profesor coloca un bloque de $11\\text{ kg}$ de masa sobre una pared y lo presenta a sus alumnos. ¿Qué mínima fuerza $F$ debería aplicar de tal modo que el bloque se mantenga en reposo? ($g = 10\\text{ m/s}^2$; $\\mu = 0,5$; la fuerza forma $37^\\circ$ con la vertical).\n[IMG-DER:assets/img/fisica/2027-I/t04-tacnsvgint.webp]",
         "topic": "Física · Estática",
         "options": [
           {
@@ -2056,7 +2056,7 @@
         "options": [
           {
             "letter": "A",
-            "text": "6180 cal"
+            "text": "7800 cal"
           },
           {
             "letter": "B",
@@ -2464,28 +2464,28 @@
         "correct": 4
       },
       {
-        "text": "Si el potencial eléctrico en \"$P$\" es cero. Determine \"$Q$\" ($q = 7\\ \\mu\\text{C}$).\n[IMG-DER:assets/img/fisica/2027-I/t09-qsumylva7y.webp]",
+        "text": "Se muestran tres cargas puntuales. Si el potencial eléctrico en el punto $P$ es cero, determine la carga $Q$. ($q = 6\\ \\mu\\text{C}$)\n[IMG-DER:assets/img/fisica/2027-I/t09-potencial-cero.webp]",
         "topic": "Física · Electrostática",
         "options": [
           {
             "letter": "A",
-            "text": "$-25\\ \\mu\\text{C}$"
+            "text": "$-4\\ \\mu\\text{C}$"
           },
           {
             "letter": "B",
-            "text": "$-45\\ \\mu\\text{C}$"
+            "text": "$-6\\ \\mu\\text{C}$"
           },
           {
             "letter": "C",
-            "text": "$-80\\ \\mu\\text{C}$"
+            "text": "$-12\\ \\mu\\text{C}$"
           },
           {
             "letter": "D",
-            "text": "$+25\\ \\mu\\text{C}$"
+            "text": "$+4\\ \\mu\\text{C}$"
           },
           {
             "letter": "E",
-            "text": "$+45\\ \\mu\\text{C}$"
+            "text": "$+6\\ \\mu\\text{C}$"
           }
         ],
         "correct": 0
@@ -2633,7 +2633,7 @@
         "correct": 4
       },
       {
-        "text": "En el gráfico mostrado determinar la cantidad de calor (en $\\text{J}$) disipada en el resistor de $4\\ \\Omega$ durante $2\\text{ minutos}$ de funcionamiento.\n[IMG-DER:assets/img/fisica/2027-I/t10-0xpljgx1rb.webp]",
+        "text": "En el gráfico mostrado determinar la cantidad de calor (en $\\text{J}$) disipada en el resistor de $4\\ \\Omega$ durante $2\\text{ minutos}$ de funcionamiento.\n[IMG-DER:assets/img/fisica/2027-I/t10-malla-3-baterias.webp]",
         "topic": "Física · Electrodinámica",
         "options": [
           {
@@ -2660,7 +2660,7 @@
         "correct": 4
       },
       {
-        "text": "Se muestra la parte de un circuito eléctrico. Determine la intensidad de corriente que circula por la fuente de $30\\text{ V}$.\n[IMG-DER:assets/img/fisica/2027-I/t10-0xpljmluvf.webp]",
+        "text": "Se muestra la parte de un circuito eléctrico. Determine la intensidad de corriente que circula por la fuente de $30\\text{ V}$.\n[IMG-DER:assets/img/fisica/2027-I/t10-nodo-3-ramas.webp]",
         "topic": "Física · Electrodinámica",
         "options": [
           {
@@ -2708,7 +2708,7 @@
           },
           {
             "letter": "E",
-            "text": "$120\\text{ W}$"
+            "text": "$200\\text{ W}$"
           }
         ],
         "correct": 0
