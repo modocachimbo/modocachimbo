@@ -183,15 +183,15 @@
 /* Astra Urbana: pico cerrado; lo abre cuando está feliz (saluda, logro, sorprendida) */
 .mcb-pj-astra-urbano .mcb-l-picoC{animation:mcb-nnCabeza 6s ease-in-out infinite}
 .mcb-saludando.mcb-pj-astra-urbano .mcb-l-picoC,.mcb-logro.mcb-pj-astra-urbano .mcb-l-picoC,.mcb-sorprendido.mcb-pj-astra-urbano .mcb-l-picoC{display:none}
-/* Nova Verano: como Astra Urbana (cabeza que se mece, cuerpo que apenas sube y baja), pero salta y guiña con sus propios dibujos */
-.mcb-pj-nova-verano:not(.mcb-logro):not(.mcb-saludando) .mcb-r{animation:none!important}
-.mcb-pj-nova-verano:not(.mcb-logro):not(.mcb-saludando) .mcb-j{animation:mcb-nnBob 3.2s ease-in-out infinite!important}
-.mcb-pj-nova-verano .mcb-l-cabeza{animation:mcb-nnCabeza 6s ease-in-out infinite}
-.mcb-pj-nova-verano .mcb-l-cerrados{animation:mcb-cerrar 4.2s steps(1,end) infinite,mcb-nnCabeza 6s ease-in-out infinite}
-.mcb-dormido.mcb-pj-nova-verano .mcb-l-cerrados{animation:mcb-nnCabeza 6s ease-in-out infinite;opacity:1}
-.mcb-pj-nova-verano .mcb-k-mouth{display:none}
-.mcb-vivo.mcb-pj-nova-verano .mcb-k-mouth{display:block;animation:mcb-vivoPico 30s steps(1,end) infinite,mcb-nnCabeza 6s ease-in-out infinite}
-.mcb-sorprendido.mcb-pj-nova-verano .mcb-k-mouth{display:block;opacity:1;animation:mcb-nnCabeza 6s ease-in-out infinite}
+/* Nova Verano y Astra Verano: como Astra Urbana (cabeza que se mece, cuerpo que apenas sube y baja), pero salta y guiña con sus propios dibujos */
+:is(.mcb-pj-nova-verano,.mcb-pj-astra-verano):not(.mcb-logro):not(.mcb-saludando) .mcb-r{animation:none!important}
+:is(.mcb-pj-nova-verano,.mcb-pj-astra-verano):not(.mcb-logro):not(.mcb-saludando) .mcb-j{animation:mcb-nnBob 3.2s ease-in-out infinite!important}
+:is(.mcb-pj-nova-verano,.mcb-pj-astra-verano) .mcb-l-cabeza{animation:mcb-nnCabeza 6s ease-in-out infinite}
+:is(.mcb-pj-nova-verano,.mcb-pj-astra-verano) .mcb-l-cerrados{animation:mcb-cerrar 4.2s steps(1,end) infinite,mcb-nnCabeza 6s ease-in-out infinite}
+.mcb-dormido:is(.mcb-pj-nova-verano,.mcb-pj-astra-verano) .mcb-l-cerrados{animation:mcb-nnCabeza 6s ease-in-out infinite;opacity:1}
+:is(.mcb-pj-nova-verano,.mcb-pj-astra-verano) .mcb-k-mouth{display:none}
+.mcb-vivo:is(.mcb-pj-nova-verano,.mcb-pj-astra-verano) .mcb-k-mouth{display:block;animation:mcb-vivoPico 30s steps(1,end) infinite,mcb-nnCabeza 6s ease-in-out infinite}
+.mcb-sorprendido:is(.mcb-pj-nova-verano,.mcb-pj-astra-verano) .mcb-k-mouth{display:block;opacity:1;animation:mcb-nnCabeza 6s ease-in-out infinite}
 /* Astra Navideña: el brazo libre se balancea un poquito desde el hombro (capa «brazoI», detrás de la capa) */
 .mcb-pj-astra-navidena .mcb-l-brazoI{animation:mcb-anBrazo 3.4s ease-in-out infinite}
 @keyframes mcb-anBrazo{0%,100%{rotate:0deg}35%{rotate:5deg}70%{rotate:-1.5deg}}
