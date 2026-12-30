@@ -79,6 +79,38 @@
   const hoja = (h, alto, t) => B.recorta(svg(defs() + h, alto, t || ''));
   const celda = (h, w, alto, t) => B.meCel(defs() + h, w, alto, t);
   const K = Object.assign({}, B, { OS, AZ, RO, AM, VE, NA, MO, RJ, BL, GR, st, f1, M, V, pil, F, Ff, cota, raya, arco, panel, malla, pizarra, suelo, pasto, techo, tono, bola, bloque, llanta, auto, gente, muelle, polea, cuerda, mueve, gira, varia, late, ejes, hoja, celda });
+  // ---- FINA: las mismas piezas con el estilo de los temas pulidos (fondo pizarra, trazos medianos, letras de peso 700).
+  // Los temas 3 a 10 empiezan con `const { … } = K.fina`; `F` ya es el vector fino y las líneas blancas salen celestes para que se vean en el PDF
+  const fina = (function () {
+    const GU = '#A9B8E6', EJ = B.EJ || {};
+    const fino = h => h.replace(/stroke-width="([\d.]+)"/g, (_, n) => `stroke-width="${+(n * .56).toFixed(2)}"`).replace(/font-weight="1000"/g, 'font-weight="700"'), fi = f => (...a) => fino(f(...a));
+    const o = {};
+    ['M', 'V', 'pil', 'arco', 'cota', 'auto', 'gente', 'suelo', 'techo', 'bola', 'bloque', 'llanta', 'muelle', 'polea', 'cuerda', 'L'].forEach(k => { if (K[k]) o[k] = fi(K[k]); });
+    o.L = K.L;
+    o.D = (d, f, c, w, x) => fino(D(d, f, c === '#fff' && !f ? GU : c, w, x));
+    o.T = (...a) => fino(T(...a));
+    o.raya = (d, c, w, g) => fino(raya(d, !c || c === '#fff' || /^rgba\(255/.test(c) ? GU : c, w, g));
+    o.st = (c, w, x) => st(c, (w || 2) * .56, x);
+    o.F = Ff;
+    o.panel = (w, h) => pizarra(w, h);
+    o.malla = () => '';
+    o.pasto = (w, y) => o.suelo(0, w, y);
+    o.ejes = (...a) => { const g = ejes(...a); return Object.assign({}, g, { s: fino(g.s), lin: fi(g.lin), cur: fi(g.cur), guia: fi(g.guia) }); };
+    o.tt = (x, y, s, z, c, a) => fino(T(x, y, s, z || 13, c || GR, a));                  // texto derecho
+    o.sombra = h => `<g opacity=".32">${h}</g>`;
+    o.med = (x, x2, y, s, c, z) => o.cota(x, y, x2, y, '', 0, 0, c || GR) + o.pil((x + x2) / 2, y, s, c || BL, z || 12);     // cota echada con su medida
+    o.medv = (x, y, y2, s, c, z) => o.cota(x, y, x, y2, '', 0, 0, c || GR) + o.pil(x, (y + y2) / 2, s, c || BL, z || 12);    // cota parada
+    o.tray = (f, c, w, g, n) => o.raya('M' + Array.from({ length: (n || 32) + 1 }, (_, i) => f(i / (n || 32)).map(f1).join(' ')).join('L'), c || GU, w || 2.6, g || '6 5');   // camino punteado de una función f(q)
+    o.reloj = (x, y, r, t) => C(x, y, r, '#0E1330', o.st(AM, 2.4, ' data-papel="#fff"')) + [0, 90, 180, 270].map(a => G(`rotate(${a} ${x} ${y})`, o.D(`M${x} ${y - r + 1.5}v${r * .2}`, 0, GR, 2))).join('') + gira(o.D(`M${x} ${y}V${y - r * .68}`, 0, GU, 2.8), x, y, t || 6) + C(x, y, 1.8, '#fff');
+    o.agua = (d, c, x) => D(d, c || '#2374B8', 0, 0, ' data-papel="#CFE9FF"' + (x || ''));
+    // ejemplos por pasos: ej(LAM, nombre, título, dibujo, alto) y una medida con el color del paso
+    o.ej = (n, t, f, a) => { K.LAM[n] = () => { const h = a || 210; return celda(pizarra(320, h) + f(), 320, h, t); }; };
+    o.mc = (x, x2, y, s, c, z) => o.cota(x, y, x2, y, '', 0, 0, c || EJ.CE) + EJ.pas((x + x2) / 2, y, s, c || EJ.CE, z || 12.5);
+    o.mcv = (x, y, y2, s, c, z) => o.cota(x, y, x, y2, '', 0, 0, c || EJ.CE) + EJ.pas(x, (y + y2) / 2, s, c || EJ.CE, z || 12.5);
+    o.plano = (x, y, w, h, nx, ny) => o.D(`M${x} ${y + 6}V${y - h}M${x - 6} ${y}H${x + w}`, 0, '#8FA3D9', 2.2) + o.D(`M${x - 4} ${y - h + 2}l4 -7l4 7ZM${x + w - 2} ${y - 4}l7 4l-7 4Z`, '#8FA3D9') + EJ.tx(x + 8, y - h + 4, ny, 12, GR, 'start') + EJ.tx(x + w + 4, y + 17, nx, 12, GR, 'end');
+    return Object.assign({}, K, o, { GU, fino, fi, K, capa: EJ.capa, pas: EJ.pas, tx: EJ.tx, CE: EJ.CE, YA: EJ.YA, V2: EJ.VE });
+  })();
+  K.fina = fina;
   window.MCFis = K;
   const cola = window.MCFisCola || [];
   window.MCFisCola = { push: f => f(K) };

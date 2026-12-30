@@ -13,21 +13,21 @@
   },
   {
     "codigo": "fis-cinematica-2",
-    "titulo": "Cinemática II: caída libre, parabólico y circular",
-    "partes": 3,
-    "actualizado": "2026-12-24T15:19:40.890Z"
+    "titulo": "Cinemática II",
+    "partes": 12,
+    "actualizado": "2026-12-30T07:42:22.090Z"
   },
   {
     "codigo": "fis-dinamica",
-    "titulo": "Dinámica y gravitación",
-    "partes": 3,
-    "actualizado": "2026-12-24T15:23:59.093Z"
+    "titulo": "Dinámica",
+    "partes": 12,
+    "actualizado": "2026-12-30T07:51:30.784Z"
   },
   {
     "codigo": "fis-estatica",
     "titulo": "Estática",
-    "partes": 4,
-    "actualizado": "2026-12-24T15:29:53.657Z"
+    "partes": 12,
+    "actualizado": "2026-12-30T07:49:36.845Z"
   },
   {
     "codigo": "fis-trabajo-energia",

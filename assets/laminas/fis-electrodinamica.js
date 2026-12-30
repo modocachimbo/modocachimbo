@@ -1,6 +1,6 @@
 /* Láminas de Física · Electrodinámica (piezas en assets/laminas/fis-kit.js) */
 (window.MCFisCola = window.MCFisCola || []).push(function (K) {
-  const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, panel, malla, mueve, gira, varia, ejes, hoja, celda, f1 } = K;
+  const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, panel, malla, mueve, gira, varia, ejes, hoja, celda, f1 } = K.fina;
   const CU = '#E08A4A', cable = d => D(d, 0, OS, 8) + D(d, 0, CU, 4.6);
   const elec = (d, n, t) => Array.from({ length: n }, (_, i) => K.meFl(d, C(0, 0, 5.4, '#1C7FD0', st('#DCF3FF', 1.2)) + D('M-2.6 0h5.2', 0, '#fff', 1.7), t, i * t / n)).join('');
   // resistor en zigzag sobre un fondo que tapa el cable; v = vertical

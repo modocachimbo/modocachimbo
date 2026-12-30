@@ -1,6 +1,6 @@
 /* Láminas de Física · Hidrostática (piezas en assets/laminas/fis-kit.js) */
 (window.MCFisCola = window.MCFisCola || []).push(function (K) {
-  const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, panel, malla, suelo, pasto, bola, bloque, gente, auto, mueve, gira, varia, hoja, celda, f1 } = K;
+  const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, panel, malla, suelo, pasto, bola, bloque, gente, auto, mueve, gira, varia, hoja, celda, f1 } = K.fina;
   const AG = '#2E8FD0', AG2 = '#1B5C94', AC = '#F2B61E', AU = 'rgba(159,216,255,.9)';
   const vaso = d => D(d, 0, '#DCEBFF', 4) + D(d, 0, '#fff', 1.4);
   const burb = (x, y, h, t, b) => mueve(C(0, 0, 2.6, 'none', st('#DCF3FF', 1.4)), q => [x + 3 * Math.sin(q * 12), y - h * q], t || 3, 12, .5, b);

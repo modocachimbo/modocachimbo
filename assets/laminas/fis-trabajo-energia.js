@@ -1,6 +1,6 @@
 /* Láminas de Física · Trabajo, energía y potencia (piezas en assets/laminas/fis-kit.js) */
 (window.MCFisCola = window.MCFisCola || []).push(function (K) {
-  const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, arco, panel, malla, suelo, techo, pasto, bola, bloque, gente, muelle, polea, cuerda, mueve, gira, varia, ejes, hoja, celda, f1 } = K;
+  const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, arco, panel, malla, suelo, techo, pasto, bola, bloque, gente, muelle, polea, cuerda, mueve, gira, varia, ejes, hoja, celda, f1 } = K.fina;
   const cielo = (w, h) => panel(w, h, '#2C5C9E', '#173566');
   const barra = (x, y, h, f, c, t) => R(x, y - h, 16, h, 3, '#0A0D20', st('#8FA3D9', 1.4)) + `<rect x="${x + 2}" y="${f1(y - 2 - (h - 4) * f[0])}" width="12" height="${f1((h - 4) * f[0])}" fill="${c}">${varia('height', f.map(q => f1((h - 4) * q)), t)}${varia('y', f.map(q => f1(y - 2 - (h - 4) * q)), t)}</rect>`;
 

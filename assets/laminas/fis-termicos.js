@@ -1,6 +1,6 @@
 /* Láminas de Física · Fenómenos térmicos (piezas en assets/laminas/fis-kit.js) */
 (window.MCFisCola = window.MCFisCola || []).push(function (K) {
-  const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, panel, malla, suelo, bola, bloque, mueve, gira, varia, late, ejes, hoja, celda, f1 } = K;
+  const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, panel, malla, suelo, bola, bloque, mueve, gira, varia, late, ejes, hoja, celda, f1 } = K.fina;
   const AG = '#2E8FD0';
   const llama = (x, y, k) => G(`translate(${x} ${y}) scale(${k || 1})`, `<g>${D('M0 -28C14 -12 16 2 9 9C5 14 -5 14 -9 9C-16 2 -12 -10 -6 -14C-5 -8 -2 -8 0 -28Z', '#FF7A2E', '#A83A08', 1.6)}${D('M0 -10C7 -2 7 6 0 11C-7 6 -6 -2 0 -10Z', '#FFE066')}<animateTransform attributeName="transform" type="scale" values="1 1;1.05 1.14;.96 .94;1 1" dur=".7s" repeatCount="indefinite"/></g>`);
   // partículas que vibran más si están calientes

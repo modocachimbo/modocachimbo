@@ -1,6 +1,6 @@
 /* Láminas de Física · Electrostática (piezas en assets/laminas/fis-kit.js) */
 (window.MCFisCola = window.MCFisCola || []).push(function (K) {
-  const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, arco, panel, malla, suelo, techo, gente, mueve, gira, varia, ejes, hoja, celda, f1 } = K;
+  const { LAM, L, T, C, D, G, R, E, OS, AZ, RO, AM, VE, NA, MO, RJ, GR, st, M, V, pil, F, cota, raya, arco, panel, malla, suelo, techo, gente, mueve, gira, varia, ejes, hoja, celda, f1 } = K.fina;
   const mas = (x, y, r) => C(x, y, r, '#E8392D', st(OS, r > 6 ? 2 : 1)) + D(`M${x - r * .5} ${y}h${r}M${x} ${y - r * .5}v${r}`, 0, '#fff', r > 6 ? r * .24 : 1.6);
   const men = (x, y, r) => C(x, y, r, '#1C7FD0', st(OS, r > 6 ? 2 : 1)) + D(`M${x - r * .5} ${y}h${r}`, 0, '#fff', r > 6 ? r * .24 : 1.6);
   const q = (x, y, r, s) => (s > 0 ? mas : men)(x, y, r) + (r > 9 ? E(x - r * .35, y - r * .5, r * .28, r * .18, '#fff', ' opacity=".45"') : '');
