@@ -282,6 +282,7 @@
   {
     "num": "02",
     "name": "Razones trigonométricas de ángulos agudos",
+    "teoria": "trig-angulos-agudos",
     "questions": [
       {
         "text": "La tutora Cecilia preparó un pastel triangular como muestra la figura, calcule el valor de $x$ si $\\tan \\alpha = 2/3$.\n[GRÁFICO: triángulo]\nvértices: A, B, C\nrecto: C\nlados: AC=2x, BC=x+1\nángulos: A=α\n[/GRÁFICO]",
@@ -413,7 +414,7 @@
           },
           {
             "letter": "E",
-            "text": "12"
+            "text": "17"
           }
         ],
         "correct": 2
@@ -475,7 +476,7 @@
         "graphic": "<img class=\"mc-img\" src=\"/assets/img/trigonometria/2027-I/t02-3olthbt3ys.webp\" alt=\"Figura de la pregunta\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;\">"
       },
       {
-        "text": "A Víctor, el jardinero de mi escuela, le han propuesto cercar tres terrenos en forma de triángulos, para lo cual le pagarán $\\text{S/ } 10$ por cada metro del perímetro triangular que ha trabajado. ¿Cuánto es lo máximo que podría ganar?",
+        "text": "A Víctor, el jardinero de mi escuela, le han propuesto cercar cuatro terrenos en forma de triángulos, para lo cual le pagarán $\\text{S/ } 10$ por cada metro de perímetro. ¿Cuánto es lo máximo que podría ganar por cercar uno de ellos?",
         "topic": "Trigonometría · Razones trigonométricas de ángulos agudos",
         "options": [
           {
