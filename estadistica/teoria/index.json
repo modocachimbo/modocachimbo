@@ -1,0 +1,62 @@
+[
+  {
+    "codigo": "est-frecuencias",
+    "titulo": "Tabla de distribución de frecuencias",
+    "partes": 8,
+    "actualizado": "2026-12-30T07:01:09.998Z"
+  },
+  {
+    "codigo": "est-graficos",
+    "titulo": "Gráficos estadísticos",
+    "partes": 8,
+    "actualizado": "2026-12-30T06:56:26.433Z"
+  },
+  {
+    "codigo": "est-media",
+    "titulo": "Medidas de tendencia central: promedio",
+    "partes": 8,
+    "actualizado": "2026-12-30T06:56:36.647Z"
+  },
+  {
+    "codigo": "est-moda",
+    "titulo": "Medidas de tendencia central: moda",
+    "partes": 6,
+    "actualizado": "2026-12-30T06:56:46.452Z"
+  },
+  {
+    "codigo": "est-mediana",
+    "titulo": "Medidas de tendencia central: mediana",
+    "partes": 6,
+    "actualizado": "2026-12-30T06:56:02.272Z"
+  },
+  {
+    "codigo": "est-posicion",
+    "titulo": "Medidas de posición",
+    "partes": 7,
+    "actualizado": "2026-12-30T06:56:54.342Z"
+  },
+  {
+    "codigo": "est-dispersion",
+    "titulo": "Medidas de dispersión",
+    "partes": 8,
+    "actualizado": "2026-12-30T07:01:21.047Z"
+  },
+  {
+    "codigo": "est-combinatorio",
+    "titulo": "Análisis combinatorio",
+    "partes": 9,
+    "actualizado": "2026-12-30T07:01:31.445Z"
+  },
+  {
+    "codigo": "est-probabilidades",
+    "titulo": "Probabilidades",
+    "partes": 8,
+    "actualizado": "2026-12-30T06:57:03.294Z"
+  },
+  {
+    "codigo": "est-bayes",
+    "titulo": "Probabilidad condicional y teorema de Bayes",
+    "partes": 7,
+    "actualizado": "2026-12-30T06:55:52.997Z"
+  }
+]
