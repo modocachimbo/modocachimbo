@@ -200,7 +200,7 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
   duelo(175,182), simulacro(174,183,199 respuestas para Ver errores), diamantes gratis(184), ofertas/precios(185–189),
   referidos(191–193), permisos-ayudantes(194)
 - 210: Atlas humano en lab_sims (energía del Reto)
-- 213: referidos con dos líneas (Leyenda +6 / Amatista +2 días por amigo; 1 semana da la mitad)
+- 213: referidos con dos líneas (días por amigo según plan y duración: Leyenda 6/3/2, Amatista 2/1/1; extra del amigo 3/2/1)
 - 200: volver a bajar gratis un simulacro ya descargado (pedir_descarga + descarga_repetible)
 - 201: ofertas y preventa de Planes/PDF sin redondeo a .90 (yape_plan_precio)
 - 202: Buzón (buzon_mensajes, buzon_estado; regalos y compras dejan su mensaje con triggers; buzon_enviar, buzon_recoger…)

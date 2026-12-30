@@ -36,13 +36,14 @@
   }
   function enlace(d) { return 'https://modocachimbo.com/?ref=' + d.codigo; }
   function wsp(d) {
-    var t = '¡Hola! Estoy preparándome para la admisión UNJFSC en Modo Cachimbo (simulacros, libros y duelos). Entra con mi código ' + d.codigo + ' y ganas +' + d.dias_amigo + ' días extra en tu primer plan: ' + enlace(d);
+    var t = '¡Hola! Estoy preparándome para la admisión UNJFSC en Modo Cachimbo (simulacros, libros y duelos). Entra con mi código ' + d.codigo + ' y ganas ' + hasta(d) + ' días extra en tu primer plan: ' + enlace(d);
     window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank');
   }
   function copiar(t, b) {
     var ok = function () { var o = b.textContent; b.textContent = '¡Copiado!'; setTimeout(function () { b.textContent = o; }, 1400); };
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, ok); else ok();
   }
+  function hasta(d) { return (d.extra ? 'hasta +' : '+') + d.dias_amigo; }
   function metas(d) { return Object.keys(d.premios || {}).map(Number).sort(function (a, b) { return a - b; }); }
   function txtDias(n) { return n % 7 === 0 ? (n / 7 === 1 ? '+1 semana' : '+' + n / 7 + ' semanas') : '+' + n + ' días'; }
   function falta(d) {
@@ -57,15 +58,16 @@
         '<span' + (fin ? ' class="fin"' : '') + '>' + txtDias(d.premios[m]) + '</span></div>';
     }).join('') + '</div>';
   }
-  /* Dos líneas (SQL 213): d.lineas = { total: { max, dias, semana, van, gano }, area: {…} }. Sin 213 se ve la barra única de antes */
+  /* Dos líneas (SQL 213): d.lineas = { total: { max, dias (mensual o 3 meses), quince, semana, van, gano }, area: {…} }. Sin 213 se ve la barra única de antes */
   function dd(n) { return n + (n === 1 ? ' día' : ' días'); }
   function linea(id, l) {
     var h = '';
     for (var k = 1; k <= l.max; k++) {
-      var t = k < l.van ? 0 : l.gano + (k - l.van) * l.dias;   // lo ganado de verdad (1 semana da menos) + lo que falta
+      var t = k < l.van ? 0 : l.gano + (k - l.van) * l.dias;   // lo ganado de verdad (los planes cortos dan menos) + lo que falta si pagan mensual
       h += '<div class="rf-m' + (l.van >= k ? ' ok' : '') + '" style="left:' + (k / l.max * 100) + '%">' + (l.van >= k ? '✓' : k) + '<span' + (k === l.max ? ' class="fin"' : '') + '>' + (!t ? '' : t === 30 ? '1 mes' : dd(t)) + '</span></div>';
     }
-    return '<div class="rf-ln rf-' + id + '"><div class="rf-lt"><b>Si activan ' + NOM[id] + '</b><span>+' + dd(l.dias) + ' por amigo</span><em>' + l.van + '/' + l.max + '</em></div>' +
+    return '<div class="rf-ln rf-' + id + '"><div class="rf-lt"><b>Si activan ' + NOM[id] + '</b><em>' + l.van + '/' + l.max + '</em></div>' +
+      '<div class="rf-du"><span class="on">Mensual <b>+' + dd(l.dias) + '</b></span><span>2 semanas <b>+' + dd(l.quince) + '</b></span><span>1 semana <b>+' + dd(l.semana) + '</b></span></div>' +
       '<div class="rf-bar"><i style="width:' + Math.min(100, l.van / l.max * 100) + '%"></i>' + h + '</div></div>';
   }
   function reglas(d) {
@@ -74,7 +76,8 @@
       '<li>Si un pago se anula, se quitan los días de ese amigo.</li><li>Máximo ' + d.maximo + ' amigos por ciclo. Los días no se cambian por plata.</li>';
     return '<li>Cuenta cuando tu amigo paga su primer plan (no basta registrarse).</li>' +
       '<li>Cada línea avanza sola y los días se suman. Siempre ganas días de <b>Leyenda</b>.</li>' +
-      '<li>Si tu amigo paga solo 1 semana, ganas la mitad: +' + dd(a.total.semana) + ' con Leyenda y +' + dd(a.area.semana) + ' con Amatista.</li>' +
+      '<li>Los días de la barra son con plan <b>mensual</b> (el de 3 meses da lo mismo). Los de 2 semanas y 1 semana dan menos.</li>' +
+      (d.extra ? '<li>Tu amigo gana +' + dd(d.extra.dias) + ' extra con el mensual, +' + dd(d.extra.quince) + ' con 2 semanas y +' + dd(d.extra.semana) + ' con 1 semana.</li>' : '') +
       '<li>Máximo ' + a.total.max + ' amigos con Leyenda y ' + a.area.max + ' con Amatista por ciclo.</li>' +
       '<li>Si un pago se anula, se quitan los días de ese amigo. Los días no se cambian por plata.</li>';
   }
@@ -98,10 +101,10 @@
       '<div class="rf-dim">' + (d.dias ? 'Ya ganaste <b>' + d.dias + ' días de Leyenda</b>. ' : '') + falta(d) + '</div>') +
       '<div class="rf-code"><b>' + esc(d.codigo) + '</b><button type="button" class="rf-btn rf-lk" data-rf="link">Copiar enlace</button></div>' +
       '<button type="button" class="rf-btn rf-wa" data-rf="wa">Invitar por WhatsApp</button>' +
-      '<div class="rf-dim rf-c2" style="margin:8px 0 10px">Tu amigo gana <b>+' + d.dias_amigo + ' días extra</b> en su primer plan</div>' +
+      '<div class="rf-dim rf-c2" style="margin:8px 0 10px">Tu amigo gana <b>' + hasta(d) + ' días extra</b> en su primer plan</div>' +
       '<div class="rf-amigo"><b>¿Te invitó un amigo?</b>' +
       (d.puedo_usar ? '<form class="rf-usar" data-rf="usar"><input maxlength="8" placeholder="Ej: MC-12345" aria-label="Código de tu amigo"><button type="submit" class="rf-btn rf-lk">Usar código</button></form><p class="rf-msg"></p>'
-        : d.me_invito ? '<p class="rf-dim">✓ Usaste el código de <b>' + esc(d.me_invito) + '</b>. Ganas +' + d.dias_amigo + ' días extra en tu primer plan.</p>'
+        : d.me_invito ? '<p class="rf-dim">✓ Usaste el código de <b>' + esc(d.me_invito) + '</b>. Ganas ' + hasta(d) + ' días extra en tu primer plan.</p>'
         : '<p class="rf-dim">El código de un amigo solo vale si nunca pagaste un plan.</p>') + '</div>' +
       '</div>' +
       '<div class="rf-col"><div class="rf-c"><div class="rf-t rf-t2">Tus invitados</div>' + (inv.length ? inv.map(fila).join('') + (resto > 0 ? '<p class="rf-dim rf-mas">+' + resto + ' más esperando pagar</p>' : '') : '<p class="rf-dim" style="padding:10px 0">Aún no invitas a nadie. ¡Mándale tu enlace a un amigo!</p>') + '</div>' +
@@ -114,7 +117,7 @@
     var L = d.lineas;
     el.innerHTML = '<div class="rf-franja"><div class="rf-big">' + (L ? '+' + d.dias : d.validos + '/' + d.maximo) + '</div>' +
       '<div class="rf-fx"><div class="rf-t">' + (L ? 'Invita a 5 y gana 1 mes de Leyenda' : 'Invita a 5 y gana Leyenda') + ' <em class="rf-beta">BETA</em></div>' +
-      '<div class="rf-dim">' + (L ? 'Por amigo: <b>+' + dd(L.total.dias) + '</b> si activa Leyenda (' + L.total.van + '/' + L.total.max + ') y <b>+' + dd(L.area.dias) + '</b> si activa Amatista (' + L.area.van + '/' + L.area.max + ').' : falta(d)) + ' Tu amigo gana +' + d.dias_amigo + ' días extra.</div>' +
+      '<div class="rf-dim">' + (L ? 'Por amigo: <b>+' + dd(L.total.dias) + '</b> con Leyenda mensual (' + L.total.van + '/' + L.total.max + ') y <b>+' + dd(L.area.dias) + '</b> con Amatista mensual (' + L.area.van + '/' + L.area.max + ').' : falta(d)) + ' Tu amigo gana ' + hasta(d) + ' días extra.</div>' +
       (L ? '' : '<div class="rf-bar rf-bar2"><i style="width:' + Math.min(100, d.validos / d.maximo * 100) + '%"></i></div>') + '</div>' +
       '<button type="button" class="rf-btn rf-wa" data-rf="wa">Invitar por WhatsApp</button>' +
       '<a class="rf-btn rf-ver" href="' + esc(ir) + '">Ver mis invitados →</a></div>' +
@@ -153,6 +156,8 @@
     '.rf-m{position:absolute;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#2C2549;border:3px solid #1a1330;display:grid;place-items:center;font:900 13px Nunito,sans-serif;color:#fff}' +
     '.rf-m.ok{background:#22C55E}.rf-m span{position:absolute;top:34px;white-space:nowrap;font:800 13px Nunito,sans-serif;color:#A99FC8}.rf-m span.fin{right:-10px}.rf-m.ok span{color:#86EFAC}' +
     '.rf-ln{margin-top:14px}.rf-lt{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font:800 13.5px Nunito,sans-serif;color:#A99FC8}.rf-lt b{font:900 15.5px Nunito,sans-serif;color:#FFD54A}.rf-lt em{margin-left:auto;font:italic 900 22px/1 "Barlow Condensed",sans-serif;color:#fff}' +
+    '.rf-du{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rf-du span{font:800 12.5px Nunito,sans-serif;color:#A99FC8;background:rgba(255,255,255,.06);border-radius:8px;padding:3px 8px;white-space:nowrap}.rf-du b{color:#fff}.rf-du .on{color:#fff;background:rgba(245,158,11,.22)}.rf-area .rf-du .on{background:rgba(192,132,252,.2)}' +
+    'html[data-modo="claro"] .rf-du span{background:#fff;color:#3D4F4A;box-shadow:inset 0 0 0 1px #E2E4E8}html[data-modo="claro"] .rf-du b{color:#13322C}html[data-modo="claro"] .rf-du .on{background:#FFF3C4;color:#13322C}html[data-modo="claro"] .rf-area .rf-du .on{background:#EBDDF8}' +
     '.rf-ln .rf-bar{margin:14px 14px 32px 0}.rf-total .rf-bar>i{background:linear-gradient(90deg,#F59E0B,#FFD54A)}.rf-area .rf-lt b{color:#C084FC}' +
     'html[data-modo="claro"] .rf-lt{color:#3D4F4A}html[data-modo="claro"] .rf-lt b{color:#8A5A00}html[data-modo="claro"] .rf-area .rf-lt b{color:#7B3FBF}html[data-modo="claro"] .rf-lt em{color:#13322C}html[data-modo="claro"] .rf-total .rf-bar>i{background:#FFCD00}html[data-modo="claro"] .rf-ul b{color:#13322C}.rf-ul b{color:#fff}' +
     '.rf-code{display:flex;gap:10px;margin-top:12px}.rf-code b{flex:1;white-space:nowrap;background:#0D0A1C;border:2px dashed #8A36E0;border-radius:12px;padding:8px;text-align:center;font:900 22px Nunito,sans-serif;letter-spacing:3px;color:#fff}' +
@@ -168,7 +173,7 @@
     '.rf-franja{margin-bottom:16px;display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#2A1650,#151127);border:2px solid #8A36E0;border-bottom-width:5px;text-align:left}' +
     '.rf-franja .rf-big{font-size:52px}.rf-franja .rf-t{font-size:24px}.rf-fx{flex:1;min-width:0}.rf-fx .rf-dim{margin-top:4px}' +
     '.rf-tengo{display:block;margin:-8px 0 16px;text-align:right;color:#C084FC;font:800 13px Nunito,sans-serif;text-decoration:none}.rf-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#14532D;color:#fff;font:800 14px Nunito,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}' +
-    '@media (max-width:380px){.rf-lt{flex-wrap:nowrap;gap:7px;font-size:12px;white-space:nowrap}.rf-lt b{font-size:14px}.rf-ln .rf-m span{font-size:12px}}' +
+    '@media (max-width:600px){.rf-du span{flex:1;text-align:center;font-size:12px;padding:4px 2px}.rf-du b{display:block;font-size:13.5px}}@media (max-width:380px){.rf-lt b{font-size:14.5px}.rf-ln .rf-m span{font-size:12px}}' +
     '@media (max-width:600px){.rf-big{font-size:44px}.rf-t{font-size:21px}.rf-top{gap:10px}.rf-code b{font-size:19px;letter-spacing:2px}.rf-bar{margin:18px 22px 30px 14px}}' +
     '@media (max-width:820px){.rf-grid{grid-template-columns:1fr}.rf-franja{flex-wrap:wrap;gap:10px 14px;padding:14px 16px}.rf-franja .rf-big{font-size:44px}.rf-franja .rf-t{font-size:21px}.rf-fx{flex:1 1 calc(100% - 80px)}.rf-bar2{max-width:none}.rf-franja .rf-btn{flex:1 1 40%;min-height:44px;font-size:13px;padding:0 6px;white-space:nowrap}.rf-tengo{text-align:center;margin-top:-6px}}' +
     /* Modo claro (paleta oficial): campaña en morado #9B4FD9, textos verde noche; el oscuro no cambia */

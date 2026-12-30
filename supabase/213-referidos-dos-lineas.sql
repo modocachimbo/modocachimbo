@@ -4,16 +4,22 @@
 -- este archivo → Run. Se puede volver a correr sin problema.
 -- Va después de 191–194 y 208.
 --   · Cada amigo suma días de Leyenda al toque, sin esperar a juntar 5:
---       Leyenda  +6 (1 semana: +3) → 5 amigos = 30 días
---       Amatista +2 (1 semana: +1) → 5 amigos = 10 días
+--       Leyenda : mensual +6 (5 amigos = 30 días) · 2 semanas +3 · 1 semana +2
+--       Amatista: mensual +2 (5 amigos = 10 días) · 2 semanas +1 · 1 semana +1
+--     (3 meses da lo mismo que el mensual)
+--   · El amigo gana días extra según su plan: mensual +3 · 2 semanas +2 · 1 semana +1.
 --   · Cada línea tiene su propio tope (referidos_ajustes.maximo = 5) por ciclo.
 --   · Los días de regalo se suman al final de cualquier Leyenda vigente
 --     (antes corrían a la vez que el plan comprado) y ya no traen Descargas PDF.
---   · Los días ya entregados no se tocan. La columna premios queda sin uso.
+--   · Los días ya entregados no se tocan. Las columnas premios y dias_amigo quedan sin uso.
 -- =========================================================
 
 alter table public.referidos_ajustes add column if not exists por_plan jsonb not null
-  default '{"total":{"dias":6,"semana":3},"area":{"dias":2,"semana":1}}';
+  default '{"total":{"dias":6,"quince":3,"semana":2},"area":{"dias":2,"quince":1,"semana":1},"amigo":{"dias":3,"quince":2,"semana":1}}';
+-- Por si ya se corrió la primera versión de este archivo (no tenía 'amigo')
+alter table public.referidos_ajustes alter column por_plan
+  set default '{"total":{"dias":6,"quince":3,"semana":2},"area":{"dias":2,"quince":1,"semana":1},"amigo":{"dias":3,"quince":2,"semana":1}}';
+update public.referidos_ajustes set por_plan = default where not por_plan ? 'amigo';
 
 -- Suma días de Leyenda desde que le vence la que tenga (comprada, de regalo o por código)
 create or replace function public.referido_dar_leyenda(p_usuario uuid, p_dias integer, p_nota text)
@@ -33,7 +39,7 @@ revoke all on function public.referido_dar_leyenda(uuid, integer, text) from pub
 -- Al aprobar / rechazar un pago de plan
 create or replace function public.referido_por_pago()
 returns trigger language plpgsql security definer set search_path = '' as $$
-declare rf public.referidos; aj public.referidos_ajustes; n integer; d integer; acc bigint; quien text;
+declare rf public.referidos; aj public.referidos_ajustes; n integer; d integer; e integer; dur text; acc bigint; quien text;
 begin
   if new.plan is null or new.plan not in ('area','total') then return new; end if;
   select * into rf from public.referidos where invitado = new.usuario for update;
@@ -52,16 +58,18 @@ begin
     n := n + 1;
     select coalesce(nullif(trim(p.apodo), ''), nullif(trim(p.nombre), '')) into quien from public.perfiles p where p.id = new.usuario;
     quien := coalesce(quien, 'un amigo');
-    d := coalesce((aj.por_plan -> new.plan ->> case when new.dias <= 7 then 'semana' else 'dias' end)::integer, 0);
+    dur := case when new.dias <= 7 then 'semana' when new.dias <= 14 then 'quince' else 'dias' end;   -- dias = mensual o 3 meses
+    d := coalesce((aj.por_plan -> new.plan ->> dur)::integer, 0);
+    e := coalesce((aj.por_plan -> 'amigo' ->> dur)::integer, 0);
     if d > 0 then
       acc := public.referido_dar_leyenda(rf.anfitrion, d, 'Invita a 5 · ' || case new.plan when 'total' then 'Leyenda ' else 'Amatista ' end || n || ' (' || quien || ')');
     end if;
     -- Días extra del amigo: si el plan ya está activo van aquí; si espera en el Correo, los suma yape_plan_activar (205)
-    if aj.dias_amigo > 0 and new.acceso is not null then
-      update public.accesos_id set vence = to_char(vence::date + aj.dias_amigo, 'YYYY-MM-DD') where id = new.acceso and quitado is null;
+    if e > 0 and new.acceso is not null then
+      update public.accesos_id set vence = to_char(vence::date + e, 'YYYY-MM-DD') where id = new.acceso and quitado is null;
     end if;
     update public.referidos set estado = 'valido', ciclo = aj.ciclo, recarga = new.id, plan = new.plan, validado = now(),
-           acc_anf = acc, dias_anf = d, dias_inv = aj.dias_amigo where invitado = rf.invitado;
+           acc_anf = acc, dias_anf = d, dias_inv = e where invitado = rf.invitado;
 
   -- Rechazado después: se anula y se quitan los días del anfitrión (el plan del amigo ya lo quita 146)
   elsif new.estado = 'rechazada' and old.estado is distinct from 'rechazada' and rf.recarga = new.id and rf.estado in ('valido','tope') then
@@ -71,6 +79,27 @@ begin
   return new;
 end $$;
 
+-- Usar un código: igual que 193, con el texto nuevo
+create or replace function public.referido_usar(p_codigo text)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare yo uuid := auth.uid(); anf uuid; aj public.referidos_ajustes; nacio timestamptz;
+begin
+  if yo is null then raise exception 'Inicia sesión'; end if;
+  select * into aj from public.referidos_ajustes where id = 1;
+  if not coalesce(aj.activo, false) then return jsonb_build_object('ok', false, 'msg', 'Invitaciones pausadas'); end if;
+  anf := public.referido_usuario(p_codigo);
+  if anf is null then return jsonb_build_object('ok', false, 'msg', 'Ese código no existe'); end if;
+  if anf = yo then return jsonb_build_object('ok', false, 'msg', 'No puedes usar tu propio código'); end if;
+  if exists (select 1 from public.referidos where invitado = yo) then return jsonb_build_object('ok', false, 'msg', 'Ya usaste un código'); end if;
+  if exists (select 1 from public.referidos where invitado = anf and anfitrion = yo) then return jsonb_build_object('ok', false, 'msg', 'No pueden invitarse entre los dos'); end if;
+  if exists (select 1 from public.yape_recargas r where r.usuario = yo and r.plan in ('area','total') and r.estado = 'aprobada') then
+    return jsonb_build_object('ok', false, 'msg', 'Solo vale si nunca pagaste un plan'); end if;
+  insert into public.referidos (invitado, anfitrion) values (yo, anf);
+  return jsonb_build_object('ok', true, 'msg', 'Código guardado: ganas hasta +' || coalesce(aj.por_plan -> 'amigo' ->> 'dias', '3') || ' días extra en tu primer plan');
+end $$;
+revoke all on function public.referido_usar(text) from public, anon;
+grant execute on function public.referido_usar(text) to authenticated;
+
 -- Lo que ve el alumno: igual que 193 + 'lineas' y los días que dio cada amigo
 create or replace function public.referidos_mio()
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
@@ -79,12 +108,12 @@ begin
   if yo is null then return null; end if;
   select * into aj from public.referidos_ajustes where id = 1;
   select jsonb_object_agg(x.id, jsonb_build_object('max', aj.maximo,
-      'dias', coalesce((aj.por_plan -> x.id ->> 'dias')::integer, 0), 'semana', coalesce((aj.por_plan -> x.id ->> 'semana')::integer, 0),
+      'dias', coalesce((aj.por_plan -> x.id ->> 'dias')::integer, 0), 'quince', coalesce((aj.por_plan -> x.id ->> 'quince')::integer, 0), 'semana', coalesce((aj.por_plan -> x.id ->> 'semana')::integer, 0),
       'van', (select count(*) from public.referidos r where r.anfitrion = yo and r.ciclo = aj.ciclo and r.estado = 'valido' and r.plan = x.id),
       'gano', (select coalesce(sum(r.dias_anf), 0) from public.referidos r where r.anfitrion = yo and r.ciclo = aj.ciclo and r.estado = 'valido' and r.plan = x.id)))
     into lin from (values ('total'), ('area')) x(id);
   return jsonb_build_object(
-    'activo', aj.activo, 'ciclo', aj.ciclo, 'maximo', aj.maximo, 'premios', aj.premios, 'dias_amigo', aj.dias_amigo, 'lineas', lin,
+    'activo', aj.activo, 'ciclo', aj.ciclo, 'maximo', aj.maximo, 'premios', aj.premios, 'dias_amigo', aj.por_plan -> 'amigo' -> 'dias', 'extra', aj.por_plan -> 'amigo', 'lineas', lin,
     'codigo', 'MC-' || public.jugador_codigo(yo),
     'me_invito', (select 'MC-' || public.jugador_codigo(r.anfitrion) from public.referidos r where r.invitado = yo),
     'pague', exists (select 1 from public.yape_recargas r where r.usuario = yo and r.plan in ('area','total') and r.estado = 'aprobada'),

@@ -69,6 +69,7 @@ const REF = { datos: null, filtro: 'todos', buscar: '', anular: null, ocupado: f
 
 const REF_EST = { valido: 'Válido', pendiente: 'Pendiente de pago', anulado: 'Anulado', tope: 'Pasó el tope' };
 const REF_PLAN = { area: 'Amatista', total: 'Leyenda' };
+function refDur(p) { return p ? `+${p.dias} · +${p.quince} · +${p.semana}` : '—'; }
 function refFecha(s) { return s ? new Date(s).toLocaleDateString('es-PE', { day: 'numeric', month: 'short' }) : ''; }
 
 async function cargarReferidos() {
@@ -148,7 +149,7 @@ function pintarReferidos() {
         <div><label for="refMax">Tope por línea</label><input class="inp" id="refMax" type="number" min="1" max="20" value="${aj.maximo || 5}"></div>
         <button class="btn-main" type="button" id="refGuardar">Guardar</button><span class="inf-res" id="refRes"></span>
       </div>
-      <p class="hint" style="margin:10px 0 0">Al cambiar el ciclo, todos empiezan de nuevo en 0/${aj.maximo || 5}. ${aj.por_plan ? `Por cada amigo: Leyenda +${aj.por_plan.total.dias} días (1 semana: +${aj.por_plan.total.semana}) y Amatista +${aj.por_plan.area.dias} días (1 semana: +${aj.por_plan.area.semana}). El tope es por línea: ${aj.maximo || 5} con Leyenda y ${aj.maximo || 5} con Amatista` : 'Falta correr <b>supabase/213-referidos-dos-lineas.sql</b>: aún se dan los premios de antes (1 amigo +3 días, 3 amigos +1 semana, 5 amigos +2 semanas)'}; el amigo gana +${aj.dias_amigo || 3} días.</p>
+      <p class="hint" style="margin:10px 0 0">Al cambiar el ciclo, todos empiezan de nuevo en 0/${aj.maximo || 5}. ${aj.por_plan ? `Días por cada amigo (mensual · 2 semanas · 1 semana): Leyenda ${refDur(aj.por_plan.total)}, Amatista ${refDur(aj.por_plan.area)}. El tope es por línea: ${aj.maximo || 5} con Leyenda y ${aj.maximo || 5} con Amatista` : 'Falta correr <b>supabase/213-referidos-dos-lineas.sql</b>: aún se dan los premios de antes (1 amigo +3 días, 3 amigos +1 semana, 5 amigos +2 semanas)'}; el amigo gana ${aj.por_plan ? refDur(aj.por_plan.amigo) : '+' + (aj.dias_amigo || 3)} días.</p>
     </div>
     <div class="agp-form">
       <h3>Alumnos que invitaron <span class="inf-tag">${grupos.length}</span></h3>
