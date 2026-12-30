@@ -52,8 +52,9 @@
 
   LAM.kirchhoff = function (N, _h, k) {
     const w = 200, h = 150, fo = ['#141B3E', '#141B3E'][k]; let s = panel(w, h, fo) + malla(w, h, 20);
-    if (k === 0) s += cable('M10 76H100L176 30M100 76L176 122') + [0, .4, .8, 1.2].map(b => K.meFl('M10 76H100L176 30', C(0, 0, 5, AM, st(OS, 1.4)), 1.6, b)).join('') + [.2, 1].map(b => K.meFl('M10 76H100L176 122', C(0, 0, 5, AM, st(OS, 1.4)), 1.6, b)).join('') + C(100, 76, 10, '#fff', st(OS, 2.6)) + M(48, 60, 'I_1 = 6 A', 14, AM) + M(118, 34, '4 A', 15, VE) + M(118, 128, '2 A', 15, '#FF9AC4');
-    else s += cable('M30 28H170V122H30Z') + res(100, 28, VE, 0, fo) + res(170, 75, NA, 1, fo) + bat(30, 75, 1, fo) + bat(100, 122, 0, fo) + gira(D('M100 52A24 24 0 1 1 78 66', 0, AM, 4) + D('M70 60L78 66L81 56', 0, AM, 4), 100, 76, 5) + M(100, 82, 'I', 18, AM) + M(56, 80, 'ε_1', 14) + M(128, 112, 'ε_2', 14) + M(100, 14, 'R_1', 13, VE) + M(148, 80, 'R_2', 13, NA);
+    if (k === 0) s += cable('M10 76H100L176 30M100 76L176 122') + [0, .4, .8, 1.2].map(b => K.meFl('M10 76H100L176 30', C(0, 0, 5, AM, st(OS, 1.4)), 1.6, b)).join('') + [.2, 1].map(b => K.meFl('M10 76H100L176 122', C(0, 0, 5, AM, st(OS, 1.4)), 1.6, b)).join('') + C(100, 76, 10, '#fff', st(OS, 2.6)) + M(48, 60, 'I_1 = 6 A', 14, AM) + M(112, 32, 'I_2 = 4 A', 14, VE) + M(112, 130, 'I_3 = 2 A', 14, '#FF9AC4');
+    // las dos baterías empujan a favor del giro (horario): raya larga = polo +
+    else s += cable('M30 28H170V122H30Z') + res(100, 28, VE, 0, fo) + res(170, 75, NA, 1, fo) + bat(30, 75, 1, fo) + G('rotate(180 100 122)', bat(100, 122, 0, fo)) + Array.from({ length: 7 }, (_, i) => K.meFl('M30 68V28H170V122H30V82', C(0, 0, 4.2, AM, st(OS, 1.2)), 6, i * 6 / 7)).join('') + D('M110 57.7A20 20 0 1 1 90 57.7', 0, AM, 4) + D('M98 53L92.6 62.2L87.4 53.2Z', AM) + M(100, 81, 'I', 18, AM) + M(56, 80, 'ε_1', 14) + M(126, 112, 'ε_2', 14) + M(100, 14, 'R_1', 13, VE) + M(148, 80, 'R_2', 13, NA);
     return celda(s, w, h, N[k]);
   };
   LAM.kirchhoff.rejilla = 2;
