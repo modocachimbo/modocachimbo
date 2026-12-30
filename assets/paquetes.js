@@ -9,8 +9,9 @@
    - Los archivos se descubren solos: se lee cada página, script, estilo y
      dato y se guarda lo que piden (src/href, 'assets/…', imágenes de las
      preguntas). Nada que mantener a mano.
-   - localStorage mc_paq: { base:{bytes,t,lab}, packs:{ id:{nombre,tipo,items,pags,bytes,t,ver} } }
-   window.MCPaquetes: soportado, info, tiene, bajar, borrar, borrarTodo, revisar, uso, ocupado
+   - localStorage mc_paq: { base:{bytes,t,lab}, packs:{ id:{nombre,tipo,items,pags,bytes,t,ver,teo,teoN} } }
+     (teo = qué teorías tenía vinculadas el curso al bajarlo; teoN = cuántas)
+   window.MCPaquetes: soportado, info, anotar, tiene, bajar, borrar, borrarTodo, revisar, uso, ocupado
    ========================================================= */
 (function () {
   if (window.MCPaquetes) return;
@@ -56,6 +57,14 @@
       while ((m = re.exec(texto))) l.push([m[1], RAIZ]);
       re = /['"](https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/[^'"]+\.js)['"]/g;
       while ((m = re.exec(texto))) l.push([m[1], RAIZ]);
+      // Láminas de la teoría: las fotos que llevan dentro
+      if (/assets\/laminas\//.test(url)) {
+        re = /assets\/img\/[\w\-\/.]+?\.(?:webp|png|jpe?g|svg)/g;
+        while ((m = re.exec(texto))) l.push([m[0], RAIZ]);
+        // Historia Universal: obras de arte y fotos históricas, obra('gioconda', …) de hu-kit.js
+        re = /\bobra\(\s*['"`]([\w-]+)['"`]/g;
+        while ((m = re.exec(texto))) l.push(['assets/img/historia-universal/obras/' + m[1] + '.webp', RAIZ]);
+      }
     } else if (tipo === 'css') {
       re = /url\(\s*['"]?([^'")]+)['"]?\s*\)/g;
       while ((m = re.exec(texto))) if (/\.(woff2|webp|png|svg|jpe?g)(\?|$)/.test(m[1]) && !/^data:/.test(m[1])) l.push([m[1], url]);
@@ -84,7 +93,9 @@
   // reusar: { cambia: {url:1} } → al actualizar, lo que ya está guardado y no cambió se toma de la caché (no gasta datos)
   function llenar(nombre, fijos, opc, ya, alAvance, esPropio, reusar) {
     var cola = [], vistos = {}, duro = {}, bytes = 0, comun = 0, hechos = 0, i = 0, guardados = [], red = 0;
-    fijos.concat(opc || []).forEach(function (u) { u = abs(u); if (!vistos[u]) { vistos[u] = 1; cola.push(u); } });
+    // Lo común con versión (?v=) y los búhos que ya están en la base no se piden otra vez
+    opc = (opc || []).filter(function (u) { return !(ya && ya[abs(u)] && /\?v=|\.webp$/.test(u)); });
+    fijos.concat(opc).forEach(function (u) { u = abs(u); if (!vistos[u]) { vistos[u] = 1; cola.push(u); } });
     fijos.forEach(function (u) { duro[abs(u)] = 1; });
     return Promise.all([caches.open(nombre), caches.open(PRE + 'base')]).then(function (cs) {
       var c = cs[0], cb = cs[1];
@@ -130,12 +141,13 @@
       });
     }));
   }
-  function firma(urls) { return etiquetas(urls).then(function (l) { return l.join('|'); }); }
 
   var bajando = null;
   window.MCPaquetes = {
     soportado: function () { return !!(window.caches && navigator.serviceWorker && window.fetch && (location.protocol === 'https:' || location.hostname === 'localhost')); },
     info: leer,
+    // Agrega datos a un paquete ya descargado
+    anotar: function (id, d) { var v = leer(); if (!v.packs[id]) return; Object.keys(d).forEach(function (k) { v.packs[id][k] = d[k]; }); guardar(v); },
     // ¿Este simulador del Laboratorio está descargado?
     tiene: function (sim) { var v = leer(); return Object.keys(v.packs).some(function (k) { var p = v.packs[k]; return p.tipo === 'lab' && (p.items || []).indexOf(sim) >= 0; }); },
     uso: function () { var v = leer(), n = v.base ? v.base.bytes : 0; Object.keys(v.packs).forEach(function (k) { n += v.packs[k].bytes || 0; }); return n; },
@@ -179,12 +191,12 @@
         })
         .then(function (rc) {
           var inicio = (p.fijos || []).concat(p.opc || []).map(abs);
-          var pags = rc.archivos.filter(function (u) { return inicio.indexOf(u) >= 0; }).map(rel).sort();
+          var pags = rc.archivos.filter(function (u) { return inicio.indexOf(u) >= 0 && !/\?v=/.test(u); }).map(rel).sort();
           return etiquetas(pags).catch(function () { return []; }).then(function (et) {
             v = leer();
             var vb = v.base && v.base.bytes || 0;
             v.base = { bytes: (vb || base.bytes) + (rc.comun || 0), t: Date.now(), lab: conLab, ver: BASE_VER };
-            v.packs[id] = { bv: BASE_VER, nombre: p.nombre, tipo: p.tipo, items: p.items || [], temas: p.temas || 0, pags: pags, bytes: rc.bytes, t: Date.now(), ver: et.join('|'), et: et, red: rc.red };
+            v.packs[id] = { bv: BASE_VER, nombre: p.nombre, tipo: p.tipo, items: p.items || [], temas: p.temas || 0, teo: p.teo, teoN: p.teoN, pags: pags, bytes: rc.bytes, t: Date.now(), ver: et.join('|'), et: et, red: rc.red };
             guardar(v); bajando = null;
             return v.packs[id];
           });
@@ -212,7 +224,10 @@
     revisar: function (id) {
       var c = leer().packs[id];
       if (!c || !c.ver || !c.pags || navigator.onLine === false) return Promise.resolve(false);
-      return firma(c.pags).then(function (f) { return f !== c.ver; }, function () { return false; });
+      // Las teorías no se revisan una por una: basta su index.json, que lleva la fecha de cada una
+      var et = c.et || c.ver.split('|'), l = [], antes = [];
+      c.pags.forEach(function (u, i) { if (!/\/teoria\/(?!index\.json)/.test(u)) { l.push(u); antes.push(et[i] || ''); } });
+      return etiquetas(l).then(function (a) { return a.join('|') !== antes.join('|'); }, function () { return false; });
     }
   };
 })();

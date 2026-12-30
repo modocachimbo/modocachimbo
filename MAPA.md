@@ -100,7 +100,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/ojo-claves.js — Ojo de claves (Modo estudio)
 - assets/opticheck-omr.js — Motor OMR de OptiCheck (github.com/opticheck16-a11y/opticheck, index.html)
 - assets/pago-medio.js — ¿Con qué pagaste? (Yape · Plin · Otros bancos) · modo claro
-- assets/paquetes.js — Paquetes de descarga (descargas.html)
+- assets/paquetes.js — Paquetes de descarga (descargas.html): cada curso baja también las teorías vinculadas a sus temas (texto, láminas y fotos; teoriaDe() en descargas.html)
 - assets/partida.js — Partida a medias (Repaso y Fijas)
 - assets/pase.js — El sobre del acceso («¡Acceso activado!»)
 - assets/aviso-plan.js — Aviso en el Inicio (1 vez al día) si el plan vence en 3 días o menos; lleva a Tienda → Mis compras
