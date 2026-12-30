@@ -66,24 +66,38 @@
       var t = k < l.van ? 0 : l.gano + (k - l.van) * l.dias;   // lo ganado de verdad (los planes cortos dan menos) + lo que falta si pagan mensual
       h += '<div class="rf-m' + (l.van >= k ? ' ok' : '') + '" style="left:' + (k / l.max * 100) + '%">' + (l.van >= k ? '✓' : k) + '<span' + (k === l.max ? ' class="fin"' : '') + '>' + (!t ? '' : t === 30 ? '1 mes' : dd(t)) + '</span></div>';
     }
-    return '<div class="rf-ln rf-' + id + '"><div class="rf-lt"><b>Si activan ' + NOM[id] + '</b><em>' + l.van + '/' + l.max + '</em></div>' +
+    return '<div class="rf-ln rf-' + id + '"><div class="rf-lt"><b>Si activan ' + NOM[id] + '</b><span>por cada amigo ganas:</span><em>' + l.van + '/' + l.max + '</em></div>' +
       '<div class="rf-du"><span class="on">Mensual <b>+' + dd(l.dias) + '</b></span><span>2 semanas <b>+' + dd(l.quince) + '</b></span><span>1 semana <b>+' + dd(l.semana) + '</b></span></div>' +
       '<div class="rf-bar"><i style="width:' + Math.min(100, l.van / l.max * 100) + '%"></i>' + h + '</div></div>';
   }
   function reglas(d) {
     var a = d.lineas;
-    if (!a) return '<li>Cuenta cuando tu amigo paga su plan (no basta registrarse).</li><li>Vale para amigos que nunca pagaron un plan. Cualquier plan cuenta igual.</li>' +
-      '<li>Si un pago se anula, se quitan los días de ese amigo.</li><li>Máximo ' + d.maximo + ' amigos por ciclo. Los días no se cambian por plata.</li>';
-    return '<li>Cuenta cuando tu amigo paga su primer plan (no basta registrarse).</li>' +
-      '<li>Cada línea avanza sola y los días se suman. Siempre ganas días de <b>Leyenda</b>.</li>' +
-      '<li>Los días de la barra son con plan <b>mensual</b> (el de 3 meses da lo mismo). Los de 2 semanas y 1 semana dan menos.</li>' +
-      (d.extra ? '<li>Tu amigo gana +' + dd(d.extra.dias) + ' extra con el mensual, +' + dd(d.extra.quince) + ' con 2 semanas y +' + dd(d.extra.semana) + ' con 1 semana.</li>' : '') +
-      '<li>Máximo ' + a.total.max + ' amigos con Leyenda y ' + a.area.max + ' con Amatista por ciclo.</li>' +
-      '<li>Si un pago se anula, se quitan los días de ese amigo. Los días no se cambian por plata.</li>';
+    if (!a) return '<div class="rf-c"><div class="rf-t rf-t2">Reglas</div><ul class="rf-ul"><li>Cuenta cuando tu amigo paga su plan (no basta registrarse).</li><li>Vale para amigos que nunca pagaron un plan. Cualquier plan cuenta igual.</li>' +
+      '<li>Si un pago se anula, se quitan los días de ese amigo.</li><li>Máximo ' + d.maximo + ' amigos por ciclo. Los días no se cambian por plata.</li></ul></div>';
+    var t = a.total, z = a.area, x = d.extra || {};
+    function f(n, l) { return '<tr><td>' + n + '</td><td>+' + dd(t[l]) + '</td><td>+' + dd(z[l]) + '</td><td>+' + dd(x[l] || 0) + '</td></tr>'; }
+    return '<div class="rf-c rf-reg"><div class="rf-t rf-t2">Reglas</div><table class="rf-tb"><tr><th>Plan que paga tu amigo</th><th>Leyenda: ganas</th><th>Amatista: ganas</th><th>Tu amigo gana</th></tr>' +
+      f('Mensual o 3 meses', 'dias') + f('2 semanas', 'quince') + f('1 semana', 'semana') + '</table><div class="rf-rg">' +
+      '<div><h4>Cuándo cuenta</h4><ul class="rf-ul">' +
+      '<li>Tu amigo debe usar tu código <b>antes de pagar su primer plan</b>. Después ya no se puede.</li>' +
+      '<li>Ganas los días cuando <b>aprobamos su pago</b>. Solo registrarse no cuenta.</li>' +
+      '<li>Solo cuenta su <b>primer plan</b>. Si luego renueva o cambia de plan, no suma otra vez.</li></ul></div>' +
+      '<div><h4>Cuántos días ganas</h4><ul class="rf-ul">' +
+      '<li>Ganas desde el primer amigo, sin esperar a juntar ' + t.max + '.</li>' +
+      '<li>Ganas <b>' + dd(t.max * t.dias) + '</b> solo si tus ' + t.max + ' amigos pagan <b>Leyenda mensual o de 3 meses</b>. Con ' + z.max + ' en Amatista mensual o de 3 meses ganas ' + dd(z.max * z.dias) + '.</li>' +
+      '<li>Si alguno paga 2 semanas o 1 semana, la barra avanza igual, pero <b>ganas menos días</b>.</li>' +
+      '<li>Máximo ' + t.max + ' amigos con Leyenda y ' + z.max + ' con Amatista por ciclo. Los que pasen de ahí no te dan días.</li></ul></div>' +
+      '<div><h4>Tu premio</h4><ul class="rf-ul">' +
+      '<li>Siempre son días de <b>Leyenda</b> y se suman al final de la Leyenda que ya tengas. No incluyen Descargas PDF ni se cambian por plata.</li>' +
+      '<li>Al empezar otro ciclo las barras vuelven a 0. Los días que ya ganaste no se pierden.</li></ul></div>' +
+      '<div><h4>No cuenta</h4><ul class="rf-ul">' +
+      '<li>Usar tu propio código, invitarse entre los dos o crear cuentas falsas.</li>' +
+      '<li>Si el pago de tu amigo se anula, se quitan los días que ganaste por él.</li></ul></div></div></div>';
   }
   var NOM = { area: 'Amatista', total: 'Leyenda' };
+  var PLAZO = { ciclo: ' 3 meses', mes: ' mensual', quince: ' 2 semanas', semana: ' 1 semana' };
   function fila(x) {
-    var st = x.estado === 'valido' ? '<span class="rf-st ok">✓ ' + (x.dias ? (NOM[x.plan] || 'Plan') + ' · +' + dd(x.dias) : 'Pagó ' + (NOM[x.plan] || 'plan')) + '</span>'
+    var st = x.estado === 'valido' ? '<span class="rf-st ok">✓ ' + (x.dias ? (NOM[x.plan] || 'Plan') + (PLAZO[x.plazo] || '') + ' · +' + dd(x.dias) : 'Pagó ' + (NOM[x.plan] || 'plan')) + '</span>'
       : x.estado === 'pendiente' ? '<span class="rf-st pe">Falta que active su plan</span>'
       : x.estado === 'tope' ? '<span class="rf-st no">Línea llena</span>' : '<span class="rf-st no">Anulado</span>';
     return '<div class="rf-f"><span class="rf-av">' + esc((x.nombre || '?').charAt(0).toUpperCase()) + '</span>' + esc(x.nombre) + st + '</div>';
@@ -96,8 +110,8 @@
     todos = todos.slice().sort(function (a, b) { return (ord[a.estado] || 0) - (ord[b.estado] || 0); });
     var L = d.lineas, inv = todos.slice(0, L ? 6 : d.maximo || 5), resto = todos.length - inv.length;
     el.innerHTML = '<div class="rf-grid">' +
-      '<div class="rf-c rf-gift"><div class="rf-top"><div class="rf-big">' + (L ? '+' + d.dias : d.validos + '/' + d.maximo) + '</div><div><div class="rf-t">' + (L ? 'Invita a 5 y gana 1 mes de Leyenda' : 'Invita a 5 y gana Leyenda') + ' <em class="rf-beta">BETA</em></div>' +
-      '<div class="rf-dim">' + (L ? 'Días ganados · ' : '') + 'Ciclo ' + esc(d.ciclo) + ' · ' + (L ? 'se' : 'tu escuadrón se') + ' reinicia cada ciclo</div></div></div>' + (L ? linea('total', L.total) + linea('area', L.area) :  barra(d) +
+      '<div class="rf-c rf-gift"><div class="rf-top"><div class="rf-big">' + (L ? '+' + d.dias + '<small>' + (d.dias === 1 ? 'día ganado' : 'días ganados') + '</small>' : d.validos + '/' + d.maximo) + '</div><div><div class="rf-t">' + (L ? 'Invita a 5 y gana 1 mes de Leyenda' : 'Invita a 5 y gana Leyenda') + ' <em class="rf-beta">BETA</em></div>' +
+      '<div class="rf-dim">' + (L ? '1 mes = ' + L.total.max + ' amigos con <b>Leyenda mensual o de 3 meses</b> · <span style="white-space:nowrap">Ciclo ' + esc(d.ciclo) + '</span>' : 'Ciclo ' + esc(d.ciclo) + ' · tu escuadrón se reinicia cada ciclo') + '</div></div></div>' + (L ? linea('total', L.total) + linea('area', L.area) :  barra(d) +
       '<div class="rf-dim">' + (d.dias ? 'Ya ganaste <b>' + d.dias + ' días de Leyenda</b>. ' : '') + falta(d) + '</div>') +
       '<div class="rf-code"><b>' + esc(d.codigo) + '</b><button type="button" class="rf-btn rf-lk" data-rf="link">Copiar enlace</button></div>' +
       '<button type="button" class="rf-btn rf-wa" data-rf="wa">Invitar por WhatsApp</button>' +
@@ -108,8 +122,7 @@
         : '<p class="rf-dim">El código de un amigo solo vale si nunca pagaste un plan.</p>') + '</div>' +
       '</div>' +
       '<div class="rf-col"><div class="rf-c"><div class="rf-t rf-t2">Tus invitados</div>' + (inv.length ? inv.map(fila).join('') + (resto > 0 ? '<p class="rf-dim rf-mas">+' + resto + ' más esperando pagar</p>' : '') : '<p class="rf-dim" style="padding:10px 0">Aún no invitas a nadie. ¡Mándale tu enlace a un amigo!</p>') + '</div>' +
-      '<div class="rf-c"><div class="rf-t rf-t2">Reglas</div><ul class="rf-ul">' +
-      reglas(d) + '</ul></div></div></div>';
+      (L ? '</div>' + reglas(d) : reglas(d) + '</div>') + '</div>';
     eventos(el, d);
   }
   function pintarFranja(el, d, ir) {
@@ -156,6 +169,11 @@
     '.rf-m{position:absolute;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#2C2549;border:3px solid #1a1330;display:grid;place-items:center;font:900 13px Nunito,sans-serif;color:#fff}' +
     '.rf-m.ok{background:#22C55E}.rf-m span{position:absolute;top:34px;white-space:nowrap;font:800 13px Nunito,sans-serif;color:#A99FC8}.rf-m span.fin{right:-10px}.rf-m.ok span{color:#86EFAC}' +
     '.rf-ln{margin-top:14px}.rf-lt{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font:800 13.5px Nunito,sans-serif;color:#A99FC8}.rf-lt b{font:900 15.5px Nunito,sans-serif;color:#FFD54A}.rf-lt em{margin-left:auto;font:italic 900 22px/1 "Barlow Condensed",sans-serif;color:#fff}' +
+    '.rf-big small{display:block;font:800 11px/1.2 Nunito,sans-serif;color:#A99FC8;white-space:nowrap;text-align:center}html[data-modo="claro"] .rf-big small{color:#3D4F4A}' +
+    '.rf-reg{grid-column:1/-1}.rf-rg{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}@media (max-width:820px){.rf-rg{grid-template-columns:1fr}}' +
+    '.rf-c h4{margin:11px 0 1px;font:900 13.5px Nunito,sans-serif;color:#C084FC}html[data-modo="claro"] .rf-c h4{color:#7B3FBF}' +
+    '.rf-tb{width:100%;border-collapse:collapse;margin-top:8px;font:800 12.5px/1.25 Nunito,sans-serif;color:#fff}.rf-tb th,.rf-tb td{padding:6px 4px;text-align:center;border-bottom:1px solid #2C2549}.rf-tb th{color:#A99FC8;font-size:11.5px}.rf-tb th:first-child,.rf-tb td:first-child{text-align:left;padding-left:0}.rf-tb td:nth-child(2){color:#FFD54A}.rf-tb td:nth-child(3){color:#C084FC}.rf-tb td:nth-child(4){color:#86EFAC}' +
+    'html[data-modo="claro"] .rf-tb{color:#13322C}html[data-modo="claro"] .rf-tb th,html[data-modo="claro"] .rf-tb td{border-color:#E2E4E8}html[data-modo="claro"] .rf-tb th{color:#3D4F4A}html[data-modo="claro"] .rf-tb td:nth-child(2){color:#8A5A00}html[data-modo="claro"] .rf-tb td:nth-child(3){color:#7B3FBF}html[data-modo="claro"] .rf-tb td:nth-child(4){color:#0F7A1F}' +
     '.rf-du{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rf-du span{font:800 12.5px Nunito,sans-serif;color:#A99FC8;background:rgba(255,255,255,.06);border-radius:8px;padding:3px 8px;white-space:nowrap}.rf-du b{color:#fff}.rf-du .on{color:#fff;background:rgba(245,158,11,.22)}.rf-area .rf-du .on{background:rgba(192,132,252,.2)}' +
     'html[data-modo="claro"] .rf-du span{background:#fff;color:#3D4F4A;box-shadow:inset 0 0 0 1px #E2E4E8}html[data-modo="claro"] .rf-du b{color:#13322C}html[data-modo="claro"] .rf-du .on{background:#FFF3C4;color:#13322C}html[data-modo="claro"] .rf-area .rf-du .on{background:#EBDDF8}' +
     '.rf-ln .rf-bar{margin:14px 14px 32px 0}.rf-total .rf-bar>i{background:linear-gradient(90deg,#F59E0B,#FFD54A)}.rf-area .rf-lt b{color:#C084FC}' +
@@ -173,7 +191,7 @@
     '.rf-franja{margin-bottom:16px;display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#2A1650,#151127);border:2px solid #8A36E0;border-bottom-width:5px;text-align:left}' +
     '.rf-franja .rf-big{font-size:52px}.rf-franja .rf-t{font-size:24px}.rf-fx{flex:1;min-width:0}.rf-fx .rf-dim{margin-top:4px}' +
     '.rf-tengo{display:block;margin:-8px 0 16px;text-align:right;color:#C084FC;font:800 13px Nunito,sans-serif;text-decoration:none}.rf-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#14532D;color:#fff;font:800 14px Nunito,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}' +
-    '@media (max-width:600px){.rf-du span{flex:1;text-align:center;font-size:12px;padding:4px 2px}.rf-du b{display:block;font-size:13.5px}}@media (max-width:380px){.rf-lt b{font-size:14.5px}.rf-ln .rf-m span{font-size:12px}}' +
+    '@media (max-width:600px){.rf-lt span{display:none}.rf-du span{flex:1;text-align:center;font-size:12px;padding:4px 2px}.rf-du b{display:block;font-size:13.5px}}@media (max-width:380px){.rf-st{font-size:11px;padding:4px 6px;white-space:nowrap}.rf-lt b{font-size:14.5px}.rf-ln .rf-m span{font-size:12px}}' +
     '@media (max-width:600px){.rf-big{font-size:44px}.rf-t{font-size:21px}.rf-top{gap:10px}.rf-code b{font-size:19px;letter-spacing:2px}.rf-bar{margin:18px 22px 30px 14px}}' +
     '@media (max-width:820px){.rf-grid{grid-template-columns:1fr}.rf-franja{flex-wrap:wrap;gap:10px 14px;padding:14px 16px}.rf-franja .rf-big{font-size:44px}.rf-franja .rf-t{font-size:21px}.rf-fx{flex:1 1 calc(100% - 80px)}.rf-bar2{max-width:none}.rf-franja .rf-btn{flex:1 1 40%;min-height:44px;font-size:13px;padding:0 6px;white-space:nowrap}.rf-tengo{text-align:center;margin-top:-6px}}' +
     /* Modo claro (paleta oficial): campaña en morado #9B4FD9, textos verde noche; el oscuro no cambia */

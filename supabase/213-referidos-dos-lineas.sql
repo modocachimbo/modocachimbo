@@ -2,7 +2,7 @@
 -- Modo Cachimbo · 213 · «Invita a 5» con dos líneas (Leyenda y Amatista)
 -- Cómo usarlo: Supabase → SQL Editor → New query → pega todo
 -- este archivo → Run. Se puede volver a correr sin problema.
--- Va después de 191–194 y 208.
+-- Va después de 191–194, 205 y 208.
 --   · Cada amigo suma días de Leyenda al toque, sin esperar a juntar 5:
 --       Leyenda : mensual +6 (5 amigos = 30 días) · 2 semanas +3 · 1 semana +2
 --       Amatista: mensual +2 (5 amigos = 10 días) · 2 semanas +1 · 1 semana +1
@@ -50,23 +50,23 @@ begin
   if new.estado = 'aprobada' and old.estado is distinct from 'aprobada' and rf.estado = 'pendiente' and coalesce(aj.activo, false) then
     -- Dos pagos a la vez del mismo anfitrión: de a uno, para no pasar el tope
     perform pg_advisory_xact_lock(hashtext('referido:' || rf.anfitrion::text));
+    dur := case when new.dias <= 7 then 'semana' when new.dias <= 14 then 'quince' else 'dias' end;   -- dias = mensual o 3 meses
+    d := coalesce((aj.por_plan -> new.plan ->> dur)::integer, 0);
+    e := coalesce((aj.por_plan -> 'amigo' ->> dur)::integer, 0);
     select count(*) into n from public.referidos where anfitrion = rf.anfitrion and ciclo = aj.ciclo and estado = 'valido' and plan = new.plan;
+    -- Días extra del amigo (también si la línea de quien lo invitó ya está llena): si el plan ya está activo van aquí; si espera en el Correo, los suma yape_plan_activar (205)
+    if e > 0 and new.acceso is not null then
+      update public.accesos_id set vence = to_char(vence::date + e, 'YYYY-MM-DD') where id = new.acceso and quitado is null;
+    end if;
     if n >= aj.maximo then
-      update public.referidos set estado = 'tope', ciclo = aj.ciclo, recarga = new.id, plan = new.plan, validado = now() where invitado = rf.invitado;
+      update public.referidos set estado = 'tope', ciclo = aj.ciclo, recarga = new.id, plan = new.plan, validado = now(), dias_anf = 0, dias_inv = e where invitado = rf.invitado;
       return new;
     end if;
     n := n + 1;
     select coalesce(nullif(trim(p.apodo), ''), nullif(trim(p.nombre), '')) into quien from public.perfiles p where p.id = new.usuario;
     quien := coalesce(quien, 'un amigo');
-    dur := case when new.dias <= 7 then 'semana' when new.dias <= 14 then 'quince' else 'dias' end;   -- dias = mensual o 3 meses
-    d := coalesce((aj.por_plan -> new.plan ->> dur)::integer, 0);
-    e := coalesce((aj.por_plan -> 'amigo' ->> dur)::integer, 0);
     if d > 0 then
       acc := public.referido_dar_leyenda(rf.anfitrion, d, 'Invita a 5 · ' || case new.plan when 'total' then 'Leyenda ' else 'Amatista ' end || n || ' (' || quien || ')');
-    end if;
-    -- Días extra del amigo: si el plan ya está activo van aquí; si espera en el Correo, los suma yape_plan_activar (205)
-    if e > 0 and new.acceso is not null then
-      update public.accesos_id set vence = to_char(vence::date + e, 'YYYY-MM-DD') where id = new.acceso and quitado is null;
     end if;
     update public.referidos set estado = 'valido', ciclo = aj.ciclo, recarga = new.id, plan = new.plan, validado = now(),
            acc_anf = acc, dias_anf = d, dias_inv = e where invitado = rf.invitado;
@@ -78,6 +78,42 @@ begin
   end if;
   return new;
 end $$;
+
+-- Activar el plan desde el Correo: igual que 205, pero el amigo recibe sus días extra aunque la línea de quien lo invitó esté llena
+create or replace function public.yape_plan_activar(p_id bigint, u uuid)
+returns text language plpgsql volatile security definer set search_path = '' as $$
+declare r public.yape_recargas; hoy date := (now() at time zone 'America/Lima')::date; base date; acc bigint; v_vence text; sem integer; extra integer;
+begin
+  select * into r from public.yape_recargas x where x.id = p_id and x.usuario = u for update;
+  if r.id is null or r.plan is null or r.estado <> 'aprobada' or r.activado is not null or r.acceso is not null then return null; end if;
+  -- Si ya tenía ese plan, se suma desde que le vence
+  select greatest(hoy, coalesce(max(a.vence)::date, hoy)) into base from public.accesos_id a
+   where a.usuario = r.usuario and a.producto = r.producto and a.quitado is null and a.vence is not null
+     and a.id is distinct from r.prueba and a.vence >= to_char(hoy, 'YYYY-MM-DD');
+  -- «Invita a 5» (191): los días extra del amigo, que antes se sumaban al aprobar
+  select coalesce(max(f.dias_inv), 0) into extra from public.referidos f
+   where f.invitado = r.usuario and f.recarga = r.id and f.estado in ('valido', 'tope');
+  v_vence := to_char(coalesce(base, hoy) + r.dias + coalesce(extra, 0), 'YYYY-MM-DD');
+  if r.prueba is not null then
+    update public.accesos_id set vence = v_vence, nota = left('Yape S/ ' || public.yape_sol(r.monto) || ' · ' || r.detalle, 120), visto = false, limite_dia = r.limite
+     where id = r.prueba and quitado is null returning id into acc;
+  end if;
+  if acc is null then
+    insert into public.accesos_id (usuario, producto, vence, nota, limite_dia)
+    values (r.usuario, r.producto, v_vence, left('Yape S/ ' || public.yape_sol(r.monto) || ' · ' || r.detalle, 120), r.limite)
+    returning id into acc;
+  end if;
+  -- Regalo: vidas ilimitadas por N semanas (Panel → Planes y precios)
+  sem := case when r.plan in ('area', 'total') then public.plan_vidas_semanas(r.plan) else 0 end;
+  if sem > 0 then
+    perform public.cz_estado(r.usuario);
+    update public.corazones set infinito_hasta = greatest(coalesce(infinito_hasta, now()), now()) + sem * interval '7 days', actualizado = now()
+     where usuario = r.usuario;
+  end if;
+  update public.yape_recargas set acceso = acc, activado = now(), vidas = case when sem > 0 then sem else vidas end where id = p_id;
+  return v_vence;
+end $$;
+revoke all on function public.yape_plan_activar(bigint, uuid) from public, anon, authenticated;
 
 -- Usar un código: igual que 193, con el texto nuevo
 create or replace function public.referido_usar(p_codigo text)
@@ -123,7 +159,8 @@ begin
     'dias', (select coalesce(sum(r.dias_anf), 0) from public.referidos r where r.anfitrion = yo and r.ciclo = aj.ciclo and r.estado = 'valido'),
     'invitados', coalesce((select jsonb_agg(jsonb_build_object(
         'nombre', coalesce(nullif(trim(p.apodo), ''), nullif(split_part(trim(p.nombre), ' ', 1), ''), 'Alumno'),
-        'estado', r.estado, 'plan', r.plan, 'dias', r.dias_anf) order by r.creado desc)
+        'estado', r.estado, 'plan', r.plan, 'dias', r.dias_anf,
+        'plazo', (select case when y.dias <= 7 then 'semana' when y.dias <= 14 then 'quince' when y.dias <= 31 then 'mes' else 'ciclo' end from public.yape_recargas y where y.id = r.recarga)) order by r.creado desc)
       from public.referidos r left join public.perfiles p on p.id = r.invitado
       where r.anfitrion = yo and (r.estado = 'pendiente' or r.ciclo = aj.ciclo)), '[]'::jsonb));
 end $$;
