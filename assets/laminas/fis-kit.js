@@ -38,6 +38,8 @@
   // ---- escenario
   const panel = (w, h, a, b) => { const id = 'fk' + (a || '').slice(1) + (b || '').slice(1); return `<defs><linearGradient id="${id}" x2="0" y2="1"><stop offset="0" stop-color="${a || '#22295C'}"/><stop offset="1" stop-color="${b || '#12142E'}"/></linearGradient></defs>` + R(0, 0, w, h, 0, `url(#${id})`); };
   const malla = (w, h, p, c) => { let d = ''; for (let x = p; x < w; x += p) d += `M${x} 0V${h}`; for (let y = p; y < h; y += p) d += `M0 ${y}H${w}`; return D(d, 0, c || '#FFFFFF', .7, ' opacity=".09"'); };
+  // fondo igual al de Matemática (mat-kit): azul noche liso con cuadrícula suave; q = false lo deja sin cuadrícula
+  const pizarra = (w, h, q) => { let d = ''; for (let x = 20; x < w; x += 20) d += `M${x} 0V${h}`; for (let y = 20; y < h; y += 20) d += `M0 ${y}H${w}`; return R(0, 0, w, h, 0, '#141B3E') + (q === false ? '' : D(d, 0, 'rgba(150,180,255,.12)', 1)); };
   const suelo = (x, x2, y, c) => { let d = ''; for (let k = x + 6; k < x2; k += 11) d += `M${k} ${y + 2}l-7 8`; return D(d, 0, c || '#7E8AB8', 1.6) + D(`M${x} ${y}H${x2}`, 0, c || '#C9D3F5', 3); };
   const pasto = (w, y, h) => D(`M0 ${y}H${w}V${h}H0Z`, '#2E7A34') + D(`M0 ${y}H${w}`, 0, '#7BE03A', 3) + D(Array.from({ length: Math.floor(w / 16) }, (_, i) => `M${8 + i * 16} ${y + 8 + i % 3 * 5}l3 -5l3 5`).join(''), 0, '#1C5A24', 1.6);
   const techo = (x, x2, y) => { let d = ''; for (let k = x + 4; k < x2; k += 11) d += `M${k} ${y - 2}l7 -8`; return D(d, 0, '#7E8AB8', 1.6) + D(`M${x} ${y}H${x2}`, 0, '#C9D3F5', 3); };
@@ -74,7 +76,7 @@
   // ---- salidas: hoja(440 de ancho) para láminas enteras y celda(ancho libre) para rejillas
   const hoja = (h, alto, t) => B.recorta(svg(defs() + h, alto, t || ''));
   const celda = (h, w, alto, t) => B.meCel(defs() + h, w, alto, t);
-  const K = Object.assign({}, B, { OS, AZ, RO, AM, VE, NA, MO, RJ, BL, GR, st, f1, M, V, pil, F, cota, raya, arco, panel, malla, suelo, pasto, techo, tono, bola, bloque, llanta, auto, gente, muelle, polea, cuerda, mueve, gira, varia, late, ejes, hoja, celda });
+  const K = Object.assign({}, B, { OS, AZ, RO, AM, VE, NA, MO, RJ, BL, GR, st, f1, M, V, pil, F, cota, raya, arco, panel, malla, pizarra, suelo, pasto, techo, tono, bola, bloque, llanta, auto, gente, muelle, polea, cuerda, mueve, gira, varia, late, ejes, hoja, celda });
   window.MCFis = K;
   const cola = window.MCFisCola || [];
   window.MCFisCola = { push: f => f(K) };
