@@ -756,7 +756,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 <script src="assets/mc-config.js"></script>
 <script src="assets/auth.js?v=5"></script>
 <script src="assets/pregunta.js"></script>
-<script src="assets/teoria.js?v=197"></script>
+<script src="assets/teoria.js?v=198"></script>
 <script src="assets/teoria-laminas.js?v=70"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
@@ -768,7 +768,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
 (function () {
   var q = new URLSearchParams(location.search);
   var CURSO = (q.get('curso') || '').replace(/[^a-z0-9-]/g, '');
-  function conFQ() { return /^(quimica|anatomia|geografia|economia|ciudadania|psicologia|filosofia|historia-peru|historia-universal|algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO); }   // fórmulas en formato .fq: Química, Anatomía, Ciencias Sociales y Matemática
+  function conFQ() { return /^(quimica|fisica|anatomia|geografia|economia|ciudadania|psicologia|filosofia|historia-peru|historia-universal|algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO); }   // fórmulas en formato .fq: Química, Física, Anatomía, Ciencias Sociales y Matemática
   var COD = (q.get('c') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   var BORRADOR = q.get('borrador') === '1';
   var VOLVER = q.get('volver') || '';
@@ -1651,7 +1651,7 @@ html[data-modo="claro"] .fin-b .cta.o{background:#F3F4F6;color:#13322C;border-co
     if (h[0] === 'p') H = parte(Math.max(0, Math.min(P.length - 1, +h[1] || 0)));
     else if (h[0] === 'fin') H = fin();
     else { var a0 = av(); H = parte(a0.fin ? 0 : Math.min(P.length - 1, a0.vista || 0)); }
-    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + (CURSO === 'quimica' ? ' qm' : '') + (/^(geografia|economia)$/.test(CURSO) ? ' gg' : '') + (/^(algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO) ? ' mt' : '') + '">' + H + '</div>';
+    app.innerHTML = '<div class="vista' + (AJUSTA.test(CURSO) ? ' fit' : '') + (/^(quimica|fisica)$/.test(CURSO) ? ' qm' : '') + (/^(geografia|economia)$/.test(CURSO) ? ' gg' : '') + (/^(algebra|aritmetica|geometria|trigonometria|estadistica)$/.test(CURSO) ? ' mt' : '') + '">' + H + '</div>';
     document.body.classList.toggle('en-fin', h[0] === 'fin');   // el final entra en una sola pantalla
     window.scrollTo(0, 0);
     katex(app); avisarVista();
