@@ -199,6 +199,8 @@
       '.mcb-tx{font:500 19px/1.6 ' + N + ';color:#E6E1F2;overflow-wrap:anywhere}' +
       '.mcb-tx p{margin:0 0 14px}.mcb-tx a{color:#7FD7FF;font-weight:800}' +
       '.mcb-ir{display:inline-flex;margin:6px 0 10px;padding:12px 20px;border-radius:10px;background:#2A2346;color:#fff;text-decoration:none;font:900 16px/1 ' + N + '}' +
+      '.mcb-img{display:block;margin:0 0 16px}.mcb-img img{display:block;max-width:100%;max-height:min(62vh,520px);min-height:40px;border-radius:12px;background:rgba(120,110,150,.15)}' +
+      '@media (max-width:699px){.mcb-img{margin-right:-24px}.mcb-img img{width:100%;max-height:none}}' +
       '.mcb-vip{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px;padding:14px;border-radius:14px;background:rgba(37,211,102,.12);border:1.5px solid rgba(37,211,102,.5)}' +
       '.mcb-vip>div{flex:1 1 170px;min-width:0}.mcb-vip b{display:block;font:900 17px/1.2 ' + N + '}.mcb-vip span{display:block;margin-top:3px;font:700 13px/1.4 ' + N + ';opacity:.85}' +
       '.mcb-vip a{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;background:#25D366;color:#06260f;text-decoration:none;font:900 16px/1 ' + N + ';box-shadow:0 4px 0 #149447}' +
@@ -526,11 +528,18 @@
       '<div class="mcb-carta"><span class="mcb-clip">' + I_CLIP + '</span><span class="mcb-marca" aria-hidden="true">MODO CACHIMBO</span><span class="mcb-marca dos" aria-hidden="true">MODO CACHIMBO</span>' +
       '<div class="mcb-papel"><h2>' + esc(m.titulo) + '</h2>' +
       '<div class="mcb-de">De: <b>' + esc(m.de || 'Modo Cachimbo') + '</b> · ' + hace(m.creado) + (pend ? (esPlan(m) ? ' · <span class="mcb-vence">Tus días empiezan a contar cuando lo actives</span>' : ' · <span class="mcb-vence' + (quedan(m) <= 3 ? ' ya' : '') + '">' + venceTxt(m) + ': reclámalo antes o lo pierdes</span>') : '') + '</div>' +
-      '<div class="mcb-tx">' + (texto(m.cuerpo) || (m.clase === 'regalo' ? '<p>¡El equipo de Modo Cachimbo te mandó un regalo!</p>' : (t.length ? '<p>Tienes una recompensa por obtener.</p>' : ''))) + '</div>' +
-      (m.enlace ? '<a class="mcb-ir" href="' + esc(m.enlace) + '"' + (/^https?:/.test(m.enlace) && m.enlace.indexOf(location.origin) !== 0 ? ' target="_blank" rel="noopener"' : '') + '>Ir ahora ›</a>' : '') +
+      imagen(m) + '<div class="mcb-tx">' + (texto(m.cuerpo) || (m.imagen && !t.length ? ' ' : '') || (m.clase === 'regalo' ? '<p>¡El equipo de Modo Cachimbo te mandó un regalo!</p>' : (t.length ? '<p>Tienes una recompensa por obtener.</p>' : ''))) + '</div>' +
+      (m.enlace ? '<a class="mcb-ir" href="' + esc(m.enlace) + '"' + fuera(m.enlace) + '>Ir ahora ›</a>' : '') +
       '</div>' + fichas + grupoVip(m) + '</div>';
     v.scrollTop = 0;
   }
+  // Imagen del mensaje (Panel → Correo; supabase/219); si trae enlace, tocarla lo abre
+  function imagen(m) {
+    if (!/^https:\/\/[^\s"<>]+$/.test(m.imagen || '')) return '';
+    var i = '<img src="' + esc(m.imagen) + '" alt="' + esc(m.titulo) + '" decoding="async" onerror="this.parentNode.remove()">';
+    return m.enlace ? '<a class="mcb-img" href="' + esc(m.enlace) + '"' + fuera(m.enlace) + '>' + i + '</a>' : '<div class="mcb-img">' + i + '</div>';
+  }
+  function fuera(u) { return /^https?:/.test(u) && u.indexOf(location.origin) !== 0 ? ' target="_blank" rel="noopener"' : ''; }
   // Grupo VIP de WhatsApp del ciclo en que compró su plan (Panel → Planes; supabase/218)
   function grupoVip(m) {
     var g = m.grupo;
