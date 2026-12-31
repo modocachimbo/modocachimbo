@@ -680,7 +680,7 @@
       if (x.pausa) d = Math.max(0, d);
       var cuando = x.pausa ? 'Tus días están en pausa: no se gastan' : d === null ? 'Sin vencimiento' : 'Vence el ' + +p[2] + ' ' + MESC[p[1] - 1] + ' ' + p[0];
       var tot = x.t[4] === 'descarga' ? 30 : (d > 14 ? 30 : 14);   // barra: mes (30) o 2 semanas (14)
-      h += '<div class="mp' + (pr ? ' pronto' : '') + '" style="--c:' + (pr ? '#FF9600' : x.t[3]) + '"><span class="mp-i">' + MP_ICO + '</span><span class="mp-t"><small>' + esc(x.t[1]) + ' · Activo</small><b>' + esc(nom) + '</b><span>' + cuando + '</span>' +
+      h += '<div class="mp' + (pr ? ' pronto' : '') + '" style="--c:' + (pr ? '#FF9600' : x.t[3]) + '"><span class="mp-i">' + MP_ICO + '</span><span class="mp-t"><small>' + esc(x.t[1]) + (x.pausa ? ' · En pausa' : ' · Activo') + '</small><b>' + esc(nom) + '</b><span>' + cuando + '</span>' +
         (d !== null ? '<div class="mp-bar"><i style="width:' + Math.max(4, Math.min(100, d / tot * 100)) + '%"></i></div>' : '') + '</span>' +
         '<span class="mp-d">' + (d === null ? '<b>∞</b>' : d === 0 && !x.pausa ? '<b>Hoy</b><small>último día</small>' : '<b>' + d + '</b><small>' + (d === 1 ? 'día' : 'días') + ' quedan</small>') + '</span></div>';
       if (pr && !av) av = '<div class="mp-av" role="alert">' + MP_ALE + '<p><b>' + (d === 0 ? '¡Tu plan vence hoy!' : d === 1 ? '¡Tu plan vence mañana!' : '¡Tu plan vence en ' + d + ' días!') + '</b> Renueva tu suscripción ' + esc(nom) + ' para no perder tu acceso.</p>' +
