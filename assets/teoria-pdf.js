@@ -98,12 +98,12 @@
       '.port .pas{position:absolute;left:58px;top:452px;display:grid;gap:10px;justify-items:start}.port .pas b{font:1000 23px Nunito;color:#1B2A4A;background:#FFCD00;border-radius:11px;padding:6px 16px}.port .pas span{font:900 19px Nunito;color:#fff}' +
       '.port .bu{position:absolute;right:44px;top:276px;height:372px;width:auto}' +
       '.port .temas{position:absolute;left:44px;right:44px;top:664px;display:grid;gap:26px;text-align:left}.port .temas b{display:block;font:1000 22px Nunito;color:var(--tc);border-bottom:3px solid var(--tc);padding-bottom:4px;margin-bottom:10px}' +
-      '.port ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.port ol.dos{grid-template-columns:1fr 1fr;gap:9px 26px}.port li{display:flex;gap:10px;align-items:center;font:900 15.5px/1.15 Nunito;color:#1B2A4A}.port li i{flex:none;width:27px;height:27px;border-radius:8px;background:var(--tc);color:#fff;display:grid;place-items:center;font:1000 14.5px Nunito}.port .temas.t3 li{font-size:13px}.port .temas.uno li{font-size:18px}' +
+      '.port ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.port ol.dos{grid-template-columns:1fr 1fr;gap:9px 26px}.port li{display:flex;gap:10px;align-items:center;font:900 15.5px/1.15 Nunito;color:#1B2A4A}.port li i{flex:none;width:27px;height:27px;border-radius:8px;background:var(--tc);color:#fff;display:grid;place-items:center;font:1000 14.5px Nunito}.port .temas.t3 li{font-size:13px}.port .temas.uno li{font-size:18px}.port ol.dos.tres{grid-template-columns:repeat(3,1fr);gap:9px 14px}.port .temas.uno .tres li{font-size:14px;gap:8px}' +
       '.port .fr{position:absolute;left:26px;right:26px;bottom:26px;height:138px;border:2.5px solid var(--ca);border-radius:24px;display:flex;align-items:center;gap:18px;padding:0 14px 0 26px}.port .fr p{flex:1;margin:0;display:flex;gap:8px;font:900 18px Nunito;color:#1B2A4A}.port .fr u{flex:1;border-bottom:2px solid #1B2A4A}.port .fr div{text-align:right;font:1000 17px/1.2 Nunito;color:#1B2A4A}.port .fr small{display:block;font:800 14px Nunito;color:#3d4b66}.port .fr svg{width:112px;height:112px;flex:none}' +
       '.port .t svg,.port .cir svg{width:100%;height:100%;display:block}.port .lp-s{display:none}' +
       '.mur{position:absolute;left:26px;top:26px;width:742px;height:640px;display:grid;gap:10px;grid-template:"a a b" 210px "a a c" 200px "d d e" 210px/1fr 1fr 250px}.mur.m4{grid-template-areas:"a a b" "a a c" "d d d"}.mur .t{border-radius:24px;overflow:hidden;background:#12243A}' +
       '.tar{position:absolute;left:60px;top:470px;width:674px;height:290px;box-sizing:border-box;background:#fff;border-radius:30px;padding:26px 32px;border:3px solid var(--ca);text-align:left}.tar>svg{height:44px;width:auto;display:block}.tar small{display:block;font:1000 15px Nunito;letter-spacing:.14em;color:var(--ca);margin-top:14px;text-transform:uppercase}.port .tar h1{position:static;width:368px;color:#1B2A4A;font:1000 74px/.97 Nunito;margin-top:4px}.port .tar h1.m{font-size:54px;width:370px}.port .tar h1.l{font-size:41px;line-height:1.03}.tar img{position:absolute;right:-6px;bottom:0;height:326px;width:auto}' +
-      '.port.mu .temas{top:780px;gap:24px}.port.mu .temas b{display:none}.port.mu .temas.t3 li{font-size:12.5px}.port.mu ol{gap:5px}.port.mu li{font-size:14.5px;line-height:1.08}.port.mu .temas.uno li{font-size:16px}.port.mu li i{height:23px}.port.mu .fr{height:122px}' +
+      '.port.mu .temas{top:780px;gap:24px}.port.mu .temas b{display:none}.port.mu .temas.t3 li{font-size:12.5px}.port.mu ol{gap:5px}.port.mu li{font-size:14.5px;line-height:1.08}.port.mu .temas.uno li{font-size:16px}.port.mu ol.dos.tres{gap:4px 12px}.port.mu .temas.uno .tres li{font-size:12.5px}.port.mu .tres li i{height:20px;font-size:12px}.port.mu li i{height:23px}.port.mu .fr{height:122px}' +
       '.ban{position:absolute;left:26px;top:26px;width:742px;height:920px;border-radius:30px;overflow:hidden}.ban>div{position:absolute;inset:0}.port.co .cu2{border:0;padding:0;top:70px}.port .cir{position:absolute;box-sizing:border-box;border-radius:50%;overflow:hidden;border:9px solid #fff;background:#12243A}.port.co h1{width:auto;white-space:nowrap}.port.co ol{position:absolute;gap:6px;text-align:left}.port.co li{color:#fff;font-size:15.5px}.port.co li i{background:#fff;color:var(--tc)}' +
       '.contra h2{position:absolute;left:60px;top:62px;width:400px;margin:0;font:1000 54px/1 Nunito;letter-spacing:-.01em;color:#1B2A4A;text-align:left}.contra .sub{position:absolute;left:60px;top:246px;width:320px;margin:0;font:800 20px/1.35 Nunito;color:#3d4b66}.contra .bu{right:36px;top:64px;height:290px}.port h1.l~.bu,.port h1.m~.bu{top:346px;height:302px}' +
       '.contra .trae{position:absolute;left:44px;right:44px;top:398px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.contra .trae div{border:2px solid #D9DEE6;border-left:9px solid var(--c);border-radius:15px;padding:18px 18px}.contra .trae b{display:block;font:1000 20px Nunito;color:#1B2A4A}.contra .trae span{font:750 15px/1.3 Nunito;color:#3d4b66}' +
@@ -303,7 +303,7 @@
     if (conPortada) {
       var tl = doc.titulo.length, hay = portadas(doc), cual = hay.indexOf(+op.portada) >= 0 ? +op.portada : hay[0], ph, tit = esc(doc.titulo).replace(/ (y|e|de) /g, ' $1&nbsp;');   // la «y» no se queda sola al final del renglón
       var pie = '<div class="fr"><p>Nombre: <u></u></p><div>Practica este tema<small>modocachimbo.com</small></div>' + codigo + '</div>' + wm;
-      var indice = '<div class="temas' + (varios ? temas.length > 2 ? ' t3' : '' : ' uno') + '" style="grid-template-columns:repeat(' + Math.min(3, temas.length) + ',1fr)">' + temas.map(function (t, k) { return '<div style="--tc:' + (varios ? COL[t.co % COL.length] : ca) + '">' + (varios ? '<b>' + esc(t.nombre) + '</b>' : '') + '<ol' + (!varios && n > (cual === 2 ? 4 : 7) ? ' class="dos"' : '') + '>' + lista(t.partes) + '</ol></div>'; }).join('') + '</div>';
+      var indice = '<div class="temas' + (varios ? temas.length > 2 ? ' t3' : '' : ' uno') + '" style="grid-template-columns:repeat(' + Math.min(3, temas.length) + ',1fr)">' + temas.map(function (t, k) { return '<div style="--tc:' + (varios ? COL[t.co % COL.length] : ca) + '">' + (varios ? '<b>' + esc(t.nombre) + '</b>' : '') + '<ol' + (!varios && n > (cual === 2 ? 4 : 7) ? ' class="dos' + (n > 14 ? ' tres' : '') + '"' : '') + '>' + lista(t.partes) + '</ol></div>'; }).join('') + '</div>';
       if (cual === 2) {
         var ms = murales(doc);
         ph = nueva(' port mu', '<div class="mur' + (ms.length < 5 ? ' m4' : '') + '">' + ms.map(function (l, k) { return '<div class="t" style="grid-area:' + 'abcde'[k] + '">' + recorte(l) + '</div>'; }).join('') + '</div>' +
@@ -407,7 +407,19 @@
      El interior de cada tema es un A4 listo, cifrado (<curso>/teoria/pdf/<cod>-con.bin y -sin.bin): la clave la da el servidor
      solo a quien descarga (clave_teoria, supabase/220). Aquí se le pone la portada elegida, la contraportada y la marca de agua,
      y se acomoda en el formato elegido. */
-  var LISTOS = { 'biologia/teoria/bio-glucidos-lipidos': { v: 1, preg: 71 } };
+  // extra: hojas de «Mis apuntes» que cierran el interior para completar el cuadernillo; en los otros formatos no van
+  var LISTOS = {
+    'biologia/teoria/bio-glucidos-lipidos': { v: 1, preg: 71, casos: 1, extra: { con: 0, sin: 0 } },
+    'biologia/teoria/bio-celula-eucariota': { v: 1, preg: 40, casos: 1, extra: { con: 0, sin: 2 } },
+    'biologia/teoria/bio-ciclo-celular': { v: 1, preg: 25, casos: 1, extra: { con: 0, sin: 2 } },
+    'biologia/teoria/bio-ecologia': { v: 1, preg: 55, casos: 0, extra: { con: 1, sin: 1 } },
+    'biologia/teoria/bio-genetica': { v: 1, preg: 30, casos: 0, extra: { con: 0, sin: 2 } },
+    'biologia/teoria/bio-metabolismo': { v: 1, preg: 35, casos: 1, extra: { con: 0, sin: 2 } },
+    'biologia/teoria/bio-origen-evolucion': { v: 1, preg: 60, casos: 0, extra: { con: 0, sin: 0 } },
+    'biologia/teoria/bio-proteinas-acidos-nucleicos': { v: 1, preg: 42, casos: 1, extra: { con: 0, sin: 0 } },
+    'biologia/teoria/bio-taxonomia': { v: 1, preg: 105, casos: 1, extra: { con: 0, sin: 1 } },
+    'biologia/teoria/bio-virus-procariotas': { v: 1, preg: 45, casos: 1, extra: { con: 1, sin: 2 } }
+  };
   var VERSIONES = { con: { nombre: 'Teoría + preguntas', desc: 'Con respuestas explicadas' }, sin: { nombre: 'Solo teoría', desc: 'Ahorra papel' } };
   var BIN = {};
   function listo(doc) { return window.crypto && crypto.subtle && LISTOS[doc.ref] || null; }
@@ -429,7 +441,8 @@
     }).then(function (b) { return Promise.all([L.PDFDocument.create(), L.PDFDocument.load(b), L.PDFDocument.create()]); }).then(function (d) {
       sal = d[0]; var m = d[2];
       return Promise.all([sal.embedPdf(d[1], d[1].getPageIndices()), m.embedFont(L.StandardFonts.HelveticaBold)]).then(function (x) {
-        ps = x[0];
+        var sobra = modelo === 1 ? 0 : (LISTOS[doc.ref].extra || {})[op.version] || 0;
+        ps = sobra ? x[0].slice(0, -sobra) : x[0];
         // Marca de agua: una página transparente que va encima de cada una (la portada ya trae la suya)
         var g = m.addPage([AN, AL]), f = x[1], t = (op.regalo ? 'modocachimbo.com' : [limpio(info.apodo), limpio(info.email)].filter(Boolean).join(' · ')) + '          ', az = L.rgb(.106, .165, .29), k, s, w = f.widthOfTextAtSize(t, 11), largo = '';
         while (largo.length * w / t.length < 1300) largo += t;
