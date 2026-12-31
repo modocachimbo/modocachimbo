@@ -1255,3 +1255,8 @@ html[data-modo="claro"] .tv-rev h3{color:#92500A}
 html[data-modo="claro"] .tv-rev li,html[data-modo="claro"] .tv-det li{border-color:#E2E4E8}
 html[data-modo="claro"] .tv-est{background:#F3F4F6;border-color:#E2E4E8;color:#13322C}
 html[data-modo="claro"] .tv-det b{color:#0F7A1F}
+/* Correo: zona para la imagen del mensaje */
+html[data-modo="claro"] .bz-zona{background:#FFFFFF !important;border-color:#C9CED4 !important;color:#3D4F4A !important}
+html[data-modo="claro"] .bz-zona:hover,html[data-modo="claro"] .bz-zona.sobre,html[data-modo="claro"] .bz-zona:focus-within{border-color:#16A82B !important}
+html[data-modo="claro"] .bz-zona i{background-color:#F3F4F6 !important;color:#5B6B67 !important}
+html[data-modo="claro"] .bz-carta .ir{background:#16A82B !important;color:#FFFFFF !important}
