@@ -408,7 +408,7 @@
      solo a quien descarga (clave_teoria, supabase/220). Aquí se le pone la portada elegida, la contraportada y la marca de agua,
      y se acomoda en el formato elegido. */
   var LISTOS = { 'biologia/teoria/bio-glucidos-lipidos': { v: 1, preg: 71 } };
-  var VERSIONES = { con: { nombre: 'Con preguntas', desc: 'Con respuestas explicadas' }, sin: { nombre: 'Con teoría', desc: 'Ahorra papel' } };
+  var VERSIONES = { con: { nombre: 'Teoría + preguntas', desc: 'Con respuestas explicadas' }, sin: { nombre: 'Solo teoría', desc: 'Ahorra papel' } };
   var BIN = {};
   function listo(doc) { return window.crypto && crypto.subtle && LISTOS[doc.ref] || null; }
   // Se baja antes de contar la descarga
