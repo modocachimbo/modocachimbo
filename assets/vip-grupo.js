@@ -4,7 +4,7 @@
      activo (por ID o código). Sale hasta que toque «Unirme» o
      «Ya estoy en el grupo»; con la X vuelve a salir en 2 días. Si
      le toca el grupo de otro ciclo, vuelve a salir.
-   - assets/yape-plan.js pone la tarjeta cuando el pago está aprobado.
+   - Al comprar, el grupo llega en el mensaje del plan (assets/buzon.js).
    - El link se pega en Panel → Planes → «Grupo VIP del ciclo» y solo lo
      recibe quien tiene plan: rpc mi_grupo_vip (supabase/218).
    ========================================================= */
@@ -47,22 +47,15 @@
     '.vip-bt svg{width:22px;height:22px}' +
     '.vip-bt:active{transform:translateY(4px);box-shadow:0 1px 0 #149447}' +
     '.vip-ya{display:block;width:100%;margin-top:10px;border:0;background:none;color:#8F86B3;font:800 14px Nunito,sans-serif;padding:8px;cursor:pointer;text-decoration:underline}' +
-    /* Tarjeta dentro de la ventana de Yape (después de enviar la captura) */
-    '.vip-card{margin-top:16px;padding:14px;border-radius:18px;background:rgba(37,211,102,.08);border:1.5px solid rgba(37,211,102,.45);text-align:center}' +
-    '.vip-card b{display:block;font:italic 900 21px/1.1 "Barlow Condensed",Nunito,sans-serif;text-transform:uppercase;color:#fff}' +
-    '.vip-card b em{font-style:inherit;color:#25D366}' +
-    '.vip-card span{display:block;margin:4px 0 0;font-size:13px;font-weight:700;color:#BDB9D6;line-height:1.4}' +
-    '.vip-card .vip-bt{margin-top:12px;padding:12px;font-size:16px}' +
     // Modo claro: letras oscuras sobre blanco y verde hoja
     'html[data-modo="claro"] .vip-ov{background:rgba(19,50,44,.45)}' +
     'html[data-modo="claro"] .vip{background:#FFFFFF;border-color:#E2E4E8;color:#13322C;box-shadow:0 24px 60px rgba(19,50,44,.25)}' +
     'html[data-modo="claro"] .vip-x{background:#F3F4F6;color:#5B6B67}' +
     'html[data-modo="claro"] .vip-tag{background:#FFF6D1;border-color:#FFCD00;color:#7A4A00}' +
-    'html[data-modo="claro"] .vip h3,html[data-modo="claro"] .vip-card b{color:#13322C}' +
-    'html[data-modo="claro"] .vip h3 em,html[data-modo="claro"] .vip-card b em{color:#0F7A1F}' +
-    'html[data-modo="claro"] .vip p,html[data-modo="claro"] .vip-card span{color:#3D4F4A}' +
-    'html[data-modo="claro"] .vip-ya{color:#5B6B67}' +
-    'html[data-modo="claro"] .vip-card{background:#E9F6EB;border-color:rgba(22,168,43,.45)}';
+    'html[data-modo="claro"] .vip h3{color:#13322C}' +
+    'html[data-modo="claro"] .vip h3 em{color:#0F7A1F}' +
+    'html[data-modo="claro"] .vip p{color:#3D4F4A}' +
+    'html[data-modo="claro"] .vip-ya{color:#5B6B67}';
   function css() {
     if (document.getElementById('vipCss')) return;
     var st = document.createElement('style'); st.id = 'vipCss'; st.textContent = CSS; document.head.appendChild(st);
@@ -88,17 +81,6 @@
     ov.querySelector('.vip-ya').addEventListener('click', function () { marcar(); cerrar(); });
     ov.querySelector('.vip-x').addEventListener('click', function () { luego(); cerrar(); });
     ov.addEventListener('click', function (e) { if (e.target === ov) { luego(); cerrar(); } });
-  }
-
-  // Tarjeta para la ventana de Yape (solo con el pago aprobado; antes hay que llamar a traer)
-  function tarjeta() {
-    if (!G) return null;
-    css();
-    var d = document.createElement('div'); d.className = 'vip-card';
-    d.innerHTML = '<b>Únete al grupo <em>VIP Leyenda</em></b><span>Avisos, material y ayuda directa para los que tienen plan.</span>' +
-      '<a class="vip-bt" href="' + G.link + '" target="_blank" rel="noopener">' + WSP + 'Unirme al grupo</a>';
-    d.querySelector('a').addEventListener('click', function () { marcar(); });
-    return d;
   }
 
   // Inicio: solo si tiene un plan activo y no hay otra ventana abierta
@@ -128,5 +110,5 @@
     if (document.readyState === 'complete') arrancar(); else window.addEventListener('load', arrancar);
   }
 
-  window.MCVipGrupo = { traer: traer, abrir: abrir, tarjeta: tarjeta, hecho: hecho, marcar: marcar };
+  window.MCVipGrupo = { traer: traer, abrir: abrir, hecho: hecho, marcar: marcar };
 })();

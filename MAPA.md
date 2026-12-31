@@ -147,7 +147,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - assets/laminas/hu-kit.js — piezas comunes de los dibujos de Historia Universal (`window.MCHistU`; también lo usa `qui-materia-atomo.js`): personas, casas, castillos, animales y mapas con luz y sombra, más `FO` (fondos: ciudades, montañas, bosques, mares, salones) y `OB` (objetos: ventanas, libros, barriles, árboles…); teoria.js lo baja solo antes de cualquier `hu-*.js` (`KITS`).
 - assets/tienda-iconos.js — Dibujos de las tarjetas de la Tienda (generados; ver tienda.html) 
 - assets/tutorial.js — Tutorial de primera visita
-- assets/vip-grupo.js — «Únete al grupo VIP Leyenda» (WhatsApp): ventana del inicio y tarjeta de «¡Pago aprobado!»; el link viene de rpc mi_grupo_vip (Panel → Planes, SQL 218), claro y oscuro
+- assets/vip-grupo.js — «Únete al grupo VIP Leyenda» (WhatsApp): ventana del inicio; el link viene de rpc mi_grupo_vip (Panel → Planes, SQL 218), claro y oscuro
 - assets/voc-tests.js — Los 3 tests vocacionales (vocacional.html?t=…)
 - assets/vocab-banco.js — Banco de Vocabulario guardado en el teléfono
 - assets/vocacional-ilus.js — Test vocacional: una ilustración por pregunta (mismo orden que

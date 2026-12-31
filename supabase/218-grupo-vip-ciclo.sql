@@ -112,7 +112,7 @@ revoke all on function public.vip_grupo_poner(text, text, boolean, boolean) from
 grant execute on function public.vip_grupo_poner(text, text, boolean, boolean) to authenticated;
 
 -- Alumno: su grupo, solo si tiene Amatista o Leyenda vigente o recién aprobado
--- (ventana del inicio y ventana de «¡Pago aprobado!»)
+-- (ventana del inicio)
 create or replace function public.mi_grupo_vip()
 returns jsonb language sql stable security definer set search_path = '' as $$
   with compra as (   -- el grupo que quedó en cada compra aprobada

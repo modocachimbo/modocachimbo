@@ -412,11 +412,6 @@
           '<button type="button" class="ypl-bt" data-cerrar>Entendido</button></div>';
       }
       caja.innerHTML = h;
-      // Grupo VIP del ciclo (assets/vip-grupo.js): solo con el pago ya aprobado
-      if (!DIA && d.estado === 'aprobada' && window.MCVipGrupo) MCVipGrupo.traer().then(function () {
-        var est = caja.querySelector('.ypl-est'), bt = est && est.querySelector('.ypl-bt'), t = MCVipGrupo.tarjeta();
-        if (est && t && !est.querySelector('.vip-card')) est.insertBefore(t, bt);
-      });
       var co = caja.querySelector('[data-correo]'); if (co) co.addEventListener('click', function () { var x = o.querySelector('[data-cerrar]'); if (x) x.click(); else if (o.remove) o.remove(); if (window.MCBuzon) MCBuzon.abrir('sistema'); });
       var w = caja.querySelector('[data-wsp2]'); if (w) w.addEventListener('click', function () { wsp(msgWsp('\nMi compra no se activó.')); });
     }
