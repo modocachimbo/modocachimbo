@@ -103,7 +103,8 @@
       '.port .t svg,.port .cir svg{width:100%;height:100%;display:block}.port .lp-s{display:none}' +
       '.mur{position:absolute;left:26px;top:26px;width:742px;height:640px;display:grid;gap:10px;grid-template:"a a b" 210px "a a c" 200px "d d e" 210px/1fr 1fr 250px}.mur.m4{grid-template-areas:"a a b" "a a c" "d d d"}.mur .t{border-radius:24px;overflow:hidden;background:#12243A}' +
       '.tar{position:absolute;left:60px;top:470px;width:674px;height:290px;box-sizing:border-box;background:#fff;border-radius:30px;padding:26px 32px;border:3px solid var(--ca);text-align:left}.tar>svg{height:44px;width:auto;display:block}.tar small{display:block;font:1000 15px Nunito;letter-spacing:.14em;color:var(--ca);margin-top:14px;text-transform:uppercase}.port .tar h1{position:static;width:368px;color:#1B2A4A;font:1000 74px/.97 Nunito;margin-top:4px}.port .tar h1.m{font-size:54px;width:370px}.port .tar h1.l{font-size:41px;line-height:1.03}.tar img{position:absolute;right:-6px;bottom:0;height:326px;width:auto}' +
-      '.port.mu .temas{top:780px;gap:24px}.port.mu .temas b{display:none}.port.mu .temas.t3 li{font-size:12.5px}.port.mu ol{gap:5px}.port.mu li{font-size:14.5px;line-height:1.08}.port.mu .temas.uno li{font-size:16px}.port.mu ol.dos.tres{gap:4px 12px}.port.mu .temas.uno .tres li{font-size:12.5px}.port.mu .tres li i{height:20px;font-size:12px}.port.mu li i{height:23px}.port.mu .fr{height:122px}' +
+      '.port.mu .temas{top:780px;gap:24px}.port.mu .temas b{display:none}.port.mu .temas.t3 li{font-size:12.5px}.port.mu ol{gap:5px}.port.mu .temas.mas ol{gap:2px}.port.mu .temas.mas li{font-size:13.5px}.port.mu .temas.mas li i{height:21px}.port.mu li{font-size:14.5px;line-height:1.08}.port.mu .temas.uno li{font-size:16px}.port.mu ol.dos.tres{gap:4px 12px}.port.mu .temas.uno .tres li{font-size:12.5px}.port.mu .tres li i{height:20px;font-size:12px}.port.mu li i{height:23px}.port.mu .fr{height:122px}' +
+      '.port.la h1{top:124px;width:640px}.port.la .cir{right:50px;top:222px;width:410px;height:410px;border-width:12px}.port.la .pas{top:236px}.port.la img.bu{left:44px;right:auto;top:392px;height:250px}' +
       '.ban{position:absolute;left:26px;top:26px;width:742px;height:920px;border-radius:30px;overflow:hidden}.ban>div{position:absolute;inset:0}.port.co .cu2{border:0;padding:0;top:70px}.port .cir{position:absolute;box-sizing:border-box;border-radius:50%;overflow:hidden;border:9px solid #fff;background:#12243A}.port.co h1{width:auto;white-space:nowrap}.port.co ol{position:absolute;gap:6px;text-align:left}.port.co li{color:#fff;font-size:15.5px}.port.co li i{background:#fff;color:var(--tc)}' +
       '.contra h2{position:absolute;left:60px;top:62px;width:400px;margin:0;font:1000 54px/1 Nunito;letter-spacing:-.01em;color:#1B2A4A;text-align:left}.contra .sub{position:absolute;left:60px;top:246px;width:320px;margin:0;font:800 20px/1.35 Nunito;color:#3d4b66}.contra .bu{right:36px;top:64px;height:290px}.port h1.l~.bu,.port h1.m~.bu{top:346px;height:302px}' +
       '.contra .trae{position:absolute;left:44px;right:44px;top:398px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.contra .trae div{border:2px solid #D9DEE6;border-left:9px solid var(--c);border-radius:15px;padding:18px 18px}.contra .trae b{display:block;font:1000 20px Nunito;color:#1B2A4A}.contra .trae span{font:750 15px/1.3 Nunito;color:#3d4b66}' +
@@ -160,8 +161,9 @@
     ['#7B3FBF', 'Laboratorio', 'Atlas humano en 3D y simuladores'], ['#C2256B', 'Duelos', 'Reta a tus amigos y gana'], ['#0F7A1F', 'Flashcards y repaso', 'Para que no se te olvide']];
   // Láminas que quedan bien en la portada y qué parte se muestra (viewBox). Van en orden de preferencia; «c» = sirve para el círculo.
   // Lámina nueva → agrégala aquí para que también salga en la portada.
-  var FOCO = { faseluz: ['0 118 440 300'], cadenaresp: ['0 118 440 300'], calvin: ['20 60 400 330', 'c'], mitocondria: ['10 34 420 262'], celvegetal: ['28 44 384 362', 'c'], endomembranas: ['0 0 440 300'], cloroplasto: ['8 36 424 262'], nucleo: ['40 24 380 310', 'c'], virus: ['182 84 250 250', 'c'], bacteria: ['10 100 340 220', 'c'], vih: ['0 20 440 240'], cicloviral: ['0 60 440 250'], gram: ['0 90 440 250'], celula: ['20 20 400 390'], adipocito: ['212 14 218 218', 'c'], celulosa: ['14 14 200 175', 'c'], membrana: ['20 70 400 200'], glucogeno: ['215 30 210 270', 'c'], planta: ['0 0 440 300'], mielina: ['110 190 220 200', 'c'], digestion: ['62 150 220 220', 'c'], seres: ['0 0 440 338'], esteroides: ['20 10 400 420'], ceras: ['0 0 440 350'], vitaminas: ['0 0 440 342'], arteria: ['0 30 440 160'], osas: ['0 0 440 316'], dobleh: ['20 40 180 390', 'c'], proteformas: ['0 0 440 386'], protefunciones: ['0 0 440 250'], niveles: ['0 0 440 250'], traduccion: ['30 110 320 300', 'c'], enzima: ['0 0 440 212'], replicacion: ['0 30 440 310'] };
-  var PORTADAS = { 1: { nombre: 'Búho', desc: 'Color del área' }, 2: { nombre: 'Mural', desc: 'Con las láminas' }, 3: { nombre: 'Por tema', desc: 'Un color cada uno' } };
+  var FOCO = { faseluz: ['0 118 440 300'], cadenaresp: ['0 118 440 300'], calvin: ['10 30 420 410', 'c'], mitocondria: ['10 34 420 262'], celvegetal: ['28 44 384 362', 'c'], endomembranas: ['0 0 440 300'], cloroplasto: ['8 36 424 262'], nucleo: ['40 24 380 310', 'c'], virus: ['182 84 250 250', 'c'], bacteria: ['10 100 340 220', 'c'], vih: ['0 20 440 240'], cicloviral: ['0 60 440 250'], gram: ['0 90 440 250'], celula: ['20 20 400 390'], adipocito: ['212 14 218 218', 'c'], celulosa: ['14 14 200 175', 'c'], membrana: ['20 70 400 200'], glucogeno: ['215 30 210 270', 'c'], planta: ['0 0 440 300'], mielina: ['110 190 220 200', 'c'], digestion: ['62 150 220 220', 'c'], seres: ['0 0 440 338'], esteroides: ['20 10 400 420'], ceras: ['0 0 440 350'], vitaminas: ['0 0 440 342'], arteria: ['0 30 440 160'], osas: ['0 0 440 316'], dobleh: ['20 40 180 390', 'c'], proteformas: ['0 0 440 386'], protefunciones: ['0 0 440 250'], niveles: ['0 0 440 250'], traduccion: ['30 110 320 300', 'c'], enzima: ['0 0 440 212'], replicacion: ['0 30 440 310'],
+    redmar: ['0 20 440 460'], florpartes: ['50 60 340 440', 'c'], ligadox: ['0 0 440 440'], ciclocel: ['40 100 370 360', 'c'], hojafoto: ['0 0 440 480'], miller: ['60 0 380 460', 'c'], piramide: ['30 0 340 400', 'c'], hongoseta: ['60 10 320 290', 'c'], recombinante: ['0 90 440 440', 'c'], meiosis: ['0 0 440 440'], krebs: ['0 200 440 400', 'c'], tiempovida: ['150 240 290 360'], zonasmar: ['0 70 440 410'], ciclomalaria: ['0 0 440 520'], moscamorgan: ['0 0 440 460'], gametogen: ['0 0 440 440'], quimicaevo: ['140 0 300 300'], carbono: ['0 20 440 460'], bactcel: ['50 30 340 500'], locusgen: ['20 60 400 420'], controlciclo: ['100 0 340 320'], homologos: ['0 0 440 470'], lagozon: ['0 0 440 320'], arbolani: ['180 0 220 340'], epistasis: ['0 0 440 460'], respira: ['0 0 440 440'] };
+  var PORTADAS = { 1: { nombre: 'Búho', desc: 'Color del área' }, 2: { nombre: 'Mural', desc: 'Con las láminas' }, 3: { nombre: 'Por tema', desc: 'Un color cada uno' }, 4: { nombre: 'Lámina', desc: 'Un dibujo en grande' } };
   function laminasDe(doc) {   // por cada tema: sus láminas de FOCO, de mejor a peor
     if (doc._lams) return doc._lams;
     var or = Object.keys(FOCO), g = [], caja = document.implementation.createHTMLDocument('').body;
@@ -179,7 +181,7 @@
     return r.slice(0, 5);
   }
   // Portadas que le quedan bien a esta teoría; la primera es la que sale marcada
-  function portadas(doc) { var r = [1]; if (murales(doc).length > 3) r.push(2); if (laminasDe(doc).length > 1 && laminasDe(doc).length < 4) r.push(3); return r; }
+  function portadas(doc) { var r = [1]; if (murales(doc).length > 3) r.push(2); if (laminasDe(doc).length > 1 && laminasDe(doc).length < 4) r.push(3); if (laminasDe(doc).length === 1 && laminasDe(doc)[0].l.length) r.push(4); return r; }
   var nDib = 0;
   function recorte(l) {
     var n = '_p' + (++nDib);
@@ -304,6 +306,7 @@
       var tl = doc.titulo.length, hay = portadas(doc), cual = hay.indexOf(+op.portada) >= 0 ? +op.portada : hay[0], ph, tit = esc(doc.titulo).replace(/ (y|e|de) /g, ' $1&nbsp;');   // la «y» no se queda sola al final del renglón
       var pie = '<div class="fr"><p>Nombre: <u></u></p><div>Practica este tema<small>modocachimbo.com</small></div>' + codigo + '</div>' + wm;
       var indice = '<div class="temas' + (varios ? temas.length > 2 ? ' t3' : '' : ' uno') + '" style="grid-template-columns:repeat(' + Math.min(3, temas.length) + ',1fr)">' + temas.map(function (t, k) { return '<div style="--tc:' + (varios ? COL[t.co % COL.length] : ca) + '">' + (varios ? '<b>' + esc(t.nombre) + '</b>' : '') + '<ol' + (!varios && n > (cual === 2 ? 4 : 7) ? ' class="dos' + (n > 14 ? ' tres' : '') + '"' : '') + '>' + lista(t.partes) + '</ol></div>'; }).join('') + '</div>';
+      if (cual === 2 && varios && temas.some(function (t) { return t.partes.length > 6; })) indice = indice.replace('class="temas', 'class="temas mas');
       if (cual === 2) {
         var ms = murales(doc);
         ph = nueva(' port mu', '<div class="mur' + (ms.length < 5 ? ' m4' : '') + '">' + ms.map(function (l, k) { return '<div class="t" style="grid-area:' + 'abcde'[k] + '">' + recorte(l) + '</div>'; }).join('') + '</div>' +
@@ -320,9 +323,19 @@
           if (l) tx += '<div class="cir" style="' + (tres ? 'width:176px;height:176px;right:54px;top:' + [148, 412, 716][k] + 'px' : k ? 'width:236px;height:236px;left:56px;top:670px' : 'width:228px;height:228px;right:46px;top:112px') + '">' + recorte(l) + '</div>';
         });
         ph = nueva(' port co', '<div class="ban">' + fr + '</div><div class="lg">' + R.logo + '</div><div class="cu2">' + esc(doc.curso) + ' · Teoría ilustrada</div>' + tx + (tres ? '' : '<img class="bu" style="height:205px;right:120px;top:376px" src="' + R.portada + '" alt="">') + pie);
+      } else if (cual === 4) {   // un tema: su mejor lámina en grande y el búho asomado
+        var l4 = laminasDe(doc)[0].l, g4 = l4.filter(function (x) { return FOCO[x.k][1]; })[0] || l4[0];
+        ph = nueva(' port la', '<div class="bl">' + trama(742, 640) + '</div><div class="lg">' + R.logo + '</div><div class="cu2">' + esc(doc.curso) + '</div><h1 class="' + (tl > 24 ? 'l' : tl > 11 ? 'm' : '') + '">' + tit + '</h1><div class="cir">' + recorte(g4) + '</div>' +
+          '<div class="pas"><b>Teoría ilustrada</b><span>' + n + ' partes</span></div><img class="bu" src="' + R.lee + '" alt="">' + indice + pie);
       } else ph = nueva(' port', '<div class="bl">' + trama(742, 566) + '</div><div class="lg">' + R.logo + '</div><div class="cu2">' + esc(doc.curso) + '</div><h1 class="' + (tl > 24 ? 'l' : tl > 11 ? 'm' : '') + '">' + tit + '</h1>' +
         '<div class="pas"><b>Teoría ilustrada</b><span>' + (varios ? temas.length + ' temas · ' : '') + n + (n === 1 ? ' parte' : ' partes') + '</span></div><img class="bu" src="' + R.portada + '" alt="">' + indice + pie);
       ph.style.setProperty('--ca', ca);
+      // Ningún título pisa el búho ni el círculo: se achica hasta que su renglón más largo entra
+      cada(ph, 'h1', function (h, i) {
+        var max = cual === 2 ? 338 : cual === 4 ? 640 : cual === 3 && !i ? 430 : 0, s = parseFloat(getComputedStyle(h).fontSize); if (!max) return;
+        if (cual !== 2) h.style.whiteSpace = 'nowrap'; h.style.width = cual === 2 ? max + 'px' : 'max-content';
+        while (s > 30 && (cual === 2 ? h.scrollWidth : h.offsetWidth) > max) h.style.fontSize = (s -= 2) + 'px';
+      });
     }
     // Preguntas de práctica en un hueco: de las partes ya leídas, primero las más recientes. Devuelve cuánto alto usó
     var banco = op.practica === false ? [] : (doc.practica || []).filter(function (x) { return !conReto || x.t !== conReto; }), nPreg = 0, leida = -1;
