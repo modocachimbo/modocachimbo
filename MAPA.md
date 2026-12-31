@@ -224,4 +224,4 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 
 ## Claude (.claude/, no se publica en la web)
 - .claude/skills/crear-teoria/ — skill para crear la Teoría interactiva: SKILL.md (pasos y reglas) · referencias/ (formato del texto, dibujos) · ejemplos/ · scripts/armar.js (valida el texto, escribe <curso>/teoria/<código>.json y lo enlaza en Libros; --revisar solo valida) · scripts/captura.js (capturas PC/tablet/celular, claro/oscuro)
-- <curso>/teoria/pdf/<cod>-con.bin y -sin.bin — PDF A4 de la teoría ya armado (con y sin preguntas), cifrado; si se rehace, subir `v` en LISTOS de assets/teoria-pdf.js
+- <curso>/teoria/pdf/<cod>-con.bin y -sin.bin — PDF A4 de la teoría ya armado (con y sin preguntas), cifrado; los 10 temas de Biología; si se rehace, subir `v` en LISTOS de assets/teoria-pdf.js (ahí `extra` = hojas de apuntes que solo salen en Cuadernillo)
