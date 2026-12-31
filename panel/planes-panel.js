@@ -64,6 +64,7 @@ const PL = { v: null, cambios: false, cargado: false };
   .gv-bt { display: flex; gap: 8px; flex: none; }
   .gv-f label { display: block; font-weight: 800; font-size: 13.5px; margin-bottom: 6px; } .gv-f .inp { width: 100%; box-sizing: border-box; }
   .gv-f .gv-ch { display: flex; gap: 10px; align-items: flex-start; margin: 0; cursor: pointer; line-height: 1.4; } .gv-ch input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: #16A82B; }
+  .sp-n { display: flex; align-items: center; gap: 8px; } .sp-n span { flex: none; font-weight: 800; color: var(--text-dim); } .sp-n .inp { flex: 1; min-width: 0; }
   .gv-f .gv-mal { color: var(--red, #ff8a8a); font-weight: 800; font-size: 13.5px; } .gv-mal:empty { display: none; }
   @media (max-width: 600px) { .pz { flex-wrap: wrap; } .pz-t { flex: 1 1 0; } .pz button { width: 100%; justify-content: center; } }
   @media (max-width: 600px) { .gv-bt { width: 100%; } .pz .gv-bt button { flex: 1; width: auto; } }
@@ -81,7 +82,7 @@ function plCambio() { PL.cambios = true; $('plGuardar').disabled = false; plEsta
 
 async function cargarPlanes(forzar) {
   if (PL.cargado && !forzar) return;
-  PZ.d = null; PZ.oculto = false;
+  PZ.d = null; PZ.oculto = false; SP.num = null;
   const body = $('plBody');
   body.innerHTML = '<div class="loader">Cargando…</div>';
   $('plGuardar').disabled = true;
@@ -159,6 +160,7 @@ function renderPlanes(errores) {
     ${errores && errores.length ? `<div class="perr pf-errs">${errores.map(esc).join('<br>')}</div>` : ''}
     <div class="pcard pz" id="pzCaja"></div>
     <div class="pcard pz gv" id="gvCaja"></div>
+    <div class="pcard pz gv" id="spCaja"></div>
     <div class="pl-tabs" role="tablist">${[['planes', 'Planes'], ['pdf', 'Descargas PDF'], ['dia', 'Diamantes']].map(([k, n]) => `<button type="button" data-ptab="${k}" class="${PL.tab === k ? 'on' : ''}">${n}${plOfPct(k) ? `<i>-${plOfPct(k)}%</i>` : ''}</button>`).join('')}</div>
     <div class="pcard pl-card pl-sec">${plOfFila('descuento', 'Oferta general', 'en las 3 pestañas: planes, PDF y recargas de diamantes')}</div>
     <div class="pl-grid" data-pt="planes">${v.planes.map((p, i) => `
@@ -350,7 +352,7 @@ function renderPlanes(errores) {
   body.querySelectorAll('#plCob input').forEach(x => x.addEventListener('change', () => { C2.cobrados = [...body.querySelectorAll('#plCob input:checked')].map(i => i.value); plCambio(); }));
   body.querySelectorAll('#plDes input').forEach(x => x.addEventListener('change', () => { C2.descarga.lista = [...body.querySelectorAll('#plDes input:checked')].map(i => i.value); plCambio(); }));
   if (!plCiclos) plCargarCiclos().then(() => { { $('plCob').innerHTML = plChips(C2.cobrados, C2.modo !== 'lista'); $('plDes').innerHTML = plChips(C2.descarga.lista, C2.descarga.modo !== 'lista'); renderPlanesCiclosEventos(); } });
-  renderCupones(); renderPausa(); renderGrupoVip();
+  renderCupones(); renderPausa(); renderGrupoVip(); renderSoporte();
   $('plFila').addEventListener('click', () => {
     C.tabla.push(['', 'Sí', 'No']); plCambio(); renderPlanes();
     const t = body.querySelector(`[data-f="${C.tabla.length - 1}"][data-c="0"]`); if (t) t.focus();
@@ -480,7 +482,7 @@ const gvError = e => /vip_grupo|schema cache|does not exist/i.test(e.message || 
 const gvLink = t => (String(t || '').match(/https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{10,40}/) || [''])[0];
 async function cargarGrupoVip() {
   try { GV.d = await pzRpc('vip_grupo_ver'); GV.error = ''; } catch (e) { GV.d = {}; GV.error = gvError(e); GV.oculto = /no autorizado/i.test(e.message || ''); }
-  renderGrupoVip();
+  renderGrupoVip(); renderSoporte();
 }
 function renderGrupoVip() {
   const caja = $('gvCaja'); if (!caja) return;
@@ -527,6 +529,61 @@ function gvVentana(nuevo) {
       GV.d = await pzRpc('vip_grupo_poner', { p_link: link, p_nombre: nom, p_nuevo: nuevo, p_vigentes: vig });
       o.remove(); renderGrupoVip(); toast('Grupo VIP guardado');
     } catch (er) { yendo = false; si.disabled = false; si.textContent = 'Guardar'; mal.textContent = gvError(er); }
+  });
+}
+
+// ---------- WhatsApp de reportes y soporte (ajustes.soporte; no necesita SQL) ----------
+// Sale en el Correo: debajo del grupo VIP y en «Tu compra no se aprobó».
+const SP = { num: null, error: false };
+const SP_BASE = '51917797543';
+async function cargarSoporte() {
+  try {
+    const r = await (await MCAuth.listo).from('ajustes').select('valor').eq('clave', 'soporte').maybeSingle();
+    if (r.error) throw r.error;
+    const n = String(r.data && r.data.valor && r.data.valor.numero || '');
+    SP.num = /^\d{9,15}$/.test(n) ? n : SP_BASE; SP.error = false;
+  } catch (e) { SP.num = ''; SP.error = true; }
+  renderSoporte();
+}
+function renderSoporte() {
+  const caja = $('spCaja'); if (!caja) return;
+  caja.hidden = !!GV.oculto; if (GV.oculto) return;
+  if (SP.num === null) { caja.innerHTML = '<div class="loader">Cargando…</div>'; cargarSoporte(); return; }
+  caja.innerHTML = `<span class="pz-i">${GV_WSP}</span><div class="pz-t"><b>Reportes y soporte</b><span>${SP.error ? 'No se pudo leer el número. Revisa tu internet.'
+    : `<a href="https://wa.me/${SP.num}" target="_blank" rel="noopener">wa.me/${SP.num}</a><br>Botón de WhatsApp en el Correo: debajo del grupo VIP y cuando se rechaza un pago.`}</span></div>
+    <div class="gv-bt"><button class="btn-ghost" type="button" id="spEd">${SP.error ? 'Reintentar' : 'Cambiar número'}</button></div>`;
+  $('spEd').addEventListener('click', () => { if (SP.error) { SP.num = null; renderSoporte(); } else spVentana(); });
+}
+// Acepta 9 dígitos, con 51 delante o el link wa.me entero; devuelve el número con 51
+function spNumero(t) {
+  const d = String(t || '').split('?')[0].replace(/\D/g, '');
+  return /^9\d{8}$/.test(d) ? '51' + d : /^519\d{8}$/.test(d) ? d : '';
+}
+function spVentana() {
+  const o = document.createElement('div'); o.className = 'yp-reg';
+  o.innerHTML = `<form class="yp-reg-in gv-f" role="dialog" aria-modal="true" aria-label="Reportes y soporte" autocomplete="off">
+    <h3>WhatsApp de reportes y soporte</h3>
+    <div><label for="spNum">Número</label><div class="sp-n"><span>wa.me/51</span><input class="inp" id="spNum" inputmode="tel" placeholder="917797543" value="${esc(SP.num.replace(/^51/, ''))}"></div></div>
+    <p>Cambia también en los mensajes que ya se enviaron.</p>
+    <div class="gv-mal" role="alert"></div>
+    <div class="yp-reg-pie"><button class="btn-ghost" type="button" data-cerrar>Cancelar</button><button class="btn-main" type="submit">Guardar</button></div>
+  </form>`;
+  document.body.appendChild(o);
+  const si = o.querySelector('[type=submit]'), mal = o.querySelector('.gv-mal'); let yendo = false;
+  o.addEventListener('click', e => { if (!yendo && e.target.closest('[data-cerrar]')) o.remove(); });
+  o.addEventListener('keydown', e => { if (e.key === 'Escape' && !yendo) o.remove(); });
+  o.addEventListener('input', () => { mal.textContent = ''; });
+  $('spNum').focus();
+  o.querySelector('form').addEventListener('submit', async e => {
+    e.preventDefault(); if (yendo) return;
+    const n = spNumero($('spNum').value);
+    if (!n) { mal.textContent = 'Escribe un celular de 9 dígitos que empiece con 9.'; $('spNum').focus(); return; }
+    yendo = true; si.disabled = true; si.textContent = 'Guardando…';
+    try {
+      const r = await (await MCAuth.listo).rpc('guardar_ajuste', { p_clave: 'soporte', p_valor: { numero: n } });
+      if (r.error) throw r.error;
+      SP.num = n; o.remove(); renderSoporte(); toast('Número guardado');
+    } catch (er) { yendo = false; si.disabled = false; si.textContent = 'Guardar'; mal.textContent = /no autorizado/i.test(er.message || '') ? 'Solo el administrador puede cambiarlo.' : 'No se pudo: ' + (er.message || 'revisa tu internet'); }
   });
 }
 
