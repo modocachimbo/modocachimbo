@@ -54,6 +54,13 @@ const PL = { v: null, cambios: false, cargado: false };
   .cu-form { display: grid; grid-template-columns: 1.2fr .7fr 1fr .8fr; gap: 10px; margin-top: 12px; }
   .cu-planes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .cu-vacio { color: var(--text-faint); padding: 10px 0; }
+  .pz:not([hidden]) { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .pz-i { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(198,224,0,.14); color: #C6E000; }
+  .pz.on .pz-i { background: rgba(255,200,0,.16); color: #FFC800; }
+  .pz-i svg { width: 22px; height: 22px; }
+  .pz-t { flex: 1; min-width: 0; } .pz-t b { display: block; font-size: 16px; } .pz-t span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: var(--text-dim); }
+  .pz button { flex: none; white-space: nowrap; }
+  @media (max-width: 600px) { .pz { flex-wrap: wrap; } .pz-t { flex: 1 1 0; } .pz button { width: 100%; justify-content: center; } }
   @media (max-width: 700px) { .cu-form { grid-template-columns: 1fr 1fr; } .cu-tabla .hide-m { display: none; } }
   @media (max-width: 1000px) { .pl-grid { grid-template-columns: 1fr; } .pl-cuatro { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .pl-fila6 { grid-template-columns: 1fr 1fr 1fr; } .pl-fila { grid-template-columns: 1fr 1fr 34px; } .pl-fila > :first-child { grid-column: 1 / -1; } .pl-fila.cab { display: none; } }`;
@@ -68,6 +75,7 @@ function plCambio() { PL.cambios = true; $('plGuardar').disabled = false; plEsta
 
 async function cargarPlanes(forzar) {
   if (PL.cargado && !forzar) return;
+  PZ.d = null; PZ.oculto = false;
   const body = $('plBody');
   body.innerHTML = '<div class="loader">Cargando…</div>';
   $('plGuardar').disabled = true;
@@ -143,6 +151,7 @@ function renderPlanes(errores) {
   PL.tab = PL.tab || 'planes'; body.setAttribute('data-pt', PL.tab);
   body.innerHTML = `
     ${errores && errores.length ? `<div class="perr pf-errs">${errores.map(esc).join('<br>')}</div>` : ''}
+    <div class="pcard pz" id="pzCaja"></div>
     <div class="pl-tabs" role="tablist">${[['planes', 'Planes'], ['pdf', 'Descargas PDF'], ['dia', 'Diamantes']].map(([k, n]) => `<button type="button" data-ptab="${k}" class="${PL.tab === k ? 'on' : ''}">${n}${plOfPct(k) ? `<i>-${plOfPct(k)}%</i>` : ''}</button>`).join('')}</div>
     <div class="pcard pl-card pl-sec">${plOfFila('descuento', 'Oferta general', 'en las 3 pestañas: planes, PDF y recargas de diamantes')}</div>
     <div class="pl-grid" data-pt="planes">${v.planes.map((p, i) => `
@@ -334,7 +343,7 @@ function renderPlanes(errores) {
   body.querySelectorAll('#plCob input').forEach(x => x.addEventListener('change', () => { C2.cobrados = [...body.querySelectorAll('#plCob input:checked')].map(i => i.value); plCambio(); }));
   body.querySelectorAll('#plDes input').forEach(x => x.addEventListener('change', () => { C2.descarga.lista = [...body.querySelectorAll('#plDes input:checked')].map(i => i.value); plCambio(); }));
   if (!plCiclos) plCargarCiclos().then(() => { { $('plCob').innerHTML = plChips(C2.cobrados, C2.modo !== 'lista'); $('plDes').innerHTML = plChips(C2.descarga.lista, C2.descarga.modo !== 'lista'); renderPlanesCiclosEventos(); } });
-  renderCupones();
+  renderCupones(); renderPausa();
   $('plFila').addEventListener('click', () => {
     C.tabla.push(['', 'Sí', 'No']); plCambio(); renderPlanes();
     const t = body.querySelector(`[data-f="${C.tabla.length - 1}"][data-c="0"]`); if (t) t.focus();
@@ -398,6 +407,62 @@ async function guardarPlanes() {
   plEstado('Publicado. Ábrelo con «Ver la página».');
   renderPlanes();
   toast('Planes guardados');
+}
+
+// ---------- Pausar / iniciar los días de los planes de todos (supabase/217-planes-pausa.sql) ----------
+// Se aplica al toque (con confirmación), no con «Guardar» de arriba.
+const PZ = { d: null, error: '' };
+const PZ_PAUSA = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+const PZ_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>';
+const pzN = (n, uno, mas) => (+n).toLocaleString('es-PE') + ' ' + (+n === 1 ? uno : mas);
+const pzError = e => /planes_pausa|schema cache|does not exist/i.test(e.message || '') ? 'Falta correr supabase/217-planes-pausa.sql en Supabase.' : /no autorizado/i.test(e.message || '') ? 'Solo el administrador puede pausar los planes.' : 'No se pudo: ' + (e.message || 'revisa tu internet');
+async function pzRpc(fn, args) { const r = await (await MCAuth.listo).rpc(fn, args); if (r.error) throw r.error; return r.data; }
+async function cargarPausa() {
+  try { PZ.d = await pzRpc('planes_pausa_ver'); PZ.error = ''; } catch (e) { PZ.d = {}; PZ.error = pzError(e); PZ.oculto = /no autorizado/i.test(e.message || ''); }
+  renderPausa();
+}
+function renderPausa() {
+  const caja = $('pzCaja'); if (!caja) return;
+  const d = PZ.d;
+  if (!d) { caja.innerHTML = '<div class="loader">Cargando…</div>'; cargarPausa(); return; }
+  caja.classList.toggle('on', !!d.activa); caja.hidden = !!PZ.oculto;   // un ayudante con permiso de Planes no la ve
+  if (PZ.oculto) return;
+  if (PZ.error) {
+    caja.innerHTML = `<div class="pz-t"><b>Días de los planes</b><span>${esc(PZ.error)}</span></div><button class="btn-ghost" type="button" id="pzBtn">Reintentar</button>`;
+    $('pzBtn').addEventListener('click', () => { PZ.d = null; renderPausa(); });
+    return;
+  }
+  const f = cuFecha(d.desde);
+  caja.innerHTML = d.activa
+    ? `<span class="pz-i">${PZ_PAUSA}</span><div class="pz-t"><b>Días en pausa desde el ${f}</b><span>${d.alumnos ? pzN(d.alumnos, 'alumno tiene', 'alumnos tienen') + ' Amatista o Leyenda guardado y cerrado hasta que inicies.' : 'Quien compre Amatista o Leyenda lo guarda hasta que inicies.'}</span></div>
+      <button class="btn-main" type="button" id="pzBtn">Iniciar conteo</button>`
+    : `<span class="pz-i">${PZ_PLAY}</span><div class="pz-t"><b>Los días de los planes están corriendo</b><span>${d.alumnos ? pzN(d.alumnos, 'alumno', 'alumnos') + ' con Amatista o Leyenda.' : 'Nadie tiene Amatista o Leyenda ahora.'}</span></div>
+      <button class="btn-ghost" type="button" id="pzBtn">Pausar días de todos</button>`;
+  $('pzBtn').addEventListener('click', () => pzConfirmar(!d.activa));
+}
+function pzConfirmar(pausar) {
+  const o = document.createElement('div'); o.className = 'yp-reg';
+  o.innerHTML = `<form class="yp-reg-in" role="dialog" aria-modal="true" aria-label="${pausar ? 'Pausar días de todos' : 'Iniciar conteo'}">
+    <h3>${pausar ? '¿Pausar los días de todos?' : '¿Iniciar el conteo?'}</h3>
+    <ul class="yp-bt-l queda">${(pausar
+      ? ['Amatista y Leyenda se cierran para todos y no gastan días', 'Lo que abras para todos en Accesos sigue abierto', 'Quien compre en la pausa guarda sus días completos', 'Descargas PDF y vidas ilimitadas siguen corriendo']
+      : ['Amatista y Leyenda se abren y sus días corren desde hoy, para todos', 'Cada alumno sigue con los días que tenía al pausar o al comprar']).map(t => `<li>${t}</li>`).join('')}</ul>
+    <div class="yp-reg-pie"><button class="btn-ghost" type="button" data-cerrar>Cancelar</button><button class="btn-main" type="submit">${pausar ? 'Pausar días' : 'Iniciar conteo'}</button></div>
+  </form>`;
+  document.body.appendChild(o);
+  const si = o.querySelector('[type=submit]'); let yendo = false;
+  o.addEventListener('click', e => { if (!yendo && (e.target === o || e.target.closest('[data-cerrar]'))) o.remove(); });
+  o.addEventListener('keydown', e => { if (e.key === 'Escape' && !yendo) o.remove(); });
+  si.focus();
+  o.querySelector('form').addEventListener('submit', async e => {
+    e.preventDefault(); if (yendo) return;
+    yendo = true; si.disabled = true; si.textContent = pausar ? 'Pausando…' : 'Iniciando…';
+    try {
+      PZ.d = await pzRpc('planes_pausa_poner', { p_pausar: pausar }); PZ.error = '';
+      o.remove(); renderPausa();
+      toast(pausar ? 'Días en pausa para todos' : 'Conteo iniciado para todos');
+    } catch (er) { yendo = false; si.disabled = false; si.textContent = pausar ? 'Pausar días' : 'Iniciar conteo'; toast(pzError(er), true); }
+  });
 }
 
 // ---------- Cupones de descuento (supabase/169-cupones.sql) ----------

@@ -36,6 +36,8 @@
     '.ypl-precio s{color:#6F6690;font:800 14px Nunito,sans-serif;margin-right:6px}' +
     '.ypl-cu{display:flex;align-items:center;gap:6px;margin:0 0 4px;font:800 12.5px Nunito,sans-serif;color:#C6E000}' +
     '.ypl-cu svg{width:15px;height:15px}' +
+    '.ypl-guarda{display:flex;gap:9px;align-items:flex-start;margin:8px 0 12px;padding:10px 12px;border-radius:13px;background:rgba(255,200,0,.12);border:1.5px solid rgba(255,200,0,.5);font:700 13px/1.4 Nunito,sans-serif;color:#F3EFFF}.ypl-guarda b{font-weight:900}.ypl-guarda svg{flex:none;width:18px;height:18px;color:#FFC800}' +
+    'html[data-modo="claro"] .ypl-guarda{background:rgba(255,205,0,.14);border-color:#FFCD00;color:#13322C}html[data-modo="claro"] .ypl-guarda svg{color:#A65400}' +
     '.ypl-paso{display:flex;gap:12px;margin-top:10px;padding:12px;border-radius:16px;background:#1A1530;border:1.5px solid #2A2346}' +
     '.ypl-paso.ok{border-color:rgba(198,224,0,.6)}' +
     '.ypl-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#2A2346;color:#EEEAF7;font:900 14px Nunito,sans-serif}' +
@@ -222,9 +224,17 @@
     if (!window.MCAuth) return Promise.resolve(null);
     return MCAuth.listo.then(function (c) { return c.rpc('yape_pausa'); }).then(function (r) { return r && !r.error ? r.data : null; }, function () { return null; });
   }
+  // Panel → Planes → «Pausar días de todos» (supabase/217): Amatista y Leyenda se venden, pero se abren al iniciar el conteo
+  var GUARDA = false;
+  function planesEnPausa() {
+    if (!window.MCAuth) return Promise.resolve(false);
+    return MCAuth.listo.then(function (c) { return c.from('ajustes').select('valor').eq('clave', 'planes_pausa').maybeSingle(); })
+      .then(function (r) { return !!(r && r.data && r.data.valor && r.data.valor.activa); }, function () { return false; });
+  }
   function abrir(P) {
     if (window.MCEnApp) return abrirYa(P);
-    pausa().then(function (t) {
+    Promise.all([pausa(), planesEnPausa()]).then(function (z) {
+      var t = z[0]; GUARDA = z[1] && !!P && (P.plan === 'area' || P.plan === 'total');
       if (!t) return abrirYa(P);
       ventana('<div class="ypl-est"><div class="ic oro">' + IC.reloj + '</div><h3>Compras <em>en pausa</em></h3><p>' + esc(t) + '</p>' +
         '<button type="button" class="ypl-bt" data-cerrar>Entendido</button><small class="ypl-ayuda">¿Es urgente? <a href="#" data-ayuda>Escríbenos por WhatsApp</a></small></div>', (P || {}).color)
@@ -253,16 +263,17 @@
     var archivo = null;
     var o = ventana(
       '<div class="ypl-dos"><div class="ypl-izq">' +
-      '<div class="ypl-top"><span class="ic' + (P.pase ? ' pase' : '') + '">' + (P.pase ? P.pase : DIA && P.img ? '<img src="' + esc(P.img) + '" alt="" style="width:100%;height:100%;object-fit:contain">' : P.plan === 'total' ? IC.total : IC.area) + '</span><span><b>' + esc(nombre) + '</b><small>' + per + (DIA ? '' : ' · se activa en tu cuenta') + '</small></span></div>' +
+      '<div class="ypl-top"><span class="ic' + (P.pase ? ' pase' : '') + '">' + (P.pase ? P.pase : DIA && P.img ? '<img src="' + esc(P.img) + '" alt="" style="width:100%;height:100%;object-fit:contain">' : P.plan === 'total' ? IC.total : IC.area) + '</span><span><b>' + esc(nombre) + '</b><small>' + per + (DIA ? '' : GUARDA ? '' : ' · se activa en tu cuenta') + '</small></span></div>' +
       '<div class="ypl-precio"><span>Total a pagar</span><span><s id="yplAntes"></s><b id="yplPrecio">' + sol(precio) + '</b></span></div>' +
       (cupon ? '<div class="ypl-cu" id="yplCu">' + IC.cupon + '<span>Cupón <b>' + esc(cupon) + '</b> aplicado</span></div>' : '') +
+      (GUARDA ? '<div class="ypl-guarda">' + IC.reloj + '<span><b>Tu plan se abre cuando inicie el conteo.</b> Compras ahora y guardas todos tus días.</span></div>' : '') +
       '<div class="ypl-paso" id="yplP1"><span class="ypl-n">1</span><div class="ypl-c"><h4 id="yplH1">Yapea <span data-monto>' + sol(precio) + '</span></h4><div class="ypl-num"><div><b>' + YAPE + '</b><small>A nombre de ' + YAPE_NOMBRE + '</small></div><button type="button" data-copiar>Copiar</button></div><div class="pm-nota" id="yplNota"></div></div></div>' +
       '<div class="ypl-nota">' + IC.escudo + '<span>Revisamos cada pago. Si la captura no corresponde a un Yape real, ' + (DIA ? 'los diamantes se quitan' : 'el acceso se quita') + '.</span></div>' +
       '</div><div class="ypl-der">' +
       '<div class="ypl-paso" id="yplP2"><span class="ypl-n">2</span><div class="ypl-c"><h4>Sube tu captura</h4><label class="ypl-sube" id="yplSube">' + IC.sube + '<span>Elegir captura</span><input type="file" accept="image/*" id="yplFile"></label></div></div>' +
       '<div class="ypl-paso" id="yplP3"><span class="ypl-n">3</span><div class="ypl-c"><h4 id="yplH3">Código de seguridad</h4><div class="ypl-cod"><input inputmode="numeric" maxlength="1" aria-label="Primer número"><input inputmode="numeric" maxlength="1" aria-label="Segundo número"><input inputmode="numeric" maxlength="1" aria-label="Tercer número"></div>' +
         '<div class="ypl-ej"><i><span>?</span><span>?</span><span>?</span></i><span id="yplEj">Los 3 números que salen en <b>tu</b> captura, junto a «Código de seguridad».</span></div></div></div>' +
-      '<button type="button" class="ypl-bt" id="yplEnviar" disabled>' + (DIA ? 'Enviar y recargar' : 'Enviar y activar') + '</button>' +
+      '<button type="button" class="ypl-bt" id="yplEnviar" disabled>' + (DIA ? 'Enviar y recargar' : GUARDA ? 'Enviar y guardar mi plan' : 'Enviar y activar') + '</button>' +
       '<div class="ypl-nota">' + IC.escudo + '<span>Revisamos cada pago. Si la captura no corresponde a un Yape real, ' + (DIA ? 'los diamantes se quitan' : 'el acceso se quita') + '.</span></div>' +
       '<small class="ypl-ayuda">¿Problemas? <a href="#" data-wsp>Escríbenos por WhatsApp</a></small>' +
       '</div></div>', P.color, 'ancha');
@@ -384,20 +395,20 @@
           '<button type="button" class="ypl-bt" data-cerrar>Entendido</button></div>';
       } else if (d.estado === 'aprobada' && d.en_correo) {
         // Desde 205: el plan llega como paquete al Correo y se activa al tocar «Obtener»
-        h = '<div class="ypl-est"><div class="ic">' + IC.check + '</div><h3>¡Pago <em>aprobado</em>!</h3><p>Tu <b>' + esc(d.detalle || nombre) + '</b> te espera en tu <b>Correo</b>. Ábrelo y toca «Obtener»: tus días empiezan a contar desde ese momento.</p>' +
+        h = '<div class="ypl-est"><div class="ic">' + IC.check + '</div><h3>¡Pago <em>aprobado</em>!</h3><p>Tu <b>' + esc(d.detalle || nombre) + '</b> te espera en tu <b>Correo</b>. Ábrelo y toca «Obtener»' + (GUARDA ? ' para guardarlo: se abre cuando inicie el conteo, con todos sus días.' : ': tus días empiezan a contar desde ese momento.') + '</p>' +
           '<button type="button" class="ypl-bt" data-correo>Abrir mi Correo</button></div>';
       } else if (d.estado === 'aprobada') {
         h = '<div class="ypl-est"><div class="ic">' + IC.check + '</div><h3>¡Plan <em>activado</em>!</h3><p>Tu <b>' + esc(d.detalle || nombre) + '</b> ya está en tu cuenta.</p>' +
           (d.vence ? '<span class="ypl-chip">' + IC.cal + 'Hasta el ' + fecha(d.vence) + '</span>' : '') +
           '<a class="ypl-bt" href="index.html">Empezar a estudiar</a></div>';
-      } else if (d.estado === 'revision' && d.prueba) {
+      } else if (d.estado === 'revision' && d.prueba && !GUARDA) {
         h = '<div class="ypl-est"><div class="ic">' + IC.llave + '</div><h3>Ya puedes <em>estudiar</em></h3><p>Te dimos <b>acceso de prueba hasta mañana</b> mientras confirmamos tu Yape de <b>' + sol(d.monto || precio) + '</b>. Cuando lo confirmemos, tu plan queda completo.</p>' +
           '<span class="ypl-chip">' + IC.reloj + 'Pago en revisión</span>' +
           '<a class="ypl-bt" href="index.html">Empezar a estudiar</a></div>';
       } else if (d.estado === 'rechazada') {
         h = '<div class="ypl-est"><div class="ic rojo">' + IC.no + '</div><h3>No se <em>activó</em></h3><p>' + esc(d.nota || 'No encontramos ese pago.') + '</p><button type="button" class="ypl-bt gris" data-wsp2>Escribir por WhatsApp</button></div>';
       } else {
-        h = '<div class="ypl-est"><div class="ic oro">' + IC.reloj + '</div><h3>Pago en <em>revisión</em></h3><p>Estamos revisando tu Yape de <b>' + sol(d.monto || precio) + '</b>. Tu plan se activa apenas lo confirmemos, normalmente el mismo día. Puedes cerrar esta ventana.</p>' +
+        h = '<div class="ypl-est"><div class="ic oro">' + IC.reloj + '</div><h3>Pago en <em>revisión</em></h3><p>Estamos revisando tu Yape de <b>' + sol(d.monto || precio) + '</b>. ' + (GUARDA ? 'Apenas lo confirmemos, tu plan queda guardado y se abre cuando inicie el conteo.' : 'Tu plan se activa apenas lo confirmemos, normalmente el mismo día.') + ' Puedes cerrar esta ventana.</p>' +
           '<button type="button" class="ypl-bt" data-cerrar>Entendido</button></div>';
       }
       caja.innerHTML = h;

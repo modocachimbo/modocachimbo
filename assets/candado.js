@@ -297,7 +297,17 @@
     // (rápido). Si lo abre, quien llamó entra solo; si no, se muestra el código al toque (lo lento sigue por detrás)
     var est0 = MCAcceso.idEstado ? MCAcceso.idEstado() : {};
     var verif = !op.pagina && !!(window.MCAuth && MCAuth.usuario && MCAuth.usuario()) && Date.now() - (est0.t || 0) > 2 * 60 * 1000 && !!MCAcceso.refrescarID;
-    function listo() { caja.classList.remove('mck-verif'); }
+    // Tiene el plan, pero el profe pausó los días (supabase/217): se dice en vez de pedirle código
+    function planGuardado() {
+      if (!MCAcceso.guardadoPara || !MCAcceso.guardadoPara(producto) || caja.querySelector('.mck-guardado')) return;
+      var s = caja.querySelector('.mck-sub'), d = document.createElement('div');
+      d.className = 'mck-lleno mck-guardado';
+      d.innerHTML = '<b>Tu plan está guardado</b><span style="margin-bottom:0">Se abre cuando inicie el conteo. Mientras tanto no gastas ningún día.</span>';
+      s.parentNode.insertBefore(d, s); s.remove();
+      [].forEach.call(caja.querySelectorAll('#mckCod,#mckBtn,.mck-yape,.mck-wa'), function (e) { e.style.display = 'none'; });
+    }
+    function listo() { caja.classList.remove('mck-verif'); planGuardado(); }
+    planGuardado();
     if (verif) {
       caja.classList.add('mck-verif'); setTimeout(listo, 5000);
       MCAcceso.refrescarID(true, true).then(function () { if (!MCAcceso.accesoLocal(producto)) listo(); }, listo);

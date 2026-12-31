@@ -139,7 +139,7 @@
   }
   function codigosPara(x) {
     var a = accesos();
-    return Object.keys(a).filter(function (c) { return cubre(a[c].producto, x); });
+    return Object.keys(a).filter(function (c) { return cubre(a[c].producto, x) && !enPausa(a[c].producto); });
   }
 
   /* ---- Abierto para todos desde el panel ----
@@ -347,7 +347,7 @@
         // Ya es un plan de su cuenta: se trae al toque
         return refrescarID(true, true).then(function () {
           var res = { ok: true, codigo: d.codigo, producto: d.producto, vence: d.vence || '', porId: true, mensaje: d.mensaje };
-          if (x && !idCubre(x) && idEstado().permitido) { res.ok = false; res.mensaje = 'Tu código quedó activado en tu cuenta, pero es para otro paquete.'; }
+          if (x && !idCubre(x) && idEstado().permitido) { res.ok = false; res.mensaje = guardadoPara(x) ? 'Tu código ya está en tu cuenta. Tu plan se abre cuando inicie el conteo, con todos sus días.' : 'Tu código quedó activado en tu cuenta, pero es para otro paquete.'; }
           return res;
         });
       }, function () { return null; });
@@ -372,7 +372,7 @@
     return Object.keys(a).map(function (c) { return { codigo: c, producto: a[c].producto, vence: a[c].vence, error: a[c].error || '' }; });
   }
   function activos() {
-    return todos().filter(function (x) { return !x.error; })
+    return todos().filter(function (x) { return !x.error && !enPausa(x.producto); })
       .concat(idActivos().map(function (g) { return { codigo: 'ID', producto: g.producto, vence: g.vence || '', porId: true }; }));
   }
 
@@ -416,9 +416,19 @@
   }
 
   /* ---- Acceso por ID (supabase/70-acceso-por-id.sql) ----
-     { uid, t: última pregunta, ok: última respuesta buena, permitido, equipos, max, lista: [{ id, producto, vence }] } */
+     { uid, t: última pregunta, ok: última respuesta buena, permitido, equipos, max, lista: [{ id, producto, vence }], pausa, guardados }
+     pausa: el profe pausó los planes (supabase/217): Amatista y Leyenda no abren nada hasta que inicie el conteo;
+     los de este alumno van en guardados, con sus días completos */
   function cacheID() { try { return JSON.parse(leer(K_ID) || 'null') || {}; } catch (e) { return {}; } }
+  function enPausa(producto) { return !!cacheID().pausa && /(^|,)(TODO-VIP|area-)/.test(String(producto || '')); }
   function vigenteID(g) { return !!g && (!g.vence || g.vence >= hoyLima()); }
+  // Planes en pausa de esta cuenta (también los de un código antiguo guardado en este equipo)
+  function guardados() {
+    var c = cacheID(), u = window.MCAuth && MCAuth.usuario ? MCAuth.usuario() : null;
+    if (LIBRE || !c.pausa || (u && c.uid && u.id !== c.uid)) return [];
+    return (c.guardados || []).concat(todos().filter(function (x) { return !x.error && enPausa(x.producto); }));
+  }
+  function guardadoPara(x) { return guardados().some(function (g) { return cubre(g.producto, x); }); }
   // Lo que vale en este equipo: de la cuenta con la que se entró, sin vencer y confirmado hace menos de 7 días
   function idActivos() {
     var c = cacheID(), u = window.MCAuth && MCAuth.usuario ? MCAuth.usuario() : null;
@@ -452,7 +462,7 @@
         if (r.error || !r.data) return;   // sin supabase/70 todavía: no se toca nada
         var d = r.data, u = MCAuth.usuario();
         var lista = (d.lista || []).map(function (g) { return { id: g.id, producto: g.producto, vence: g.vence || '' }; });
-        var ahora = { uid: u ? u.id : '', t: Date.now(), ok: Date.now(), permitido: d.permitido !== false, lleno: !!d.lleno, otros: d.otros || [], equipos: d.equipos || 0, max: d.max || 0, lista: lista };
+        var ahora = { uid: u ? u.id : '', t: Date.now(), ok: Date.now(), permitido: d.permitido !== false, lleno: !!d.lleno, otros: d.otros || [], equipos: d.equipos || 0, max: d.max || 0, pausa: !!d.pausa, guardados: d.guardados || [], lista: lista };
         escribir(K_ID, JSON.stringify(ahora));
         var nuevos = (d.lista || []).filter(function (g) { return g.nuevo; });
         if (nuevos.length) avisoActivado(nuevos);
@@ -484,7 +494,7 @@
       return avisarOtros().then(function () { return r; });
     }).then(function (r) {
       var d = r.data || {}, u = MCAuth.usuario();
-      escribir(K_ID, JSON.stringify({ uid: u ? u.id : '', t: Date.now(), ok: Date.now(), permitido: d.permitido !== false, lleno: !!d.lleno, otros: d.otros || [], equipos: d.equipos || 0, max: d.max || 0,
+      escribir(K_ID, JSON.stringify({ uid: u ? u.id : '', t: Date.now(), ok: Date.now(), permitido: d.permitido !== false, lleno: !!d.lleno, otros: d.otros || [], equipos: d.equipos || 0, max: d.max || 0, pausa: !!d.pausa, guardados: d.guardados || [],
         lista: (d.lista || []).map(function (g) { return { id: g.id, producto: g.producto, vence: g.vence || '' }; }) }));
       return d;
     });
@@ -681,5 +691,5 @@
     }).catch(function () { return true; });
   }
 
-  window.MCAcceso = { traerDeCuenta: traerDeCuenta, cicloAnterior: cicloAnterior, cicloDescarga: cicloDescarga, verificar: verificar, activar: activar, activos: activos, todos: todos, estado: estado, soltar: soltar, accesoLocal: accesoLocal, idEstado: idEstado, refrescarID: refrescarID, usarAqui: usarAqui, avisoLleno: function () { var c = cacheID(); if (c.lleno && !c.permitido) avisoLleno(c, true); }, nombreProd: nombreProd, celebrar: celebrar, alAbiertos: function (fn) { alAbiertos.push(fn); }, antiguo: antiguo, cubre: cubre, puerta: puerta, AREAS: AREAS };
+  window.MCAcceso = { enPausa: enPausa, guardados: guardados, guardadoPara: guardadoPara, traerDeCuenta: traerDeCuenta, cicloAnterior: cicloAnterior, cicloDescarga: cicloDescarga, verificar: verificar, activar: activar, activos: activos, todos: todos, estado: estado, soltar: soltar, accesoLocal: accesoLocal, idEstado: idEstado, refrescarID: refrescarID, usarAqui: usarAqui, avisoLleno: function () { var c = cacheID(); if (c.lleno && !c.permitido) avisoLleno(c, true); }, nombreProd: nombreProd, celebrar: celebrar, alAbiertos: function (fn) { alAbiertos.push(fn); }, antiguo: antiguo, cubre: cubre, puerta: puerta, AREAS: AREAS };
 })();
