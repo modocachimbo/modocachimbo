@@ -207,6 +207,7 @@
       '.mcb-vip a svg{width:20px;height:20px;flex:none}' +
       // Celular: solo el botón, para que el mensaje se siga leyendo
       '@media (max-width:699px){.mcb-vip{margin:8px 0 6px;padding:0;border:0;background:none}.mcb-vip>div{display:none}.mcb-vip a{flex:1;min-width:0;padding:13px 10px}}' +
+      '.mcb-sop{position:relative;margin:0 0 10px}.mcb-sop a{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(19,120,60,.55);color:#0c5a2b;text-decoration:none;font:800 15px/1 ' + N + '}.mcb-sop svg{width:18px;height:18px;flex:none}' +
       '.mcb-premio{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:22px;padding:18px 22px;border:2px solid #8a6a12;border-radius:14px;background:linear-gradient(180deg,#2a2218,#221b24);max-width:640px}' +
       '.mcb-premio.ya{border-color:#2A2346;background:#17132c}' +
       '.mcb-premio>span{font:700 18px/1.2 ' + N + ';color:#fff}' +
@@ -249,7 +250,7 @@
       '.mcb-clip{position:absolute;top:-6px;right:44px;width:30px;height:70px;z-index:2}.mcb-clip svg{width:100%;height:100%}' +
       '.mcb-marca{position:absolute;left:-2%;top:26%;transform:rotate(-20deg);font:italic 900 92px/1 ' + D + ';color:rgba(42,37,64,.04);white-space:nowrap;pointer-events:none;user-select:none}' +
       '.mcb-marca.dos{left:auto;right:-6%;top:auto;bottom:6%}' +
-      '.mcb-papel{position:relative;z-index:1;padding:34px 60px 18px 0;overflow-y:auto;min-height:0;flex:1;scrollbar-width:thin}' +
+      '.mcb-papel{position:relative;z-index:1;padding:34px 60px 18px 0;overflow-y:auto;min-height:0;flex:1;scrollbar-width:none}.mcb-papel::-webkit-scrollbar{display:none}' +
       '.mcb-carta h2{margin:0;padding:0 0 10px;border-bottom:2px solid #B9B4CA;font:700 34px/1.05 ' + D + ';text-transform:none;color:#3A3452;letter-spacing:0}' +
       '.mcb-carta .mcb-de{margin:10px 0 16px;font:700 15px/1.3 ' + N + ';color:#6E6889}.mcb-carta .mcb-de b{color:#5E7000}' +
       '.mcb-carta .mcb-tx{font:600 18px/1.55 ' + N + ';color:#2A2540}.mcb-carta .mcb-tx a{color:#1C6ED6}' +
@@ -325,6 +326,10 @@
       '@media (max-width:1100px){.mcb-it{padding:16px 30px 16px 18px;min-height:84px}.mcb-ic,.mcb-ic svg{width:50px;height:48px}.mcb-it-tx b{font-size:23px}.mcb-carta{padding:9px 24px}.mcb-papel{padding:28px 44px 14px 0}.mcb-carta h2{font-size:30px}.mcb-fc{width:76px;height:76px}.mcb-fc>svg{width:42px;height:42px}.mcb-pie .mcb-b{min-width:170px}}' +
       '@media (max-height:560px) and (min-width:700px){.mcb-it{min-height:64px;padding:10px 28px 10px 16px}.mcb-ic,.mcb-ic svg{width:40px;height:38px}.mcb-ver{padding:10px 14px}.mcb-papel{padding:16px 40px 8px 0}.mcb-carta h2{font-size:25px}.mcb-carta .mcb-tx{font-size:15px}.mcb-fc{width:58px;height:58px}.mcb-fc>svg{width:32px;height:32px;margin-bottom:6px}.mcb-fc b{font-size:13px}.mcb-adj{padding:8px 0 14px;gap:8px}.mcb-clip{height:50px;width:22px}.mcb-feliz-banda{gap:14px;padding:18px}.mcb-feliz h3{font-size:32px}.mcb-fc.gr{width:96px;height:96px}.mcb-fc.gr>svg{width:58px;height:58px}.mcb-fc.gr .mcb-fc-art{zoom:.55;top:8px}.mcb-pie .mcb-b{min-width:140px}}' +
       '@media (max-width:699px){.mcb-it{padding:16px 30px 16px 18px;min-height:82px}.mcb-ic,.mcb-ic svg{width:48px;height:46px}.mcb-it-tx b{font-size:22px}.mcb-ver{padding:14px 14px 16px}.mcb-volver{margin:4px 4px 14px;text-align:left}.mcb-carta{padding:9px 18px}.mcb-papel{padding:26px 34px 12px 0}.mcb-clip{right:18px;height:56px;width:24px}.mcb-carta h2{font-size:28px}.mcb-carta .mcb-tx{font-size:16.5px}.mcb-marca{font-size:64px}.mcb-fc{width:70px;height:70px}.mcb-fc>svg{width:38px;height:38px}.mcb-adj{gap:10px}.mcb-pie .mcb-b{min-width:0}.mcb-feliz h3{font-size:36px}.mcb-fc.gr{width:104px;height:104px}.mcb-fc.gr>svg{width:64px;height:64px}.mcb-fc.gr .mcb-fc-art{zoom:.6;top:8px}.mcb-fc.gr b{font-size:17px}.mcb-feliz h3{font-size:34px}}' +
+      '@media (max-width:699px){.mcb-sop{margin-top:3px}}' +
+      // Celular chico: lo de abajo más junto. Echado: toda la carta se desliza, para que el texto no quede tapado
+      '@media (max-width:699px) and (max-height:760px){.mcb-papel{padding-top:16px}.mcb-carta .mcb-de{margin:6px 0 8px}.mcb-adj{padding:8px 0 10px}.mcb-fc{width:54px;height:54px}.mcb-fc>svg{width:30px;height:30px;margin-bottom:6px}.mcb-fc b{font-size:12px}.mcb-vip{margin:2px 0 4px}.mcb-vip a{padding:10px}.mcb-sop{margin-bottom:6px}.mcb-sop a{padding:7px 10px;font-size:14px}}' +
+      '@media (max-height:560px) and (min-width:700px){.mcb-carta{overflow-y:auto;scrollbar-width:none}.mcb-carta::-webkit-scrollbar,.mcb-carta::after{display:none}.mcb-carta>div{flex:none}.mcb-papel{overflow:visible}}' +
       '@media (max-width:360px){.mcb-tab{font-size:20px;gap:6px;padding-left:8px}.mcb-tab svg{width:20px;height:20px}.mcb-pie .mcb-b{font-size:17px}}' +
       // ===== Modo claro (html[data-modo="claro"]): paleta oficial; el oscuro no cambia =====
       (function () {
@@ -530,7 +535,7 @@
       '<div class="mcb-de">De: <b>' + esc(m.de || 'Modo Cachimbo') + '</b> · ' + hace(m.creado) + (pend ? (esPlan(m) ? ' · <span class="mcb-vence">Tus días empiezan a contar cuando lo actives</span>' : ' · <span class="mcb-vence' + (quedan(m) <= 3 ? ' ya' : '') + '">' + venceTxt(m) + ': reclámalo antes o lo pierdes</span>') : '') + '</div>' +
       imagen(m) + '<div class="mcb-tx">' + (texto(m.cuerpo) || (m.imagen && !t.length ? ' ' : '') || (m.clase === 'regalo' ? '<p>¡El equipo de Modo Cachimbo te mandó un regalo!</p>' : (t.length ? '<p>Tienes una recompensa por obtener.</p>' : ''))) + '</div>' +
       (m.enlace ? '<a class="mcb-ir" href="' + esc(m.enlace) + '"' + fuera(m.enlace) + '>Ir ahora ›</a>' : '') +
-      '</div>' + fichas + grupoVip(m) + '</div>';
+      reclamo(m) + '</div>' + fichas + grupoVip(m) + soporte(m) + '</div>';
     v.scrollTop = 0;
   }
   // Imagen del mensaje (Panel → Correo; supabase/219); si trae enlace, tocarla lo abre
@@ -540,6 +545,27 @@
     return m.enlace ? '<a class="mcb-img" href="' + esc(m.enlace) + '"' + fuera(m.enlace) + '>' + i + '</a>' : '<div class="mcb-img">' + i + '</div>';
   }
   function fuera(u) { return /^https?:/.test(u) && u.indexOf(location.origin) !== 0 ? ' target="_blank" rel="noopener"' : ''; }
+  // WhatsApp de reportes y soporte: el número se cambia en Panel → Planes (ajustes.soporte); mientras llega, el de siempre
+  var sopNum = '', sopPide = null;
+  function sopLink(t) { return 'https://wa.me/' + (sopNum || (window.MC_CONFIG && MC_CONFIG.WHATSAPP) || '51917797543') + '?text=' + encodeURIComponent(t); }
+  function sopA(t, txt) {
+    if (!sopPide && window.MCAuth) sopPide = MCAuth.listo.then(function (c) { return c.from('ajustes').select('valor').eq('clave', 'soporte').maybeSingle(); }).then(function (r) {
+      var n = r.data && r.data.valor && String(r.data.valor.numero || '');
+      if (!/^\d{9,15}$/.test(n)) return;
+      sopNum = n;
+      if (caja) caja.querySelectorAll('[data-sop]').forEach(function (a) { a.href = sopLink(a.dataset.sop); });
+    }).catch(function () { sopPide = null; });
+    return '<a href="' + esc(sopLink(t)) + '" data-sop="' + esc(t) + '" target="_blank" rel="noopener">' + I_WSP + txt + '</a>';
+  }
+  // Compra rechazada: escribir al WhatsApp con el mensaje ya puesto
+  function reclamo(m) {
+    if (m.clase !== 'compra' || m.premio || !/no se aprob/i.test(m.titulo || '')) return '';
+    return '<div class="mcb-vip"><div><b>¿Crees que es un error?</b><span>Escríbenos y adjunta tu captura</span></div>' + sopA('Hola Nova, tengo problemas con mi pago, te adjunto la captura u otra prueba.', 'Escribir por WhatsApp') + '</div>';
+  }
+  // Debajo del grupo VIP, en el mensaje del plan: solo para reportes y soporte
+  function soporte(m) {
+    return m.clase === 'compra' && esPlan(m) ? '<div class="mcb-sop">' + sopA('Hola Nova, tengo un reporte o necesito soporte con mi plan.', 'Reportes y soporte') + '</div>' : '';
+  }
   // Grupo VIP de WhatsApp del ciclo en que compró su plan (Panel → Planes; supabase/218)
   function grupoVip(m) {
     var g = m.grupo;
