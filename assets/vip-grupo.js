@@ -2,12 +2,15 @@
    Modo Cachimbo · «Únete al grupo VIP Leyenda» (WhatsApp)
    - En el inicio (data-auto): ventana flotante a quien tiene un plan
      activo (por ID o código). Sale hasta que toque «Unirme» o
-     «Ya estoy en el grupo»; con la X vuelve a salir en 2 días.
-   - assets/yape-plan.js pone el botón al terminar de enviar la captura.
+     «Ya estoy en el grupo»; con la X vuelve a salir en 2 días. Si
+     le toca el grupo de otro ciclo, vuelve a salir.
+   - assets/yape-plan.js pone la tarjeta cuando el pago está aprobado.
+   - El link se pega en Panel → Planes → «Grupo VIP del ciclo» y solo lo
+     recibe quien tiene plan: rpc mi_grupo_vip (supabase/218).
    ========================================================= */
 (function () {
   if (window.MCVipGrupo) return;
-  var LINK = (window.MC_CONFIG && MC_CONFIG.WHATSAPP_VIP) || 'https://chat.whatsapp.com/I5dUc409eteLQ7lGDMNPi4';
+  var G = null;   // el grupo que le toca: { id, nombre, link }
   var s = document.currentScript, AUTO = !!(s && s.hasAttribute('data-auto'));
   var BASE = s && s.src ? s.src.replace(/assets\/vip-grupo\.js(\?.*)?$/, '') : '';
   var DIA = 864e5;
@@ -15,8 +18,13 @@
   function uid() { var u = window.MCAuth && MCAuth.usuario ? MCAuth.usuario() : null; return u ? u.id : ''; }
   function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function escribir(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function hecho() { return !!leer('mc_vip_ok:' + uid()); }
-  function marcar() { escribir('mc_vip_ok:' + uid(), String(Date.now())); }
+  // Por grupo: el 1 es el de antes de haber ciclos (su marca vieja no lleva número)
+  function hecho() { return !!G && !!(leer('mc_vip_ok:' + uid() + ':' + G.id) || (G.id === 1 && leer('mc_vip_ok:' + uid()))); }
+  function marcar(g) { g = g && g.id ? g : G; if (g) escribir('mc_vip_ok:' + uid() + ':' + g.id, String(Date.now())); }
+  function bueno(g) { return g && /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(g.link || '') ? g : null; }
+  function traer() {
+    return MCAuth.listo.then(function (c) { return c.rpc('mi_grupo_vip'); }).then(function (r) { G = bueno(r && !r.error && r.data); return G; }, function () { return null; });
+  }
   function luego() { escribir('mc_vip_luego:' + uid(), String(Date.now())); }
   function esperando() { return Date.now() - (+leer('mc_vip_luego:' + uid()) || 0) < 2 * DIA; }
 
@@ -44,16 +52,25 @@
     '.vip-card b{display:block;font:italic 900 21px/1.1 "Barlow Condensed",Nunito,sans-serif;text-transform:uppercase;color:#fff}' +
     '.vip-card b em{font-style:inherit;color:#25D366}' +
     '.vip-card span{display:block;margin:4px 0 0;font-size:13px;font-weight:700;color:#BDB9D6;line-height:1.4}' +
-    '.vip-card .vip-bt{margin-top:12px;padding:12px;font-size:16px}';
+    '.vip-card .vip-bt{margin-top:12px;padding:12px;font-size:16px}' +
+    // Modo claro: letras oscuras sobre blanco y verde hoja
+    'html[data-modo="claro"] .vip-ov{background:rgba(19,50,44,.45)}' +
+    'html[data-modo="claro"] .vip{background:#FFFFFF;border-color:#E2E4E8;color:#13322C;box-shadow:0 24px 60px rgba(19,50,44,.25)}' +
+    'html[data-modo="claro"] .vip-x{background:#F3F4F6;color:#5B6B67}' +
+    'html[data-modo="claro"] .vip-tag{background:#FFF6D1;border-color:#FFCD00;color:#7A4A00}' +
+    'html[data-modo="claro"] .vip h3,html[data-modo="claro"] .vip-card b{color:#13322C}' +
+    'html[data-modo="claro"] .vip h3 em,html[data-modo="claro"] .vip-card b em{color:#0F7A1F}' +
+    'html[data-modo="claro"] .vip p,html[data-modo="claro"] .vip-card span{color:#3D4F4A}' +
+    'html[data-modo="claro"] .vip-ya{color:#5B6B67}' +
+    'html[data-modo="claro"] .vip-card{background:#E9F6EB;border-color:rgba(22,168,43,.45)}';
   function css() {
     if (document.getElementById('vipCss')) return;
     var st = document.createElement('style'); st.id = 'vipCss'; st.textContent = CSS; document.head.appendChild(st);
   }
-  function abrirGrupo() { marcar(); window.open(LINK, '_blank', 'noopener'); }
 
   // Ventana flotante
   function abrir() {
-    if (document.getElementById('vipOv')) return;
+    if (!G || document.getElementById('vipOv')) return;
     css();
     var ov = document.createElement('div'); ov.className = 'vip-ov'; ov.id = 'vipOv';
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'vipTit');
@@ -62,7 +79,7 @@
       '<span class="vip-tag">\u2605 Solo con plan</span>' +
       '<h3 id="vipTit">Únete al grupo <em>VIP Leyenda</em></h3>' +
       '<p>Por tener tu plan, tienes un lugar en nuestro grupo de WhatsApp: avisos, material y ayuda directa.</p>' +
-      '<a class="vip-bt" href="' + LINK + '" target="_blank" rel="noopener">' + WSP + 'Unirme al grupo</a>' +
+      '<a class="vip-bt" href="' + G.link + '" target="_blank" rel="noopener">' + WSP + 'Unirme al grupo</a>' +
       '<button type="button" class="vip-ya">Ya estoy en el grupo</button></div>';
     document.body.appendChild(ov);
     requestAnimationFrame(function () { ov.classList.add('show'); });
@@ -73,24 +90,27 @@
     ov.addEventListener('click', function (e) { if (e.target === ov) { luego(); cerrar(); } });
   }
 
-  // Tarjeta para la ventana de Yape
+  // Tarjeta para la ventana de Yape (solo con el pago aprobado; antes hay que llamar a traer)
   function tarjeta() {
+    if (!G) return null;
     css();
     var d = document.createElement('div'); d.className = 'vip-card';
     d.innerHTML = '<b>Únete al grupo <em>VIP Leyenda</em></b><span>Avisos, material y ayuda directa para los que tienen plan.</span>' +
-      '<a class="vip-bt" href="' + LINK + '" target="_blank" rel="noopener">' + WSP + 'Unirme al grupo</a>';
-    d.querySelector('a').addEventListener('click', marcar);
+      '<a class="vip-bt" href="' + G.link + '" target="_blank" rel="noopener">' + WSP + 'Unirme al grupo</a>';
+    d.querySelector('a').addEventListener('click', function () { marcar(); });
     return d;
   }
 
   // Inicio: solo si tiene un plan activo y no hay otra ventana abierta
   function otraVentana() { return document.querySelector('#dnFondo,.mcan-ov,#mcLleno,#mcIdAviso,#mckHoja,#vipOv'); }
   function revisar() {
-    if (!uid() || hecho() || esperando() || !window.MCAcceso) return;
+    if (!uid() || esperando() || !window.MCAcceso) return;
     var r = MCAcceso.refrescarID ? MCAcceso.refrescarID(false) : Promise.resolve();
     r.then(function () {
       var tiene = (MCAcceso.activos ? MCAcceso.activos() : []).concat(MCAcceso.guardados ? MCAcceso.guardados() : []).length > 0;
-      if (!tiene) return;
+      return tiene ? traer() : null;
+    }).then(function (g) {
+      if (!g || hecho()) return;
       var n = 0;
       (function intentar() {
         if (hecho()) return;
@@ -108,5 +128,5 @@
     if (document.readyState === 'complete') arrancar(); else window.addEventListener('load', arrancar);
   }
 
-  window.MCVipGrupo = { link: LINK, abrir: abrir, tarjeta: tarjeta, hecho: hecho, marcar: marcar };
+  window.MCVipGrupo = { traer: traer, abrir: abrir, tarjeta: tarjeta, hecho: hecho, marcar: marcar };
 })();
