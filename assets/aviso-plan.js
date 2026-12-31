@@ -17,9 +17,7 @@
     A.forEach(function (a) {
       String(a.producto || '').split(',').forEach(function (p) {
         var t = TIPOS.filter(function (x) { return x[0].test(p); })[0], v = a.vence || '';
-        if (!t) return;
-        if (MCAcceso.enPausa && MCAcceso.enPausa(a.producto)) v = '';   // días en pausa: no avisa
-        if (v && v < h) return;
+        if (!t || (v && v < h)) return;
         var o = mejor[p]; if (!o || (o.v && (!v || v > o.v))) mejor[p] = { n: t[1], v: v, total: p === 'TODO-VIP' };
       });
     });

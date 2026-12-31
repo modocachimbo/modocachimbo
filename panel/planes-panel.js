@@ -434,7 +434,7 @@ function renderPausa() {
   }
   const f = cuFecha(d.desde);
   caja.innerHTML = d.activa
-    ? `<span class="pz-i">${PZ_PAUSA}</span><div class="pz-t"><b>Días en pausa desde el ${f}</b><span>${d.alumnos ? pzN(d.alumnos, 'alumno tiene', 'alumnos tienen') + ' Amatista o Leyenda sin gastar días.' : 'Quien compre Amatista o Leyenda no gasta días.'}</span></div>
+    ? `<span class="pz-i">${PZ_PAUSA}</span><div class="pz-t"><b>Días en pausa desde el ${f}</b><span>${d.alumnos ? pzN(d.alumnos, 'alumno tiene', 'alumnos tienen') + ' Amatista o Leyenda guardado y cerrado hasta que inicies.' : 'Quien compre Amatista o Leyenda lo guarda hasta que inicies.'}</span></div>
       <button class="btn-main" type="button" id="pzBtn">Iniciar conteo</button>`
     : `<span class="pz-i">${PZ_PLAY}</span><div class="pz-t"><b>Los días de los planes están corriendo</b><span>${d.alumnos ? pzN(d.alumnos, 'alumno', 'alumnos') + ' con Amatista o Leyenda.' : 'Nadie tiene Amatista o Leyenda ahora.'}</span></div>
       <button class="btn-ghost" type="button" id="pzBtn">Pausar días de todos</button>`;
@@ -445,8 +445,8 @@ function pzConfirmar(pausar) {
   o.innerHTML = `<form class="yp-reg-in" role="dialog" aria-modal="true" aria-label="${pausar ? 'Pausar días de todos' : 'Iniciar conteo'}">
     <h3>${pausar ? '¿Pausar los días de todos?' : '¿Iniciar el conteo?'}</h3>
     <ul class="yp-bt-l queda">${(pausar
-      ? ['Amatista y Leyenda dejan de gastar días desde hoy, para todos', 'Tus alumnos siguen usando su plan', 'Quien compre en la pausa guarda sus días completos', 'Descargas PDF y vidas ilimitadas siguen corriendo']
-      : ['Los días de Amatista y Leyenda vuelven a correr desde hoy, para todos', 'Cada alumno sigue con los días que tenía al pausar o al comprar']).map(t => `<li>${t}</li>`).join('')}</ul>
+      ? ['Amatista y Leyenda se cierran para todos y no gastan días', 'Lo que abras para todos en Accesos sigue abierto', 'Quien compre en la pausa guarda sus días completos', 'Descargas PDF y vidas ilimitadas siguen corriendo']
+      : ['Amatista y Leyenda se abren y sus días corren desde hoy, para todos', 'Cada alumno sigue con los días que tenía al pausar o al comprar']).map(t => `<li>${t}</li>`).join('')}</ul>
     <div class="yp-reg-pie"><button class="btn-ghost" type="button" data-cerrar>Cancelar</button><button class="btn-main" type="submit">${pausar ? 'Pausar días' : 'Iniciar conteo'}</button></div>
   </form>`;
   document.body.appendChild(o);

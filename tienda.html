@@ -493,7 +493,7 @@
 <script src="assets/tienda-iconos.js?v=3"></script>
 <script src="assets/pago-medio.js"></script>
 <script src="assets/planes.js?v=19"></script>
-<script src="assets/yape-plan.js?v=16"></script>
+<script src="assets/yape-plan.js?v=17"></script>
 <link rel="stylesheet" href="assets/volver.css">
 </head>
 <body>
@@ -655,13 +655,14 @@
   function mpDias(v) { var a = String(v).split('-'), h = mpHoy().split('-'); return Math.round((Date.UTC(+a[0], a[1] - 1, +a[2]) - Date.UTC(+h[0], h[1] - 1, +h[2])) / 864e5); }
   function misPlanes() {
     var A = window.MCAcceso && MCAcceso.activos ? MCAcceso.activos() : [], hoy = mpHoy(), por = {};
+    if (window.MCAcceso && MCAcceso.guardados) A = A.concat(MCAcceso.guardados());   // en pausa: se ven, pero no abren nada
     A.forEach(function (a) {
       String(a.producto || '').split(',').forEach(function (p) {
         var t = MP_TIPOS.filter(function (x) { return x[0].test(p); })[0], v = a.vence || '';
         var pz = !!(t && MCAcceso.enPausa && MCAcceso.enPausa(a.producto));   // el profe pausó los días (Panel → Planes)
         if (!t || (v && v < hoy && !pz)) return;
         var o = por[p];   // si lo tiene dos veces, vale el que vence más tarde (sin fecha = no vence)
-        if (!o || (o.vence && (!v || v > o.vence))) por[p] = { p: p, t: t, vence: v, pausa: pz && !!v };
+        if (!o || (o.vence && (!v || v > o.vence))) por[p] = { p: p, t: t, vence: v, pausa: pz };
       });
     });
     var l = Object.keys(por).map(function (k) { return por[k]; });
@@ -677,8 +678,8 @@
     l.forEach(function (x) {
       var d = x.vence ? mpDias(x.vence) : null, p = x.vence.split('-'), pr = d !== null && d <= 3 && !x.pausa;
       var nom = x.t[4] === 'area' && window.MCAcceso ? MCAcceso.nombreProd(x.p) : x.t[2];
-      if (x.pausa) d = Math.max(0, d);
-      var cuando = x.pausa ? 'Tus días están en pausa: no se gastan' : d === null ? 'Sin vencimiento' : 'Vence el ' + +p[2] + ' ' + MESC[p[1] - 1] + ' ' + p[0];
+      if (x.pausa && d !== null) d = Math.max(0, d);
+      var cuando = x.pausa ? 'Guardado: se abre cuando inicie el conteo' : d === null ? 'Sin vencimiento' : 'Vence el ' + +p[2] + ' ' + MESC[p[1] - 1] + ' ' + p[0];
       var tot = x.t[4] === 'descarga' ? 30 : (d > 14 ? 30 : 14);   // barra: mes (30) o 2 semanas (14)
       h += '<div class="mp' + (pr ? ' pronto' : '') + '" style="--c:' + (pr ? '#FF9600' : x.t[3]) + '"><span class="mp-i">' + MP_ICO + '</span><span class="mp-t"><small>' + esc(x.t[1]) + (x.pausa ? ' · En pausa' : ' · Activo') + '</small><b>' + esc(nom) + '</b><span>' + cuando + '</span>' +
         (d !== null ? '<div class="mp-bar"><i style="width:' + Math.max(4, Math.min(100, d / tot * 100)) + '%"></i></div>' : '') + '</span>' +

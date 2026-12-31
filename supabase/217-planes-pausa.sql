@@ -8,12 +8,15 @@
 --   · Solo Amatista (area-…) y Leyenda (TODO-VIP): comprados con Yape, dados
 --     por ID, por código o por «Invita a 5». Las Descargas PDF sueltas, las
 --     vidas ilimitadas, los diamantes y la prueba de 1 día mientras se revisa
---     un pago siguen igual. Los planes sin fecha de fin no cambian.
+--     un pago no se corren.
 --   · Cómo funciona: mientras está en pausa, cada medianoche (hora de Lima) la
 --     fecha de fin de cada plan vigente se corre 1 día. Así a cada alumno
 --     siempre le quedan los mismos días, y quien compra durante la pausa los
 --     conserva completos. Al iniciar el conteo simplemente deja de correrse.
---   · En pausa los alumnos SÍ usan su plan.
+--   · En pausa Amatista y Leyenda quedan CERRADOS para todos (también los que no
+--     tienen fecha de fin y la prueba de 1 día) y se abren solos al iniciar el
+--     conteo (decisión de Liseth, 30-dic-2026). Lo que se abra para todos en
+--     Panel → Accesos sigue abierto: eso no depende del plan.
 --   · Los planes que ya habían vencido antes de la pausa no reviven.
 -- =========================================================
 
@@ -84,6 +87,9 @@ begin
   perform public.planes_pausa_avanzar();
   select * into p from public.planes_pausa where id = 1 for update;
   if p.activa is distinct from p_pausar then
+    -- Aviso público (la web lo lee antes de vender un plan)
+    insert into public.ajustes (clave, valor, actualizado) values ('planes_pausa', jsonb_build_object('activa', p_pausar), now())
+    on conflict (clave) do update set valor = excluded.valor, actualizado = now();
     if p_pausar then update public.planes_pausa set activa = true, desde = hoy, ultimo = hoy where id = 1;
     else update public.planes_pausa set activa = false where id = 1; end if;
     r := public.planes_pausa_ver();
@@ -96,12 +102,12 @@ end $$;
 revoke all on function public.planes_pausa_poner(boolean) from public, anon;
 grant execute on function public.planes_pausa_poner(boolean) to authenticated;
 
--- Lo que el alumno tiene activo (igual que 171, ahora con 'pausa')
+-- Lo que el alumno tiene activo (igual que 171, ahora con 'pausa' y 'guardados')
 create or replace function public.mis_accesos_id(p_dispositivo text, p_equipo text default null)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   uid uuid := auth.uid(); hoy text := public.acceso_id_hoy(); enpausa boolean;
-  mx integer; lista jsonb; usados integer := 0; ok boolean := true; lleno boolean := false; otros jsonb := '[]'::jsonb;
+  mx integer; lista jsonb; guardados jsonb := '[]'::jsonb; usados integer := 0; ok boolean := true; lleno boolean := false; otros jsonb := '[]'::jsonb;
 begin
   if uid is null then return jsonb_build_object('lista', '[]'::jsonb, 'permitido', false); end if;
   if public.suspendido(uid) then
@@ -114,7 +120,15 @@ begin
   delete from public.accesos_equipos e where e.usuario = uid and e.visto < now() - interval '7 days' and e.dispositivo <> coalesce(p_dispositivo, '');
   select coalesce(jsonb_agg(jsonb_build_object('id', a.id, 'producto', a.producto, 'vence', a.vence, 'nuevo', not a.visto) order by a.creado), '[]'::jsonb)
     into lista from public.accesos_id a
-   where a.usuario = uid and a.quitado is null and (a.vence is null or a.vence >= hoy);
+   where a.usuario = uid and a.quitado is null and (a.vence is null or a.vence >= hoy)
+     and not (enpausa and public.es_plan_pausable(a.producto));
+  -- En pausa: sus planes no abren nada; van aparte para que vea que los tiene guardados
+  if enpausa then
+    select coalesce(jsonb_agg(jsonb_build_object('id', a.id, 'producto', a.producto, 'vence', a.vence) order by a.creado), '[]'::jsonb)
+      into guardados from public.accesos_id a
+     where a.usuario = uid and a.quitado is null and (a.vence is null or a.vence >= hoy) and public.es_plan_pausable(a.producto)
+       and coalesce(a.nota, '') not like 'Prueba Yape%';
+  end if;
   if jsonb_array_length(lista) > 0 and coalesce(p_dispositivo, '') ~ '^d-[a-z0-9]{8,40}$' then
     if exists (select 1 from public.accesos_equipos e where e.usuario = uid and e.dispositivo = p_dispositivo) then
       update public.accesos_equipos set visto = now(), equipo = coalesce(left(p_equipo, 60), equipo)
@@ -141,10 +155,10 @@ begin
       select coalesce(jsonb_agg(jsonb_build_object('equipo', coalesce(e.equipo, 'Otro equipo'), 'visto', e.visto) order by e.visto desc), '[]'::jsonb)
         into otros from public.accesos_equipos e where e.usuario = uid;
     end if;
-    if ok then update public.accesos_id set visto = true where usuario = uid and not visto and quitado is null; end if;
+    if ok then update public.accesos_id set visto = true where usuario = uid and not visto and quitado is null and not (enpausa and public.es_plan_pausable(producto)); end if;
   end if;
   return jsonb_build_object('id', (select j.codigo from public.jugador_id j where j.usuario = uid),
-    'permitido', ok, 'lleno', lleno, 'otros', otros, 'equipos', usados, 'max', mx, 'lista', lista, 'pausa', enpausa);
+    'permitido', ok, 'lleno', lleno, 'otros', otros, 'equipos', usados, 'max', mx, 'lista', lista, 'pausa', enpausa, 'guardados', guardados);
 end $$;
 revoke all on function public.mis_accesos_id(text, text) from public, anon;
 grant execute on function public.mis_accesos_id(text, text) to authenticated;

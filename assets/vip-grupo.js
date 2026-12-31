@@ -89,7 +89,7 @@
     if (!uid() || hecho() || esperando() || !window.MCAcceso) return;
     var r = MCAcceso.refrescarID ? MCAcceso.refrescarID(false) : Promise.resolve();
     r.then(function () {
-      var tiene = (MCAcceso.activos ? MCAcceso.activos() : []).length > 0;
+      var tiene = (MCAcceso.activos ? MCAcceso.activos() : []).concat(MCAcceso.guardados ? MCAcceso.guardados() : []).length > 0;
       if (!tiene) return;
       var n = 0;
       (function intentar() {

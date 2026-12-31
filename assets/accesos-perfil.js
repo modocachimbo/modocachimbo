@@ -216,8 +216,8 @@
   // Lo activado por ID: el profe lo dio en el panel, va con la cuenta (no con un código)
   function filaId(g) {
     var t = tipo(g.producto), col = COLOR[t] || '#1CB0F6';
-    var pz = !!g.vence && !!MCAcceso.enPausa && MCAcceso.enPausa(g.producto);   // días en pausa (Panel → Planes)
-    var chips = ['<i class="ok">Activo</i>', '<i class="id">Por ID</i>', pz ? '<i>Días en pausa</i>' : (g.vence ? chipVence(g.vence) : '<i>Sin vencimiento</i>')];
+    var pz = !!MCAcceso.enPausa && MCAcceso.enPausa(g.producto);   // plan guardado: se abre al iniciar el conteo (Panel → Planes)
+    var chips = pz ? ['<i>Guardado</i>', '<i>Se abre cuando inicie el conteo</i>'] : ['<i class="ok">Activo</i>', '<i class="id">Por ID</i>', (g.vence ? chipVence(g.vence) : '<i>Sin vencimiento</i>')];
     return '<li class="pase on' + (!pz && pronto(g.vence) ? ' pronto' : '') + '" style="--c:' + col + '"><span class="ic" style="background:' + col + '22;color:' + col + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + (ICO[t] || ICO.curso) + '</svg></span>' +
       '<div class="tx"><b>' + esc(nombre(g.producto)) + '</b><code>Activado en tu cuenta</code><div class="meta">' + chips.join('') + '</div></div></li>';
   }
@@ -227,14 +227,14 @@
   ul.after(eq);
 
   function pintar() {
-    var lista = MCAcceso.todos(), ide = MCAcceso.idEstado ? MCAcceso.idEstado() : { lista: [] };
+    var lista = MCAcceso.todos(), ide = MCAcceso.idEstado ? MCAcceso.idEstado() : { lista: [] }, gua = MCAcceso.guardados ? MCAcceso.guardados().filter(function (g) { return !g.codigo; }) : [];
     pintarLimpiar(lista.filter(function (a) { return aviso(a); }));
     eq.hidden = !ide.lista.length && ide.permitido;
     if (!ide.permitido) { eq.className = 'acc-eq fuera'; eq.innerHTML = 'Tu plan está abierto en ' + (ide.max || 'otros') + (ide.max === 1 ? ' equipo' : ' equipos') + ' y no en este. <a href="#" data-usar-aqui style="color:#C6E000;font-weight:800">Usar aquí</a>'; var ua = eq.querySelector('[data-usar-aqui]'); if (ua) ua.onclick = function (e) { e.preventDefault(); if (MCAcceso.avisoLleno) MCAcceso.avisoLleno(); }; }
     else if (ide.lista.length) { eq.className = 'acc-eq'; eq.innerHTML = 'Lo activado por ID se abre con tu cuenta de Google' + (ide.max ? ' en <b>' + ide.equipos + ' de ' + ide.max + '</b> ' + (ide.max === 1 ? 'equipo' : 'equipos') : '') + '.'; }
     pintarHero(ide.lista.length + lista.filter(function (a) { return !aviso(a); }).length);
-    if (!lista.length && !ide.lista.length) { ul.innerHTML = '<li class="vacio">Aún no tienes accesos. Activa un código abajo o pásale tu ID (arriba, en tu tarjeta) a Modo Cachimbo.</li>'; return; }
-    ul.innerHTML = ide.lista.map(filaId).join('') + lista.map(fila).join('');
+    if (!lista.length && !ide.lista.length && !gua.length) { ul.innerHTML = '<li class="vacio">Aún no tienes accesos. Activa un código abajo o pásale tu ID (arriba, en tu tarjeta) a Modo Cachimbo.</li>'; return; }
+    ul.innerHTML = ide.lista.concat(gua).map(filaId).join('') + lista.map(fila).join('');
   }
 
   function revisar() {

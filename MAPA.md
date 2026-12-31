@@ -215,7 +215,7 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 - 214: skin «Nova Verano» y escenario «Playa» (entran sin precio; se venden desde Panel → Recursos)
 - 215: skin «Astra Verano» (entra sin precio; se vende desde Panel → Recursos)
 - 216: Yape → borrar todos los pagos y capturas (yape_borrar_todo_ver, yape_borrar_todo, solo admin; deja un registro oculto del que dependen Correo, referidos y cupones)
-- 217: pausar/iniciar los días de Amatista y Leyenda de todos (planes_pausa, planes_pausa_ver/poner solo admin; planes_pausa_avanzar corre las fechas cada medianoche con pg_cron; mis_accesos_id manda 'pausa' → MCAcceso.enPausa)
+- 217: pausar/iniciar los días de Amatista y Leyenda de todos (planes_pausa, planes_pausa_ver/poner solo admin; planes_pausa_avanzar corre las fechas cada medianoche con pg_cron; en pausa los planes quedan cerrados: mis_accesos_id los manda aparte en 'guardados' → MCAcceso.guardados; ajustes 'planes_pausa' es el aviso público que leen yape-plan.js y buzon.js)
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
 

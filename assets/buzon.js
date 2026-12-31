@@ -285,6 +285,7 @@
       '.mcb-feliz h3{position:relative;margin:0;padding:0 34px 12px;font:800 42px/1 ' + D + ';text-transform:uppercase;color:#fff;letter-spacing:.03em;text-shadow:0 2px 12px rgba(0,0,0,.5);background:linear-gradient(#C6E000,#C6E000) 34px bottom/52px 4px no-repeat}' +
       '.mcb-feliz h3::before,.mcb-feliz h3::after{content:"";position:absolute;top:12px;width:14px;height:14px;background:radial-gradient(circle,#fff 0 1.5px,transparent 2px) 0 0/7px 7px;opacity:.7}' +
       '.mcb-feliz h3::before{left:6px}.mcb-feliz h3::after{right:6px}' +
+      '.mcb-feliz-tx{margin:0;max-width:420px;text-align:center;font:800 15.5px/1.45 Nunito,sans-serif;color:#E6DFFF}html[data-modo="claro"] .mcb-feliz-tx{color:#3D4F4A}' +
       '.mcb-feliz-fc{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}' +
       '.mcb-fc.gr{width:136px;height:136px;border-radius:3px;border:1px solid #2E2752;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--pc) 22%,#1b1733),#0c0a18 72%);box-shadow:inset 0 -5px 0 var(--pc),0 6px 18px rgba(0,0,0,.45)}' +
       '.mcb-fc.gr>svg{width:84px;height:84px;margin-bottom:8px}.mcb-fc.gr b{font-size:20px;right:8px;bottom:11px}' +
@@ -598,6 +599,12 @@
     var f = document.createElement('div'), js = juntar(regalos); f.className = 'mcb-feliz';
     f.innerHTML = '<div class="mcb-feliz-banda"><i class="mcb-feliz-borde ar"></i><i class="mcb-feliz-borde ab"></i><h3>¡Felicidades!</h3><div class="mcb-feliz-fc">' + js.map(function (p, i) { return ficha(p, false, true).replace('style="', 'style="--i:' + i + ';'); }).join('') + '</div>' +
       '<button type="button" class="mcb-b lima" data-a="feliz-ok" style="--n:' + js.length + '">OK</button></div>';
+    // Plan recogido con los días en pausa (supabase/217): se dice que aún no se abre
+    if (js.some(function (p) { return p.tipo === 'plan'; }) && window.MCAuth) MCAuth.listo.then(function (c) { return c.from('ajustes').select('valor').eq('clave', 'planes_pausa').maybeSingle(); }).then(function (r) {
+      if (!(r && r.data && r.data.valor && r.data.valor.activa)) return;
+      var t = document.createElement('p'); t.className = 'mcb-feliz-tx'; t.textContent = 'Tu plan está guardado con todos sus días. Se abre cuando inicie el conteo.';
+      f.querySelector('.mcb-feliz-fc').after(t);
+    }).catch(function () {});
     caja.appendChild(f);   // ocupa toda la pantalla, no solo la ventana del Correo
     try { if (window.MCSonido && MCSonido.toque) MCSonido.toque(); } catch (e) {}
     setTimeout(function () { var ok = f.querySelector('[data-a="feliz-ok"]'); if (ok) ok.focus(); }, 50);
