@@ -505,7 +505,7 @@ function gvVentana(nuevo) {
     <h3>${nuevo ? 'Grupo VIP del ciclo nuevo' : 'Corregir el grupo VIP'}</h3>
     <div><label for="gvNom">Ciclo</label><input class="inp" id="gvNom" maxlength="40" placeholder="Ej.: Ciclo 2027-I" value="${nuevo ? '' : esc(d.nombre || '')}"></div>
     <div><label for="gvLk">Link del grupo de WhatsApp</label><input class="inp" id="gvLk" inputmode="url" placeholder="https://chat.whatsapp.com/…" value="${nuevo ? '' : esc(d.link || '')}"></div>
-    ${nuevo && d.link && +d.vigentes ? `<label class="gv-ch"><input type="checkbox" id="gvVig"><span>Darlo también a ${pzN(d.vigentes, 'alumno que ya tiene', 'alumnos que ya tienen')} Amatista o Leyenda. Márcalo si ya compraron para este ciclo.</span></label>` : ''}
+    ${nuevo && d.link && +d.vigentes ? `<label class="gv-ch"><input type="checkbox" id="gvVig"><span>Darlo también a ${pzN(d.vigentes, 'alumno que ya compró', 'alumnos que ya compraron')} Amatista o Leyenda y lo tienen vigente. Márcalo si compraron para este ciclo.</span></label>` : ''}
     <p>${nuevo ? 'Los planes que se aprueben desde ahora llevan este link. Los alumnos de antes conservan su grupo.' : 'Cambia también en los mensajes que ya se enviaron de este ciclo.'}</p>
     <div class="gv-mal" role="alert"></div>
     <div class="yp-reg-pie"><button class="btn-ghost" type="button" data-cerrar>Cancelar</button><button class="btn-main" type="submit">Guardar</button></div>

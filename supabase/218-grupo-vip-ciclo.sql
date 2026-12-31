@@ -9,8 +9,9 @@
 --   · «Corregir link» cambia el link del mismo ciclo (también en los mensajes ya
 --     enviados). «Ciclo nuevo» crea otro grupo: los de antes conservan el suyo,
 --     salvo que se marque dárselo también a los que tienen plan vigente.
---   · El link nunca es público: solo lo recibe quien tiene su pago aprobado o un
---     plan vigente (dado por ID o por código).
+--   · El link solo sale en el Correo de quien tiene su pago aprobado, en ningún
+--     otro lado de la web. Un plan dado por ID o por código no trae mensaje: a ese
+--     alumno el link se le manda desde Panel → Correo.
 -- =========================================================
 
 create table if not exists public.vip_grupos (
@@ -22,48 +23,43 @@ create table if not exists public.vip_grupos (
 alter table public.vip_grupos enable row level security;
 -- Nadie lee ni escribe directo: solo con las funciones de abajo
 
+-- Limpia la primera versión de este archivo, por si ya se corrió
+drop trigger if exists vip_grupo_acceso on public.accesos_id;
+drop function if exists public.mi_grupo_vip();
+alter table public.accesos_id drop column if exists vip_grupo;
+
 alter table public.buzon_mensajes add column if not exists vip_grupo bigint references public.vip_grupos (id) on delete set null;
-alter table public.accesos_id     add column if not exists vip_grupo bigint references public.vip_grupos (id) on delete set null;
 
 -- El grupo que ya se usaba (el que estaba escrito en la web) queda como el primero
 do $$ declare g bigint; begin
   if not exists (select 1 from public.vip_grupos) then
     insert into public.vip_grupos (nombre, link) values ('Ciclo actual', 'https://chat.whatsapp.com/I5dUc409eteLQ7lGDMNPi4') returning id into g;
     update public.buzon_mensajes set vip_grupo = g where premio_tipo = 'plan' and adjuntos -> 0 ->> 'plan' in ('area', 'total');
-    update public.accesos_id set vip_grupo = g where public.es_plan_pausable(producto);
   end if;
 end $$;
 
--- Al llegar un plan (al Correo, por ID o por código) queda con el grupo de ese momento
+-- Al llegar un plan al Correo queda con el grupo de ese momento
 create or replace function public.vip_grupo_al_llegar()
 returns trigger language plpgsql security definer set search_path = '' as $$
-declare toca boolean;
 begin
-  if new.vip_grupo is not null then return new; end if;
-  if tg_table_name = 'buzon_mensajes' then
-    toca := new.premio_tipo = 'plan' and new.adjuntos -> 0 ->> 'plan' in ('area', 'total');
-  else
-    toca := public.es_plan_pausable(new.producto);
+  if new.vip_grupo is null and new.adjuntos -> 0 ->> 'plan' in ('area', 'total') then
+    new.vip_grupo := (select max(g.id) from public.vip_grupos g);
   end if;
-  if toca then new.vip_grupo := (select max(g.id) from public.vip_grupos g); end if;
   return new;
 end $$;
 revoke all on function public.vip_grupo_al_llegar() from public, anon, authenticated;
 drop trigger if exists vip_grupo_correo on public.buzon_mensajes;
 create trigger vip_grupo_correo before insert on public.buzon_mensajes for each row when (new.premio_tipo = 'plan') execute function public.vip_grupo_al_llegar();
-drop trigger if exists vip_grupo_acceso on public.accesos_id;
-create trigger vip_grupo_acceso before insert on public.accesos_id for each row execute function public.vip_grupo_al_llegar();
 
--- Quiénes tienen hoy Amatista o Leyenda, activado o esperando en el Correo. Interna.
+-- Quiénes compraron Amatista o Leyenda y lo tienen vigente, activado o esperando en el Correo. Interna.
 create or replace function public.vip_vigentes()
 returns setof uuid language sql stable security definer set search_path = '' as $$
-  select a.usuario from public.accesos_id a
-   where a.quitado is null and (a.vence is null or a.vence >= public.acceso_id_hoy()) and public.es_plan_pausable(a.producto)
-     and coalesce(a.nota, '') not like 'Prueba Yape%'
-  union
-  select r.usuario from public.yape_recargas r
-   where r.estado = 'aprobada' and r.plan in ('area', 'total') and r.acceso is null and r.activado is null
-     and exists (select 1 from public.buzon_mensajes m where m.usuario = r.usuario and m.origen = 'compra:' || r.id and m.premio_tipo = 'plan');
+  select distinct r.usuario from public.yape_recargas r
+    join public.buzon_mensajes m on m.usuario = r.usuario and m.origen = 'compra:' || r.id and m.premio_tipo = 'plan'
+    left join public.accesos_id a on a.id = r.acceso
+   where r.estado = 'aprobada' and r.plan in ('area', 'total')
+     and ((r.acceso is null and r.activado is null)
+       or (a.quitado is null and (a.vence is null or a.vence >= public.acceso_id_hoy()) and a.id is not null));
 $$;
 revoke all on function public.vip_vigentes() from public, anon, authenticated;
 
@@ -96,8 +92,6 @@ begin
   if g is null or coalesce(p_nuevo, false) then
     insert into public.vip_grupos (nombre, link) values (n, l) returning id into g;
     if coalesce(p_vigentes, false) then
-      update public.accesos_id a set vip_grupo = g
-       where a.quitado is null and (a.vence is null or a.vence >= public.acceso_id_hoy()) and public.es_plan_pausable(a.producto);
       update public.buzon_mensajes m set vip_grupo = g
        where m.premio_tipo = 'plan' and m.adjuntos -> 0 ->> 'plan' in ('area', 'total') and m.usuario in (select public.vip_vigentes());
     end if;
@@ -110,31 +104,6 @@ begin
 end $$;
 revoke all on function public.vip_grupo_poner(text, text, boolean, boolean) from public, anon;
 grant execute on function public.vip_grupo_poner(text, text, boolean, boolean) to authenticated;
-
--- Alumno: su grupo, solo si tiene Amatista o Leyenda vigente o recién aprobado
--- (ventana del inicio)
-create or replace function public.mi_grupo_vip()
-returns jsonb language sql stable security definer set search_path = '' as $$
-  with compra as (   -- el grupo que quedó en cada compra aprobada
-    select r.acceso, r.activado, m.vip_grupo
-      from public.yape_recargas r
-      join public.buzon_mensajes m on m.usuario = r.usuario and m.origen = 'compra:' || r.id and m.premio_tipo = 'plan'
-     where r.usuario = auth.uid() and r.estado = 'aprobada' and r.plan in ('area', 'total')
-  ), mios as (
-    -- Plan vigente: si vino de una compra vale el grupo de esa compra; si no, el de cuando se lo dieron
-    select coalesce((select max(c.vip_grupo) from compra c where c.acceso = a.id), a.vip_grupo) as g
-      from public.accesos_id a
-     where a.usuario = auth.uid() and a.quitado is null and (a.vence is null or a.vence >= public.acceso_id_hoy())
-       and public.es_plan_pausable(a.producto) and coalesce(a.nota, '') not like 'Prueba Yape%'
-    union all
-    select c.vip_grupo from compra c where c.acceso is null and c.activado is null
-  )
-  select jsonb_build_object('id', g.id, 'nombre', g.nombre, 'link', g.link)
-    from public.vip_grupos g
-   where g.id = (select max(g) from mios) and not public.suspendido(auth.uid());
-$$;
-revoke all on function public.mi_grupo_vip() from public, anon;
-grant execute on function public.mi_grupo_vip() to authenticated;
 
 -- El Correo del alumno (igual que 205, ahora con 'grupo' en el mensaje de su plan)
 create or replace function public.buzon_mios()

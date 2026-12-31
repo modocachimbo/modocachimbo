@@ -536,7 +536,7 @@
     var g = m.grupo;
     if (!g || !/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(g.link || '')) return '';
     return '<div class="mcb-vip"><div><b>Únete a tu grupo VIP</b><span>' + esc(g.nombre) + ' · avisos, material y ayuda directa por WhatsApp</span></div>' +
-      '<a href="' + esc(g.link) + '" target="_blank" rel="noopener" data-vip="' + (+g.id || 0) + '">' + I_WSP + 'Unirme al grupo VIP</a></div>';
+      '<a href="' + esc(g.link) + '" target="_blank" rel="noopener">' + I_WSP + 'Unirme al grupo VIP</a></div>';
   }
   function pintarPie() {
     var L = deTab(), m = msg(sel);
@@ -566,9 +566,6 @@
   }
 
   function clic(e) {
-    // Ya entró al grupo: la ventana del inicio (vip-grupo.js) no se lo vuelve a pedir
-    var gv = e.target.closest('[data-vip]');
-    if (gv) { try { var us = MCAuth.usuario(); localStorage.setItem('mc_vip_ok:' + us.id + ':' + gv.dataset.vip, String(Date.now())); } catch (x) {} return; }
     var it = e.target.closest('.mcb-it');
     if (it) { elegir(+it.dataset.id); return; }
     var tb = e.target.closest('.mcb-tab');

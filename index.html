@@ -1367,24 +1367,17 @@ button.juego { width: 100%; text-align: left; font: inherit; color: #fff; }
 .lugar.vacio { opacity: .45; }
 .top-cab .cierra[hidden] { display: none; }
 
-/* Activar código y grupo de WhatsApp */
+/* Activar código */
 .sal-accesos { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 16px; background: var(--tarjeta); border: 1px solid var(--borde); box-shadow: var(--sombra-tarjeta); }
 .sal-cod { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 10px; cursor: pointer; background: rgba(28, 176, 246, .1); color: var(--info); border: 1px solid rgba(28, 176, 246, .45);
   font: 900 13px/1 var(--cuerpo); letter-spacing: .04em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 100%, 0 100%); }
 .sal-cod svg { width: 18px; height: 18px; flex-shrink: 0; }
 .sal-cod:hover { background: rgba(28, 176, 246, .18); }
-.sal-grupo { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; color: var(--suave); font: 700 13px/1.35 var(--cuerpo); }
-.sal-grupo .wa { width: 36px; height: 36px; border-radius: 50%; background: #25D366; color: #fff; flex-shrink: 0; display: grid; place-items: center; transition: transform .15s; }
-.sal-grupo .wa svg { width: 20px; height: 20px; }
-.sal-grupo:hover .wa { transform: scale(1.08); }
-.sal-grupo b { color: var(--texto); }
-@media (max-width: 900px) { .sal-grupo { margin-left: 0; } }
 /* Junto a "Instala la app": tarjeta redondeada; en el menú de PC, el botón y el grupo uno debajo del otro */
 .sal-accesos { border-radius: 20px; }
 .sal-cod { border-radius: 12px; clip-path: none; }
 .lado .sal-accesos { margin: 0 18px; flex-direction: column; align-items: stretch; gap: 12px; }
 .lado .sal-cod { justify-content: center; }
-.lado .sal-grupo { margin-left: 0; }
 /* PC: la columna derecha llega hasta abajo, alineada con los cursos populares.
    Simulacro y Exámenes parten bajas y crecen; Flashcards y Biblioteca quedan compactas. */
 @media (min-width: 901px) {
@@ -1425,8 +1418,6 @@ button.juego { width: 100%; text-align: left; font: inherit; color: #fff; }
 .cab .sal-accesos { order: 3; flex-wrap: nowrap; gap: 8px; padding: 0; background: none; border: 0; box-shadow: none; }
 .cab .sal-cod { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; font-size: 0; gap: 0; }
 .cab .sal-cod svg { width: 20px; height: 20px; }
-.cab .sal-grupo .wa { width: 40px; height: 40px; }
-.cab .sal-grupo > span:last-child { display: none; }
 /* PC: el Top simulacro va al final a todo el ancho (podio a la izquierda, lista a la derecha), y el pie debajo */
 @media (min-width: 901px) {
   .fila2 > #topSim, .fila2 > #resenas, .fila2 > #apoya { grid-column: 1 / -1; grid-row: auto; }
@@ -1865,7 +1856,6 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <script src="assets/auth.js?v=18"></script>
 <script src="assets/referidos.js?v=4"></script>
 <script src="assets/datos-nuevo.js?v=3"></script>
-<script src="assets/vip-grupo.js?v=3" defer></script>
 <script src="assets/arcade-beta.js"></script>
 <script src="assets/agenda.js"></script>
 <link rel="stylesheet" href="assets/volver.css">
@@ -2150,7 +2140,7 @@ html.mc-abre-cursos .hoja-fondo { background: var(--fondo); }
 <script src="assets/buho/rosa-antigua-datos.js"></script>
 <script src="assets/buho/buho-vivo.js"></script>
 <script src="assets/buho.js"></script>
-<script src="assets/inicio.js?v=221"></script>
+<script src="assets/inicio.js?v=222"></script>
 <script src="assets/foco.js?v=4"></script>
 <script src="assets/clanes.js?v=8"></script>
 <script src="assets/clanes-inicio.js?v=217"></script>
