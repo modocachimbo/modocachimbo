@@ -216,8 +216,9 @@
   // Lo activado por ID: el profe lo dio en el panel, va con la cuenta (no con un código)
   function filaId(g) {
     var t = tipo(g.producto), col = COLOR[t] || '#1CB0F6';
-    var chips = ['<i class="ok">Activo</i>', '<i class="id">Por ID</i>', (g.vence ? chipVence(g.vence) : '<i>Sin vencimiento</i>')];
-    return '<li class="pase on' + (pronto(g.vence) ? ' pronto' : '') + '" style="--c:' + col + '"><span class="ic" style="background:' + col + '22;color:' + col + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + (ICO[t] || ICO.curso) + '</svg></span>' +
+    var pz = !!g.vence && !!MCAcceso.enPausa && MCAcceso.enPausa(g.producto);   // días en pausa (Panel → Planes)
+    var chips = ['<i class="ok">Activo</i>', '<i class="id">Por ID</i>', pz ? '<i>Días en pausa</i>' : (g.vence ? chipVence(g.vence) : '<i>Sin vencimiento</i>')];
+    return '<li class="pase on' + (!pz && pronto(g.vence) ? ' pronto' : '') + '" style="--c:' + col + '"><span class="ic" style="background:' + col + '22;color:' + col + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + (ICO[t] || ICO.curso) + '</svg></span>' +
       '<div class="tx"><b>' + esc(nombre(g.producto)) + '</b><code>Activado en tu cuenta</code><div class="meta">' + chips.join('') + '</div></div></li>';
   }
   var eq = document.createElement('p');

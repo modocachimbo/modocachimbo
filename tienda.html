@@ -658,9 +658,10 @@
     A.forEach(function (a) {
       String(a.producto || '').split(',').forEach(function (p) {
         var t = MP_TIPOS.filter(function (x) { return x[0].test(p); })[0], v = a.vence || '';
-        if (!t || (v && v < hoy)) return;
+        var pz = !!(t && MCAcceso.enPausa && MCAcceso.enPausa(a.producto));   // el profe pausó los días (Panel → Planes)
+        if (!t || (v && v < hoy && !pz)) return;
         var o = por[p];   // si lo tiene dos veces, vale el que vence más tarde (sin fecha = no vence)
-        if (!o || (o.vence && (!v || v > o.vence))) por[p] = { p: p, t: t, vence: v };
+        if (!o || (o.vence && (!v || v > o.vence))) por[p] = { p: p, t: t, vence: v, pausa: pz && !!v };
       });
     });
     var l = Object.keys(por).map(function (k) { return por[k]; });
@@ -668,19 +669,20 @@
     return l.sort(function (a, b) { return MP_TIPOS.indexOf(a.t) - MP_TIPOS.indexOf(b.t); });
   }
   function mpRenovar(x) { return '&acc=' + x.t[4] + '&p=mes' + (x.t[4] === 'area' ? '&a=' + encodeURIComponent(x.p.slice(5)) : ''); }
-  function mpPronto() { return misPlanes().some(function (x) { return x.vence && mpDias(x.vence) <= 3; }); }
+  function mpPronto() { return misPlanes().some(function (x) { return x.vence && !x.pausa && mpDias(x.vence) <= 3; }); }
   if (window.MCAcceso && MCAcceso.refrescarID) MCAcceso.refrescarID(true).then(function () { pintar(); }, function () {});
   function planVista() {
     var l = misPlanes(), h = '', av = '';
     if (!l.length) return '<h2>Mi plan</h2><div class="mp" style="--c:#CD7F32"><span class="mp-i">' + MP_ICO + '</span><span class="mp-t"><small>Bronce</small><b>Plan Gratis</b><span>Mejora a Amatista o Leyenda para el material del ciclo actual.</span></span>' + (ACC_ON ? '<button type="button" class="mc-b" data-acc-abrir>Ver planes</button>' : '') + '</div>';
     l.forEach(function (x) {
-      var d = x.vence ? mpDias(x.vence) : null, p = x.vence.split('-'), pr = d !== null && d <= 3;
+      var d = x.vence ? mpDias(x.vence) : null, p = x.vence.split('-'), pr = d !== null && d <= 3 && !x.pausa;
       var nom = x.t[4] === 'area' && window.MCAcceso ? MCAcceso.nombreProd(x.p) : x.t[2];
-      var cuando = d === null ? 'Sin vencimiento' : 'Vence el ' + +p[2] + ' ' + MESC[p[1] - 1] + ' ' + p[0];
+      if (x.pausa) d = Math.max(0, d);
+      var cuando = x.pausa ? 'Tus días están en pausa: no se gastan' : d === null ? 'Sin vencimiento' : 'Vence el ' + +p[2] + ' ' + MESC[p[1] - 1] + ' ' + p[0];
       var tot = x.t[4] === 'descarga' ? 30 : (d > 14 ? 30 : 14);   // barra: mes (30) o 2 semanas (14)
       h += '<div class="mp' + (pr ? ' pronto' : '') + '" style="--c:' + (pr ? '#FF9600' : x.t[3]) + '"><span class="mp-i">' + MP_ICO + '</span><span class="mp-t"><small>' + esc(x.t[1]) + ' · Activo</small><b>' + esc(nom) + '</b><span>' + cuando + '</span>' +
         (d !== null ? '<div class="mp-bar"><i style="width:' + Math.max(4, Math.min(100, d / tot * 100)) + '%"></i></div>' : '') + '</span>' +
-        '<span class="mp-d">' + (d === null ? '<b>∞</b>' : d === 0 ? '<b>Hoy</b><small>último día</small>' : '<b>' + d + '</b><small>' + (d === 1 ? 'día' : 'días') + ' quedan</small>') + '</span></div>';
+        '<span class="mp-d">' + (d === null ? '<b>∞</b>' : d === 0 && !x.pausa ? '<b>Hoy</b><small>último día</small>' : '<b>' + d + '</b><small>' + (d === 1 ? 'día' : 'días') + ' quedan</small>') + '</span></div>';
       if (pr && !av) av = '<div class="mp-av" role="alert">' + MP_ALE + '<p><b>' + (d === 0 ? '¡Tu plan vence hoy!' : d === 1 ? '¡Tu plan vence mañana!' : '¡Tu plan vence en ' + d + ' días!') + '</b> Renueva tu suscripción ' + esc(nom) + ' para no perder tu acceso.</p>' +
         (ACC_ON ? '<button type="button" class="mc-b" data-renovar="' + esc(mpRenovar(x)) + '">Renovar</button>' : '') + '</div>';
     });

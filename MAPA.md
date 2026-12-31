@@ -174,7 +174,7 @@ Formato: `ruta — qué hace`. Si cambias un archivo, actualiza su línea aquí.
 - imagenes.js: Imágenes de preguntas · influencers-panel.js: Influencers · mantenimiento.js: Revisar archivos subidos a mano
 - musica-panel.js: Subir música · notificaciones-panel.js: Notificaciones push (Web) · novedades-panel.js: Avisos de temas y cursos nuevos
 - ojo-claves-panel.js: Editar preguntas: caja «Ojo de claves (Modo estudio)» · pausa-panel.js: Mantenimiento de la web · perfil-panel.js: Perfil del alumno
-- planes-panel.js: Planes y precios (Web) — solo admin · practica-panel.js: Ajustes de la práctica (Cursos) · prompt-ia.js: "Copiar prompt para IA"
+- planes-panel.js: Planes y precios (Web) — solo admin; arriba, «Pausar días de todos» / «Iniciar conteo» (SQL 217) · practica-panel.js: Ajustes de la práctica (Cursos) · prompt-ia.js: "Copiar prompt para IA"
 - recursos-panel.js: Recursos (recVentana = ventana de precio para vender o quitar de la Tienda) · referidos-panel.js: Referidos («Invita a 5», BETA) · regalos-panel.js: Regalos (se abre dentro de Correo → Regalos)
 - reporte-descarga.js: Reportes: descargar la lista filtrada (todo o por curso) en PDF o en P · reportes-alumno.js: Estado de los reportes en "Mi perfil" del alumno · resenas-panel.js: Reseñas
 - simulacro-panel.js: Top 10 semanal del Simulacro (Alumnos) · subir.js: Subir tema · tarjetas-panel.js: Flashcards del profesor (Editar → tema → Tarjetas)
@@ -215,6 +215,7 @@ SQL = migraciones que se corren a mano en Supabase, en orden numérico. La nueva
 - 214: skin «Nova Verano» y escenario «Playa» (entran sin precio; se venden desde Panel → Recursos)
 - 215: skin «Astra Verano» (entra sin precio; se vende desde Panel → Recursos)
 - 216: Yape → borrar todos los pagos y capturas (yape_borrar_todo_ver, yape_borrar_todo, solo admin; deja un registro oculto del que dependen Correo, referidos y cupones)
+- 217: pausar/iniciar los días de Amatista y Leyenda de todos (planes_pausa, planes_pausa_ver/poner solo admin; planes_pausa_avanzar corre las fechas cada medianoche con pg_cron; mis_accesos_id manda 'pausa' → MCAcceso.enPausa)
 - revisar-funciones.sql — consulta para revisar funciones existentes
 - funciones/ — Edge Functions (TypeScript): enviar-push, leer-yape, ordenar-preguntas
 

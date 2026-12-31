@@ -416,9 +416,11 @@
   }
 
   /* ---- Acceso por ID (supabase/70-acceso-por-id.sql) ----
-     { uid, t: última pregunta, ok: última respuesta buena, permitido, equipos, max, lista: [{ id, producto, vence }] } */
+     { uid, t: última pregunta, ok: última respuesta buena, permitido, equipos, max, pausa, lista: [{ id, producto, vence }] }
+     pausa: el profe pausó los días de Amatista y Leyenda (supabase/217): su fecha se corre sola cada día y no vencen */
   function cacheID() { try { return JSON.parse(leer(K_ID) || 'null') || {}; } catch (e) { return {}; } }
-  function vigenteID(g) { return !!g && (!g.vence || g.vence >= hoyLima()); }
+  function enPausa(producto) { return !!cacheID().pausa && /(^|,)(TODO-VIP|area-)/.test(String(producto || '')); }
+  function vigenteID(g) { return !!g && (!g.vence || g.vence >= hoyLima() || enPausa(g.producto)); }
   // Lo que vale en este equipo: de la cuenta con la que se entró, sin vencer y confirmado hace menos de 7 días
   function idActivos() {
     var c = cacheID(), u = window.MCAuth && MCAuth.usuario ? MCAuth.usuario() : null;
@@ -452,7 +454,7 @@
         if (r.error || !r.data) return;   // sin supabase/70 todavía: no se toca nada
         var d = r.data, u = MCAuth.usuario();
         var lista = (d.lista || []).map(function (g) { return { id: g.id, producto: g.producto, vence: g.vence || '' }; });
-        var ahora = { uid: u ? u.id : '', t: Date.now(), ok: Date.now(), permitido: d.permitido !== false, lleno: !!d.lleno, otros: d.otros || [], equipos: d.equipos || 0, max: d.max || 0, lista: lista };
+        var ahora = { uid: u ? u.id : '', t: Date.now(), ok: Date.now(), permitido: d.permitido !== false, lleno: !!d.lleno, otros: d.otros || [], equipos: d.equipos || 0, max: d.max || 0, pausa: !!d.pausa, lista: lista };
         escribir(K_ID, JSON.stringify(ahora));
         var nuevos = (d.lista || []).filter(function (g) { return g.nuevo; });
         if (nuevos.length) avisoActivado(nuevos);
@@ -484,7 +486,7 @@
       return avisarOtros().then(function () { return r; });
     }).then(function (r) {
       var d = r.data || {}, u = MCAuth.usuario();
-      escribir(K_ID, JSON.stringify({ uid: u ? u.id : '', t: Date.now(), ok: Date.now(), permitido: d.permitido !== false, lleno: !!d.lleno, otros: d.otros || [], equipos: d.equipos || 0, max: d.max || 0,
+      escribir(K_ID, JSON.stringify({ uid: u ? u.id : '', t: Date.now(), ok: Date.now(), permitido: d.permitido !== false, lleno: !!d.lleno, otros: d.otros || [], equipos: d.equipos || 0, max: d.max || 0, pausa: !!d.pausa,
         lista: (d.lista || []).map(function (g) { return { id: g.id, producto: g.producto, vence: g.vence || '' }; }) }));
       return d;
     });
@@ -681,5 +683,5 @@
     }).catch(function () { return true; });
   }
 
-  window.MCAcceso = { traerDeCuenta: traerDeCuenta, cicloAnterior: cicloAnterior, cicloDescarga: cicloDescarga, verificar: verificar, activar: activar, activos: activos, todos: todos, estado: estado, soltar: soltar, accesoLocal: accesoLocal, idEstado: idEstado, refrescarID: refrescarID, usarAqui: usarAqui, avisoLleno: function () { var c = cacheID(); if (c.lleno && !c.permitido) avisoLleno(c, true); }, nombreProd: nombreProd, celebrar: celebrar, alAbiertos: function (fn) { alAbiertos.push(fn); }, antiguo: antiguo, cubre: cubre, puerta: puerta, AREAS: AREAS };
+  window.MCAcceso = { enPausa: enPausa, traerDeCuenta: traerDeCuenta, cicloAnterior: cicloAnterior, cicloDescarga: cicloDescarga, verificar: verificar, activar: activar, activos: activos, todos: todos, estado: estado, soltar: soltar, accesoLocal: accesoLocal, idEstado: idEstado, refrescarID: refrescarID, usarAqui: usarAqui, avisoLleno: function () { var c = cacheID(); if (c.lleno && !c.permitido) avisoLleno(c, true); }, nombreProd: nombreProd, celebrar: celebrar, alAbiertos: function (fn) { alAbiertos.push(fn); }, antiguo: antiguo, cubre: cubre, puerta: puerta, AREAS: AREAS };
 })();
