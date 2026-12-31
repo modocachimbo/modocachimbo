@@ -199,8 +199,9 @@
       '.mcb-tx{font:500 19px/1.6 ' + N + ';color:#E6E1F2;overflow-wrap:anywhere}' +
       '.mcb-tx p{margin:0 0 14px}.mcb-tx a{color:#7FD7FF;font-weight:800}' +
       '.mcb-ir{display:inline-flex;margin:6px 0 10px;padding:12px 20px;border-radius:10px;background:#2A2346;color:#fff;text-decoration:none;font:900 16px/1 ' + N + '}' +
-      '.mcb-img{display:block;margin:0 0 16px}.mcb-img img{display:block;max-width:100%;max-height:min(62vh,520px);min-height:40px;border-radius:12px;background:rgba(120,110,150,.15)}' +
-      '@media (max-width:699px){.mcb-img{margin-right:-24px}.mcb-img img{width:100%;max-height:none}}' +
+      // position y pointer-events: el búho (buho.css) también usa la clase .mcb y deja sus <img> flotando encima del texto
+      '.mcb .mcb-img{display:block;margin:0 0 18px}.mcb .mcb-img img{position:static;pointer-events:auto;display:block;width:100%;max-width:100%;height:auto;min-height:40px;border-radius:12px;background:rgba(120,110,150,.15)}' +
+      '@media (max-width:699px){.mcb .mcb-img{margin-right:-24px}}' +
       '.mcb-vip{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px;padding:14px;border-radius:14px;background:rgba(37,211,102,.12);border:1.5px solid rgba(37,211,102,.5)}' +
       '.mcb-vip>div{flex:1 1 170px;min-width:0}.mcb-vip b{display:block;font:900 17px/1.2 ' + N + '}.mcb-vip span{display:block;margin-top:3px;font:700 13px/1.4 ' + N + ';opacity:.85}' +
       '.mcb-vip a{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;background:#25D366;color:#06260f;text-decoration:none;font:900 16px/1 ' + N + ';box-shadow:0 4px 0 #149447}' +
