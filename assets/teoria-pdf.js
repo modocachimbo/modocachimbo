@@ -280,7 +280,7 @@
     doc.partes.forEach(function (p) {
       var k = temas.findIndex(function (t) { return t.partes[0] === p; });
       if (varios && k >= 0) piezas.push({ alto: {}, todo: true, pega: true, tema: temas[k].nombre, e: pieza('<div class="tema" style="--tc:' + COL[temas[k].co % COL.length] + '"><small>TEMA ' + (k + 1) + ' DE ' + temas.length + '</small><b>' + esc(temas[k].nombre) + '</b></div>') });
-      if (!p.bloques.length) return;
+      if (!p.bloques.length || op.soloPortada) return;
       piezas.push({ alto: {}, todo: true, pega: true, e: pieza('<div class="tit"><i>' + p.n + '</i><div><small>PARTE ' + p.n + ' DE ' + n + '</small><b>' + esc(p.titulo) + '</b></div></div>') });
       p.bloques.forEach(function (u, i) { piezas.push({ alto: {}, parte: i === p.bloques.length - 1 ? p.n - 1 : null, todo: ANCHO.test(u), e: pieza(u) }); });
     });
@@ -403,7 +403,71 @@
     else for (i = 0; i < n; i += 2) r.push([i, i + 1]);
     return r;
   }
+  /* ---------- PDF ya armado (libro a dos columnas) ----------
+     El interior de cada tema es un A4 listo, cifrado (<curso>/teoria/pdf/<cod>-con.bin y -sin.bin): la clave la da el servidor
+     solo a quien descarga (clave_teoria, supabase/220). Aquí se le pone la portada elegida, la contraportada y la marca de agua,
+     y se acomoda en el formato elegido. */
+  var LISTOS = { 'biologia/teoria/bio-glucidos-lipidos': { v: 1, preg: 71 } };
+  var VERSIONES = { con: { nombre: 'Teoría + preguntas', desc: 'Con respuestas explicadas' }, sin: { nombre: 'Solo teoría', desc: 'Ahorra papel' } };
+  var BIN = {};
+  function listo(doc) { return window.crypto && crypto.subtle && LISTOS[doc.ref] || null; }
+  // Se baja antes de contar la descarga
+  function prepararListo(doc, version, raiz) {
+    var l = LISTOS[doc.ref], p = doc.ref.split('/'), u = raiz + p[0] + '/teoria/pdf/' + p[2] + '-' + version + '.bin?v=' + l.v;
+    return Promise.all([preparar(raiz), window.PDFLib ? null : js(raiz + 'assets/pdf-lib.min.js'), BIN[u] || pedir(u, 'arrayBuffer').then(function (b) { return BIN[u] = b; })]).then(function (r) { return r[2]; });
+  }
+  function abrirListo(bin, clave) {   // 12 bytes de inicio + AES-GCM
+    var k = new Uint8Array(clave.match(/../g).map(function (h) { return parseInt(h, 16); }));
+    return crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['decrypt']).then(function (c) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(bin, 0, 12) }, c, new Uint8Array(bin, 12)); });
+  }
+  function generarListo(doc, op, info, avance, raiz) {
+    var L = window.PDFLib, modelo = +op.modelo || 1, A, AN = 595.28, AL = 841.89, R, M = { z: .96, lado: 36, esc: modelo === 3 ? 2.3 : 1.7 };
+    var ios = /iP(hone|ad|od)|Macintosh.*Version\/.*Safari/.test(navigator.userAgent || ''), sal, ps, cab, marca;
+    var limpio = function (t) { return String(t || '').replace(/[^\x20-\x7E\xA0-\xFF]/g, '').trim(); };   // la letra de la marca no trae emojis
+    return Promise.all([prepararListo(doc, op.version, raiz), preparar(raiz)]).then(function (r) {
+      R = r[1]; if (avance) avance(1, 4); return abrirListo(r[0], info.clave);
+    }).then(function (b) { return Promise.all([L.PDFDocument.create(), L.PDFDocument.load(b), L.PDFDocument.create()]); }).then(function (d) {
+      sal = d[0]; var m = d[2];
+      return Promise.all([sal.embedPdf(d[1], d[1].getPageIndices()), m.embedFont(L.StandardFonts.HelveticaBold)]).then(function (x) {
+        ps = x[0];
+        // Marca de agua: una página transparente que va encima de cada una (la portada ya trae la suya)
+        var g = m.addPage([AN, AL]), f = x[1], t = (op.regalo ? 'modocachimbo.com' : [limpio(info.apodo), limpio(info.email)].filter(Boolean).join(' · ')) + '          ', az = L.rgb(.106, .165, .29), k, s, w = f.widthOfTextAtSize(t, 11), largo = '';
+        while (largo.length * w / t.length < 1300) largo += t;
+        for (k = -5; k < 12; k++) g.drawText(largo, { x: -120, y: k * 88 - 40, size: 11, font: f, color: az, opacity: .07, rotate: L.degrees(30) });
+        if (!op.regalo) { s = 'Solo para uso personal · N.º ' + limpio(info.num) + ' · ' + limpio(info.apodo); g.drawText(s, { x: (AN - f.widthOfTextAtSize(s, 6.5)) / 2, y: 12.5, size: 6.5, font: f, color: L.rgb(.36, .42, .4) }); }
+        return m.save();
+      });
+    }).then(function (b) { return sal.embedPdf(b); }).then(function (e) {
+      marca = e[0]; if (avance) avance(2, 4);
+      return lienzo(R, M);
+    }).then(function (l) {
+      A = l; armar(doc, Object.assign({}, op, { modelo: 1, soloPortada: true, practica: false, apuntes: false }), info, R, M, A);
+      return aImagen(A, A.hojas[0], ios);
+    }).then(function (u) { cab = [u]; if (avance) avance(3, 4); return aImagen(A, A.hojas[A.hojas.length - 1], ios); }).then(function (u) {
+      cab.push(u); return Promise.all(cab.map(function (x) { return sal.embedJpg(x); }));
+    }).then(function (im) {
+      var todas = [im[0]].concat(ps, [im[1]]), ech = modelo !== 3, n = todas.length;
+      while (n % (modelo === 1 ? 4 : ech ? 2 : 1)) { todas.splice(-1, 0, null); n++; }
+      (ech ? caras(n, modelo) : todas.map(function (_, i) { return [i]; })).forEach(function (c) {
+        var h = sal.addPage(ech ? [AL, AN] : [AN, AL]);
+        c.forEach(function (q, z) {
+          var e = todas[q], b = { x: z * AL / 2, y: 0, width: ech ? AL / 2 : AN, height: ech ? AN : AL }; if (!e) return;
+          if (e === im[0] || e === im[1]) h.drawImage(e, b); else { h.drawPage(e, b); h.drawPage(marca, b); }
+        });
+      });
+      sal.setTitle(doc.titulo + ' · Modo Cachimbo'); sal.setAuthor('Modo Cachimbo'); sal.setCreator('Modo Cachimbo'); sal.setProducer('Modo Cachimbo');
+      sal.setSubject(op.regalo ? 'Ejemplar de regalo' : 'N.º ' + info.num); if (!op.regalo) sal.setKeywords([info.email || '']);
+      return sal.save();
+    }).then(function (b) {
+      A.f.remove(); if (avance) avance(4, 4);
+      return { paginas: sal.getPageCount(), bytes: b, pdf: { save: function (nombre) {
+        var a = document.createElement('a'), u = URL.createObjectURL(new Blob([b], { type: 'application/pdf' }));
+        a.href = u; a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+      } } };
+    }).catch(function (e) { if (A) A.f.remove(); throw e; });
+  }
   function generar(doc, op, info, avance, raiz) {
+    if (info.clave && listo(doc)) return generarListo(doc, op, info, avance, raiz);
     op = Object.assign({}, op); var modelo = +op.modelo || 1; op.modelo = modelo;
     var ios = /iP(hone|ad|od)|Macintosh.*Version\/.*Safari/.test(navigator.userAgent || ''), A;
     var M = modelo === 3 ? MEDIDA.a4 : MEDIDA.media;
@@ -428,5 +492,5 @@
       });
     }).catch(function (e) { if (A) A.f.remove(); throw e; });
   }
-  window.MCTeoriaPDF = { MODELOS: MODELOS, PORTADAS: PORTADAS, portadas: portadas, preparar: preparar, generar: generar };
+  window.MCTeoriaPDF = { MODELOS: MODELOS, PORTADAS: PORTADAS, portadas: portadas, preparar: preparar, generar: generar, listo: listo, prepararListo: prepararListo, VERSIONES: VERSIONES };
 })();
