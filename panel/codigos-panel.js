@@ -265,6 +265,8 @@ const cxEstado = e => `<span class="cx-e e-${esc(e)}" style="background:${CX_EST
   .cx-t td:last-child { border-right: 2px solid #2A2346; border-radius: 0 14px 14px 0; text-align: right; white-space: nowrap; }
   .cx-t tr.sel td { border-color: var(--accent); background: #1B1F0E; }
   .cx-t tr.dim td { opacity: .6; }
+  /* La celda del menú ⋯ no lleva opacidad: si no, el menú de un vencido queda tapado por las filas de abajo y no se puede tocar */
+  .cx-t tr.dim td.cx-acc { opacity: 1; background: color-mix(in srgb, var(--surface) 60%, var(--bg)); border-color: color-mix(in srgb, #2A2346 60%, var(--bg)); } .cx-t tr.dim td.cx-acc > :not(.cx-menu) { opacity: .6; }
   .cx-t tr.cx-det td { background: #120E22; border: 2px solid #2A2346; border-radius: 14px; text-align: left; white-space: normal; }
   .cx-cod { white-space: nowrap; background: none; border: 0; padding: 0; cursor: pointer; font: 1000 14px Nunito, sans-serif; letter-spacing: 1px; color: var(--accent); display: inline-flex; gap: 6px; align-items: center; }
   .cx-cod svg { width: 13px; height: 13px; color: var(--text-faint); }
@@ -288,7 +290,7 @@ const cxEstado = e => `<span class="cx-e e-${esc(e)}" style="background:${CX_EST
   html[data-modo="claro"] body .cx-t .cx-e.e-Vencido, html[data-modo="claro"] body .cx-t .cx-e.e-Desactivado { background: #6B7280 !important; }
   html[data-modo="claro"] body .cx-res > div { border-left-width: 4px !important; } html[data-modo="claro"] body .cx-res > div:nth-child(1) { border-left-color: #16A82B !important; } html[data-modo="claro"] body .cx-res > div:nth-child(2) { border-left-color: #0A6EB4 !important; }
   html[data-modo="claro"] body .cx-res > div:nth-child(3) { border-left-color: #E07B00 !important; } html[data-modo="claro"] body .cx-res > div:nth-child(4) { border-left-color: #6B7280 !important; }
-  html[data-modo="claro"] .cx-t tr.dim td { opacity: .85; }
+  html[data-modo="claro"] .cx-t tr.dim td:not(.cx-acc) { opacity: .85; }
   html[data-modo="claro"] .cx-ck { border-color: #B8BEC6 !important; }
   html[data-modo="claro"] .cx-ck.on { background: #16A82B !important; border-color: #16A82B !important; }
   html[data-modo="claro"] .cx-ck.on::after { border-color: #fff !important; }
@@ -318,6 +320,10 @@ const cxEstado = e => `<span class="cx-e e-${esc(e)}" style="background:${CX_EST
   .cx-mb:disabled { opacity: .35; cursor: default; }
   .cx-t tr.cx-dia td { background: none !important; border: 0 !important; padding: 14px 4px 2px; color: var(--accent); font: 900 13px Nunito, sans-serif; letter-spacing: .03em; text-align: left !important; }
   .cx-t tr.cx-dia td span { margin-left: 8px; background: #272041; color: var(--text); border-radius: 8px; padding: 1px 7px; font-size: 11.5px; }
+  .cx-bor { margin-left: 10px; background: rgba(255,90,90,.12); border: 1.5px solid rgba(255,110,110,.55); color: #FF8A8A; border-radius: 10px; padding: 5px 11px; font: 900 12px Nunito, sans-serif; cursor: pointer; }
+  .cx-bor:hover { background: rgba(255,90,90,.24); }
+  html[data-modo="claro"] .cx-bor { background: #FDECEC !important; border-color: #E9A3A3 !important; color: #C62828 !important; }
+  .cx-res button.cx-bv { color: #FF8A8A; } html[data-modo="claro"] .cx-res button.cx-bv { color: #C62828 !important; }
   .cx-yape { display: block; margin-top: 3px; font-size: 11.5px; color: #C6E000; }
   .cx-quien .cx-yape b { display: inline; color: #fff; font-weight: 900; overflow-wrap: normal; }
   .cx-yape .cx-cs { background: #2A2346; border-radius: 6px; padding: 0 5px; letter-spacing: 2px; }
@@ -485,6 +491,7 @@ $('cdList').addEventListener('click', async e => {
   if ('cxMas' in d) { CD.mostrar = (Math.max(60, CD.mostrar || 0)) + 60; renderCodigos(); return; }
   if (d.cxDet) { CD.det = CD.det === d.cxDet ? null : d.cxDet; renderCodigos(); return; }
   if (d.cxMenu) { CD.menu = CD.menu === d.cxMenu ? null : d.cxMenu; renderCodigos(); return; }
+  if (d.cxBdia) { pidBorrar((PID.rows || []).filter(a => pidDia(a) === d.cxBdia), pidDiaTxt(d.cxBdia)); return; }
   if (d.cxLote) { cxLote(d.cxLote); return; }
   if (d.cxSel) { CD.sel.has(d.cxSel) ? CD.sel.delete(d.cxSel) : CD.sel.add(d.cxSel); renderCodigos(); return; }
   if ('cxTodos' in d) {
@@ -556,6 +563,9 @@ $('cdList').addEventListener('click', async e => {
 });
 // El menú ⋯ se cierra al tocar fuera; «Ver en Por vencer» lleva a esa sección
 document.addEventListener('click', e => {
+  if (e.target.closest('#cdRes [data-borrar-venc]')) {
+    pidBorrar(PID.lista.filter(a => !pidVigente(a) && (!PID.mes || pidMes(a) === PID.mes)), 'Vencidos' + (PID.mes ? ' de ' + pidMesTxt(PID.mes).toLowerCase() : ' de todos los meses')); return;
+  }
   const ir = e.target.closest('#cdRes [data-ir]');
   if (ir) { const t = document.querySelector(`.tab[data-tab="${ir.dataset.ir}"]`); if (t) t.click(); return; }
   if (CD.menu && !e.target.closest('.cx-menu, [data-cx-menu]')) { CD.menu = null; if (!$('tab-codigos').hidden) renderCodigos(); }
@@ -846,7 +856,7 @@ function renderPorId() {
   $('cdStats').innerHTML = PID.err ? '' : `${PID.mes ? pidMesTxt(PID.mes) + ': ' : ''}<b>${L.length}</b> planes · <b>${cuenta('Compras')}</b> por Yape · <b>${cuenta('Codigos')}</b> por código · <b>${cuenta('Panel')}</b> del panel`;
   $('cdRes').innerHTML = PID.err ? '' : `<div><small>Activos</small><b style="color:#C6E000">${cuenta('Activos')}</b></div>
     <div><small>Vencen en 7 días</small><b style="color:#FF9600">${cuenta('Pronto')}</b>${puedeTab('porvencer') ? '<button type="button" data-ir="porvencer">Ver en Por vencer ›</button>' : ''}</div>
-    <div><small>Vencidos</small><b style="color:#9A9A9A">${cuenta('Vencidos')}</b></div>
+    <div><small>Vencidos</small><b style="color:#9A9A9A">${cuenta('Vencidos')}</b>${cuenta('Vencidos') ? '<button type="button" class="cx-bv" data-borrar-venc>Borrar todos ›</button>' : ''}</div>
     <div><small>Equipos en uso</small><b style="color:#38BDF8">${eqUso}</b></div>`;
   $('cdChips').innerHTML = PID.err ? '' : FILTROS.map(e =>
     `<button type="button" class="chip st ${e === PID.filtro ? 'on' : ''}" data-e="${e}">${{ Descargas: 'Descargas PDF', Pronto: 'Vencen pronto', Compras: 'Compras Yape', Codigos: 'Por código', Panel: 'Dados en el panel' }[e] || e} <span class="c">${cuenta(e)}</span></button>`).join('');
@@ -869,10 +879,11 @@ function renderPorId() {
     const m = L.filter(x => x.usuario === u && pidVigente(x)).map(x => x.max_equipos == null ? (PID.equipos || 0) : x.max_equipos);
     return !m.length ? (PID.equipos || 0) : m.includes(0) ? 0 : Math.max(...m);
   };
+  PID.rows = rows; // lo que está en la lista con el mes, filtro y búsqueda de ahora: «Borrar» de una fecha quita solo eso
   const tope = Math.max(60, CD.mostrar || 0), ver = rows.slice(0, tope);
   $('cdList').innerHTML = `<table class="cx-t sin-ck"><thead><tr><th></th><th>ID</th><th>Paquete</th><th>Alumno</th><th>Equipos</th><th>Vence</th><th></th></tr></thead><tbody>
     ${ver.map((a, i) => {
-      const dia = pidDia(a), sep = dia && dia !== pidDia(ver[i - 1] || {}) ? `<tr class="cx-dia"><td colspan="7">${esc(pidDiaTxt(dia))}<span>${ver.filter(x => pidDia(x) === dia).length}</span></td></tr>` : '';
+      const dia = pidDia(a), sep = dia && dia !== pidDia(ver[i - 1] || {}) ? `<tr class="cx-dia"><td colspan="7">${esc(pidDiaTxt(dia))}<span>${rows.filter(x => pidDia(x) === dia).length}</span><button class="cx-bor" type="button" data-cx-bdia="${dia}">Borrar</button></td></tr>` : '';
       const max = maxDe(a.usuario), vig = pidVigente(a), eqs = pidEquipos(a);
       const sub = [esDescarga(a) ? (a.limite_dia ? a.limite_dia + ' descargas al día' : 'límite general de descargas') : '',
         a.max_equipos != null ? (a.max_equipos ? a.max_equipos + (a.max_equipos === 1 ? ' equipo' : ' equipos') : 'equipos sin límite') : ''].filter(Boolean).join(' · ');
@@ -893,6 +904,44 @@ function renderPorId() {
     if (a) $('cxMenu').innerHTML = `<button type="button" data-cx-m="editar">Editar</button><button type="button" data-cx-m="equipos">Equipos (${pidEquipos(a).length})</button>
       ${puedeTab('alumnos') ? '<button type="button" data-cx-m="ficha">Abrir ficha</button>' : ''}<button type="button" class="r" data-cx-m="quitar">Quitar</button>`;
   }
+}
+// Borrar varios accesos juntos: los de una fecha o los vencidos. Usa el mismo «Quitar» de cada fila (acceso_id_quitar)
+function pidBorrar(lista, titulo) {
+  if (!lista.length) return;
+  const venc = lista.filter(a => !pidVigente(a)), act = lista.length - venc.length;
+  const n = (k, uno, mas) => k.toLocaleString('es-PE') + ' ' + (k === 1 ? uno : mas);
+  const o = document.createElement('div'); o.className = 'yp-reg';
+  o.innerHTML = `<div class="yp-reg-in" role="dialog" aria-modal="true" aria-label="Borrar accesos">
+    <h3>¿Borrar ${n(lista.length, 'acceso', 'accesos')}?</h3><p>${esc(titulo)}</p>
+    <ul class="yp-bt-l">${act ? `<li><b>${n(act, 'está activo', 'están activos')}</b>: ${act === 1 ? 'ese alumno pierde' : 'esos alumnos pierden'} su plan y los días que le${act === 1 ? '' : 's'} quedan</li>` : ''}
+      ${venc.length ? `<li>${n(venc.length, 'ya venció', 'ya vencieron')}</li>` : ''}</ul>
+    <ul class="yp-bt-l queda"><li>Sus cuentas, su avance y los pagos de Yape no cambian</li></ul>
+    <div class="yp-reg-pie"><button class="btn-ghost" type="button" data-cerrar>Cancelar</button>
+      ${act && venc.length ? `<button class="btn-ghost" type="button" data-b="venc">Solo vencidos (${venc.length})</button>` : ''}
+      <button class="yp-bt-si" type="button" data-b="todos">Borrar ${lista.length === 1 ? '1' : 'los ' + lista.length}</button></div></div>`;
+  document.body.appendChild(o);
+  let yendo = false;
+  o.addEventListener('keydown', e => { if (e.key === 'Escape' && !yendo) o.remove(); });
+  o.querySelector('[data-cerrar]').focus();
+  o.addEventListener('click', async e => {
+    if (yendo) return;
+    if (e.target === o || e.target.closest('[data-cerrar]')) { o.remove(); return; }
+    const b = e.target.closest('[data-b]'); if (!b) return;
+    yendo = true; o.querySelectorAll('button').forEach(x => { x.disabled = true; });
+    const cola = (b.dataset.b === 'venc' ? venc : lista).slice(), total = cola.length, listos = new Set(); let mal = 0, error = null;
+    const uno = async () => {
+      while (cola.length) {
+        const a = cola.shift();
+        try { await pidRpc('acceso_id_quitar', { p_id: a.id }); listos.add(a.id); } catch (er) { mal++; error = er; }
+        b.textContent = `Borrando… ${listos.size} de ${total}`;
+      }
+    };
+    await Promise.all([1, 2, 3, 4, 5, 6].map(uno));
+    PID.lista = PID.lista.filter(x => !listos.has(x.id));
+    o.remove(); renderCodigos();
+    if (mal) toast(`Se borraron ${listos.size} de ${total}. ${pidError(error)}`, true);
+    else toast(n(total, 'acceso borrado', 'accesos borrados'));
+  });
 }
 // «Equipos por cuenta» va en la caja «Acceso libre y ajustes»
 function ajusteEquiposId() {
