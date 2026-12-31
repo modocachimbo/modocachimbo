@@ -60,7 +60,13 @@ const PL = { v: null, cambios: false, cargado: false };
   .pz-i svg { width: 22px; height: 22px; }
   .pz-t { flex: 1; min-width: 0; } .pz-t b { display: block; font-size: 16px; } .pz-t span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: var(--text-dim); }
   .pz button { flex: none; white-space: nowrap; }
+  .gv .pz-i { background: rgba(37,211,102,.16); color: #25D366; } .gv .pz-t a { color: inherit; font-weight: 800; overflow-wrap: anywhere; }
+  .gv-bt { display: flex; gap: 8px; flex: none; }
+  .gv-f label { display: block; font-weight: 800; font-size: 13.5px; margin-bottom: 6px; } .gv-f .inp { width: 100%; box-sizing: border-box; }
+  .gv-f .gv-ch { display: flex; gap: 10px; align-items: flex-start; margin: 0; cursor: pointer; line-height: 1.4; } .gv-ch input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: #16A82B; }
+  .gv-f .gv-mal { color: var(--red, #ff8a8a); font-weight: 800; font-size: 13.5px; } .gv-mal:empty { display: none; }
   @media (max-width: 600px) { .pz { flex-wrap: wrap; } .pz-t { flex: 1 1 0; } .pz button { width: 100%; justify-content: center; } }
+  @media (max-width: 600px) { .gv-bt { width: 100%; } .pz .gv-bt button { flex: 1; width: auto; } }
   @media (max-width: 700px) { .cu-form { grid-template-columns: 1fr 1fr; } .cu-tabla .hide-m { display: none; } }
   @media (max-width: 1000px) { .pl-grid { grid-template-columns: 1fr; } .pl-cuatro { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .pl-fila6 { grid-template-columns: 1fr 1fr 1fr; } .pl-fila { grid-template-columns: 1fr 1fr 34px; } .pl-fila > :first-child { grid-column: 1 / -1; } .pl-fila.cab { display: none; } }`;
@@ -152,6 +158,7 @@ function renderPlanes(errores) {
   body.innerHTML = `
     ${errores && errores.length ? `<div class="perr pf-errs">${errores.map(esc).join('<br>')}</div>` : ''}
     <div class="pcard pz" id="pzCaja"></div>
+    <div class="pcard pz gv" id="gvCaja"></div>
     <div class="pl-tabs" role="tablist">${[['planes', 'Planes'], ['pdf', 'Descargas PDF'], ['dia', 'Diamantes']].map(([k, n]) => `<button type="button" data-ptab="${k}" class="${PL.tab === k ? 'on' : ''}">${n}${plOfPct(k) ? `<i>-${plOfPct(k)}%</i>` : ''}</button>`).join('')}</div>
     <div class="pcard pl-card pl-sec">${plOfFila('descuento', 'Oferta general', 'en las 3 pestañas: planes, PDF y recargas de diamantes')}</div>
     <div class="pl-grid" data-pt="planes">${v.planes.map((p, i) => `
@@ -343,7 +350,7 @@ function renderPlanes(errores) {
   body.querySelectorAll('#plCob input').forEach(x => x.addEventListener('change', () => { C2.cobrados = [...body.querySelectorAll('#plCob input:checked')].map(i => i.value); plCambio(); }));
   body.querySelectorAll('#plDes input').forEach(x => x.addEventListener('change', () => { C2.descarga.lista = [...body.querySelectorAll('#plDes input:checked')].map(i => i.value); plCambio(); }));
   if (!plCiclos) plCargarCiclos().then(() => { { $('plCob').innerHTML = plChips(C2.cobrados, C2.modo !== 'lista'); $('plDes').innerHTML = plChips(C2.descarga.lista, C2.descarga.modo !== 'lista'); renderPlanesCiclosEventos(); } });
-  renderCupones(); renderPausa();
+  renderCupones(); renderPausa(); renderGrupoVip();
   $('plFila').addEventListener('click', () => {
     C.tabla.push(['', 'Sí', 'No']); plCambio(); renderPlanes();
     const t = body.querySelector(`[data-f="${C.tabla.length - 1}"][data-c="0"]`); if (t) t.focus();
@@ -462,6 +469,64 @@ function pzConfirmar(pausar) {
       o.remove(); renderPausa();
       toast(pausar ? 'Días en pausa para todos' : 'Conteo iniciado para todos');
     } catch (er) { yendo = false; si.disabled = false; si.textContent = pausar ? 'Pausar días' : 'Iniciar conteo'; toast(pzError(er), true); }
+  });
+}
+
+// ---------- Grupo VIP de WhatsApp del ciclo (supabase/218-grupo-vip-ciclo.sql) ----------
+// El link llega al alumno dentro del mensaje de su plan en el Correo. Se guarda al toque, no con «Guardar» de arriba.
+const GV = { d: null, error: '' };
+const GV_WSP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c0 3.4 2.8 6.2 6.2 6.2l.8-1.6-2-1-1 .8a5 5 0 0 1-2.2-2.2l.8-1-1-2z"/></svg>';
+const gvError = e => /vip_grupo|schema cache|does not exist/i.test(e.message || '') ? 'Falta correr supabase/218-grupo-vip-ciclo.sql en Supabase.' : /no autorizado/i.test(e.message || '') ? 'Solo el administrador puede cambiar el grupo.' : 'No se pudo: ' + (e.message || 'revisa tu internet');
+const gvLink = t => (String(t || '').match(/https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]{10,40}/) || [''])[0];
+async function cargarGrupoVip() {
+  try { GV.d = await pzRpc('vip_grupo_ver'); GV.error = ''; } catch (e) { GV.d = {}; GV.error = gvError(e); GV.oculto = /no autorizado/i.test(e.message || ''); }
+  renderGrupoVip();
+}
+function renderGrupoVip() {
+  const caja = $('gvCaja'); if (!caja) return;
+  const d = GV.d;
+  if (!d) { caja.innerHTML = '<div class="loader">Cargando…</div>'; cargarGrupoVip(); return; }
+  caja.hidden = !!GV.oculto; if (GV.oculto) return;
+  if (GV.error) {
+    caja.innerHTML = `<div class="pz-t"><b>Grupo VIP del ciclo</b><span>${esc(GV.error)}</span></div><button class="btn-ghost" type="button" id="gvRe">Reintentar</button>`;
+    $('gvRe').addEventListener('click', () => { GV.d = null; renderGrupoVip(); });
+    return;
+  }
+  caja.innerHTML = `<span class="pz-i">${GV_WSP}</span><div class="pz-t"><b>Grupo VIP${d.nombre ? ': ' + esc(d.nombre) : ' del ciclo'}</b><span>${d.link
+      ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.link.replace('https://', ''))}</a><br>Le llega a cada alumno en su Correo, junto con su plan aprobado.`
+      : 'Pega el link de WhatsApp y le llegará a cada alumno junto con su plan.'}</span></div>
+    <div class="gv-bt">${d.link ? '<button class="btn-ghost" type="button" id="gvEd">Corregir link</button>' : ''}<button class="btn-main" type="button" id="gvNu">${d.link ? 'Ciclo nuevo' : 'Pegar link'}</button></div>`;
+  if ($('gvEd')) $('gvEd').addEventListener('click', () => gvVentana(false));
+  $('gvNu').addEventListener('click', () => gvVentana(true));
+}
+function gvVentana(nuevo) {
+  const d = GV.d || {}, o = document.createElement('div'); o.className = 'yp-reg';
+  o.innerHTML = `<form class="yp-reg-in gv-f" role="dialog" aria-modal="true" aria-label="Grupo VIP" autocomplete="off">
+    <h3>${nuevo ? 'Grupo VIP del ciclo nuevo' : 'Corregir el grupo VIP'}</h3>
+    <div><label for="gvNom">Ciclo</label><input class="inp" id="gvNom" maxlength="40" placeholder="Ej.: Ciclo 2027-I" value="${nuevo ? '' : esc(d.nombre || '')}"></div>
+    <div><label for="gvLk">Link del grupo de WhatsApp</label><input class="inp" id="gvLk" inputmode="url" placeholder="https://chat.whatsapp.com/…" value="${nuevo ? '' : esc(d.link || '')}"></div>
+    ${nuevo && d.link && +d.vigentes ? `<label class="gv-ch"><input type="checkbox" id="gvVig"><span>Darlo también a ${pzN(d.vigentes, 'alumno que ya compró', 'alumnos que ya compraron')} Amatista o Leyenda y lo tienen vigente. Márcalo si compraron para este ciclo.</span></label>` : ''}
+    <p>${nuevo ? 'Los planes que se aprueben desde ahora llevan este link. Los alumnos de antes conservan su grupo.' : 'Cambia también en los mensajes que ya se enviaron de este ciclo.'}</p>
+    <div class="gv-mal" role="alert"></div>
+    <div class="yp-reg-pie"><button class="btn-ghost" type="button" data-cerrar>Cancelar</button><button class="btn-main" type="submit">Guardar</button></div>
+  </form>`;
+  document.body.appendChild(o);
+  const si = o.querySelector('[type=submit]'), mal = o.querySelector('.gv-mal'); let yendo = false;
+  o.addEventListener('click', e => { if (!yendo && e.target.closest('[data-cerrar]')) o.remove(); });
+  o.addEventListener('keydown', e => { if (e.key === 'Escape' && !yendo) o.remove(); });
+  o.addEventListener('input', () => { mal.textContent = ''; });
+  $('gvNom').focus();
+  o.querySelector('form').addEventListener('submit', async e => {
+    e.preventDefault(); if (yendo) return;
+    const nom = $('gvNom').value.trim(), link = gvLink($('gvLk').value), vig = !!($('gvVig') && $('gvVig').checked);
+    if (!nom) { mal.textContent = 'Escribe el nombre del ciclo.'; $('gvNom').focus(); return; }
+    if (!link) { mal.textContent = 'Ese no es un link de grupo de WhatsApp. Empieza con https://chat.whatsapp.com/'; $('gvLk').focus(); return; }
+    if (nuevo && link === d.link) { mal.textContent = 'Ese link es el del ciclo de ahora. Pega el del grupo nuevo.'; $('gvLk').focus(); return; }
+    mal.textContent = ''; yendo = true; si.disabled = true; si.textContent = 'Guardando…';
+    try {
+      GV.d = await pzRpc('vip_grupo_poner', { p_link: link, p_nombre: nom, p_nuevo: nuevo, p_vigentes: vig });
+      o.remove(); renderGrupoVip(); toast('Grupo VIP guardado');
+    } catch (er) { yendo = false; si.disabled = false; si.textContent = 'Guardar'; mal.textContent = gvError(er); }
   });
 }
 

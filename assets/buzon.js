@@ -63,6 +63,7 @@
     plan: { nom: 'plan', c: '#C6E000', ic: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 2 7l5.5 4L12 4l4.5 7L22 7l-1 11z" fill="#C6E000" stroke="#5E7000" stroke-width="1.2" stroke-linejoin="round"/><path d="M3 21h18" stroke="#C6E000" stroke-width="2.2" stroke-linecap="round"/></svg>' },
     item: { nom: 'ítem', c: '#1CB0F6', ic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="#1CB0F6" stroke="#0A5A80" stroke-width="1.2"/><path d="m8 12 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' }
   };
+  var I_WSP = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.5.8 4.9 2.1 6.9L3.6 29l6.7-1.7c1.7.9 3.7 1.4 5.7 1.4 7.2 0 13-5.6 13-12.6S23.2 3 16 3zm0 23.2c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4 1 1-3.8-.2-.4c-1-1.6-1.6-3.5-1.6-5.4 0-5.8 4.6-10.4 10.3-10.4s10.3 4.6 10.3 10.4S21.7 26.2 16 26.2zm5.7-7.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.4 8.4 0 0 1-4.2-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 4 .8.6-.1 1.8-.8 2.1-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg>';
   // Pase de plan (Amatista = Un área, Leyenda = Total): tarjeta premium con chip (diseño elegido por Liseth, C2)
   function pase(plan) {
     var am = plan === 'area', k = am ? 'mcpA' : 'mcpL';
@@ -198,6 +199,12 @@
       '.mcb-tx{font:500 19px/1.6 ' + N + ';color:#E6E1F2;overflow-wrap:anywhere}' +
       '.mcb-tx p{margin:0 0 14px}.mcb-tx a{color:#7FD7FF;font-weight:800}' +
       '.mcb-ir{display:inline-flex;margin:6px 0 10px;padding:12px 20px;border-radius:10px;background:#2A2346;color:#fff;text-decoration:none;font:900 16px/1 ' + N + '}' +
+      '.mcb-vip{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px;padding:14px;border-radius:14px;background:rgba(37,211,102,.12);border:1.5px solid rgba(37,211,102,.5)}' +
+      '.mcb-vip>div{flex:1 1 170px;min-width:0}.mcb-vip b{display:block;font:900 17px/1.2 ' + N + '}.mcb-vip span{display:block;margin-top:3px;font:700 13px/1.4 ' + N + ';opacity:.85}' +
+      '.mcb-vip a{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;background:#25D366;color:#06260f;text-decoration:none;font:900 16px/1 ' + N + ';box-shadow:0 4px 0 #149447}' +
+      '.mcb-vip a svg{width:20px;height:20px;flex:none}' +
+      // Celular: solo el botón, para que el mensaje se siga leyendo
+      '@media (max-width:699px){.mcb-vip{margin:8px 0 6px;padding:0;border:0;background:none}.mcb-vip>div{display:none}.mcb-vip a{flex:1;min-width:0;padding:13px 10px}}' +
       '.mcb-premio{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:22px;padding:18px 22px;border:2px solid #8a6a12;border-radius:14px;background:linear-gradient(180deg,#2a2218,#221b24);max-width:640px}' +
       '.mcb-premio.ya{border-color:#2A2346;background:#17132c}' +
       '.mcb-premio>span{font:700 18px/1.2 ' + N + ';color:#fff}' +
@@ -521,8 +528,15 @@
       '<div class="mcb-de">De: <b>' + esc(m.de || 'Modo Cachimbo') + '</b> · ' + hace(m.creado) + (pend ? (esPlan(m) ? ' · <span class="mcb-vence">Tus días empiezan a contar cuando lo actives</span>' : ' · <span class="mcb-vence' + (quedan(m) <= 3 ? ' ya' : '') + '">' + venceTxt(m) + ': reclámalo antes o lo pierdes</span>') : '') + '</div>' +
       '<div class="mcb-tx">' + (texto(m.cuerpo) || (m.clase === 'regalo' ? '<p>¡El equipo de Modo Cachimbo te mandó un regalo!</p>' : (t.length ? '<p>Tienes una recompensa por obtener.</p>' : ''))) + '</div>' +
       (m.enlace ? '<a class="mcb-ir" href="' + esc(m.enlace) + '"' + (/^https?:/.test(m.enlace) && m.enlace.indexOf(location.origin) !== 0 ? ' target="_blank" rel="noopener"' : '') + '>Ir ahora ›</a>' : '') +
-      '</div>' + fichas + '</div>';
+      '</div>' + fichas + grupoVip(m) + '</div>';
     v.scrollTop = 0;
+  }
+  // Grupo VIP de WhatsApp del ciclo en que compró su plan (Panel → Planes; supabase/218)
+  function grupoVip(m) {
+    var g = m.grupo;
+    if (!g || !/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(g.link || '')) return '';
+    return '<div class="mcb-vip"><div><b>Únete a tu grupo VIP</b><span>' + esc(g.nombre) + ' · avisos, material y ayuda directa por WhatsApp</span></div>' +
+      '<a href="' + esc(g.link) + '" target="_blank" rel="noopener">' + I_WSP + 'Unirme al grupo VIP</a></div>';
   }
   function pintarPie() {
     var L = deTab(), m = msg(sel);
